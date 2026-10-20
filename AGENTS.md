@@ -66,6 +66,12 @@ ensuciarlo. Si vas a crear o modificar páginas, lee esto primero.
                             ejercicios-apartados.json (los apartados, cargados aparte
                             solo por /docencia/mi-examen/). Commitea ambos.
   build_exam_pages.py    ← genera páginas de exámenes desde JSON
+  add_pdf_toolbar.py     ← inyecta la barra «Descargar en PDF» (1 botón, o «sin / con
+                            soluciones» si la página trae soluciones) bajo la cabecera de
+                            cada apunte y ficha de /aula/ (es/ca/en). Idempotente. Ver
+                            «Workflow: PDFs de apuntes y fichas».
+  build_pdfs.js          ← genera esos PDF con Playwright junto a cada HTML. Solo
+                            regenera lo que cambió (assets/data/pdf-manifest.json).
   build_contact_feedback.py ← regenera el desplegable "Sobre la web" de /contacto/
                             (es/ca/en). Cursos = lista curada en el script;
                             notas y papers se leen del disco con su título por
@@ -104,6 +110,43 @@ Igual que apuntes pero con `templates/ejercicio.template.html`:
 Después, crea el JSON correspondiente en
 `/assets/data/ejercicios/{slug}.json` con etiquetas curriculares y
 ejecuta `python3 scripts/build_ejercicios.py` para refrescar el índice.
+
+## Workflow: PDFs de apuntes y fichas
+
+Cada apunte (`/aula/*/apuntes/…`) y cada ficha de ejercicios (`/aula/*/ejercicios/…`)
+se puede bajar en PDF; si lleva soluciones, en dos versiones: sin y con ellas.
+Los PDF viven junto al HTML y se commitean (como los de exámenes):
+
+```
+03-bayes.html  → 03-bayes.pdf   y   03-bayes-soluciones.pdf      (sufijo: soluciones / solucions / solutions)
+ejercicios/voronoi/index.html → voronoi.pdf (+ voronoi-soluciones.pdf si procede)
+```
+
+Tras crear o editar un apunte o ficha, en este orden:
+
+```
+python3 scripts/add_pdf_toolbar.py --apply     # barra de botones (la página nueva no la lleva)
+node scripts/build_pdfs.js                      # solo genera lo nuevo o cambiado
+```
+
+- Setup una vez: `npm install && npx playwright install chromium` (KaTeX y fuentes
+  vienen de la red; `KATEX_LOCAL_DIR` permite un espejo local).
+- `node scripts/build_pdfs.js --check` lista PDF que faltan o están desfasados (exit 1).
+  `--force` regenera todo; `--audit` avisa de restos de solución en la versión «sin».
+- La barra es la fuente de verdad: `build_pdfs.js` solo procesa páginas que la llevan
+  (lee `data-pdf-base` / `data-pdf-solutions`). Para excluir una página, pon
+  `<!-- pdf-toolbar: off -->`; el script la deja sin barra.
+- Qué no recibe barra: índices de unidad y hubs, ejercicios sueltos `N.html` de una
+  colección de clase (su índice lleva UN PDF con todos), listados de tarjetas sin
+  enunciados y páginas que ya enlazan a un PDF hecho a mano (fichas de Retos).
+- «Sin soluciones» quita los `<details>` de solución (en el patrón 1r BTL CCSS deja el
+  enunciado del apartado). Los «ejemplos resueltos» de la teoría se mantienen en ambas.
+  Si inventas un patrón nuevo de solución, comprueba con `--audit` y mira un PDF.
+- Un PDF nunca sale idéntico byte a byte: por eso el manifest guarda un hash del
+  contenido y no se regenera lo que no cambió. Si tocas `style.css`, `aula.css` o
+  `examenes.css`, el hash cambia y `build_pdfs.js` regenera todo (~3 min, ~70 MB).
+- Fuente del PDF: sistema (Helvetica), no Inter: Inter variable se incrusta como Type 3
+  (el doble de peso y se copia mal). Las fórmulas siguen en KaTeX.
 
 ## Workflow: cambiar nav o footer del sitio entero
 
