@@ -73,6 +73,7 @@ LABELS = {
         "section_card_fitxes": "Lista de ejercicios",
         "section_card_solucions": "Soluciones",
         "section_card_formulari": "Formulario",
+        "section_card_manuscrits": "Apuntes manuscritos",
         "section_card_extra": "Recursos extra",
         "section_card_examen": "Examen y corrección",
         "unit_meta_book": "Libro",
@@ -134,6 +135,7 @@ LABELS = {
         "section_card_fitxes": "Llista d'exercicis",
         "section_card_solucions": "Solucions",
         "section_card_formulari": "Formulari",
+        "section_card_manuscrits": "Apunts manuscrits",
         "section_card_extra": "Recursos extra",
         "section_card_examen": "Examen i correcció",
         "unit_meta_book": "Llibre",
@@ -195,6 +197,7 @@ LABELS = {
         "section_card_fitxes": "Exercise list",
         "section_card_solucions": "Solutions",
         "section_card_formulari": "Formula sheet",
+        "section_card_manuscrits": "Handwritten notes",
         "section_card_extra": "Extra resources",
         "section_card_examen": "Exam and solutions",
         "unit_meta_book": "Book",
@@ -950,7 +953,7 @@ const MATERIA = {json.dumps(s['materia_filter'])};
 // aquest any sota la unitat que ara porta el número 09, que és una altra.
 const CURS = {curs_tag_json};
 const MONTHS = {months_js};
-const LABELS_JS = {json.dumps({k: L[k] for k in ['exam_questions','exam_question','exam_points','exam_btn_pdf','exam_btn_html','no_exams_unit','exams_unit_title','globals_empty','globals_load_error','section_card_apunts','section_card_fitxes','section_card_solucions','section_card_formulari','unit_meta_book','unit_meta_dates','unit_meta_trim','examens_count_one','examens_count_many','trimestre_tag','summary_exams_label','summary_fitxes_label','summary_apunts_label','summary_yes','summary_no']}, ensure_ascii=False)};
+const LABELS_JS = {json.dumps({k: L[k] for k in ['exam_questions','exam_question','exam_points','exam_btn_pdf','exam_btn_html','no_exams_unit','exams_unit_title','globals_empty','globals_load_error','section_card_apunts','section_card_fitxes','section_card_solucions','section_card_formulari','section_card_manuscrits','unit_meta_book','unit_meta_dates','unit_meta_trim','examens_count_one','examens_count_many','trimestre_tag','summary_exams_label','summary_fitxes_label','summary_apunts_label','summary_yes','summary_no']}, ensure_ascii=False)};
 
 function unitNumOf(colId) {{ const m=(colId||'').match(/-u(\\d{{1,2}})\\b/); return m ? m[1].padStart(2,'0') : null; }}
 function isGlobal(colId) {{ if(!colId) return false; if(unitNumOf(colId)) return false; return /-g\\d+\\b|-final\\b|-rec\\b|-simulacre\\b/.test(colId); }}
@@ -984,6 +987,7 @@ function buildUnit(u, examsByUnit) {{
     buildSectionCard(u.fitxes, '📝', LABELS_JS.section_card_fitxes),
     buildSectionCard(u.solucions, '✅', LABELS_JS.section_card_solucions),
     u.formulari ? buildSectionCard(u.formulari, '📐', LABELS_JS.section_card_formulari) : '',
+    u.manuscrits ? buildSectionCard(u.manuscrits, '✍️', LABELS_JS.section_card_manuscrits) : '',
   ].join('');
   const examsBox = examCount > 0
     ? `<div style="margin-top:1.2rem"><h4 style="font-size:0.85rem;color:var(--text-soft);margin:0 0 0.6rem;text-transform:uppercase;letter-spacing:0.04em;font-weight:600">${{LABELS_JS.exams_unit_title}} (${{examCount}})</h4><div class="exam-list">${{exs.map(({{col,ejs}}) => renderExamCard(col, ejs)).join('')}}</div></div>`
