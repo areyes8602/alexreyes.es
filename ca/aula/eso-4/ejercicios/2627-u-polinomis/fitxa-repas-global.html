@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fitxa de repàs per al global · Polinomis · 4t ESO</title>
+<meta name="description" content="Trenta-tres exercicis de nombres reals, radicals i polinomis per preparar el global del primer trimestre, amb la solució plegada.">
+<script>(function(){var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);else document.documentElement.setAttribute('data-theme','light');})();</script>
+<script src="/assets/js/lang-persist.js?v=202609121757"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous"></noscript>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="/style.css?v=202609121757">
+<link rel="stylesheet" href="/assets/css/examenes.css?v=202609121757">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+.apunt-section { margin: 2.2rem 0; }
+.apunt-section > h2 { font-size: 1.15rem; font-weight: 600; margin: 0 0 0.6rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--border); }
+.def-box { background: rgba(99,102,241,0.06); border-left: 3px solid #6366f1; padding: 1rem 1.2rem; border-radius: 4px; margin: 1rem 0; }
+.def-box h3 { margin: 0 0 0.4rem; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #6366f1; }
+.def-box p { margin: 0.4rem 0; }
+.def-box .math-block { margin: 0.5rem 0; padding: 0; background: none; border: none; overflow-x: auto; }
+[data-theme="dark"] .def-box { background: rgba(99,102,241,0.12); }
+.example-row { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 0.6rem 0; border-bottom: 1px dashed var(--border); }
+.example-row:last-child { border-bottom: none; }
+.example-row .frac-display { min-width: 4rem; text-align: center; font-size: 1.1rem; }
+.example-row .verdict { flex: 1; min-width: 12rem; }
+.example-row .si { color: #059669; font-weight: 600; }
+.example-row .no { color: #dc2626; font-weight: 600; }
+.parts-diagram { display: flex; align-items: center; gap: 1rem; margin: 1rem 0; padding: 1rem; background: var(--bg-subtle); border-radius: 8px; flex-wrap: wrap; }
+.parts-diagram .arrow-label { font-size: 0.92rem; }
+.parts-diagram .arrow-label .lbl { font-weight: 600; }
+.parts-diagram .arrow-label.num { color: #0891b2; }
+.parts-diagram .arrow-label.den { color: #db2777; }
+.recta { border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.1rem; margin: 1rem 0; background: var(--bg-subtle); }
+.recta-controls { display: flex; flex-wrap: wrap; gap: 0.8rem 1.6rem; align-items: center; margin-bottom: 0.6rem; }
+.stepper { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.92rem; }
+.stepper .nom { font-weight: 600; min-width: 6.5rem; }
+.stepper.num .nom { color: #0891b2; }
+.stepper.den .nom { color: #db2777; }
+.stepper button { width: 2rem; height: 2rem; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 1.1rem; line-height: 1; cursor: pointer; }
+.stepper button:hover:not(:disabled) { border-color: #6366f1; color: #6366f1; }
+.stepper button:disabled { opacity: 0.35; cursor: default; }
+.stepper output { font-family: var(--mono); font-size: 1.05rem; min-width: 2.2rem; text-align: center; font-weight: 600; }
+.recta-reset { margin-left: auto; font-size: 0.82rem; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 0.3rem 0.7rem; color: var(--text-soft); cursor: pointer; }
+.recta-reset:hover { border-color: #6366f1; color: #6366f1; }
+.recta-svg { display: block; width: 100%; height: auto; color: var(--text); }
+.recta-lectura { margin-top: 0.4rem; font-size: 0.95rem; }
+.recta-lectura .valor { font-size: 1.15rem; margin: 0.2rem 0 0.4rem; overflow-x: auto; overflow-y: hidden; padding-bottom: 0.6em; margin-bottom: calc(0.4rem - 0.6em); }
+.recta-lectura p { margin: 0.25rem 0; color: var(--text-soft); }
+.recta-lectura .classe { display: inline-block; margin-top: 0.2rem; padding: 0.2rem 0.6rem; border-radius: 99px; font-size: 0.82rem; font-weight: 600; background: rgba(16,185,129,0.12); color: #047857; }
+[data-theme="dark"] .recta-lectura .classe { color: #6ee7b7; }
+.venn { border: 2px solid currentColor; border-radius: 2.2rem; padding: 0.9rem 1.1rem 1rem; position: relative; }
+.venn-q { color: #6366f1; margin: 1.2rem 0 0.6rem; }
+.venn-z { color: #0891b2; flex: 1 1 15rem; }
+.venn-n { color: #059669; display: inline-flex; gap: 1rem; align-items: center; margin: 0 1rem 0.4rem 0; padding: 0.6rem 1.1rem; }
+.venn-lbl { font-weight: 700; font-size: 1.15rem; margin-right: 0.6rem; }
+.venn-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.venn-items { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; align-items: center; color: var(--text); }
+.venn-q > .venn-row > .venn-items { flex: 1 1 16rem; }
+.venn .nombre { color: var(--text); font-size: 1.02rem; }
+.venn .dec { display: inline-flex; flex-direction: column; align-items: flex-start; }
+.venn .dec small { font-size: 0.72rem; color: var(--text-soft); }
+/* Els enunciats sense ▶ (deures pendents) també poden portar una fracció sola. */
+.apart-sense .stmt { overflow-y: hidden; padding-bottom: 0.6em; margin-bottom: -0.6em; }
+
+.escales { display: flex; flex-wrap: wrap; gap: 1.6rem; align-items: flex-start; margin: 0.6rem 0 0.8rem; }
+.escala { border-collapse: collapse; font-family: var(--mono); font-size: 0.92rem; }
+.escala td { padding: 0.08rem 0.55rem; }
+.escala td:first-child { text-align: right; border-right: 2px solid currentColor; }
+.passos { margin: 0.4rem 0 0.8rem; padding-left: 1.4rem; }
+.passos li { margin: 0.3rem 0; }
+.apunt-section > .math-block { overflow-x: auto; }
+.signes { border-collapse: collapse; margin: 0.4rem 0; font-size: 1.05rem; }
+.signes td { padding: 0.15rem 0.8rem; text-align: center; font-family: var(--mono); }
+.signes td.pos { color: #059669; font-weight: 600; }
+.signes td.neg { color: #dc2626; font-weight: 600; }
+</style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexreyes.es/ca/aula/eso-4/ejercicios/2627-u-polinomis/fitxa-repas-global.html">
+<meta property="og:title" content="Fitxa de repàs per al global · Polinomis · 4t ESO">
+<meta property="og:description" content="Trenta-tres exercicis de nombres reals, radicals i polinomis per preparar el global del primer trimestre, amb la solució plegada.">
+<meta property="og:image" content="https://alexreyes.es/og-image.jpg">
+<meta property="og:site_name" content="alexreyes.es">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fitxa de repàs per al global · Polinomis · 4t ESO">
+<meta name="twitter:description" content="Trenta-tres exercicis de nombres reals, radicals i polinomis per preparar el global del primer trimestre, amb la solució plegada.">
+<meta name="twitter:image" content="https://alexreyes.es/og-image.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inici","item":"https://alexreyes.es/ca/"},{"@type":"ListItem","position":2,"name":"Docència","item":"https://alexreyes.es/ca/docencia/"},{"@type":"ListItem","position":3,"name":"4t ESO","item":"https://alexreyes.es/ca/docencia/eso-4/"},{"@type":"ListItem","position":4,"name":"Polinomis","item":"https://alexreyes.es/ca/aula/eso-4/ejercicios/2627-u-polinomis/"},{"@type":"ListItem","position":5,"name":"01 · Fitxa de repàs per al global","item":"https://alexreyes.es/ca/aula/eso-4/ejercicios/2627-u-polinomis/fitxa-repas-global.html"}]},{"@type":"LearningResource","name":"01 · Fitxa de repàs per al global","url":"https://alexreyes.es/ca/aula/eso-4/ejercicios/2627-u-polinomis/fitxa-repas-global.html","inLanguage":"ca","learningResourceType":"Apuntes","isAccessibleForFree":true,"author":{"@type":"Person","name":"Àlex Reyes","url":"https://alexreyes.es/cv/"},"publisher":{"@type":"Person","name":"Àlex Reyes"},"description":"Trenta-tres exercicis de nombres reals, radicals i polinomis per preparar el global del primer trimestre, amb la solució plegada."}]}</script>
+<link rel="canonical" href="https://alexreyes.es/ca/aula/eso-4/ejercicios/2627-u-polinomis/fitxa-repas-global.html">
+<link rel="alternate" hreflang="es" href="https://alexreyes.es/aula/eso-4/ejercicios/2627-u-polinomis/fitxa-repas-global.html">
+<link rel="alternate" hreflang="ca" href="https://alexreyes.es/ca/aula/eso-4/ejercicios/2627-u-polinomis/fitxa-repas-global.html">
+<link rel="alternate" hreflang="en" href="https://alexreyes.es/en/aula/eso-4/ejercicios/2627-u-polinomis/fitxa-repas-global.html">
+<link rel="alternate" hreflang="x-default" href="https://alexreyes.es/aula/eso-4/ejercicios/2627-u-polinomis/fitxa-repas-global.html">
+<style>/* plec estil CCSS */
+.exercise { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.2rem; margin: 1.2rem 0; }
+.exercise-head { display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 0.4rem; }
+.exercise-head .num { display: inline-flex; align-items: center; justify-content: center; min-width: 2rem; height: 1.7rem; padding: 0 0.55rem; background: #10b981; color: #fff; border-radius: 99px; font-family: var(--mono); font-size: 0.78rem; font-weight: 600; }
+.exercise-head .ttl { font-size: 0.78rem; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+.apart { margin: 0.5rem 0; padding-left: 0.4rem; border-left: 2px solid transparent; transition: border-color 0.15s; }
+.apart > details > summary { cursor: pointer; padding: 0.45rem 0.55rem; border-radius: 6px; list-style: none; user-select: none; display: flex; align-items: baseline; gap: 0.5rem; font-size: 0.95rem; transition: background 0.15s; }
+.apart > details > summary::-webkit-details-marker { display: none; }
+.apart > details > summary::before { content: "▶"; font-size: 0.65em; color: #6366f1; transition: transform 0.15s; display: inline-block; flex-shrink: 0; }
+.apart > details[open] > summary::before { transform: rotate(90deg); }
+.apart > details > summary:hover { background: rgba(99,102,241,0.06); }
+.apart > details[open] { background: rgba(99,102,241,0.04); border-radius: 6px; padding: 0.2rem; }
+.apart > details > summary .letter { font-family: var(--mono); font-size: 0.84rem; color: var(--text-soft); flex-shrink: 0; }
+.apart > details > summary .stmt { flex: 1; overflow-x: auto; }
+/* Una fracció sola sobresurt uns px per sota de la línia; sense això, l'overflow-x hi posa una barra de desplaçament vertical. */
+.apart > details > summary .stmt { overflow-y: hidden; padding-bottom: 0.6em; margin-bottom: -0.6em; }
+.apart-solution { padding: 0.5rem 0.8rem 0.4rem 1.5rem; font-size: 0.92rem; color: var(--text); }
+.apart-solution .math-block { background: rgba(16,185,129,0.06); border-left: 3px solid #10b981; padding: 0.4rem 0.7rem; border-radius: 4px; margin: 0.3rem 0; }
+.apart-solution p { margin: 0.3rem 0; }
+.apart-solution > :first-child { margin-top: 0.2rem; }
+[data-theme="dark"] .apart > details[open] { background: rgba(99,102,241,0.10); }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Salta al contingut</a>
+<nav>
+  <div class="nav-inner">
+    <a href="/ca/" class="nav-brand">alexreyes.es</a>
+    <div class="nav-links">
+      <a href="/ca/docencia/" class="nav-active">Docència</a>
+      <a href="/ca/doctorado/">Doctorat</a>
+      <a href="/ca/notas/">Notes</a>
+      <a href="/ca/cv/">CV</a>
+      <a href="/ca/contacto/">Contacte</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-sw"><a href="/aula/eso-4/ejercicios/2627-u-polinomis/fitxa-repas-global.html">ES</a><span class="lang-sep">&middot;</span><a href="/ca/aula/eso-4/ejercicios/2627-u-polinomis/fitxa-repas-global.html" class="lang-active">CA</a><span class="lang-sep">&middot;</span><a href="/en/aula/eso-4/ejercicios/2627-u-polinomis/fitxa-repas-global.html">EN</a></div>
+      <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="container" style="padding-top:1.5rem;padding-bottom:5rem">
+
+    <div class="breadcrumb">
+      <a href="/ca/">Inici</a>
+      <span class="sep">/</span>
+      <a href="/ca/docencia/">Docència</a>
+      <span class="sep">/</span>
+      <a href="/ca/docencia/eso-4/">4t ESO</a>
+      <span class="sep">/</span>
+      <a href="/ca/aula/eso-4/ejercicios/2627-u-polinomis/">Polinomis</a>
+      <span class="sep">/</span>
+      <span class="current">Fitxa de repàs per al global</span>
+    </div>
+
+    <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.6rem">
+        <span class="section-label">4t ESO · Polinomis</span>
+        <span class="tag tag-orange">Fitxa</span>
+        <span class="tag tag-gray" style="font-size:0.7rem">24 nov 2026</span>
+      </div>
+      <h1 style="margin:0">Fitxa de repàs per al global</h1>
+      <p style="color:var(--text-soft);margin:0.4rem 0 0;font-size:0.95rem">Trenta-tres exercicis de nombres reals, radicals i polinomis per preparar el global del primer trimestre, amb la solució plegada.</p>
+    </div>
+
+    <!-- pdf-toolbar:start -->
+    <div class="pdf-toolbar" data-pdf-toolbar data-pdf-base="fitxa-repas-global" data-pdf-solutions="1">
+      <a href="/ca/aula/eso-4/ejercicios/2627-u-polinomis/fitxa-repas-global.pdf" class="pdf-download" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="12" x2="12" y2="18"/><polyline points="9 15 12 18 15 15"/></svg> PDF sense solucions</a>
+      <a href="/ca/aula/eso-4/ejercicios/2627-u-polinomis/fitxa-repas-global-solucions.pdf" class="pdf-download" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="12" x2="12" y2="18"/><polyline points="9 15 12 18 15 15"/></svg> PDF amb solucions</a>
+    </div>
+    <!-- pdf-toolbar:end -->
+
+    <article class="question-block" style="border:none;padding:0;background:none">
+
+<p class="note">Fes els exercicis a la llibreta. Treballa sempre <strong>sense decimals</strong>: deixa els resultats amb radicals, fraccions i $\pi$, el més simplificats possible. Els exercicis marcats amb ★ són d'ampliació. Cada solució és la de la clau de la fitxa; les divisions estan fetes.</p>
+<h2 style="margin-top:2rem">1. Els nombres reals</h2>
+<div class="apunt-section">
+<h2>1.</h2>
+<p style="font-size:0.95rem;color:var(--text-soft);margin:0.4rem 0 0.8rem">Indica a quins conjunts ($\mathbb{N}$, $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{I}$, $\mathbb{R}$) pertany cada nombre.</p>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="stmt">$-7$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\mathbb{Z},\ \mathbb{Q},\ \mathbb{R}$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="stmt">$0,\overline{36}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$0,\overline{36}=\tfrac{4}{11}:\ \mathbb{Q},\ \mathbb{R}$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="stmt">$\sqrt{49}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\sqrt{49}=7:\ \mathbb{N},\ \mathbb{Z},\ \mathbb{Q},\ \mathbb{R}$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="stmt">$\sqrt{12}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\mathbb{I},\ \mathbb{R}$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="stmt">$-\tfrac35$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\mathbb{Q},\ \mathbb{R}$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="stmt">$\tfrac{\pi}{2}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\mathbb{I},\ \mathbb{R}$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="stmt">$\sqrt[3]{-27}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\sqrt[3]{-27}=-3:\ \mathbb{Z},\ \mathbb{Q},\ \mathbb{R}$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="stmt">$1-\sqrt5$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\mathbb{I},\ \mathbb{R}$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="stmt">$2{,}0101001000\ldots$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\mathbb{I},\ \mathbb{R}$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="stmt">$\sqrt{\tfrac{16}{9}}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\sqrt{\tfrac{16}{9}}=\tfrac43:\ \mathbb{Q},\ \mathbb{R}$</p></div></div>
+</details></div>
+</div>
+</div>
+<div class="apunt-section">
+<h2>2.</h2>
+<p style="font-size:0.95rem;color:var(--text-soft);margin:0.4rem 0 0.8rem">Digues si és cert o fals. Si és cert, justifica-ho; si és fals, dona'n un contraexemple.</p>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="letter">a)</span> <span class="stmt">Entre $\frac23$ i $\frac43$ hi ha un nombre natural.</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">Cert ($1=\frac33$)</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">b)</span> <span class="stmt">Entre dos racionals qualssevol hi ha infinits racionals.</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">Cert</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">c)</span> <span class="stmt">La suma de dos irracionals sempre és irracional.</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">Fals: $\sqrt2+\left(2-\sqrt2\right)=2$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">d)</span> <span class="stmt">El producte de dos irracionals pot ser racional.</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">Cert: $\sqrt2\cdot\sqrt8=4$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">e)</span> <span class="stmt">Tot nombre enter és racional.</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">Cert ($n=\frac{n}{1}$)</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">f)</span> <span class="stmt">$\sqrt{a^2+b^2}=a+b$.</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">Fals: $\sqrt{9+16}=5\neq7$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">g)</span> <span class="stmt">Un decimal exacte pot ser irracional.</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">Fals</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">h)</span> <span class="stmt">Si $a\neq0$ és racional i $b$ és irracional, $a\cdot b$ és irracional.</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">Cert</p></div></div>
+</details></div>
+</div>
+</div>
+<div class="apunt-section">
+<h2>3.</h2>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="letter">a)</span> <span class="stmt">Escriu tots els nombres enters compresos entre $-\sqrt{10}$ i $\sqrt{20}$.</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$-3,\ -2,\ -1,\ 0,\ 1,\ 2,\ 3,\ 4$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">b)</span> <span class="stmt">Sense calculadora, ordena de menor a major (pista: eleva'ls al quadrat): $\sqrt5,\ \frac94,\ \frac{11}{5},\ \sqrt{5{,}1}$.</span></summary>
+<div class="apart-solution"><div class="ex-steps"><p>quadrats: $4{,}84<5<5{,}0625<5{,}1$</p></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\frac{11}{5}<\sqrt5<\frac94<\sqrt{5{,}1}$</p></div></div>
+</details></div>
+</div>
+</div>
+<div class="apunt-section">
+<h2>4.</h2>
+<p style="font-size:0.95rem;color:var(--text-soft);margin:0.4rem 0 0.8rem">Expressa com a interval i representa a la recta real.</p>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="letter">a)</span> <span class="stmt">$-2\le x<\sqrt3$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\left[-2,\sqrt3\right)$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">b)</span> <span class="stmt">$x>-\frac12$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\left(-\frac12,+\infty\right)$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">c)</span> <span class="stmt">$\left[-2,\sqrt3\right)\cap\left(-\frac12,+\infty\right)$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\left(-\frac12,\sqrt3\right)$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">d)</span> <span class="stmt">$\left[-2,\sqrt3\right)\cup\left(-\frac12,+\infty\right)$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\left[-2,+\infty\right)$</p></div></div>
+</details></div>
+</div>
+</div>
+<h2 style="margin-top:2rem">2. Potències i radicals</h2>
+<div class="apunt-section">
+<h2>5.</h2>
+<p style="font-size:0.95rem;color:var(--text-soft);margin:0.4rem 0 0.8rem">Calcula i expressa el resultat com una potència o una fracció simplificada.</p>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="letter">a)</span> <span class="stmt">$\dfrac{2^3\cdot4^{-2}}{8^{-1}}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$2^2=4$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">b)</span> <span class="stmt">$\dfrac{3^{-2}\cdot9^3}{27^2\cdot3^{-5}}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$3^3=27$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">c)</span> <span class="stmt">$\left(\dfrac23\right)^{-2}\cdot\left(\dfrac32\right)^{3}\cdot\left(\dfrac49\right)^{-1}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\left(\frac32\right)^7=\frac{2187}{128}$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">d)</span> <span class="stmt">$16^{\frac34}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$8$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">e)</span> <span class="stmt">$27^{-\frac23}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\frac19$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">f)</span> <span class="stmt">$\left(a^2b^{-3}\right)^{-2}\cdot\left(a^{-1}b\right)^3$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\dfrac{b^9}{a^7}$</p></div></div>
+</details></div>
+</div>
+</div>
+<div class="apunt-section">
+<h2>6.</h2>
+<p style="font-size:0.95rem;color:var(--text-soft);margin:0.4rem 0 0.8rem">Expressa com a potència d'exponent fraccionari i simplifica.</p>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="letter">a)</span> <span class="stmt">$\sqrt[3]{x^2}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$x^{2/3}$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">b)</span> <span class="stmt">$\dfrac{1}{\sqrt x}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$x^{-1/2}$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">c)</span> <span class="stmt">$\sqrt{x\sqrt x}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$x^{3/4}$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">d)</span> <span class="stmt">$\dfrac{x^{\frac12}\cdot x^{\frac23}}{x^{\frac16}}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$x$</p></div></div>
+</details></div>
+</div>
+</div>
+<div class="apunt-section">
+<h2>7.</h2>
+<p style="font-size:0.95rem;color:var(--text-soft);margin:0.4rem 0 0.8rem">Simplifica i extreu tots els factors possibles del radical.</p>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="letter">a)</span> <span class="stmt">$\sqrt{72}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$6\sqrt2$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">b)</span> <span class="stmt">$\sqrt[3]{54}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$3\sqrt[3]{2}$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">c)</span> <span class="stmt">$\sqrt{50a^3b^4}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$5ab^2\sqrt{2a}$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">d)</span> <span class="stmt">$\sqrt[6]{8}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\sqrt2$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">e)</span> <span class="stmt">$\sqrt[12]{x^8}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\sqrt[3]{x^2}$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">f)</span> <span class="stmt">$\sqrt[4]{81x^6y^5}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$3xy\sqrt[4]{x^2y}$</p></div></div>
+</details></div>
+</div>
+</div>
+<div class="apunt-section">
+<h2>8.</h2>
+<p style="font-size:0.95rem;color:var(--text-soft);margin:0.4rem 0 0.8rem">Introdueix els factors dins del radical.</p>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="letter">a)</span> <span class="stmt">$3\sqrt2$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\sqrt{18}$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">b)</span> <span class="stmt">$2\sqrt[3]{5}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\sqrt[3]{40}$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">c)</span> <span class="stmt">$2a\sqrt{3a}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\sqrt{12a^3}$</p></div></div>
+</details></div>
+</div>
+</div>
+<div class="apunt-section">
+<h2>9.</h2>
+<p style="font-size:0.95rem;color:var(--text-soft);margin:0.4rem 0 0.8rem">Opera i simplifica.</p>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="letter">a)</span> <span class="stmt">$3\sqrt8-\sqrt{50}+2\sqrt{18}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$7\sqrt2$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">b)</span> <span class="stmt">$\sqrt{12}+\dfrac13\sqrt{27}-\dfrac25\sqrt{75}+\sqrt3$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$2\sqrt3$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">c)</span> <span class="stmt">$2\sqrt[3]{16}-\sqrt[3]{54}+\sqrt[3]{250}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$6\sqrt[3]{2}$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">d)</span> <span class="stmt">$\dfrac34\sqrt{20}-\dfrac12\sqrt{45}+\sqrt5$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\sqrt5$</p></div></div>
+</details></div>
+</div>
+</div>
+<div class="apunt-section">
+<h2>10.</h2>
+<p style="font-size:0.95rem;color:var(--text-soft);margin:0.4rem 0 0.8rem">Expressa amb un sol radical i simplifica.</p>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="letter">a)</span> <span class="stmt">$\sqrt2\cdot\sqrt[3]{2}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\sqrt[6]{32}$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">b)</span> <span class="stmt">$\dfrac{\sqrt3\cdot\sqrt[3]{9}}{\sqrt[6]{3}}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$3$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">c)</span> <span class="stmt">$\sqrt{\sqrt[3]{64}}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$2$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">d)</span> <span class="stmt">$\left(\sqrt[3]{\sqrt{2a^3b}}\right)^4$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$a^2\sqrt[3]{4b^2}$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">e)</span> <span class="stmt">$\sqrt[3]{2\sqrt2}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\sqrt2$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">f)</span> <span class="stmt">★ $\sqrt{a\sqrt{a\sqrt[3]{a}}}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\sqrt[6]{a^5}$</p></div></div>
+</details></div>
+</div>
+</div>
+<div class="apunt-section">
+<h2>11.</h2>
+<p style="font-size:0.95rem;color:var(--text-soft);margin:0.4rem 0 0.8rem">Racionalitza i simplifica.</p>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="letter">a)</span> <span class="stmt">$\dfrac{5}{\sqrt5}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\sqrt5$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">b)</span> <span class="stmt">$\dfrac{6}{2\sqrt3}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\sqrt3$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">c)</span> <span class="stmt">$\dfrac{2}{\sqrt[3]{4}}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\sqrt[3]{2}$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">d)</span> <span class="stmt">$\dfrac{4}{\sqrt[5]{8}}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$2\sqrt[5]{4}$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">e)</span> <span class="stmt">$\dfrac{3}{\sqrt5-\sqrt2}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\sqrt5+\sqrt2$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">f)</span> <span class="stmt">$\dfrac{\sqrt3}{2+\sqrt3}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$2\sqrt3-3$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">g)</span> <span class="stmt">$\dfrac{1+\sqrt2}{1-\sqrt2}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$-3-2\sqrt2$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">h)</span> <span class="stmt">$\dfrac{2\sqrt6}{\sqrt3+\sqrt2}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$6\sqrt2-4\sqrt3$</p></div></div>
+</details></div>
+</div>
+</div>
+<div class="apunt-section">
+<h2>12.</h2>
+<p style="font-size:0.95rem;color:var(--text-soft);margin:0.4rem 0 0.8rem">Opera i dona el resultat racionalitzat i el més simplificat possible.</p>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="letter">a)</span> <span class="stmt">$\sqrt3\cdot\left(\dfrac{2}{\sqrt3}+\dfrac{1}{\sqrt3+1}\right)$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\dfrac{7-\sqrt3}{2}$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">b)</span> <span class="stmt">$\dfrac{1}{\sqrt2+1}-\dfrac{1}{\sqrt2-1}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$-2$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">c)</span> <span class="stmt">$\left(2\sqrt3-\sqrt2\right)^2$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$14-4\sqrt6$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">d)</span> <span class="stmt">$\left(3+\sqrt5\right)\left(3-\sqrt5\right)$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$4$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">e)</span> <span class="stmt">$\dfrac{1}{2-\sqrt3}+\dfrac{1}{2+\sqrt3}$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$4$</p></div></div>
+</details></div>
+</div>
+</div>
+<div class="apunt-section">
+<h2>13.</h2>
+<p style="font-size:0.95rem;color:var(--text-soft);margin:0.4rem 0 0.8rem">Problemes amb radicals (sense decimals).</p>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="letter">a)</span> <span class="stmt">La figura està formada per un triangle rectangle de catet $\sqrt5$ cm i hipotenusa $3$ cm, i un semicercle construït sobre l'altre catet. Troba la $x$, l'àrea i el perímetre de la figura.<div style="text-align:center;margin:0.6rem 0"><svg viewBox="0 0 170 110" width="200" role="img" aria-label="Figura: triangle rectangle amb catets x (vertical) i √5, hipotenusa 3, i un semicercle sobre el catet x."><path d="M40 15 A 40 40 0 0 0 40 95" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M40 15 L40 95 L150 95 Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M40 87 L48 87 L48 95" fill="none" stroke="currentColor"/><text x="46" y="58" font-size="12" font-style="italic" fill="currentColor">x</text><text x="100" y="48" font-size="12" fill="currentColor">3</text><text x="88" y="108" font-size="11" fill="currentColor">√5</text></svg></div></span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$x=2$ cm; àrea $=\sqrt5+\frac{\pi}{2}$ cm²; perímetre $=3+\sqrt5+\pi$ cm</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">b)</span> <span class="stmt">Un quadrat té una diagonal de $2\sqrt6$ cm. Calcula'n el costat, el perímetre i l'àrea. Si dins s'hi inscriu un cercle, quina és l'àrea de la part del quadrat que queda fora del cercle?</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">costat $2\sqrt3$ cm; $P=8\sqrt3$ cm; $A=12$ cm²; fora del cercle: $12-3\pi$ cm²</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">c)</span> <span class="stmt">Un rectangle té costats $\sqrt3+1$ i $\sqrt3-1$ cm. Calcula'n l'àrea, el perímetre i la diagonal.</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$A=2$ cm²; $P=4\sqrt3$ cm; diagonal $2\sqrt2$ cm</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">d)</span> <span class="stmt">Un cub té un volum de $54\sqrt2$ cm³. Calcula'n l'aresta, l'àrea total i la diagonal.</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">aresta $3\sqrt2$ cm; àrea total $108$ cm²; diagonal $3\sqrt6$ cm</p></div></div>
+</details></div>
+</div>
+</div>
+<h2 style="margin-top:2rem">3. Operacions amb polinomis</h2>
+<div class="apunt-section">
+<h2>14.</h2>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="stmt">Donat $P(x)=2x^3-3x^2+x-5$, calcula $P(-1)$, $P\left(\frac12\right)$ i $P(\sqrt2)$. És $P(\sqrt2)$ un nombre racional?</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$P(-1)=-11;\quad P\left(\tfrac12\right)=-5;\quad P(\sqrt2)=5\sqrt2-11$, irracional</p></div></div>
+</details></div>
+</div>
+</div>
+<div class="apunt-section">
+<h2>15.</h2>
+<p style="font-size:0.95rem;color:var(--text-soft);margin:0.4rem 0 0.8rem">Donats $P(x)=x^2-2x+3$, $Q(x)=2x-1$ i $R(x)=x^3+x-1$, calcula:</p>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="letter">a)</span> <span class="stmt">$P(x)\cdot Q(x)$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$2x^3-5x^2+8x-3$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">b)</span> <span class="stmt">$\left[P(x)\right]^2$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$x^4-4x^3+10x^2-12x+9$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">c)</span> <span class="stmt">$2R(x)-x\cdot P(x)$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$x^3+2x^2-x-2$</p></div></div>
+</details></div>
+</div>
+</div>
+<div class="apunt-section">
+<h2>16.</h2>
+<p style="font-size:0.95rem;color:var(--text-soft);margin:0.4rem 0 0.8rem">Desenvolupa fent servir les identitats notables.</p>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="letter">a)</span> <span class="stmt">$(3x-2)^2$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$9x^2-12x+4$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">b)</span> <span class="stmt">$\left(2x+\sqrt5\right)\left(2x-\sqrt5\right)$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$4x^2-5$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">c)</span> <span class="stmt">$\left(x^2+\sqrt3\right)^2$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$x^4+2\sqrt3\,x^2+3$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">d)</span> <span class="stmt">★ $\left(x-\sqrt2\right)^3$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$x^3-3\sqrt2\,x^2+6x-2\sqrt2$</p></div></div>
+</details></div>
+</div>
+</div>
+<div class="apunt-section">
+<h2>17.</h2>
+<p style="font-size:0.95rem;color:var(--text-soft);margin:0.4rem 0 0.8rem">Calcula (polinomis amb coeficients irracionals).</p>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="letter">a)</span> <span class="stmt">$\left(\sqrt2\,x^2-3\right)\left(x^3+\sqrt8\right)$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\sqrt2\,x^5-3x^3+4x^2-6\sqrt2$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">b)</span> <span class="stmt">$\left(\sqrt[3]{4}-x^2\right)^2$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$x^4-2\sqrt[3]{4}\,x^2+2\sqrt[3]{2}$</p></div></div>
+</details></div>
+</div>
+</div>
+<div class="apunt-section">
+<h2>18.</h2>
+<p style="font-size:0.95rem;color:var(--text-soft);margin:0.4rem 0 0.8rem">Escriu com a quadrat d'un binomi o com a producte.</p>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="letter">a)</span> <span class="stmt">$x^2-10x+25$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$(x-5)^2$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">b)</span> <span class="stmt">$4x^2-9$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$(2x+3)(2x-3)$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">c)</span> <span class="stmt">$x^2-3$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\left(x+\sqrt3\right)\left(x-\sqrt3\right)$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">d)</span> <span class="stmt">$9x^4+12x^2+4$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\left(3x^2+2\right)^2$</p></div></div>
+</details></div>
+</div>
+</div>
+<h2 style="margin-top:2rem">4. Divisió, regla de Ruffini i teorema del residu</h2>
+<div class="apunt-section">
+<h2>19.</h2>
+<p style="font-size:0.95rem;color:var(--text-soft);margin:0.4rem 0 0.8rem">Fes la divisió i indica'n el quocient i el residu. Comprova-ho amb la prova de la divisió.</p>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="letter">a)</span> <span class="stmt">$(2x^4-3x^3+x^2-5x+2):(x^2-x+1)$</span></summary>
+<div class="apart-solution"><div class="ex-steps"><div class="math-block" style="overflow-x:auto"><table class="poly-div" style="border-collapse:collapse;margin:0 auto;font-size:1em;border:none;width:auto"><tr><td style="padding:0.2em 0.3em 0.2em 0;text-align:right;white-space:nowrap"></td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap">$2x^{4}$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap">$-3x^{3}$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap">$+x^{2}$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap">$-5x$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap">$+2$</td><td style="padding:0.2em 0.7em;text-align:left;white-space:nowrap;border-left:1.5px solid currentColor;border-bottom:1.5px solid currentColor">$x^{2}-x+1$</td></tr><tr><td style="padding:0.2em 0.3em 0.2em 0;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor">$+$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor">$-2x^{4}$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor">$+2x^{3}$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor">$-2x^{2}$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor"></td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor"></td><td style="padding:0.2em 0.7em;text-align:left;white-space:nowrap">$2x^{2}-x-2$</td></tr><tr><td style="padding:0.2em 0.3em 0.2em 0;text-align:right;white-space:nowrap"></td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap"><span style="opacity:0.55">$\diagup$</span></td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap">$-x^{3}$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap">$-x^{2}$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap">$-5x$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap">$+2$</td><td></td></tr><tr><td style="padding:0.2em 0.3em 0.2em 0;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor">$+$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor"></td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor">$x^{3}$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor">$-x^{2}$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor">$+x$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor"></td><td></td></tr><tr><td style="padding:0.2em 0.3em 0.2em 0;text-align:right;white-space:nowrap"></td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap"></td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap"><span style="opacity:0.55">$\diagup$</span></td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap">$-2x^{2}$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap">$-4x$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap">$+2$</td><td></td></tr><tr><td style="padding:0.2em 0.3em 0.2em 0;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor">$+$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor"></td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor"></td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor">$2x^{2}$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor">$-2x$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor">$+2$</td><td></td></tr><tr><td style="padding:0.2em 0.3em 0.2em 0;text-align:right;white-space:nowrap"></td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap"></td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap"></td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap"><span style="opacity:0.55">$\diagup$</span></td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap">$-6x$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap">$+4$</td><td></td></tr></table></div><div class="math-block" style="text-align:center;line-height:2.1">$\displaystyle \text{Quocient: } Q(x)=2x^{2}-x-2 \qquad \text{Residu: } R(x)=-6x+4$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$q(x)=2x^2-x-2,\quad r(x)=-6x+4$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">b)</span> <span class="stmt">$(6x^3-x^2+4):(2x+1)$</span></summary>
+<div class="apart-solution"><div class="ex-steps"><div class="math-block" style="overflow-x:auto"><table class="poly-div" style="border-collapse:collapse;margin:0 auto;font-size:1em;border:none;width:auto"><tr><td style="padding:0.2em 0.3em 0.2em 0;text-align:right;white-space:nowrap"></td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap">$6x^{3}$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap">$-x^{2}$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap"></td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap">$+4$</td><td style="padding:0.2em 0.7em;text-align:left;white-space:nowrap;border-left:1.5px solid currentColor;border-bottom:1.5px solid currentColor">$2x+1$</td></tr><tr><td style="padding:0.2em 0.3em 0.2em 0;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor">$+$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor">$-6x^{3}$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor">$-3x^{2}$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor"></td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor"></td><td style="padding:0.2em 0.7em;text-align:left;white-space:nowrap">$3x^{2}-2x+1$</td></tr><tr><td style="padding:0.2em 0.3em 0.2em 0;text-align:right;white-space:nowrap"></td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap"><span style="opacity:0.55">$\diagup$</span></td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap">$-4x^{2}$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap"></td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap">$+4$</td><td></td></tr><tr><td style="padding:0.2em 0.3em 0.2em 0;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor">$+$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor"></td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor">$4x^{2}$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor">$+2x$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor"></td><td></td></tr><tr><td style="padding:0.2em 0.3em 0.2em 0;text-align:right;white-space:nowrap"></td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap"></td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap"><span style="opacity:0.55">$\diagup$</span></td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap">$2x$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap">$+4$</td><td></td></tr><tr><td style="padding:0.2em 0.3em 0.2em 0;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor">$+$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor"></td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor"></td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor">$-2x$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor">$-1$</td><td></td></tr><tr><td style="padding:0.2em 0.3em 0.2em 0;text-align:right;white-space:nowrap"></td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap"></td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap"></td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap"><span style="opacity:0.55">$\diagup$</span></td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap">$3$</td><td></td></tr></table></div><div class="math-block" style="text-align:center;line-height:2.1">$\displaystyle \text{Quocient: } Q(x)=3x^{2}-2x+1 \qquad \text{Residu: } R(x)=3$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$q(x)=3x^2-2x+1,\quad r=3$</p></div></div>
+</details></div>
+</div>
+</div>
+<div class="apunt-section">
+<h2>20.</h2>
+<p style="font-size:0.95rem;color:var(--text-soft);margin:0.4rem 0 0.8rem">Fes les divisions per Ruffini.</p>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="letter">a)</span> <span class="stmt">$(x^4-3x^3+2x-5):(x-2)$</span></summary>
+<div class="apart-solution"><div class="ex-steps"><div class="math-block" style="overflow-x:auto">$$\footnotesize \begin{array}{r|rrrrr} & 1 & -3 & 0 & 2 & -5 \\
+2 &  & 2 & -2 & -4 & -4 \\ \hline
+ & 1 & -1 & -2 & -2 & \boxed{-9} \\\end{array}$$</div><div class="math-block" style="text-align:center;line-height:2.1">$\displaystyle \text{Quocient: } Q(x)=x^{3}-x^{2}-2x-2 \qquad \text{Residu: } R(x)=-9$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$q(x)=x^3-x^2-2x-2,\quad r=-9$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">b)</span> <span class="stmt">$(2x^5-3x^3+x+4):(x+1)$</span></summary>
+<div class="apart-solution"><div class="ex-steps"><div class="math-block" style="overflow-x:auto">$$\scriptsize \begin{array}{r|rrrrrr} & 2 & 0 & -3 & 0 & 1 & 4 \\
+-1 &  & -2 & 2 & 1 & -1 & 0 \\ \hline
+ & 2 & -2 & -1 & 1 & 0 & \boxed{4} \\\end{array}$$</div><div class="math-block" style="text-align:center;line-height:2.1">$\displaystyle \text{Quocient: } Q(x)=2x^{4}-2x^{3}-x^{2}+x \qquad \text{Residu: } R(x)=4$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$q(x)=2x^4-2x^3-x^2+x,\quad r=4$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">c)</span> <span class="stmt">$(x^4+x^3-4x^2+2x+7):(x+3)$</span></summary>
+<div class="apart-solution"><div class="ex-steps"><div class="math-block" style="overflow-x:auto">$$\footnotesize \begin{array}{r|rrrrr} & 1 & 1 & -4 & 2 & 7 \\
+-3 &  & -3 & 6 & -6 & 12 \\ \hline
+ & 1 & -2 & 2 & -4 & \boxed{19} \\\end{array}$$</div><div class="math-block" style="text-align:center;line-height:2.1">$\displaystyle \text{Quocient: } Q(x)=x^{3}-2x^{2}+2x-4 \qquad \text{Residu: } R(x)=19$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$q(x)=x^3-2x^2+2x-4,\quad r=19$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">d)</span> <span class="stmt">$(3x^3+2x^2-7x+2):\left(x-\frac13\right)$</span></summary>
+<div class="apart-solution"><div class="ex-steps"><div class="math-block" style="overflow-x:auto">$$\begin{array}{r|rrrr} & 3 & 2 & -7 & 2 \\
+1/3 &  & 1 & 1 & -2 \\ \hline
+ & 3 & 3 & -6 & \boxed{0} \\\end{array}$$</div><div class="math-block" style="text-align:center;line-height:2.1">$\displaystyle \text{Quocient: } Q(x)=3x^{2}+3x-6 \qquad \text{Residu: } R(x)=0$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$q(x)=3x^2+3x-6,\quad r=0$</p></div></div>
+</details></div>
+</div>
+</div>
+<div class="apunt-section">
+<h2>21.</h2>
+<p style="font-size:0.95rem;color:var(--text-soft);margin:0.4rem 0 0.8rem">Aplica el teorema del residu (sense fer la divisió).</p>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="letter">a)</span> <span class="stmt">Calcula el residu de $(x^5-2x^3+3x-1):(x+1)$.</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$-3$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">b)</span> <span class="stmt">Calcula el residu de $(x^{100}-1):(x-1)$ i el de $(x^{100}+1):(x+1)$.</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$0$ i $2$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">c)</span> <span class="stmt">És $(x-3)$ un factor de $x^3-4x^2+x+6$? I $(x+3)$?</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">Sí, $P(3)=0$; no, $P(-3)=-60$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">d)</span> <span class="stmt">Troba $k$ perquè $x^3-kx^2+5x-6$ sigui divisible entre $(x-2)$.</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$k=3$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">e)</span> <span class="stmt">Troba $m$ perquè el residu de dividir $2x^3+mx^2-x+3$ entre $(x+2)$ sigui $5$.</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$m=4$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">f)</span> <span class="stmt">★ Troba $a$ i $b$ perquè $x^3+ax^2+bx-6$ sigui divisible entre $(x-1)$ i entre $(x+2)$.</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$a=4,\ b=1$</p></div></div>
+</details></div>
+</div>
+</div>
+<h2 style="margin-top:2rem">5. Arrels i factorització</h2>
+<div class="apunt-section">
+<h2>22.</h2>
+<p style="font-size:0.95rem;color:var(--text-soft);margin:0.4rem 0 0.8rem">Troba les arrels i factoritza.</p>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="letter">a)</span> <span class="stmt">$x^3-6x^2+11x-6$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$(x-1)(x-2)(x-3)$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">b)</span> <span class="stmt">$x^3+2x^2-5x-6$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$(x+1)(x-2)(x+3)$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">c)</span> <span class="stmt">$x^4-5x^2+4$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$(x-1)(x+1)(x-2)(x+2)$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">d)</span> <span class="stmt">$2x^3-8x$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$2x(x-2)(x+2)$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">e)</span> <span class="stmt">$x^4-2x^3-3x^2$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$x^2(x-3)(x+1)$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">f)</span> <span class="stmt">$x^3-3x^2+4$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$(x+1)(x-2)^2$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">g)</span> <span class="stmt">$x^3+x^2+x+1$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$(x+1)(x^2+1)$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">h)</span> <span class="stmt">$3x^3-4x^2-5x+2$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$(x-2)(x+1)(3x-1)$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">i)</span> <span class="stmt">$6x^3-5x^2+x$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$x(2x-1)(3x-1)$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">j)</span> <span class="stmt">$x^4-1$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$(x-1)(x+1)(x^2+1)$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">k)</span> <span class="stmt">$x^3-2x^2-2x+4$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$(x-2)\left(x-\sqrt2\right)\left(x+\sqrt2\right)$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">l)</span> <span class="stmt">★ $x^5-x^4-x+1$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$(x-1)^2(x+1)(x^2+1)$</p></div></div>
+</details></div>
+</div>
+</div>
+<div class="apunt-section">
+<h2>23.</h2>
+<p style="font-size:0.95rem;color:var(--text-soft);margin:0.4rem 0 0.8rem">Escriu un polinomi:</p>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="letter">a)</span> <span class="stmt">de grau 3 que tingui per arrels $1$, $-2$ i $3$;</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$x^3-2x^2-5x+6$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">b)</span> <span class="stmt">de grau 2, amb coeficient principal 3, que tingui per arrels $\sqrt5$ i $-\sqrt5$;</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$3x^2-15$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">c)</span> <span class="stmt">de grau 3 que tingui una sola arrel real, $x=2$;</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">per exemple $(x-2)(x^2+1)=x^3-2x^2+x-2$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">d)</span> <span class="stmt">★ de grau 2 que tingui per arrels $1+\sqrt2$ i $1-\sqrt2$.</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$x^2-2x-1$</p></div></div>
+</details></div>
+</div>
+</div>
+<h2 style="margin-top:2rem">6. Problemes de polinomis</h2>
+<div class="apunt-section">
+<h2>24.</h2>
+<p style="font-size:0.95rem;color:var(--text-soft);margin:0.4rem 0 0.8rem">Sigui $p(x)=x^3+4x^2+kx+6$.</p>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="letter">a)</span> <span class="stmt">Troba el valor de $k$ perquè $p(x)$ sigui divisible entre $(x+3)$. Explica raonadament com ho resols.</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$p(-3)=0\Rightarrow -27+36-3k+6=0\Rightarrow k=5$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">b)</span> <span class="stmt">Amb aquest valor de $k$, factoritza $p(x)$ tant com sigui possible.</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$(x+3)(x^2+x+2)$; el segon factor no té arrels reals</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">c)</span> <span class="stmt">Calcula $p(\sqrt2)$. És un nombre racional o irracional? Per què?</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$p(\sqrt2)=14+7\sqrt2$, irracional (racional + racional · irracional)</p></div></div>
+</details></div>
+</div>
+</div>
+<div class="apunt-section">
+<h2>25.</h2>
+<p style="font-size:0.95rem;color:var(--text-soft);margin:0.4rem 0 0.8rem">Un rectangle té una àrea de $A(x)=x^2+5x+6$ i un dels costats mesura $x+2$.</p>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="letter">a)</span> <span class="stmt">Troba l'altre costat i el perímetre del rectangle.</span></summary>
+<div class="apart-solution"><div class="ex-steps"><div class="math-block" style="overflow-x:auto"><table class="poly-div" style="border-collapse:collapse;margin:0 auto;font-size:1em;border:none;width:auto"><tr><td style="padding:0.2em 0.3em 0.2em 0;text-align:right;white-space:nowrap"></td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap">$x^{2}$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap">$+5x$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap">$+6$</td><td style="padding:0.2em 0.7em;text-align:left;white-space:nowrap;border-left:1.5px solid currentColor;border-bottom:1.5px solid currentColor">$x+2$</td></tr><tr><td style="padding:0.2em 0.3em 0.2em 0;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor">$+$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor">$-x^{2}$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor">$-2x$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor"></td><td style="padding:0.2em 0.7em;text-align:left;white-space:nowrap">$x+3$</td></tr><tr><td style="padding:0.2em 0.3em 0.2em 0;text-align:right;white-space:nowrap"></td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap"><span style="opacity:0.55">$\diagup$</span></td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap">$3x$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap">$+6$</td><td></td></tr><tr><td style="padding:0.2em 0.3em 0.2em 0;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor">$+$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor"></td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor">$-3x$</td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap;border-bottom:1.5px solid currentColor">$-6$</td><td></td></tr><tr><td style="padding:0.2em 0.3em 0.2em 0;text-align:right;white-space:nowrap"></td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap"></td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap"><span style="opacity:0.55">$\diagup$</span></td><td style="padding:0.2em 0.45em;text-align:right;white-space:nowrap">$0$</td><td></td></tr></table></div><div class="math-block" style="text-align:center;line-height:2.1">$\displaystyle \text{Quocient: } Q(x)=x+3 \qquad \text{Residu: } R(x)=0$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$x+3;\quad P=4x+10$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">b)</span> <span class="stmt">Quina àrea té si $x=\sqrt3$? Dona el resultat sense decimals.</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$9+5\sqrt3$</p></div></div>
+</details></div>
+</div>
+</div>
+<div class="apunt-section">
+<h2>26.</h2>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="stmt">D'una làmina quadrada de 12 cm de costat es retallen quatre quadrats de costat $x$ a les cantonades per fer una capsa sense tapa. Expressa el volum $V(x)$ de la capsa com un polinomi i calcula $V(2)$.</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$V(x)=x(12-2x)^2=4x^3-48x^2+144x;\quad V(2)=128$ cm³</p></div></div>
+</details></div>
+</div>
+</div>
+<div class="apunt-section">
+<h2>27.</h2>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="stmt">El polinomi $P(x)=x^3+ax^2+bx+c$ té per arrels $1$, $2$ i $-3$. Troba $a$, $b$ i $c$.</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$(x-1)(x-2)(x+3)=x^3-7x+6$: $a=0,\ b=-7,\ c=6$</p></div></div>
+</details></div>
+</div>
+</div>
+<h2 style="margin-top:2rem">7. Test d'autoavaluació</h2>
+<div class="apunt-section">
+<h2>28–33.</h2>
+<p style="font-size:0.95rem;color:var(--text-soft);margin:0.4rem 0 0.8rem">Encercla les respostes correctes (en pot haver més d'una) i posa una creu a les incorrectes.</p>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="letter">28)</span> <span class="stmt">Entre $-\sqrt2$ i $\sqrt2$:<br>a) Hi ha exactament tres nombres enters.<br>b) No hi ha cap nombre irracional.<br>c) Hi ha infinits nombres racionals.<br>d) Hi ha el nombre $\frac32$.</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">a), c)</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">29)</span> <span class="stmt">El nombre $\dfrac{\sqrt{18}}{\sqrt2}$:<br>a) És irracional.<br>b) És natural.<br>c) És racional.<br>d) És real.</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">b), c), d)</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">30)</span> <span class="stmt">Quines igualtats són certes? $(a,b>0)$<br>a) $\sqrt{a+b}=\sqrt a+\sqrt b$<br>b) $\sqrt a\cdot\sqrt b=\sqrt{ab}$<br>c) $\left(2^3\right)^2=2^9$<br>d) $8^{\frac23}=4$</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">b), d)</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">31)</span> <span class="stmt">Si $P(-3)=0$, llavors:<br>a) $(x-3)$ és un factor de $P(x)$.<br>b) $(x+3)$ és un factor de $P(x)$.<br>c) El residu de $P(x):(x+3)$ és $0$.<br>d) $P(3)=0$.</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">b), c)</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">32)</span> <span class="stmt">Si el residu de dividir $P(x)$ entre $(x-1)$ és $4$:<br>a) $P(1)=4$.<br>b) $P(4)=1$.<br>c) $x=1$ és una arrel de $P(x)$.<br>d) $P(x)=(x-1)\cdot Q(x)+4$.</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">a), d)</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">33)</span> <span class="stmt">El polinomi $x^3-8$:<br>a) Té $x=2$ com a arrel.<br>b) És divisible entre $(x+2)$.<br>c) Té tres arrels reals.<br>d) Les seves possibles arrels enteres són els divisors de 8.</span></summary>
+<div class="apart-solution"><div class="ex-steps"></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">a), d) &nbsp; $x^3-8=(x-2)(x^2+2x+4)$</p></div></div>
+</details></div>
+</div>
+</div>
+
+
+      <nav class="exam-nav" aria-label="Navegació dels apunts" style="margin-top:2.5rem">
+        <span class="disabled prev">&larr; Apartat anterior</span>
+        <a class="index" href="/ca/aula/eso-4/ejercicios/2627-u-polinomis/">Fitxes de la unitat</a>
+        <span class="disabled next">Apartat següent &rarr;</span>
+      </nav>
+
+    </article>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <span><strong>Àlex Reyes</strong> &middot; Matemàtiques, docència i doctorat</span>
+      <span>Barcelona &middot; &copy; 2026 Àlex Reyes &middot; <a href="/assets/NOTICES.txt" style="color:inherit">Llicències</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){document.querySelector("nav").classList.toggle("open");}
+function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('theme',n);}
+</script>
+<script src="/assets/js/examenes.js?v=202609121757"></script>
+<script defer src="/assets/js/search.js?v=202609121757"></script>
+</body>
+</html>
