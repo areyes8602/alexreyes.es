@@ -379,6 +379,11 @@ SUBJ_3ESO = {
                            "es":"Conjuntos numéricos, fracciones y su representación en la recta, y números decimales exactos y periódicos.",
                            "en":"Number sets, fractions and how to place them on the number line, and terminating and recurring decimals."},
                  "apunts":"/aula/eso-3/apuntes/2627-u-nombres-racionals/"},
+                {"num":"02","slug":"polinomis","title":"Polinomis",
+                 "desc_l":{"ca":"Monomis i polinomis, suma, resta, multiplicació i divisió, i productes notables.",
+                           "es":"Monomios y polinomios, suma, resta, multiplicación y división, y productos notables.",
+                           "en":"Monomials and polynomials, addition, subtraction, multiplication and division, and special products."},
+                 "apunts":"/aula/eso-3/apuntes/2627-u-polinomis/"},
     ],
     "archived_years": [],
 }
