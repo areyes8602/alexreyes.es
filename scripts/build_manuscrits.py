@@ -23,6 +23,8 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 DATOS = REPO / "data" / "manuscrits.json"
 PREFIJO = {"es": "", "ca": "ca/", "en": "en/"}
+# Idioma de la raíz de cada curso: en algunos (CCSS 1r BTL) la raíz está en catalán.
+IDIOMA_RAIZ = {"ccss-1btl": "ca"}
 
 TXT = {
     "es": {"seccion": "Apuntes manuscritos", "curso": "Curso 2026&ndash;27",
@@ -54,9 +56,8 @@ def sustituye_uno(s, viejo, nuevo):
     return s.replace(viejo, nuevo)
 
 
-def pagina(lang, curso, unidad, info):
+def pagina(lang, curso, unidad, info, p):
     t = TXT[lang]
-    p = PREFIJO[lang]
     base = (REPO / f"{p}aula/{curso}/apuntes/{unidad}/index.html").read_text(encoding="utf-8")
     titulo_u = info["titol"][lang]
     ruta_ap = f"/{p}aula/{curso}/apuntes/{unidad}/"
@@ -90,8 +91,14 @@ def pagina(lang, curso, unidad, info):
             f'<div class="exam-card-actions">{enlaces}</div></article>')
     lista = "\n".join(tarjetas) if tarjetas else f'<p style="color:var(--text-faint)">{t["vacio"]}</p>'
     cuerpo = (f'\n<div class="exam-list" style="grid-template-columns:1fr">\n{lista}\n</div>\n')
-    s = re.sub(r'(<article class="question-block"[^>]*>).*?(\n\s*</article>)',
-               lambda m: m.group(1) + "\n" + cuerpo + m.group(2), s, count=1, flags=re.S)
+    if '<article class="question-block"' in s:
+        s = re.sub(r'(<article class="question-block"[^>]*>).*?(\n\s*</article>)',
+                   lambda m: m.group(1) + "\n" + cuerpo + m.group(2), s, count=1, flags=re.S)
+    else:
+        # Índices sin artículo (CCSS): se cambia la lista de tarjetas entera.
+        s, n = re.subn(r'\n\s*<div class="exam-list".*?(?=\n\s*</div>\s*</main>)',
+                       lambda m: cuerpo.rstrip("\n"), s, count=1, flags=re.S)
+        assert n == 1, unidad
     s = re.sub(r'(<p style="color:var\(--text-soft\);margin:0\.4rem 0 0;font-size:0\.95rem">).*?(</p>)',
                lambda m: m.group(1) + t["intro"] + m.group(2), s, count=1, flags=re.S)
     return s
@@ -101,10 +108,11 @@ def main():
     datos = json.loads(DATOS.read_text(encoding="utf-8"))
     for clave, info in datos.items():
         curso, unidad = clave.split("/")
-        for lang in ("es", "ca", "en"):
-            destino = REPO / f"{PREFIJO[lang]}aula/{curso}/manuscrits/{unidad}/index.html"
+        for p in ("", "ca/", "en/"):
+            lang = {"ca/": "ca", "en/": "en"}.get(p, IDIOMA_RAIZ.get(curso, "es"))
+            destino = REPO / f"{p}aula/{curso}/manuscrits/{unidad}/index.html"
             destino.parent.mkdir(parents=True, exist_ok=True)
-            destino.write_text(pagina(lang, curso, unidad, info), encoding="utf-8")
+            destino.write_text(pagina(lang, curso, unidad, info, p), encoding="utf-8")
             print(f"  ✓ {destino.relative_to(REPO)}")
 
 

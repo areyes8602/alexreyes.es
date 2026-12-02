@@ -480,6 +480,18 @@ SUBJ_1BTL = {
                            "es":"Números reales, intervalos, valor absoluto, aproximación y errores.",
                            "en":"Real numbers, intervals, absolute value, approximation and errors."},
                  "apunts":"/aula/ccss-1btl/apuntes/2627-u-nombres-reals/"},
+                {"num":"03","slug":"equacions-sistemes-inequacions","title":"Equacions, sistemes i inequacions",
+                 "desc_l":{"ca":"Equacions, sistemes no lineals i inequacions.",
+                           "es":"Ecuaciones, sistemas no lineales e inecuaciones.",
+                           "en":"Equations, non-linear systems and inequalities."},
+                 "apunts":"/aula/ccss-1btl/apuntes/2627-u-equacions-sistemes-inequacions/",
+                 "manuscrits":"/aula/ccss-1btl/manuscrits/2627-u-equacions-sistemes-inequacions/"},
+                {"num":"04","slug":"funcions","title":"Funcions",
+                 "desc_l":{"ca":"Concepte de funció, domini i recorregut.",
+                           "es":"Concepto de función, dominio y recorrido.",
+                           "en":"The idea of a function, domain and range."},
+                 "apunts":"/aula/ccss-1btl/apuntes/2627-u-funcions/",
+                 "manuscrits":"/aula/ccss-1btl/manuscrits/2627-u-funcions/"},
     ],
     # Cursos anteriores. Se sirven en /docencia/<code>/<slug>/ y se listan en el
     # selector de curso de la página viva. Su temario ya no cambia.
