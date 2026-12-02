@@ -64,7 +64,7 @@ def render(pdf, n, destino, dpi, recorte_cabecera=False):
                 w, h = float(partes[0]), float(partes[2])
         if w and h:
             args += ["-x", "0", "-y", "0", "-W", str(int(w * dpi / 72)), "-H", str(int(h * 0.17 * dpi / 72))]
-    subprocess.run(args + [str(pdf), str(destino)], check=True)
+    subprocess.run(args + [str(pdf), str(destino)], check=True, stderr=subprocess.DEVNULL)
 
 
 def cargar_estado():

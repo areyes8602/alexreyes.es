@@ -431,7 +431,8 @@ SUBJ_4ESO = {
                            "es":"Operaciones, división y regla de Ruffini, teorema del resto, factorización y fracciones algebraicas.",
                            "en":"Operations, division and Ruffini's rule, the remainder theorem, factorisation and algebraic fractions."},
                  "apunts":"/aula/eso-4/apuntes/2627-u-polinomis/",
-                 "fitxes":"/aula/eso-4/ejercicios/2627-u-polinomis/"},
+                 "fitxes":"/aula/eso-4/ejercicios/2627-u-polinomis/",
+                 "manuscrits":"/aula/eso-4/manuscrits/2627-u-polinomis/"},
     ],
     "archived_years": [],
 }

@@ -143,6 +143,12 @@ for p in sorted(_REPO.glob("aula/*/apuntes/*/*.html")):
         continue
     single_paths.append('/' + str(p.relative_to(_REPO)))
 
+# Apuntes manuscritos (PDF de GoodNotes): índice por unidad
+for p in sorted(_REPO.glob("aula/*/manuscrits/*/index.html")):
+    if _is_retired(p):
+        continue
+    single_paths.append('/' + str(p.parent.relative_to(_REPO)) + '/')
+
 # Ejercicios: fichas temáticas, ejercicios de clase y colecciones de práctica.
 # (Antes /fitxes/ y /exercicis-classe/, unificados en /ejercicios/ por F3.)
 for p in sorted(_REPO.glob("aula/*/ejercicios/*/index.html")):
