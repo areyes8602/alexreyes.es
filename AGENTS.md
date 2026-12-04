@@ -138,6 +138,13 @@ Reglas:
   figura (signos en la recta, semirrectas…) siguen la metodología de Àlex y
   no cuentan como cajas.
 - Plantilla: `templates/apunte.template.html` tiene un ejemplo de cada caja.
+- **Listas y espaciado**: no se pone `style=` a párrafos ni listas para darles
+  margen; `apunts.css` ya da aire a `p`, `ul`, `ol` y `li` (el reset de
+  `style.css` lo quita todo). Una lista de apartados lleva la letra en
+  `<span class="letter">a)</span>` como primer hijo de cada `<li>`: así sale
+  sin viñeta y en columnas. Para subgrupos dentro de un ejercicio (p. ej. unos
+  deberes: «Amb arrels:», «Exponencials:»…), un `<p>` corto justo antes de su
+  `<ul>`, dentro de `.exercise`: sale como subtítulo pequeño.
 
 
 ## Workflow: añadir una ficha de ejercicios
