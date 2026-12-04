@@ -64,7 +64,7 @@
 </nav>
 
 <main id="main">
-  <div class="container" style="padding-top:3rem;padding-bottom:6rem">
+  <div class="container ample" style="padding-top:2.2rem;padding-bottom:5rem">
 
     <div class="breadcrumb"><a href="/">Inicio</a><span class="sep">/</span><a href="/docencia/">Docencia</a><span class="sep">/</span><a href="/docencia/ib-ai/">IB Mathematics AI</a><span class="sep">/</span><span class="current">Promoción 2025-2027</span></div>
 
@@ -96,41 +96,18 @@
       <span class="info-cta-arrow">→</span>
     </a>
 
-    <!-- ━━━ Eje 1: UNIDADES DIDÁCTICAS (pedagógicas, propias) ━━━ -->
-    <h2 style="font-size:1.1rem;margin:2.5rem 0 0.4rem">Unidades didácticas</h2>
-    <p style="color:var(--text-soft);font-size:0.92rem;margin-bottom:1rem">Las unidades en el orden en que se imparten en clase. Cada unidad agrupa apuntes, ejercicios y materiales de varios subtemas del syllabus IB.</p>
-
-    <div class="promo-tabs">
-      <button class="promo-tab active" onclick="showNivel('hl', this)">HL — Higher Level</button>
-      <button class="promo-tab" onclick="showNivel('sl', this)">SL — Standard Level</button>
-    </div>
-
-    <div id="nivel-hl" class="promo-panel active">
-      <div class="chapter-list" id="unidades-hl"></div>
-    </div>
-
-    <div id="nivel-sl" class="promo-panel">
-      <p style="color:var(--text-soft);font-size:0.92rem;margin-bottom:1rem">El SL comparte la mayoría de capítulos con el HL, con menor profundidad en algunos temas y sin los capítulos exclusivos de HL.</p>
-      <div class="chapter-list" id="unidades-sl"></div>
-    </div>
-
-    <!-- ━━━ Eje 2: SYLLABUS IB (referencia, colapsado) ━━━ -->
-    <details class="syllabus-section" style="margin-top:2.5rem">
-      <summary style="cursor:pointer;font-size:1.1rem;font-weight:600;padding:0.5rem 0;color:var(--text)">
-        📚 Buscar por syllabus IB
-      </summary>
-      <p style="color:var(--text-soft);font-size:0.92rem;margin:0.6rem 0 1rem">Índice del syllabus oficial: 5 bloques (T1-T5) con sus subtemas NM (común SL/HL) y TANS (solo HL). Útil para revisar de cara al examen — cada subtema lista las unidades didácticas y ejercicios que lo cubren.</p>
-      <div class="bloque-list" id="bloques-hl"></div>
-    </details>
-
-    <section style="margin-top:3rem">
-      <div style="display:flex;align-items:baseline;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.4rem">
-        <h2 style="font-size:1.2rem;margin:0">Exámenes</h2>
-        <span class="tag tag-gray" id="exams-count" style="font-size:0.7rem">cargando…</span>
+    <!-- L'arxiu, com als altres hubs: a l'esquerra les unitats (HL o SL), els
+         exàmens i el syllabus; a la dreta, el que s'ha triat. -->
+    <div class="arx" id="arx">
+      <div class="arx-l" role="navigation" aria-label="Unidades didácticas">
+        <div class="arx-niv" role="tablist">
+          <button type="button" data-niv="hl" role="tab">HL</button>
+          <button type="button" data-niv="sl" role="tab">SL</button>
+        </div>
+        <div id="arx-l"></div>
       </div>
-      <p style="color:var(--text-soft);font-size:0.92rem;margin-bottom:1rem">Listado cronológico de los exámenes oficiales realizados. Cada examen está etiquetado con los subtemas NM/TANS que cubre.</p>
-      <div id="exams-list" class="exam-list"></div>
-    </section>
+      <section class="arx-p" id="arx-p" aria-live="polite"></section>
+    </div>
 
   </div>
   <aside class="ibo-disclaimer">
@@ -150,13 +127,16 @@
 
 <script>
 const TEMAS = [{"code": "T1", "label": "Tema 1 — Número y álgebra", "subtemas": [{"code": "NM 1.1", "slug": "NM-1-1", "title": "Notación científica", "nivel": "NM"}, {"code": "NM 1.2", "slug": "NM-1-2", "title": "Progresiones y series aritméticas", "nivel": "NM"}, {"code": "NM 1.3", "slug": "NM-1-3", "title": "Progresiones y series geométricas", "nivel": "NM"}, {"code": "NM 1.4", "slug": "NM-1-4", "title": "Aplicaciones financieras (interés compuesto, anualidades)", "nivel": "NM"}, {"code": "NM 1.5", "slug": "NM-1-5", "title": "Potencias con exponente entero y forma exponencial", "nivel": "NM"}, {"code": "NM 1.6", "slug": "NM-1-6", "title": "Aproximación: cifras decimales, c.s., error porcentual", "nivel": "NM"}, {"code": "NM 1.7", "slug": "NM-1-7", "title": "Amortización y anualidades con tecnología", "nivel": "NM"}, {"code": "NM 1.8", "slug": "NM-1-8", "title": "Sistemas lineales (con tecnología)", "nivel": "NM"}, {"code": "TANS 1.9", "slug": "TANS-1-9", "title": "Logaritmos; propiedades", "nivel": "HL"}, {"code": "TANS 1.10", "slug": "TANS-1-10", "title": "Simplificación de expresiones con exponentes y radicales", "nivel": "HL"}, {"code": "TANS 1.11", "slug": "TANS-1-11", "title": "Suma infinita de progresión geométrica convergente", "nivel": "HL"}, {"code": "TANS 1.12", "slug": "TANS-1-12", "title": "Números complejos: i, forma cartesiana", "nivel": "HL"}, {"code": "TANS 1.13", "slug": "TANS-1-13", "title": "Forma polar y exponencial de complejos", "nivel": "HL"}, {"code": "TANS 1.14", "slug": "TANS-1-14", "title": "Matrices; suma, producto, inversa; sistemas en forma matricial", "nivel": "HL"}, {"code": "TANS 1.15", "slug": "TANS-1-15", "title": "Valores y vectores propios; potencias de matrices; cadenas de Markov", "nivel": "HL"}]}, {"code": "T2", "label": "Tema 2 — Funciones", "subtemas": [{"code": "NM 2.1", "slug": "NM-2-1", "title": "Diferentes formas de la ecuación de una recta", "nivel": "NM"}, {"code": "NM 2.2", "slug": "NM-2-2", "title": "Concepto de función: dominio, recorrido, gráfico", "nivel": "NM"}, {"code": "NM 2.3", "slug": "NM-2-3", "title": "Gráfico de una función; intersecciones; intervalos crec./dec.", "nivel": "NM"}, {"code": "NM 2.4", "slug": "NM-2-4", "title": "Modelos lineales, cuadráticos, exponenciales y otros", "nivel": "NM"}, {"code": "NM 2.5", "slug": "NM-2-5", "title": "Modelado: cuadrático, cúbico, exponencial, sinusoidal, logarítmico", "nivel": "NM"}, {"code": "NM 2.6", "slug": "NM-2-6", "title": "Habilidades de modelización", "nivel": "NM"}, {"code": "TANS 2.7", "slug": "TANS-2-7", "title": "Composición de funciones; función inversa", "nivel": "HL"}, {"code": "TANS 2.8", "slug": "TANS-2-8", "title": "Transformaciones de gráficos", "nivel": "HL"}, {"code": "TANS 2.9", "slug": "TANS-2-9", "title": "Modelos: logarítmicos, logísticos, función a trozos", "nivel": "HL"}, {"code": "TANS 2.10", "slug": "TANS-2-10", "title": "Habilidades de modelización avanzadas", "nivel": "HL"}]}, {"code": "T3", "label": "Tema 3 — Geometría y trigonometría", "subtemas": [{"code": "NM 3.1", "slug": "NM-3-1", "title": "Distancia y punto medio en 2D y 3D; volumen y superficie", "nivel": "NM"}, {"code": "NM 3.2", "slug": "NM-3-2", "title": "Trigonometría de triángulos rectángulos", "nivel": "NM"}, {"code": "NM 3.3", "slug": "NM-3-3", "title": "Aplicaciones de trigonometría; ley del seno, del coseno, área de un triángulo", "nivel": "NM"}, {"code": "NM 3.4", "slug": "NM-3-4", "title": "Longitud de arco y área de sector circular", "nivel": "NM"}, {"code": "NM 3.5", "slug": "NM-3-5", "title": "Mediatrices; ecuaciones de circunferencias y de mediatrices", "nivel": "NM"}, {"code": "NM 3.6", "slug": "NM-3-6", "title": "Diagramas de Voronoi", "nivel": "NM"}, {"code": "TANS 3.7", "slug": "TANS-3-7", "title": "El radián; conversión grados–radianes; arco y sector", "nivel": "HL"}, {"code": "TANS 3.8", "slug": "TANS-3-8", "title": "Funciones trigonométricas: senθ, cosθ; identidad senoidal y cosenoidal", "nivel": "HL"}, {"code": "TANS 3.9", "slug": "TANS-3-9", "title": "Transformaciones geométricas del plano con matrices; determinante y área", "nivel": "HL"}, {"code": "TANS 3.10", "slug": "TANS-3-10", "title": "Vectores: componentes y representación por columnas; módulo", "nivel": "HL"}, {"code": "TANS 3.11", "slug": "TANS-3-11", "title": "Ecuación vectorial de una recta en 2D y 3D", "nivel": "HL"}, {"code": "TANS 3.12", "slug": "TANS-3-12", "title": "Aplicación de vectores a cinemática (velocidad, aceleración)", "nivel": "HL"}, {"code": "TANS 3.13", "slug": "TANS-3-13", "title": "Producto escalar y vectorial; ángulos; áreas", "nivel": "HL"}, {"code": "TANS 3.14", "slug": "TANS-3-14", "title": "Teoría de grafos: vértices, aristas, grado, conexión", "nivel": "HL"}, {"code": "TANS 3.15", "slug": "TANS-3-15", "title": "Matriz de adyacencia; recorridos; potencias", "nivel": "HL"}, {"code": "TANS 3.16", "slug": "TANS-3-16", "title": "Algoritmos en grafos: MST (Kruskal/Prim), TSP (NN, vértice borrado), caminos más cortos", "nivel": "HL"}]}, {"code": "T4", "label": "Tema 4 — Estadística y probabilidad", "subtemas": [{"code": "NM 4.1", "slug": "NM-4-1", "title": "Conceptos: población, muestra, variable, fiabilidad", "nivel": "NM"}, {"code": "NM 4.2", "slug": "NM-4-2", "title": "Medidas de centralización y dispersión", "nivel": "NM"}, {"code": "NM 4.3", "slug": "NM-4-3", "title": "Métodos de muestreo", "nivel": "NM"}, {"code": "NM 4.4", "slug": "NM-4-4", "title": "Correlación lineal; regresión lineal", "nivel": "NM"}, {"code": "NM 4.5", "slug": "NM-4-5", "title": "Probabilidad: ensayo, suceso, espacio muestral", "nivel": "NM"}, {"code": "NM 4.6", "slug": "NM-4-6", "title": "Diagramas de Venn, árboles, tablas de contingencia", "nivel": "NM"}, {"code": "NM 4.7", "slug": "NM-4-7", "title": "Variable aleatoria discreta y esperanza", "nivel": "NM"}, {"code": "NM 4.8", "slug": "NM-4-8", "title": "Distribución binomial", "nivel": "NM"}, {"code": "NM 4.9", "slug": "NM-4-9", "title": "Distribución normal", "nivel": "NM"}, {"code": "NM 4.10", "slug": "NM-4-10", "title": "Coeficiente de Spearman", "nivel": "NM"}, {"code": "NM 4.11", "slug": "NM-4-11", "title": "Test χ² de bondad de ajuste y de independencia; test t", "nivel": "NM"}, {"code": "TANS 4.12", "slug": "TANS-4-12", "title": "Diseño experimental y métodos de obtención de datos", "nivel": "HL"}, {"code": "TANS 4.13", "slug": "TANS-4-13", "title": "Regresión no lineal; r²; coeficiente de determinación", "nivel": "HL"}, {"code": "TANS 4.14", "slug": "TANS-4-14", "title": "Transformación lineal de variables aleatorias", "nivel": "HL"}, {"code": "TANS 4.15", "slug": "TANS-4-15", "title": "Combinación lineal de variables; teorema central del límite", "nivel": "HL"}, {"code": "TANS 4.16", "slug": "TANS-4-16", "title": "Intervalos de confianza para la media", "nivel": "HL"}, {"code": "TANS 4.17", "slug": "TANS-4-17", "title": "Distribución de Poisson; suma; aproximación a la normal", "nivel": "HL"}, {"code": "TANS 4.18", "slug": "TANS-4-18", "title": "Test de hipótesis: regiones críticas, valores críticos, errores tipo I/II", "nivel": "HL"}, {"code": "TANS 4.19", "slug": "TANS-4-19", "title": "Test t de dos muestras (independientes y pareadas)", "nivel": "HL"}]}, {"code": "T5", "label": "Tema 5 — Análisis (cálculo)", "subtemas": [{"code": "NM 5.1", "slug": "NM-5-1", "title": "Introducción al concepto de límite", "nivel": "NM"}, {"code": "NM 5.2", "slug": "NM-5-2", "title": "Funciones crecientes/decrecientes; interpretación gráfica de derivadas", "nivel": "NM"}, {"code": "NM 5.3", "slug": "NM-5-3", "title": "Derivada de f(x)=axⁿ; suma de potencias", "nivel": "NM"}, {"code": "NM 5.4", "slug": "NM-5-4", "title": "Recta tangente y normal", "nivel": "NM"}, {"code": "NM 5.5", "slug": "NM-5-5", "title": "Introducción a la integración como primitiva; integrales definidas", "nivel": "NM"}, {"code": "NM 5.6", "slug": "NM-5-6", "title": "Pendiente máxima/mínima; máximos y mínimos locales", "nivel": "NM"}, {"code": "NM 5.7", "slug": "NM-5-7", "title": "Optimización en contextos aplicados", "nivel": "NM"}, {"code": "TANS 5.8", "slug": "TANS-5-8", "title": "Derivada de funciones estándar (regla del producto, cociente, cadena)", "nivel": "HL"}, {"code": "TANS 5.9", "slug": "TANS-5-9", "title": "Segunda derivada; concavidad; puntos de inflexión", "nivel": "HL"}, {"code": "TANS 5.10", "slug": "TANS-5-10", "title": "Cinemática: velocidad y aceleración a partir del desplazamiento", "nivel": "HL"}, {"code": "TANS 5.11", "slug": "TANS-5-11", "title": "Integral indefinida (incl. funciones trigonométricas, exp, log)", "nivel": "HL"}, {"code": "TANS 5.12", "slug": "TANS-5-12", "title": "Integración por sustitución y por partes", "nivel": "HL"}, {"code": "TANS 5.13", "slug": "TANS-5-13", "title": "Integral definida; área bajo curva y entre curvas", "nivel": "HL"}, {"code": "TANS 5.14", "slug": "TANS-5-14", "title": "Volúmenes de revolución", "nivel": "HL"}, {"code": "TANS 5.15", "slug": "TANS-5-15", "title": "Métodos numéricos: trapecio, Simpson", "nivel": "HL"}, {"code": "TANS 5.16", "slug": "TANS-5-16", "title": "EDOs de 1er orden: separación de variables, método de Euler", "nivel": "HL"}, {"code": "TANS 5.17", "slug": "TANS-5-17", "title": "Sistemas de EDOs acopladas y EDO de 2º orden lineal", "nivel": "HL"}]}];
-const UNIDADES_HL = [{"id": "u01-geometria-aplicada", "title": "Geometría aplicada: triángulos, sectores y sólidos", "intro": "Punto de partida: precisión, estimación de error, trigonometría de triángulos rectos y oblicuos, longitud de arco y área de sector, volúmenes y superficies en 3D.", "tags_iba": ["NM 1.1", "NM 1.6", "NM 3.1", "NM 3.2", "NM 3.3", "NM 3.4"], "orden": 1, "trimestre": "T1", "tier": "free"}, {"id": "u02-estadistica-descriptiva", "title": "Representar y describir datos: estadística descriptiva", "intro": "Recogida y organización de datos, métodos de muestreo, medidas de centralización y dispersión, gráficos. Datos bivariados: correlación lineal.", "tags_iba": ["NM 4.1", "NM 4.2", "NM 4.3", "NM 4.4", "TANS 4.12"], "orden": 2, "trimestre": "T1", "tier": "free"}, {"id": "u03-geometria-coordenada-voronoi-vectores", "title": "Geometría coordenada: Voronoi, vectores y rectas", "intro": "Geometría coordenada en 2D y 3D, la ecuación de la recta, mediatrices y diagramas de Voronoi. Vectores de desplazamiento, producto escalar y vectorial, ecuación vectorial de la recta.", "tags_iba": ["NM 2.1", "NM 3.5", "NM 3.6", "TANS 3.10", "TANS 3.11", "TANS 3.13"], "orden": 3, "trimestre": "T1", "tier": "free"}, {"id": "u04-funciones-lineales-regresion", "title": "Ritmos de cambio constantes: funciones lineales y regresión", "intro": "Concepto de función, dominio y recorrido. Modelos lineales y función inversa. Progresiones y series aritméticas. Regresión lineal.", "tags_iba": ["NM 1.2", "NM 2.1", "NM 2.2", "NM 2.3", "NM 4.4", "TANS 2.7"], "orden": 4, "trimestre": "T2", "tier": "free"}, {"id": "u05-probabilidad", "title": "Probabilidad: eventos, condicionada y árboles", "intro": "Espacio muestral, eventos compuestos, probabilidad condicionada. Diagramas de Venn, árboles y tablas de contingencia. Bayes intuitivo.", "tags_iba": ["NM 4.5", "NM 4.6"], "orden": 5, "trimestre": "T2", "tier": "free"}, {"id": "u06-funciones-potencia-polinomicas", "title": "Funciones potencia y polinómicas", "intro": "Modelos cuadráticos y problemas con cuadráticas. Funciones cúbicas y sus modelos. Funciones potencia, variación directa e inversa. Transformaciones de gráficos y regresión no lineal.", "tags_iba": ["NM 2.4", "NM 2.5", "NM 2.6", "TANS 2.8", "TANS 4.13"], "orden": 6, "trimestre": "T2", "tier": "free"}, {"id": "u07-exponencial-logaritmico", "title": "Funciones exponenciales y logarítmicas", "intro": "Progresiones y series geométricas y sus aplicaciones financieras. Funciones y modelos exponenciales. Leyes de exponentes y de logaritmos. Modelos logísticos.", "tags_iba": ["NM 1.3", "NM 1.4", "NM 1.5", "NM 1.7", "TANS 1.9", "TANS 1.10", "TANS 1.11", "TANS 2.9", "TANS 2.10"], "orden": 7, "trimestre": "T3", "tier": "free"}, {"id": "u08-ondas-fasores-complejos", "title": "Ondas y fasores: trigonometría y números complejos", "intro": "Funciones trigonométricas como modelos periódicos. Aplicaciones: fasores, oscilaciones. Números complejos en forma cartesiana, polar y exponencial.", "tags_iba": ["TANS 1.12", "TANS 1.13", "TANS 3.7", "TANS 3.8", "NM 2.5"], "orden": 8, "trimestre": "T4", "tier": "free"}, {"id": "u09-matrices", "title": "Modelizar con matrices: guardar y analizar datos", "intro": "Matrices y operaciones. Producto de matrices y sus propiedades. Sistemas de ecuaciones con matrices. Transformaciones del plano. Estados estacionarios, valores y vectores propios.", "tags_iba": ["NM 1.8", "TANS 1.14", "TANS 1.15", "TANS 3.9"], "orden": 9, "trimestre": "T4", "tier": "free"}, {"id": "u10-calculo-diferencial", "title": "Cálculo diferencial: analizar ritmos de cambio", "intro": "Concepto de límite y derivada. Derivada de funciones estándar. Reglas del producto, cociente y cadena. Recta tangente y normal. Segunda derivada, concavidad y puntos de inflexión. Optimización en contextos aplicados.", "tags_iba": ["NM 5.1", "NM 5.2", "NM 5.3", "NM 5.4", "NM 5.6", "NM 5.7", "TANS 5.8", "TANS 5.9"], "orden": 10, "trimestre": "T4", "tier": "free"}, {"id": "u11-integracion-edos", "title": "Integración y ecuaciones diferenciales", "intro": "Áreas aproximadas de regiones irregulares. Integral indefinida y técnicas de integración. Aplicaciones de la integral. Ecuaciones diferenciales y campos de pendientes.", "tags_iba": ["NM 5.5", "TANS 5.11", "TANS 5.12", "TANS 5.13", "TANS 5.14", "TANS 5.15", "TANS 5.16"], "orden": 11, "trimestre": "T4", "tier": "free"}, {"id": "u12-movimiento-2d-3d", "title": "Movimiento y cambio en dos y tres dimensiones", "intro": "Magnitudes vectoriales. Movimiento con velocidad variable. Ecuaciones diferenciales acopladas: soluciones exactas y aproximadas.", "tags_iba": ["TANS 3.12", "TANS 5.10", "TANS 5.17"], "orden": 12, "trimestre": "T5", "tier": "free"}, {"id": "u13-variables-aleatorias", "title": "Variables aleatorias y distribuciones de probabilidad", "intro": "Variables aleatorias discretas y esperanza. Distribuciones binomial, de Poisson y normal. Media y varianza de variables transformadas o combinadas.", "tags_iba": ["NM 4.7", "NM 4.8", "NM 4.9", "TANS 4.14", "TANS 4.15", "TANS 4.17"], "orden": 13, "trimestre": "T5", "tier": "free"}, {"id": "u14-tests-estadisticos", "title": "Tests estadísticos: Spearman, hipótesis y χ²", "intro": "Coeficiente de correlación de Spearman. Contrastes de hipótesis para la binomial, la media de Poisson, el coeficiente de correlación y la media de una normal. Test χ² de independencia y de bondad de ajuste.", "tags_iba": ["NM 4.10", "NM 4.11", "TANS 4.16", "TANS 4.18", "TANS 4.19"], "orden": 14, "trimestre": "T5", "tier": "free"}, {"id": "u15-redes-grafos", "title": "Redes y caminos: teoría de grafos aplicada", "intro": "Construcción de grafos, vértices, aristas, grado, conexión. Matriz de adyacencia y recorridos. Algoritmos: árbol de expansión mínima (Kruskal/Prim), problema del viajante (TSP) y caminos más cortos.", "tags_iba": ["TANS 3.14", "TANS 3.15", "TANS 3.16"], "orden": 15, "trimestre": "T5", "tier": "free"}];
-const UNIDADES_SL = [{"id": "us01-medicion-trigonometria-rectos", "title": "Medición y trigonometría de triángulos rectángulos", "intro": "Notación científica, cifras significativas y aproximación. Trigonometría de triángulos rectángulos: razones, ángulos de elevación y depresión.", "tags_iba": ["NM 1.1", "NM 1.6", "NM 3.2"], "orden": 1, "trimestre": "T1-SL", "tier": "free"}, {"id": "us02-trigonometria-no-recta-3d", "title": "Trigonometría no rectángula y geometría 3D", "intro": "Distancia y punto medio en 2D y 3D. Volúmenes y superficies. Ley del seno, del coseno y área de un triángulo. Longitud de arco y área de sector.", "tags_iba": ["NM 3.1", "NM 3.3", "NM 3.4"], "orden": 2, "trimestre": "T1-SL", "tier": "free"}, {"id": "us03-estadistica-univariante", "title": "Estadística descriptiva univariante", "intro": "Conceptos de población y muestra. Métodos de muestreo. Medidas de centralización (media, mediana, moda) y dispersión (rango, desviación típica, cuartiles).", "tags_iba": ["NM 4.1", "NM 4.2", "NM 4.3"], "orden": 3, "trimestre": "T1-SL", "tier": "free"}, {"id": "us04-geometria-coordenada-voronoi", "title": "Geometría coordenada y diagramas de Voronoi", "intro": "Mediatrices, ecuaciones de circunferencias. Diagramas de Voronoi y aplicaciones a problemas de proximidad y distribución óptima.", "tags_iba": ["NM 3.5", "NM 3.6"], "orden": 4, "trimestre": "T1-SL", "tier": "free"}, {"id": "us05-funciones-lineales-sistemas", "title": "Funciones lineales y sistemas con tecnología", "intro": "Concepto de función, dominio y recorrido. Diferentes formas de la ecuación de una recta. Modelos lineales y otros modelos básicos. Sistemas de ecuaciones lineales con calculadora gráfica.", "tags_iba": ["NM 2.1", "NM 2.2", "NM 2.3", "NM 2.4", "NM 1.8"], "orden": 5, "trimestre": "T2-SL", "tier": "free"}, {"id": "us06-correlacion-regresion", "title": "Correlación y regresión lineal", "intro": "Datos bivariados. Coeficiente de correlación de Pearson. Recta de regresión y predicción. Interpretación crítica del modelo.", "tags_iba": ["NM 4.4"], "orden": 6, "trimestre": "T2-SL", "tier": "free"}, {"id": "us07-sucesiones-finanzas", "title": "Sucesiones, series y aplicaciones financieras", "intro": "Progresiones aritméticas y geométricas. Suma de una progresión finita. Aplicaciones financieras: interés compuesto, anualidades y amortización con tecnología.", "tags_iba": ["NM 1.2", "NM 1.3", "NM 1.4", "NM 1.7"], "orden": 7, "trimestre": "T2-SL", "tier": "free"}, {"id": "us08-modelos-polinomicos", "title": "Modelos polinómicos: cuadrático, cúbico y potencia", "intro": "Modelos cuadráticos, cúbicos, de potencia y otros polinómicos. Habilidades de modelización: elección del modelo, parámetros, ajuste e interpretación.", "tags_iba": ["NM 2.5", "NM 2.6"], "orden": 8, "trimestre": "T3-SL", "tier": "free"}, {"id": "us09-modelos-exp-log-sin", "title": "Modelos exponencial, logarítmico y sinusoidal", "intro": "Potencias con exponente entero y forma exponencial. Modelos exponenciales, logarítmicos y sinusoidales (revisita las habilidades de modelización del bloque anterior con foques nuevos).", "tags_iba": ["NM 1.5", "NM 2.5", "NM 2.6"], "orden": 9, "trimestre": "T3-SL", "tier": "free"}, {"id": "us10-analisis-derivadas-integral", "title": "Análisis: derivadas e introducción a la integral", "intro": "Concepto de límite y derivada. Derivada de funciones potencia y suma de potencias. Recta tangente y normal. Máximos, mínimos y optimización. Antiderivada y cálculo elemental de áreas con integral definida.", "tags_iba": ["NM 5.1", "NM 5.2", "NM 5.3", "NM 5.4", "NM 5.5", "NM 5.6", "NM 5.7"], "orden": 10, "trimestre": "T3-SL", "tier": "free"}, {"id": "us11-probabilidad-binomial-normal", "title": "Probabilidad, binomial y normal", "intro": "Espacio muestral, eventos compuestos y probabilidad condicionada. Diagramas de Venn, árboles y tablas de contingencia. Variables aleatorias discretas. Distribución binomial y distribución normal estándar.", "tags_iba": ["NM 4.5", "NM 4.6", "NM 4.7", "NM 4.8", "NM 4.9"], "orden": 11, "trimestre": "T4-SL", "tier": "free"}, {"id": "us12-tests-spearman-chi2", "title": "Correlación de Spearman y tests χ²", "intro": "Coeficiente de correlación de rangos de Spearman. Test χ² de bondad de ajuste y de independencia. Test t para la media de una muestra. Interpretación de resultados.", "tags_iba": ["NM 4.10", "NM 4.11"], "orden": 12, "trimestre": "T4-SL", "tier": "free"}];
+const UNIDADES_HL = [{"id": "u01-geometria-aplicada", "title": "Geometría aplicada: triángulos, sectores y sólidos", "intro": "Punto de partida: precisión, estimación de error, trigonometría de triángulos rectos y oblicuos, longitud de arco y área de sector, volúmenes y superficies en 3D.", "tags_iba": ["NM 1.1", "NM 1.6", "NM 3.1", "NM 3.2", "NM 3.3", "NM 3.4"], "orden": 1, "trimestre": "T1", "tier": "free", "apuntes_orden": []}, {"id": "u02-estadistica-descriptiva", "title": "Representar y describir datos: estadística descriptiva", "intro": "Recogida y organización de datos, métodos de muestreo, medidas de centralización y dispersión, gráficos. Datos bivariados: correlación lineal.", "tags_iba": ["NM 4.1", "NM 4.2", "NM 4.3", "NM 4.4", "TANS 4.12"], "orden": 2, "trimestre": "T1", "tier": "free", "apuntes_orden": []}, {"id": "u03-geometria-coordenada-voronoi-vectores", "title": "Geometría coordenada: Voronoi, vectores y rectas", "intro": "Geometría coordenada en 2D y 3D, la ecuación de la recta, mediatrices y diagramas de Voronoi. Vectores de desplazamiento, producto escalar y vectorial, ecuación vectorial de la recta.", "tags_iba": ["NM 2.1", "NM 3.5", "NM 3.6", "TANS 3.10", "TANS 3.11", "TANS 3.13"], "orden": 3, "trimestre": "T1", "tier": "free", "apuntes_orden": []}, {"id": "u04-funciones-lineales-regresion", "title": "Ritmos de cambio constantes: funciones lineales y regresión", "intro": "Concepto de función, dominio y recorrido. Modelos lineales y función inversa. Progresiones y series aritméticas. Regresión lineal.", "tags_iba": ["NM 1.2", "NM 2.1", "NM 2.2", "NM 2.3", "NM 4.4", "TANS 2.7"], "orden": 4, "trimestre": "T2", "tier": "free", "apuntes_orden": []}, {"id": "u05-probabilidad", "title": "Probabilidad: eventos, condicionada y árboles", "intro": "Espacio muestral, eventos compuestos, probabilidad condicionada. Diagramas de Venn, árboles y tablas de contingencia. Bayes intuitivo.", "tags_iba": ["NM 4.5", "NM 4.6"], "orden": 5, "trimestre": "T2", "tier": "free", "apuntes_orden": []}, {"id": "u06-funciones-potencia-polinomicas", "title": "Funciones potencia y polinómicas", "intro": "Modelos cuadráticos y problemas con cuadráticas. Funciones cúbicas y sus modelos. Funciones potencia, variación directa e inversa. Transformaciones de gráficos y regresión no lineal.", "tags_iba": ["NM 2.4", "NM 2.5", "NM 2.6", "TANS 2.8", "TANS 4.13"], "orden": 6, "trimestre": "T2", "tier": "free", "apuntes_orden": []}, {"id": "u07-exponencial-logaritmico", "title": "Funciones exponenciales y logarítmicas", "intro": "Progresiones y series geométricas y sus aplicaciones financieras. Funciones y modelos exponenciales. Leyes de exponentes y de logaritmos. Modelos logísticos.", "tags_iba": ["NM 1.3", "NM 1.4", "NM 1.5", "NM 1.7", "TANS 1.9", "TANS 1.10", "TANS 1.11", "TANS 2.9", "TANS 2.10"], "orden": 7, "trimestre": "T3", "tier": "free", "apuntes_orden": []}, {"id": "u08-ondas-fasores-complejos", "title": "Ondas y fasores: trigonometría y números complejos", "intro": "Funciones trigonométricas como modelos periódicos. Aplicaciones: fasores, oscilaciones. Números complejos en forma cartesiana, polar y exponencial.", "tags_iba": ["TANS 1.12", "TANS 1.13", "TANS 3.7", "TANS 3.8", "NM 2.5"], "orden": 8, "trimestre": "T4", "tier": "free", "apuntes_orden": ["TANS-3-7", "TANS-3-7-arco-sector", "TANS-3-7-problemas", "TANS-3-9", "TANS-3-9-deberes-14-sep", "TANS-1-12", "TANS-1-12-forma-binomica", "TANS-1-12-argand", "TANS-1-13", "TANS-1-13-operaciones", "TANS-1-13-espiral", "TANS-3-9-suma-sinusoides"]}, {"id": "u09-matrices", "title": "Modelizar con matrices: guardar y analizar datos", "intro": "Matrices y operaciones. Producto de matrices y sus propiedades. Sistemas de ecuaciones con matrices. Transformaciones del plano. Estados estacionarios, valores y vectores propios.", "tags_iba": ["NM 1.8", "TANS 1.14", "TANS 1.15", "TANS 3.9"], "orden": 9, "trimestre": "T4", "tier": "free", "apuntes_orden": ["TANS-1-14", "TANS-1-14-tipos", "TANS-1-14-operaciones", "TANS-1-14-potencias", "TANS-1-14-potencias-fibonacci", "TANS-1-14-deberes-23-sep", "TANS-1-14-determinante-inversa", "TANS-1-14-sistemas", "TANS-1-14-deberes-30-sep", "TANS-1-14-transformaciones", "TANS-1-14-ejercicios-transformaciones"]}, {"id": "u15-redes-grafos", "title": "Redes y caminos: teoría de grafos aplicada", "intro": "Construcción de grafos, vértices, aristas, grado, conexión. Matriz de adyacencia y recorridos. Algoritmos: árbol de expansión mínima (Kruskal/Prim), problema del viajante (TSP) y caminos más cortos.", "tags_iba": ["TANS 3.14", "TANS 3.15", "TANS 3.16"], "orden": 10, "trimestre": "T4", "tier": "free", "apuntes_orden": []}, {"id": "u13-variables-aleatorias", "title": "Variables aleatorias y distribuciones de probabilidad", "intro": "Variables aleatorias discretas y esperanza. Distribuciones binomial, de Poisson y normal. Media y varianza de variables transformadas o combinadas.", "tags_iba": ["NM 4.7", "NM 4.8", "NM 4.9", "TANS 4.14", "TANS 4.15", "TANS 4.17"], "orden": 11, "trimestre": "T4", "tier": "free", "apuntes_orden": ["u13-apuntes-manuscritos", "TANS-4-15-combinaciones-3-dic", "TANS-4-15-medias-muestrales-4-dic"]}, {"id": "u10-calculo-diferencial", "title": "Cálculo diferencial: analizar ritmos de cambio", "intro": "Concepto de límite y derivada. Derivada de funciones estándar. Reglas del producto, cociente y cadena. Recta tangente y normal. Segunda derivada, concavidad y puntos de inflexión. Optimización en contextos aplicados.", "tags_iba": ["NM 5.1", "NM 5.2", "NM 5.3", "NM 5.4", "NM 5.6", "NM 5.7", "TANS 5.8", "TANS 5.9"], "orden": 12, "trimestre": "T5", "tier": "free", "apuntes_orden": []}, {"id": "u11-integracion-edos", "title": "Integración y ecuaciones diferenciales", "intro": "Áreas aproximadas de regiones irregulares. Integral indefinida y técnicas de integración. Aplicaciones de la integral. Ecuaciones diferenciales y campos de pendientes.", "tags_iba": ["NM 5.5", "TANS 5.11", "TANS 5.12", "TANS 5.13", "TANS 5.14", "TANS 5.15", "TANS 5.16"], "orden": 13, "trimestre": "T5", "tier": "free", "apuntes_orden": []}, {"id": "u12-movimiento-2d-3d", "title": "Movimiento y cambio en dos y tres dimensiones", "intro": "Magnitudes vectoriales. Movimiento con velocidad variable. Ecuaciones diferenciales acopladas: soluciones exactas y aproximadas.", "tags_iba": ["TANS 3.12", "TANS 5.10", "TANS 5.17"], "orden": 14, "trimestre": "T5", "tier": "free", "apuntes_orden": []}, {"id": "u14-tests-estadisticos", "title": "Tests estadísticos: Spearman, hipótesis y χ²", "intro": "Coeficiente de correlación de Spearman. Contrastes de hipótesis para la binomial, la media de Poisson, el coeficiente de correlación y la media de una normal. Test χ² de independencia y de bondad de ajuste.", "tags_iba": ["NM 4.10", "NM 4.11", "TANS 4.16", "TANS 4.18", "TANS 4.19"], "orden": 15, "trimestre": "T5", "tier": "free", "apuntes_orden": []}];
+const UNIDADES_SL = [{"id": "us01-medicion-trigonometria-rectos", "title": "Medición y trigonometría de triángulos rectángulos", "intro": "Notación científica, cifras significativas y aproximación. Trigonometría de triángulos rectángulos: razones, ángulos de elevación y depresión.", "tags_iba": ["NM 1.1", "NM 1.6", "NM 3.2"], "orden": 1, "trimestre": "T1-SL", "tier": "free", "apuntes_orden": []}, {"id": "us02-trigonometria-no-recta-3d", "title": "Trigonometría no rectángula y geometría 3D", "intro": "Distancia y punto medio en 2D y 3D. Volúmenes y superficies. Ley del seno, del coseno y área de un triángulo. Longitud de arco y área de sector.", "tags_iba": ["NM 3.1", "NM 3.3", "NM 3.4"], "orden": 2, "trimestre": "T1-SL", "tier": "free", "apuntes_orden": []}, {"id": "us03-estadistica-univariante", "title": "Estadística descriptiva univariante", "intro": "Conceptos de población y muestra. Métodos de muestreo. Medidas de centralización (media, mediana, moda) y dispersión (rango, desviación típica, cuartiles).", "tags_iba": ["NM 4.1", "NM 4.2", "NM 4.3"], "orden": 3, "trimestre": "T1-SL", "tier": "free", "apuntes_orden": []}, {"id": "us04-geometria-coordenada-voronoi", "title": "Geometría coordenada y diagramas de Voronoi", "intro": "Mediatrices, ecuaciones de circunferencias. Diagramas de Voronoi y aplicaciones a problemas de proximidad y distribución óptima.", "tags_iba": ["NM 3.5", "NM 3.6"], "orden": 4, "trimestre": "T1-SL", "tier": "free", "apuntes_orden": []}, {"id": "us05-funciones-lineales-sistemas", "title": "Funciones lineales y sistemas con tecnología", "intro": "Concepto de función, dominio y recorrido. Diferentes formas de la ecuación de una recta. Modelos lineales y otros modelos básicos. Sistemas de ecuaciones lineales con calculadora gráfica.", "tags_iba": ["NM 2.1", "NM 2.2", "NM 2.3", "NM 2.4", "NM 1.8"], "orden": 5, "trimestre": "T2-SL", "tier": "free", "apuntes_orden": []}, {"id": "us06-correlacion-regresion", "title": "Correlación y regresión lineal", "intro": "Datos bivariados. Coeficiente de correlación de Pearson. Recta de regresión y predicción. Interpretación crítica del modelo.", "tags_iba": ["NM 4.4"], "orden": 6, "trimestre": "T2-SL", "tier": "free", "apuntes_orden": []}, {"id": "us07-sucesiones-finanzas", "title": "Sucesiones, series y aplicaciones financieras", "intro": "Progresiones aritméticas y geométricas. Suma de una progresión finita. Aplicaciones financieras: interés compuesto, anualidades y amortización con tecnología.", "tags_iba": ["NM 1.2", "NM 1.3", "NM 1.4", "NM 1.7"], "orden": 7, "trimestre": "T2-SL", "tier": "free", "apuntes_orden": []}, {"id": "us08-modelos-polinomicos", "title": "Modelos polinómicos: cuadrático, cúbico y potencia", "intro": "Modelos cuadráticos, cúbicos, de potencia y otros polinómicos. Habilidades de modelización: elección del modelo, parámetros, ajuste e interpretación.", "tags_iba": ["NM 2.5", "NM 2.6"], "orden": 8, "trimestre": "T3-SL", "tier": "free", "apuntes_orden": []}, {"id": "us09-modelos-exp-log-sin", "title": "Modelos exponencial, logarítmico y sinusoidal", "intro": "Potencias con exponente entero y forma exponencial. Modelos exponenciales, logarítmicos y sinusoidales (revisita las habilidades de modelización del bloque anterior con foques nuevos).", "tags_iba": ["NM 1.5", "NM 2.5", "NM 2.6"], "orden": 9, "trimestre": "T3-SL", "tier": "free", "apuntes_orden": []}, {"id": "us10-analisis-derivadas-integral", "title": "Análisis: derivadas e introducción a la integral", "intro": "Concepto de límite y derivada. Derivada de funciones potencia y suma de potencias. Recta tangente y normal. Máximos, mínimos y optimización. Antiderivada y cálculo elemental de áreas con integral definida.", "tags_iba": ["NM 5.1", "NM 5.2", "NM 5.3", "NM 5.4", "NM 5.5", "NM 5.6", "NM 5.7"], "orden": 10, "trimestre": "T3-SL", "tier": "free", "apuntes_orden": []}, {"id": "us11-probabilidad-binomial-normal", "title": "Probabilidad, binomial y normal", "intro": "Espacio muestral, eventos compuestos y probabilidad condicionada. Diagramas de Venn, árboles y tablas de contingencia. Variables aleatorias discretas. Distribución binomial y distribución normal estándar.", "tags_iba": ["NM 4.5", "NM 4.6", "NM 4.7", "NM 4.8", "NM 4.9"], "orden": 11, "trimestre": "T4-SL", "tier": "free", "apuntes_orden": []}, {"id": "us12-tests-spearman-chi2", "title": "Correlación de Spearman y tests χ²", "intro": "Coeficiente de correlación de rangos de Spearman. Test χ² de bondad de ajuste y de independencia. Test t para la media de una muestra. Interpretación de resultados.", "tags_iba": ["NM 4.10", "NM 4.11"], "orden": 12, "trimestre": "T4-SL", "tier": "free", "apuntes_orden": []}];
 const TRIMESTRES = {"T1": "T1 · IB1 (sept–dic)", "T2": "T2 · IB1 (ene–mar)", "T3": "T3 · IB1 (abr–jun)", "T4": "T4 · IB2 (sept–dic)", "T5": "T5 · IB2 (ene–may)", "T1-SL": "T1 · IB1 (sept–dic)", "T2-SL": "T2 · IB1 (ene–mar)", "T3-SL": "T3 · IB1-IB2 (abr–dic, bloque largo)", "T4-SL": "T4 · IB2 (ene–may)"};
-const UNIDAD_ACTUAL = "u09-matrices";
+// Una promoció ja examinada no té unitat «d'ara».
+const UNIDAD_ACTUAL = "u13-variables-aleatorias";
 const PROMO = "2025-2027";
+const LP = "";
+const LANG = "es";
 const MONTHS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
-const LABELS_JS = {"exam_questions": "preguntas", "exam_question": "pregunta", "exam_points": "puntos", "exam_btn_pdf": "PDF", "exam_btn_html": "Ver enunciados y correcciones", "globals_empty": "No hay exámenes globales publicados todavía.", "globals_load_error": "No se ha podido cargar el listado de exámenes.", "examens_count_one": "examen", "examens_count_many": "exámenes", "subtema_empty": "Aún no hay material publicado para este subtema", "subtema_with_content": "Material disponible", "section_card_apunts": "Apuntes", "section_card_fitxes": "Lista de ejercicios", "section_card_solucions": "Soluciones", "section_card_extra": "Recursos extra", "section_card_examen": "Examen y corrección", "unidad_empty": "Sin contenido publicado todavía", "unidad_covers": "Cubre", "meta_concepto": "apartado", "meta_conceptos": "apartados", "meta_ejercicio": "ejercicio", "meta_ejercicios": "ejercicios"};
+const LABELS_JS = {"exam_questions": "preguntas", "exam_question": "pregunta", "exam_points": "puntos", "exam_btn_pdf": "PDF", "exam_btn_html": "Ver enunciados y correcciones", "globals_empty": "No hay exámenes globales publicados todavía.", "globals_load_error": "No se ha podido cargar el listado de exámenes.", "section_card_apunts": "Apuntes", "section_card_fitxes": "Lista de ejercicios", "section_card_examen": "Examen y corrección", "unidad_empty": "Sin contenido publicado todavía", "unidad_covers": "Cubre", "meta_ejercicio": "ejercicio", "meta_ejercicios": "ejercicios", "arx_g_eval": "Evaluación", "arx_back": "‹ Todas las unidades", "arx_apunts_h": "Apuntes de la unidad", "arx_material_h": "Material", "arx_now": "ahora", "arx_no_apunts": "Todavía no hay apuntes publicados de esta unidad.", "arx_n_apunts": "apuntes", "exams_unit_title": "Exámenes de esta unidad", "no_exams_unit": "No hay exámenes publicados de esta unidad todavía.", "exams_h2": "Exámenes", "exams_help": "Listado cronológico de los exámenes oficiales realizados. Cada examen está etiquetado con los subtemas NM/TANS que cubre.", "ib_blocks_h2": "Buscar por syllabus IB", "ib_blocks_help": "Índice del syllabus oficial: 5 bloques (T1-T5) con sus subtemas NM (común SL/HL) y TANS (solo HL). Útil para revisar de cara al examen — cada subtema lista las unidades didácticas y ejercicios que lo cubren.", "promo_sl_intro": "El SL comparte la mayoría de capítulos con el HL, con menor profundidad en algunos temas y sin los capítulos exclusivos de HL."};
 
 function fmtFecha(iso) { if(!iso) return ''; const [y,m,d]=iso.split('-'); return `${parseInt(d,10)} ${MONTHS[parseInt(m,10)-1]} ${y}`; }
 function escHtml(s) { return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
@@ -167,236 +147,207 @@ function renderExamCard(col, ejs) {
   const idxBtn = col.url_index ? `<a class="exam-card-btn html" href="${escHtml(col.url_index)}">📋 ${LABELS_JS.exam_btn_html}</a>` : '';
   return `<article class="exam-card"><div class="exam-card-head"><span class="exam-card-date">${escHtml(fmtFecha(col.fecha))}</span>${col.grupo?`<span class="tag tag-orange" style="font-size:0.7rem">${escHtml(col.grupo)}</span>`:''}</div><h3 class="exam-card-title">${escHtml(col.titulo||col.id)}</h3><p class="exam-card-meta">${npreg} ${npreg===1?LABELS_JS.exam_question:LABELS_JS.exam_questions} &middot; ${ptos} ${LABELS_JS.exam_points}</p><div class="exam-card-actions">${idxBtn}${pdfBtn}</div></article>`;
 }
-
-// Card de sección dentro de un subtema (apuntes/ejercicios/soluciones/materiales)
-function buildSectionCard(href, icon, label) {
-  if (href) return `<a href="${href}" class="chapter-section available" style="text-decoration:none"><span>${icon}</span><span>${label}</span></a>`;
-  return `<div class="chapter-section empty"><span>${icon}</span><span>${label}</span></div>`;
-}
-
-// Subtema (NM o TANS) — link a /aula/ib-ai-hl/syllabus/#<slug>
-function buildSubtema(sub, conceptosConContenido) {
-  const tieneContenido = conceptosConContenido.has(sub.code);
-  const url = `/aula/ib-ai-hl/syllabus/#${sub.slug}`;
-  const nivelClass = `subtema-nivel-${sub.nivel.toLowerCase()}`;
-  const statusBadge = tieneContenido
-    ? `<span class="tag tag-green" style="font-size:0.62rem;margin-left:auto">●</span>`
-    : `<span class="tag tag-gray" style="font-size:0.62rem;margin-left:auto;opacity:0.5">○</span>`;
-  return `<a href="${url}" class="subtema-link ${nivelClass}"><span class="chapter-num subtema-num">${escHtml(sub.code)}</span><span class="chapter-title">${escHtml(sub.title)}</span>${statusBadge}<span class="chapter-arrow">→</span></a>`;
-}
-
-// Calcula apuntes, fichas y exámenes asociados a una unidad por solapamiento
-// de tags concepto_iba. Devuelve URLs y conteos por tipo.
-function getUnidadResources(u, ctx) {
-  const unidadTags = u.tags_iba || [];
-  // Apuntes: enlace a la página intermedia /apuntes/#u02-... (índice de conceptos
-  // de la unidad, mismo patrón que CCSS donde Apuntes lleva a un índice y no al
-  // primer subapunte directo). Solo si hay ≥1 concepto con apuntes propios.
-  let apuntesHref = null;
-  let apuntesCount = 0;
-  for (const c of (ctx.conceptosApuntes || [])) {
-    if (!unidadTags.includes(c.code)) continue;
-    if (c.unidades && !c.unidades.includes(u.id)) continue;
-    apuntesCount++;
-  }
-  if (apuntesCount > 0) {
-    apuntesHref = `/aula/ib-ai-hl/apuntes/#${u.id}`;
-  }
-  // Ejercicios (fichas) y exámenes
-  const fichasMap = {};
-  const examenesArr = [];
-  // Examen de la unidad: la colección lo declara en unidades_implicadas con el
-  // id de la unidad, y solo cuenta el de la promoción que se está mirando.
-  const examenes = {};
-  for (const e of (ctx.allEjs || [])) {
-    const c = e.coleccion || {};
-    if (c.tipo === 'examen' && c.promocion === PROMO && (c.unidades_implicadas || []).includes(u.id)) {
-      examenes[c.id] = c;
-    }
-  }
-  const examenesUnidad = Object.values(examenes).sort((a, b) => (a.fecha || '').localeCompare(b.fecha || ''));
-  const examenHref = examenesUnidad[0] ? `${examenesUnidad[0].url_index}` : null;
-  for (const e of (ctx.allEjs || [])) {
-    const ejTags = (e.tags && e.tags.concepto_iba) || [];
-    if (!unidadTags.some(t => ejTags.includes(t))) continue;
-    const tipo = e.coleccion && e.coleccion.tipo;
-    if (tipo === 'ficha') {
-      const id = e.coleccion.id;
-      if (!fichasMap[id]) fichasMap[id] = { id, titulo: e.coleccion.titulo, url: e.coleccion.url_index, count: 0 };
-      fichasMap[id].count++;
-    }
-  }
-  const fichas = Object.values(fichasMap);
-  const ejerciciosHref = fichas[0] ? fichas[0].url : null;
-  const ejerciciosCount = fichas.reduce((acc, f) => acc + f.count, 0);
-  return {
-    apuntesHref, apuntesCount,
-    ejerciciosHref, ejerciciosCount,
-    examenHref,
-  };
-}
-
-// Section card con icono + label + opcionalmente meta. Igual al patrón CCSS.
-function buildIBSectionCard(href, icon, label, meta) {
+function buildSectionCard(href, icon, label, meta) {
   const metaHtml = meta ? `<span class="chapter-section-meta">${escHtml(meta)}</span>` : '';
   if (href) return `<a href="${escHtml(href)}" class="chapter-section available" style="text-decoration:none"><span>${icon}</span><span>${escHtml(label)}</span>${metaHtml}</a>`;
   return `<div class="chapter-section empty"><span>${icon}</span><span>${escHtml(label)}</span></div>`;
 }
 
-// Unidad didáctica (eje pedagógico) — chapter-item plegable con sus 3 section cards
-// nivel: 'hl' o 'sl'. Las listas son independientes (HL y SL son currículos distintos).
-function buildUnidad(u, nivel, ctx) {
-  const isSL = nivel === 'sl';
-  const res = getUnidadResources(u, ctx || {conceptosApuntes:[], allEjs:[]});
-  const tagsBadges = (u.tags_iba || []).map(t => {
-    const cls = t.startsWith('TANS') ? 'subtema-nivel-hl' : 'subtema-nivel-nm';
-    const slug = t.replace(/\s|\./g, '-');
-    return `<a href="/aula/ib-ai-hl/syllabus/#${slug}" class="unidad-tag ${cls}">${escHtml(t)}</a>`;
-  }).join(' ');
-  const intro = u.intro ? `<p class="unidad-intro">${escHtml(u.intro)}</p>` : '';
-  const tagsBox = tagsBadges
-    ? `<div class="unidad-tags"><span class="unidad-tags-label">${LABELS_JS.unidad_covers}:</span> ${tagsBadges}</div>`
-    : '';
-  const prefix = isSL ? 'US' : 'U';
-  const numero = u.orden ? `<span class="chapter-num unidad-num">${prefix}${String(u.orden).padStart(2,'0')}</span>` : '';
+// ─── Dades: es carreguen un cop i l'arxiu es torna a pintar quan arriben ──
+const EST = { ok: null, conceptos: [], subtemas: {}, allEjs: [], exams: [], conContingut: new Set() };
 
-  // 3 section cards igual que CCSS: Apuntes / Ejercicios / Material extra
-  const apuntesMeta = res.apuntesCount > 0 ? `${res.apuntesCount} ${res.apuntesCount === 1 ? LABELS_JS.meta_concepto : LABELS_JS.meta_conceptos}` : '';
-  const ejerciciosMeta = res.ejerciciosCount > 0 ? `${res.ejerciciosCount} ${res.ejerciciosCount === 1 ? LABELS_JS.meta_ejercicio : LABELS_JS.meta_ejercicios}` : '';
-  const sections = [
-    buildIBSectionCard(res.apuntesHref, '📄', LABELS_JS.section_card_apunts, apuntesMeta),
-    buildIBSectionCard(res.ejerciciosHref, '📝', LABELS_JS.section_card_fitxes, ejerciciosMeta),
-    buildIBSectionCard(null, '🔗', LABELS_JS.section_card_extra, ''),
-  ].concat(res.examenHref ? [buildIBSectionCard(res.examenHref, '📋', LABELS_JS.section_card_examen, '')] : []).join('');
-
-  return `<div class="chapter-item unidad-item"><div class="chapter-header" onclick="toggleChapter(this)">${numero}<span class="chapter-title">${escHtml(u.title)}</span><span class="chapter-arrow">&#9660;</span></div><div class="chapter-body">${intro}${tagsBox}<div class="chapter-sections">${sections}</div></div></div>`;
+// Els apartats d'apunts d'una unitat, en l'ordre en què s'han fet a classe
+// (apuntes_orden, amb slugs o codis); el que no hi és va al final. La mateixa
+// regla que /aula/ib-ai-hl/apuntes/.
+function apuntsDe(u) {
+  const orden = u.apuntes_orden || [];
+  const pos = e => { const i = orden.indexOf(e.slug); if (i >= 0) return i; const j = orden.indexOf(e.code); return j >= 0 ? j : Infinity; };
+  return EST.conceptos
+    .map((e, k) => ({ e, k, p: pos(e) }))
+    .filter(x => (u.tags_iba || []).includes(x.e.code) && (!x.e.unidades || x.e.unidades.includes(u.id)))
+    .sort((a, b) => (a.p === b.p ? 0 : (a.p < b.p ? -1 : 1)) || (a.k - b.k))
+    .map(({ e }) => {
+      const info = EST.subtemas[e.code];
+      const t0 = (e.titulo && (e.titulo[LANG] || e.titulo.es)) || (info && info.label && (info.label[LANG] || info.label.es)) || e.code;
+      const titol = !e.titulo && t0.includes(' — ') ? t0.split(' — ')[1] : t0;
+      return { code: e.code, titol, url: `${LP}/aula/ib-ai-hl/apuntes/${e.slug}/?from=${encodeURIComponent(u.id)}` };
+    });
 }
-
-// Bloque (T1-T5) — chapter-item plegable que contiene los subtemas dentro
-function buildBloque(t, nivel, conceptosConContenido) {
-  const subs = t.subtemas.filter(s => nivel === 'hl' || s.nivel === 'NM');
-  const subtemasHtml = subs.map(s => buildSubtema(s, conceptosConContenido)).join('');
-  const countBadge = `<span class="tag tag-purple" style="font-size:0.65rem;margin-left:auto">${subs.length} subtemas</span>`;
-  return `<div class="chapter-item bloque-tema"><div class="chapter-header" onclick="toggleChapter(this)"><span class="chapter-num bloque-num">${t.code}</span><span class="chapter-title">${escHtml(t.label)}</span>${countBadge}<span class="chapter-arrow">&#9660;</span></div><div class="chapter-body"><div class="subtemas-stack">${subtemasHtml}</div></div></div>`;
-}
-
-function renderBloques(nivel, conceptosConContenido) {
-  // Solo hay un panel de bloques (visible siempre, dentro del details)
-  // pero filtramos NM/TANS según el nivel activo.
-  const el = document.getElementById('bloques-' + nivel);
-  if (el) el.innerHTML = TEMAS.map(t => buildBloque(t, nivel, conceptosConContenido)).join('');
-}
-function renderUnidades(nivel, ctx) {
-  // HL y SL son currículos independientes con sus propias listas.
-  const lista = nivel === 'sl' ? UNIDADES_SL : UNIDADES_HL;
-  const el = document.getElementById('unidades-' + nivel);
-  if (!el) return;
-  if (lista.length === 0) {
-    el.innerHTML = `<p style="color:var(--text-faint);font-size:0.9rem;padding:1rem 0">${LABELS_JS.unidad_empty}</p>`;
-    return;
+// Fitxes (per solapament d'etiquetes NM/TANS) i exàmens (la col·lecció declara
+// la unitat a unidades_implicadas, i només els de la promoció que es mira).
+function fitxesDe(u) {
+  const tags = u.tags_iba || [], per = {};
+  for (const e of EST.allEjs) {
+    const c = e.coleccion || {};
+    if (c.tipo !== 'ficha') continue;
+    const et = (e.tags && e.tags.concepto_iba) || [];
+    if (!tags.some(t => et.includes(t))) continue;
+    (per[c.id] = per[c.id] || { titulo: c.titulo, url: c.url_index, n: 0 }).n++;
   }
-  // Agrupar por trimestre, cada uno plegable. Solo se abre el que contiene la
-  // unidad que se está dando (UNIDAD_ACTUAL, en ib-unidades.json): con los
-  // cuatro o cinco trimestres abiertos, la unidad de hoy queda a dos pantallas
-  // de scroll y hay que buscarla.
-  const grupos = [];
-  for (const u of lista) {
-    const t = u.trimestre || '';
-    if (!grupos.length || grupos[grupos.length - 1].t !== t) {
-      grupos.push({ t, label: TRIMESTRES[t] || t, us: [] });
-    }
-    grupos[grupos.length - 1].us.push(u);
-  }
-  const parts = grupos.map(g => {
-    const cuerpo = g.us.map(u => buildUnidad(u, nivel, ctx)).join('');
-    // Una unidad sin trimestre no cuelga de ningún grupo: se pinta suelta.
-    if (!g.t) return cuerpo;
-    const abierto = g.us.some(u => u.id === UNIDAD_ACTUAL);
-    const badge = `<span class="tag tag-purple" style="font-size:0.65rem;margin-left:auto">${g.us.length}</span>`;
-    return `<div class="chapter-item bloque-tema${abierto ? ' open' : ''}">`
-      + `<div class="chapter-header" onclick="toggleChapter(this)">`
-      + `<span class="chapter-title">${escHtml(g.label)}</span>${badge}`
-      + `<span class="chapter-arrow">&#9660;</span></div>`
-      + `<div class="chapter-body">${cuerpo}</div></div>`;
+  return Object.values(per);
+}
+function examensDe(u) {
+  return EST.exams.filter(x => (x.col.unidades_implicadas || []).includes(u.id));
+}
+
+// ─── L'índex ──────────────────────────────────────────────────────────────
+const PARAMS = new URLSearchParams(location.search);
+let NIVELL = PARAMS.get('nivel') === 'sl' ? 'sl' : 'hl';
+const llista = () => NIVELL === 'sl' ? UNIDADES_SL : UNIDADES_HL;
+const numDe = u => String(u.orden).padStart(2, '0');
+const prefDe = u => u.id.startsWith('us') ? 'US' : 'U';
+
+function pintaIndex(triat) {
+  document.querySelectorAll('.arx-niv button').forEach(b => {
+    const on = b.dataset.niv === NIVELL;
+    b.classList.toggle('on', on); b.setAttribute('aria-selected', on);
   });
-  el.innerHTML = parts.join('');
+  const us = llista();
+  let html = NIVELL === 'sl' ? `<p class="arx-niv-nota">${escHtml(LABELS_JS.promo_sl_intro)}</p>` : '';
+  if (!us.length) html += `<p class="arx-buit" style="padding:0.75rem">${LABELS_JS.unidad_empty}</p>`;
+  let grup = null;
+  for (const u of us) {
+    if (u.trimestre && u.trimestre !== grup) { grup = u.trimestre; html += `<div class="arx-g">${escHtml(TRIMESTRES[grup] || grup)}</div>`; }
+    const ap = EST.ok ? apuntsDe(u) : [];
+    const buida = EST.ok && !(ap.length || fitxesDe(u).length || examensDe(u).length) ? ' buida' : '';
+    const n = ap.length ? `<span class="arx-n" title="${ap.length} ${LABELS_JS.arx_n_apunts}">${ap.length}</span>` : '';
+    const ara = u.id === UNIDAD_ACTUAL ? `<span class="arx-ara">${LABELS_JS.arx_now}</span>` : '';
+    html += `<a class="arx-i${u.id===triat?' on':''}${buida}" href="#${u.id}" data-id="${u.id}"><span class="arx-it"><span class="arx-num">${numDe(u)}</span><span class="arx-tt">${escHtml(u.title)}</span>${ara}${n}</span></a>`;
+  }
+  const nEx = EST.ok ? `<span class="arx-n">${EST.exams.length}</span>` : '';
+  html += `<div class="arx-g">${LABELS_JS.arx_g_eval}</div>`
+    + `<a class="arx-i${triat==='examenes'?' on':''}" href="#examenes" data-id="examenes"><span class="arx-it"><span class="arx-tt">${LABELS_JS.exams_h2}</span>${nEx}</span></a>`
+    + `<a class="arx-i${triat==='syllabus'?' on':''}" href="#syllabus" data-id="syllabus"><span class="arx-it"><span class="arx-tt">${LABELS_JS.ib_blocks_h2}</span></span></a>`;
+  document.getElementById('arx-l').innerHTML = html;
 }
-function toggleChapter(h) { h.parentElement.classList.toggle('open'); }
-function showNivel(id, btn) {
-  document.querySelectorAll('.promo-panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.promo-tab').forEach(t => t.classList.remove('active'));
-  document.getElementById('nivel-' + id).classList.add('active');
-  btn.classList.add('active');
+
+// ─── Les fulles de la dreta ──────────────────────────────────────────────
+const torna = `<button class="arx-torna" type="button" onclick="surt()">${LABELS_JS.arx_back}</button>`;
+function pintaUnitat(u) {
+  const trim = u.trimestre ? `<div class="unit-meta"><span>🎯 ${escHtml(TRIMESTRES[u.trimestre] || u.trimestre)}</span></div>` : '';
+  const tags = (u.tags_iba || []).map(t => {
+    const cls = t.startsWith('TANS') ? 'subtema-nivel-hl' : 'subtema-nivel-nm';
+    return `<a href="${LP}/aula/ib-ai-hl/syllabus/#${t.replace(/\s|\./g, '-')}" class="unidad-tag ${cls}">${escHtml(t)}</a>`;
+  }).join(' ');
+  const tagsBox = tags ? `<div class="unidad-tags"><span class="unidad-tags-label">${LABELS_JS.unidad_covers}:</span> ${tags}</div>` : '';
+  if (!EST.ok) return `<div class="arx-pag">${torna}<div class="arx-cap"><span class="arx-capn">${prefDe(u)}${numDe(u)}</span><h2>${escHtml(u.title)}</h2></div>${trim}<p class="arx-desc">${escHtml(u.intro)}</p>${tagsBox}<p class="arx-buit">${EST.ok === false ? LABELS_JS.globals_load_error : '…'}</p></div>`;
+  const ap = apuntsDe(u), fx = fitxesDe(u), ex = examensDe(u);
+  const nFx = fx.reduce((a, f) => a + f.n, 0);
+  const seccions = [
+    buildSectionCard(ap.length ? `${LP}/aula/ib-ai-hl/apuntes/#${u.id}` : null, '📄', LABELS_JS.section_card_apunts, ''),
+    buildSectionCard(fx[0] ? fx[0].url : null, '📝', LABELS_JS.section_card_fitxes, nFx ? `${nFx} ${nFx === 1 ? LABELS_JS.meta_ejercicio : LABELS_JS.meta_ejercicios}` : ''),
+    ex[0] ? buildSectionCard(ex[0].col.url_index, '📋', LABELS_JS.section_card_examen, '') : '',
+  ].join('');
+  const apHtml = ap.length
+    ? `<ol class="arx-llista">${ap.map(a => `<li><a href="${escHtml(a.url)}"><span class="arx-num">${escHtml(a.code)}</span><span>${escHtml(a.titol)}</span><span class="arx-fl">→</span></a></li>`).join('')}</ol>`
+    : `<p class="arx-buit">${LABELS_JS.arx_no_apunts}</p>`;
+  const exHtml = ex.length
+    ? `<div class="exam-list">${ex.map(({col,ejs}) => renderExamCard(col, ejs)).join('')}</div>`
+    : `<p class="arx-buit">${LABELS_JS.no_exams_unit}</p>`;
+  return `<div class="arx-pag">
+    ${torna}
+    <div class="arx-cap"><span class="arx-capn">${prefDe(u)}${numDe(u)}</span><h2>${escHtml(u.title)}</h2></div>
+    ${trim}<p class="arx-desc">${escHtml(u.intro)}</p>
+    ${tagsBox}
+    <h3 class="arx-h3">${LABELS_JS.arx_material_h}</h3>
+    <div class="chapter-sections">${seccions}</div>
+    <h3 class="arx-h3">${LABELS_JS.arx_apunts_h}${ap.length ? ` <span class="arx-comp">${ap.length}</span>` : ''}</h3>
+    ${apHtml}
+    <h3 class="arx-h3">${LABELS_JS.exams_unit_title}${ex.length ? ` <span class="arx-comp">${ex.length}</span>` : ''}</h3>
+    ${exHtml}
+  </div>`;
 }
+function pintaExamens() {
+  let cos;
+  if (EST.ok === false) cos = `<p class="arx-buit">${LABELS_JS.globals_load_error}</p>`;
+  else if (EST.ok === null) cos = `<p class="arx-buit">…</p>`;
+  else if (!EST.exams.length) cos = `<p class="arx-buit">${LABELS_JS.globals_empty}</p>`;
+  else cos = `<div class="exam-list">${EST.exams.map(({col,ejs}) => renderExamCard(col, ejs)).join('')}</div>`;
+  return `<div class="arx-pag">${torna}<div class="arx-cap"><h2>${LABELS_JS.exams_h2}</h2></div><p class="arx-desc">${LABELS_JS.exams_help}</p>${cos}</div>`;
+}
+// El syllabus oficial: els cinc blocs amb els subtemes NM (comuns) i TANS (només
+// HL). El punt verd diu si el subtema ja té apunts o exercicis.
+function pintaSyllabus() {
+  const blocs = TEMAS.map(t => {
+    const subs = t.subtemas.filter(x => NIVELL === 'hl' || x.nivel === 'NM');
+    const files = subs.map(x => {
+      const ple = EST.conContingut.has(x.code);
+      return `<li><a href="${LP}/aula/ib-ai-hl/syllabus/#${x.slug}"><span class="arx-num">${escHtml(x.code)}</span><span${ple ? '' : ' style="color:var(--text-faint)"'}>${escHtml(x.title)}</span>${ple ? '<span class="arx-n" style="color:var(--accent)">●</span>' : ''}<span class="arx-fl">→</span></a></li>`;
+    }).join('');
+    return `<h3 class="arx-h3">${escHtml(t.code)} · ${escHtml(t.label)} <span class="arx-comp">${subs.length}</span></h3><ol class="arx-llista">${files}</ol>`;
+  }).join('');
+  return `<div class="arx-pag">${torna}<div class="arx-cap"><h2>${LABELS_JS.ib_blocks_h2}</h2></div><p class="arx-desc">${LABELS_JS.ib_blocks_help}</p>${blocs}</div>`;
+}
+
+function triat() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h === 'examenes' || h === 'syllabus') return h;
+  if (UNIDADES_HL.some(u => u.id === h)) { NIVELL = 'hl'; return h; }
+  if (UNIDADES_SL.some(u => u.id === h)) { NIVELL = 'sl'; return h; }
+  const us = llista();
+  const ara = us.find(u => u.id === UNIDAD_ACTUAL);
+  return ara ? ara.id : (us[0] ? us[0].id : 'examenes');
+}
+function pinta() {
+  const id = triat();
+  pintaIndex(id);
+  const u = UNIDADES_HL.concat(UNIDADES_SL).find(x => x.id === id);
+  document.getElementById('arx-p').innerHTML = u ? pintaUnitat(u) : (id === 'syllabus' ? pintaSyllabus() : pintaExamens());
+}
+function surt() {
+  document.getElementById('arx').classList.remove('dins');
+  history.replaceState(null, '', location.pathname + location.search);
+  document.getElementById('arx').scrollIntoView({ block: 'start' });
+}
+document.getElementById('arx-l').addEventListener('click', ev => {
+  const a = ev.target.closest('.arx-i');
+  if (!a) return;
+  ev.preventDefault();
+  history.replaceState(null, '', '#' + a.dataset.id);
+  document.getElementById('arx').classList.add('dins');
+  pinta();
+  if (window.matchMedia('(max-width: 760px)').matches) document.getElementById('arx').scrollIntoView({ block: 'start' });
+});
+document.querySelectorAll('.arx-niv button').forEach(b => b.addEventListener('click', () => {
+  NIVELL = b.dataset.niv;
+  const h = location.hash.slice(1);
+  if (h !== 'examenes' && h !== 'syllabus') history.replaceState(null, '', location.pathname + location.search);
+  pinta();
+}));
 function toggleMenu(){document.querySelector("nav").classList.toggle("open");}
 function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('theme',n);}
+window.addEventListener('hashchange', pinta);
+if (location.hash) document.getElementById('arx').classList.add('dins');
+pinta();
 
 Promise.all([
   fetch('/assets/data/ejercicios-index.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject(r.status)),
   fetch('/assets/data/conceptos-apuntes.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {conceptos:[]}).catch(() => ({conceptos:[]})),
   fetch('/assets/data/tags.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {namespaces:{}}).catch(() => ({namespaces:{}})),
 ])
-  .then(([idx, conceptosApuntesRaw, tagsData]) => {
+  .then(([idx, conceptosRaw, tagsData]) => {
     const cols = new Map();
-    const conceptosConContenido = new Set();
-    // Filtrar ejercicios IB (todos, no solo exámenes) para la lista plana de las unidades
-    const allEjsIB = [];
     for (const e of (idx.ejercicios || [])) {
       const c = e.coleccion || {};
       const m = e.tags && e.tags.materia;
       if (m !== 'ib-ai-hl' && m !== 'ib-ai-sl') continue;
-      // Filtrar por promoción solo cuando aplica (las fichas y apuntes_concepto suelen ser promo='all')
-      const promoMatch = (c.promocion === PROMO || c.promocion === 'all' || !c.promocion);
-      if (!promoMatch) continue;
-      // Para la lista de exámenes globales (más abajo), seguimos solo con tipo=examen + promo específica
+      // Les fitxes solen ser de totes les promocions ('all'); els exàmens, d'una.
+      if (!(c.promocion === PROMO || c.promocion === 'all' || !c.promocion)) continue;
       if (c.tipo === 'examen' && c.promocion === PROMO) {
         if (!cols.has(c.id)) cols.set(c.id, { col: c, ejs: [] });
         cols.get(c.id).ejs.push(e);
       }
-      allEjsIB.push(e);
-      // Marcar conceptos IB que tienen al menos un ejercicio
-      const cs = (e.tags && e.tags.concepto_iba) || [];
-      cs.forEach(x => conceptosConContenido.add(x));
+      EST.allEjs.push(e);
+      ((e.tags && e.tags.concepto_iba) || []).forEach(x => EST.conContingut.add(x));
     }
-    // Un concepto con APUNTES propios también tiene contenido, aunque no tenga
-    // ningún ejercicio. Antes el punto de la lista por NM y TANS solo miraba el
-    // banco de ejercicios, así que un concepto con apuntes publicados salía
-    // marcado como vacío y no había manera de llegar a ellos desde ahí.
-    for (const c of ((conceptosApuntesRaw && conceptosApuntesRaw.conceptos) || [])) {
-      if (c && c.code) conceptosConContenido.add(c.code);
-    }
-    // Construir contexto que necesita buildItemsList
-    const subtemasInfo = (tagsData && tagsData.namespaces && tagsData.namespaces.concepto_iba && tagsData.namespaces.concepto_iba.valores) || {};
-    const ctx = {
-      conceptosApuntes: conceptosApuntesRaw.conceptos || [],
-      allEjs: allEjsIB,
-      subtemasInfo: subtemasInfo,
-    };
-    renderBloques('hl', conceptosConContenido);
-    renderUnidades('hl', ctx);
-    renderUnidades('sl', ctx);
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('nivel') === 'sl') document.querySelectorAll('.promo-tab')[1].click();
-
-    // Lista de exámenes (ordenados cronológicamente ASC, todos juntos)
-    const exams = [...cols.values()].sort((a,b) => (a.col.fecha||'').localeCompare(b.col.fecha||''));
-    const cont = document.getElementById('exams-list');
-    const count = document.getElementById('exams-count');
-    if (exams.length === 0) {
-      count.textContent = '0';
-      cont.innerHTML = `<p style="color:var(--text-faint);font-size:0.9rem;padding:1rem 0">${LABELS_JS.globals_empty}</p>`;
-    } else {
-      count.textContent = exams.length + (exams.length===1 ? ' ' + LABELS_JS.examens_count_one : ' ' + LABELS_JS.examens_count_many);
-      cont.innerHTML = exams.map(({col,ejs}) => renderExamCard(col, ejs)).join('');
-    }
+    // Un concepte amb apunts propis també té contingut, encara que no tingui exercicis.
+    EST.conceptos = (conceptosRaw && conceptosRaw.conceptos) || [];
+    for (const c of EST.conceptos) if (c && c.code) EST.conContingut.add(c.code);
+    EST.subtemas = (tagsData && tagsData.namespaces && tagsData.namespaces.concepto_iba && tagsData.namespaces.concepto_iba.valores) || {};
+    EST.exams = [...cols.values()].sort((a,b) => (a.col.fecha||'').localeCompare(b.col.fecha||''));
+    EST.ok = true; pinta();
   })
-  .catch(err => {
-    renderBloques('hl', new Set());
-    renderBloques('sl', new Set());
-    document.getElementById('exams-count').textContent = 'error';
-    document.getElementById('exams-list').innerHTML = `<p style="color:var(--text-faint);font-size:0.9rem">${LABELS_JS.globals_load_error}</p>`;
-    console.error('exams:', err);
-  });
+  .catch(err => { EST.ok = false; pinta(); console.error('ib:', err); });
 </script>
 <script defer src="/assets/js/search.js?v=202612041618"></script>
 </body>
