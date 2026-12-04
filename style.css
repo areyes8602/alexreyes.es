@@ -2,6 +2,8 @@
    ALEX REYES · alexreyes.es · style.css
    Tech Minimal · HTML puro · sin framework
    ============================================================ */
+/* Fraunces per als títols, com a Aunova (l'Àlex, 04/12/2026). El text segueix en Inter. */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap');
 
 :root {
   --bg: #ffffff; --bg-subtle: #f9f9f9; --bg-hover: #f4f4f4;
@@ -106,9 +108,8 @@ nav {
 .lang-sw .lang-sep { color: var(--border-strong); }
 
 /* ---- LAYOUT ---- */
-.container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
-/* Les pàgines d'índex (docència, hubs d'assignatura) i el peu fan servir tot l'ample. */
-.container.ample, footer .container { max-width: var(--ample); padding: 0 var(--marge); }
+/* Un sol ample a tota la web (barra, peu, índexs, doctorat, apunts…): no canvia d'una secció a l'altra. */
+.container { max-width: var(--ample); margin: 0 auto; padding: 0 var(--marge); }
 
 /* ---- HERO ---- */
 .hero { padding: 5rem 0 3rem; }
@@ -137,7 +138,7 @@ h1 {
 }
 .hero-desc {
   font-size: 1.08rem; line-height: 1.65;
-  color: var(--text-soft); max-width: 38rem;
+  color: var(--text-soft);
 }
 .cta { display: flex; gap: 0.8rem; flex-wrap: wrap; }
 .hero-meta {
@@ -585,7 +586,7 @@ a.archive-item:hover {
 .arx-cap { display: flex; align-items: baseline; gap: 0.8rem; }
 .arx-cap h2 { font-size: 1.5rem; }
 .arx-capn { font-family: var(--mono); font-size: 0.95rem; color: var(--text-faint); }
-.arx-desc { color: var(--text-soft); font-size: 0.92rem; margin: 0.4rem 0 0; max-width: 46rem; }
+.arx-desc { color: var(--text-soft); font-size: 0.92rem; margin: 0.4rem 0 0; }
 .arx-pag .unit-meta { margin: 0.6rem 0 0; }
 .arx-h3 {
   font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
@@ -909,7 +910,9 @@ footer { border-top: 1px solid var(--border); margin-top: 4rem; padding: 2rem 0;
 
 /* ─── Disclaimer IBO obligatorio en páginas IB ─────────────────────── */
 .ibo-disclaimer {
-  margin: 2.5rem 0 0;
+  /* Fora del .container: el mateix ample que el text de la pàgina */
+  margin: 2.5rem auto 0; box-sizing: border-box;
+  width: min(calc(var(--ample) - 2 * var(--marge)), calc(100% - 2 * var(--marge)));
   padding: 1rem 1.2rem;
   background: var(--bg-subtle);
   border: 1px solid var(--border);
@@ -1094,3 +1097,92 @@ main:focus { outline: none; }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ============================================================
+   COLOR DE SECCIÓ (l'Àlex, 04/12/2026: «la web usa colores temáticos
+   para docencia y doctorado y no se está usando»).
+   Verd = Docència, lila = Doctorat (AGENTS.md, «Semántica de color»).
+   La secció la diu l'enllaç actiu de la barra, que ja hi és a cada
+   pàgina: no cal tocar cap HTML.
+   ============================================================ */
+:root {
+  --accent: var(--text); --accent-soft: var(--bg-hover); --accent-line: var(--border-strong);
+}
+:root:has(.nav-links a.nav-active[href$="/docencia/"]) {
+  --accent: #059669; --accent-soft: #ecfdf5; --accent-line: #a7f3d0;
+}
+:root:has(.nav-links a.nav-active[href$="/doctorado/"]) {
+  --accent: #6366f1; --accent-soft: #eef2ff; --accent-line: #c7d2fe;
+}
+[data-theme="dark"]:has(.nav-links a.nav-active[href$="/docencia/"]) {
+  --accent: #34d399; --accent-soft: rgba(16,185,129,0.14); --accent-line: rgba(16,185,129,0.4);
+}
+[data-theme="dark"]:has(.nav-links a.nav-active[href$="/doctorado/"]) {
+  --accent: #a5b4fc; --accent-soft: rgba(99,102,241,0.18); --accent-line: rgba(99,102,241,0.45);
+}
+
+/* La barra: la secció activa i el punt de la marca, amb el color. */
+.nav-links a.nav-active { color: var(--accent); background: var(--accent-soft); }
+.nav-brand::before { background: var(--accent); }
+
+/* La capçalera de la pàgina */
+.page-header .section-label { color: var(--accent); }
+.breadcrumb a:hover { color: var(--accent); opacity: 1; }
+
+/* L'arxiu, com a Aunova: l'entrada triada amb el fons i el text del color. */
+.arx { background: var(--bg); }
+.arx-l { background: var(--bg); }
+.arx-i.on { background: var(--accent-soft); color: var(--accent); border-left-color: transparent; box-shadow: none; }
+.arx-i.on .arx-num, .arx-i.on .arx-n { color: var(--accent); }
+/* L'interruptor HL / SL de l'arxiu d'IB, a dalt de l'índex. */
+.arx-niv { display: flex; gap: 0.25rem; padding: 0.1rem 0 0.2rem; }
+.arx-niv button { flex: 1; font: inherit; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; padding: 0.35rem 0; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--text-soft); cursor: pointer; }
+.arx-niv button:hover { border-color: var(--accent-line); color: var(--accent); }
+.arx-niv button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.arx-sub { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-faint); margin: 1.1rem 0 0.5rem; text-align: left; }
+.arx-niv-nota { font-size: 0.76rem; color: var(--text-faint); padding: 0.35rem 0.75rem 0; text-align: left; }
+.arx-ara { background: var(--accent); color: #fff; }
+.arx-capn, .arx-comp { color: var(--accent); }
+.arx-h3::before { content: ""; width: 3px; height: 0.9em; border-radius: 2px; background: var(--accent); }
+.arx-llista a:hover { background: var(--accent-soft); }
+.arx-llista a:hover .arx-fl { color: var(--accent); }
+.arx-llista .arx-num { color: var(--accent); }
+.arx-pag .btn-primary { background: var(--accent); color: #fff; }
+.arx-pag .btn-primary:hover { opacity: 0.88; }
+.chapter-section.available { border-color: var(--accent-line); color: var(--text); }
+.chapter-section.available:hover { background: var(--accent-soft); border-color: var(--accent); }
+.info-grid { border-left: 3px solid var(--accent); }
+.info-cta:hover { border-color: var(--accent-line) !important; }
+@media (max-width: 760px) { .arx:not(.dins) { background: var(--bg); } }
+[data-theme="dark"] .arx-pag .btn-primary, [data-theme="dark"] .arx-ara { color: #0a0a0a; }
+
+/* ---- TÍTOLS EN FRAUNCES ----
+   Només els grans (el de la pàgina i el del full de l'arxiu): la resta, en Inter. */
+:root { --font-disp: 'Fraunces', Georgia, serif; }
+main h1, .arx-cap h2 { font-family: var(--font-disp); font-weight: 600; letter-spacing: 0; font-variation-settings: "opsz" 36; }
+
+/* ---- EL TEXT: arriba fins al final de la pàgina i va justificat ----
+   Els paràgrafs no tenen un ample propi més estret que la pàgina (alguns el porten
+   en línia, per això l'!important) i el text corregut es justifica amb partició. */
+.page-header p, .hero p { max-width: none !important; }
+main :is(p, li, dd, blockquote) { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+
+/* ---- LES NOVETATS DE L'INICI, EN ARXIU (assets/js/novetats.js) ----
+   Cada fil porta el color de la seva secció: verd Docència, lila Doctorat. */
+.nov [data-sec="docencia"] { --accent: #059669; --accent-soft: #ecfdf5; --accent-line: #a7f3d0; }
+.nov [data-sec="doctorado"] { --accent: #6366f1; --accent-soft: #eef2ff; --accent-line: #c7d2fe; }
+[data-theme="dark"] .nov [data-sec="docencia"] { --accent: #34d399; --accent-soft: rgba(16,185,129,0.14); }
+[data-theme="dark"] .nov [data-sec="doctorado"] { --accent: #a5b4fc; --accent-soft: rgba(99,102,241,0.18); }
+.nov .arx-i { display: block; width: 100%; text-align: left; font: inherit; color: inherit; background: none; border: 0; border-left: 2px solid transparent; cursor: pointer; }
+.nov .arx-i.on { background: var(--accent-soft); color: var(--accent); }
+.nov .arx-g { display: flex; align-items: center; gap: 0.45rem; }
+.nov .arx-g .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.nov-llista { list-style: none; margin: 1.1rem 0 0; padding: 0; }
+.nov-llista li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; padding: 0.8rem 0; border-top: 1px solid var(--border); }
+.nov-llista li:first-child { border-top: 0; padding-top: 0.2rem; }
+.nov-llista .news-date { padding-top: 0.2rem; }
+.nov-llista .news-text { font-size: 0.95rem; text-align: justify; hyphens: auto; }
+.nov-fil { display: inline-block; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.15rem; }
+@media (max-width: 760px) { .nov-llista li { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; } }
+/* En columnes estretes (graelles, taules) el justificat deixa forats: a l'esquerra. */
+main :where([class*="-grid"], [class*="grid-"], table, .arx-l) :is(p, li, dd) { text-align: left; hyphens: manual; }

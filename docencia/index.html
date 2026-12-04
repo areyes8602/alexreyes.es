@@ -6,10 +6,10 @@
 <title>Docencia — Àlex Reyes</title>
 <meta name="description" content="Asignaturas activas y archivadas. IB Mathematics AI, CCSS, ESO, Cangur.">
 <script>(function(){var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);else document.documentElement.setAttribute('data-theme','light');})();</script>
-<script src="/assets/js/lang-persist.js?v=202612041618"></script>
+<script src="/assets/js/lang-persist.js?v=202612042120"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
-<link rel="stylesheet" href="/style.css?v=202612041618">
+<link rel="stylesheet" href="/style.css?v=202612042120">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/">
@@ -32,7 +32,7 @@
 <meta name="twitter:description" content="Asignaturas activas y archivadas. IB Mathematics AI, CCSS, ESO, Cangur.">
 <meta name="twitter:image" content="https://alexreyes.es/og-image.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://alexreyes.es/"},{"@type":"ListItem","position":2,"name":"Docencia","item":"https://alexreyes.es/docencia/"}]}</script>
-  <script defer src="/assets/js/curso-banner.js?v=202612041618"></script>
+  <script defer src="/assets/js/curso-banner.js?v=202612042120"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -118,7 +118,7 @@ function toggleMenu(){document.querySelector("nav").classList.toggle("open");}fu
 // amb les seves unitats. L'índex són enllaços normals (sense JS, porten al hub);
 // amb JS obren el full. La triada va a l'adreça (#ccss-1btl).
 (function(){
-  const LB = {"lang": "es", "g_banks": "Bancos", "open": "Abrir la asignatura", "open_bank": "Abrir el buscador", "units": "Unidades", "back": "‹ Todas", "n_apunts": "apuntes", "archived": "Curso archivado", "no_units": "Esta asignatura no se organiza por unidades: todo el material está en su página.", "archived_p": "Material de un curso anterior."};
+  const LB = {"lang": "es", "now": "ahora", "g_banks": "Bancos", "open": "Abrir la asignatura", "open_bank": "Abrir el buscador", "units": "Unidades", "back": "‹ Todas", "n_apunts": "apuntes", "archived": "Curso archivado", "no_units": "Esta asignatura no se organiza por unidades: todo el material está en su página.", "archived_p": "Material de un curso anterior."};
   const arx = document.getElementById('arx'), nav = document.getElementById('arx-l'), full = document.getElementById('arx-p');
   const EST = { unitats: null, apunts: null };
   const esc = s => String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -148,13 +148,17 @@ function toggleMenu(){document.querySelector("nav").classList.toggle("open");}fu
       const us = EST.unitats && EST.unitats[code];
       if (us && us.length) {
         cos = `<h3 class="arx-h3">${LB.units} <span class="arx-comp">${us.length}</span></h3><ol class="arx-llista">` + us.map(u => {
-          const n = nApunts(u.apunts);
+          // L'IB porta el títol per idiomes, l'enllaç a la unitat dins de la promoció
+          // i els apunts ja comptats; la resta, el número de la unitat i l'índex d'apunts.
+          const n = u.n_apunts != null ? u.n_apunts : nApunts(u.apunts);
+          const tt = typeof u.title === 'object' ? (u.title[LB.lang] || u.title.es) : u.title;
+          const on = u.ruta ? href + u.ruta : `${href}#u${u.num}`;
+          const ara = u.ara ? `<span class="arx-ara">${LB.now}</span>` : '';
           const desc = (u.desc && (u.desc[LB.lang] || u.desc.ca || u.desc.es)) || '';
-          return `<li><a href="${esc(href)}#u${esc(u.num)}"><span class="arx-num">${esc(u.num)}</span><span><span class="arx-lt">${esc(u.title)}</span>${desc?`<span class="arx-ls">${esc(desc)}</span>`:''}</span>${n?`<span class="arx-n" title="${n} ${LB.n_apunts}">${n} ${LB.n_apunts}</span>`:''}<span class="arx-fl">→</span></a></li>`;
+          return `<li><a href="${esc(on)}"><span class="arx-num">${esc(u.num)}</span><span><span class="arx-lt">${esc(tt)} ${ara}</span>${desc?`<span class="arx-ls">${esc(desc)}</span>`:''}</span>${n?`<span class="arx-n" title="${n} ${LB.n_apunts}">${n} ${LB.n_apunts}</span>`:''}<span class="arx-fl">→</span></a></li>`;
         }).join('') + '</ol>';
       }
-      // Sense unitats a docencia-unitats.json (IB, projectes, tutoria…): només el botó.
-      // L'IB sí que en té, però al seu hub (HL/SL) i amb una altra forma.
+      // Sense unitats a docencia-unitats.json (projectes, tutoria…): només el botó.
     }
     const boto = mena === 'banc' ? LB.open_bank : LB.open;
     full.innerHTML = `<div class="arx-pag">
@@ -195,6 +199,6 @@ function toggleMenu(){document.querySelector("nav").classList.toggle("open");}fu
     .catch(err => console.error('apunts:', err));
 })();
 </script>
-<script defer src="/assets/js/search.js?v=202612041618"></script>
+<script defer src="/assets/js/search.js?v=202612042120"></script>
 </body>
 </html>

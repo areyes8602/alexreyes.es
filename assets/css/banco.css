@@ -9,7 +9,7 @@
   margin-bottom: 1.5rem;
 }
 .banco-head h1 { font-size: 1.75rem; margin: 0.3rem 0 0.5rem; }
-.banco-head p { color: var(--text-soft); max-width: 45rem; }
+.banco-head p { color: var(--text-soft); }
 
 .banco-layout {
   display: grid;
@@ -344,3 +344,40 @@
 .ej-tag[data-ns="dificultad"][data-val="media"]   { color: #b88400; border-color: #b8840044; }
 .ej-tag[data-ns="dificultad"][data-val="dificil"] { color: #c23a3a; border-color: #c23a3a44; }
 .ej-tag[data-ns="descriptor_ib"] { color: var(--text); font-weight: 500; }
+
+/* ── Els resultats dels dos bancs, en llista (l'Àlex, 04/12/2026: «formato arxiu»,
+   menys targetes). Una fila per exercici o apunt: el títol i el que és a
+   l'esquerra, els botons a la dreta, i només les etiquetes que serveixen per
+   triar (dificultat, tema, concepte, unitat, idioma); la resta ja és als filtres. */
+.banco-results { gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.banco-results:empty { border: 0; }
+.ej-card {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.2rem; align-items: center;
+  padding: 0.75rem 1rem; border: 0; border-radius: 0; background: var(--bg);
+}
+.ej-card + .ej-card { border-top: 1px solid var(--border); }
+.ej-card:hover { background: var(--accent-soft, var(--bg-hover)); }
+.ej-card > * { grid-column: 1; min-width: 0; }
+.ej-card-top { margin: 0; }
+.ej-card-title { font-size: 0.95rem; }
+.ej-card-meta { margin: 0.15rem 0 0; }
+.ej-card > p { margin: 0.2rem 0 0 !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ej-card-tags { margin-top: 0.35rem; gap: 0.25rem; }
+.ej-tag { font-size: 0.68rem; padding: 0.05rem 0.4rem; }
+.ej-tag:is([data-ns="materia"], [data-ns="curso_academico"], [data-ns="idioma"], [data-ns="fuente"], [data-ns="origen"],
+  [data-ns="formato"], [data-ns="habilidad"], [data-ns="tipo_apunte"], [data-ns="ambito_bach"], [data-ns="ambito_iba"], [data-ns="ambito_eso"]) { display: none; }
+.ej-card-actions {
+  grid-column: 2; grid-row: 1 / span 4; margin: 0; padding: 0; border: 0;
+  flex-wrap: nowrap; align-self: center;
+}
+.ej-btn-cart { margin-left: 0; }
+.ej-btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.ej-btn-primary:hover { background: var(--accent); color: #fff; }
+.ej-card.in-cart { border-color: var(--border); box-shadow: inset 3px 0 0 var(--accent); }
+.ej-card-puntos { color: var(--accent); }
+@media (max-width: 640px) {
+  .ej-card { grid-template-columns: minmax(0, 1fr); }
+  .ej-card-actions { grid-column: 1; grid-row: auto; margin-top: 0.6rem; }
+}
+/* Al banc d'apunts cada apunt hi és en tres idiomes: l'idioma sí que ajuda a triar. */
+#apuntes-results .ej-tag[data-ns="idioma"] { display: inline-block; }

@@ -51,6 +51,54 @@ ROOTS = [
 
 OUTPUT = REPO / "assets" / "data" / "apuntes-index.json"
 
+# Els noms de les carpetes d'apunts de cursos anteriors (les de l'actual surten
+# de docencia-unitats.json). El cercador les ensenya amb aquest nom en lloc del
+# de la carpeta.
+NOMS_ANTERIORS = {
+    "u-distribucions-probabilitat": {"es": "Distribuciones de probabilidad", "ca": "Distribucions de probabilitat", "en": "Probability distributions"},
+    "u-equacions-sistemes": {"es": "Ecuaciones y sistemas", "ca": "Equacions i sistemes", "en": "Equations and systems"},
+    "u-funcions-reals": {"es": "Funciones reales", "ca": "Funcions reals", "en": "Real functions"},
+    "u-inequacions": {"es": "Inecuaciones", "ca": "Inequacions", "en": "Inequalities"},
+    "u-nombres-reals": {"es": "Números reales", "ca": "Nombres reals", "en": "Real numbers"},
+    "u-polinomis": {"es": "Polinomios", "ca": "Polinomis", "en": "Polynomials"},
+    "u-probabilitat": {"es": "Probabilidad", "ca": "Probabilitat", "en": "Probability"},
+    "u-cossos-revolucio": {"es": "Cuerpos de revolución", "ca": "Cossos de revolució", "en": "Solids of revolution"},
+    "u-fraccions": {"es": "Fracciones", "ca": "Fraccions", "en": "Fractions"},
+}
+# El que no és del curs 2026-27 és del 2025-26 (l'Àlex, 04/12/2026).
+CURS_ANTERIOR = {"es": "2025-26", "ca": "2025-26", "en": "2025-26"}
+
+RE_CODI_IB = re.compile(r"\b(NM|TANS|SL|HL)[ -](\d+)[.-](\d+)\b")
+
+
+def unitats_ib() -> tuple:
+    """La unitat d'IB HL de cada carpeta d'apunts: primer per apuntes_orden de
+    ib-unidades.json i, si no hi és, pel codi del temari (NM 3.6 → la primera
+    unitat que el té a tags_iba)."""
+    try:
+        d = json.loads((REPO / "assets" / "data" / "ib-unidades.json").read_text())
+    except (OSError, ValueError):
+        return {}, []
+    per_slug, per_codi = {}, []
+    for u in d.get("unidades_hl", []):
+        for sl in u.get("apuntes_orden") or []:
+            per_slug.setdefault(sl, u["id"])
+        per_codi.append((u["id"], set(u.get("tags_iba") or [])))
+    return per_slug, per_codi
+
+
+def unitat_ib(slug: str, titol: str, per_slug: dict, per_codi: list):
+    if slug in per_slug:
+        return per_slug[slug]
+    for text in (slug, titol):
+        m = RE_CODI_IB.search(text or "")
+        if m:
+            codi = f"{m.group(1)} {m.group(2)}.{m.group(3)}"
+            for uid, tags in per_codi:
+                if codi in tags:
+                    return uid
+    return None
+
 # ---- Regex para extracción rápida sin DOM parser ----
 RE_LANG = re.compile(r'<html\s+lang="([^"]+)"', re.IGNORECASE)
 RE_TITLE = re.compile(r'<title>\s*([^<]+?)\s*</title>', re.IGNORECASE | re.DOTALL)
@@ -371,6 +419,7 @@ def build_concept_inheritance() -> dict:
 
 def main():
     inheritance = build_concept_inheritance()
+    ib_slug, ib_codi = unitats_ib()
     apuntes = []
     for root in ROOTS:
         if not root.exists():
@@ -403,6 +452,12 @@ def main():
                     else:
                         ex_list = existing if isinstance(existing, list) else [existing]
                         rec["tags"][ns] = sorted(set(ex_list) | vs)
+                # A IB, cada concepte té la seva carpeta: el filtre «unitat» hi
+                # posa la unitat del curs (u08-…), no la carpeta.
+                if rec.get("materia") == "ib-ai-hl" and rec.get("unidad"):
+                    uid = unitat_ib(rec["unidad"], rec.get("titulo"), ib_slug, ib_codi)
+                    if uid:
+                        rec["tags"]["unidad"] = uid
                 # Recalcular search_text con los nuevos tags
                 rec["search_text"] = build_search_text(rec)
                 apuntes.append(rec)
@@ -449,6 +504,11 @@ def main():
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "count": len(apuntes),
         "apuntes": apuntes,
+        # Noms de les carpetes de cursos anteriors, per idioma («Probabilitat · 2025-26»).
+        "unidades_nom": {
+            k: {l: f"{v[l]} · {CURS_ANTERIOR[l]}" for l in v}
+            for k, v in NOMS_ANTERIORS.items()
+        },
     }
     OUTPUT.write_text(json.dumps(out, ensure_ascii=False, indent=2))
     print(f"✓ {OUTPUT.relative_to(REPO)}: {len(apuntes)} apuntes "
