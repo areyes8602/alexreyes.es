@@ -11,6 +11,10 @@
   --mono: 'JetBrains Mono', 'Fira Code', monospace;
   --radius: 10px; --radius-sm: 6px;
   --focus: #2563eb;
+  /* L'ample de la barra i de les pàgines d'índex: s'adapten a la pantalla fins a aquí.
+     Les pàgines de lectura (apunts, exàmens) es queden a 1100px, que és el que es llegeix bé. */
+  --ample: 1480px;
+  --marge: clamp(1.2rem, 3vw, 2.5rem);
 }
 [data-theme="dark"] {
   --focus: #60a5fa;
@@ -42,8 +46,8 @@ nav {
 }
 [data-theme="dark"] nav { background: rgba(10,10,10,0.92); }
 .nav-inner {
-  max-width: 1100px; margin: 0 auto;
-  padding: 0 2rem; height: 56px;
+  max-width: var(--ample); margin: 0 auto;
+  padding: 0 var(--marge); height: 56px;
   display: flex; align-items: center; gap: 1.5rem;
 }
 .nav-brand {
@@ -103,6 +107,8 @@ nav {
 
 /* ---- LAYOUT ---- */
 .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+/* Les pàgines d'índex (docència, hubs d'assignatura) i el peu fan servir tot l'ample. */
+.container.ample, footer .container { max-width: var(--ample); padding: 0 var(--marge); }
 
 /* ---- HERO ---- */
 .hero { padding: 5rem 0 3rem; }
@@ -386,6 +392,10 @@ a.news-text strong { color: var(--text); font-weight: 600; }
   align-items: center; margin-top: 0.5rem;
 }
 
+/* Els dos bancs (apunts i exercicis), un al costat de l'altre quan hi caben. */
+.bancs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1rem; margin-bottom: 2.5rem; }
+.bancs-grid .subject-card { height: 100%; }
+
 /* ---- ARCHIVE ---- */
 .archive-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; }
 .archive-card {
@@ -526,6 +536,78 @@ a.archive-item:hover {
 }
 .chapter-section.empty { opacity: 0.5; cursor: default; }
 .chapter-section svg { flex-shrink: 0; }
+
+/* ---- ARXIU: l'índex a l'esquerra i el full a la dreta ----
+   El mateix patró que l'arxivador d'Aunova. L'índex queda enganxat a dalt
+   mentre el full baixa; al telèfon, primer l'índex i, tocada una entrada,
+   el full sol amb «‹» per tornar (classe .dins). */
+.arx {
+  display: grid; grid-template-columns: 300px minmax(0, 1fr);
+  border: 1px solid var(--border); border-radius: var(--radius); overflow: clip;
+  background: linear-gradient(to right, var(--bg-subtle) 300px, var(--bg) 300px);
+  margin-top: 1.5rem; align-items: start;
+}
+.arx-l {
+  position: sticky; top: 56px; max-height: calc(100vh - 56px); overflow-y: auto;
+  padding: 0.6rem 0.6rem 1rem;
+}
+.arx-g {
+  font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--text-faint); padding: 1rem 0.7rem 0.35rem;
+}
+.arx-g:first-child { padding-top: 0.5rem; }
+.arx-i {
+  display: block; padding: 0.5rem 0.7rem; border-radius: var(--radius-sm);
+  color: var(--text); text-decoration: none; border-left: 2px solid transparent;
+}
+.arx-i:hover { background: var(--bg-hover); opacity: 1; }
+.arx-i.on { background: var(--bg); border-left-color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+.arx-i.buida .arx-tt { color: var(--text-faint); }
+.arx-it { display: flex; align-items: baseline; gap: 0.5rem; font-size: 0.88rem; font-weight: 500; line-height: 1.3; }
+.arx-i.on .arx-it { font-weight: 600; }
+.arx-num { font-family: var(--mono); font-size: 0.72rem; color: var(--text-faint); flex: none; min-width: 1.3rem; }
+.arx-tt { min-width: 0; }
+.arx-n { margin-left: auto; flex: none; font-family: var(--mono); font-size: 0.7rem; color: var(--text-faint); }
+.arx-ara {
+  flex: none; font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.06em; text-transform: uppercase;
+  background: var(--text); color: var(--bg); padding: 0.05rem 0.4rem; border-radius: 4px; align-self: center;
+}
+.arx-ara + .arx-n { margin-left: 0.3rem; }
+.arx-it .arx-ara { margin-left: auto; }
+.arx-is { display: block; font-size: 0.74rem; color: var(--text-faint); margin: 0.1rem 0 0 1.8rem; }
+.arx-p { min-width: 0; border-left: 1px solid var(--border); min-height: 100%; }
+.arx-pag { padding: 1.6rem 2rem 2.2rem; }
+.arx-torna {
+  display: none; font: inherit; font-size: 0.85rem; font-weight: 600; color: var(--text);
+  background: none; border: 0; padding: 0 0 0.9rem; cursor: pointer;
+}
+.arx-cap { display: flex; align-items: baseline; gap: 0.8rem; }
+.arx-cap h2 { font-size: 1.5rem; }
+.arx-capn { font-family: var(--mono); font-size: 0.95rem; color: var(--text-faint); }
+.arx-desc { color: var(--text-soft); font-size: 0.92rem; margin: 0.4rem 0 0; max-width: 46rem; }
+.arx-pag .unit-meta { margin: 0.6rem 0 0; }
+.arx-h3 {
+  font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--text-faint); margin: 1.8rem 0 0.7rem; display: flex; align-items: center; gap: 0.5rem;
+}
+.arx-comp { font-family: var(--mono); font-weight: 500; letter-spacing: 0; }
+.arx-pag .chapter-sections { margin-top: 0; }
+.arx-llista { list-style: none; border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+.arx-llista li + li { border-top: 1px solid var(--border); }
+.arx-llista a { display: flex; align-items: baseline; gap: 0.7rem; padding: 0.65rem 0.9rem; font-size: 0.9rem; }
+.arx-llista a:hover { background: var(--bg-hover); opacity: 1; }
+.arx-fl { margin-left: auto; color: var(--text-faint); }
+.arx-buit { color: var(--text-faint); font-size: 0.88rem; }
+@media (max-width: 760px) {
+  .arx { grid-template-columns: minmax(0, 1fr); background: var(--bg); }
+  .arx:not(.dins) { background: var(--bg-subtle); }
+  .arx-l { position: static; max-height: none; }
+  .arx-p { border-left: 0; }
+  .arx.dins .arx-l { display: none; }
+  .arx:not(.dins) .arx-p { display: none; }
+  .arx-torna { display: block; }
+  .arx-pag { padding: 1.1rem 1rem 1.6rem; }
+}
 
 /* ---- PROMO TABS ---- */
 .promo-tabs {
