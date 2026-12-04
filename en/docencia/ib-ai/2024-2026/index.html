@@ -130,8 +130,9 @@ const UNIDAD_ACTUAL = "";
 const PROMO = "2024-2026";
 const LP = "/en";
 const LANG = "en";
+const BANCS = {"apunts": "/en/docencia/apuntes/#materia=ib-ai-hl", "ex": "/en/docencia/ejercicios/#materia=ib-ai-hl,ib-ai-sl"};
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const LABELS_JS = {"exam_questions": "questions", "exam_question": "question", "exam_points": "points", "exam_btn_pdf": "PDF", "exam_btn_html": "View questions and solutions", "globals_empty": "No comprehensive exams published yet.", "globals_load_error": "Could not load the exam list.", "section_card_apunts": "Notes", "section_card_fitxes": "Exercise list", "section_card_examen": "Exam and solutions", "unidad_empty": "No content published yet", "unidad_covers": "Covers", "meta_ejercicio": "exercise", "meta_ejercicios": "exercises", "arx_g_eval": "Assessment", "arx_back": "‹ All units", "arx_apunts_h": "Notes for this unit", "arx_material_h": "Material", "arx_now": "now", "arx_no_apunts": "No notes published for this unit yet.", "arx_n_apunts": "notes", "exams_unit_title": "Exams from this unit", "no_exams_unit": "No exams published for this unit yet.", "exams_h2": "Exams", "exams_help": "Chronological list of official exams. Each exam is tagged with the NM/TANS subtopics it covers.", "ib_blocks_h2": "Search by IB syllabus", "ib_blocks_help": "Official syllabus index: 5 topics (T1-T5) with their NM subtopics (shared SL/HL) and TANS (HL only). Useful for exam revision — each subtopic lists the teaching units and exercises that cover it.", "promo_sl_intro": "SL shares most chapters with HL, with less depth on some topics and without the HL-exclusive chapters.", "section_card_manuscrits": "Handwritten notes", "section_card_examens": "Exams", "arx_exams_sub": "All: unit, comprehensive and previous years", "exams_this_year": "This year", "exams_prev": "From previous years", "exams_prev_promo": "Cohort", "exams_all_help_ib": "Every exam: first this cohort's, then those from previous cohorts."};
+const LABELS_JS = {"exam_questions": "questions", "exam_question": "question", "exam_points": "points", "exam_btn_pdf": "PDF", "exam_btn_html": "View questions and solutions", "globals_empty": "No comprehensive exams published yet.", "globals_load_error": "Could not load the exam list.", "section_card_apunts": "Notes", "section_card_fitxes": "Exercise list", "section_card_examen": "Exam and solutions", "unidad_empty": "No content published yet", "unidad_covers": "Covers", "meta_ejercicio": "exercise", "meta_ejercicios": "exercises", "arx_g_eval": "Assessment", "arx_back": "‹ All units", "arx_apunts_h": "Notes for this unit", "arx_material_h": "Material", "arx_now": "now", "arx_no_apunts": "No notes published for this unit yet.", "arx_n_apunts": "notes", "exams_unit_title": "Exams from this unit", "no_exams_unit": "No exams published for this unit yet.", "exams_h2": "Exams", "exams_help": "Chronological list of official exams. Each exam is tagged with the NM/TANS subtopics it covers.", "ib_blocks_h2": "Search by IB syllabus", "ib_blocks_help": "Official syllabus index: 5 topics (T1-T5) with their NM subtopics (shared SL/HL) and TANS (HL only). Useful for exam revision — each subtopic lists the teaching units and exercises that cover it.", "promo_sl_intro": "SL shares most chapters with HL, with less depth on some topics and without the HL-exclusive chapters.", "section_card_manuscrits": "Handwritten notes", "section_card_examens": "Exams", "arx_exams_sub": "All: unit, comprehensive and previous years", "exams_this_year": "This year", "exams_prev": "From previous years", "exams_prev_promo": "Cohort", "exams_all_help_ib": "Every exam: first this cohort's, then those from previous cohorts.", "cerca_g": "Search", "cerca_apunts": "In the notes", "cerca_apunts_s": "Notes bank, this subject only", "cerca_ex": "In exercises and exams", "cerca_ex_s": "Exercise bank, this subject only"};
 
 function fmtFecha(iso) { if(!iso) return ''; const [y,m,d]=iso.split('-'); return `${parseInt(d,10)} ${MONTHS[parseInt(m,10)-1]} ${y}`; }
 function escHtml(s) { return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
@@ -218,7 +219,8 @@ function pintaIndex(triat) {
   const nEx = EST.ok ? `<span class="arx-n">${EST.exams.length + EST.prev.length}</span>` : '';
   html += `<div class="arx-g">${LABELS_JS.arx_g_eval}</div>`
     + `<a class="arx-i${triat==='examenes'?' on':''}" href="#examenes" data-id="examenes"><span class="arx-it"><span class="arx-tt">${LABELS_JS.exams_h2}</span>${nEx}</span><span class="arx-is">${LABELS_JS.arx_exams_sub}</span></a>`
-    + `<a class="arx-i${triat==='syllabus'?' on':''}" href="#syllabus" data-id="syllabus"><span class="arx-it"><span class="arx-tt">${LABELS_JS.ib_blocks_h2}</span></span></a>`;
+    + `<a class="arx-i${triat==='syllabus'?' on':''}" href="#syllabus" data-id="syllabus"><span class="arx-it"><span class="arx-tt">${LABELS_JS.ib_blocks_h2}</span></span></a>`
+    + `<div class="arx-g">${LABELS_JS.cerca_g}</div><a class="arx-i" href="${BANCS.apunts}"><span class="arx-it"><span class="arx-tt">${LABELS_JS.cerca_apunts}</span><span class="arx-n">↗</span></span><span class="arx-is">${LABELS_JS.cerca_apunts_s}</span></a><a class="arx-i" href="${BANCS.ex}"><span class="arx-it"><span class="arx-tt">${LABELS_JS.cerca_ex}</span><span class="arx-n">↗</span></span><span class="arx-is">${LABELS_JS.cerca_ex_s}</span></a>`;
   document.getElementById('arx-l').innerHTML = html;
 }
 
@@ -312,7 +314,7 @@ function surt() {
 }
 document.getElementById('arx-l').addEventListener('click', ev => {
   const a = ev.target.closest('.arx-i');
-  if (!a) return;
+  if (!a || !a.dataset.id) return;
   ev.preventDefault();
   history.replaceState(null, '', '#' + a.dataset.id);
   document.getElementById('arx').classList.add('dins');

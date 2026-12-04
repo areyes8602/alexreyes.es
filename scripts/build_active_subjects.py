@@ -85,6 +85,11 @@ LABELS = {
         "section_card_formulari": "Formulario",
         "section_card_manuscrits": "Apuntes manuscritos",
         "section_card_examens": "Exámenes",
+        "cerca_g": "Buscar",
+        "cerca_apunts": "En los apuntes",
+        "cerca_apunts_s": "Banco de apuntes, solo de esta asignatura",
+        "cerca_ex": "En los ejercicios y exámenes",
+        "cerca_ex_s": "Banco de ejercicios, solo de esta asignatura",
         "arx_exams_sub": "Todos: de unidad, globales y de cursos anteriores",
         "exams_this_year": "Este curso",
         "exams_prev": "De cursos anteriores",
@@ -164,6 +169,11 @@ LABELS = {
         "section_card_formulari": "Formulari",
         "section_card_manuscrits": "Apunts manuscrits",
         "section_card_examens": "Exàmens",
+        "cerca_g": "Cercar",
+        "cerca_apunts": "Als apunts",
+        "cerca_apunts_s": "Banc d'apunts, només d'aquesta assignatura",
+        "cerca_ex": "Als exercicis i exàmens",
+        "cerca_ex_s": "Banc d'exercicis, només d'aquesta assignatura",
         "arx_exams_sub": "Tots: d'unitat, globals i de cursos anteriors",
         "exams_this_year": "Aquest curs",
         "exams_prev": "De cursos anteriors",
@@ -243,6 +253,11 @@ LABELS = {
         "section_card_formulari": "Formula sheet",
         "section_card_manuscrits": "Handwritten notes",
         "section_card_examens": "Exams",
+        "cerca_g": "Search",
+        "cerca_apunts": "In the notes",
+        "cerca_apunts_s": "Notes bank, this subject only",
+        "cerca_ex": "In exercises and exams",
+        "cerca_ex_s": "Exercise bank, this subject only",
         "arx_exams_sub": "All: unit, comprehensive and previous years",
         "exams_this_year": "This year",
         "exams_prev": "From previous years",
@@ -1067,7 +1082,9 @@ const CURS = {curs_tag_json};
 const ANTERIORS = {json.dumps(mapa_anteriors(s), ensure_ascii=False)};
 const MONTHS = {months_js};
 const LANG = {json.dumps(lang)};
-const LABELS_JS = {json.dumps({k: L[k] for k in ['exam_questions','exam_question','exam_points','exam_btn_pdf','exam_btn_html','no_exams_unit','exams_unit_title','globals_empty','globals_load_error','section_card_apunts','section_card_fitxes','section_card_solucions','section_card_formulari','section_card_manuscrits','unit_meta_book','unit_meta_dates','unit_meta_trim','examens_count_one','examens_count_many','trimestre_tag','summary_exams_label','summary_fitxes_label','summary_apunts_label','summary_yes','summary_no','arx_g_units','arx_g_eval','arx_back','arx_apunts_h','arx_material_h','arx_now','arx_globals_sub','arx_no_apunts','arx_n_apunts','globals_h2','globals_help','units_h2_regular','section_card_examens','arx_exams_sub','exams_this_year','exams_prev','exams_prev_course','exams_all_help','exams_h2']}, ensure_ascii=False)};
+// Els dos bancs, ja filtrats per aquesta matèria (llegeixen el filtre de l'adreça).
+const BANCS = {json.dumps({'apunts': f"{lang_prefix(lang)}/docencia/apuntes/#materia={s['materia_filter']}", 'ex': f"{lang_prefix(lang)}/docencia/ejercicios/#materia={s['materia_filter']}"})};
+const LABELS_JS = {json.dumps({k: L[k] for k in ['exam_questions','exam_question','exam_points','exam_btn_pdf','exam_btn_html','no_exams_unit','exams_unit_title','globals_empty','globals_load_error','section_card_apunts','section_card_fitxes','section_card_solucions','section_card_formulari','section_card_manuscrits','unit_meta_book','unit_meta_dates','unit_meta_trim','examens_count_one','examens_count_many','trimestre_tag','summary_exams_label','summary_fitxes_label','summary_apunts_label','summary_yes','summary_no','arx_g_units','arx_g_eval','arx_back','arx_apunts_h','arx_material_h','arx_now','arx_globals_sub','arx_no_apunts','arx_n_apunts','globals_h2','globals_help','units_h2_regular','section_card_examens','arx_exams_sub','exams_this_year','exams_prev','exams_prev_course','exams_all_help','exams_h2','cerca_g','cerca_apunts','cerca_apunts_s','cerca_ex','cerca_ex_s']}, ensure_ascii=False)};
 
 function unitNumOf(colId) {{ const m=(colId||'').match(/-u(\\d{{1,2}})\\b/); return m ? m[1].padStart(2,'0') : null; }}
 function isGlobal(colId) {{ if(!colId) return false; if(unitNumOf(colId)) return false; return /-g\\d+\\b|-final\\b|-rec\\b|-simulacre\\b/.test(colId); }}
@@ -1159,6 +1176,7 @@ function pintaIndex(triat) {{
   }}
   const nG = EST.examsOk ? totsAra().length + Object.values(EST.prev).reduce((a, l) => a + l.length, 0) : '';
   html += `<div class="arx-g">${{LABELS_JS.arx_g_eval}}</div><a class="arx-i${{triat==='globals'?' on':''}}" href="#globals" data-id="globals"><span class="arx-it"><span class="arx-tt">${{LABELS_JS.exams_h2}}</span>${{nG!==''?`<span class="arx-n">${{nG}}</span>`:''}}</span><span class="arx-is">${{LABELS_JS.arx_exams_sub}}</span></a>`;
+  html += `<div class="arx-g">${{LABELS_JS.cerca_g}}</div><a class="arx-i" href="${{BANCS.apunts}}"><span class="arx-it"><span class="arx-tt">${{LABELS_JS.cerca_apunts}}</span><span class="arx-n">↗</span></span><span class="arx-is">${{LABELS_JS.cerca_apunts_s}}</span></a><a class="arx-i" href="${{BANCS.ex}}"><span class="arx-it"><span class="arx-tt">${{LABELS_JS.cerca_ex}}</span><span class="arx-n">↗</span></span><span class="arx-is">${{LABELS_JS.cerca_ex_s}}</span></a>`;
   nav.innerHTML = html;
 }}
 
@@ -1249,7 +1267,7 @@ function surt() {{
 }}
 document.getElementById('arx-l').addEventListener('click', ev => {{
   const a = ev.target.closest('.arx-i');
-  if (!a) return;
+  if (!a || !a.dataset.id) return;
   ev.preventDefault();
   history.replaceState(null, '', '#' + a.dataset.id);
   document.getElementById('arx').classList.add('dins');
@@ -1466,8 +1484,9 @@ const UNIDAD_ACTUAL = {json.dumps("" if s.get("archived") else unidad_actual, en
 const PROMO = {json.dumps(promo)};
 const LP = {json.dumps(lang_prefix(lang))};
 const LANG = {json.dumps(lang)};
+const BANCS = {json.dumps({'apunts': f"{lang_prefix(lang)}/docencia/apuntes/#materia=ib-ai-hl", 'ex': f"{lang_prefix(lang)}/docencia/ejercicios/#materia=ib-ai-hl,ib-ai-sl"})};
 const MONTHS = {months_js};
-const LABELS_JS = {json.dumps({k: L[k] for k in ['exam_questions','exam_question','exam_points','exam_btn_pdf','exam_btn_html','globals_empty','globals_load_error','section_card_apunts','section_card_fitxes','section_card_examen','unidad_empty','unidad_covers','meta_ejercicio','meta_ejercicios','arx_g_eval','arx_back','arx_apunts_h','arx_material_h','arx_now','arx_no_apunts','arx_n_apunts','exams_unit_title','no_exams_unit','exams_h2','exams_help','ib_blocks_h2','ib_blocks_help','promo_sl_intro','section_card_manuscrits','section_card_examens','arx_exams_sub','exams_this_year','exams_prev','exams_prev_promo','exams_all_help_ib']}, ensure_ascii=False)};
+const LABELS_JS = {json.dumps({k: L[k] for k in ['exam_questions','exam_question','exam_points','exam_btn_pdf','exam_btn_html','globals_empty','globals_load_error','section_card_apunts','section_card_fitxes','section_card_examen','unidad_empty','unidad_covers','meta_ejercicio','meta_ejercicios','arx_g_eval','arx_back','arx_apunts_h','arx_material_h','arx_now','arx_no_apunts','arx_n_apunts','exams_unit_title','no_exams_unit','exams_h2','exams_help','ib_blocks_h2','ib_blocks_help','promo_sl_intro','section_card_manuscrits','section_card_examens','arx_exams_sub','exams_this_year','exams_prev','exams_prev_promo','exams_all_help_ib','cerca_g','cerca_apunts','cerca_apunts_s','cerca_ex','cerca_ex_s']}, ensure_ascii=False)};
 
 function fmtFecha(iso) {{ if(!iso) return ''; const [y,m,d]=iso.split('-'); return `${{parseInt(d,10)}} ${{MONTHS[parseInt(m,10)-1]}} ${{y}}`; }}
 function escHtml(s) {{ return String(s||'').replace(/[&<>"']/g, c => ({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[c])); }}
@@ -1554,7 +1573,8 @@ function pintaIndex(triat) {{
   const nEx = EST.ok ? `<span class="arx-n">${{EST.exams.length + EST.prev.length}}</span>` : '';
   html += `<div class="arx-g">${{LABELS_JS.arx_g_eval}}</div>`
     + `<a class="arx-i${{triat==='examenes'?' on':''}}" href="#examenes" data-id="examenes"><span class="arx-it"><span class="arx-tt">${{LABELS_JS.exams_h2}}</span>${{nEx}}</span><span class="arx-is">${{LABELS_JS.arx_exams_sub}}</span></a>`
-    + `<a class="arx-i${{triat==='syllabus'?' on':''}}" href="#syllabus" data-id="syllabus"><span class="arx-it"><span class="arx-tt">${{LABELS_JS.ib_blocks_h2}}</span></span></a>`;
+    + `<a class="arx-i${{triat==='syllabus'?' on':''}}" href="#syllabus" data-id="syllabus"><span class="arx-it"><span class="arx-tt">${{LABELS_JS.ib_blocks_h2}}</span></span></a>`
+    + `<div class="arx-g">${{LABELS_JS.cerca_g}}</div><a class="arx-i" href="${{BANCS.apunts}}"><span class="arx-it"><span class="arx-tt">${{LABELS_JS.cerca_apunts}}</span><span class="arx-n">↗</span></span><span class="arx-is">${{LABELS_JS.cerca_apunts_s}}</span></a><a class="arx-i" href="${{BANCS.ex}}"><span class="arx-it"><span class="arx-tt">${{LABELS_JS.cerca_ex}}</span><span class="arx-n">↗</span></span><span class="arx-is">${{LABELS_JS.cerca_ex_s}}</span></a>`;
   document.getElementById('arx-l').innerHTML = html;
 }}
 
@@ -1648,7 +1668,7 @@ function surt() {{
 }}
 document.getElementById('arx-l').addEventListener('click', ev => {{
   const a = ev.target.closest('.arx-i');
-  if (!a) return;
+  if (!a || !a.dataset.id) return;
   ev.preventDefault();
   history.replaceState(null, '', '#' + a.dataset.id);
   document.getElementById('arx').classList.add('dins');
