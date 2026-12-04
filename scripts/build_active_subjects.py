@@ -1006,14 +1006,17 @@ function escHtml(s) {{ return String(s||'').replace(/[&<>"']/g, c => ({{'&':'&am
 // (el mateix patró que l'arxivador d'Aunova). L'adreça porta la unitat (#u04)
 // per poder-hi tornar i enllaçar-la; d'entrada s'obre la que toca ara.
 const EST = {{ byUnit: {{}}, globals: [], apunts: null, examsOk: null }};
-const MESOS = MONTHS.map(m => m.toLowerCase());
+// Les dates de les unitats són a la llengua de la font (sovint en català), no a la de la
+// pàgina: es reconeixen els mesos en català, castellà i anglès.
+const MESOS = [{json.dumps(MONTHS['ca'])}, {json.dumps(MONTHS['es'])}, {json.dumps(MONTHS['en'])}].map(l => l.map(m => m.toLowerCase()));
 
 // La unitat «ara»: la que té les dates d'avui; si no n'hi ha cap amb dates,
 // l'última que ja té apunts publicats.
 function dataDe(txt, primerAny) {{
   const m = String(txt||'').trim().toLowerCase().match(/^(\\d{{1,2}})\\s+(\\S+)/);
   if (!m) return null;
-  const mes = MESOS.findIndex(x => m[2].startsWith(x.slice(0,3)));
+  let mes = -1;
+  for (const llista of MESOS) {{ mes = llista.findIndex(x => m[2].startsWith(x.slice(0,3))); if (mes >= 0) break; }}
   if (mes < 0) return null;
   return new Date(mes >= 8 ? primerAny : primerAny + 1, mes, +m[1]);
 }}

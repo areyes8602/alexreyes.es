@@ -872,7 +872,22 @@ npx wrangler d1 execute tutoria --remote --command "SELECT
 - Soluciones colapsables: `<details class="solucion"><summary>Solución</summary>`.
 - Toolbar PDF en fichas: `.fitxa-toolbar` con `.fitxa-btn-primary` (purple)
   y `.fitxa-btn-secondary` (white).
-- Sin grid en hubs. Sin TOC sticky. Sin "Ver unidad detallada" duplicada.
+- Sin "Ver unidad detallada" duplicada.
+
+## Hubs de asignatura: formato arxiu y ancho adaptable
+
+(Propuesta del 04/12/2026, PR «formato arxiu».) Sustituye a la antigua regla
+«sin grid en hubs, sin TOC sticky» **solo** en los hubs de asignatura:
+
+- Los hubs regulares (`build_active_subjects.py`, `render_regular_hub`) usan el
+  **arxiu**, el mismo patrón que el arxivador de Aunova: índice de unidades a la
+  izquierda (pegado arriba al hacer scroll) y la unidad elegida a la derecha
+  (material, lista de apuntes por apartados y exámenes). La unidad va en la
+  dirección (`#u04`); de entrada, la que toca ahora. En el móvil, primero el
+  índice y después la unidad con «‹». Clases `.arx*` en `style.css`.
+- **Ancho**: la barra, el pie, `/docencia/` y los hubs usan `.container.ample`
+  (hasta `--ample`, 1480px). Las páginas de lectura (apuntes, exámenes) se
+  quedan en `.container` (1100px).
 
 Si modificas estilos visuales, edita `/assets/css/aula.css` (no inline). Los
 colores de las cajas de los apuntes están en `/assets/css/apunts.css` (ver
