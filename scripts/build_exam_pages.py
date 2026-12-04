@@ -187,7 +187,17 @@ def summary_for(ejercicio, lang='es'):
     if len(aps) > 3:
         summary += "…"
     if len(summary) > 240:
-        summary = summary[:237].rstrip() + "…"
+        # No es talla mai una fórmula a mitges: si el tall cau dins d'un $…$,
+        # es tanca el resum a l'últim apartat sencer que hi cap.
+        cut = summary[:237]
+        if cut.count("$") % 2:
+            kept = []
+            for t in pieces:
+                if len("; ".join(kept + [t])) > 237:
+                    break
+                kept.append(t)
+            cut = "; ".join(kept) if kept else cut[:cut.rfind("$")]
+        summary = cut.rstrip(" ;") + "…"
     return f'<p style="color:var(--text-soft);font-size:0.88rem">{esc(summary)}</p>'
 
 
