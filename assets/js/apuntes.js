@@ -262,7 +262,7 @@
         (UNITATS_MAT[MAT_DE[mk] || mk] ||= {})[m[1]] = nom;
       }
     } catch (e) {}
-    // Les carpetes de cursos anteriors («Probabilitat · curs anterior»).
+    // Les carpetes de cursos anteriors («Probabilitat · 2025-26»).
     for (const [k, v] of Object.entries(idx.unidades_nom || {})) {
       if (!UNITATS[k]) UNITATS[k] = v[LANG] || v.es || k;
     }

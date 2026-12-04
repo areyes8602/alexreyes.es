@@ -65,7 +65,8 @@ NOMS_ANTERIORS = {
     "u-cossos-revolucio": {"es": "Cuerpos de revolución", "ca": "Cossos de revolució", "en": "Solids of revolution"},
     "u-fraccions": {"es": "Fracciones", "ca": "Fraccions", "en": "Fractions"},
 }
-CURS_ANTERIOR = {"es": "curso anterior", "ca": "curs anterior", "en": "previous year"}
+# El que no és del curs 2026-27 és del 2025-26 (l'Àlex, 04/12/2026).
+CURS_ANTERIOR = {"es": "2025-26", "ca": "2025-26", "en": "2025-26"}
 
 RE_CODI_IB = re.compile(r"\b(NM|TANS|SL|HL)[ -](\d+)[.-](\d+)\b")
 
@@ -503,7 +504,7 @@ def main():
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "count": len(apuntes),
         "apuntes": apuntes,
-        # Noms de les carpetes de cursos anteriors, per idioma («Probabilitat · curs anterior»).
+        # Noms de les carpetes de cursos anteriors, per idioma («Probabilitat · 2025-26»).
         "unidades_nom": {
             k: {l: f"{v[l]} · {CURS_ANTERIOR[l]}" for l in v}
             for k, v in NOMS_ANTERIORS.items()
