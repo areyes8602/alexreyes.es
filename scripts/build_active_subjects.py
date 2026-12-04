@@ -9,6 +9,7 @@ UI chrome (nav, headings, button labels, descriptions) is translated.
 
 Re-run after editing data/labels to keep all 3 langs in sync.
 """
+import unicodedata
 import json
 import re
 from pathlib import Path
@@ -83,6 +84,14 @@ LABELS = {
         "section_card_solucions": "Soluciones",
         "section_card_formulari": "Formulario",
         "section_card_manuscrits": "Apuntes manuscritos",
+        "section_card_examens": "Exámenes",
+        "arx_exams_sub": "Todos: de unidad, globales y de cursos anteriores",
+        "exams_this_year": "Este curso",
+        "exams_prev": "De cursos anteriores",
+        "exams_prev_course": "Curso",
+        "exams_all_help": "Todos los exámenes: primero los de este curso (de unidad y globales) y después los de cursos anteriores.",
+        "exams_all_help_ib": "Todos los exámenes: primero los de esta promoción y después los de promociones anteriores.",
+        "exams_prev_promo": "Promoción",
         "section_card_extra": "Recursos extra",
         "section_card_examen": "Examen y corrección",
         "unit_meta_book": "Libro",
@@ -154,6 +163,14 @@ LABELS = {
         "section_card_solucions": "Solucions",
         "section_card_formulari": "Formulari",
         "section_card_manuscrits": "Apunts manuscrits",
+        "section_card_examens": "Exàmens",
+        "arx_exams_sub": "Tots: d'unitat, globals i de cursos anteriors",
+        "exams_this_year": "Aquest curs",
+        "exams_prev": "De cursos anteriors",
+        "exams_prev_course": "Curs",
+        "exams_all_help": "Tots els exàmens: primer els d'aquest curs (d'unitat i globals) i després els de cursos anteriors.",
+        "exams_all_help_ib": "Tots els exàmens: primer els d'aquesta promoció i després els de promocions anteriors.",
+        "exams_prev_promo": "Promoció",
         "section_card_extra": "Recursos extra",
         "section_card_examen": "Examen i correcció",
         "unit_meta_book": "Llibre",
@@ -225,6 +242,14 @@ LABELS = {
         "section_card_solucions": "Solutions",
         "section_card_formulari": "Formula sheet",
         "section_card_manuscrits": "Handwritten notes",
+        "section_card_examens": "Exams",
+        "arx_exams_sub": "All: unit, comprehensive and previous years",
+        "exams_this_year": "This year",
+        "exams_prev": "From previous years",
+        "exams_prev_course": "Year",
+        "exams_all_help": "Every exam: first this year's (unit and comprehensive), then those from previous years.",
+        "exams_all_help_ib": "Every exam: first this cohort's, then those from previous cohorts.",
+        "exams_prev_promo": "Cohort",
         "section_card_extra": "Extra resources",
         "section_card_examen": "Exam and solutions",
         "unit_meta_book": "Book",
@@ -858,6 +883,49 @@ def any_tag(year):
     return f"{m.group(1)}-{m.group(1)[:2]}{m.group(2)}" if m else None
 
 
+def _arrels(titol):
+    """Les arrels (cinc lletres, sense accents) de les paraules amb contingut d'un títol."""
+    t = unicodedata.normalize("NFKD", titol.lower())
+    t = "".join(c for c in t if not unicodedata.combining(c))
+    buides = {"dels", "les", "una", "con", "sus", "para", "and", "the", "amb", "per"}
+    return [w[:5] for w in re.findall(r"[a-z]+", t) if len(w) > 3 and w not in buides]
+
+
+def mapa_anteriors(s):
+    """Per a cada curs arxivat anterior al de la pàgina: número d'unitat d'aquell
+    curs → número de la unitat d'ara que tracta el mateix.
+
+    Els números canvien d'un curs a l'altre, per això es casen pel TÍTOL: guanya
+    la unitat d'ara amb més arrels en comú i, en empat, la que conté la primera
+    paraula del títol vell. Si no en comparteix cap, l'examen surt només al
+    llistat d'exàmens, no a cap unitat. Una unitat pot forçar-ho amb
+    `"anteriors": {"2025-2026": ["03", "04"]}`.
+    """
+    actual = any_tag(s.get("year_current")) or ""
+    ara = [(u["num"], _arrels(u["title"])) for u in s.get("units", [])]
+    out = {}
+    for a in s.get("archived_years", []):
+        if a["slug"] >= actual:
+            continue
+        m = {}
+        for v in a.get("units", []):
+            rv = _arrels(v["title"])
+            if not rv:
+                continue
+            millor, punts = None, (0, 0)
+            for num, ru in ara:
+                p = (len(set(rv) & set(ru)), 1 if rv[0] in ru else 0)
+                if p[0] and p > punts:
+                    millor, punts = num, p
+            if millor:
+                m[v["num"]] = millor
+        for u in s.get("units", []):
+            for vnum in (u.get("anteriors") or {}).get(a["slug"], []):
+                m[vnum] = u["num"]
+        out[a["slug"]] = m
+    return out
+
+
 def render_regular_hub(s, lang):
     L = LABELS[lang]
     code = s["code"]
@@ -994,9 +1062,12 @@ const MATERIA = {json.dumps(s['materia_filter'])};
 // l'altre: sense aquest filtre, un examen de la 09 de l'any passat sortiria
 // aquest any sota la unitat que ara porta el número 09, que és una altra.
 const CURS = {curs_tag_json};
+// Exàmens de cursos anteriors: número de la unitat d'aquell curs → unitat d'ara
+// (es casen pel títol, a mapa_anteriors). Els que no hi casen surten només al llistat.
+const ANTERIORS = {json.dumps(mapa_anteriors(s), ensure_ascii=False)};
 const MONTHS = {months_js};
 const LANG = {json.dumps(lang)};
-const LABELS_JS = {json.dumps({k: L[k] for k in ['exam_questions','exam_question','exam_points','exam_btn_pdf','exam_btn_html','no_exams_unit','exams_unit_title','globals_empty','globals_load_error','section_card_apunts','section_card_fitxes','section_card_solucions','section_card_formulari','section_card_manuscrits','unit_meta_book','unit_meta_dates','unit_meta_trim','examens_count_one','examens_count_many','trimestre_tag','summary_exams_label','summary_fitxes_label','summary_apunts_label','summary_yes','summary_no','arx_g_units','arx_g_eval','arx_back','arx_apunts_h','arx_material_h','arx_now','arx_globals_sub','arx_no_apunts','arx_n_apunts','globals_h2','globals_help','units_h2_regular']}, ensure_ascii=False)};
+const LABELS_JS = {json.dumps({k: L[k] for k in ['exam_questions','exam_question','exam_points','exam_btn_pdf','exam_btn_html','no_exams_unit','exams_unit_title','globals_empty','globals_load_error','section_card_apunts','section_card_fitxes','section_card_solucions','section_card_formulari','section_card_manuscrits','unit_meta_book','unit_meta_dates','unit_meta_trim','examens_count_one','examens_count_many','trimestre_tag','summary_exams_label','summary_fitxes_label','summary_apunts_label','summary_yes','summary_no','arx_g_units','arx_g_eval','arx_back','arx_apunts_h','arx_material_h','arx_now','arx_globals_sub','arx_no_apunts','arx_n_apunts','globals_h2','globals_help','units_h2_regular','section_card_examens','arx_exams_sub','exams_this_year','exams_prev','exams_prev_course','exams_all_help','exams_h2']}, ensure_ascii=False)};
 
 function unitNumOf(colId) {{ const m=(colId||'').match(/-u(\\d{{1,2}})\\b/); return m ? m[1].padStart(2,'0') : null; }}
 function isGlobal(colId) {{ if(!colId) return false; if(unitNumOf(colId)) return false; return /-g\\d+\\b|-final\\b|-rec\\b|-simulacre\\b/.test(colId); }}
@@ -1005,7 +1076,7 @@ function escHtml(s) {{ return String(s||'').replace(/[&<>"']/g, c => ({{'&':'&am
 // ─── L'ARXIU: l'índex de les unitats a l'esquerra i, a la dreta, la que s'ha triat ──
 // (el mateix patró que l'arxivador d'Aunova). L'adreça porta la unitat (#u04)
 // per poder-hi tornar i enllaçar-la; d'entrada s'obre la que toca ara.
-const EST = {{ byUnit: {{}}, globals: [], apunts: null, examsOk: null }};
+const EST = {{ byUnit: {{}}, globals: [], prevByUnit: {{}}, prev: {{}}, apunts: null, examsOk: null }};
 // Les dates de les unitats són a la llengua de la font (sovint en català), no a la de la
 // pàgina: es reconeixen els mesos en català, castellà i anglès.
 const MESOS = [{json.dumps(MONTHS['ca'])}, {json.dumps(MONTHS['es'])}, {json.dumps(MONTHS['en'])}].map(l => l.map(m => m.toLowerCase()));
@@ -1086,20 +1157,24 @@ function pintaIndex(triat) {{
     const buida = !(u.apunts || u.manuscrits || u.fitxes || nEx) ? ' buida' : '';
     html += `<a class="arx-i${{'u'+u.num===triat?' on':''}}${{buida}}" href="#u${{u.num}}" data-id="u${{u.num}}"><span class="arx-it"><span class="arx-num">${{u.num}}</span><span class="arx-tt">${{escHtml(u.title)}}</span>${{ara}}${{n}}</span>${{sub?`<span class="arx-is">${{sub}}</span>`:''}}</a>`;
   }}
-  const nG = EST.examsOk ? EST.globals.length : '';
-  html += `<div class="arx-g">${{LABELS_JS.arx_g_eval}}</div><a class="arx-i${{triat==='globals'?' on':''}}" href="#globals" data-id="globals"><span class="arx-it"><span class="arx-tt">${{LABELS_JS.globals_h2}}</span>${{nG!==''?`<span class="arx-n">${{nG}}</span>`:''}}</span><span class="arx-is">${{LABELS_JS.arx_globals_sub}}</span></a>`;
+  const nG = EST.examsOk ? totsAra().length + Object.values(EST.prev).reduce((a, l) => a + l.length, 0) : '';
+  html += `<div class="arx-g">${{LABELS_JS.arx_g_eval}}</div><a class="arx-i${{triat==='globals'?' on':''}}" href="#globals" data-id="globals"><span class="arx-it"><span class="arx-tt">${{LABELS_JS.exams_h2}}</span>${{nG!==''?`<span class="arx-n">${{nG}}</span>`:''}}</span><span class="arx-is">${{LABELS_JS.arx_exams_sub}}</span></a>`;
   nav.innerHTML = html;
 }}
 
 function pintaUnitat(u) {{
   const exs = (EST.byUnit[u.num]||[]).slice().sort((a,b) => (a.col.fecha||'').localeCompare(b.col.fecha||''));
   const meta = (u.llibre || u.inici || u.trimestre) ? `<div class="unit-meta">${{u.llibre?`<span>📖 ${{LABELS_JS.unit_meta_book}} ${{escHtml(u.llibre)}}</span>`:''}}${{u.inici?`<span>📅 ${{escHtml(u.inici)}} → ${{escHtml(u.final||'')}}</span>`:''}}${{u.trimestre?`<span>🎯 ${{escHtml(etiquetaTrim(u.trimestre))}}</span>`:''}}</div>` : '';
+  const prev = (EST.prevByUnit[u.num]||[]).slice().sort((a,b) => (b.col.fecha||'').localeCompare(a.col.fecha||''));
+  // El material, igual i en el mateix ordre a totes les matèries (també a l'IB):
+  // apunts, apunts manuscrits, llista d'exercicis i exàmens. El que no hi és surt apagat.
+  const nEx = exs.length + prev.length;
   const seccions = [
     buildSectionCard(u.apunts, '📄', LABELS_JS.section_card_apunts),
+    buildSectionCard(u.manuscrits, '✍️', LABELS_JS.section_card_manuscrits),
     buildSectionCard(u.fitxes, '📝', LABELS_JS.section_card_fitxes),
-    buildSectionCard(u.solucions, '✅', LABELS_JS.section_card_solucions),
+    nEx ? `<a href="#" class="chapter-section available" style="text-decoration:none" onclick="document.getElementById('arx-examens').scrollIntoView({{behavior:'smooth',block:'start'}});return false"><span>📋</span><span>${{LABELS_JS.section_card_examens}}</span><span class="chapter-section-meta">${{nEx}}</span></a>` : buildSectionCard(null, '📋', LABELS_JS.section_card_examens),
     u.formulari ? buildSectionCard(u.formulari, '📐', LABELS_JS.section_card_formulari) : '',
-    u.manuscrits ? buildSectionCard(u.manuscrits, '✍️', LABELS_JS.section_card_manuscrits) : '',
   ].join('');
   const ap = apuntsDe(u);
   let apHtml = '';
@@ -1108,9 +1183,10 @@ function pintaUnitat(u) {{
     else if (!ap.length) apHtml = `<p class="arx-buit">${{LABELS_JS.arx_no_apunts}}</p>`;
     else apHtml = `<ol class="arx-llista">${{ap.map(a => `<li><a href="${{escHtml(a.url)}}"><span class="arx-num">${{escHtml(a.num||'')}}</span><span>${{escHtml(a.titol)}}</span><span class="arx-fl">→</span></a></li>`).join('')}}</ol>`;
   }} else apHtml = `<p class="arx-buit">${{LABELS_JS.arx_no_apunts}}</p>`;
-  const exHtml = EST.examsOk === null ? '' : (exs.length
-    ? `<div class="exam-list">${{exs.map(({{col,ejs}}) => renderExamCard(col, ejs)).join('')}}</div>`
-    : `<p class="arx-buit">${{LABELS_JS.no_exams_unit}}</p>`);
+  // Primer els d'aquest curs; després els d'aquesta unitat en cursos anteriors.
+  const exHtml = EST.examsOk === null ? '' : ((exs.length || !prev.length)
+    ? (exs.length ? `<div class="exam-list">${{exs.map(({{col,ejs}}) => renderExamCard(col, ejs)).join('')}}</div>` : `<p class="arx-buit">${{LABELS_JS.no_exams_unit}}</p>`)
+    : '') + (prev.length ? `<p class="arx-sub">${{LABELS_JS.exams_prev}}</p><div class="exam-list">${{prev.map(({{col,ejs}}) => renderExamCard(col, ejs)).join('')}}</div>` : '');
   return `<div class="arx-pag">
     <button class="arx-torna" type="button" onclick="surt()">${{LABELS_JS.arx_back}}</button>
     <div class="arx-cap"><span class="arx-capn">${{u.num}}</span><h2>${{escHtml(u.title)}}</h2></div>
@@ -1119,22 +1195,36 @@ function pintaUnitat(u) {{
     <div class="chapter-sections">${{seccions}}</div>
     <h3 class="arx-h3">${{LABELS_JS.arx_apunts_h}}${{ap && ap.length ? ` <span class="arx-comp">${{ap.length}}</span>` : ''}}</h3>
     ${{apHtml}}
-    <h3 class="arx-h3">${{LABELS_JS.exams_unit_title}}${{exs.length ? ` <span class="arx-comp">${{exs.length}}</span>` : ''}}</h3>
+    <h3 class="arx-h3" id="arx-examens">${{LABELS_JS.exams_unit_title}}${{nEx ? ` <span class="arx-comp">${{nEx}}</span>` : ''}}</h3>
     ${{exHtml}}
   </div>`;
 }}
 
+// Tots els exàmens d'aquest curs, de unitat i globals, sense repetir-ne cap
+// (un parcial de tres unitats és a les tres).
+function totsAra() {{
+  const vist = new Map();
+  for (const l of Object.values(EST.byUnit).concat([EST.globals])) for (const x of l) vist.set(x.col.id, x);
+  return [...vist.values()].sort((a,b) => (a.col.fecha||'').localeCompare(b.col.fecha||''));
+}}
 function pintaGlobals() {{
-  const gs = EST.globals.slice().sort((a,b) => (a.col.fecha||'').localeCompare(b.col.fecha||''));
+  const llista = l => `<div class="exam-list">${{l.map(({{col,ejs}}) => renderExamCard(col, ejs)).join('')}}</div>`;
   let cos;
   if (EST.examsOk === false) cos = `<p class="arx-buit">${{LABELS_JS.globals_load_error}}</p>`;
   else if (EST.examsOk === null) cos = `<p class="arx-buit">…</p>`;
-  else if (!gs.length) cos = `<p class="arx-buit">${{LABELS_JS.globals_empty}}</p>`;
-  else cos = `<div class="exam-list">${{gs.map(({{col,ejs}}) => renderExamCard(col, ejs)).join('')}}</div>`;
+  else {{
+    const ara = totsAra();
+    cos = `<h3 class="arx-h3">${{LABELS_JS.exams_this_year}}${{ara.length ? ` <span class="arx-comp">${{ara.length}}</span>` : ''}}</h3>`
+      + (ara.length ? llista(ara) : `<p class="arx-buit">${{LABELS_JS.globals_empty}}</p>`);
+    for (const curs of Object.keys(EST.prev).sort().reverse()) {{
+      const l = EST.prev[curs].slice().sort((a,b) => (a.col.fecha||'').localeCompare(b.col.fecha||''));
+      cos += `<h3 class="arx-h3">${{LABELS_JS.exams_prev_course}} ${{escHtml(curs.replace('-', '–'))}} <span class="arx-comp">${{l.length}}</span></h3>` + llista(l);
+    }}
+  }}
   return `<div class="arx-pag">
     <button class="arx-torna" type="button" onclick="surt()">${{LABELS_JS.arx_back}}</button>
-    <div class="arx-cap"><h2>${{LABELS_JS.globals_h2}}</h2></div>
-    <p class="arx-desc">${{LABELS_JS.globals_help}}</p>
+    <div class="arx-cap"><h2>${{LABELS_JS.exams_h2}}</h2></div>
+    <p class="arx-desc">${{LABELS_JS.exams_all_help}}</p>
     ${{cos}}
   </div>`;
 }}
@@ -1182,13 +1272,32 @@ fetch('/assets/data/ejercicios-index.json', {{ cache: 'no-cache' }})
     for (const e of (idx.ejercicios || [])) {{
       const c = e.coleccion || {{}};
       if (e.tags && e.tags.materia !== MATERIA) continue;
-      if (CURS && (!e.tags || e.tags.curso_academico !== CURS)) continue;
+      // Els d'aquest curs, i els de cursos anteriors a part (mai els de cursos posteriors,
+      // que a la pàgina d'un curs arxivat serien el futur).
+      const ca = (e.tags && e.tags.curso_academico) || '';
+      if (CURS && ca !== CURS) {{
+        if (!ca || ca > CURS) continue;
+        if (c.tipo && c.tipo !== 'examen') continue;
+        const k = 'p:' + c.id;
+        if (!cols.has(k)) cols.set(k, {{ col: c, ejs: [], curs: ca }});
+        cols.get(k).ejs.push(e);
+        continue;
+      }}
       // Només els exàmens: les pràctiques i els exercicis de classe es llisten a /aula/<materia>/apuntes/
       if (c.tipo && c.tipo !== 'examen') continue;
       if (!cols.has(c.id)) cols.set(c.id, {{ col: c, ejs: [] }});
       cols.get(c.id).ejs.push(e);
     }}
     for (const entry of cols.values()) {{
+      if (entry.curs) {{
+        // D'un curs anterior: al llistat del seu curs i, si casa amb alguna unitat d'ara, a aquesta.
+        (EST.prev[entry.curs] = EST.prev[entry.curs] || []).push(entry);
+        const mapa = ANTERIORS[entry.curs] || {{}};
+        const ui = Array.isArray(entry.col.unidades_implicadas) && entry.col.unidades_implicadas.length
+          ? entry.col.unidades_implicadas.map(n => String(n).padStart(2,'0')) : [unitNumOf(entry.col.id)].filter(Boolean);
+        for (const k of new Set(ui.map(n => mapa[n]).filter(Boolean))) (EST.prevByUnit[k] = EST.prevByUnit[k] || []).push(entry);
+        continue;
+      }}
       // Si la col·lecció declara `unidades_implicadas`, l'examen surt a cadascuna.
       const ui = Array.isArray(entry.col.unidades_implicadas) ? entry.col.unidades_implicadas : null;
       if (ui && ui.length > 0) {{
@@ -1243,6 +1352,8 @@ def render_ib_hub(s, lang):
                 "trimestre": u.get("trimestre", ""),
                 "tier": u.get("tier", "free"),
                 "apuntes_orden": u.get("apuntes_orden", []),
+                "manuscritos": u.get("manuscritos"),
+                "examenes_anteriores": u.get("examenes_anteriores", []),
             })
         out.sort(key=lambda u: u["orden"])
         return out
@@ -1356,7 +1467,7 @@ const PROMO = {json.dumps(promo)};
 const LP = {json.dumps(lang_prefix(lang))};
 const LANG = {json.dumps(lang)};
 const MONTHS = {months_js};
-const LABELS_JS = {json.dumps({k: L[k] for k in ['exam_questions','exam_question','exam_points','exam_btn_pdf','exam_btn_html','globals_empty','globals_load_error','section_card_apunts','section_card_fitxes','section_card_examen','unidad_empty','unidad_covers','meta_ejercicio','meta_ejercicios','arx_g_eval','arx_back','arx_apunts_h','arx_material_h','arx_now','arx_no_apunts','arx_n_apunts','exams_unit_title','no_exams_unit','exams_h2','exams_help','ib_blocks_h2','ib_blocks_help','promo_sl_intro']}, ensure_ascii=False)};
+const LABELS_JS = {json.dumps({k: L[k] for k in ['exam_questions','exam_question','exam_points','exam_btn_pdf','exam_btn_html','globals_empty','globals_load_error','section_card_apunts','section_card_fitxes','section_card_examen','unidad_empty','unidad_covers','meta_ejercicio','meta_ejercicios','arx_g_eval','arx_back','arx_apunts_h','arx_material_h','arx_now','arx_no_apunts','arx_n_apunts','exams_unit_title','no_exams_unit','exams_h2','exams_help','ib_blocks_h2','ib_blocks_help','promo_sl_intro','section_card_manuscrits','section_card_examens','arx_exams_sub','exams_this_year','exams_prev','exams_prev_promo','exams_all_help_ib']}, ensure_ascii=False)};
 
 function fmtFecha(iso) {{ if(!iso) return ''; const [y,m,d]=iso.split('-'); return `${{parseInt(d,10)}} ${{MONTHS[parseInt(m,10)-1]}} ${{y}}`; }}
 function escHtml(s) {{ return String(s||'').replace(/[&<>"']/g, c => ({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[c])); }}
@@ -1374,7 +1485,7 @@ function buildSectionCard(href, icon, label, meta) {{
 }}
 
 // ─── Dades: es carreguen un cop i l'arxiu es torna a pintar quan arriben ──
-const EST = {{ ok: null, conceptos: [], subtemas: {{}}, allEjs: [], exams: [], conContingut: new Set() }};
+const EST = {{ ok: null, conceptos: [], subtemas: {{}}, allEjs: [], exams: [], prev: [], conContingut: new Set() }};
 
 // Els apartats d'apunts d'una unitat, en l'ordre en què s'han fet a classe
 // (apuntes_orden, amb slugs o codis); el que no hi és va al final. La mateixa
@@ -1385,6 +1496,7 @@ function apuntsDe(u) {{
   return EST.conceptos
     .map((e, k) => ({{ e, k, p: pos(e) }}))
     .filter(x => (u.tags_iba || []).includes(x.e.code) && (!x.e.unidades || x.e.unidades.includes(u.id)))
+    .filter(x => !u.manuscritos || `/aula/ib-ai-hl/apuntes/${{x.e.slug}}/` !== u.manuscritos)
     .sort((a, b) => (a.p === b.p ? 0 : (a.p < b.p ? -1 : 1)) || (a.k - b.k))
     .map(({{ e }}) => {{
       const info = EST.subtemas[e.code];
@@ -1409,6 +1521,11 @@ function fitxesDe(u) {{
 function examensDe(u) {{
   return EST.exams.filter(x => (x.col.unidades_implicadas || []).includes(u.id));
 }}
+// Els de promocions anteriors que tracten el mateix (examenes_anteriores, a ib-unidades.json).
+function anteriorsDe(u) {{
+  const ids = u.examenes_anteriores || [];
+  return EST.prev.filter(x => ids.includes(x.col.id));
+}}
 
 // ─── L'índex ──────────────────────────────────────────────────────────────
 const PARAMS = new URLSearchParams(location.search);
@@ -1429,14 +1546,14 @@ function pintaIndex(triat) {{
   for (const u of us) {{
     if (u.trimestre && u.trimestre !== grup) {{ grup = u.trimestre; html += `<div class="arx-g">${{escHtml(TRIMESTRES[grup] || grup)}}</div>`; }}
     const ap = EST.ok ? apuntsDe(u) : [];
-    const buida = EST.ok && !(ap.length || fitxesDe(u).length || examensDe(u).length) ? ' buida' : '';
+    const buida = EST.ok && !(ap.length || u.manuscritos || fitxesDe(u).length || examensDe(u).length) ? ' buida' : '';
     const n = ap.length ? `<span class="arx-n" title="${{ap.length}} ${{LABELS_JS.arx_n_apunts}}">${{ap.length}}</span>` : '';
     const ara = u.id === UNIDAD_ACTUAL ? `<span class="arx-ara">${{LABELS_JS.arx_now}}</span>` : '';
     html += `<a class="arx-i${{u.id===triat?' on':''}}${{buida}}" href="#${{u.id}}" data-id="${{u.id}}"><span class="arx-it"><span class="arx-num">${{numDe(u)}}</span><span class="arx-tt">${{escHtml(u.title)}}</span>${{ara}}${{n}}</span></a>`;
   }}
-  const nEx = EST.ok ? `<span class="arx-n">${{EST.exams.length}}</span>` : '';
+  const nEx = EST.ok ? `<span class="arx-n">${{EST.exams.length + EST.prev.length}}</span>` : '';
   html += `<div class="arx-g">${{LABELS_JS.arx_g_eval}}</div>`
-    + `<a class="arx-i${{triat==='examenes'?' on':''}}" href="#examenes" data-id="examenes"><span class="arx-it"><span class="arx-tt">${{LABELS_JS.exams_h2}}</span>${{nEx}}</span></a>`
+    + `<a class="arx-i${{triat==='examenes'?' on':''}}" href="#examenes" data-id="examenes"><span class="arx-it"><span class="arx-tt">${{LABELS_JS.exams_h2}}</span>${{nEx}}</span><span class="arx-is">${{LABELS_JS.arx_exams_sub}}</span></a>`
     + `<a class="arx-i${{triat==='syllabus'?' on':''}}" href="#syllabus" data-id="syllabus"><span class="arx-it"><span class="arx-tt">${{LABELS_JS.ib_blocks_h2}}</span></span></a>`;
   document.getElementById('arx-l').innerHTML = html;
 }}
@@ -1451,19 +1568,22 @@ function pintaUnitat(u) {{
   }}).join(' ');
   const tagsBox = tags ? `<div class="unidad-tags"><span class="unidad-tags-label">${{LABELS_JS.unidad_covers}}:</span> ${{tags}}</div>` : '';
   if (!EST.ok) return `<div class="arx-pag">${{torna}}<div class="arx-cap"><span class="arx-capn">${{prefDe(u)}}${{numDe(u)}}</span><h2>${{escHtml(u.title)}}</h2></div>${{trim}}<p class="arx-desc">${{escHtml(u.intro)}}</p>${{tagsBox}}<p class="arx-buit">${{EST.ok === false ? LABELS_JS.globals_load_error : '…'}}</p></div>`;
-  const ap = apuntsDe(u), fx = fitxesDe(u), ex = examensDe(u);
-  const nFx = fx.reduce((a, f) => a + f.n, 0);
+  const ap = apuntsDe(u), fx = fitxesDe(u), ex = examensDe(u), prev = anteriorsDe(u);
+  const nFx = fx.reduce((a, f) => a + f.n, 0), nEx = ex.length + prev.length;
+  // El material, igual i en el mateix ordre que a les altres matèries:
+  // apunts, apunts manuscrits, llista d'exercicis i exàmens.
   const seccions = [
     buildSectionCard(ap.length ? `${{LP}}/aula/ib-ai-hl/apuntes/#${{u.id}}` : null, '📄', LABELS_JS.section_card_apunts, ''),
+    buildSectionCard(u.manuscritos ? LP + u.manuscritos : null, '✍️', LABELS_JS.section_card_manuscrits, ''),
     buildSectionCard(fx[0] ? fx[0].url : null, '📝', LABELS_JS.section_card_fitxes, nFx ? `${{nFx}} ${{nFx === 1 ? LABELS_JS.meta_ejercicio : LABELS_JS.meta_ejercicios}}` : ''),
-    ex[0] ? buildSectionCard(ex[0].col.url_index, '📋', LABELS_JS.section_card_examen, '') : '',
+    nEx ? `<a href="#" class="chapter-section available" style="text-decoration:none" onclick="document.getElementById('arx-examens').scrollIntoView({{behavior:'smooth',block:'start'}});return false"><span>📋</span><span>${{LABELS_JS.section_card_examens}}</span><span class="chapter-section-meta">${{nEx}}</span></a>` : buildSectionCard(null, '📋', LABELS_JS.section_card_examens, ''),
   ].join('');
   const apHtml = ap.length
     ? `<ol class="arx-llista">${{ap.map(a => `<li><a href="${{escHtml(a.url)}}"><span class="arx-num">${{escHtml(a.code)}}</span><span>${{escHtml(a.titol)}}</span><span class="arx-fl">→</span></a></li>`).join('')}}</ol>`
     : `<p class="arx-buit">${{LABELS_JS.arx_no_apunts}}</p>`;
-  const exHtml = ex.length
-    ? `<div class="exam-list">${{ex.map(({{col,ejs}}) => renderExamCard(col, ejs)).join('')}}</div>`
-    : `<p class="arx-buit">${{LABELS_JS.no_exams_unit}}</p>`;
+  const llista = l => `<div class="exam-list">${{l.map(({{col,ejs}}) => renderExamCard(col, ejs)).join('')}}</div>`;
+  const exHtml = (ex.length ? llista(ex) : (prev.length ? '' : `<p class="arx-buit">${{LABELS_JS.no_exams_unit}}</p>`))
+    + (prev.length ? `<p class="arx-sub">${{LABELS_JS.exams_prev}}</p>` + llista(prev) : '');
   return `<div class="arx-pag">
     ${{torna}}
     <div class="arx-cap"><span class="arx-capn">${{prefDe(u)}}${{numDe(u)}}</span><h2>${{escHtml(u.title)}}</h2></div>
@@ -1473,7 +1593,7 @@ function pintaUnitat(u) {{
     <div class="chapter-sections">${{seccions}}</div>
     <h3 class="arx-h3">${{LABELS_JS.arx_apunts_h}}${{ap.length ? ` <span class="arx-comp">${{ap.length}}</span>` : ''}}</h3>
     ${{apHtml}}
-    <h3 class="arx-h3">${{LABELS_JS.exams_unit_title}}${{ex.length ? ` <span class="arx-comp">${{ex.length}}</span>` : ''}}</h3>
+    <h3 class="arx-h3" id="arx-examens">${{LABELS_JS.exams_unit_title}}${{nEx ? ` <span class="arx-comp">${{nEx}}</span>` : ''}}</h3>
     ${{exHtml}}
   </div>`;
 }}
@@ -1481,9 +1601,16 @@ function pintaExamens() {{
   let cos;
   if (EST.ok === false) cos = `<p class="arx-buit">${{LABELS_JS.globals_load_error}}</p>`;
   else if (EST.ok === null) cos = `<p class="arx-buit">…</p>`;
-  else if (!EST.exams.length) cos = `<p class="arx-buit">${{LABELS_JS.globals_empty}}</p>`;
-  else cos = `<div class="exam-list">${{EST.exams.map(({{col,ejs}}) => renderExamCard(col, ejs)).join('')}}</div>`;
-  return `<div class="arx-pag">${{torna}}<div class="arx-cap"><h2>${{LABELS_JS.exams_h2}}</h2></div><p class="arx-desc">${{LABELS_JS.exams_help}}</p>${{cos}}</div>`;
+  else {{
+    const llista = l => `<div class="exam-list">${{l.map(({{col,ejs}}) => renderExamCard(col, ejs)).join('')}}</div>`;
+    cos = `<h3 class="arx-h3">${{LABELS_JS.exams_prev_promo}} ${{escHtml(PROMO.replace('-', '–'))}}${{EST.exams.length ? ` <span class="arx-comp">${{EST.exams.length}}</span>` : ''}}</h3>`
+      + (EST.exams.length ? llista(EST.exams) : `<p class="arx-buit">${{LABELS_JS.globals_empty}}</p>`);
+    const per = {{}};
+    for (const x of EST.prev) (per[x.col.promocion] = per[x.col.promocion] || []).push(x);
+    for (const pr of Object.keys(per).sort().reverse())
+      cos += `<h3 class="arx-h3">${{LABELS_JS.exams_prev_promo}} ${{escHtml(pr.replace('-', '–'))}} <span class="arx-comp">${{per[pr].length}}</span></h3>` + llista(per[pr]);
+  }}
+  return `<div class="arx-pag">${{torna}}<div class="arx-cap"><h2>${{LABELS_JS.exams_h2}}</h2></div><p class="arx-desc">${{LABELS_JS.exams_all_help_ib}}</p>${{cos}}</div>`;
 }}
 // El syllabus oficial: els cinc blocs amb els subtemes NM (comuns) i TANS (només
 // HL). El punt verd diu si el subtema ja té apunts o exercicis.
@@ -1551,6 +1678,13 @@ Promise.all([
       const c = e.coleccion || {{}};
       const m = e.tags && e.tags.materia;
       if (m !== 'ib-ai-hl' && m !== 'ib-ai-sl') continue;
+      // Exàmens de promocions anteriors: a part (mai els de promocions posteriors).
+      if (c.tipo === 'examen' && c.promocion && c.promocion !== 'all' && c.promocion < PROMO) {{
+        const k = 'p:' + c.id;
+        if (!cols.has(k)) cols.set(k, {{ col: c, ejs: [], prev: true }});
+        cols.get(k).ejs.push(e);
+        continue;
+      }}
       // Les fitxes solen ser de totes les promocions ('all'); els exàmens, d'una.
       if (!(c.promocion === PROMO || c.promocion === 'all' || !c.promocion)) continue;
       if (c.tipo === 'examen' && c.promocion === PROMO) {{
@@ -1564,7 +1698,9 @@ Promise.all([
     EST.conceptos = (conceptosRaw && conceptosRaw.conceptos) || [];
     for (const c of EST.conceptos) if (c && c.code) EST.conContingut.add(c.code);
     EST.subtemas = (tagsData && tagsData.namespaces && tagsData.namespaces.concepto_iba && tagsData.namespaces.concepto_iba.valores) || {{}};
-    EST.exams = [...cols.values()].sort((a,b) => (a.col.fecha||'').localeCompare(b.col.fecha||''));
+    const totes = [...cols.values()].sort((a,b) => (a.col.fecha||'').localeCompare(b.col.fecha||''));
+    EST.exams = totes.filter(x => !x.prev);
+    EST.prev = totes.filter(x => x.prev);
     EST.ok = true; pinta();
   }})
   .catch(err => {{ EST.ok = false; pinta(); console.error('ib:', err); }});
@@ -1639,7 +1775,8 @@ def escriu_unitats_docencia():
         def n_apunts(u):
             return sum(1 for c in conceptes
                        if c.get("code") in (u.get("tags_iba") or [])
-                       and (not c.get("unidades") or u["id"] in c["unidades"]))
+                       and (not c.get("unidades") or u["id"] in c["unidades"])
+                       and f'/aula/ib-ai-hl/apuntes/{c.get("slug")}/' != u.get("manuscritos"))
         out["ib-ai"] = [
             {"num": str(u.get("orden", "")).zfill(2), "title": u["title"],
              "ruta": f'{viva["promo"]}/#{u["id"]}', "n_apunts": n_apunts(u),
