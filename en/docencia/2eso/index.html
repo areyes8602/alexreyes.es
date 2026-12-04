@@ -78,21 +78,10 @@
       <p style="font-size:0.98rem;color:var(--text-soft)">Groups A and E &middot; LOMLOE curriculum</p>
     </div>
 
-    <div class="info-grid">
-      <div class="info-card"><div class="info-card-label">Year</div><div class="info-card-value">2n ESO</div></div>
+    <template id="materia-info"><div class="info-grid"><div class="info-card"><div class="info-card-label">Year</div><div class="info-card-value">2n ESO</div></div>
       <div class="info-card"><div class="info-card-label">Groups</div><div class="info-card-value">A &middot; E</div></div>
       <div class="info-card"><div class="info-card-label">Language</div><div class="info-card-value" style="font-size:0.88rem">Catalan</div></div>
-      <div class="info-card"><div class="info-card-label">Units</div><div class="info-card-value">10</div></div>
-    </div>
-
-    <a href="/en/docencia/2eso/info/" class="info-cta">
-      <span class="info-cta-icon">📋</span>
-      <div class="info-cta-body">
-        <h3>Subject information</h3>
-        <p>Schedule, assessment criteria, syllabus, calendar and required material.</p>
-      </div>
-      <span class="info-cta-arrow">→</span>
-    </a>
+      <div class="info-card"><div class="info-card-label">Units</div><div class="info-card-value">10</div></div></div><a href="/en/docencia/2eso/info/" class="info-cta"><span class="info-cta-icon">📋</span><div class="info-cta-body"><h3>Subject information</h3><p>Schedule, assessment criteria, syllabus, calendar and required material.</p></div><span class="info-cta-arrow">→</span></a></template>
 
     <div class="arx" id="arx">
       <div class="arx-l" id="arx-l" role="navigation" aria-label="Teaching units"></div>
@@ -111,6 +100,7 @@
   </div>
 </footer>
 
+<script src="/assets/js/materia.js"></script>
 <script>
 function toggleMenu(){document.querySelector("nav").classList.toggle("open");}
 function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('theme',n);}
@@ -118,6 +108,8 @@ function toggleChapter(h){h.parentElement.classList.toggle('open');}
 
 const UNITS = [{"num": "01", "slug": "fraccions", "title": "Nombres fraccionaris", "llibre": "U3", "apunts": "/aula/eso-2/apuntes/2627-u-fraccions/", "fitxes": "/aula/eso-2/ejercicios/2627-u-fraccions/", "desc": "Equivalent fractions, ordering, operations with fractions, decimals and powers."}, {"num": "02", "slug": "decimals", "title": "Nombres decimals", "llibre": "U4", "apunts": "/aula/eso-2/apuntes/2627-u-decimals/", "desc": "Exact and periodic decimals, generating fraction, approximations."}, {"num": "03", "slug": "probabilitat", "title": "Probabilitat", "llibre": "U15", "apunts": "/aula/eso-2/apuntes/2627-u-probabilitat/", "desc": "Random experiments, Laplace's rule and probability."}, {"num": "04", "slug": "proporcionalitat", "title": "Proporcionalitat", "llibre": "U5", "apunts": "/aula/eso-2/apuntes/2627-u-proporcionalitat/", "manuscrits": "/aula/eso-2/manuscrits/2627-u-proporcionalitat/", "desc": "Proportional magnitudes, rule of three and percentages."}, {"num": "05", "slug": "algebra", "title": "Llenguatge algebraic", "llibre": "U6", "desc": "Algebraic expressions, monomials and polynomials."}, {"num": "06", "slug": "equacions", "title": "Equacions i sistemes", "llibre": "U7", "desc": "1st degree equations, 2×2 systems and problem solving."}, {"num": "07", "slug": "funcions", "title": "Funcions i funcions elementals", "llibre": "U8–U9", "desc": "Function concept, linear, affine, quadratic and inverse proportionality functions."}, {"num": "08", "slug": "pitagores", "title": "Pitàgores", "llibre": "U10", "desc": "Pythagorean theorem and its applications."}, {"num": "09", "slug": "poliedres", "title": "Poliedres", "llibre": "U12", "desc": "Prisms, pyramids, areas and volumes."}, {"num": "10", "slug": "cossos-revolucio", "title": "Cossos de revolució", "llibre": "U13", "desc": "Cylinder, cone and sphere. Areas and volumes."}];
 const MATERIA = "eso-2";
+// La matèria viva, amb el resum, el calendari i la informació (assets/js/materia.js).
+const VIVA = true;
 // Curs d'aquesta pàgina, en el format de l'etiqueta del banc. Els exàmens
 // s'enganxen a la unitat pel seu NÚMERO, i els números canvien d'un curs a
 // l'altre: sense aquest filtre, un examen de la 09 de l'any passat sortiria
@@ -168,6 +160,8 @@ function unitatAra() {
   return (amb.length ? amb[amb.length-1] : UNITS[0] || {}).num;
 }
 const ARA = UNITS.length ? unitatAra() : null;
+const TORNA = `<button class="arx-torna" type="button" onclick="surt()">${LABELS_JS.arx_back}</button>`;
+const MT = VIVA && window.Materia ? { codi: "2eso", units: UNITS, ara: ARA, unitHref: n => '#u' + n, calHref: '#calendari', cap: TORNA} : null;
 
 function renderExamCard(col, ejs) {
   const ptos = ejs.reduce((s,e) => s + (e.puntuacion||0), 0);
@@ -206,9 +200,9 @@ function etiquetaTrim(t) { return `${t} ${LABELS_JS.trimestre_tag}`; }
 
 function pintaIndex(triat) {
   const nav = document.getElementById('arx-l');
-  if (!UNITS.length) return;
+  if (!UNITS.length && !MT) return;
   const ambTrim = UNITS.some(u => u.trimestre);
-  let html = '', grup = null;
+  let html = MT ? Materia.index(triat, MT) : '', grup = null;
   if (!ambTrim) html += `<div class="arx-g">${LABELS_JS.arx_g_units}</div>`;
   for (const u of UNITS) {
     if (ambTrim && u.trimestre !== grup) { grup = u.trimestre; html += `<div class="arx-g">${escHtml(etiquetaTrim(grup||''))}</div>`; }
@@ -296,15 +290,19 @@ function pintaGlobals() {
 function triat() {
   const h = decodeURIComponent(location.hash.slice(1));
   if (h === 'globals') return h;
+  if (MT && Materia.IDS.includes(h)) return h;
   if (/^u\d+$/.test(h) && UNITS.some(u => 'u'+u.num === h)) return h;
+  if (MT) return 'inici';
   return ARA ? 'u' + ARA : 'globals';
 }
 function pinta() {
   if (!UNITS.length && !EST.examsOk) { /* curs sense temari: queda l'avís buit */ }
   const id = triat();
   pintaIndex(id);
+  const panell = document.getElementById('arx-p');
+  if (MT && Materia.IDS.includes(id)) { panell.innerHTML = Materia.pinta(id, MT); Materia.lliga(panell, MT, pinta); return; }
   const u = UNITS.find(x => 'u'+x.num === id);
-  document.getElementById('arx-p').innerHTML = u ? pintaUnitat(u) : pintaGlobals();
+  panell.innerHTML = u ? pintaUnitat(u) : pintaGlobals();
 }
 function surt() {
   document.getElementById('arx').classList.remove('dins');
@@ -323,6 +321,7 @@ document.getElementById('arx-l').addEventListener('click', ev => {
 window.addEventListener('hashchange', pinta);
 if (location.hash) document.getElementById('arx').classList.add('dins');
 pinta();
+if (MT) Materia.carrega(pinta);
 
 fetch('/assets/data/apuntes-index.json', { cache: 'no-cache' })
   .then(r => r.ok ? r.json() : Promise.reject(r.status))

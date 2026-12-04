@@ -876,6 +876,17 @@ npx wrangler d1 execute tutoria --remote --command "SELECT
 
 ## Hubs de asignatura: formato arxiu y ancho adaptable
 
+**Inicio, Calendario e Información (Àlex, 04/12/2026).** Los hubs del curso vivo
+(y la promoción viva de IB) abren en «Inicio»: la unidad de ahora, el próximo
+examen, los deberes, la última clase con sus apuntes y lo que viene. Además,
+«Calendario» (clases, exámenes, entregas y deberes) e «Información» (la ficha y
+la página `/info/`, dentro del arxiu). Todo en `assets/js/materia.js` y sale
+**solo del flujo de GoodNotes**, nunca de Aunova: `assets/data/docencia-agenda.json`,
+que escribe `scripts/build_agenda.py` con las clases de `data/manuscrits.json` y
+los deberes, exámenes y entregas de `data/agenda.json`. `/docencia/` agrupa las
+materias por curso, sin buscadores y con el archivo plegado
+(`scripts/build_docencia_index.py`), y enseña el mismo resumen.
+
 (Propuesta del 04/12/2026, PR «formato arxiu».) Sustituye a la antigua regla
 «sin grid en hubs, sin TOC sticky» **solo** en los hubs de asignatura:
 

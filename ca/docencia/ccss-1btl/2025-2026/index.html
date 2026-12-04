@@ -86,14 +86,7 @@
       <div class="info-card"><div class="info-card-label">Unitats</div><div class="info-card-value">10</div></div>
     </div>
 
-    <a href="/ca/docencia/ccss-1btl/2025-2026/info/" class="info-cta">
-      <span class="info-cta-icon">📋</span>
-      <div class="info-cta-body">
-        <h3>Informació de l'assignatura</h3>
-        <p>Horari, criteris d'avaluació, temari, calendari i material necessari.</p>
-      </div>
-      <span class="info-cta-arrow">→</span>
-    </a>
+    <a href="/ca/docencia/ccss-1btl/2025-2026/info/" class="info-cta"><span class="info-cta-icon">📋</span><div class="info-cta-body"><h3>Informació de l'assignatura</h3><p>Horari, criteris d'avaluació, temari, calendari i material necessari.</p></div><span class="info-cta-arrow">→</span></a>
 
     <div class="arx" id="arx">
       <div class="arx-l" id="arx-l" role="navigation" aria-label="Unitats didàctiques"></div>
@@ -112,6 +105,7 @@
   </div>
 </footer>
 
+<script src="/assets/js/materia.js"></script>
 <script>
 function toggleMenu(){document.querySelector("nav").classList.toggle("open");}
 function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('theme',n);}
@@ -119,6 +113,8 @@ function toggleChapter(h){h.parentElement.classList.toggle('open');}
 
 const UNITS = [{"num": "01", "slug": "nombres-reals", "title": "Nombres reals", "llibre": "Baula 1", "inici": "16 sep 2025", "final": "7 oct 2025", "trimestre": "1a", "apunts": "/aula/ccss-1btl/apuntes/u-nombres-reals/", "desc": "Nombres reals, intervals, valor absolut, aproximació i errors."}, {"num": "02", "slug": "polinomis", "title": "Polinomis", "llibre": "—", "inici": "8 oct 2025", "final": "28 oct 2025", "trimestre": "1a", "desc": "Operacions amb polinomis, divisió, regla de Ruffini i factorització."}, {"num": "03", "slug": "equacions-sistemes", "title": "Equacions i sistemes d'equacions", "llibre": "Baula 3", "inici": "29 oct 2025", "final": "11 nov 2025", "trimestre": "1a", "fitxes": "/aula/ccss-1btl/ejercicios/u-equacions-pol-bi-rac/", "desc": "Equacions de 1r i 2n grau, exponencials, logarítmiques i sistemes lineals i no lineals."}, {"num": "04", "slug": "inequacions", "title": "Inequacions i sistemes d'inequacions", "llibre": "Baula 4", "inici": "12 nov 2025", "final": "19 nov 2025", "trimestre": "1a", "desc": "Inequacions lineals i quadràtiques, sistemes d'inequacions i resolució de problemes."}, {"num": "05", "slug": "funcions-reals", "title": "Funcions reals de variable real", "llibre": "Baula 5", "inici": "2 dic 2025", "final": "13 ene 2026", "trimestre": "2a", "desc": "Concepte de funció, domini, recorregut, simetries i operacions amb funcions."}, {"num": "06", "slug": "representacio-funcions", "title": "Estudi i representació de funcions", "llibre": "Baula 8", "inici": "14 ene 2026", "final": "30 ene 2026", "trimestre": "2a", "desc": "Estudi analític i representació gràfica de funcions elementals."}, {"num": "07", "slug": "derivades", "title": "Derivada d'una funció", "llibre": "Baula 7", "inici": "3 feb 2026", "final": "20 feb 2026", "trimestre": "2a", "desc": "Taxa de variació, concepte de derivada, regles de derivació i aplicacions."}, {"num": "08", "slug": "estadistica", "title": "Estadística", "llibre": "Baula 9", "inici": "3 mar 2026", "final": "10 abr 2026", "trimestre": "3a", "desc": "Estadística descriptiva, paràmetres i distribucions bidimensionals."}, {"num": "09", "slug": "probabilitat", "title": "Probabilitat", "llibre": "Baula 10", "inici": "14 abr 2026", "final": "15 may 2026", "trimestre": "3a", "apunts": "/aula/ccss-1btl/apuntes/u-probabilitat/", "desc": "Successos, probabilitat condicionada i teorema de Bayes."}, {"num": "10", "slug": "distribucions", "title": "Distribucions discretes i contínues. Distribució binomial i normal", "llibre": "Baula 11", "inici": "19 may 2026", "final": "29 may 2026", "trimestre": "3a", "apunts": "/aula/ccss-1btl/apuntes/u-distribucions-probabilitat/", "desc": "Distribucions discretes i contínues. Binomial i normal."}];
 const MATERIA = "ccss-1btl";
+// La matèria viva, amb el resum, el calendari i la informació (assets/js/materia.js).
+const VIVA = false;
 // Curs d'aquesta pàgina, en el format de l'etiqueta del banc. Els exàmens
 // s'enganxen a la unitat pel seu NÚMERO, i els números canvien d'un curs a
 // l'altre: sense aquest filtre, un examen de la 09 de l'any passat sortiria
@@ -169,6 +165,8 @@ function unitatAra() {
   return (amb.length ? amb[amb.length-1] : UNITS[0] || {}).num;
 }
 const ARA = UNITS.length ? unitatAra() : null;
+const TORNA = `<button class="arx-torna" type="button" onclick="surt()">${LABELS_JS.arx_back}</button>`;
+const MT = VIVA && window.Materia ? { codi: "ccss-1btl/2025-2026", units: UNITS, ara: ARA, unitHref: n => '#u' + n, calHref: '#calendari', cap: TORNA} : null;
 
 function renderExamCard(col, ejs) {
   const ptos = ejs.reduce((s,e) => s + (e.puntuacion||0), 0);
@@ -207,9 +205,9 @@ function etiquetaTrim(t) { return `${t} ${LABELS_JS.trimestre_tag}`; }
 
 function pintaIndex(triat) {
   const nav = document.getElementById('arx-l');
-  if (!UNITS.length) return;
+  if (!UNITS.length && !MT) return;
   const ambTrim = UNITS.some(u => u.trimestre);
-  let html = '', grup = null;
+  let html = MT ? Materia.index(triat, MT) : '', grup = null;
   if (!ambTrim) html += `<div class="arx-g">${LABELS_JS.arx_g_units}</div>`;
   for (const u of UNITS) {
     if (ambTrim && u.trimestre !== grup) { grup = u.trimestre; html += `<div class="arx-g">${escHtml(etiquetaTrim(grup||''))}</div>`; }
@@ -297,15 +295,19 @@ function pintaGlobals() {
 function triat() {
   const h = decodeURIComponent(location.hash.slice(1));
   if (h === 'globals') return h;
+  if (MT && Materia.IDS.includes(h)) return h;
   if (/^u\d+$/.test(h) && UNITS.some(u => 'u'+u.num === h)) return h;
+  if (MT) return 'inici';
   return ARA ? 'u' + ARA : 'globals';
 }
 function pinta() {
   if (!UNITS.length && !EST.examsOk) { /* curs sense temari: queda l'avís buit */ }
   const id = triat();
   pintaIndex(id);
+  const panell = document.getElementById('arx-p');
+  if (MT && Materia.IDS.includes(id)) { panell.innerHTML = Materia.pinta(id, MT); Materia.lliga(panell, MT, pinta); return; }
   const u = UNITS.find(x => 'u'+x.num === id);
-  document.getElementById('arx-p').innerHTML = u ? pintaUnitat(u) : pintaGlobals();
+  panell.innerHTML = u ? pintaUnitat(u) : pintaGlobals();
 }
 function surt() {
   document.getElementById('arx').classList.remove('dins');
@@ -324,6 +326,7 @@ document.getElementById('arx-l').addEventListener('click', ev => {
 window.addEventListener('hashchange', pinta);
 if (location.hash) document.getElementById('arx').classList.add('dins');
 pinta();
+if (MT) Materia.carrega(pinta);
 
 fetch('/assets/data/apuntes-index.json', { cache: 'no-cache' })
   .then(r => r.ok ? r.json() : Promise.reject(r.status))

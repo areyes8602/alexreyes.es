@@ -92,14 +92,7 @@
       <div class="info-card"><div class="info-card-label">Unitats</div><div class="info-card-value">10</div></div>
     </div>
 
-    <a href="/docencia/2eso/2025-2026/info/" class="info-cta">
-      <span class="info-cta-icon">📋</span>
-      <div class="info-cta-body">
-        <h3>Informació de l'assignatura</h3>
-        <p>Horari, criteris d'avaluació, temari, calendari i material necessari.</p>
-      </div>
-      <span class="info-cta-arrow">→</span>
-    </a>
+    <a href="/docencia/2eso/2025-2026/info/" class="info-cta"><span class="info-cta-icon">📋</span><div class="info-cta-body"><h3>Informació de l'assignatura</h3><p>Horari, criteris d'avaluació, temari, calendari i material necessari.</p></div><span class="info-cta-arrow">→</span></a>
 
     <div class="arx" id="arx">
       <div class="arx-l" id="arx-l" role="navigation" aria-label="Unitats didàctiques"></div>
@@ -118,6 +111,7 @@
   </div>
 </footer>
 
+<script src="/assets/js/materia.js"></script>
 <script>
 function toggleMenu(){document.querySelector("nav").classList.toggle("open");}
 function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('theme',n);}
@@ -125,6 +119,8 @@ function toggleChapter(h){h.parentElement.classList.toggle('open');}
 
 const UNITS = [{"num": "01", "slug": "fraccions", "title": "Nombres fraccionaris", "llibre": "U3", "inici": "9 set", "final": "1 oct", "trimestre": "1a", "apunts": "/aula/eso-2/apuntes/u-fraccions/", "desc": "Fraccions equivalents, ordenació, operacions amb fraccions, decimals i potències."}, {"num": "02", "slug": "decimals", "title": "Nombres decimals", "llibre": "U4", "inici": "7 oct", "final": "17 oct", "trimestre": "1a", "desc": "Decimals exactes i periòdics, fracció generatriu, aproximacions."}, {"num": "03", "slug": "probabilitat", "title": "Probabilitat", "llibre": "U15", "inici": "21 oct", "final": "7 nov", "trimestre": "1a", "desc": "Experiments aleatoris, regla de Laplace i probabilitat."}, {"num": "04", "slug": "proporcionalitat", "title": "Proporcionalitat", "llibre": "U5", "inici": "11 nov", "final": "28 nov", "trimestre": "1a", "desc": "Magnituds proporcionals, regla de tres i percentatges."}, {"num": "05", "slug": "funcions", "title": "Funcions i funcions elementals", "llibre": "U8–U9", "inici": "5 des", "final": "23 gen", "trimestre": "2a", "desc": "Concepte de funció, funció lineal, afí, quadràtica i de proporcionalitat inversa."}, {"num": "06", "slug": "pitagores", "title": "Pitàgores", "llibre": "U10", "inici": "27 gen", "final": "30 gen", "trimestre": "2a", "desc": "Teorema de Pitàgores i les seves aplicacions."}, {"num": "07", "slug": "poliedres", "title": "Poliedres", "llibre": "U12", "inici": "3 feb", "final": "27 feb", "trimestre": "2a", "desc": "Prismes, piràmides, àrees i volums."}, {"num": "08", "slug": "cossos-revolucio", "title": "Cossos de revolució", "llibre": "U13", "inici": "3 mar", "final": "10 mar", "trimestre": "2a", "apunts": "/aula/eso-2/apuntes/u-cossos-revolucio/", "desc": "Cilindre, con i esfera. Àrees i volums."}, {"num": "09", "slug": "algebra", "title": "Llenguatge algebraic", "llibre": "U6", "inici": "17 mar", "final": "28 abr", "trimestre": "3a", "desc": "Expressions algebraiques, monomis i polinomis."}, {"num": "10", "slug": "equacions", "title": "Equacions i sistemes", "llibre": "U7", "inici": "29 abr", "final": "29 mai", "trimestre": "3a", "desc": "Equacions de 1r grau, sistemes 2×2 i resolució de problemes."}];
 const MATERIA = "eso-2";
+// La matèria viva, amb el resum, el calendari i la informació (assets/js/materia.js).
+const VIVA = false;
 // Curs d'aquesta pàgina, en el format de l'etiqueta del banc. Els exàmens
 // s'enganxen a la unitat pel seu NÚMERO, i els números canvien d'un curs a
 // l'altre: sense aquest filtre, un examen de la 09 de l'any passat sortiria
@@ -175,6 +171,8 @@ function unitatAra() {
   return (amb.length ? amb[amb.length-1] : UNITS[0] || {}).num;
 }
 const ARA = UNITS.length ? unitatAra() : null;
+const TORNA = `<button class="arx-torna" type="button" onclick="surt()">${LABELS_JS.arx_back}</button>`;
+const MT = VIVA && window.Materia ? { codi: "2eso/2025-2026", units: UNITS, ara: ARA, unitHref: n => '#u' + n, calHref: '#calendari', cap: TORNA} : null;
 
 function renderExamCard(col, ejs) {
   const ptos = ejs.reduce((s,e) => s + (e.puntuacion||0), 0);
@@ -213,9 +211,9 @@ function etiquetaTrim(t) { return `${t} ${LABELS_JS.trimestre_tag}`; }
 
 function pintaIndex(triat) {
   const nav = document.getElementById('arx-l');
-  if (!UNITS.length) return;
+  if (!UNITS.length && !MT) return;
   const ambTrim = UNITS.some(u => u.trimestre);
-  let html = '', grup = null;
+  let html = MT ? Materia.index(triat, MT) : '', grup = null;
   if (!ambTrim) html += `<div class="arx-g">${LABELS_JS.arx_g_units}</div>`;
   for (const u of UNITS) {
     if (ambTrim && u.trimestre !== grup) { grup = u.trimestre; html += `<div class="arx-g">${escHtml(etiquetaTrim(grup||''))}</div>`; }
@@ -303,15 +301,19 @@ function pintaGlobals() {
 function triat() {
   const h = decodeURIComponent(location.hash.slice(1));
   if (h === 'globals') return h;
+  if (MT && Materia.IDS.includes(h)) return h;
   if (/^u\d+$/.test(h) && UNITS.some(u => 'u'+u.num === h)) return h;
+  if (MT) return 'inici';
   return ARA ? 'u' + ARA : 'globals';
 }
 function pinta() {
   if (!UNITS.length && !EST.examsOk) { /* curs sense temari: queda l'avís buit */ }
   const id = triat();
   pintaIndex(id);
+  const panell = document.getElementById('arx-p');
+  if (MT && Materia.IDS.includes(id)) { panell.innerHTML = Materia.pinta(id, MT); Materia.lliga(panell, MT, pinta); return; }
   const u = UNITS.find(x => 'u'+x.num === id);
-  document.getElementById('arx-p').innerHTML = u ? pintaUnitat(u) : pintaGlobals();
+  panell.innerHTML = u ? pintaUnitat(u) : pintaGlobals();
 }
 function surt() {
   document.getElementById('arx').classList.remove('dins');
@@ -330,6 +332,7 @@ document.getElementById('arx-l').addEventListener('click', ev => {
 window.addEventListener('hashchange', pinta);
 if (location.hash) document.getElementById('arx').classList.add('dins');
 pinta();
+if (MT) Materia.carrega(pinta);
 
 fetch('/assets/data/apuntes-index.json', { cache: 'no-cache' })
   .then(r => r.ok ? r.json() : Promise.reject(r.status))
