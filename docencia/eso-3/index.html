@@ -6,10 +6,10 @@
 <title>Matemàtiques 3r ESO — Àlex Reyes</title>
 <meta name="description" content="Grup C &middot; Currículum LOMLOE">
 <script>(function(){var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);else document.documentElement.setAttribute('data-theme','light');})();</script>
-<script src="/assets/js/lang-persist.js?v=202612042139"></script>
+<script src="/assets/js/lang-persist.js?v=202612042146"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
-<link rel="stylesheet" href="/style.css?v=202612042139">
+<link rel="stylesheet" href="/style.css?v=202612042146">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/eso-3/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/eso-3/">
@@ -106,7 +106,7 @@
   </div>
 </footer>
 
-<script src="/assets/js/materia.js?v=202612042139"></script>
+<script src="/assets/js/materia.js?v=202612042146"></script>
 <script>
 function toggleMenu(){document.querySelector("nav").classList.toggle("open");}
 function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('theme',n);}
@@ -204,25 +204,25 @@ function apuntsDe(u) {
 
 function etiquetaTrim(t) { return `${t} ${LABELS_JS.trimestre_tag}`; }
 
+// L'índex: Inici i Calendari (si la matèria és viva), una sola entrada
+// «Unitats» que obre la d'ara a la dreta, els exàmens, la informació i els
+// cercadors. Cada entrada amb la seva icona i sense descripció a sota
+// (l'Àlex, 04/12/2026).
+function entrada(triat, id, t, icona, n, href) {
+  if (window.Materia) return Materia.item(id, t, icona, triat, n, href);
+  return `<a class="arx-i${id===triat?' on':''}" href="${href||'#'+id}" data-id="${id}"><span class="arx-it"><span class="arx-tt">${escHtml(t)}</span>${n?`<span class="arx-n">${n}</span>`:''}</span></a>`;
+}
 function pintaIndex(triat) {
   const nav = document.getElementById('arx-l');
   if (!UNITS.length && !MT) return;
-  const ambTrim = UNITS.some(u => u.trimestre);
-  let html = MT ? Materia.index(triat, MT) : '', grup = null;
-  if (!ambTrim) html += `<div class="arx-g">${LABELS_JS.arx_g_units}</div>`;
-  for (const u of UNITS) {
-    if (ambTrim && u.trimestre !== grup) { grup = u.trimestre; html += `<div class="arx-g">${escHtml(etiquetaTrim(grup||''))}</div>`; }
-    const ap = apuntsDe(u);
-    const nEx = (EST.byUnit[u.num]||[]).length;
-    const sub = [u.llibre ? `📖 ${escHtml(u.llibre)}` : '', u.inici ? `${escHtml(u.inici)} → ${escHtml(u.final||'')}` : ''].filter(Boolean).join(' · ');
-    const n = ap && ap.length ? `<span class="arx-n" title="${ap.length} ${LABELS_JS.arx_n_apunts}">${ap.length}</span>` : '';
-    const ara = u.num === ARA ? `<span class="arx-ara">${LABELS_JS.arx_now}</span>` : '';
-    const buida = !(u.apunts || u.manuscrits || u.fitxes || nEx) ? ' buida' : '';
-    html += `<a class="arx-i${'u'+u.num===triat?' on':''}${buida}" href="#u${u.num}" data-id="u${u.num}"><span class="arx-it"><span class="arx-num">${u.num}</span><span class="arx-tt">${escHtml(u.title)}</span>${ara}${n}</span>${sub?`<span class="arx-is">${sub}</span>`:''}</a>`;
-  }
+  const enUnitat = /^u\d+$/.test(triat);
+  const uIni = enUnitat ? triat : 'u' + (ARA || (UNITS[0] || {}).num || '');
+  let html = MT ? Materia.index(triat, MT) : '';
+  if (UNITS.length) html += entrada(triat, uIni, LABELS_JS.arx_g_units, 'unitats', UNITS.length);
   const nG = EST.examsOk ? totsAra().length + Object.values(EST.prev).reduce((a, l) => a + l.length, 0) : '';
-  html += `<div class="arx-g">${LABELS_JS.arx_g_eval}</div><a class="arx-i${triat==='globals'?' on':''}" href="#globals" data-id="globals"><span class="arx-it"><span class="arx-tt">${LABELS_JS.exams_h2}</span>${nG!==''?`<span class="arx-n">${nG}</span>`:''}</span><span class="arx-is">${LABELS_JS.arx_exams_sub}</span></a>`;
-  html += `<div class="arx-g">${LABELS_JS.cerca_g}</div><a class="arx-i" href="${BANCS.apunts}"><span class="arx-it"><span class="arx-tt">${LABELS_JS.cerca_apunts}</span><span class="arx-n">↗</span></span><span class="arx-is">${LABELS_JS.cerca_apunts_s}</span></a><a class="arx-i" href="${BANCS.ex}"><span class="arx-it"><span class="arx-tt">${LABELS_JS.cerca_ex}</span><span class="arx-n">↗</span></span><span class="arx-is">${LABELS_JS.cerca_ex_s}</span></a>`;
+  html += entrada(triat, 'globals', LABELS_JS.exams_h2, 'examens', nG);
+  if (MT) html += Materia.indexInfo(triat);
+  html += `<div class="arx-g">${LABELS_JS.cerca_g}</div>` + entrada(triat, '', LABELS_JS.cerca_apunts, 'cerca', '↗', BANCS.apunts) + entrada(triat, '', LABELS_JS.cerca_ex, 'cerca', '↗', BANCS.ex);
   nav.innerHTML = html;
 }
 
@@ -253,7 +253,7 @@ function pintaUnitat(u) {
     : '') + (prev.length ? `<p class="arx-sub">${LABELS_JS.exams_prev}</p><div class="exam-list">${prev.map(({col,ejs}) => renderExamCard(col, ejs)).join('')}</div>` : '');
   return `<div class="arx-pag">
     <button class="arx-torna" type="button" onclick="surt()">${LABELS_JS.arx_back}</button>
-    <div class="arx-cap"><span class="arx-capn">${u.num}</span><h2>${escHtml(u.title)}</h2></div>
+    ${window.Materia ? Materia.capUnitat(u.num, u.title, UNITS.map(x => ({ id: 'u' + x.num, num: x.num, title: x.title })), 'u' + u.num, u.num === ARA, LABELS_JS.arx_now) : `<div class="arx-cap"><span class="arx-capn">${u.num}</span><h2>${escHtml(u.title)}</h2></div>`}
     ${meta}<p class="arx-desc">${escHtml(u.desc||'')}</p>
     <h3 class="arx-h3">${LABELS_JS.arx_material_h}</h3>
     <div class="chapter-sections">${seccions}</div>
@@ -309,7 +309,10 @@ function pinta() {
   if (MT && Materia.IDS.includes(id)) { panell.innerHTML = Materia.pinta(id, MT); Materia.lliga(panell, MT, pinta); return; }
   const u = UNITS.find(x => 'u'+x.num === id);
   panell.innerHTML = u ? pintaUnitat(u) : pintaGlobals();
+  if (u && window.Materia) Materia.lligaUnitat(panell, ves);
 }
+// Canviar de unitat des del selector de la dreta.
+function ves(id) { history.replaceState(null, '', '#' + id); pinta(); }
 function surt() {
   document.getElementById('arx').classList.remove('dins');
   history.replaceState(null, '', location.pathname + location.search);
@@ -381,6 +384,6 @@ fetch('/assets/data/ejercicios-index.json', { cache: 'no-cache' })
   })
   .catch(err => { EST.examsOk = false; pinta(); console.error('exams:', err); });
 </script>
-<script defer src="/assets/js/search.js?v=202612042139"></script>
+<script defer src="/assets/js/search.js?v=202612042146"></script>
 </body>
 </html>

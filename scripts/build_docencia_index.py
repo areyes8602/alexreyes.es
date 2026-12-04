@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """build_docencia_index.py — L'arxiu de /docencia/ (es, ca, en).
 
-A l'esquerra, les matèries d'aquest curs agrupades per curs (el curs surt un
-sol cop, com a l'índex de matèries d'Aunova) i l'arxiu de cursos anteriors,
+A l'esquerra, les matèries d'aquest curs, cadascuna amb la seva icona i el
+curs curt a la dreta (sense capçaleres de curs, l'Àlex, 04/12/2026) i l'arxiu de cursos anteriors,
 plegat. A la dreta, la triada: el resum d'avui (la unitat d'ara, el proper
 examen, els deures i l'última classe, d'assets/js/materia.js) i, sobretot,
 «Obre la matèria» (l'Àlex, 04/12/2026). Sense els cercadors: són dins de
@@ -70,6 +70,35 @@ TXT = {
     "en": {"curs": "Academic year 2026–27", "arxiu": "Archive of previous years", "open": "Open the subject", "back": "‹ All",
            "archived_p": "Material from a previous year.", "nav": "Subjects of 2026–27"},
 }
+# El curs de cada grup, curt: va a la dreta de cada entrada, un sol cop.
+CURT = {
+    "2n ESO": {"es": "2.º ESO", "ca": "2n ESO", "en": "2nd ESO"},
+    "3r ESO": {"es": "3.º ESO", "ca": "3r ESO", "en": "3rd ESO"},
+    "4t ESO": {"es": "4.º ESO", "ca": "4t ESO", "en": "4th ESO"},
+    "1r Batxillerat": {"es": "1.º BTL", "ca": "1r BTL", "en": "1st BTL"},
+    "2n Batxillerat": {"es": "2.º BTL", "ca": "2n BTL", "en": "2nd BTL"},
+}
+# Una icona per entrada, com a Aunova: separa les matèries a cop d'ull
+# (l'Àlex, 04/12/2026). Les mateixes línies que les d'assets/js/materia.js.
+ICONES = {
+    "mates": '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11.5h.01M12 11.5h.01M16 11.5h.01M8 15.5h.01M12 15.5h.01M16 15.5h.01"/>',
+    "projectes": '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/>',
+    "tutoria": '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/>',
+    "ib": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    "pau": '<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v5"/>',
+    "cangur": '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9.5 17h5"/>',
+    "arxiu": '<rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v12h14V8M10 12h4"/>',
+}
+ICONA = {"2eso": "mates", "eso-3": "mates", "eso-4": "mates", "ccss-1btl": "mates",
+         "projectes-2eso": "projectes", "tutoria-2eso": "tutoria", "ib-ai": "ib",
+         "selectivitat": "pau", "cangur": "cangur"}
+
+
+def ic(nom):
+    return ('<svg class="arx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONES[nom]}</svg>')
+
+
 INICI_ARX = '    <div class="arx" id="arx">'
 FI_ARX = '      <section class="arx-p" id="arx-p" aria-live="polite"></section>\n    </div>'
 INICI_JS = "<script>\n// ─── L'ARXIU de /docencia/"
@@ -85,16 +114,19 @@ def nav(lang):
     t = TXT[lang]
     out = [INICI_ARX, f'      <div class="arx-l sense-num" id="arx-l" role="navigation" aria-label="{t["nav"]}">',
            f'        <p class="dc-curs">{t["curs"]}</p>']
+    # Sense capçaleres de curs: cada entrada porta la seva icona i, a la
+    # dreta, el curs curt. L'arxiu de cursos anteriors, plegat al final.
     for grup, items in CURSOS:
-        out.append(f'        <div class="arx-g">{grup[lang]}</div>')
+        curt = CURT.get(grup["ca"], {}).get(lang, "")
         for code, h, tt, sub, desc in items:
-            s = f'<span class="arx-is">{sub[lang]}</span>' if sub else ''
-            out.append(f'        <a class="arx-i" href="{href(lang, h)}" data-id="{code}" data-mena="assig" data-grup="{html.escape(grup[lang])}" '
-                       f'data-desc="{html.escape(desc[lang], quote=True)}"><span class="arx-it"><span class="arx-tt">{tt[lang]}</span></span>{s}</a>')
+            cur = f'<span class="arx-cur">{curt}</span>' if curt else ''
+            ds = f' data-sub="{html.escape(sub[lang], quote=True)}"' if sub else ''
+            out.append(f'        <a class="arx-i" href="{href(lang, h)}" data-id="{code}" data-mena="assig" data-grup="{html.escape(grup[lang])}"{ds} '
+                       f'data-desc="{html.escape(desc[lang], quote=True)}"><span class="arx-it">{ic(ICONA[code])}<span class="arx-tt">{tt[lang]}</span>{cur}</span></a>')
     out.append(f'        <details class="dc-arxiu" id="dc-arxiu"><summary class="arx-g">{t["arxiu"]}</summary>')
     for code, h, tt in ARXIU:
         out.append(f'          <a class="arx-i" href="{href(lang, h)}" data-id="{code}" data-mena="arxiu" data-grup="{html.escape(t["arxiu"])}" '
-                   f'data-desc="{html.escape(t["archived_p"], quote=True)}"><span class="arx-it"><span class="arx-tt">{tt[lang]}</span></span></a>')
+                   f'data-desc="{html.escape(t["archived_p"], quote=True)}"><span class="arx-it">{ic("arxiu")}<span class="arx-tt">{tt[lang]}</span></span></a>')
     out.append('        </details>')
     out.append('      </div>')
     out.append(FI_ARX)
@@ -105,7 +137,7 @@ def script(lang):
     lb = json.dumps({"open": TXT[lang]["open"], "back": TXT[lang]["back"]}, ensure_ascii=False)
     return """<script>
 // ─── L'ARXIU de /docencia/ (scripts/build_docencia_index.py): les matèries del
-// curs a l'esquerra, agrupades per curs, i a la dreta la triada amb el resum
+// curs a l'esquerra, amb icona i curs, i a la dreta la triada amb el resum
 // d'avui (assets/js/materia.js) i «Obre la matèria». L'índex són enllaços
 // normals (sense JS porten a la matèria); amb JS obren el full. La triada va a
 // l'adreça (#ccss-1btl).
@@ -122,7 +154,7 @@ def script(lang):
     entrades.forEach(x => x.classList.toggle('on', x === e));
     if (e.dataset.mena === 'arxiu') document.getElementById('dc-arxiu').open = true;
     const href = e.getAttribute('href'), code = e.dataset.id;
-    const titol = e.querySelector('.arx-tt').innerHTML, sub = e.querySelector('.arx-is');
+    const titol = e.querySelector('.arx-tt').innerHTML, sub = e.dataset.sub;
     // El resum d'avui, si la matèria té unitats o agenda.
     let resum = '';
     const us = EST.unitats && EST.unitats[code];
@@ -133,7 +165,7 @@ def script(lang):
     full.innerHTML = `<div class="arx-pag">
       <button class="arx-torna" type="button">${LB.back}</button>
       <span class="section-label">${esc(e.dataset.grup)}</span>
-      <div class="arx-cap"><h2>${titol}${sub ? ` <span class="dc-sub">${sub.innerHTML}</span>` : ''}</h2></div>
+      <div class="arx-cap"><h2>${titol}${sub ? ` <span class="dc-sub">${esc(sub)}</span>` : ''}</h2></div>
       <p class="arx-desc">${e.dataset.desc}</p>
       <p class="dc-obre"><a class="btn btn-primary" href="${esc(href)}">${LB.open} →</a></p>
       ${resum}
