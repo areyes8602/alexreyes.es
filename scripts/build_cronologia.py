@@ -18,6 +18,10 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 DATA = REPO / "assets/data/cronologia-doctorado.json"
 
+# Versión de caché vigente: la misma que usa la home (la mantiene bump-css-version.py).
+import re as _re
+VER = _re.search(r'/style\.css\?v=(\d+)', (REPO / "index.html").read_text()).group(1)
+
 NOW = {"es": "Ahora", "ca": "Ara", "en": "Now"}
 CFG = {
     "es": {"path": "doctorado/cronologia/index.html", "lang": "es", "loc": "es_ES", "alts": ["ca_ES", "en_US"],
@@ -160,11 +164,11 @@ def page(c, lang, data):
 <title>{c['title']}</title>
 <meta name="description" content="{c['desc']}">
 <script>(function(){{var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);else document.documentElement.setAttribute('data-theme','light');}})();</script>
-<script src="/assets/js/lang-persist.js"></script>
+<script src="/assets/js/lang-persist.js?v={VER}"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 {KATEX}
-<link rel="stylesheet" href="/style.css?v=202606161502">
+<link rel="stylesheet" href="/style.css?v={VER}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="{canon}">
 {hreflang}
@@ -223,7 +227,7 @@ def page(c, lang, data):
 function toggleMenu(){{document.querySelector("nav").classList.toggle("open");}}function toggleTheme(){{var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('theme',n);}}
 (function(){{var items=document.querySelectorAll('.tl-item');if(!('IntersectionObserver' in window)){{items.forEach(function(i){{i.classList.add('in');}});return;}}var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add('in');io.unobserve(e.target);}}}});}},{{threshold:0.15}});items.forEach(function(i){{io.observe(i);}});}})();
 </script>
-<script defer src="/assets/js/search.js"></script>
+<script defer src="/assets/js/search.js?v={VER}"></script>
 </body>
 </html>
 """
