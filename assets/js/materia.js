@@ -18,6 +18,7 @@
     ca: {
       g: 'La matèria', inici: 'Inici', inici_s: 'El que toca ara', cal: 'Calendari', cal_s: 'Exàmens, entregues, deures i classes',
       info: 'Informació', info_s: 'Llibre, avaluació i com funciona',
+      u_tria: 'Tria la unitat', u_ant: 'Unitat anterior', u_seg: 'Unitat següent',
       unitat_de: 'Unitat @ de @', ara: 'ara', despres: 'Després: @', obre_unitat: 'Obre la unitat',
       proper_ex: 'Proper examen', cap_ex: 'Cap examen anunciat', deures: 'Deures', deures_per: 'Per al @', prop_classe: 'Per a la propera classe', cap_deures: 'Cap deure pendent',
       ultima: 'Última classe', cap_classe: 'Encara no hi ha cap classe amb apunts', apunts: 'Apunts', manuscrit: 'Manuscrit',
@@ -29,6 +30,7 @@
     es: {
       g: 'La materia', inici: 'Inicio', inici_s: 'Lo que toca ahora', cal: 'Calendario', cal_s: 'Exámenes, entregas, deberes y clases',
       info: 'Información', info_s: 'Libro, evaluación y cómo funciona',
+      u_tria: 'Elige la unidad', u_ant: 'Unidad anterior', u_seg: 'Unidad siguiente',
       unitat_de: 'Unidad @ de @', ara: 'ahora', despres: 'Después: @', obre_unitat: 'Abrir la unidad',
       proper_ex: 'Próximo examen', cap_ex: 'Ningún examen anunciado', deures: 'Deberes', deures_per: 'Para el @', prop_classe: 'Para la próxima clase', cap_deures: 'Ningún deber pendiente',
       ultima: 'Última clase', cap_classe: 'Todavía no hay ninguna clase con apuntes', apunts: 'Apuntes', manuscrit: 'Manuscrito',
@@ -40,6 +42,7 @@
     en: {
       g: 'The subject', inici: 'Home', inici_s: "What's on now", cal: 'Calendar', cal_s: 'Exams, deadlines, homework and classes',
       info: 'Information', info_s: 'Book, assessment and how it works',
+      u_tria: 'Choose the unit', u_ant: 'Previous unit', u_seg: 'Next unit',
       unitat_de: 'Unit @ of @', ara: 'now', despres: 'Next: @', obre_unitat: 'Open the unit',
       proper_ex: 'Next exam', cap_ex: 'No exam announced', deures: 'Homework', deures_per: 'For @', prop_classe: 'For the next class', cap_deures: 'No homework due',
       ultima: 'Last class', cap_classe: 'No class with notes yet', apunts: 'Notes', manuscrit: 'Handwritten',
@@ -210,13 +213,27 @@
   }
 
   // ─── L'índex i el full ─────────────────────────────────────────────────────
-  const item = (id, t, s, triat, n) => `<a class="arx-i${id === triat ? ' on' : ''}" href="#${id}" data-id="${id}"><span class="arx-it"><span class="arx-tt">${esc(t)}</span>${n ? `<span class="arx-n">${esc(n)}</span>` : ''}</span><span class="arx-is">${esc(s)}</span></a>`;
+  // Les icones de l'índex, com a Aunova: una per entrada, perquè se separin a
+  // cop d'ull. Traç d'1,8 sobre 24, del color del text apagat (style.css, .arx-ic).
+  const ICONES = {
+    inici: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
+    calendari: '<rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.01"/>',
+    unitats: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6v.01M4.5 12v.01M4.5 18v.01"/>',
+    examens: '<rect x="5.5" y="4" width="13" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/>',
+    syllabus: '<path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 19.5A2 2 0 0 0 6 21.5h14M8.5 7.5h7"/>',
+    cerca: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
+  };
+  const ic = nom => `<svg class="arx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[nom] || ''}</svg>`;
+  // Una entrada de l'índex: icona, nom i, si cal, el comptador. Sense descripció
+  // a sota (l'Àlex, 04/12/2026): el nom ja diu què hi ha.
+  const item = (id, t, icona, triat, n, href) => `<a class="arx-i${id === triat ? ' on' : ''}" href="${href || '#' + id}" data-id="${id}"><span class="arx-it">${ic(icona)}<span class="arx-tt">${esc(t)}</span>${n ? `<span class="arx-n">${esc(n)}</span>` : ''}</span></a>`;
   function index(triat, cfg) {
     const n = OK ? esdeveniments(cfg.codi).filter(x => x.mena !== 'classe' && pendent(x)).length : 0;
-    return `<div class="arx-g">${esc(T('g'))}</div>` + item('inici', T('inici'), T('inici_s'), triat)
-      + item('calendari', T('cal'), T('cal_s'), triat, n)
-      + (document.getElementById('materia-info') ? item('info', T('info'), T('info_s'), triat) : '');
+    return item('inici', T('inici'), 'inici', triat) + item('calendari', T('cal'), 'calendari', triat, n);
   }
+  // La informació va al final de l'índex, després de les unitats i els exàmens.
+  const indexInfo = triat => document.getElementById('materia-info') ? item('info', T('info'), 'info', triat) : '';
   const IDS = ['inici', 'calendari', 'info'];
   function pinta(id, cfg) {
     if (id === 'inici') return pintaInici(cfg);
@@ -234,5 +251,25 @@
     }));
   }
 
-  window.Materia = { carrega, index, pinta, resum, lliga, IDS, T };
+  // La capçalera d'una unitat amb el selector: el títol obre la llista de
+  // totes i ‹ › porten a l'anterior i a la següent. Les unitats ja no són a
+  // l'índex de l'esquerra, que hi queda una sola entrada «Unitats».
+  // llista: [{id, num, title}] · id: la triada · ara: si és la d'ara · etiqueta: el text de l'«ara»
+  function capUnitat(num, title, llista, id, ara, etiqueta) {
+    const i = llista.findIndex(o => o.id === id);
+    const ant = i > 0 ? llista[i - 1].id : '', seg = i >= 0 && i < llista.length - 1 ? llista[i + 1].id : '';
+    return `<div class="arx-cap arx-cap-u"><span class="arx-capn">${esc(num)}</span>`
+      + `<div class="arx-tria"><h2>${esc(title)}</h2><span class="arx-chev" aria-hidden="true">▾</span>`
+      + `<select aria-label="${esc(T('u_tria'))}">${llista.map(o => `<option value="${esc(o.id)}"${o.id === id ? ' selected' : ''}>${esc(o.num)} · ${esc(o.title)}</option>`).join('')}</select></div>`
+      + `<span class="arx-mou"><button type="button" data-va="${esc(ant)}" aria-label="${esc(T('u_ant'))}"${ant ? '' : ' disabled'}>‹</button>`
+      + `<button type="button" data-va="${esc(seg)}" aria-label="${esc(T('u_seg'))}"${seg ? '' : ' disabled'}>›</button></span>`
+      + (ara ? `<span class="arx-ara">${esc(etiqueta)}</span>` : '') + `</div>`;
+  }
+  function lligaUnitat(panell, ves) {
+    const sel = panell.querySelector('.arx-tria select');
+    if (sel) sel.addEventListener('change', () => ves(sel.value));
+    panell.querySelectorAll('.arx-mou [data-va]').forEach(b => b.addEventListener('click', () => b.dataset.va && ves(b.dataset.va)));
+  }
+
+  window.Materia = { carrega, index, indexInfo, pinta, resum, lliga, IDS, T, ic, item, capUnitat, lligaUnitat };
 })();

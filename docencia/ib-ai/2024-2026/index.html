@@ -133,7 +133,7 @@ const LP = "";
 const LANG = "es";
 const BANCS = {"apunts": "/docencia/apuntes/#materia=ib-ai-hl", "ex": "/docencia/ejercicios/#materia=ib-ai-hl,ib-ai-sl"};
 const MONTHS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
-const LABELS_JS = {"exam_questions": "preguntas", "exam_question": "pregunta", "exam_points": "puntos", "exam_btn_pdf": "PDF", "exam_btn_html": "Ver enunciados y correcciones", "globals_empty": "No hay exámenes globales publicados todavía.", "globals_load_error": "No se ha podido cargar el listado de exámenes.", "section_card_apunts": "Apuntes", "section_card_fitxes": "Lista de ejercicios", "section_card_examen": "Examen y corrección", "unidad_empty": "Sin contenido publicado todavía", "unidad_covers": "Cubre", "meta_ejercicio": "ejercicio", "meta_ejercicios": "ejercicios", "arx_g_eval": "Evaluación", "arx_back": "‹ Todas las unidades", "arx_apunts_h": "Apuntes de la unidad", "arx_material_h": "Material", "arx_now": "ahora", "arx_no_apunts": "Todavía no hay apuntes publicados de esta unidad.", "arx_n_apunts": "apuntes", "exams_unit_title": "Exámenes de esta unidad", "no_exams_unit": "No hay exámenes publicados de esta unidad todavía.", "exams_h2": "Exámenes", "exams_help": "Listado cronológico de los exámenes oficiales realizados. Cada examen está etiquetado con los subtemas NM/TANS que cubre.", "ib_blocks_h2": "Buscar por syllabus IB", "ib_blocks_help": "Índice del syllabus oficial: 5 bloques (T1-T5) con sus subtemas NM (común SL/HL) y TANS (solo HL). Útil para revisar de cara al examen — cada subtema lista las unidades didácticas y ejercicios que lo cubren.", "promo_sl_intro": "El SL comparte la mayoría de capítulos con el HL, con menor profundidad en algunos temas y sin los capítulos exclusivos de HL.", "section_card_manuscrits": "Apuntes manuscritos", "section_card_examens": "Exámenes", "arx_exams_sub": "Todos: de unidad, globales y de cursos anteriores", "exams_this_year": "Este curso", "exams_prev": "De cursos anteriores", "exams_prev_promo": "Promoción", "exams_all_help_ib": "Todos los exámenes: primero los de esta promoción y después los de promociones anteriores.", "cerca_g": "Buscar", "cerca_apunts": "En los apuntes", "cerca_apunts_s": "Banco de apuntes, solo de esta asignatura", "cerca_ex": "En los ejercicios y exámenes", "cerca_ex_s": "Banco de ejercicios, solo de esta asignatura"};
+const LABELS_JS = {"arx_g_units": "Unidades", "exam_questions": "preguntas", "exam_question": "pregunta", "exam_points": "puntos", "exam_btn_pdf": "PDF", "exam_btn_html": "Ver enunciados y correcciones", "globals_empty": "No hay exámenes globales publicados todavía.", "globals_load_error": "No se ha podido cargar el listado de exámenes.", "section_card_apunts": "Apuntes", "section_card_fitxes": "Lista de ejercicios", "section_card_examen": "Examen y corrección", "unidad_empty": "Sin contenido publicado todavía", "unidad_covers": "Cubre", "meta_ejercicio": "ejercicio", "meta_ejercicios": "ejercicios", "arx_g_eval": "Evaluación", "arx_back": "‹ Todas las unidades", "arx_apunts_h": "Apuntes de la unidad", "arx_material_h": "Material", "arx_now": "ahora", "arx_no_apunts": "Todavía no hay apuntes publicados de esta unidad.", "arx_n_apunts": "apuntes", "exams_unit_title": "Exámenes de esta unidad", "no_exams_unit": "No hay exámenes publicados de esta unidad todavía.", "exams_h2": "Exámenes", "exams_help": "Listado cronológico de los exámenes oficiales realizados. Cada examen está etiquetado con los subtemas NM/TANS que cubre.", "ib_blocks_h2": "Buscar por syllabus IB", "ib_blocks_help": "Índice del syllabus oficial: 5 bloques (T1-T5) con sus subtemas NM (común SL/HL) y TANS (solo HL). Útil para revisar de cara al examen — cada subtema lista las unidades didácticas y ejercicios que lo cubren.", "promo_sl_intro": "El SL comparte la mayoría de capítulos con el HL, con menor profundidad en algunos temas y sin los capítulos exclusivos de HL.", "section_card_manuscrits": "Apuntes manuscritos", "section_card_examens": "Exámenes", "arx_exams_sub": "Todos: de unidad, globales y de cursos anteriores", "exams_this_year": "Este curso", "exams_prev": "De cursos anteriores", "exams_prev_promo": "Promoción", "exams_all_help_ib": "Todos los exámenes: primero los de esta promoción y después los de promociones anteriores.", "cerca_g": "Buscar", "cerca_apunts": "En los apuntes", "cerca_apunts_s": "Banco de apuntes, solo de esta asignatura", "cerca_ex": "En los ejercicios y exámenes", "cerca_ex_s": "Banco de ejercicios, solo de esta asignatura"};
 
 function fmtFecha(iso) { if(!iso) return ''; const [y,m,d]=iso.split('-'); return `${parseInt(d,10)} ${MONTHS[parseInt(m,10)-1]} ${y}`; }
 function escHtml(s) { return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
@@ -200,6 +200,10 @@ const llista = () => NIVELL === 'sl' ? UNIDADES_SL : UNIDADES_HL;
 const numDe = u => String(u.orden).padStart(2, '0');
 const prefDe = u => u.id.startsWith('us') ? 'US' : 'U';
 
+function entrada(triat, id, t, icona, n, href) {
+  if (window.Materia) return Materia.item(id, t, icona, triat, n, href);
+  return `<a class="arx-i${id===triat?' on':''}" href="${href||'#'+id}" data-id="${id}"><span class="arx-it"><span class="arx-tt">${escHtml(t)}</span>${n?`<span class="arx-n">${n}</span>`:''}</span></a>`;
+}
 function pintaIndex(triat) {
   document.querySelectorAll('.arx-niv button').forEach(b => {
     const on = b.dataset.niv === NIVELL;
@@ -207,21 +211,16 @@ function pintaIndex(triat) {
   });
   const us = llista();
   let html = (MT ? Materia.index(triat, MT) : '') + (NIVELL === 'sl' ? `<p class="arx-niv-nota">${escHtml(LABELS_JS.promo_sl_intro)}</p>` : '');
-  if (!us.length) html += `<p class="arx-buit" style="padding:0.75rem">${LABELS_JS.unidad_empty}</p>`;
-  let grup = null;
-  for (const u of us) {
-    if (u.trimestre && u.trimestre !== grup) { grup = u.trimestre; html += `<div class="arx-g">${escHtml(TRIMESTRES[grup] || grup)}</div>`; }
-    const ap = EST.ok ? apuntsDe(u) : [];
-    const buida = EST.ok && !(ap.length || u.manuscritos || fitxesDe(u).length || examensDe(u).length) ? ' buida' : '';
-    const n = ap.length ? `<span class="arx-n" title="${ap.length} ${LABELS_JS.arx_n_apunts}">${ap.length}</span>` : '';
-    const ara = u.id === UNIDAD_ACTUAL ? `<span class="arx-ara">${LABELS_JS.arx_now}</span>` : '';
-    html += `<a class="arx-i${u.id===triat?' on':''}${buida}" href="#${u.id}" data-id="${u.id}"><span class="arx-it"><span class="arx-num">${numDe(u)}</span><span class="arx-tt">${escHtml(u.title)}</span>${ara}${n}</span></a>`;
-  }
-  const nEx = EST.ok ? `<span class="arx-n">${EST.exams.length + EST.prev.length}</span>` : '';
-  html += `<div class="arx-g">${LABELS_JS.arx_g_eval}</div>`
-    + `<a class="arx-i${triat==='examenes'?' on':''}" href="#examenes" data-id="examenes"><span class="arx-it"><span class="arx-tt">${LABELS_JS.exams_h2}</span>${nEx}</span><span class="arx-is">${LABELS_JS.arx_exams_sub}</span></a>`
-    + `<a class="arx-i${triat==='syllabus'?' on':''}" href="#syllabus" data-id="syllabus"><span class="arx-it"><span class="arx-tt">${LABELS_JS.ib_blocks_h2}</span></span></a>`
-    + `<div class="arx-g">${LABELS_JS.cerca_g}</div><a class="arx-i" href="${BANCS.apunts}"><span class="arx-it"><span class="arx-tt">${LABELS_JS.cerca_apunts}</span><span class="arx-n">↗</span></span><span class="arx-is">${LABELS_JS.cerca_apunts_s}</span></a><a class="arx-i" href="${BANCS.ex}"><span class="arx-it"><span class="arx-tt">${LABELS_JS.cerca_ex}</span><span class="arx-n">↗</span></span><span class="arx-is">${LABELS_JS.cerca_ex_s}</span></a>`;
+  // Una sola entrada «Unitats»: la unitat es tria a la dreta.
+  const enUnitat = us.some(u => u.id === triat);
+  const uIni = enUnitat ? triat : ((us.find(u => u.id === UNIDAD_ACTUAL) || us[0] || {}).id || '');
+  if (us.length) html += entrada(triat, uIni, LABELS_JS.arx_g_units, 'unitats', us.length);
+  else html += `<p class="arx-buit" style="padding:0.75rem">${LABELS_JS.unidad_empty}</p>`;
+  const nEx = EST.ok ? EST.exams.length + EST.prev.length : '';
+  html += entrada(triat, 'examenes', LABELS_JS.exams_h2, 'examens', nEx)
+    + entrada(triat, 'syllabus', LABELS_JS.ib_blocks_h2, 'syllabus');
+  if (MT) html += Materia.indexInfo(triat);
+  html += `<div class="arx-g">${LABELS_JS.cerca_g}</div>` + entrada(triat, '', LABELS_JS.cerca_apunts, 'cerca', '↗', BANCS.apunts) + entrada(triat, '', LABELS_JS.cerca_ex, 'cerca', '↗', BANCS.ex);
   document.getElementById('arx-l').innerHTML = html;
 }
 
@@ -259,7 +258,7 @@ function pintaUnitat(u) {
     + (prev.length ? `<p class="arx-sub">${LABELS_JS.exams_prev}</p>` + llista(prev) : '');
   return `<div class="arx-pag">
     ${torna}
-    <div class="arx-cap"><span class="arx-capn">${prefDe(u)}${numDe(u)}</span><h2>${escHtml(u.title)}</h2></div>
+    ${window.Materia ? Materia.capUnitat(prefDe(u) + numDe(u), u.title, (NIVELL === 'sl' ? UNIDADES_SL : UNIDADES_HL).map(x => ({ id: x.id, num: prefDe(x) + numDe(x), title: x.title })), u.id, u.id === UNIDAD_ACTUAL, LABELS_JS.arx_now) : `<div class="arx-cap"><span class="arx-capn">${prefDe(u)}${numDe(u)}</span><h2>${escHtml(u.title)}</h2></div>`}
     ${trim}<p class="arx-desc">${escHtml(u.intro)}</p>
     ${tagsBox}
     <h3 class="arx-h3">${LABELS_JS.arx_material_h}</h3>
@@ -317,7 +316,9 @@ function pinta() {
   if (MT && Materia.IDS.includes(id)) { panell.innerHTML = Materia.pinta(id, MT); Materia.lliga(panell, MT, pinta); return; }
   const u = UNIDADES_HL.concat(UNIDADES_SL).find(x => x.id === id);
   document.getElementById('arx-p').innerHTML = u ? pintaUnitat(u) : (id === 'syllabus' ? pintaSyllabus() : pintaExamens());
+  if (u && window.Materia) Materia.lligaUnitat(panell, ves);
 }
+function ves(id) { history.replaceState(null, '', '#' + id); pinta(); }
 function surt() {
   document.getElementById('arx').classList.remove('dins');
   history.replaceState(null, '', location.pathname + location.search);

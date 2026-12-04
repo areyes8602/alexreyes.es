@@ -1059,7 +1059,7 @@ def render_regular_hub(s, lang):
 
 {footer_html(L)}
 
-<script src="/assets/js/materia.js"></script>
+<script src="/assets/js/materia.js?v=202612042139"></script>
 <script>
 function toggleMenu(){{document.querySelector("nav").classList.toggle("open");}}
 function toggleTheme(){{var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('theme',n);}}
@@ -1157,25 +1157,25 @@ function apuntsDe(u) {{
 
 function etiquetaTrim(t) {{ return `${{t}} ${{LABELS_JS.trimestre_tag}}`; }}
 
+// L'índex: Inici i Calendari (si la matèria és viva), una sola entrada
+// «Unitats» que obre la d'ara a la dreta, els exàmens, la informació i els
+// cercadors. Cada entrada amb la seva icona i sense descripció a sota
+// (l'Àlex, 04/12/2026).
+function entrada(triat, id, t, icona, n, href) {{
+  if (window.Materia) return Materia.item(id, t, icona, triat, n, href);
+  return `<a class="arx-i${{id===triat?' on':''}}" href="${{href||'#'+id}}" data-id="${{id}}"><span class="arx-it"><span class="arx-tt">${{escHtml(t)}}</span>${{n?`<span class="arx-n">${{n}}</span>`:''}}</span></a>`;
+}}
 function pintaIndex(triat) {{
   const nav = document.getElementById('arx-l');
   if (!UNITS.length && !MT) return;
-  const ambTrim = UNITS.some(u => u.trimestre);
-  let html = MT ? Materia.index(triat, MT) : '', grup = null;
-  if (!ambTrim) html += `<div class="arx-g">${{LABELS_JS.arx_g_units}}</div>`;
-  for (const u of UNITS) {{
-    if (ambTrim && u.trimestre !== grup) {{ grup = u.trimestre; html += `<div class="arx-g">${{escHtml(etiquetaTrim(grup||''))}}</div>`; }}
-    const ap = apuntsDe(u);
-    const nEx = (EST.byUnit[u.num]||[]).length;
-    const sub = [u.llibre ? `📖 ${{escHtml(u.llibre)}}` : '', u.inici ? `${{escHtml(u.inici)}} → ${{escHtml(u.final||'')}}` : ''].filter(Boolean).join(' · ');
-    const n = ap && ap.length ? `<span class="arx-n" title="${{ap.length}} ${{LABELS_JS.arx_n_apunts}}">${{ap.length}}</span>` : '';
-    const ara = u.num === ARA ? `<span class="arx-ara">${{LABELS_JS.arx_now}}</span>` : '';
-    const buida = !(u.apunts || u.manuscrits || u.fitxes || nEx) ? ' buida' : '';
-    html += `<a class="arx-i${{'u'+u.num===triat?' on':''}}${{buida}}" href="#u${{u.num}}" data-id="u${{u.num}}"><span class="arx-it"><span class="arx-num">${{u.num}}</span><span class="arx-tt">${{escHtml(u.title)}}</span>${{ara}}${{n}}</span>${{sub?`<span class="arx-is">${{sub}}</span>`:''}}</a>`;
-  }}
+  const enUnitat = /^u\\d+$/.test(triat);
+  const uIni = enUnitat ? triat : 'u' + (ARA || (UNITS[0] || {{}}).num || '');
+  let html = MT ? Materia.index(triat, MT) : '';
+  if (UNITS.length) html += entrada(triat, uIni, LABELS_JS.arx_g_units, 'unitats', UNITS.length);
   const nG = EST.examsOk ? totsAra().length + Object.values(EST.prev).reduce((a, l) => a + l.length, 0) : '';
-  html += `<div class="arx-g">${{LABELS_JS.arx_g_eval}}</div><a class="arx-i${{triat==='globals'?' on':''}}" href="#globals" data-id="globals"><span class="arx-it"><span class="arx-tt">${{LABELS_JS.exams_h2}}</span>${{nG!==''?`<span class="arx-n">${{nG}}</span>`:''}}</span><span class="arx-is">${{LABELS_JS.arx_exams_sub}}</span></a>`;
-  html += `<div class="arx-g">${{LABELS_JS.cerca_g}}</div><a class="arx-i" href="${{BANCS.apunts}}"><span class="arx-it"><span class="arx-tt">${{LABELS_JS.cerca_apunts}}</span><span class="arx-n">↗</span></span><span class="arx-is">${{LABELS_JS.cerca_apunts_s}}</span></a><a class="arx-i" href="${{BANCS.ex}}"><span class="arx-it"><span class="arx-tt">${{LABELS_JS.cerca_ex}}</span><span class="arx-n">↗</span></span><span class="arx-is">${{LABELS_JS.cerca_ex_s}}</span></a>`;
+  html += entrada(triat, 'globals', LABELS_JS.exams_h2, 'examens', nG);
+  if (MT) html += Materia.indexInfo(triat);
+  html += `<div class="arx-g">${{LABELS_JS.cerca_g}}</div>` + entrada(triat, '', LABELS_JS.cerca_apunts, 'cerca', '↗', BANCS.apunts) + entrada(triat, '', LABELS_JS.cerca_ex, 'cerca', '↗', BANCS.ex);
   nav.innerHTML = html;
 }}
 
@@ -1206,7 +1206,7 @@ function pintaUnitat(u) {{
     : '') + (prev.length ? `<p class="arx-sub">${{LABELS_JS.exams_prev}}</p><div class="exam-list">${{prev.map(({{col,ejs}}) => renderExamCard(col, ejs)).join('')}}</div>` : '');
   return `<div class="arx-pag">
     <button class="arx-torna" type="button" onclick="surt()">${{LABELS_JS.arx_back}}</button>
-    <div class="arx-cap"><span class="arx-capn">${{u.num}}</span><h2>${{escHtml(u.title)}}</h2></div>
+    ${{window.Materia ? Materia.capUnitat(u.num, u.title, UNITS.map(x => ({{ id: 'u' + x.num, num: x.num, title: x.title }})), 'u' + u.num, u.num === ARA, LABELS_JS.arx_now) : `<div class="arx-cap"><span class="arx-capn">${{u.num}}</span><h2>${{escHtml(u.title)}}</h2></div>`}}
     ${{meta}}<p class="arx-desc">${{escHtml(u.desc||'')}}</p>
     <h3 class="arx-h3">${{LABELS_JS.arx_material_h}}</h3>
     <div class="chapter-sections">${{seccions}}</div>
@@ -1262,7 +1262,10 @@ function pinta() {{
   if (MT && Materia.IDS.includes(id)) {{ panell.innerHTML = Materia.pinta(id, MT); Materia.lliga(panell, MT, pinta); return; }}
   const u = UNITS.find(x => 'u'+x.num === id);
   panell.innerHTML = u ? pintaUnitat(u) : pintaGlobals();
+  if (u && window.Materia) Materia.lligaUnitat(panell, ves);
 }}
+// Canviar de unitat des del selector de la dreta.
+function ves(id) {{ history.replaceState(null, '', '#' + id); pinta(); }}
 function surt() {{
   document.getElementById('arx').classList.remove('dins');
   history.replaceState(null, '', location.pathname + location.search);
@@ -1487,7 +1490,7 @@ def render_ib_hub(s, lang):
 
 {footer_html(L)}
 
-<script src="/assets/js/materia.js"></script>
+<script src="/assets/js/materia.js?v=202612042139"></script>
 <script>
 const TEMAS = {temas_json};
 const UNIDADES_HL = {unidades_hl_json};
@@ -1500,7 +1503,7 @@ const LP = {json.dumps(lang_prefix(lang))};
 const LANG = {json.dumps(lang)};
 const BANCS = {json.dumps({'apunts': f"{lang_prefix(lang)}/docencia/apuntes/#materia=ib-ai-hl", 'ex': f"{lang_prefix(lang)}/docencia/ejercicios/#materia=ib-ai-hl,ib-ai-sl"})};
 const MONTHS = {months_js};
-const LABELS_JS = {json.dumps({k: L[k] for k in ['exam_questions','exam_question','exam_points','exam_btn_pdf','exam_btn_html','globals_empty','globals_load_error','section_card_apunts','section_card_fitxes','section_card_examen','unidad_empty','unidad_covers','meta_ejercicio','meta_ejercicios','arx_g_eval','arx_back','arx_apunts_h','arx_material_h','arx_now','arx_no_apunts','arx_n_apunts','exams_unit_title','no_exams_unit','exams_h2','exams_help','ib_blocks_h2','ib_blocks_help','promo_sl_intro','section_card_manuscrits','section_card_examens','arx_exams_sub','exams_this_year','exams_prev','exams_prev_promo','exams_all_help_ib','cerca_g','cerca_apunts','cerca_apunts_s','cerca_ex','cerca_ex_s']}, ensure_ascii=False)};
+const LABELS_JS = {json.dumps({k: L[k] for k in ['arx_g_units','exam_questions','exam_question','exam_points','exam_btn_pdf','exam_btn_html','globals_empty','globals_load_error','section_card_apunts','section_card_fitxes','section_card_examen','unidad_empty','unidad_covers','meta_ejercicio','meta_ejercicios','arx_g_eval','arx_back','arx_apunts_h','arx_material_h','arx_now','arx_no_apunts','arx_n_apunts','exams_unit_title','no_exams_unit','exams_h2','exams_help','ib_blocks_h2','ib_blocks_help','promo_sl_intro','section_card_manuscrits','section_card_examens','arx_exams_sub','exams_this_year','exams_prev','exams_prev_promo','exams_all_help_ib','cerca_g','cerca_apunts','cerca_apunts_s','cerca_ex','cerca_ex_s']}, ensure_ascii=False)};
 
 function fmtFecha(iso) {{ if(!iso) return ''; const [y,m,d]=iso.split('-'); return `${{parseInt(d,10)}} ${{MONTHS[parseInt(m,10)-1]}} ${{y}}`; }}
 function escHtml(s) {{ return String(s||'').replace(/[&<>"']/g, c => ({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[c])); }}
@@ -1567,6 +1570,10 @@ const llista = () => NIVELL === 'sl' ? UNIDADES_SL : UNIDADES_HL;
 const numDe = u => String(u.orden).padStart(2, '0');
 const prefDe = u => u.id.startsWith('us') ? 'US' : 'U';
 
+function entrada(triat, id, t, icona, n, href) {{
+  if (window.Materia) return Materia.item(id, t, icona, triat, n, href);
+  return `<a class="arx-i${{id===triat?' on':''}}" href="${{href||'#'+id}}" data-id="${{id}}"><span class="arx-it"><span class="arx-tt">${{escHtml(t)}}</span>${{n?`<span class="arx-n">${{n}}</span>`:''}}</span></a>`;
+}}
 function pintaIndex(triat) {{
   document.querySelectorAll('.arx-niv button').forEach(b => {{
     const on = b.dataset.niv === NIVELL;
@@ -1574,21 +1581,16 @@ function pintaIndex(triat) {{
   }});
   const us = llista();
   let html = (MT ? Materia.index(triat, MT) : '') + (NIVELL === 'sl' ? `<p class="arx-niv-nota">${{escHtml(LABELS_JS.promo_sl_intro)}}</p>` : '');
-  if (!us.length) html += `<p class="arx-buit" style="padding:0.75rem">${{LABELS_JS.unidad_empty}}</p>`;
-  let grup = null;
-  for (const u of us) {{
-    if (u.trimestre && u.trimestre !== grup) {{ grup = u.trimestre; html += `<div class="arx-g">${{escHtml(TRIMESTRES[grup] || grup)}}</div>`; }}
-    const ap = EST.ok ? apuntsDe(u) : [];
-    const buida = EST.ok && !(ap.length || u.manuscritos || fitxesDe(u).length || examensDe(u).length) ? ' buida' : '';
-    const n = ap.length ? `<span class="arx-n" title="${{ap.length}} ${{LABELS_JS.arx_n_apunts}}">${{ap.length}}</span>` : '';
-    const ara = u.id === UNIDAD_ACTUAL ? `<span class="arx-ara">${{LABELS_JS.arx_now}}</span>` : '';
-    html += `<a class="arx-i${{u.id===triat?' on':''}}${{buida}}" href="#${{u.id}}" data-id="${{u.id}}"><span class="arx-it"><span class="arx-num">${{numDe(u)}}</span><span class="arx-tt">${{escHtml(u.title)}}</span>${{ara}}${{n}}</span></a>`;
-  }}
-  const nEx = EST.ok ? `<span class="arx-n">${{EST.exams.length + EST.prev.length}}</span>` : '';
-  html += `<div class="arx-g">${{LABELS_JS.arx_g_eval}}</div>`
-    + `<a class="arx-i${{triat==='examenes'?' on':''}}" href="#examenes" data-id="examenes"><span class="arx-it"><span class="arx-tt">${{LABELS_JS.exams_h2}}</span>${{nEx}}</span><span class="arx-is">${{LABELS_JS.arx_exams_sub}}</span></a>`
-    + `<a class="arx-i${{triat==='syllabus'?' on':''}}" href="#syllabus" data-id="syllabus"><span class="arx-it"><span class="arx-tt">${{LABELS_JS.ib_blocks_h2}}</span></span></a>`
-    + `<div class="arx-g">${{LABELS_JS.cerca_g}}</div><a class="arx-i" href="${{BANCS.apunts}}"><span class="arx-it"><span class="arx-tt">${{LABELS_JS.cerca_apunts}}</span><span class="arx-n">↗</span></span><span class="arx-is">${{LABELS_JS.cerca_apunts_s}}</span></a><a class="arx-i" href="${{BANCS.ex}}"><span class="arx-it"><span class="arx-tt">${{LABELS_JS.cerca_ex}}</span><span class="arx-n">↗</span></span><span class="arx-is">${{LABELS_JS.cerca_ex_s}}</span></a>`;
+  // Una sola entrada «Unitats»: la unitat es tria a la dreta.
+  const enUnitat = us.some(u => u.id === triat);
+  const uIni = enUnitat ? triat : ((us.find(u => u.id === UNIDAD_ACTUAL) || us[0] || {{}}).id || '');
+  if (us.length) html += entrada(triat, uIni, LABELS_JS.arx_g_units, 'unitats', us.length);
+  else html += `<p class="arx-buit" style="padding:0.75rem">${{LABELS_JS.unidad_empty}}</p>`;
+  const nEx = EST.ok ? EST.exams.length + EST.prev.length : '';
+  html += entrada(triat, 'examenes', LABELS_JS.exams_h2, 'examens', nEx)
+    + entrada(triat, 'syllabus', LABELS_JS.ib_blocks_h2, 'syllabus');
+  if (MT) html += Materia.indexInfo(triat);
+  html += `<div class="arx-g">${{LABELS_JS.cerca_g}}</div>` + entrada(triat, '', LABELS_JS.cerca_apunts, 'cerca', '↗', BANCS.apunts) + entrada(triat, '', LABELS_JS.cerca_ex, 'cerca', '↗', BANCS.ex);
   document.getElementById('arx-l').innerHTML = html;
 }}
 
@@ -1626,7 +1628,7 @@ function pintaUnitat(u) {{
     + (prev.length ? `<p class="arx-sub">${{LABELS_JS.exams_prev}}</p>` + llista(prev) : '');
   return `<div class="arx-pag">
     ${{torna}}
-    <div class="arx-cap"><span class="arx-capn">${{prefDe(u)}}${{numDe(u)}}</span><h2>${{escHtml(u.title)}}</h2></div>
+    ${{window.Materia ? Materia.capUnitat(prefDe(u) + numDe(u), u.title, (NIVELL === 'sl' ? UNIDADES_SL : UNIDADES_HL).map(x => ({{ id: x.id, num: prefDe(x) + numDe(x), title: x.title }})), u.id, u.id === UNIDAD_ACTUAL, LABELS_JS.arx_now) : `<div class="arx-cap"><span class="arx-capn">${{prefDe(u)}}${{numDe(u)}}</span><h2>${{escHtml(u.title)}}</h2></div>`}}
     ${{trim}}<p class="arx-desc">${{escHtml(u.intro)}}</p>
     ${{tagsBox}}
     <h3 class="arx-h3">${{LABELS_JS.arx_material_h}}</h3>
@@ -1684,7 +1686,9 @@ function pinta() {{
   if (MT && Materia.IDS.includes(id)) {{ panell.innerHTML = Materia.pinta(id, MT); Materia.lliga(panell, MT, pinta); return; }}
   const u = UNIDADES_HL.concat(UNIDADES_SL).find(x => x.id === id);
   document.getElementById('arx-p').innerHTML = u ? pintaUnitat(u) : (id === 'syllabus' ? pintaSyllabus() : pintaExamens());
+  if (u && window.Materia) Materia.lligaUnitat(panell, ves);
 }}
+function ves(id) {{ history.replaceState(null, '', '#' + id); pinta(); }}
 function surt() {{
   document.getElementById('arx').classList.remove('dins');
   history.replaceState(null, '', location.pathname + location.search);
