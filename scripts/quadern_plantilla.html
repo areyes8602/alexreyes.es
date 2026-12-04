@@ -96,6 +96,11 @@
   table.notes tbody tr:nth-child(even) .qui,
   table.notes tbody tr:nth-child(even) td { background:var(--bg-subtle); }
   table.notes tbody tr:hover .qui, table.notes tbody tr:hover td { background:rgba(15,118,110,.06); }
+  .ordre { display:inline-flex; align-items:center; gap:.25rem; }
+  .ordre button { font:inherit; font-size:.66rem; letter-spacing:.06em; text-transform:uppercase;
+    border:1px solid var(--border); background:var(--bg); color:var(--text-faint);
+    border-radius:999px; padding:.1rem .45rem; cursor:pointer; }
+  .ordre button[aria-pressed="true"] { background:#0f766e; border-color:#0f766e; color:#fff; }
   .origen { font-size:.72rem; color:var(--text-faint); font-family:var(--mono); }
   .cap-act { display:flex; flex-direction:column; gap:.25rem; min-width:6.5rem; }
   .cap-act .dalt { display:flex; align-items:center; gap:.2rem; }
@@ -138,6 +143,7 @@
     .quadern { overflow:visible; border:0; }
     .cap-act .treu, .cap-act .pes-camp { display:none; }
     .nomes-paper { display:block !important; margin:0 0 .8rem; font-size:1.1rem; }
+    .qui-paper { display:inline !important; }
   }
 </style>
 </head>
@@ -195,6 +201,22 @@ const aNumero = v => {
 };
 const coma = (x, d = 2) => x.toFixed(d).replace(".", ",");
 const LS = "quadern:" + ZONA.base;
+
+// L'ordre de la llista: per cognoms («Puig Soler, Anna») o per nom («Anna
+// Puig Soler»). Es queda triat per a la pròxima vegada.
+let ORDRE = "cognoms";
+try { if (localStorage.getItem(LS + ":ordre") === "nom") ORDRE = "nom"; } catch (e) {}
+const compara = (a, b) => a.localeCompare(b, "ca", { sensitivity: "base" });
+const ordenats = () => DADES.alumnes.slice().sort((a, b) => ORDRE === "nom"
+  ? compara(a.nom, b.nom) || compara(a.cognoms, b.cognoms)
+  : compara(a.cognoms, b.cognoms) || compara(a.nom, b.nom));
+const nomDe = al => ORDRE === "nom"
+  ? `${esc(al.nom)} ${esc(al.cognoms)}` : `${esc(al.cognoms)}, ${esc(al.nom)}`;
+// La capçalera de la columna dels noms porta el commutador.
+const capQui = () => `<th class="qui"><span class="ordre no-print">Alumne ·
+  <button type="button" data-ordre="cognoms" aria-pressed="${ORDRE === "cognoms"}">Cognoms</button>
+  <button type="button" data-ordre="nom" aria-pressed="${ORDRE === "nom"}">Nom</button></span>
+  <span class="qui-paper" style="display:none">Alumne</span></th>`;
 
 function estat(text, mena) {
   const e = document.getElementById("estat");
@@ -347,11 +369,11 @@ function aules() {
 }
 
 function alumnes() {
-  const al = DADES.alumnes;
+  const al = ordenats();
   return `<details class="plega no-print" id="gestio-al"${al.length ? "" : " open"} style="margin-top:1.5rem">
     <summary>Alumnes del grup (${al.length})</summary>
     ${al.length ? `<ul class="llista-al">${al.map(a => `<li>
-      <span>${esc(a.cognoms)}, ${esc(a.nom)} <span class="origen">${esc(a.grup_origen || "")}</span></span>
+      <span>${nomDe(a)} <span class="origen">${esc(a.grup_origen || "")}</span></span>
       <button data-treu-al="${esc(a.id)}" title="Treure del grup">×</button></li>`).join("")}</ul>` : ""}
     <form class="nou-al" id="nou-al" autocomplete="off">
       <input type="text" name="cognoms" placeholder="Cognoms" maxlength="80" required>
@@ -371,7 +393,7 @@ function quadern() {
   }
   return `<div class="quadern"><table class="notes">
     <thead><tr>
-      <th class="qui">Alumne</th>
+      ${capQui()}
       ${acts.map(a => { const c = CAPS.get(a.id); return `<th data-act-id="${esc(a.id)}"><div class="cap-act">
         <div class="dalt">
           <input class="nom-act" type="text" value="${esc(c.nom)}" maxlength="80">
@@ -386,8 +408,8 @@ function quadern() {
         </div></div></th>`; }).join("")}
       <th class="num">Nota ${CURT_TRIM[VISTA]} trim.</th>
     </tr></thead>
-    <tbody>${DADES.alumnes.map(al => `<tr>
-      <td class="qui">${esc(al.cognoms)}, ${esc(al.nom)}
+    <tbody>${ordenats().map(al => `<tr>
+      <td class="qui">${nomDe(al)}
         <span class="origen">${esc(al.grup_origen || "")}</span></td>
       ${acts.map(a => `<td><input class="nota" type="text" inputmode="decimal" maxlength="12"
         data-act="${esc(a.id)}" data-alumne="${esc(al.id)}"
@@ -403,15 +425,15 @@ function final() {
   const suspes = m => m && m.valor < 5 ? " suspes" : "";
   return `<div class="quadern"><table class="notes">
     <thead><tr>
-      <th class="qui">Alumne</th>
+      ${capQui()}
       ${TRIMS.map(t => `<th class="num">${NOM_TRIM[t]}</th>`).join("")}
       <th class="num">Nota final</th>
     </tr></thead>
-    <tbody>${DADES.alumnes.map(al => {
+    <tbody>${ordenats().map(al => {
       const ts = TRIMS.map(t => notaTrim(al.id, t));
       const f = notaFinal(al.id);
       return `<tr>
-        <td class="qui">${esc(al.cognoms)}, ${esc(al.nom)}
+        <td class="qui">${nomDe(al)}
           <span class="origen">${esc(al.grup_origen || "")}</span></td>
         ${ts.map(m => `<td class="trim${suspes(m)}">${celaNota(m,
           m => m.cobert < 100 ? `del ${m.cobert} %` : "")}</td>`).join("")}
@@ -444,6 +466,14 @@ function lliga() {
       const est = document.getElementById("estat").textContent;
       pinta();
       estat(est);
+    };
+  });
+  document.querySelectorAll("[data-ordre]").forEach(b => {
+    b.onclick = () => {
+      ORDRE = b.dataset.ordre;
+      try { localStorage.setItem(LS + ":ordre", ORDRE); } catch (err) {}
+      const est = document.getElementById("estat").textContent;
+      pinta(); estat(est);
     };
   });
   document.getElementById("desa").onclick = desa;
