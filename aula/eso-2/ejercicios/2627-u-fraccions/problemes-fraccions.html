@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Problemas de fracciones · Fracciones · 2n ESO</title>
+<meta name="description" content="Diecisiete problemas de fracciones de un total, de la parte y del resto, con la solución plegada.">
+<script>(function(){var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);else document.documentElement.setAttribute('data-theme','light');})();</script>
+<script src="/assets/js/lang-persist.js?v=202609121757"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous"></noscript>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="/style.css?v=202609121757">
+<link rel="stylesheet" href="/assets/css/examenes.css?v=202609121757">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+.apunt-section { margin: 2.2rem 0; }
+.apunt-section > h2 { font-size: 1.15rem; font-weight: 600; margin: 0 0 0.6rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--border); }
+.def-box { background: rgba(99,102,241,0.06); border-left: 3px solid #6366f1; padding: 1rem 1.2rem; border-radius: 4px; margin: 1rem 0; }
+.def-box h3 { margin: 0 0 0.4rem; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #6366f1; }
+.def-box p { margin: 0.4rem 0; }
+.def-box .math-block { margin: 0.5rem 0; padding: 0; background: none; border: none; overflow-x: auto; }
+[data-theme="dark"] .def-box { background: rgba(99,102,241,0.12); }
+.example-row { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 0.6rem 0; border-bottom: 1px dashed var(--border); }
+.example-row:last-child { border-bottom: none; }
+.example-row .frac-display { min-width: 4rem; text-align: center; font-size: 1.1rem; }
+.example-row .verdict { flex: 1; min-width: 12rem; }
+.example-row .si { color: #059669; font-weight: 600; }
+.example-row .no { color: #dc2626; font-weight: 600; }
+.parts-diagram { display: flex; align-items: center; gap: 1rem; margin: 1rem 0; padding: 1rem; background: var(--bg-subtle); border-radius: 8px; flex-wrap: wrap; }
+.parts-diagram .arrow-label { font-size: 0.92rem; }
+.parts-diagram .arrow-label .lbl { font-weight: 600; }
+.parts-diagram .arrow-label.num { color: #0891b2; }
+.parts-diagram .arrow-label.den { color: #db2777; }
+.recta { border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.1rem; margin: 1rem 0; background: var(--bg-subtle); }
+.recta-controls { display: flex; flex-wrap: wrap; gap: 0.8rem 1.6rem; align-items: center; margin-bottom: 0.6rem; }
+.stepper { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.92rem; }
+.stepper .nom { font-weight: 600; min-width: 6.5rem; }
+.stepper.num .nom { color: #0891b2; }
+.stepper.den .nom { color: #db2777; }
+.stepper button { width: 2rem; height: 2rem; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 1.1rem; line-height: 1; cursor: pointer; }
+.stepper button:hover:not(:disabled) { border-color: #6366f1; color: #6366f1; }
+.stepper button:disabled { opacity: 0.35; cursor: default; }
+.stepper output { font-family: var(--mono); font-size: 1.05rem; min-width: 2.2rem; text-align: center; font-weight: 600; }
+.recta-reset { margin-left: auto; font-size: 0.82rem; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 0.3rem 0.7rem; color: var(--text-soft); cursor: pointer; }
+.recta-reset:hover { border-color: #6366f1; color: #6366f1; }
+.recta-svg { display: block; width: 100%; height: auto; color: var(--text); }
+.recta-lectura { margin-top: 0.4rem; font-size: 0.95rem; }
+.recta-lectura .valor { font-size: 1.15rem; margin: 0.2rem 0 0.4rem; overflow-x: auto; overflow-y: hidden; padding-bottom: 0.6em; margin-bottom: calc(0.4rem - 0.6em); }
+.recta-lectura p { margin: 0.25rem 0; color: var(--text-soft); }
+.recta-lectura .classe { display: inline-block; margin-top: 0.2rem; padding: 0.2rem 0.6rem; border-radius: 99px; font-size: 0.82rem; font-weight: 600; background: rgba(16,185,129,0.12); color: #047857; }
+[data-theme="dark"] .recta-lectura .classe { color: #6ee7b7; }
+.venn { border: 2px solid currentColor; border-radius: 2.2rem; padding: 0.9rem 1.1rem 1rem; position: relative; }
+.venn-q { color: #6366f1; margin: 1.2rem 0 0.6rem; }
+.venn-z { color: #0891b2; flex: 1 1 15rem; }
+.venn-n { color: #059669; display: inline-flex; gap: 1rem; align-items: center; margin: 0 1rem 0.4rem 0; padding: 0.6rem 1.1rem; }
+.venn-lbl { font-weight: 700; font-size: 1.15rem; margin-right: 0.6rem; }
+.venn-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.venn-items { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; align-items: center; color: var(--text); }
+.venn-q > .venn-row > .venn-items { flex: 1 1 16rem; }
+.venn .nombre { color: var(--text); font-size: 1.02rem; }
+.venn .dec { display: inline-flex; flex-direction: column; align-items: flex-start; }
+.venn .dec small { font-size: 0.72rem; color: var(--text-soft); }
+/* Els enunciats sense ▶ (deures pendents) també poden portar una fracció sola. */
+.apart-sense .stmt { overflow-y: hidden; padding-bottom: 0.6em; margin-bottom: -0.6em; }
+
+.escales { display: flex; flex-wrap: wrap; gap: 1.6rem; align-items: flex-start; margin: 0.6rem 0 0.8rem; }
+.escala { border-collapse: collapse; font-family: var(--mono); font-size: 0.92rem; }
+.escala td { padding: 0.08rem 0.55rem; }
+.escala td:first-child { text-align: right; border-right: 2px solid currentColor; }
+.passos { margin: 0.4rem 0 0.8rem; padding-left: 1.4rem; }
+.passos li { margin: 0.3rem 0; }
+.apunt-section > .math-block { overflow-x: auto; }
+.signes { border-collapse: collapse; margin: 0.4rem 0; font-size: 1.05rem; }
+.signes td { padding: 0.15rem 0.8rem; text-align: center; font-family: var(--mono); }
+.signes td.pos { color: #059669; font-weight: 600; }
+.signes td.neg { color: #dc2626; font-weight: 600; }
+</style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexreyes.es/aula/eso-2/ejercicios/2627-u-fraccions/problemes-fraccions.html">
+<meta property="og:title" content="Problemas de fracciones · Fracciones · 2n ESO">
+<meta property="og:description" content="Diecisiete problemas de fracciones de un total, de la parte y del resto, con la solución plegada.">
+<meta property="og:image" content="https://alexreyes.es/og-image.jpg">
+<meta property="og:site_name" content="alexreyes.es">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Problemas de fracciones · Fracciones · 2n ESO">
+<meta name="twitter:description" content="Diecisiete problemas de fracciones de un total, de la parte y del resto, con la solución plegada.">
+<meta name="twitter:image" content="https://alexreyes.es/og-image.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://alexreyes.es/"},{"@type":"ListItem","position":2,"name":"Docencia","item":"https://alexreyes.es/docencia/"},{"@type":"ListItem","position":3,"name":"2n ESO","item":"https://alexreyes.es/docencia/2eso/"},{"@type":"ListItem","position":4,"name":"Fracciones","item":"https://alexreyes.es/aula/eso-2/ejercicios/2627-u-fraccions/"},{"@type":"ListItem","position":5,"name":"01 · 01 · Problemas de fracciones","item":"https://alexreyes.es/aula/eso-2/ejercicios/2627-u-fraccions/problemes-fraccions.html"}]},{"@type":"LearningResource","name":"01 · 01 · Problemas de fracciones","url":"https://alexreyes.es/aula/eso-2/ejercicios/2627-u-fraccions/problemes-fraccions.html","inLanguage":"es","learningResourceType":"Apuntes","isAccessibleForFree":true,"author":{"@type":"Person","name":"Àlex Reyes","url":"https://alexreyes.es/cv/"},"publisher":{"@type":"Person","name":"Àlex Reyes"},"description":"Diecisiete problemas de fracciones de un total, de la parte y del resto, con la solución plegada."}]}</script>
+<link rel="canonical" href="https://alexreyes.es/aula/eso-2/ejercicios/2627-u-fraccions/problemes-fraccions.html">
+<link rel="alternate" hreflang="es" href="https://alexreyes.es/aula/eso-2/ejercicios/2627-u-fraccions/problemes-fraccions.html">
+<link rel="alternate" hreflang="ca" href="https://alexreyes.es/ca/aula/eso-2/ejercicios/2627-u-fraccions/problemes-fraccions.html">
+<link rel="alternate" hreflang="en" href="https://alexreyes.es/en/aula/eso-2/ejercicios/2627-u-fraccions/problemes-fraccions.html">
+<link rel="alternate" hreflang="x-default" href="https://alexreyes.es/aula/eso-2/ejercicios/2627-u-fraccions/problemes-fraccions.html">
+<style>/* plec estil CCSS */
+.exercise { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.2rem; margin: 1.2rem 0; }
+.exercise-head { display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 0.4rem; }
+.exercise-head .num { display: inline-flex; align-items: center; justify-content: center; min-width: 2rem; height: 1.7rem; padding: 0 0.55rem; background: #10b981; color: #fff; border-radius: 99px; font-family: var(--mono); font-size: 0.78rem; font-weight: 600; }
+.exercise-head .ttl { font-size: 0.78rem; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+.apart { margin: 0.5rem 0; padding-left: 0.4rem; border-left: 2px solid transparent; transition: border-color 0.15s; }
+.apart > details > summary { cursor: pointer; padding: 0.45rem 0.55rem; border-radius: 6px; list-style: none; user-select: none; display: flex; align-items: baseline; gap: 0.5rem; font-size: 0.95rem; transition: background 0.15s; }
+.apart > details > summary::-webkit-details-marker { display: none; }
+.apart > details > summary::before { content: "▶"; font-size: 0.65em; color: #6366f1; transition: transform 0.15s; display: inline-block; flex-shrink: 0; }
+.apart > details[open] > summary::before { transform: rotate(90deg); }
+.apart > details > summary:hover { background: rgba(99,102,241,0.06); }
+.apart > details[open] { background: rgba(99,102,241,0.04); border-radius: 6px; padding: 0.2rem; }
+.apart > details > summary .letter { font-family: var(--mono); font-size: 0.84rem; color: var(--text-soft); flex-shrink: 0; }
+.apart > details > summary .stmt { flex: 1; overflow-x: auto; }
+/* Una fracció sola sobresurt uns px per sota de la línia; sense això, l'overflow-x hi posa una barra de desplaçament vertical. */
+.apart > details > summary .stmt { overflow-y: hidden; padding-bottom: 0.6em; margin-bottom: -0.6em; }
+.apart-solution { padding: 0.5rem 0.8rem 0.4rem 1.5rem; font-size: 0.92rem; color: var(--text); }
+.apart-solution .math-block { background: rgba(16,185,129,0.06); border-left: 3px solid #10b981; padding: 0.4rem 0.7rem; border-radius: 4px; margin: 0.3rem 0; }
+.apart-solution p { margin: 0.3rem 0; }
+.apart-solution > :first-child { margin-top: 0.2rem; }
+[data-theme="dark"] .apart > details[open] { background: rgba(99,102,241,0.10); }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-brand">alexreyes.es</a>
+    <div class="nav-links">
+      <a href="/docencia/" class="nav-active">Docencia</a>
+      <a href="/doctorado/">Doctorado</a>
+      <a href="/notas/">Notas</a>
+      <a href="/cv/">CV</a>
+      <a href="/contacto/">Contacto</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-sw"><a href="/aula/eso-2/ejercicios/2627-u-fraccions/problemes-fraccions.html" class="lang-active">ES</a><span class="lang-sep">&middot;</span><a href="/ca/aula/eso-2/ejercicios/2627-u-fraccions/problemes-fraccions.html">CA</a><span class="lang-sep">&middot;</span><a href="/en/aula/eso-2/ejercicios/2627-u-fraccions/problemes-fraccions.html">EN</a></div>
+      <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="container" style="padding-top:1.5rem;padding-bottom:5rem">
+
+    <div class="breadcrumb">
+      <a href="/">Inicio</a>
+      <span class="sep">/</span>
+      <a href="/docencia/">Docencia</a>
+      <span class="sep">/</span>
+      <a href="/docencia/2eso/">2n ESO</a>
+      <span class="sep">/</span>
+      <a href="/aula/eso-2/ejercicios/2627-u-fraccions/">Fracciones</a>
+      <span class="sep">/</span>
+      <span class="current">Problemas de fracciones</span>
+    </div>
+
+    <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.6rem">
+        <span class="section-label">2n ESO · Fracciones</span>
+        <span class="tag tag-orange">Ficha</span>
+        <span class="tag tag-gray" style="font-size:0.7rem">9 sep 2026</span>
+      </div>
+      <h1 style="margin:0">Problemas de fracciones</h1>
+      <p style="color:var(--text-soft);margin:0.4rem 0 0;font-size:0.95rem">Diecisiete problemas de fracciones de un total, de la parte y del resto, con la solución plegada.</p>
+    </div>
+
+    <!-- pdf-toolbar:start -->
+    <div class="pdf-toolbar" data-pdf-toolbar data-pdf-base="problemes-fraccions" data-pdf-solutions="1">
+      <a href="/aula/eso-2/ejercicios/2627-u-fraccions/problemes-fraccions.pdf" class="pdf-download" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="12" x2="12" y2="18"/><polyline points="9 15 12 18 15 15"/></svg> PDF sin soluciones</a>
+      <a href="/aula/eso-2/ejercicios/2627-u-fraccions/problemes-fraccions-soluciones.pdf" class="pdf-download" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="12" x2="12" y2="18"/><polyline points="9 15 12 18 15 15"/></svg> PDF con soluciones</a>
+    </div>
+    <!-- pdf-toolbar:end -->
+
+    <article class="question-block" style="border:none;padding:0;background:none">
+
+<p>Diecisiete problemas de fracciones de un total («el resto»). En clase se corrigió el primero; las soluciones de los demás están hechas aparte. Inténtalos antes de abrir la solución.</p>
+<div class="apunt-section">
+<h2>1.</h2>
+<p style="font-size:0.95rem;color:var(--text-soft);margin:0.4rem 0 0.8rem">En una conferencia sobre la paz y el desarme, $\tfrac25$ de los participantes son catalanes, $\tfrac14$ franceses y $\tfrac67$ del resto son alemanes.</p>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="letter">a)</span> <span class="stmt">¿Qué fracción del total son los alemanes?</span></summary>
+<div class="apart-solution"><div class="ex-steps"><div class="math-block">$$\dfrac25 + \dfrac14 = \dfrac{8}{20} + \dfrac{5}{20} = \dfrac{13}{20} \qquad \text{resto: } \dfrac{7}{20}$$</div><div class="math-block">$$\dfrac67 \cdot \dfrac{7}{20} = \dfrac{6}{20} = \dfrac{3}{10}$$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\dfrac{3}{10}$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">b)</span> <span class="stmt">Si los alemanes son $90$ personas, ¿cuántos participantes hay?</span></summary>
+<div class="apart-solution"><div class="ex-steps"><div class="math-block">$$\dfrac{3}{10} \cdot x = 90 \;\Rightarrow\; x = \dfrac{90 \cdot 10}{3} = 300$$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$300$ participantes.</p></div></div>
+</details></div>
+</div>
+</div>
+<div class="apunt-section">
+<h2>2.</h2>
+<p style="font-size:0.95rem;color:var(--text-soft);margin:0.4rem 0 0.8rem">$\tfrac35$ de los $300$ alumnos de una escuela tienen 1 o 2 hermanos. $\tfrac23$ del resto tienen 3.</p>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="letter">a)</span> <span class="stmt">¿Qué fracción de alumnos tiene más de 3 hermanos?</span></summary>
+<div class="apart-solution"><div class="ex-steps"><div class="math-block">$$\text{resto: } 1 - \dfrac35 = \dfrac25 \qquad \text{3: } \dfrac23 \cdot \dfrac25 = \dfrac{4}{15}$$</div><div class="math-block">$$\dfrac25 - \dfrac{4}{15} = \dfrac{6}{15} - \dfrac{4}{15} = \dfrac{2}{15}$$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\dfrac{2}{15}$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">b)</span> <span class="stmt">¿Cuántos alumnos tienen más de 3 hermanos?</span></summary>
+<div class="apart-solution"><div class="ex-steps"><div class="math-block">$$\dfrac{2}{15} \cdot 300 = 40$$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$40$ alumnos.</p></div></div>
+</details></div>
+</div>
+</div>
+<div class="apunt-section">
+<h2>3.</h2>
+<p style="font-size:0.95rem;color:var(--text-soft);margin:0.4rem 0 0.8rem">Un comerciante vendió ayer $\tfrac13$ de una pieza de tela. Hoy ha vendido la mitad de lo que le quedaba.</p>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="letter">a)</span> <span class="stmt">¿Qué fracción de tela ha vendido hoy?</span></summary>
+<div class="apart-solution"><div class="ex-steps"><div class="math-block">$$\dfrac12 \cdot \dfrac23 = \dfrac13$$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\dfrac13$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">b)</span> <span class="stmt">¿Qué fracción ha vendido en total?</span></summary>
+<div class="apart-solution"><div class="ex-steps"><div class="math-block">$$\dfrac13 + \dfrac13 = \dfrac23$$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\dfrac23$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">c)</span> <span class="stmt">¿Qué fracción le queda por vender?</span></summary>
+<div class="apart-solution"><div class="ex-steps"><div class="math-block">$$1 - \dfrac23 = \dfrac13$$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\dfrac13$</p></div></div>
+</details></div>
+</div>
+</div>
+<div class="apunt-section">
+<h2>4.</h2>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="stmt">Roger ahorra cada mes $150$ € de su sueldo. Gasta $\tfrac35$ en vivienda y comida, $\tfrac16$ en libros y papelería y $\tfrac{1}{10}$ en ocio. ¿Cuál es su sueldo?</span></summary>
+<div class="apart-solution"><div class="ex-steps"><div class="math-block">$$\dfrac35 + \dfrac16 + \dfrac{1}{10} = \dfrac{18}{30} + \dfrac{5}{30} + \dfrac{3}{30} = \dfrac{26}{30} = \dfrac{13}{15}$$</div><p>Ahorra $1 - \tfrac{13}{15} = \tfrac{2}{15}$ del sueldo, que son $150$ €:</p><div class="math-block">$$\dfrac{2}{15} \cdot x = 150 \;\Rightarrow\; x = \dfrac{150 \cdot 15}{2} = 1125$$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$1125$ €</p></div></div>
+</details></div>
+</div>
+</div>
+<div class="apunt-section">
+<h2>5.</h2>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="stmt">De un solar se dedican $\tfrac23$ a viviendas, $\tfrac23$ del resto a instalaciones deportivas y el Ayuntamiento expropia los $3200$ m² que quedan para un parque público. ¿Cuál es la superficie total del solar?</span></summary>
+<div class="apart-solution"><div class="ex-steps"><div class="math-block">$$\text{resto: } \dfrac13 \qquad \text{deporte: } \dfrac23 \cdot \dfrac13 = \dfrac29 \qquad \text{parque: } \dfrac13 - \dfrac29 = \dfrac19$$</div><div class="math-block">$$\dfrac19 \cdot x = 3200 \;\Rightarrow\; x = 28\,800$$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$28\,800$ m²</p></div></div>
+</details></div>
+</div>
+</div>
+<div class="apunt-section">
+<h2>6.</h2>
+<p style="font-size:0.95rem;color:var(--text-soft);margin:0.4rem 0 0.8rem">Una excursionista ha recorrido $\tfrac35$ de un camino; de la parte hecha, $\tfrac14$ la ha hecho caminando y el resto en bicicleta.</p>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="letter">a)</span> <span class="stmt">¿Qué parte del camino ha recorrido caminando?</span></summary>
+<div class="apart-solution"><div class="ex-steps"><div class="math-block">$$\dfrac14 \cdot \dfrac35 = \dfrac{3}{20}$$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\dfrac{3}{20}$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">b)</span> <span class="stmt">¿Qué parte ha recorrido en bicicleta?</span></summary>
+<div class="apart-solution"><div class="ex-steps"><div class="math-block">$$\dfrac34 \cdot \dfrac35 = \dfrac{9}{20}$$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\dfrac{9}{20}$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">c)</span> <span class="stmt">¿Qué parte le queda por hacer?</span></summary>
+<div class="apart-solution"><div class="ex-steps"><div class="math-block">$$1 - \dfrac35 = \dfrac25$$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\dfrac25$</p></div></div>
+</details></div>
+</div>
+</div>
+<div class="apunt-section">
+<h2>7.</h2>
+<p style="font-size:0.95rem;color:var(--text-soft);margin:0.4rem 0 0.8rem">Contesta justificando las respuestas.</p>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="letter">a)</span> <span class="stmt">$\tfrac47$ de $\tfrac25$ de los $105$ alumnos de 2.º de ESO de una escuela juegan a baloncesto. ¿Qué fracción juega a baloncesto? ¿Cuántos no juegan?</span></summary>
+<div class="apart-solution"><div class="ex-steps"><div class="math-block">$$\dfrac47 \cdot \dfrac25 = \dfrac{8}{35} \qquad \dfrac{8}{35} \cdot 105 = 24 \qquad 105 - 24 = 81$$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\tfrac{8}{35}$; no juegan $81$.</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">b)</span> <span class="stmt">La mitad de los $\tfrac34$ de un número es $18$. ¿Qué número es?</span></summary>
+<div class="apart-solution"><div class="ex-steps"><div class="math-block">$$\dfrac12 \cdot \dfrac34 \cdot x = \dfrac38 x = 18 \;\Rightarrow\; x = \dfrac{18 \cdot 8}{3} = 48$$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$48$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">c)</span> <span class="stmt">¿Cuántos minutos son $\tfrac56$ de $\tfrac35$ de hora?</span></summary>
+<div class="apart-solution"><div class="ex-steps"><div class="math-block">$$\dfrac56 \cdot \dfrac35 = \dfrac12 \text{ h} = 30 \text{ min}$$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$30$ min</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">d)</span> <span class="stmt">Si doy $\tfrac37$ de la mitad de un pastel, ¿qué parte me queda?</span></summary>
+<div class="apart-solution"><div class="ex-steps"><div class="math-block">$$\dfrac37 \cdot \dfrac12 = \dfrac{3}{14} \qquad 1 - \dfrac{3}{14} = \dfrac{11}{14}$$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\dfrac{11}{14}$</p></div></div>
+</details></div>
+</div>
+</div>
+<div class="apunt-section">
+<h2>8.</h2>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="stmt">Toni y sus amigos se comieron $\tfrac35$ de una coca de brioche. Después Toni repartió a partes iguales lo que sobró entre sus 3 vecinos. ¿Qué fracción recibió cada vecino?</span></summary>
+<div class="apart-solution"><div class="ex-steps"><div class="math-block">$$1 - \dfrac35 = \dfrac25 \qquad \dfrac25 : 3 = \dfrac{2}{15}$$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\dfrac{2}{15}$</p></div></div>
+</details></div>
+</div>
+</div>
+<div class="apunt-section">
+<h2>9.</h2>
+<p style="font-size:0.95rem;color:var(--text-soft);margin:0.4rem 0 0.8rem">Eduard compra una colección de libros por $1200$ € y paga a plazos: al principio paga $\tfrac16$ del precio y el mes siguiente pagará $\tfrac35$ de lo que queda.</p>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="letter">a)</span> <span class="stmt">¿Cuánto paga al principio?</span></summary>
+<div class="apart-solution"><div class="ex-steps"><div class="math-block">$$\dfrac16 \cdot 1200 = 200$$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$200$ €</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">b)</span> <span class="stmt">¿Qué fracción del precio paga al cabo de un mes?</span></summary>
+<div class="apart-solution"><div class="ex-steps"><div class="math-block">$$\dfrac35 \cdot \dfrac56 = \dfrac12$$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\dfrac12$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">c)</span> <span class="stmt">¿Cuánto habrá pagado hasta entonces?</span></summary>
+<div class="apart-solution"><div class="ex-steps"><div class="math-block">$$200 + \dfrac12 \cdot 1200 = 200 + 600 = 800$$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$800$ €</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">d)</span> <span class="stmt">¿Qué fracción del total le queda por pagar?</span></summary>
+<div class="apart-solution"><div class="ex-steps"><div class="math-block">$$1 - \dfrac16 - \dfrac12 = \dfrac{6 - 1 - 3}{6} = \dfrac13$$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\dfrac13$</p></div></div>
+</details></div>
+</div>
+</div>
+<div class="apunt-section">
+<h2>10.</h2>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="stmt">Un payés riega $\tfrac25$ de un campo por la mañana. Por la tarde riega el resto, que son $6000$ m². ¿Cuál es la superficie del campo?</span></summary>
+<div class="apart-solution"><div class="ex-steps"><div class="math-block">$$\dfrac35 \cdot x = 6000 \;\Rightarrow\; x = \dfrac{6000 \cdot 5}{3} = 10\,000$$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$10\,000$ m²</p></div></div>
+</details></div>
+</div>
+</div>
+<div class="apunt-section">
+<h2>11.</h2>
+<p style="font-size:0.95rem;color:var(--text-soft);margin:0.4rem 0 0.8rem">$\tfrac{7}{12}$ de los $612$ habitantes de un pueblo quieren ver la entrega de los Óscar por televisión. De estos, $\tfrac23$ la grabarán para verla más tarde.</p>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="letter">a)</span> <span class="stmt">¿Qué fracción de habitantes la verán grabada?</span></summary>
+<div class="apart-solution"><div class="ex-steps"><div class="math-block">$$\dfrac23 \cdot \dfrac{7}{12} = \dfrac{14}{36} = \dfrac{7}{18}$$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\dfrac{7}{18}$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">b)</span> <span class="stmt">¿Cuántos habitantes la verán grabada?</span></summary>
+<div class="apart-solution"><div class="ex-steps"><div class="math-block">$$\dfrac{7}{18} \cdot 612 = 238$$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$238$</p></div></div>
+</details></div>
+</div>
+</div>
+<div class="apunt-section">
+<h2>12.</h2>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="stmt">La empresa Pizzabona reparte $3600$ € de beneficios extraordinarios. Marta recibe $\tfrac25$, Ferran $\tfrac13$ y el resto es para Mariona. ¿Cuánto le corresponde a cada uno?</span></summary>
+<div class="apart-solution"><div class="ex-steps"><div class="math-block">$$\dfrac25 \cdot 3600 = 1440 \qquad \dfrac13 \cdot 3600 = 1200 \qquad 3600 - 1440 - 1200 = 960$$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">Marta $1440$ €, Ferran $1200$ € y Mariona $960$ €.</p></div></div>
+</details></div>
+</div>
+</div>
+<div class="apunt-section">
+<h2>13.</h2>
+<p style="font-size:0.95rem;color:var(--text-soft);margin:0.4rem 0 0.8rem">Un payés ha recogido $180$ kg de setas: un tercio para su hermano Jordi, $\tfrac25$ de lo que le queda para su hermana Marta, $\tfrac{5}{12}$ de lo que aún le queda para su amigo Manel y el resto para el hogar de ancianos del pueblo.</p>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="letter">a)</span> <span class="stmt">¿Qué fracción del total le corresponde a cada uno?</span></summary>
+<div class="apart-solution"><div class="ex-steps"><div class="math-block">$$\dfrac13 \qquad \dfrac25 \cdot \dfrac23 = \dfrac{4}{15} \qquad \dfrac{5}{12} \cdot \dfrac25 = \dfrac16 \qquad 1 - \dfrac13 - \dfrac{4}{15} - \dfrac16 = \dfrac{7}{30}$$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">Jordi $\tfrac13$, Marta $\tfrac{4}{15}$, Manel $\tfrac16$ y el hogar $\tfrac{7}{30}$.</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">b)</span> <span class="stmt">¿Cuántos kilos le corresponden a cada uno?</span></summary>
+<div class="apart-solution"><div class="ex-steps"><div class="math-block">$$60 \qquad 48 \qquad 30 \qquad 42$$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$60$, $48$, $30$ y $42$ kg.</p></div></div>
+</details></div>
+</div>
+</div>
+<div class="apunt-section">
+<h2>14.</h2>
+<p style="font-size:0.95rem;color:var(--text-soft);margin:0.4rem 0 0.8rem">Un padre reparte un paquete de folios entre sus cuatro hijos: al mayor le da un tercio; al segundo, un cuarto, y al tercero, un quinto.</p>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="letter">a)</span> <span class="stmt">¿Qué fracción queda para el pequeño?</span></summary>
+<div class="apart-solution"><div class="ex-steps"><div class="math-block">$$\dfrac13 + \dfrac14 + \dfrac15 = \dfrac{20 + 15 + 12}{60} = \dfrac{47}{60} \qquad 1 - \dfrac{47}{60} = \dfrac{13}{60}$$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\dfrac{13}{60}$</p></div></div>
+</details></div>
+<div class="apart"><details>
+<summary><span class="letter">b)</span> <span class="stmt">Si el paquete tiene $600$ folios, ¿cuántos recibe cada hijo?</span></summary>
+<div class="apart-solution"><div class="ex-steps"><div class="math-block">$$200 \qquad 150 \qquad 120 \qquad \dfrac{13}{60} \cdot 600 = 130$$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$200$, $150$, $120$ y $130$ folios.</p></div></div>
+</details></div>
+</div>
+</div>
+<div class="apunt-section">
+<h2>15.</h2>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="stmt">Un vehículo recorre $\tfrac25$ de kilómetro en $\tfrac13$ de minuto. Otro, $\tfrac38$ de kilómetro en $\tfrac{5}{12}$ de minuto. ¿Qué fracción de kilómetro recorre cada uno en un minuto?</span></summary>
+<div class="apart-solution"><div class="ex-steps"><p>Dividimos la distancia entre el tiempo:</p><div class="math-block">$$\dfrac25 : \dfrac13 = \dfrac65 \text{ km} \qquad \dfrac38 : \dfrac{5}{12} = \dfrac{36}{40} = \dfrac{9}{10} \text{ km}$$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$\tfrac65$ km y $\tfrac{9}{10}$ km por minuto.</p></div></div>
+</details></div>
+</div>
+</div>
+<div class="apunt-section">
+<h2>16.</h2>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="stmt">A la reunión de familias de la escuela han venido $\tfrac58$ del total de posibles asistentes. Si han faltado $240$, ¿cuántos podían haber asistido?</span></summary>
+<div class="apart-solution"><div class="ex-steps"><div class="math-block">$$\dfrac38 \cdot x = 240 \;\Rightarrow\; x = \dfrac{240 \cdot 8}{3} = 640$$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$640$ personas.</p></div></div>
+</details></div>
+</div>
+</div>
+<div class="apunt-section">
+<h2>17.</h2>
+<div class="exercise">
+<div class="apart"><details>
+<summary><span class="stmt">La mitad de los alumnos de una clase ha visitado una sola vez el museo de historia, una sexta parte lo ha visitado más de una vez y el resto, que son $8$ alumnos, no ha ido nunca. ¿Cuántos alumnos tiene la clase?</span></summary>
+<div class="apart-solution"><div class="ex-steps"><div class="math-block">$$\dfrac12 + \dfrac16 = \dfrac46 = \dfrac23 \qquad \dfrac13 \cdot x = 8 \;\Rightarrow\; x = 24$$</div></div><div class="ex-final"><p style="margin:0;font-size:1rem;font-weight:500">$24$ alumnos.</p></div></div>
+</details></div>
+</div>
+</div>
+
+
+
+      <nav class="exam-nav" aria-label="Navegación de los apuntes" style="margin-top:2.5rem">
+        <span class="disabled prev">&larr; Apartado anterior</span>
+        <a class="index" href="/aula/eso-2/ejercicios/2627-u-fraccions/">Fichas de la unidad</a>
+        <span class="disabled next">Apartado siguiente &rarr;</span>
+      </nav>
+
+    </article>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <span><strong>Àlex Reyes</strong> &middot; Matemáticas, docencia y doctorado</span>
+      <span>Barcelona &middot; &copy; 2026 Àlex Reyes &middot; <a href="/assets/NOTICES.txt" style="color:inherit">Licencias</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){document.querySelector("nav").classList.toggle("open");}
+function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('theme',n);}
+</script>
+<script src="/assets/js/examenes.js?v=202609121757"></script>
+<script defer src="/assets/js/search.js?v=202609121757"></script>
+</body>
+</html>
