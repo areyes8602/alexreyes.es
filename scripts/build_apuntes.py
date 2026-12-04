@@ -232,6 +232,11 @@ def process_html(html_path: Path):
 
     # Título limpio (quitando sufijos del sitio)
     titulo = strip_title_suffix(hm["titulo_raw"])
+    # Si el número visible del títol no és el del fitxer (una pàgina que s'ha
+    # renumerat sense canviar-ne l'URL), mana el visible: és el que veu l'alumne.
+    mv = re.match(r"^(\d+)\.\s", titulo)
+    if pm.get("section_num") and mv and int(mv.group(1)) != int(pm["section_num"]):
+        pm = dict(pm, section_num=mv.group(1).zfill(len(pm["section_num"])))
 
     # Tags base: materia, idioma, unidad, tipo. Añadimos sidecar.
     tags = {
