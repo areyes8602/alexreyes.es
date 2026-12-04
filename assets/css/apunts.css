@@ -227,3 +227,27 @@
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
   }
 }
+
+/* ── Aspecte de la web (l'Àlex, 04/12/2026) ───────────────────────────
+   Els títols d'apartat, en Fraunces com el de la pàgina, amb el color de
+   la secció (verd a Docència) a la ratlla. */
+.apunt-section > h2 {
+  font-family: var(--font-disp, Georgia, serif); font-variation-settings: "opsz" 36;
+  font-size: 1.4rem; letter-spacing: 0; border-bottom-color: var(--accent-line, var(--border));
+}
+/* Els apartats amb lletra (a), b)…): columnes prou amples perquè una frase
+   hi càpiga sense trencar-se a cada paraula, text sense justificar (en una
+   columna estreta deixa forats) i la lletra penjada a l'esquerra. */
+:where(.question-block, .classe-exercise) :is(ul, ol):has(> li > .letter:first-child) {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 34rem), 1fr)); gap: 0.2rem 3rem;
+}
+:where(.question-block, .classe-exercise) li:has(> .letter:first-child) {
+  text-align: left; hyphens: manual; padding-left: 2rem; text-indent: -2rem;
+}
+:where(.question-block, .classe-exercise) li > .letter:first-child { min-width: 2rem; text-indent: 0; }
+/* Un enunciat numerat («<strong>48.</strong> Indica…») abans d'una llista és
+   un enunciat, no una etiqueta de subgrup: es queda com el text normal. */
+.exercise > p:has(> strong:first-child):has(+ ul, + ol) {
+  margin: 1.1rem 0 0.3rem; font-size: inherit; font-weight: inherit;
+  text-transform: none; letter-spacing: 0; color: inherit;
+}
