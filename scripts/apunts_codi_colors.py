@@ -17,7 +17,7 @@ import glob
 import re
 import sys
 
-V = "202612041400"
+V = "202612041430"
 LINK = f'<link rel="stylesheet" href="/assets/css/apunts.css?v={V}">'
 
 CAIXES = ["def-box", "prop-box", "proof-box", "tip-box", "example-box",
@@ -139,6 +139,10 @@ def pagines():
             if "manuscrit" in f:
                 continue
             yield f
+        # páginas «Exercicis de classe» (scripts/build_classe_pages.py)
+        for f in sorted(glob.glob(f"{arrel}/*/ejercicios/*-classe/*.html")):
+            if not f.endswith("/index.html"):
+                yield f
 
 
 if __name__ == "__main__":

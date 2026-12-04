@@ -176,8 +176,49 @@
   margin: 0; padding: 0; background: none; border: none; font-size: 1.05rem;
 }
 
+/* Solución por apartados (páginas «Exercicis de classe») */
+.apart-solution .apartado-sol { margin: 0.4rem 0 0.9rem; }
+.apart-solution .apartado-sol > h4 { font-size: 0.95rem; font-weight: 500; margin: 0 0 0.2rem; display: flex; gap: 0.5rem; align-items: baseline; }
+.apart-solution .apartado-sol > h4 .letter { font-family: var(--mono); font-size: 0.84rem; color: var(--text-soft); }
+
 /* Nota al margen: gris, sin color */
 .note { font-size: 0.92rem; color: var(--text-soft); margin: 0.6rem 0; }
+
+/* ── Texto base: aire para párrafos y listas ─────────────────────────
+   style.css pone «* { margin:0; padding:0 }» a todo el sitio, así que una
+   lista o un párrafo sin regla propia salía pegado a la izquierda y sin
+   espacio. Estas reglas usan :where() (especificidad mínima): cualquier
+   regla de la página o de una caja manda sobre ellas. */
+:where(.question-block, .classe-exercise) p { margin: 0.6rem 0; line-height: 1.7; }
+:where(.question-block, .classe-exercise) ul,
+:where(.question-block, .classe-exercise) ol { margin: 0.5rem 0 0.9rem; padding-left: 1.5rem; }
+:where(.question-block, .classe-exercise) li { margin: 0.4rem 0; line-height: 1.75; padding-left: 0.15rem; }
+:where(.question-block, .classe-exercise) li::marker { color: var(--text-faint); }
+:where(.question-block, .classe-exercise) li > ul,
+:where(.question-block, .classe-exercise) li > ol { margin: 0.3rem 0; }
+:where(.question-block, .classe-exercise) h3 { font-size: 1.02rem; font-weight: 600; margin: 1.5rem 0 0.5rem; }
+:where(.question-block, .classe-exercise) h4 { font-size: 0.95rem; font-weight: 600; margin: 1.2rem 0 0.4rem; }
+:where(.question-block, .classe-exercise) .katex-display { margin: 0.7rem 0; }
+:where(.question-block, .classe-exercise) li .katex { font-size: 1.05em; }
+
+/* Lista de apartados con letra (a), b)…), p. ej. unos deberes:
+   sin viñeta, en columnas, con la letra alineada y espacio entre fórmulas */
+:where(.question-block, .classe-exercise) :is(ul, ol):has(> li > .letter:first-child) {
+  list-style: none; padding-left: 0.4rem;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.35rem 1.8rem;
+}
+:where(.question-block, .classe-exercise) li > .letter:first-child {
+  display: inline-block; min-width: 1.6rem;
+  font-family: var(--mono); font-size: 0.84rem; color: var(--text-soft);
+}
+/* Subgrupo dentro de un ejercicio («Amb arrels:», «Exponencials:»…):
+   el párrafo corto que va justo antes de una lista */
+.exercise > p:not(.exercise-intro):not(.note):has(+ ul, + ol) {
+  margin: 1.1rem 0 0.2rem; font-size: 0.8rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-soft);
+}
+.exercise > .exercise-intro + p:has(+ ul, + ol) { margin-top: 0.6rem; }
 
 /* En papel se mantienen los colores */
 @media print {
