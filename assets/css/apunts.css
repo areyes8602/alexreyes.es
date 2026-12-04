@@ -1,0 +1,188 @@
+/* ─────────────────────────────────────────────────────────────────────
+   apunts.css — CÓDIGO DE COLORES DE LOS APUNTES (fuente única)
+
+   Se carga en TODAS las páginas de apuntes de /aula/ (es, ca, en), DESPUÉS
+   del <style> propio de la página, así que manda sobre lo que haya allí.
+   No copies estas reglas en el <style> de una página: se cambian aquí.
+   Documentado en AGENTS.md, «Código de colores de los apuntes».
+
+   Tres colores con significado, y nada más:
+
+     ┃ índigo  → TEORÍA e IMPORTANTE: definición, propiedad, fórmula,
+     ┃           teorema, demostración, «recuerda», truco.
+     ┃           .def-box  .prop-box  .proof-box  .tip-box
+     ┃ ámbar   → EJEMPLO resuelto en la teoría.
+     ┃           .example-box
+     ┃ verde   → EJERCICIO: el número del ejercicio y el resultado final.
+     ┃           .exercise  .exercise-head .num  .ex-final  .final
+     ┃ rojo    → solo «Cuidado» / error típico. Úsalo poco.
+     ┃           .warn-box  .fix-note
+
+   Todo lo demás es neutro (gris): fórmulas sueltas, pasos (.step) y
+   desarrollo de las soluciones, flechas de los desplegables, notas.
+   Un ejercicio NUNCA va en una caja de teoría: va en .exercise.
+   ───────────────────────────────────────────────────────────────────── */
+
+:root {
+  --ap-teoria: #6366f1;   --ap-teoria-txt: #4f46e5;   --ap-teoria-bg: rgba(99,102,241,0.06);
+  --ap-exemple: #f59e0b;  --ap-exemple-txt: #b45309;  --ap-exemple-bg: var(--bg-subtle);
+  --ap-exercici: #10b981; --ap-exercici-txt: #047857; --ap-exercici-bg: rgba(16,185,129,0.07);
+  --ap-compte: #e11d48;   --ap-compte-txt: #be123c;   --ap-compte-bg: rgba(225,29,72,0.05);
+}
+[data-theme="dark"] {
+  --ap-teoria-txt: #a5b4fc;   --ap-teoria-bg: rgba(99,102,241,0.13);
+  --ap-exemple-txt: #fbbf24;  --ap-exemple-bg: rgba(245,158,11,0.09);
+  --ap-exercici-txt: #34d399; --ap-exercici-bg: rgba(16,185,129,0.13);
+  --ap-compte-txt: #fda4af;   --ap-compte-bg: rgba(225,29,72,0.11);
+}
+
+/* ── Secciones ─────────────────────────────────────────────────────── */
+.apunt-section { margin: 2.2rem 0; }
+.apunt-section > h2 {
+  font-size: 1.15rem; font-weight: 600; margin: 0 0 0.8rem;
+  padding-bottom: 0.4rem; border-bottom: 1px solid var(--border);
+}
+.apunt-section > h3 { font-size: 1.02rem; font-weight: 600; margin: 1.6rem 0 0.5rem; }
+
+/* Fórmula suelta en el texto: caja gris discreta (style.css la hace enorme) */
+.apunt-section .math-block,
+.question-block .math-block {
+  background: var(--bg-subtle); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 0.7rem 1rem; margin: 0.8rem 0;
+}
+
+/* ── Las cajas: misma forma para todas, cambia solo el color ───────── */
+.def-box, .prop-box, .proof-box, .tip-box,
+.example-box,
+.warn-box, .fix-note {
+  border-left: 3px solid var(--ap-teoria);
+  background: var(--ap-teoria-bg);
+  padding: 0.9rem 1.15rem; border-radius: 0 6px 6px 0;
+  margin: 1.1rem 0; font-size: 1rem;
+}
+.example-box { border-left-color: var(--ap-exemple); background: var(--ap-exemple-bg); }
+.warn-box, .fix-note { border-left-color: var(--ap-compte); background: var(--ap-compte-bg); }
+
+/* La etiqueta de la caja (DEFINICIÓN, EJEMPLO, CUIDADO…): <h3> al principio */
+.def-box > h3, .prop-box > h3, .proof-box > h3, .tip-box > h3,
+.example-box > h3,
+.warn-box > h3, .fix-note > h3 {
+  margin: 0 0 0.45rem; font-size: 0.74rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--ap-teoria-txt);
+}
+.example-box > h3 { color: var(--ap-exemple-txt); }
+
+/* Paso de un procedimiento o de una solución: neutro */
+.step {
+  border-left: 2px solid var(--border); background: none;
+  padding: 0.2rem 0 0.2rem 1rem; margin: 0.9rem 0; border-radius: 0;
+}
+.step > h3 {
+  margin: 0 0 0.35rem; font-size: 0.74rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-soft);
+}
+.step p { margin: 0.4rem 0; }
+.step .math-block { background: none; border: none; padding: 0.25rem 0; margin: 0.35rem 0; }
+[data-theme="dark"] .step { background: none; }
+.warn-box > h3, .fix-note > h3 { color: var(--ap-compte-txt); }
+/* Las que ponían la etiqueta con ::before pasan a usar el mismo estilo */
+.tip-box::before, .fix-note::before, .warn-box::before {
+  font-size: 0.74rem !important; letter-spacing: 0.08em !important;
+}
+.tip-box::before { color: var(--ap-teoria-txt) !important; }
+.fix-note::before, .warn-box::before { color: var(--ap-compte-txt) !important; }
+
+:is(.def-box, .prop-box, .proof-box, .tip-box, .example-box, .warn-box, .fix-note) p { margin: 0.4rem 0; }
+:is(.def-box, .prop-box, .proof-box, .tip-box, .example-box, .warn-box, .fix-note) > :last-child { margin-bottom: 0; }
+:is(.def-box, .prop-box, .proof-box, .tip-box, .example-box, .warn-box, .fix-note) ol,
+:is(.def-box, .prop-box, .proof-box, .tip-box, .example-box, .warn-box, .fix-note) ul { margin: 0.4rem 0; padding-left: 1.3rem; }
+:is(.def-box, .prop-box, .proof-box, .tip-box, .example-box, .warn-box, .fix-note) li { margin: 0.3rem 0; }
+/* Dentro de una caja, la fórmula no lleva otra caja */
+:is(.def-box, .prop-box, .proof-box, .tip-box, .example-box, .warn-box, .fix-note) .math-block {
+  background: none; border: none; padding: 0.3rem 0; margin: 0.4rem 0;
+}
+
+/* ── Ejercicio: tarjeta blanca, número verde ───────────────────────── */
+.exercise, .exercise-card {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 8px; padding: 1rem 1.2rem; margin: 1.1rem 0;
+}
+[data-theme="dark"] :is(.exercise, .exercise-card) { background: var(--bg-subtle); }
+.apunt-section > h2 + .exercise { margin-top: 0.6rem; }
+.exercise-head { display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 0.4rem; flex-wrap: wrap; }
+.exercise-head .num {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 2rem; height: 1.7rem; padding: 0 0.55rem;
+  background: var(--ap-exercici); color: #fff; border-radius: 99px;
+  font-family: var(--mono); font-size: 0.78rem; font-weight: 600;
+}
+.exercise-head .ttl {
+  font-size: 0.78rem; color: var(--text-soft); text-transform: uppercase;
+  letter-spacing: 0.06em; font-weight: 600;
+}
+.exercise-intro { font-size: 0.95rem; color: var(--text-soft); margin: 0.2rem 0 0.6rem; }
+
+/* Apartados plegables: neutros */
+.apart { margin: 0.4rem 0; }
+.apart > details > summary {
+  cursor: pointer; padding: 0.45rem 0.55rem; border-radius: 6px;
+  list-style: none; user-select: none; display: flex; align-items: baseline;
+  gap: 0.5rem; font-size: 0.97rem; transition: background 0.15s;
+}
+.apart > details > summary::-webkit-details-marker { display: none; }
+.apart > details > summary::before {
+  content: "▶"; font-size: 0.62em; color: var(--text-faint);
+  transition: transform 0.15s; display: inline-block; flex-shrink: 0;
+}
+.apart > details[open] > summary::before { transform: rotate(90deg); }
+.apart > details > summary:hover { background: var(--bg-hover); }
+.apart > details[open] { background: var(--bg-subtle); border-radius: 6px; padding: 0.2rem; }
+.apart > details > summary .letter { font-family: var(--mono); font-size: 0.84rem; color: var(--text-soft); flex-shrink: 0; }
+.apart > details > summary .stmt { flex: 1; min-width: 0; }
+
+/* Desarrollo de la solución: neutro, sin cajas de color */
+.apart-solution { padding: 0.5rem 0.8rem 0.4rem 1.5rem; font-size: 0.95rem; color: var(--text); }
+.apart-solution p { margin: 0.35rem 0; }
+.apart-solution .math-block,
+:is(.exercise-card, .apart-solution) .ex-steps .math-block {
+  background: none; border: none; padding: 0.25rem 0; margin: 0.35rem 0;
+}
+:is(.exercise-card, .apart-solution) .ex-steps { margin: 0.5rem 0; }
+:is(.exercise-card, .apart-solution) .ex-steps p { margin: 0.4rem 0; font-size: 0.95rem; color: var(--text-soft); }
+:is(.exercise-card, .apart-solution) .ex-statement { margin: 0.4rem 0 0.8rem; }
+:is(.exercise-card, .apart-solution) .ex-label {
+  display: inline-block; background: var(--ap-exercici); color: #fff;
+  font-family: var(--mono); font-size: 0.78rem; font-weight: 600;
+  padding: 0.2rem 0.55rem; border-radius: 99px; margin-bottom: 0.6rem;
+}
+
+/* Resultado final: lo único verde dentro de la solución */
+.apart-solution .final,
+:is(.exercise-card, .apart-solution) .ex-final {
+  margin-top: 0.7rem; padding: 0.55rem 0.9rem;
+  background: var(--ap-exercici-bg); border-left: 3px solid var(--ap-exercici);
+  border-radius: 0 6px 6px 0;
+}
+.apart-solution .final::before,
+:is(.exercise-card, .apart-solution) .ex-final::before {
+  content: "Resultado"; display: block; font-size: 0.7rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--ap-exercici-txt); margin-bottom: 0.2rem;
+}
+:lang(ca) :is(.apart-solution .final, .exercise-card .ex-final, .apart-solution .ex-final)::before { content: "Resultat"; }
+:lang(en) :is(.apart-solution .final, .exercise-card .ex-final, .apart-solution .ex-final)::before { content: "Result"; }
+:is(.exercise-card, .apart-solution) .ex-final .math-block {
+  margin: 0; padding: 0; background: none; border: none; font-size: 1.05rem;
+}
+
+/* Nota al margen: gris, sin color */
+.note { font-size: 0.92rem; color: var(--text-soft); margin: 0.6rem 0; }
+
+/* En papel se mantienen los colores */
+@media print {
+  .def-box, .prop-box, .proof-box, .tip-box, .example-box,
+  .warn-box, .fix-note, .exercise-head .num, .ex-final, .final {
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+}

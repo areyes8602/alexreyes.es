@@ -12,11 +12,14 @@
     - Las referencias a CSS llevan ?v={YYYYMMDDhhmm}. Usa el timestamp actual al
       crear el archivo, o corre `python3 scripts/bump-css-version.py` después.
 
-  Estructura visual canónica (CCSS pattern):
-    - exam-header con section-label + tag tag-orange + h1 + intro
-    - secciones <div class="seccion-aula"> con h2 que lleva <span class="num">N</span>
-    - apartados <div class="ejercicio"> con pill verde para 1a, 1b, 2a...
-    - solución colapsable con <details><summary>Solución</summary>...</details>
+  Estructura visual canónica y CÓDIGO DE COLORES: AGENTS.md, «Código de colores
+  de los apuntes». Los colores salen de /assets/css/apunts.css (no los copies
+  al <style> de la página):
+    - índigo  teoría/importante: .def-box .prop-box .proof-box .tip-box (con <h3> de etiqueta)
+    - ámbar   ejemplo:           .example-box (con <h3>Ejemplo</h3>)
+    - verde   ejercicio:         .exercise + .exercise-head .num, resultado .ex-final
+    - rojo    solo «Cuidado»:    .warn-box
+    - neutro  todo lo demás (fórmulas, pasos .step, desarrollo de soluciones)
 
   IBO disclaimer: solo páginas de IB lo incluyen (mantén el <aside class="ibo-disclaimer">).
   Para no-IB, elimínalo entero.
@@ -39,6 +42,7 @@
 <link rel="stylesheet" href="/style.css?v={{V}}">
 <link rel="stylesheet" href="/assets/css/aula.css?v={{V}}">
 <link rel="stylesheet" href="/assets/css/examenes.css?v={{V}}">
+<link rel="stylesheet" href="/assets/css/apunts.css?v={{V}}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 <body>
@@ -84,36 +88,49 @@
       <p style="color:var(--text-soft);margin:0.4rem 0 0;font-size:0.95rem">{{INTRO}}</p>
     </header>
 
-    <!-- Sección 1 -->
-    <div class="seccion-aula">
-      <h2><span class="num">1</span> {{TITULO_SECCION_1}}</h2>
-      <p class="section-intro">{{INTRO_SECCION_1}}</p>
+    <article class="question-block" style="border:none;padding:0;background:none">
 
-      <div class="teoria-bloque">
-        <p>{{TEORIA}}</p>
+    <!-- Sección: teoría con sus cajas -->
+    <div class="apunt-section">
+      <h2>{{TITULO_SECCION_1}}</h2>
+      <p>{{TEXTO}}</p>
+
+      <!-- Teoría / importante (índigo). Etiqueta: Definición, Propiedad, Fórmula, Teorema, Recuerda… -->
+      <div class="def-box">
+        <h3>Definición</h3>
+        <p>{{DEFINICION}}</p>
       </div>
 
-      <!-- Ejemplo opcional -->
-      <div class="ejemplo">
-        <div class="ejemplo-titulo">Ejemplo</div>
+      <!-- Ejemplo resuelto (ámbar): enunciado y desarrollo, todo dentro de la caja -->
+      <div class="example-box">
+        <h3>Ejemplo</h3>
         <p>{{ENUNCIADO_EJEMPLO}}</p>
+        <div class="math-block">{{DESARROLLO_DISPLAY}}</div>
       </div>
 
-      <!-- Ejercicio con solución colapsable -->
-      <div class="ejercicio" id="ex-1a">
-        <div class="ejercicio-cabecera">
-          <span class="num">1a</span>
-          <h3 class="ejercicio-titulo-largo">{{ENUNCIADO_EJERCICIO}}</h3>
-        </div>
-        <div class="ejercicio-cuerpo">
-          <p>{{CONTEXTO_O_PISTA}}</p>
-          <details class="solucion">
-            <summary>Solución</summary>
-            <p>{{SOLUCION}}</p>
-          </details>
-        </div>
+      <!-- Cuidado / error típico (rojo). Solo si hace falta -->
+      <div class="warn-box">
+        <h3>Cuidado</h3>
+        <p>{{ERROR_TIPICO}}</p>
       </div>
     </div>
+
+    <!-- Ejercicio: tarjeta blanca, número verde, apartados plegados -->
+    <div class="apunt-section">
+      <div class="exercise" id="ex-1">
+        <div class="exercise-head"><span class="num">1</span><span class="ttl">{{TITULO_CORTO}}</span></div>
+        <p class="exercise-intro">{{ENUNCIADO_COMUN}}</p>
+        <div class="apart"><details>
+          <summary><span class="letter">a)</span> <span class="stmt">{{APARTADO}}</span></summary>
+          <div class="apart-solution">
+            <div class="ex-steps"><p>{{PASO}}</p><div class="math-block">{{CALCULO_DISPLAY}}</div></div>
+            <div class="ex-final"><div class="math-block">{{RESULTADO_DISPLAY}}</div></div>
+          </div>
+        </details></div>
+      </div>
+    </div>
+
+    </article>
 
     <!-- Navegación entre páginas (libro digital) -->
     <nav class="libro-nav" aria-label="Navegación de la unidad">

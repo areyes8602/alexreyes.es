@@ -98,6 +98,47 @@ ensuciarlo. Si vas a crear o modificar páginas, lee esto primero.
 4. Si NO es página IB, borra el bloque `<aside class="ibo-disclaimer">`.
 5. Corre `python3 scripts/sync-aula-chrome.py` para asegurar que el nav y
    footer del archivo nuevo quedan sincronizados al canónico.
+6. Sigue el **código de colores de los apuntes** (sección siguiente).
+
+## Código de colores de los apuntes
+
+Obligatorio en TODA página de apuntes (`/aula/*/apuntes/`, en es, ca y en),
+la escriba quien la escriba: a mano, la automatización de GoodNotes o la de
+OneNote. Tres colores con significado, y el resto neutro:
+
+| Color | Significa | Clases |
+|---|---|---|
+| **Índigo** | Teoría e importante: definición, propiedad, fórmula, teorema, demostración, «recuerda», truco | `.def-box` `.prop-box` `.proof-box` `.tip-box` |
+| **Ámbar** | Ejemplo resuelto dentro de la teoría | `.example-box` |
+| **Verde** | Ejercicio: el número del ejercicio y el resultado final | `.exercise` + `.exercise-head .num`, `.ex-final` (o `.final`) |
+| **Rojo** | Solo «Cuidado» / error típico. Poco | `.warn-box` |
+| Neutro | Todo lo demás: fórmulas sueltas, pasos (`.step`), desarrollo de las soluciones, notas (`.note`) | — |
+
+Reglas:
+
+- **Los colores viven en un solo sitio: `/assets/css/apunts.css`.** Cada
+  página lo enlaza justo después de su `<style>` propio. En ese `<style>` no
+  se definen ni `.def-box`, ni `.example-box`, ni `.exercise`, ni `.apart`…
+  (solo cosas propias de la página: figuras, tablas, SVG). Si una página
+  nueva sale de copiar otra, que copie también el `<link>` a `apunts.css`.
+  `python3 scripts/apunts_codi_colors.py` lo arregla en todas (enlaza el CSS y
+  quita las reglas duplicadas); se puede pasar las veces que haga falta.
+- **Cada caja lleva su etiqueta** como primer hijo: `<h3>Definició</h3>`,
+  `<h3>Exemple</h3>`, `<h3>Propietat</h3>`, `<h3>Compte</h3>`… (en el idioma de
+  la página).
+- **Un ejemplo va DENTRO de `.example-box`**, enunciado y desarrollo. Nunca
+  como `<p><strong>Ejemplo.</strong> …</p>` suelto seguido de fórmulas.
+- **Un ejercicio va en `.exercise`**, con `.exercise-head` (pill verde con el
+  número y, si hace falta, `.ttl` con un título corto) y los apartados en
+  `.apart > details`. **Nunca un ejercicio dentro de `.def-box`** (eso es
+  teoría) ni un ejemplo dentro de `.exercise`.
+- Dentro de la solución no hay cajas de color: el desarrollo es neutro y solo
+  el resultado (`.ex-final` / `.final`) va en verde.
+- No se inventan colores nuevos por página. Los colores propios de una
+  figura (signos en la recta, semirrectas…) siguen la metodología de Àlex y
+  no cuentan como cajas.
+- Plantilla: `templates/apunte.template.html` tiene un ejemplo de cada caja.
+
 
 ## Workflow: añadir una ficha de ejercicios
 
@@ -826,4 +867,6 @@ npx wrangler d1 execute tutoria --remote --command "SELECT
   y `.fitxa-btn-secondary` (white).
 - Sin grid en hubs. Sin TOC sticky. Sin "Ver unidad detallada" duplicada.
 
-Si modificas estilos visuales, edita `/assets/css/aula.css` (no inline).
+Si modificas estilos visuales, edita `/assets/css/aula.css` (no inline). Los
+colores de las cajas de los apuntes están en `/assets/css/apunts.css` (ver
+«Código de colores de los apuntes»).
