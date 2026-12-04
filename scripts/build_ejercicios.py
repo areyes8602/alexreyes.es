@@ -227,7 +227,11 @@ def main():
                 all_ids[ej["id"]] = cf.name
 
             # Sum apartados puntos = puntuacion
-            apart_sum = sum(a.get("puntos", 0) for a in ej.get("apartados", []))
+            punts_ap = sorted((a.get("puntos", 0) for a in ej.get("apartados", [])), reverse=True)
+            # «Resol n de les m»: només compten els n apartats que l'alumne tria
+            if ej.get("apartados_a_triar"):
+                punts_ap = punts_ap[:ej["apartados_a_triar"]]
+            apart_sum = sum(punts_ap)
             if "puntuacion" in ej and apart_sum != ej["puntuacion"]:
                 errors.append(f"{ctx_ej}: suma de apartados={apart_sum} ≠ puntuacion={ej['puntuacion']}")
             suma += ej.get("puntuacion", 0)
