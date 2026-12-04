@@ -896,6 +896,12 @@ npx wrangler d1 execute tutoria --remote --command "SELECT
 - **Menos tarjetas** (Àlex, 04/12/2026: «en vez de tanta card»): los datos de la
   asignatura (`.info-grid`) son una sola franja con separadores; no se añaden
   rejillas de tarjetas nuevas donde una lista o un arxiu sirven.
+- **Color de sección** (Àlex, 04/12/2026): `--accent` vale verde en Docencia y
+  lila en Doctorado, y lo decide el enlace activo de la barra
+  (`:root:has(.nav-links a.nav-active[href$="/docencia/"])`), sin tocar HTML.
+  Lo usan la barra, la etiqueta de la cabecera, la entrada elegida del arxiu,
+  los números, los botones y la franja de datos. Para colorear algo por
+  sección, `var(--accent)`; nunca el verde o el lila escritos a mano.
 
 Si modificas estilos visuales, edita `/assets/css/aula.css` (no inline). Los
 colores de las cajas de los apuntes están en `/assets/css/apunts.css` (ver
