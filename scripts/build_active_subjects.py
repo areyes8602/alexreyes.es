@@ -33,6 +33,15 @@ LABELS = {
         "units_empty_year": "El temario de este curso todavía no está publicado. Ir\u00e1 apareciendo a lo largo del a\u00f1o.",
         "archived_year_notice": "Est\u00e1s viendo un curso ya cerrado. Su contenido no se actualiza.",
         "units_h2_regular": "Unidades didácticas",
+        "arx_g_units": "Unidades",
+        "arx_g_eval": "Evaluación",
+        "arx_back": "‹ Todas las unidades",
+        "arx_apunts_h": "Apuntes de la unidad",
+        "arx_material_h": "Material",
+        "arx_now": "ahora",
+        "arx_globals_sub": "Globales, simulacros y finales",
+        "arx_no_apunts": "Todavía no hay apuntes publicados de esta unidad.",
+        "arx_n_apunts": "apuntes",
         "ib_blocks_h2": "Buscar por syllabus IB",
         "units_help_regular": "Cada unidad contiene los apuntes de clase, las fichas de ejercicios con sus soluciones, y los exámenes realizados.",
         "ib_blocks_help": "Índice del syllabus oficial: 5 bloques (T1-T5) con sus subtemas NM (común SL/HL) y TANS (solo HL). Útil para revisar de cara al examen — cada subtema lista las unidades didácticas y ejercicios que lo cubren.",
@@ -95,6 +104,15 @@ LABELS = {
         "units_empty_year": "El temari d'aquest curs encara no est\u00e0 publicat. Anir\u00e0 apareixent al llarg de l'any.",
         "archived_year_notice": "Est\u00e0s veient un curs ja tancat. El seu contingut no s'actualitza.",
         "units_h2_regular": "Unitats didàctiques",
+        "arx_g_units": "Unitats",
+        "arx_g_eval": "Avaluació",
+        "arx_back": "‹ Totes les unitats",
+        "arx_apunts_h": "Apunts de la unitat",
+        "arx_material_h": "Material",
+        "arx_now": "ara",
+        "arx_globals_sub": "Globals, simulacres i finals",
+        "arx_no_apunts": "Encara no hi ha apunts publicats d'aquesta unitat.",
+        "arx_n_apunts": "apunts",
         "ib_blocks_h2": "Cercar pel syllabus IB",
         "units_help_regular": "Cada unitat conté els apunts de classe, les fitxes d'exercicis amb les seves solucions, i els exàmens realitzats.",
         "ib_blocks_help": "Índex del syllabus oficial: 5 blocs (T1-T5) amb els seus subtemes NM (comú SL/HL) i TANS (només HL). Útil per repassar de cara a l'examen — cada subtema llista les unitats didàctiques i exercicis que el cobreixen.",
@@ -157,6 +175,15 @@ LABELS = {
         "units_empty_year": "This year's syllabus is not published yet. It will appear over the course of the year.",
         "archived_year_notice": "You are viewing a closed academic year. Its content is no longer updated.",
         "units_h2_regular": "Teaching units",
+        "arx_g_units": "Units",
+        "arx_g_eval": "Assessment",
+        "arx_back": "‹ All units",
+        "arx_apunts_h": "Notes for this unit",
+        "arx_material_h": "Material",
+        "arx_now": "now",
+        "arx_globals_sub": "Comprehensive, mock and final exams",
+        "arx_no_apunts": "No notes published for this unit yet.",
+        "arx_n_apunts": "notes",
         "ib_blocks_h2": "Search by IB syllabus",
         "units_help_regular": "Each unit contains the class notes, exercise sheets with solutions, and the exams from that unit.",
         "ib_blocks_help": "Official syllabus index: 5 topics (T1-T5) with their NM subtopics (shared SL/HL) and TANS (HL only). Useful for exam revision — each subtopic lists the teaching units and exercises that cover it.",
@@ -919,7 +946,7 @@ def render_regular_hub(s, lang):
 {nav_html(lang, code)}
 
 <main>
-  <div class="container" style="padding-top:3rem;padding-bottom:5rem">
+  <div class="container ample" style="padding-top:2.2rem;padding-bottom:5rem">
 
     <div class="breadcrumb">{breadcrumb}</div>
 
@@ -945,18 +972,10 @@ def render_regular_hub(s, lang):
       <span class="info-cta-arrow">→</span>
     </a>
 
-    <h2 style="font-size:1.1rem;margin:0 0 0.4rem">{L['units_h2_regular']}</h2>
-    <p style="color:var(--text-soft);font-size:0.92rem;margin-bottom:1rem">{L['units_help_regular']}</p>
-    <div class="chapter-list" id="units-list">{units_empty}</div>
-
-    <section style="margin-top:3rem">
-      <div style="display:flex;align-items:baseline;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.4rem">
-        <h2 style="font-size:1.2rem;margin:0">{L['globals_h2']}</h2>
-        <span class="tag tag-gray" id="globals-count" style="font-size:0.7rem">{L['globals_loading']}</span>
-      </div>
-      <p style="color:var(--text-soft);font-size:0.92rem;margin-bottom:1rem">{L['globals_help']}</p>
-      <div id="globals-list" class="exam-list"></div>
-    </section>
+    <div class="arx" id="arx">
+      <div class="arx-l" id="arx-l" role="navigation" aria-label="{L['units_h2_regular']}">{units_empty}</div>
+      <section class="arx-p" id="arx-p" aria-live="polite"></section>
+    </div>
 
   </div>
 </main>
@@ -976,12 +995,46 @@ const MATERIA = {json.dumps(s['materia_filter'])};
 // aquest any sota la unitat que ara porta el número 09, que és una altra.
 const CURS = {curs_tag_json};
 const MONTHS = {months_js};
-const LABELS_JS = {json.dumps({k: L[k] for k in ['exam_questions','exam_question','exam_points','exam_btn_pdf','exam_btn_html','no_exams_unit','exams_unit_title','globals_empty','globals_load_error','section_card_apunts','section_card_fitxes','section_card_solucions','section_card_formulari','section_card_manuscrits','unit_meta_book','unit_meta_dates','unit_meta_trim','examens_count_one','examens_count_many','trimestre_tag','summary_exams_label','summary_fitxes_label','summary_apunts_label','summary_yes','summary_no']}, ensure_ascii=False)};
+const LANG = {json.dumps(lang)};
+const LABELS_JS = {json.dumps({k: L[k] for k in ['exam_questions','exam_question','exam_points','exam_btn_pdf','exam_btn_html','no_exams_unit','exams_unit_title','globals_empty','globals_load_error','section_card_apunts','section_card_fitxes','section_card_solucions','section_card_formulari','section_card_manuscrits','unit_meta_book','unit_meta_dates','unit_meta_trim','examens_count_one','examens_count_many','trimestre_tag','summary_exams_label','summary_fitxes_label','summary_apunts_label','summary_yes','summary_no','arx_g_units','arx_g_eval','arx_back','arx_apunts_h','arx_material_h','arx_now','arx_globals_sub','arx_no_apunts','arx_n_apunts','globals_h2','globals_help','units_h2_regular']}, ensure_ascii=False)};
 
 function unitNumOf(colId) {{ const m=(colId||'').match(/-u(\\d{{1,2}})\\b/); return m ? m[1].padStart(2,'0') : null; }}
 function isGlobal(colId) {{ if(!colId) return false; if(unitNumOf(colId)) return false; return /-g\\d+\\b|-final\\b|-rec\\b|-simulacre\\b/.test(colId); }}
 function fmtFecha(iso) {{ if(!iso) return ''; const [y,m,d]=iso.split('-'); return `${{parseInt(d,10)}} ${{MONTHS[parseInt(m,10)-1]}} ${{y}}`; }}
 function escHtml(s) {{ return String(s||'').replace(/[&<>"']/g, c => ({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[c])); }}
+// ─── L'ARXIU: l'índex de les unitats a l'esquerra i, a la dreta, la que s'ha triat ──
+// (el mateix patró que l'arxivador d'Aunova). L'adreça porta la unitat (#u04)
+// per poder-hi tornar i enllaçar-la; d'entrada s'obre la que toca ara.
+const EST = {{ byUnit: {{}}, globals: [], apunts: null, examsOk: null }};
+// Les dates de les unitats són a la llengua de la font (sovint en català), no a la de la
+// pàgina: es reconeixen els mesos en català, castellà i anglès.
+const MESOS = [{json.dumps(MONTHS['ca'])}, {json.dumps(MONTHS['es'])}, {json.dumps(MONTHS['en'])}].map(l => l.map(m => m.toLowerCase()));
+
+// La unitat «ara»: la que té les dates d'avui; si no n'hi ha cap amb dates,
+// l'última que ja té apunts publicats.
+function dataDe(txt, primerAny) {{
+  const m = String(txt||'').trim().toLowerCase().match(/^(\\d{{1,2}})\\s+(\\S+)/);
+  if (!m) return null;
+  let mes = -1;
+  for (const llista of MESOS) {{ mes = llista.findIndex(x => m[2].startsWith(x.slice(0,3))); if (mes >= 0) break; }}
+  if (mes < 0) return null;
+  return new Date(mes >= 8 ? primerAny : primerAny + 1, mes, +m[1]);
+}}
+function unitatAra() {{
+  const any0 = parseInt(String(CURS||'').slice(0,4), 10) || new Date().getFullYear();
+  const avui = new Date();
+  let darrera = null;
+  for (const u of UNITS) {{
+    const a = dataDe(u.inici, any0), b = dataDe(u.final, any0);
+    if (a && b) {{ b.setDate(b.getDate()+1); if (avui >= a && avui < b) return u.num; }}
+    if (a && avui >= a) darrera = u.num;
+  }}
+  if (darrera) return darrera;
+  const amb = UNITS.filter(u => u.apunts || u.manuscrits);
+  return (amb.length ? amb[amb.length-1] : UNITS[0] || {{}}).num;
+}}
+const ARA = UNITS.length ? unitatAra() : null;
+
 function renderExamCard(col, ejs) {{
   const ptos = ejs.reduce((s,e) => s + (e.puntuacion||0), 0);
   const npreg = ejs.length;
@@ -993,38 +1046,134 @@ function buildSectionCard(href, icon, label) {{
   if (href) return `<a href="${{href}}" class="chapter-section available" style="text-decoration:none"><span>${{icon}}</span><span>${{label}}</span></a>`;
   return `<div class="chapter-section empty"><span>${{icon}}</span><span>${{label}}</span></div>`;
 }}
-const TRIM_CLASS = {{ '1a':'tag-orange', '2a':'tag-purple', '3a':'tag-gray' }};
-function summaryBadge(label, value, color, hasContent) {{
-  const cls = hasContent ? `tag ${{color}}` : 'tag tag-gray';
-  const sty = hasContent ? 'font-size:0.65rem;font-weight:500' : 'font-size:0.65rem;font-weight:500;opacity:0.55';
-  return `<span class="${{cls}}" style="${{sty}}">${{label}}: ${{value}}</span>`;
+
+// Els apunts d'una unitat, de l'índex del banc d'apunts: un per apartat, en
+// l'idioma de la pàgina i, si no n'hi ha, en el que hi hagi.
+function apuntsDe(u) {{
+  if (!EST.apunts || !u.apunts) return null;
+  const base = u.apunts.replace(/index\\.html$/, '');
+  const treu = url => url.replace(/^\\/(en|ca)\\//, '/');
+  const per = {{}};
+  for (const a of EST.apunts) {{
+    if (a.tipo !== 'seccion' || !treu(a.url).startsWith(base)) continue;
+    const k = a.section_num || a.url;
+    (per[k] = per[k] || []).push(a);
+  }}
+  const ordre = [LANG, 'ca', 'es', 'en'];
+  return Object.keys(per).sort().map(k => {{
+    const vs = per[k].sort((x,y) => ordre.indexOf(x.lang) - ordre.indexOf(y.lang));
+    const a = vs[0];
+    const titol = String(a.titulo||'').split(/ · | — /)[0].replace(/^\\d+\\.\\s*/, '');
+    return {{ num: a.section_num, titol, url: a.url }};
+  }});
 }}
-function buildUnit(u, examsByUnit) {{
-  // Dins d'una unitat ordenem per data ascendent: Parcial 1 abans del Parcial 2, simulacre abans del global, etc.
-  const exs = (examsByUnit[u.num]||[]).sort((a,b) => (a.col.fecha||'').localeCompare(b.col.fecha||''));
-  const examCount = exs.length;
-  const fitxesCount = u.fitxes ? 1 : 0;
-  const hasApunts = !!u.apunts;
-  const sections = [
+
+function etiquetaTrim(t) {{ return `${{t}} ${{LABELS_JS.trimestre_tag}}`; }}
+
+function pintaIndex(triat) {{
+  const nav = document.getElementById('arx-l');
+  if (!UNITS.length) return;
+  const ambTrim = UNITS.some(u => u.trimestre);
+  let html = '', grup = null;
+  if (!ambTrim) html += `<div class="arx-g">${{LABELS_JS.arx_g_units}}</div>`;
+  for (const u of UNITS) {{
+    if (ambTrim && u.trimestre !== grup) {{ grup = u.trimestre; html += `<div class="arx-g">${{escHtml(etiquetaTrim(grup||''))}}</div>`; }}
+    const ap = apuntsDe(u);
+    const nEx = (EST.byUnit[u.num]||[]).length;
+    const sub = [u.llibre ? `📖 ${{escHtml(u.llibre)}}` : '', u.inici ? `${{escHtml(u.inici)}} → ${{escHtml(u.final||'')}}` : ''].filter(Boolean).join(' · ');
+    const n = ap && ap.length ? `<span class="arx-n" title="${{ap.length}} ${{LABELS_JS.arx_n_apunts}}">${{ap.length}}</span>` : '';
+    const ara = u.num === ARA ? `<span class="arx-ara">${{LABELS_JS.arx_now}}</span>` : '';
+    const buida = !(u.apunts || u.manuscrits || u.fitxes || nEx) ? ' buida' : '';
+    html += `<a class="arx-i${{'u'+u.num===triat?' on':''}}${{buida}}" href="#u${{u.num}}" data-id="u${{u.num}}"><span class="arx-it"><span class="arx-num">${{u.num}}</span><span class="arx-tt">${{escHtml(u.title)}}</span>${{ara}}${{n}}</span>${{sub?`<span class="arx-is">${{sub}}</span>`:''}}</a>`;
+  }}
+  const nG = EST.examsOk ? EST.globals.length : '';
+  html += `<div class="arx-g">${{LABELS_JS.arx_g_eval}}</div><a class="arx-i${{triat==='globals'?' on':''}}" href="#globals" data-id="globals"><span class="arx-it"><span class="arx-tt">${{LABELS_JS.globals_h2}}</span>${{nG!==''?`<span class="arx-n">${{nG}}</span>`:''}}</span><span class="arx-is">${{LABELS_JS.arx_globals_sub}}</span></a>`;
+  nav.innerHTML = html;
+}}
+
+function pintaUnitat(u) {{
+  const exs = (EST.byUnit[u.num]||[]).slice().sort((a,b) => (a.col.fecha||'').localeCompare(b.col.fecha||''));
+  const meta = (u.llibre || u.inici || u.trimestre) ? `<div class="unit-meta">${{u.llibre?`<span>📖 ${{LABELS_JS.unit_meta_book}} ${{escHtml(u.llibre)}}</span>`:''}}${{u.inici?`<span>📅 ${{escHtml(u.inici)}} → ${{escHtml(u.final||'')}}</span>`:''}}${{u.trimestre?`<span>🎯 ${{escHtml(etiquetaTrim(u.trimestre))}}</span>`:''}}</div>` : '';
+  const seccions = [
     buildSectionCard(u.apunts, '📄', LABELS_JS.section_card_apunts),
     buildSectionCard(u.fitxes, '📝', LABELS_JS.section_card_fitxes),
     buildSectionCard(u.solucions, '✅', LABELS_JS.section_card_solucions),
     u.formulari ? buildSectionCard(u.formulari, '📐', LABELS_JS.section_card_formulari) : '',
     u.manuscrits ? buildSectionCard(u.manuscrits, '✍️', LABELS_JS.section_card_manuscrits) : '',
   ].join('');
-  const examsBox = examCount > 0
-    ? `<div style="margin-top:1.2rem"><h4 style="font-size:0.85rem;color:var(--text-soft);margin:0 0 0.6rem;text-transform:uppercase;letter-spacing:0.04em;font-weight:600">${{LABELS_JS.exams_unit_title}} (${{examCount}})</h4><div class="exam-list">${{exs.map(({{col,ejs}}) => renderExamCard(col, ejs)).join('')}}</div></div>`
-    : `<p style="font-size:0.82rem;color:var(--text-faint);margin:1rem 0 0">${{LABELS_JS.no_exams_unit}}</p>`;
-  // Resum visible al header (abans de desplegar): exàmens, llistat d'exercicis i apunts.
-  const summaryBadges = [
-    summaryBadge(LABELS_JS.summary_exams_label, examCount, 'tag-purple', examCount > 0),
-    summaryBadge(LABELS_JS.summary_fitxes_label, fitxesCount, 'tag-orange', fitxesCount > 0),
-    summaryBadge(LABELS_JS.summary_apunts_label, hasApunts ? LABELS_JS.summary_yes : LABELS_JS.summary_no, 'tag-green', hasApunts),
-  ].join('');
-  const headerBadges = `<span class="unit-summary-badges" style="margin-left:auto;display:inline-flex;gap:0.3rem;flex-wrap:wrap;align-items:center">${{summaryBadges}}</span>`;
-  const meta = (u.llibre || u.inici) ? `<div class="unit-meta">${{u.llibre?`<span>📖 ${{LABELS_JS.unit_meta_book}} ${{escHtml(u.llibre)}}</span>`:''}}${{u.inici?`<span>📅 ${{escHtml(u.inici)}} → ${{escHtml(u.final||'')}}</span>`:''}}${{u.trimestre?`<span>🎯 ${{u.trimestre}} ${{LABELS_JS.unit_meta_trim}}</span>`:''}}</div>` : '';
-  return `<div class="chapter-item"><div class="chapter-header" onclick="toggleChapter(this)"><span class="chapter-num">${{u.num}}</span><span class="chapter-title">${{escHtml(u.title)}}</span>${{headerBadges}}<span class="chapter-arrow">&#9660;</span></div><div class="chapter-body">${{meta}}<p style="font-size:0.88rem;color:var(--text-soft);margin:0 0 1rem">${{escHtml(u.desc)}}</p><div class="chapter-sections">${{sections}}</div>${{examsBox}}</div></div>`;
+  const ap = apuntsDe(u);
+  let apHtml = '';
+  if (u.apunts) {{
+    if (ap === null) apHtml = `<p class="arx-buit">…</p>`;
+    else if (!ap.length) apHtml = `<p class="arx-buit">${{LABELS_JS.arx_no_apunts}}</p>`;
+    else apHtml = `<ol class="arx-llista">${{ap.map(a => `<li><a href="${{escHtml(a.url)}}"><span class="arx-num">${{escHtml(a.num||'')}}</span><span>${{escHtml(a.titol)}}</span><span class="arx-fl">→</span></a></li>`).join('')}}</ol>`;
+  }} else apHtml = `<p class="arx-buit">${{LABELS_JS.arx_no_apunts}}</p>`;
+  const exHtml = EST.examsOk === null ? '' : (exs.length
+    ? `<div class="exam-list">${{exs.map(({{col,ejs}}) => renderExamCard(col, ejs)).join('')}}</div>`
+    : `<p class="arx-buit">${{LABELS_JS.no_exams_unit}}</p>`);
+  return `<div class="arx-pag">
+    <button class="arx-torna" type="button" onclick="surt()">${{LABELS_JS.arx_back}}</button>
+    <div class="arx-cap"><span class="arx-capn">${{u.num}}</span><h2>${{escHtml(u.title)}}</h2></div>
+    ${{meta}}<p class="arx-desc">${{escHtml(u.desc||'')}}</p>
+    <h3 class="arx-h3">${{LABELS_JS.arx_material_h}}</h3>
+    <div class="chapter-sections">${{seccions}}</div>
+    <h3 class="arx-h3">${{LABELS_JS.arx_apunts_h}}${{ap && ap.length ? ` <span class="arx-comp">${{ap.length}}</span>` : ''}}</h3>
+    ${{apHtml}}
+    <h3 class="arx-h3">${{LABELS_JS.exams_unit_title}}${{exs.length ? ` <span class="arx-comp">${{exs.length}}</span>` : ''}}</h3>
+    ${{exHtml}}
+  </div>`;
 }}
+
+function pintaGlobals() {{
+  const gs = EST.globals.slice().sort((a,b) => (a.col.fecha||'').localeCompare(b.col.fecha||''));
+  let cos;
+  if (EST.examsOk === false) cos = `<p class="arx-buit">${{LABELS_JS.globals_load_error}}</p>`;
+  else if (EST.examsOk === null) cos = `<p class="arx-buit">…</p>`;
+  else if (!gs.length) cos = `<p class="arx-buit">${{LABELS_JS.globals_empty}}</p>`;
+  else cos = `<div class="exam-list">${{gs.map(({{col,ejs}}) => renderExamCard(col, ejs)).join('')}}</div>`;
+  return `<div class="arx-pag">
+    <button class="arx-torna" type="button" onclick="surt()">${{LABELS_JS.arx_back}}</button>
+    <div class="arx-cap"><h2>${{LABELS_JS.globals_h2}}</h2></div>
+    <p class="arx-desc">${{LABELS_JS.globals_help}}</p>
+    ${{cos}}
+  </div>`;
+}}
+
+function triat() {{
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h === 'globals') return h;
+  if (/^u\\d+$/.test(h) && UNITS.some(u => 'u'+u.num === h)) return h;
+  return ARA ? 'u' + ARA : 'globals';
+}}
+function pinta() {{
+  if (!UNITS.length && !EST.examsOk) {{ /* curs sense temari: queda l'avís buit */ }}
+  const id = triat();
+  pintaIndex(id);
+  const u = UNITS.find(x => 'u'+x.num === id);
+  document.getElementById('arx-p').innerHTML = u ? pintaUnitat(u) : pintaGlobals();
+}}
+function surt() {{
+  document.getElementById('arx').classList.remove('dins');
+  history.replaceState(null, '', location.pathname + location.search);
+  document.getElementById('arx').scrollIntoView({{ block: 'start' }});
+}}
+document.getElementById('arx-l').addEventListener('click', ev => {{
+  const a = ev.target.closest('.arx-i');
+  if (!a) return;
+  ev.preventDefault();
+  history.replaceState(null, '', '#' + a.dataset.id);
+  document.getElementById('arx').classList.add('dins');
+  pinta();
+  if (window.matchMedia('(max-width: 760px)').matches) document.getElementById('arx').scrollIntoView({{ block: 'start' }});
+}});
+window.addEventListener('hashchange', pinta);
+if (location.hash) document.getElementById('arx').classList.add('dins');
+pinta();
+
+fetch('/assets/data/apuntes-index.json', {{ cache: 'no-cache' }})
+  .then(r => r.ok ? r.json() : Promise.reject(r.status))
+  .then(d => {{ EST.apunts = d.apuntes || []; pinta(); }})
+  .catch(err => {{ EST.apunts = []; pinta(); console.error('apunts:', err); }});
 
 fetch('/assets/data/ejercicios-index.json', {{ cache: 'no-cache' }})
   .then(r => r.ok ? r.json() : Promise.reject(r.status))
@@ -1034,46 +1183,25 @@ fetch('/assets/data/ejercicios-index.json', {{ cache: 'no-cache' }})
       const c = e.coleccion || {{}};
       if (e.tags && e.tags.materia !== MATERIA) continue;
       if (CURS && (!e.tags || e.tags.curso_academico !== CURS)) continue;
-      // Només mostrem exàmens al hub: les pràctiques/exercicis de classe es llisten a /aula/<materia>/apuntes/
+      // Només els exàmens: les pràctiques i els exercicis de classe es llisten a /aula/<materia>/apuntes/
       if (c.tipo && c.tipo !== 'examen') continue;
       if (!cols.has(c.id)) cols.set(c.id, {{ col: c, ejs: [] }});
       cols.get(c.id).ejs.push(e);
     }}
-    const byUnit = {{}};
-    const globals = [];
     for (const entry of cols.values()) {{
-      // Si la col·lecció declara `unidades_implicadas`, l'examen apareix sota cadascuna.
+      // Si la col·lecció declara `unidades_implicadas`, l'examen surt a cadascuna.
       const ui = Array.isArray(entry.col.unidades_implicadas) ? entry.col.unidades_implicadas : null;
       if (ui && ui.length > 0) {{
-        for (const num of ui) {{
-          const k = String(num).padStart(2,'0');
-          (byUnit[k] = byUnit[k] || []).push(entry);
-        }}
+        for (const num of ui) {{ const k = String(num).padStart(2,'0'); (EST.byUnit[k] = EST.byUnit[k] || []).push(entry); }}
         continue;
       }}
       const u = unitNumOf(entry.col.id);
-      if (u) {{ (byUnit[u] = byUnit[u] || []).push(entry); }}
-      else {{ globals.push(entry); }}
+      if (u) (EST.byUnit[u] = EST.byUnit[u] || []).push(entry);
+      else EST.globals.push(entry);
     }}
-    if (UNITS.length) document.getElementById('units-list').innerHTML = UNITS.map(u => buildUnit(u, byUnit)).join('');
-    // Globals també ordenats cronològicament (ASC) perquè Global 1a sortí abans que Global 2a, etc.
-    globals.sort((a,b) => (a.col.fecha||'').localeCompare(b.col.fecha||''));
-    const cont = document.getElementById('globals-list');
-    const count = document.getElementById('globals-count');
-    if (globals.length === 0) {{
-      count.textContent = '0';
-      cont.innerHTML = `<p style="color:var(--text-faint);font-size:0.9rem;padding:1rem 0">${{LABELS_JS.globals_empty}}</p>`;
-    }} else {{
-      count.textContent = globals.length + (globals.length===1 ? ' ' + LABELS_JS.examens_count_one : ' ' + LABELS_JS.examens_count_many);
-      cont.innerHTML = globals.map(({{col,ejs}}) => renderExamCard(col, ejs)).join('');
-    }}
+    EST.examsOk = true; pinta();
   }})
-  .catch(err => {{
-    if (UNITS.length) document.getElementById('units-list').innerHTML = UNITS.map(u => buildUnit(u, {{}})).join('');
-    document.getElementById('globals-count').textContent = 'error';
-    document.getElementById('globals-list').innerHTML = `<p style="color:var(--text-faint);font-size:0.9rem">${{LABELS_JS.globals_load_error}}</p>`;
-    console.error('exams:', err);
-  }});
+  .catch(err => {{ EST.examsOk = false; pinta(); console.error('exams:', err); }});
 </script>
 </body>
 </html>
