@@ -6,10 +6,10 @@
 <title>Mat. Aplicades a les CCSS — Àlex Reyes</title>
 <meta name="description" content="1r de Batxillerat &middot; Currículum LOMLOE">
 <script>(function(){var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);else document.documentElement.setAttribute('data-theme','light');})();</script>
-<script src="/assets/js/lang-persist.js?v=202612042120"></script>
+<script src="/assets/js/lang-persist.js?v=202612042129"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
-<link rel="stylesheet" href="/style.css?v=202612042120">
+<link rel="stylesheet" href="/style.css?v=202612042129">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/ccss-1btl/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/ccss-1btl/">
@@ -89,21 +89,10 @@
     </div>
     <script>(function(){var d=new Date("2026-05-23T00:00:00");if(new Date()<d){var n=document.getElementById("subject-notice");if(n)n.style.display="block";}})();</script>
 
-    <div class="info-grid">
-      <div class="info-card"><div class="info-card-label">Curs</div><div class="info-card-value">1r Batxillerat</div></div>
+    <template id="materia-info"><div class="info-grid"><div class="info-card"><div class="info-card-label">Curs</div><div class="info-card-value">1r Batxillerat</div></div>
       <div class="info-card"><div class="info-card-label">Modalitat</div><div class="info-card-value" style="font-size:0.88rem">Ciències Socials</div></div>
       <div class="info-card"><div class="info-card-label">Calculadora</div><div class="info-card-value" style="font-size:0.88rem">Científica (no gràfica)</div></div>
-      <div class="info-card"><div class="info-card-label">Unitats</div><div class="info-card-value">10</div></div>
-    </div>
-
-    <a href="/docencia/ccss-1btl/info/" class="info-cta">
-      <span class="info-cta-icon">📋</span>
-      <div class="info-cta-body">
-        <h3>Informació de l'assignatura</h3>
-        <p>Horari, criteris d'avaluació, temari, calendari i material necessari.</p>
-      </div>
-      <span class="info-cta-arrow">→</span>
-    </a>
+      <div class="info-card"><div class="info-card-label">Unitats</div><div class="info-card-value">10</div></div></div><a href="/docencia/ccss-1btl/info/" class="info-cta"><span class="info-cta-icon">📋</span><div class="info-cta-body"><h3>Informació de l'assignatura</h3><p>Horari, criteris d'avaluació, temari, calendari i material necessari.</p></div><span class="info-cta-arrow">→</span></a></template>
 
     <div class="arx" id="arx">
       <div class="arx-l" id="arx-l" role="navigation" aria-label="Unitats didàctiques"></div>
@@ -122,6 +111,7 @@
   </div>
 </footer>
 
+<script src="/assets/js/materia.js?v=202612042129"></script>
 <script>
 function toggleMenu(){document.querySelector("nav").classList.toggle("open");}
 function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('theme',n);}
@@ -129,6 +119,8 @@ function toggleChapter(h){h.parentElement.classList.toggle('open');}
 
 const UNITS = [{"num": "01", "slug": "nombres-reals", "title": "Nombres reals", "llibre": "Baula 1", "apunts": "/aula/ccss-1btl/apuntes/2627-u-nombres-reals/", "desc": "Nombres reals, intervals, valor absolut, aproximació i errors."}, {"num": "02", "slug": "polinomis", "title": "Polinomis", "apunts": "/aula/ccss-1btl/apuntes/2627-u-polinomis/", "desc": "Polinomis, arrels, regla de Ruffini, factorització, fraccions algebraiques i equacions."}, {"num": "03", "slug": "equacions-sistemes-inequacions", "title": "Equacions, sistemes i inequacions", "apunts": "/aula/ccss-1btl/apuntes/2627-u-equacions-sistemes-inequacions/", "manuscrits": "/aula/ccss-1btl/manuscrits/2627-u-equacions-sistemes-inequacions/", "desc": "Equacions, sistemes no lineals i inequacions."}, {"num": "04", "slug": "funcions", "title": "Funcions", "apunts": "/aula/ccss-1btl/apuntes/2627-u-funcions/", "manuscrits": "/aula/ccss-1btl/manuscrits/2627-u-funcions/", "desc": "Concepte de funció, domini i recorregut."}];
 const MATERIA = "ccss-1btl";
+// La matèria viva, amb el resum, el calendari i la informació (assets/js/materia.js).
+const VIVA = true;
 // Curs d'aquesta pàgina, en el format de l'etiqueta del banc. Els exàmens
 // s'enganxen a la unitat pel seu NÚMERO, i els números canvien d'un curs a
 // l'altre: sense aquest filtre, un examen de la 09 de l'any passat sortiria
@@ -179,6 +171,8 @@ function unitatAra() {
   return (amb.length ? amb[amb.length-1] : UNITS[0] || {}).num;
 }
 const ARA = UNITS.length ? unitatAra() : null;
+const TORNA = `<button class="arx-torna" type="button" onclick="surt()">${LABELS_JS.arx_back}</button>`;
+const MT = VIVA && window.Materia ? { codi: "ccss-1btl", units: UNITS, ara: ARA, unitHref: n => '#u' + n, calHref: '#calendari', cap: TORNA} : null;
 
 function renderExamCard(col, ejs) {
   const ptos = ejs.reduce((s,e) => s + (e.puntuacion||0), 0);
@@ -217,9 +211,9 @@ function etiquetaTrim(t) { return `${t} ${LABELS_JS.trimestre_tag}`; }
 
 function pintaIndex(triat) {
   const nav = document.getElementById('arx-l');
-  if (!UNITS.length) return;
+  if (!UNITS.length && !MT) return;
   const ambTrim = UNITS.some(u => u.trimestre);
-  let html = '', grup = null;
+  let html = MT ? Materia.index(triat, MT) : '', grup = null;
   if (!ambTrim) html += `<div class="arx-g">${LABELS_JS.arx_g_units}</div>`;
   for (const u of UNITS) {
     if (ambTrim && u.trimestre !== grup) { grup = u.trimestre; html += `<div class="arx-g">${escHtml(etiquetaTrim(grup||''))}</div>`; }
@@ -307,15 +301,19 @@ function pintaGlobals() {
 function triat() {
   const h = decodeURIComponent(location.hash.slice(1));
   if (h === 'globals') return h;
+  if (MT && Materia.IDS.includes(h)) return h;
   if (/^u\d+$/.test(h) && UNITS.some(u => 'u'+u.num === h)) return h;
+  if (MT) return 'inici';
   return ARA ? 'u' + ARA : 'globals';
 }
 function pinta() {
   if (!UNITS.length && !EST.examsOk) { /* curs sense temari: queda l'avís buit */ }
   const id = triat();
   pintaIndex(id);
+  const panell = document.getElementById('arx-p');
+  if (MT && Materia.IDS.includes(id)) { panell.innerHTML = Materia.pinta(id, MT); Materia.lliga(panell, MT, pinta); return; }
   const u = UNITS.find(x => 'u'+x.num === id);
-  document.getElementById('arx-p').innerHTML = u ? pintaUnitat(u) : pintaGlobals();
+  panell.innerHTML = u ? pintaUnitat(u) : pintaGlobals();
 }
 function surt() {
   document.getElementById('arx').classList.remove('dins');
@@ -334,6 +332,7 @@ document.getElementById('arx-l').addEventListener('click', ev => {
 window.addEventListener('hashchange', pinta);
 if (location.hash) document.getElementById('arx').classList.add('dins');
 pinta();
+if (MT) Materia.carrega(pinta);
 
 fetch('/assets/data/apuntes-index.json', { cache: 'no-cache' })
   .then(r => r.ok ? r.json() : Promise.reject(r.status))
@@ -387,6 +386,6 @@ fetch('/assets/data/ejercicios-index.json', { cache: 'no-cache' })
   })
   .catch(err => { EST.examsOk = false; pinta(); console.error('exams:', err); });
 </script>
-<script defer src="/assets/js/search.js?v=202612042120"></script>
+<script defer src="/assets/js/search.js?v=202612042129"></script>
 </body>
 </html>

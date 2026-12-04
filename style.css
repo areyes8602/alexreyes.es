@@ -1186,3 +1186,93 @@ main :is(p, li, dd, blockquote) { text-align: justify; hyphens: auto; -webkit-hy
 @media (max-width: 760px) { .nov-llista li { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; } }
 /* En columnes estretes (graelles, taules) el justificat deixa forats: a l'esquerra. */
 main :where([class*="-grid"], [class*="grid-"], table, .arx-l) :is(p, li, dd) { text-align: left; hyphens: manual; }
+
+/* ============================================================
+   LA MATÈRIA: INICI, CALENDARI I RESUM (assets/js/materia.js)
+   Com la pàgina de l'alumnat d'Aunova (l'Àlex, 04/12/2026), amb els
+   colors de la web: examen vermell (el «cuidado» dels apunts), entrega
+   ambre, deures índigo i classe verda, el de la secció.
+   ============================================================ */
+.mt { --mt-ex: #dc2626; --mt-en: #d97706; --mt-de: #4f46e5; --mt-cl: var(--accent, #059669); }
+[data-theme="dark"] .mt { --mt-ex: #f87171; --mt-en: #fbbf24; --mt-de: #a5b4fc; }
+.mt-k { display: block; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-faint); }
+.mt-k .arx-ara { vertical-align: 1px; margin-left: 0.35rem; letter-spacing: 0.04em; }
+.mt-unitat { padding-bottom: 1.3rem; border-bottom: 1px solid var(--border); }
+.mt-ut { font-family: var(--font-disp, inherit); font-size: 1.55rem; font-weight: 600; margin: 0.3rem 0 0.35rem; line-height: 1.2; }
+.mt-resum .mt-ut { font-size: 1.2rem; }
+.mt-um { color: var(--text-soft); font-size: 0.9rem; margin: 0.15rem 0 0; }
+.mt-boto { margin: 1rem 0 0; }
+.mt-caixes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--border); border-radius: var(--radius-sm); margin: 1.3rem 0 0; }
+.mt-caixa { padding: 0.85rem 1rem; min-width: 0; }
+.mt-caixa + .mt-caixa { border-left: 1px solid var(--border); }
+.mt-caixa strong { display: block; font-size: 0.95rem; margin-top: 0.3rem; line-height: 1.3; }
+.mt-ks { display: block; font-size: 0.82rem; color: var(--text-soft); margin-top: 0.2rem; }
+.mt-links { display: flex; flex-wrap: wrap; gap: 0.35rem 0.8rem; margin-top: 0.3rem; font-size: 0.82rem; }
+.mt-links a { color: var(--accent); font-weight: 500; }
+.mt-sec { margin-top: 1.6rem; }
+.mt-sec-h { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.mt-mes { font-size: 0.85rem; color: var(--accent); font-weight: 500; }
+.mt-buit { color: var(--text-faint); font-size: 0.88rem; margin-top: 0.4rem; }
+.mt-llista { list-style: none; margin: 0.5rem 0 0; padding: 0; border-top: 1px solid var(--border); }
+.mt-f { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) auto; gap: 0.9rem; align-items: baseline; padding: 0.7rem 0; border-bottom: 1px solid var(--border); }
+.mt-f.passat { opacity: 0.6; }
+.mt-d { font-size: 0.82rem; color: var(--text-soft); white-space: nowrap; }
+.mt-t { font-size: 0.92rem; font-weight: 500; }
+.mt-fs { display: block; font-size: 0.8rem; color: var(--text-faint); margin-top: 0.1rem; }
+.mt-x { display: flex; align-items: center; gap: 0.5rem; white-space: nowrap; }
+.mt-falta { font-size: 0.78rem; color: var(--text-faint); }
+.mt-falta.urgent { color: var(--mt-ex); font-weight: 600; }
+.mt-pill { font-size: 0.7rem; font-weight: 600; padding: 0.12rem 0.5rem; border-radius: 999px; }
+.mt-pill.mt-examen { color: var(--mt-ex); background: color-mix(in srgb, var(--mt-ex) 12%, transparent); }
+.mt-pill.mt-entrega { color: var(--mt-en); background: color-mix(in srgb, var(--mt-en) 14%, transparent); }
+.mt-pill.mt-deures { color: var(--mt-de); background: color-mix(in srgb, var(--mt-de) 12%, transparent); }
+.mt-pill.mt-classe { color: var(--mt-cl); background: color-mix(in srgb, var(--mt-cl) 12%, transparent); }
+.mt-cal-cap { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.6rem; }
+.mt-cal-cap strong { font-size: 1.05rem; }
+.mt-cal-mou { font: inherit; font-size: 1.1rem; width: 2rem; height: 2rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--text); cursor: pointer; }
+.mt-cal-mou:disabled { opacity: 0.35; cursor: default; }
+.mt-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--border); border-left: 1px solid var(--border); }
+.mt-dsem { font-family: var(--mono); font-size: 0.68rem; text-transform: uppercase; color: var(--text-faint); padding: 0.35rem 0.4rem; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.mt-dia { min-height: 5.2rem; padding: 0.3rem; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
+.mt-dia.buit, .mt-dia.festa { background: var(--bg-subtle); }
+.mt-dia.passat .mt-n { color: var(--text-faint); }
+.mt-dia.avui { box-shadow: inset 0 0 0 2px var(--accent); }
+.mt-n { font-size: 0.75rem; font-weight: 600; }
+.mt-evl { display: block; min-width: 0; }
+.mt-ev { display: block; font-size: 0.7rem; line-height: 1.25; padding: 0.12rem 0.3rem; border-radius: 4px; border-left: 3px solid; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mt-ev.mt-examen { border-color: var(--mt-ex); background: color-mix(in srgb, var(--mt-ex) 10%, transparent); }
+.mt-ev.mt-entrega { border-color: var(--mt-en); background: color-mix(in srgb, var(--mt-en) 12%, transparent); }
+.mt-ev.mt-deures { border-color: var(--mt-de); background: color-mix(in srgb, var(--mt-de) 10%, transparent); }
+.mt-ev.mt-classe { border-color: var(--mt-cl); background: color-mix(in srgb, var(--mt-cl) 10%, transparent); color: var(--text); }
+.mt-evl:hover .mt-ev { text-decoration: underline; }
+.mt-llegenda { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin-top: 0.6rem; font-size: 0.78rem; color: var(--text-soft); }
+.mt-llegenda i { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 3px; margin-right: 0.35rem; vertical-align: -1px; }
+.mt-llegenda i.mt-examen { background: var(--mt-ex); } .mt-llegenda i.mt-entrega { background: var(--mt-en); }
+.mt-llegenda i.mt-deures { background: var(--mt-de); } .mt-llegenda i.mt-classe { background: var(--mt-cl); }
+.mt .info-grid { margin: 0 0 1.2rem; }
+.mt-resum { margin-top: 1.4rem; }
+.mt-resum .mt-unitat { padding-bottom: 1rem; }
+@media (max-width: 760px) {
+  .mt-caixes { grid-template-columns: minmax(0, 1fr); }
+  .mt-caixa + .mt-caixa { border-left: 0; border-top: 1px solid var(--border); }
+  .mt-f { grid-template-columns: minmax(0, 1fr) auto; }
+  .mt-d { grid-column: 1 / -1; }
+  .mt-dia { min-height: 3.4rem; }
+  .mt-ev { font-size: 0; padding: 0; height: 4px; border-left: 0; }
+  .mt-ev.mt-examen { background: var(--mt-ex); } .mt-ev.mt-entrega { background: var(--mt-en); }
+  .mt-ev.mt-deures { background: var(--mt-de); } .mt-ev.mt-classe { background: var(--mt-cl); }
+}
+.mt-info { margin-top: 1.4rem; }
+.mt-info .info-block { margin: 0 0 1.4rem; }
+
+/* ---- /docencia/: les matèries per curs i l'arxiu plegat (scripts/build_docencia_index.py) ---- */
+.dc-curs { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 0.2rem 0.75rem 0.2rem; text-align: left; }
+.dc-arxiu { margin-top: 0.6rem; border-top: 1px solid var(--border); }
+.dc-arxiu > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 0.4rem; }
+.dc-arxiu > summary::-webkit-details-marker { display: none; }
+.dc-arxiu > summary::before { content: "›"; font-size: 0.9rem; transition: transform .15s; }
+.dc-arxiu[open] > summary::before { transform: rotate(90deg); }
+.dc-arxiu .arx-tt { color: var(--text-soft); }
+.dc-sub { font-family: var(--font, inherit); font-size: 0.95rem; font-weight: 500; color: var(--text-faint); }
+.dc-obre { margin: 1.1rem 0 0; }
+.dc-obre .btn { font-size: 1rem; padding: 0.7rem 1.3rem; }

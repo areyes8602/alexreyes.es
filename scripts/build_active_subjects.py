@@ -1007,6 +1007,14 @@ def render_regular_hub(s, lang):
 
     info_grid = info_grid_html(s["info_grid"], lang)
     months_js = json.dumps(MONTHS[lang])
+    info_cta = (f'<a href="{info_url}" class="info-cta"><span class="info-cta-icon">📋</span>'
+                f'<div class="info-cta-body"><h3>{L["info_cta_h"]}</h3><p>{L["info_cta_p"]}</p></div>'
+                f'<span class="info-cta-arrow">→</span></a>')
+    # Al curs viu, la informació és un full més de l'arxiu («Informació», assets/js/materia.js);
+    # als cursos arxivats es queda a dalt, com sempre.
+    viva = not s.get("archived")
+    info_block = (f'\n    <template id="materia-info"><div class="info-grid">{info_grid}</div>{info_cta}</template>\n' if viva else
+                  f'\n    <div class="info-grid">\n      {info_grid}\n    </div>\n\n    {info_cta}\n')
 
     # Avís opcional (es mostra fins a la data d'expiració, després s'amaga sol via JS)
     notice_html = ""
@@ -1041,20 +1049,7 @@ def render_regular_hub(s, lang):
       {titol_html}
       <p style="font-size:0.98rem;color:var(--text-soft)">{subtitle}</p>
     </div>
-{notice_html}
-    <div class="info-grid">
-      {info_grid}
-    </div>
-
-    <a href="{info_url}" class="info-cta">
-      <span class="info-cta-icon">📋</span>
-      <div class="info-cta-body">
-        <h3>{L['info_cta_h']}</h3>
-        <p>{L['info_cta_p']}</p>
-      </div>
-      <span class="info-cta-arrow">→</span>
-    </a>
-
+{notice_html}{info_block}
     <div class="arx" id="arx">
       <div class="arx-l" id="arx-l" role="navigation" aria-label="{L['units_h2_regular']}">{units_empty}</div>
       <section class="arx-p" id="arx-p" aria-live="polite"></section>
@@ -1065,6 +1060,7 @@ def render_regular_hub(s, lang):
 
 {footer_html(L)}
 
+<script src="/assets/js/materia.js"></script>
 <script>
 function toggleMenu(){{document.querySelector("nav").classList.toggle("open");}}
 function toggleTheme(){{var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('theme',n);}}
@@ -1072,6 +1068,8 @@ function toggleChapter(h){{h.parentElement.classList.toggle('open');}}
 
 const UNITS = {units_json};
 const MATERIA = {json.dumps(s['materia_filter'])};
+// La matèria viva, amb el resum, el calendari i la informació (assets/js/materia.js).
+const VIVA = {json.dumps(not s.get("archived"))};
 // Curs d'aquesta pàgina, en el format de l'etiqueta del banc. Els exàmens
 // s'enganxen a la unitat pel seu NÚMERO, i els números canvien d'un curs a
 // l'altre: sense aquest filtre, un examen de la 09 de l'any passat sortiria
@@ -1122,6 +1120,8 @@ function unitatAra() {{
   return (amb.length ? amb[amb.length-1] : UNITS[0] || {{}}).num;
 }}
 const ARA = UNITS.length ? unitatAra() : null;
+const TORNA = `<button class="arx-torna" type="button" onclick="surt()">${{LABELS_JS.arx_back}}</button>`;
+const MT = VIVA && window.Materia ? {{ codi: {json.dumps(s['code'])}, units: UNITS, ara: ARA, unitHref: n => '#u' + n, calHref: '#calendari', cap: TORNA}} : null;
 
 function renderExamCard(col, ejs) {{
   const ptos = ejs.reduce((s,e) => s + (e.puntuacion||0), 0);
@@ -1160,9 +1160,9 @@ function etiquetaTrim(t) {{ return `${{t}} ${{LABELS_JS.trimestre_tag}}`; }}
 
 function pintaIndex(triat) {{
   const nav = document.getElementById('arx-l');
-  if (!UNITS.length) return;
+  if (!UNITS.length && !MT) return;
   const ambTrim = UNITS.some(u => u.trimestre);
-  let html = '', grup = null;
+  let html = MT ? Materia.index(triat, MT) : '', grup = null;
   if (!ambTrim) html += `<div class="arx-g">${{LABELS_JS.arx_g_units}}</div>`;
   for (const u of UNITS) {{
     if (ambTrim && u.trimestre !== grup) {{ grup = u.trimestre; html += `<div class="arx-g">${{escHtml(etiquetaTrim(grup||''))}}</div>`; }}
@@ -1250,15 +1250,19 @@ function pintaGlobals() {{
 function triat() {{
   const h = decodeURIComponent(location.hash.slice(1));
   if (h === 'globals') return h;
+  if (MT && Materia.IDS.includes(h)) return h;
   if (/^u\\d+$/.test(h) && UNITS.some(u => 'u'+u.num === h)) return h;
+  if (MT) return 'inici';
   return ARA ? 'u' + ARA : 'globals';
 }}
 function pinta() {{
   if (!UNITS.length && !EST.examsOk) {{ /* curs sense temari: queda l'avís buit */ }}
   const id = triat();
   pintaIndex(id);
+  const panell = document.getElementById('arx-p');
+  if (MT && Materia.IDS.includes(id)) {{ panell.innerHTML = Materia.pinta(id, MT); Materia.lliga(panell, MT, pinta); return; }}
   const u = UNITS.find(x => 'u'+x.num === id);
-  document.getElementById('arx-p').innerHTML = u ? pintaUnitat(u) : pintaGlobals();
+  panell.innerHTML = u ? pintaUnitat(u) : pintaGlobals();
 }}
 function surt() {{
   document.getElementById('arx').classList.remove('dins');
@@ -1277,6 +1281,7 @@ document.getElementById('arx-l').addEventListener('click', ev => {{
 window.addEventListener('hashchange', pinta);
 if (location.hash) document.getElementById('arx').classList.add('dins');
 pinta();
+if (MT) Materia.carrega(pinta);
 
 fetch('/assets/data/apuntes-index.json', {{ cache: 'no-cache' }})
   .then(r => r.ok ? r.json() : Promise.reject(r.status))
@@ -1406,6 +1411,12 @@ def render_ib_hub(s, lang):
 
     info_grid = info_grid_html(s["info_grid"], lang)
     months_js = json.dumps(MONTHS[lang])
+    info_cta = (f'<a href="{info_url}" class="info-cta"><span class="info-cta-icon">📋</span>'
+                f'<div class="info-cta-body"><h3>{L["info_cta_h"]}</h3><p>{L["info_cta_p"]}</p></div>'
+                f'<span class="info-cta-arrow">→</span></a>')
+    # La promoció viva porta la informació dins de l'arxiu («Informació»); les examinades, a dalt.
+    info_block = (f'    <template id="materia-info"><div class="info-grid">{info_grid}</div>{info_cta}</template>\n' if not s.get("archived") else
+                  f'    <div class="info-grid">\n      {info_grid}\n    </div>\n\n    {info_cta}\n')
 
     # Promoción ya examinada: el mismo aviso que los cursos archivados de ESO y
     # bachillerato. La promoción no se borra —sus apuntes y exámenes siguen
@@ -1439,18 +1450,7 @@ def render_ib_hub(s, lang):
       <p style="font-size:0.98rem;color:var(--text-soft)">{subtitle}</p>
     </div>
 
-    <div class="info-grid">
-      {info_grid}
-    </div>
-
-    <a href="{info_url}" class="info-cta">
-      <span class="info-cta-icon">📋</span>
-      <div class="info-cta-body">
-        <h3>{L['info_cta_h']}</h3>
-        <p>{L['info_cta_p']}</p>
-      </div>
-      <span class="info-cta-arrow">→</span>
-    </a>
+{info_block}
 
     <!-- L'arxiu, com als altres hubs: a l'esquerra les unitats (HL o SL), els
          exàmens i el syllabus; a la dreta, el que s'ha triat. -->
@@ -1474,6 +1474,7 @@ def render_ib_hub(s, lang):
 
 {footer_html(L)}
 
+<script src="/assets/js/materia.js"></script>
 <script>
 const TEMAS = {temas_json};
 const UNIDADES_HL = {unidades_hl_json};
@@ -1559,7 +1560,7 @@ function pintaIndex(triat) {{
     b.classList.toggle('on', on); b.setAttribute('aria-selected', on);
   }});
   const us = llista();
-  let html = NIVELL === 'sl' ? `<p class="arx-niv-nota">${{escHtml(LABELS_JS.promo_sl_intro)}}</p>` : '';
+  let html = (MT ? Materia.index(triat, MT) : '') + (NIVELL === 'sl' ? `<p class="arx-niv-nota">${{escHtml(LABELS_JS.promo_sl_intro)}}</p>` : '');
   if (!us.length) html += `<p class="arx-buit" style="padding:0.75rem">${{LABELS_JS.unidad_empty}}</p>`;
   let grup = null;
   for (const u of us) {{
@@ -1580,6 +1581,12 @@ function pintaIndex(triat) {{
 
 // ─── Les fulles de la dreta ──────────────────────────────────────────────
 const torna = `<button class="arx-torna" type="button" onclick="surt()">${{LABELS_JS.arx_back}}</button>`;
+// La promoció viva, amb el resum, el calendari i la informació (assets/js/materia.js),
+// amb les unitats HL, que són les de les classes.
+const MT = UNIDAD_ACTUAL && window.Materia ? {{ codi: 'ib-ai', cap: torna, calHref: '#calendari',
+  units: UNIDADES_HL.map(u => ({{ num: numDe(u), title: u.title, desc: u.intro, id: u.id }})),
+  ara: numDe(UNIDADES_HL.find(u => u.id === UNIDAD_ACTUAL) || {{ orden: '' }}),
+  unitHref: n => '#' + ((UNIDADES_HL.find(u => numDe(u) === n) || {{}}).id || '') }} : null;
 function pintaUnitat(u) {{
   const trim = u.trimestre ? `<div class="unit-meta"><span>🎯 ${{escHtml(TRIMESTRES[u.trimestre] || u.trimestre)}}</span></div>` : '';
   const tags = (u.tags_iba || []).map(t => {{
@@ -1649,8 +1656,10 @@ function pintaSyllabus() {{
 function triat() {{
   const h = decodeURIComponent(location.hash.slice(1));
   if (h === 'examenes' || h === 'syllabus') return h;
+  if (MT && Materia.IDS.includes(h)) return h;
   if (UNIDADES_HL.some(u => u.id === h)) {{ NIVELL = 'hl'; return h; }}
   if (UNIDADES_SL.some(u => u.id === h)) {{ NIVELL = 'sl'; return h; }}
+  if (MT) return 'inici';
   const us = llista();
   const ara = us.find(u => u.id === UNIDAD_ACTUAL);
   return ara ? ara.id : (us[0] ? us[0].id : 'examenes');
@@ -1658,6 +1667,8 @@ function triat() {{
 function pinta() {{
   const id = triat();
   pintaIndex(id);
+  const panell = document.getElementById('arx-p');
+  if (MT && Materia.IDS.includes(id)) {{ panell.innerHTML = Materia.pinta(id, MT); Materia.lliga(panell, MT, pinta); return; }}
   const u = UNIDADES_HL.concat(UNIDADES_SL).find(x => x.id === id);
   document.getElementById('arx-p').innerHTML = u ? pintaUnitat(u) : (id === 'syllabus' ? pintaSyllabus() : pintaExamens());
 }}
@@ -1686,6 +1697,7 @@ function toggleTheme(){{var h=document.documentElement,n=h.getAttribute('data-th
 window.addEventListener('hashchange', pinta);
 if (location.hash) document.getElementById('arx').classList.add('dins');
 pinta();
+if (MT) Materia.carrega(pinta);
 
 Promise.all([
   fetch('/assets/data/ejercicios-index.json', {{ cache: 'no-cache' }}).then(r => r.ok ? r.json() : Promise.reject(r.status)),
@@ -1805,6 +1817,100 @@ def escriu_unitats_docencia():
             for u in sorted(IB_UNIDADES_HL, key=lambda x: x.get("orden", 999))
         ]
     dest = REPO / "assets" / "data" / "docencia-unitats.json"
+    dest.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"  ✓ {dest.relative_to(REPO)}")
+    escriu_sessions_docencia(out)
+
+
+# Els mesos abreujats dels noms de les pàgines d'IB («…-3-dic»), en castellà.
+_MES_ES = {"ene": 1, "feb": 2, "mar": 3, "abr": 4, "may": 5, "jun": 6, "jul": 7,
+           "ago": 8, "sep": 9, "oct": 10, "nov": 11, "dic": 12}
+
+
+def escriu_sessions_docencia(unitats):
+    """L'agenda de cada assignatura viva, per al resum de /docencia/ i per a
+    «Inici» i «Calendari» dels hubs (assets/data/docencia-agenda.json):
+    { <hub>: { sessions, deures, examens, entregues } }.
+
+    Tot surt del flux de GoodNotes, no d'Aunova (l'Àlex, 04/12/2026):
+      · sessions: data/manuscrits.json (una classe = un PDF de GoodNotes i, si
+        n'hi ha, la seva transcripció) i, a l'IB, els PDF de la carpeta de
+        manuscrits de la unitat i els apartats transcrits que porten el dia al nom;
+      · deures, exàmens i entregues: data/agenda.json, que omple la pasada de
+        després de cada classe amb el que l'Àlex hi apunta a GoodNotes.
+    """
+    out = {}
+    # La carpeta d'/aula/ de cada hub (eso-2 → 2eso).
+    per_aula = {s.get("materia_filter"): s["code"] for s in SUBJECTS
+                if s["type"] != "ib" and isinstance(s.get("materia_filter"), str)}
+    try:
+        man = json.loads((REPO / "data" / "manuscrits.json").read_text(encoding="utf-8"))
+    except Exception:
+        man = {}
+    for clau, info in man.items():
+        curs, unitat = clau.split("/", 1)
+        hub = per_aula.get(curs)
+        if not hub:
+            continue
+        num = next((u["num"] for u in unitats.get(hub, [])
+                    if (u.get("apunts") or "").rstrip("/").endswith("/" + unitat)), None)
+        for c in info.get("classes", []):
+            ses = {"data": c["data"], "titol": c.get("titol"), "unitat": num,
+                   "pdf": f"/aula/{curs}/manuscrits/{unitat}/{c['pdf']}"}
+            if c.get("transcripcio"):
+                ses["apunts"] = f"/aula/{curs}/apuntes/{unitat}/{c['transcripcio']}"
+            out.setdefault(hub, []).append(ses)
+    # L'IB: la unitat que té carpeta de manuscrits.
+    try:
+        ibu = json.loads((REPO / "assets/data/ib-unidades.json").read_text(encoding="utf-8"))
+        conceptes = json.loads((REPO / "assets/data/conceptos-apuntes.json").read_text(encoding="utf-8")).get("conceptos", [])
+    except Exception:
+        ibu, conceptes = {}, []
+    for u in ibu.get("unidades_hl", []):
+        carpeta = (u.get("manuscritos") or "").strip("/")
+        if not carpeta or not (REPO / carpeta).is_dir():
+            continue
+        num = str(u.get("orden", "")).zfill(2)
+        for pdf in sorted((REPO / carpeta).glob("20??-??-??-*.pdf")):
+            data = pdf.name[:10]
+            any_, mes, dia = (int(x) for x in data.split("-"))
+            ses = {"data": data, "titol": None, "unitat": num, "pdf": f"/{carpeta}/{pdf.name}"}
+            for c in conceptes:
+                m = re.search(r"-(\d{1,2})-([a-z]{3})$", c.get("slug", ""))
+                if m and int(m.group(1)) == dia and _MES_ES.get(m.group(2)) == mes and u["id"] in (c.get("unidades") or [u["id"]]):
+                    ses["titol"] = c.get("titulo")
+                    ses["apunts"] = f"/aula/ib-ai-hl/apuntes/{c['slug']}/"
+                    break
+            out.setdefault("ib-ai", []).append(ses)
+    # Deures, exàmens i entregues (data/agenda.json), amb el número de la unitat.
+    try:
+        agenda = json.loads((REPO / "data" / "agenda.json").read_text(encoding="utf-8"))
+    except Exception:
+        agenda = {}
+    per_aula["ib-ai-hl"] = "ib-ai"
+    res = {}
+    for hub, ses in out.items():
+        res.setdefault(hub, {})["sessions"] = sorted(ses, key=lambda x: x["data"])
+    for curs, ag in agenda.items():
+        hub = per_aula.get(curs)
+        if not hub or not isinstance(ag, dict):
+            continue
+        def num_de(carpeta):
+            if not carpeta:
+                return None
+            return next((u["num"] for u in unitats.get(hub, [])
+                         if (u.get("apunts") or "").rstrip("/").endswith("/" + carpeta)), None)
+        r = res.setdefault(hub, {})
+        for k, camp in (("deures", "per"), ("examens", "data"), ("entregues", "data")):
+            llista = []
+            for x in ag.get(k) or []:
+                y = dict(x)
+                if y.get("unitat"):
+                    y["unitat_num"] = num_de(y["unitat"])
+                llista.append(y)
+            r[k] = sorted(llista, key=lambda x: (x.get(camp) or x.get("posat") or ""))
+    out = res
+    dest = REPO / "assets" / "data" / "docencia-agenda.json"
     dest.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"  ✓ {dest.relative_to(REPO)}")
 
