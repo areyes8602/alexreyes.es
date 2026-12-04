@@ -750,11 +750,11 @@ def head_block(L, title, desc, code, extra_styles=""):
 <link rel="alternate" hreflang="en" href="{en_canon}">
 <link rel="alternate" hreflang="x-default" href="{es_canon}">
 <style>
-  .info-cta {{ display:flex; align-items:center; gap:1.2rem; padding:1.2rem 1.5rem; background:var(--bg-subtle); border:1px solid var(--border); border-radius:var(--radius); text-decoration:none; color:inherit; transition:border-color 0.15s, transform 0.15s; margin-bottom:2rem; }}
+  .info-cta {{ display:flex; align-items:center; gap:1rem; padding:0.75rem 1.3rem; background:var(--bg-subtle); border:1px solid var(--border); border-radius:var(--radius); text-decoration:none; color:inherit; transition:border-color 0.15s, transform 0.15s; margin-bottom:2rem; }}
   .info-cta:hover {{ border-color:var(--border-strong); transform:translateY(-1px); }}
-  .info-cta-icon {{ font-size:2rem; flex:0 0 auto; }}
+  .info-cta-icon {{ font-size:1.3rem; flex:0 0 auto; }}
   .info-cta-body {{ flex:1; min-width:0; }}
-  .info-cta-body h3 {{ margin:0 0 0.25rem; font-size:1.05rem; font-weight:600; color:var(--text); }}
+  .info-cta-body h3 {{ margin:0; font-size:0.98rem; font-weight:600; color:var(--text); }}
   .info-cta-body p {{ margin:0; font-size:0.88rem; color:var(--text-soft); }}
   .info-cta-arrow {{ font-size:1.2rem; color:var(--text-faint); flex:0 0 auto; }}
   .unit-meta {{ display:flex; gap:0.7rem; flex-wrap:wrap; font-size:0.75rem; color:var(--text-faint); margin-bottom:0.6rem; }}
@@ -1655,7 +1655,30 @@ def all_renderables():
     return out
 
 
+def escriu_unitats_docencia():
+    """Les unitats de cada assignatura viva, per a l'arxiu de /docencia/.
+
+    /docencia/ (HTML a mà, tres idiomes) les llegeix d'aquí per ensenyar, al full
+    de cada assignatura, la llista d'unitats sense haver d'obrir el hub. Els
+    apunts de cada unitat es compten al navegador amb apuntes-index.json, que
+    canvia més sovint que això.
+    """
+    out = {}
+    for s in SUBJECTS:
+        if s["type"] == "ib" or not s.get("units"):
+            continue
+        out[s["code"]] = [
+            {"num": u["num"], "title": u["title"], "apunts": u.get("apunts"),
+             "desc": u.get("desc_l", {}), "trimestre": u.get("trimestre")}
+            for u in s["units"]
+        ]
+    dest = REPO / "assets" / "data" / "docencia-unitats.json"
+    dest.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"  ✓ {dest.relative_to(REPO)}")
+
+
 def main():
+    escriu_unitats_docencia()
     for s in all_renderables():
         for lang in LANGS:
             if lang == "es":

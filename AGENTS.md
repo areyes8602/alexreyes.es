@@ -888,6 +888,14 @@ npx wrangler d1 execute tutoria --remote --command "SELECT
 - **Ancho**: la barra, el pie, `/docencia/` y los hubs usan `.container.ample`
   (hasta `--ample`, 1480px). Las páginas de lectura (apuntes, exámenes) se
   quedan en `.container` (1100px).
+- **`/docencia/`** también es un arxiu (HTML a mano en los 3 idiomas): a la
+  izquierda las asignaturas del curso, los bancos y el archivo; a la derecha la
+  elegida con sus unidades (de `assets/data/docencia-unitats.json`, que escribe
+  `build_active_subjects.py`) y el número de apuntes de cada una. Una asignatura
+  nueva es una entrada `.arx-i` más en el índice, no una tarjeta.
+- **Menos tarjetas** (Àlex, 04/12/2026: «en vez de tanta card»): los datos de la
+  asignatura (`.info-grid`) son una sola franja con separadores; no se añaden
+  rejillas de tarjetas nuevas donde una lista o un arxiu sirven.
 
 Si modificas estilos visuales, edita `/assets/css/aula.css` (no inline). Los
 colores de las cajas de los apuntes están en `/assets/css/apunts.css` (ver
