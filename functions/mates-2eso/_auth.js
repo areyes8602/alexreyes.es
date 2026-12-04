@@ -1,9 +1,9 @@
-// Sessió de /mates-2eso/ — la seva pròpia cookie, amb Path=/mates-2eso.
+// Generat per scripts/build_quaderns.py: no s'edita aquí.
+// La sessió de /mates-2eso/: la seva cookie, amb Path=/mates-2eso.
 //
 // Mateix usuari, mateixa contrasenya i mateix secret que la tutoria: és la
-// mateixa persona entrant a dues coses seves. El que no comparteixen és la
-// sessió, i és a posta: cada zona s'obre i es tanca per separat, i la cookie
-// d'una no viatja mai a l'altra ni a la part pública del lloc.
+// mateixa persona entrant a coses seves. El que no comparteixen és la sessió:
+// cada zona s'obre i es tanca per separat.
 import { fesSessio } from "../_sessio.js";
 
 export { makeToken, verifyToken, timingEqual, privateHeaders, json, unauthorized, MAX_AGE }

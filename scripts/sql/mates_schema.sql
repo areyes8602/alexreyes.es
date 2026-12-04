@@ -7,6 +7,10 @@
 -- coses es miren juntes: de cada alumne de 2n ESO E vull saber a quin grup de
 -- mates va, amb qui i a quina aula.
 --
+-- Dues columnes no són aquí: `mates_grups.materia` (de quina zona és el grup:
+-- 'mates-2eso', 'mates-4eso'…) i `mates_activitats.trimestre` (1, 2 o 3). Les
+-- afegeix functions/_quadern.js la primera vegada que es fa servir el quadern.
+--
 -- Aquestes dades NO viuen al repositori: es carreguen amb
 --   scripts/mates_import_nivells.py
 
