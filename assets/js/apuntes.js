@@ -183,7 +183,13 @@
     const def = KNOWN_VAL_LABELS[ns]?.[val];
     if (def) return def[LANG] || val;
     // Una unitat: el seu número i títol, de docencia-unitats.json («03 · Polinomis»).
-    if (ns === 'unidad' && UNITATS[val]) return UNITATS[val];
+    if (ns === 'unidad') {
+      // Amb una sola matèria triada, el número de la unitat en aquella matèria.
+      const fm = (state.filters.materia || []);
+      const pm = fm.length === 1 && UNITATS_MAT[fm[0]];
+      if (pm && pm[val]) return pm[val];
+      if (UNITATS[val]) return UNITATS[val];
+    }
     // Para tipos que no están aquí (unidad, conceptos curriculares), devolvemos
     // el slug crudo. Los slugs son legibles ('u-probabilitat', 'NM-3-6').
     return val;
@@ -202,6 +208,9 @@
 
   let allApuntes = [];
   const UNITATS = {};
+  const UNITATS_MAT = {};
+  // Les claus de docencia-unitats.json que no es diuen com la matèria del cercador.
+  const MAT_DE = { '2eso': 'eso-2', 'ib-ai': 'ib-ai-hl' };
   let state = { search: '', filters: {}, sort: 'materia' };
   let availableNamespaces = []; // detected on load
 
@@ -241,16 +250,22 @@
     try {
       const r2 = await fetch('/assets/data/docencia-unitats.json');
       const du = r2.ok ? await r2.json() : {};
-      for (const us of Object.values(du)) for (const u of us) {
-        const m = String(u.apunts || '').match(/\/apuntes\/([^/]+)\/?$/);
+      for (const [mk, us] of Object.entries(du)) for (const u of us) {
+        // IB: la unitat és a la ruta del hub (2025-2027/#u08-…).
+        const m = String(u.apunts || '').match(/\/apuntes\/([^/]+)\/?$/) || String(u.ruta || '').match(/#(u\d+[^/]*)$/);
         const tt = typeof u.title === 'object' ? (u.title[LANG] || u.title.es) : u.title;
         if (!m) continue;
         // La mateixa carpeta pot ser de dues matèries (2627-u-polinomis és a 3r, 4t i
         // 1r BTL) amb números diferents: llavors només el títol, que no enganya.
         const nom = `${u.num} · ${tt}`;
         UNITATS[m[1]] = (UNITATS[m[1]] && UNITATS[m[1]] !== nom) ? tt : nom;
+        (UNITATS_MAT[MAT_DE[mk] || mk] ||= {})[m[1]] = nom;
       }
     } catch (e) {}
+    // Les carpetes de cursos anteriors («Probabilitat · curs anterior»).
+    for (const [k, v] of Object.entries(idx.unidades_nom || {})) {
+      if (!UNITATS[k]) UNITATS[k] = v[LANG] || v.es || k;
+    }
 
     // Detectamos los namespaces presentes
     const seen = new Set();
