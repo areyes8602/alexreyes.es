@@ -777,6 +777,33 @@ Cosas que no son negociables:
   tecleado**. Si no, escribías una columna de notas, añadías la siguiente
   actividad y las perdías todas.
 
+### El cuaderno de evaluación de cada asignatura
+
+Todas las asignaturas del curso tienen su zona privada con el mismo cuaderno:
+`/mates-2eso/`, `/mates-3eso/`, `/mates-4eso/`, `/mates-1btl/` y `/mates-ib/`.
+Sirve para evaluar (la tutoría es otra cosa): los alumnos del grupo, que se
+añaden y se quitan desde la página; una pestaña por trimestre, con sus
+actividades y sus porcentajes, que suman 100 dentro de cada trimestre; y la
+evaluación final, con la nota de los tres trimestres y la media de los tres.
+
+```
+scripts/build_quaderns.py          la lista de zonas → páginas y functions de cada una
+scripts/quadern_plantilla.html     la página, una sola para todas
+functions/_quadern.js              la API del cuaderno (fesQuadern)
+functions/_entrada.js              login y logout de las zonas (fesLogin, fesLogout)
+```
+
+- Las páginas y los `functions/<zona>/` que salen de `build_quaderns.py` no se
+  editan a mano: se cambia la plantilla o `_quadern.js` y se vuelve a pasar.
+- Todas usan las tablas `mates_*`. Cada grupo dice de qué zona es
+  (`mates_grups.materia`) y cada zona solo lee y escribe sus grupos. Una zona
+  sin grupos crea el suyo vacío la primera vez que se abre.
+- Las columnas `materia` y `trimestre` las añade `_quadern.js` solo, la
+  primera vez: no hay que pasar nada por wrangler.
+- Un alumno solo puede estar en un grupo por curso (la clave es el slug de
+  «Cognoms Nom», el de la tutoría). Quitarlo del grupo borra sus notas de ese
+  grupo.
+
 ### Zonas privadas: una por asignatura, un solo usuario
 
 Cada zona privada es una carpeta de primer nivel con su gate y su cookie.

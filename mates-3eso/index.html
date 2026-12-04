@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Matemàtiques · 3r d'ESO · Privat</title>
+<!-- Generat per scripts/build_quaderns.py a partir de scripts/quadern_plantilla.html:
+     no s'edita aquí, que la pròxima passada ho trepitja. -->
+<script>(function(){var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);else document.documentElement.setAttribute('data-theme','light');})();</script>
+<link rel="stylesheet" href="/style.css?v=202612042129">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+  /* Capçalera de la zona: és la seva, no penja de la web pública. */
+  .barra-zona { display:flex; justify-content:space-between; align-items:center; gap:1rem;
+    flex-wrap:wrap; padding-bottom:.8rem; border-bottom:1px solid var(--border);
+    font-size:.88rem; }
+  .barra-zona .on { font-weight:600; }
+  .barra-zona .enllacos { display:flex; gap:1.1rem; flex-wrap:wrap; }
+  .top { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem;
+    flex-wrap:wrap; margin-bottom:1rem; }
+  .btn { padding:.55rem 1.1rem; border:0; border-radius:var(--radius-sm); cursor:pointer;
+    background:#0f766e; color:#fff; font:inherit; font-size:.9rem; font-weight:600; }
+  .btn:hover { background:#0b5d56; } .btn[disabled] { opacity:.5; cursor:default; }
+  .btn-suau { background:var(--bg-subtle); color:var(--text); border:1px solid var(--border); }
+  .btn-suau:hover { background:var(--bg-subtle); border-color:var(--text-faint); }
+  .estat { font-size:.85rem; color:var(--text-faint); }
+  .estat.ok { color:#059669; } .estat.err { color:#dc2626; }
+  .buit { padding:2rem; text-align:center; color:var(--text-faint);
+    border:1px dashed var(--border); border-radius:var(--radius); }
+  select, input[type=text], input[type=date], input[type=number] {
+    padding:.45rem .6rem; border:1px solid var(--border); border-radius:var(--radius-sm);
+    background:var(--bg); color:var(--text); font:inherit; font-size:.9rem; }
+
+  /* ── Pestanyes: els tres trimestres i la final ── */
+  .pestanyes { display:flex; gap:.3rem; flex-wrap:wrap; border-bottom:1px solid var(--border);
+    margin-bottom:1rem; }
+  .pestanyes button { border:0; background:none; cursor:pointer; font:inherit;
+    font-size:.92rem; color:var(--text-soft); padding:.55rem .9rem;
+    border-bottom:2px solid transparent; margin-bottom:-1px; }
+  .pestanyes button:hover { color:var(--text); }
+  .pestanyes button[aria-selected="true"] { color:#0f766e; font-weight:600;
+    border-bottom-color:#0f766e; }
+  .pestanyes button small { color:var(--text-faint); font-weight:400; margin-left:.25rem; }
+
+  /* ── Les aules dels grups de nivell ── */
+  .plega { border:1px solid var(--border); border-radius:var(--radius);
+    background:var(--bg-subtle); padding:1rem 1.1rem; margin-bottom:1.2rem; }
+  .plega > summary { cursor:pointer; font-size:.95rem; font-weight:600; }
+  .aules .fila { display:grid; grid-template-columns:5.5rem 1fr 9rem; gap:.6rem;
+    align-items:center; margin-top:.6rem; font-size:.9rem; }
+  .aules .fila b { font-weight:600; }
+  .aules .fila span { color:var(--text-soft); }
+  .aules .fila input { width:100%; }
+  .aules .meu { color:#0f766e; }
+
+  /* ── Els alumnes del grup ── */
+  .llista-al { list-style:none; margin:.7rem 0 0; padding:0; columns:2 16rem; column-gap:1.5rem; }
+  .llista-al li { display:flex; justify-content:space-between; align-items:center; gap:.5rem;
+    padding:.25rem 0; font-size:.9rem; break-inside:avoid; border-bottom:1px solid var(--border); }
+  .llista-al button { border:0; background:none; cursor:pointer; color:var(--text-faint);
+    font-size:1rem; line-height:1; padding:.1rem .35rem; border-radius:4px; }
+  .llista-al button:hover { color:#dc2626; background:rgba(220,38,38,.1); }
+  .nou-al { display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; margin-top:.9rem; }
+  .nou-al input[name=cognoms] { flex:2 1 12rem; }
+  .nou-al input[name=nom] { flex:1 1 8rem; }
+  .nou-al input[name=origen] { flex:0 1 7rem; }
+  .ajuda { margin:.5rem 0 0; font-size:.85rem; color:var(--text-faint); }
+
+  /* ── El quadern ── */
+  .quadern { overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); }
+  table.notes { border-collapse:separate; border-spacing:0; font-size:.9rem;
+    background:var(--bg); }
+  table.notes th, table.notes td { padding:.45rem .6rem; border-bottom:1px solid var(--border);
+    white-space:nowrap; }
+  table.notes thead th { background:var(--bg-subtle); font-size:.68rem; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--text-faint); font-weight:600; text-align:left;
+    vertical-align:bottom; border-bottom:1px solid var(--border); }
+  /* El nom es queda a la vista mentre es desplaça de costat: amb deu columnes
+     de notes, si no, no saps de qui estàs posant el 4. */
+  table.notes .qui { position:sticky; left:0; z-index:2; background:var(--bg);
+    border-right:1px solid var(--border); min-width:13rem; }
+  table.notes thead .qui { background:var(--bg-subtle); z-index:3; }
+  table.notes tbody tr:nth-child(even) .qui,
+  table.notes tbody tr:nth-child(even) td { background:var(--bg-subtle); }
+  table.notes tbody tr:hover .qui, table.notes tbody tr:hover td { background:rgba(15,118,110,.06); }
+  .origen { font-size:.72rem; color:var(--text-faint); font-family:var(--mono); }
+  .cap-act { display:flex; flex-direction:column; gap:.25rem; min-width:6.5rem; }
+  .cap-act .dalt { display:flex; align-items:center; gap:.2rem; }
+  .cap-act input.nom-act { width:7.5rem; font-size:.82rem; font-weight:600;
+    text-transform:none; letter-spacing:0; color:var(--text); }
+  /* El pes porta la seva etiqueta: un "1" solt es llegeix com un percentatge
+     o com un número d'ordre, i no és cap de les dues coses. */
+  .cap-act .pes-camp { display:flex; align-items:center; gap:.3rem;
+    font-size:.66rem; letter-spacing:.04em; color:var(--text-faint); }
+  .cap-act input.pes { width:3.2rem; font-size:.75rem; padding:.2rem .3rem;
+    letter-spacing:0; }
+  .cap-act select.trim { font-size:.72rem; padding:.15rem .25rem; letter-spacing:0;
+    text-transform:none; margin-left:auto; }
+  /* La creu d'esborrar va amunt, amb el nom: si va al costat del pes sembla
+     un signe de multiplicar. */
+  .cap-act .treu { flex:none; border:0; background:none; cursor:pointer;
+    color:var(--text-faint); font-size:1rem; line-height:1; padding:.1rem .3rem;
+    border-radius:4px; }
+  .cap-act .treu:hover { color:#dc2626; background:rgba(220,38,38,.1); }
+  input.nota { width:3.4rem; text-align:center; font-variant-numeric:tabular-nums;
+    padding:.3rem .2rem; font-size:.9rem; }
+  input.nota.dolenta { border-color:#dc2626; }
+  td.mitjana, td.trim { text-align:right; font-variant-numeric:tabular-nums;
+    font-family:var(--mono); }
+  td.mitjana { font-weight:600; border-left:1px solid var(--border); }
+  td.mitjana small, td.trim small { font-weight:400; color:var(--text-faint); }
+  table.notes th.num { text-align:right; }
+  td.final { font-weight:700; }
+  td.suspes { color:#dc2626; }
+  .suma { font-size:.85rem; color:var(--text-faint); margin:.7rem 0 0; }
+  .suma.ok { color:#059669; } .suma.err { color:#dc2626; }
+  .peu { position:sticky; bottom:0; background:var(--bg); border-top:1px solid var(--border);
+    padding:.9rem 0; display:flex; gap:.8rem; align-items:center; flex-wrap:wrap; margin-top:1rem; }
+
+  @media print {
+    nav, .breadcrumb, .peu, .plega, .pestanyes, .no-print { display:none !important; }
+    .quadern { overflow:visible; border:0; }
+    .cap-act .treu, .cap-act .pes-camp { display:none; }
+    .nomes-paper { display:block !important; margin:0 0 .8rem; font-size:1.1rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="container" style="padding-top:2.5rem;padding-bottom:3rem;max-width:1100px">
+    <div class="barra-zona no-print">
+      <span class="on">Matemàtiques · 3r d'ESO</span>
+      <span class="enllacos"><a href="/docencia/eso-3/">Pàgina de la matèria</a>
+        <a href="/mates-3eso/api/logout">Tancar sessió</a></span>
+    </div>
+    <div id="cos" style="margin-top:1.5rem">
+      <p style="color:var(--text-faint)">Carregant&hellip;</p>
+    </div>
+  </div>
+</main>
+
+<script>
+// Què és aquesta zona: ho posa scripts/build_quaderns.py.
+const ZONA = {"base": "/mates-3eso", "titol": "Matemàtiques · 3r d'ESO", "meu": null, "aules": false, "origen": false};
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
+  ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const cos = document.getElementById("cos");
+const API = ZONA.base + "/api/quadern";
+const TRIMS = [1, 2, 3];
+const NOM_TRIM = { 1: "1r trimestre", 2: "2n trimestre", 3: "3r trimestre" };
+const CURT_TRIM = { 1: "1r", 2: "2n", 3: "3r" };
+
+let NIVELL = ZONA.meu || null, GRUPS = [], DADES = null;
+// La pestanya oberta: 1, 2, 3 o "final".
+let VISTA = null;
+// L'estat de la pàgina. VALORS i CAPS són el que hi ha teclejat; ORIGINAL,
+// el que hi ha a la base. Canviar de pestanya repinta des d'aquí, o sigui
+// que no es perd res del que no s'ha desat.
+let VALORS = new Map(), ORIGINAL = new Map(), CAPS = new Map();
+
+const api = async (url, opcions) => {
+  const r = await fetch(url, { cache: "no-store", ...opcions });
+  if (!r.ok) {
+    let detall = "";
+    try { detall = (await r.json()).detall || ""; } catch (e) {}
+    throw Object.assign(new Error(detall || "Error " + r.status), { status: r.status });
+  }
+  return r.json();
+};
+const post = (cos) => api(API, {
+  method: "POST", headers: { "content-type": "application/json" },
+  body: JSON.stringify(cos) });
+
+const clau = (act, al) => act + "|" + al;
+// Accepta el 7,5 escrit amb coma, que és com s'escriu aquí.
+const aNumero = v => {
+  const n = parseFloat(String(v).replace(",", "."));
+  return Number.isFinite(n) ? n : null;
+};
+const coma = (x, d = 2) => x.toFixed(d).replace(".", ",");
+const LS = "quadern:" + ZONA.base;
+
+function estat(text, mena) {
+  const e = document.getElementById("estat");
+  if (e) { e.className = "estat" + (mena ? " " + mena : ""); e.textContent = text; }
+}
+function marcaCanvi() { estat("Sense desar"); }
+
+// Avisar abans de marxar amb notes sense desar: perdre una columna sencera
+// de notes acabades de teclejar seria molt pitjor que un diàleg de més.
+addEventListener("beforeunload", e => {
+  if (DADES && (canvis().length || capsCanviades().length)) { e.preventDefault(); e.returnValue = ""; }
+});
+
+function canvis() {
+  const fora = [];
+  for (const [k, v] of VALORS) {
+    if ((ORIGINAL.get(k) ?? "") !== v.trim()) {
+      const [activitat, alumne] = k.split("|");
+      fora.push({ activitat, alumne, nota: v.trim() });
+    }
+  }
+  return fora;
+}
+function capsCanviades() {
+  const fora = [];
+  for (const a of DADES.activitats) {
+    const c = CAPS.get(a.id);
+    if (c.nom.trim() !== a.nom || String(a.pes ?? 0) !== String(c.pes) ||
+        Number(a.trimestre || 1) !== c.trimestre)
+      fora.push({ accio: "activitat", id: a.id, nom: c.nom.trim(), pes: c.pes,
+                  data: a.data, trimestre: c.trimestre });
+  }
+  return fora;
+}
+
+// ── Notes ───────────────────────────────────────────────────────
+// Cada columna val un percentatge de la nota del SEU trimestre. La nota que
+// es mostra és la de les columnes ja posades, repartida entre el percentatge
+// que cobreixen: a mig trimestre, un 7 sobre el 40 % fet és un 7, no un 2,8.
+//
+// Només compten les notes que són números: un "NP" o un "A" es respecten a la
+// casella però no es poden promitjar.
+const actsDe = t => DADES.activitats.filter(a => CAPS.get(a.id).trimestre === t);
+const percent = a => {
+  const p = Number(CAPS.get(a.id).pes);
+  return Number.isFinite(p) && p > 0 ? p : 0;
+};
+function notaTrim(alumne, t) {
+  let suma = 0, cobert = 0;
+  for (const a of actsDe(t)) {
+    const v = aNumero(VALORS.get(clau(a.id, alumne)) ?? "");
+    const p = percent(a);
+    if (v === null || !p) continue;
+    suma += v * p; cobert += p;
+  }
+  return cobert ? { valor: suma / cobert, cobert } : null;
+}
+// La nota del curs és la mitjana dels trimestres que ja tenen nota, tots
+// tres amb el mateix pes. Mentre no n'hi ha tres, es diu de quants surt.
+function notaFinal(alumne) {
+  const ts = TRIMS.map(t => notaTrim(alumne, t)).filter(Boolean);
+  if (!ts.length) return null;
+  return { valor: ts.reduce((s, x) => s + x.valor, 0) / ts.length, n: ts.length };
+}
+const celaNota = (m, extra) => m
+  ? `${coma(m.valor)}${extra ? ` <small>${extra(m)}</small>` : ""}`
+  : "<small>—</small>";
+
+function repintaMitjanes() {
+  if (VISTA === "final") return;
+  for (const al of DADES.alumnes) {
+    const td = document.querySelector(`td.mitjana[data-alumne="${al.id}"]`);
+    if (td) td.innerHTML = celaNota(notaTrim(al.id, VISTA), m => `del ${m.cobert} %`);
+  }
+  // Els percentatges del trimestre han de sumar 100. Dir-ho aquí estalvia
+  // trobar-ho a la junta d'avaluació.
+  const av = document.getElementById("suma-pes");
+  if (av) {
+    const acts = actsDe(VISTA);
+    const t = acts.reduce((s, a) => s + percent(a), 0);
+    const rodo = Math.round(t * 100) / 100;
+    av.className = "suma" + (rodo === 100 ? " ok" : rodo > 100 ? " err" : "");
+    av.textContent = acts.length
+      ? (rodo === 100 ? `Els percentatges del ${NOM_TRIM[VISTA]} sumen 100 %.`
+         : `Els percentatges del ${NOM_TRIM[VISTA]} sumen ${rodo} %` +
+           (rodo > 100 ? ", que és més de 100." : `; en falta ${Math.round((100 - rodo) * 100) / 100} %.`))
+      : "";
+  }
+}
+
+// ── Pintar ──────────────────────────────────────────────────────
+function pinta() {
+  const g = DADES.grup;
+  const nAl = DADES.alumnes.length;
+  cos.innerHTML = `
+    <div class="top">
+      <div>
+        <h1 style="margin:0 0 .2rem;font-size:1.5rem">${esc(ZONA.titol)}</h1>
+        <p style="margin:0;color:var(--text-soft);font-size:.93rem">
+          Grup <b>${esc(g.nivell)}</b>${g.professor ? " · " + esc(g.professor) : ""}
+          ${g.aula ? "· aula " + esc(g.aula) : ""} · ${nAl} ${nAl === 1 ? "alumne" : "alumnes"}</p>
+      </div>
+      ${GRUPS.length > 1 ? `<div class="no-print">
+        <select id="tria">${GRUPS.map(x => `<option value="${esc(x.nivell)}"${
+          x.nivell === NIVELL ? " selected" : ""}>${esc(x.nivell)}${
+          x.nivell === ZONA.meu ? " (el meu)" : ""}</option>`).join("")}</select>
+      </div>` : ""}
+    </div>
+
+    ${ZONA.aules ? aules() : ""}
+
+    <div class="pestanyes no-print" role="tablist">
+      ${TRIMS.map(t => `<button role="tab" data-vista="${t}" aria-selected="${VISTA === t}">${
+        NOM_TRIM[t]}<small>${actsDe(t).length || ""}</small></button>`).join("")}
+      <button role="tab" data-vista="final" aria-selected="${VISTA === "final"}">Avaluació final</button>
+    </div>
+    <h2 style="display:none" class="nomes-paper">${VISTA === "final" ? "Avaluació final" : NOM_TRIM[VISTA]}</h2>
+
+    ${!nAl ? '<p class="buit">Aquest grup encara no té cap alumne. Afegeix-los aquí sota.</p>'
+      : VISTA === "final" ? final() : quadern()}
+
+    <p class="suma" id="suma-pes"></p>
+
+    <div class="peu">
+      <button class="btn" id="desa">Desar</button>
+      ${VISTA !== "final" ? `<button class="btn btn-suau" id="nova">+ Activitat al ${CURT_TRIM[VISTA]} trimestre</button>` : ""}
+      <button class="btn btn-suau" id="imprimir">Imprimir</button>
+      <span class="estat" id="estat"></span>
+    </div>
+
+    ${alumnes()}`;
+
+  lliga();
+  repintaMitjanes();
+}
+
+function aules() {
+  return `<details class="plega aules no-print"${GRUPS.some(x => !x.aula) ? " open" : ""}>
+    <summary>Aules dels grups</summary>
+    <p class="ajuda">No venen del centre. El que posis aquí surt també a la fitxa
+      dels teus alumnes de tutoria, cadascun amb la del seu grup.</p>
+    ${GRUPS.map(x => `
+      <div class="fila">
+        <b class="${x.nivell === ZONA.meu ? "meu" : ""}">${esc(x.nivell)}</b>
+        <span>${esc(x.professor || "—")}</span>
+        <input type="text" data-aula="${esc(x.nivell)}" value="${esc(x.aula || "")}"
+               placeholder="Aula" maxlength="60">
+      </div>`).join("")}
+  </details>`;
+}
+
+function alumnes() {
+  const al = DADES.alumnes;
+  return `<details class="plega no-print" id="gestio-al"${al.length ? "" : " open"} style="margin-top:1.5rem">
+    <summary>Alumnes del grup (${al.length})</summary>
+    ${al.length ? `<ul class="llista-al">${al.map(a => `<li>
+      <span>${esc(a.cognoms)}, ${esc(a.nom)} <span class="origen">${esc(a.grup_origen || "")}</span></span>
+      <button data-treu-al="${esc(a.id)}" title="Treure del grup">×</button></li>`).join("")}</ul>` : ""}
+    <form class="nou-al" id="nou-al" autocomplete="off">
+      <input type="text" name="cognoms" placeholder="Cognoms" maxlength="80" required>
+      <input type="text" name="nom" placeholder="Nom" maxlength="60" required>
+      ${ZONA.origen ? '<input type="text" name="origen" placeholder="Classe (2ESO-E)" maxlength="20">' : ""}
+      <button class="btn btn-suau" type="submit">+ Afegir alumne</button>
+    </form>
+    <p class="ajuda">Treure un alumne del grup esborra també les seves notes d'aquest grup.</p>
+  </details>`;
+}
+
+function quadern() {
+  const acts = actsDe(VISTA);
+  if (!acts.length) {
+    return `<p class="buit">Encara no hi ha cap activitat al ${NOM_TRIM[VISTA]}.
+      Afegeix-ne una aquí sota.</p>`;
+  }
+  return `<div class="quadern"><table class="notes">
+    <thead><tr>
+      <th class="qui">Alumne</th>
+      ${acts.map(a => { const c = CAPS.get(a.id); return `<th data-act-id="${esc(a.id)}"><div class="cap-act">
+        <div class="dalt">
+          <input class="nom-act" type="text" value="${esc(c.nom)}" maxlength="80">
+          <button class="treu no-print" data-id="${esc(a.id)}"
+                  title="Esborrar aquesta columna i les seves notes">×</button>
+        </div>
+        <div class="pes-camp">
+          <label title="Quin percentatge de la nota del trimestre val aquesta columna. Entre totes haurien de sumar 100.">%
+            <input class="pes" type="number" min="0" max="100" step="5" value="${esc(c.pes)}"></label>
+          <select class="trim no-print" title="De quin trimestre és">${TRIMS.map(t =>
+            `<option value="${t}"${t === c.trimestre ? " selected" : ""}>${CURT_TRIM[t]} trim.</option>`).join("")}</select>
+        </div></div></th>`; }).join("")}
+      <th class="num">Nota ${CURT_TRIM[VISTA]} trim.</th>
+    </tr></thead>
+    <tbody>${DADES.alumnes.map(al => `<tr>
+      <td class="qui">${esc(al.cognoms)}, ${esc(al.nom)}
+        <span class="origen">${esc(al.grup_origen || "")}</span></td>
+      ${acts.map(a => `<td><input class="nota" type="text" inputmode="decimal" maxlength="12"
+        data-act="${esc(a.id)}" data-alumne="${esc(al.id)}"
+        value="${esc(VALORS.get(clau(a.id, al.id)) || "")}"></td>`).join("")}
+      <td class="mitjana" data-alumne="${esc(al.id)}"><small>—</small></td>
+    </tr>`).join("")}</tbody>
+  </table></div>`;
+}
+
+// L'avaluació final: la nota de cada trimestre i la del curs. No s'hi
+// escriu res: surt de les tres pestanyes.
+function final() {
+  const suspes = m => m && m.valor < 5 ? " suspes" : "";
+  return `<div class="quadern"><table class="notes">
+    <thead><tr>
+      <th class="qui">Alumne</th>
+      ${TRIMS.map(t => `<th class="num">${NOM_TRIM[t]}</th>`).join("")}
+      <th class="num">Nota final</th>
+    </tr></thead>
+    <tbody>${DADES.alumnes.map(al => {
+      const ts = TRIMS.map(t => notaTrim(al.id, t));
+      const f = notaFinal(al.id);
+      return `<tr>
+        <td class="qui">${esc(al.cognoms)}, ${esc(al.nom)}
+          <span class="origen">${esc(al.grup_origen || "")}</span></td>
+        ${ts.map(m => `<td class="trim${suspes(m)}">${celaNota(m,
+          m => m.cobert < 100 ? `del ${m.cobert} %` : "")}</td>`).join("")}
+        <td class="mitjana final${suspes(f)}">${celaNota(f,
+          m => m.n < 3 ? `${m.n} de 3 trim.` : "")}</td>
+      </tr>`; }).join("")}</tbody>
+  </table></div>
+  <p class="ajuda">La nota final és la mitjana dels tres trimestres, tots amb el
+    mateix pes. Mentre no hi ha nota dels tres, surt la dels que n'hi ha i es diu
+    de quants és. Les notes per sota de 5, en vermell.</p>`;
+}
+
+function lliga() {
+  const tria = document.getElementById("tria");
+  if (tria) tria.onchange = async e => {
+    if (canvis().length || capsCanviades().length) {
+      if (!confirm("Hi ha notes sense desar. Vols canviar de grup igualment?")) {
+        e.target.value = NIVELL; return;
+      }
+    }
+    NIVELL = e.target.value;
+    try { localStorage.setItem(LS + ":nivell", NIVELL); } catch (err) {}
+    await carrega();
+  };
+  document.querySelectorAll(".pestanyes [data-vista]").forEach(b => {
+    b.onclick = () => {
+      const v = b.dataset.vista;
+      VISTA = v === "final" ? "final" : Number(v);
+      try { localStorage.setItem(LS + ":vista", String(VISTA)); } catch (err) {}
+      const est = document.getElementById("estat").textContent;
+      pinta();
+      estat(est);
+    };
+  });
+  document.getElementById("desa").onclick = desa;
+  const nova = document.getElementById("nova");
+  if (nova) nova.onclick = novaActivitat;
+  document.getElementById("imprimir").onclick = () => window.print();
+  document.querySelectorAll("input.nota").forEach(i => {
+    i.oninput = () => {
+      VALORS.set(clau(i.dataset.act, i.dataset.alumne), i.value);
+      i.classList.toggle("dolenta", i.value.trim() !== "" && aNumero(i.value) === null
+        && i.value.trim().length > 4);
+      repintaMitjanes(); marcaCanvi();
+    };
+  });
+  document.querySelectorAll("[data-act-id]").forEach(cap => {
+    const c = CAPS.get(cap.dataset.actId);
+    cap.querySelector(".nom-act").oninput = e => { c.nom = e.target.value; marcaCanvi(); };
+    cap.querySelector(".pes").oninput = e => { c.pes = e.target.value; repintaMitjanes(); marcaCanvi(); };
+    // Canviar de trimestre mou la columna a l'altra pestanya.
+    cap.querySelector(".trim").onchange = e => {
+      c.trimestre = Number(e.target.value);
+      pinta(); marcaCanvi();
+    };
+  });
+  document.querySelectorAll("[data-aula]").forEach(i => { i.oninput = marcaCanvi; });
+  document.querySelectorAll(".treu").forEach(b => { b.onclick = () => esborraActivitat(b.dataset.id); });
+  document.querySelectorAll("[data-treu-al]").forEach(b => { b.onclick = () => treuAlumne(b.dataset.treuAl); });
+  document.getElementById("nou-al").onsubmit = afegeixAlumne;
+}
+
+// ── Accions ─────────────────────────────────────────────────────
+// Tot el que hi ha teclejat cap a la base. Sense recarregar: qui crida
+// decideix si després cal tornar a demanar les dades.
+async function desaCanvis() {
+  for (const cap of capsCanviades()) await post(cap);
+  for (const i of document.querySelectorAll("[data-aula]")) {
+    const g = GRUPS.find(x => x.nivell === i.dataset.aula);
+    if (g && (g.aula || "") !== i.value.trim())
+      await post({ accio: "aula", nivell: g.nivell, aula: i.value.trim() });
+  }
+  const notes = canvis();
+  if (notes.length) await post({ accio: "notes", notes });
+  return notes.length;
+}
+
+// Tot el que torna a demanar les dades repinta la taula, o sigui que primer
+// es desa el que hi hagi escrit: si no, teclejaves una columna de notes,
+// afegies la següent activitat i les perdies totes.
+async function ambDesat(fes, missatge) {
+  estat("Desant…");
+  try {
+    await desaCanvis();
+    await fes();
+    await carrega();
+    estat(missatge, "ok");
+  } catch (e) { estat(e.message, "err"); }
+}
+
+async function novaActivitat() {
+  const nom = prompt(`Nom de l'activitat del ${NOM_TRIM[VISTA]} (p. ex. «Prova U1»):`);
+  if (!nom || !nom.trim()) return;
+  await ambDesat(() => post({ accio: "activitat", nivell: NIVELL, nom: nom.trim(),
+                              pes: 0, trimestre: VISTA }), "Activitat afegida");
+}
+
+async function esborraActivitat(id) {
+  const a = DADES.activitats.find(x => x.id === id);
+  if (!a) return;
+  if (!confirm(`Esborrar «${a.nom}» i totes les seves notes? No es pot desfer.`)) return;
+  await ambDesat(() => post({ accio: "esborra-activitat", id }), "Activitat esborrada");
+}
+
+async function afegeixAlumne(e) {
+  e.preventDefault();
+  const f = e.target;
+  const cognoms = f.cognoms.value.trim(), nom = f.nom.value.trim();
+  if (!cognoms || !nom) return;
+  await ambDesat(() => post({ accio: "alumne", nivell: NIVELL, cognoms, nom,
+                              grup_origen: f.origen ? f.origen.value.trim() : "" }),
+                 `${cognoms}, ${nom} afegit al grup`);
+  // Es torna a obrir la llista, que és on es continua afegint.
+  const g = document.getElementById("gestio-al");
+  if (g) { g.open = true; const c = g.querySelector("[name=cognoms]"); if (c) c.focus(); }
+}
+
+async function treuAlumne(id) {
+  const a = DADES.alumnes.find(x => x.id === id);
+  if (!a) return;
+  if (!confirm(`Treure ${a.cognoms}, ${a.nom} del grup i esborrar les seves notes? No es pot desfer.`)) return;
+  await ambDesat(() => post({ accio: "esborra-alumne", nivell: NIVELL, id }),
+                 `${a.cognoms}, ${a.nom} tret del grup`);
+  const g = document.getElementById("gestio-al");
+  if (g) g.open = true;
+}
+
+async function desa() {
+  const b = document.getElementById("desa");
+  b.disabled = true; estat("Desant…");
+  try {
+    const n = await desaCanvis();
+    await carrega();
+    estat(`Desat${n ? " · " + n + " notes" : ""}`, "ok");
+  } catch (e) { estat(e.message, "err"); }
+  finally { const b2 = document.getElementById("desa"); if (b2) b2.disabled = false; }
+}
+
+// ── Càrrega ─────────────────────────────────────────────────────
+async function carrega() {
+  const { grups } = await api(API + "?grups=1");
+  GRUPS = grups;
+  if (!GRUPS.length) {
+    cos.innerHTML = `<p class="buit">Encara no hi ha cap grup en aquesta matèria.</p>`;
+    return;
+  }
+  if (!GRUPS.some(g => g.nivell === NIVELL)) NIVELL = GRUPS[0].nivell;
+  const d = await api(API + "?nivell=" + encodeURIComponent(NIVELL));
+  DADES = d;
+  ORIGINAL = new Map(d.notes.map(n => [clau(n.activitat, n.alumne), n.nota]));
+  VALORS = new Map(ORIGINAL);
+  CAPS = new Map(d.activitats.map(a => [a.id,
+    { nom: a.nom, pes: String(a.pes ?? 0), trimestre: Number(a.trimestre || 1) }]));
+  // La primera vegada s'obre l'últim trimestre que ja té activitats: és el
+  // que s'està avaluant. Després, la pestanya que es va deixar oberta.
+  if (VISTA === null) {
+    VISTA = Math.max(1, ...d.activitats.map(a => Number(a.trimestre || 1)));
+  }
+  pinta();
+}
+
+(async () => {
+  try {
+    if (ZONA.meu) NIVELL = localStorage.getItem(LS + ":nivell") || ZONA.meu;
+    const v = localStorage.getItem(LS + ":vista");
+    if (v) VISTA = v === "final" ? "final" : Number(v);
+  } catch (e) {}
+  try { await carrega(); }
+  catch (e) {
+    cos.innerHTML = `<p class="buit">${e.status === 401
+      ? `La sessió ha caducat. <a href="${ZONA.base}/">Torna a entrar</a>.`
+      : esc(e.message)}</p>`;
+  }
+})();
+</script>
+</body>
+</html>

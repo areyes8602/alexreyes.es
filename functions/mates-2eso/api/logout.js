@@ -1,13 +1,6 @@
-// GET/POST /mates-2eso/api/logout — tanca la sessió d'aquesta zona.
-// No toca la de tutoria: són sessions separades.
-import { clearCookie, privateHeaders } from "../_auth.js";
+// Generat per scripts/build_quaderns.py: no s'edita aquí.
+// /mates-2eso/api/logout — tanca la sessió d'aquesta zona i torna a la matèria.
+import { fesLogout } from "../../_entrada.js";
+import { clearCookie } from "../_auth.js";
 
-export async function onRequest(context) {
-  const headers = new Headers(privateHeaders());
-  headers.append("Set-Cookie", clearCookie());
-  // Cap a la pàgina pública de la matèria, no al login: tancar sessió és
-  // sortir de la zona privada, no tornar a intentar entrar-hi.
-  headers.set("Location",
-    new URL("/docencia/2eso/", context.request.url).toString());
-  return new Response(null, { status: 303, headers });
-}
+export const onRequest = fesLogout({ clearCookie }, "/docencia/2eso/");

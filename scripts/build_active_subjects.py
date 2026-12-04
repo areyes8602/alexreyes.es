@@ -422,6 +422,8 @@ SUBJ_2ESO = {
 # Assignatura nova d'aquest curs: l'estructura hi és, el temari encara no.
 SUBJ_3ESO = {
     "code": "eso-3",
+    # El quadern d'avaluació, darrere del gate de functions/mates-3eso/.
+    "privat_url": "/mates-3eso/",
     "type": "regular",
     "lang_taught": "ca",
     "title": {"es": "Matemàtiques 3r ESO", "ca": "Matemàtiques 3r ESO", "en": "Mathematics 3r ESO"},
@@ -466,6 +468,8 @@ SUBJ_3ESO = {
 # 4t ESO — language of instruction: Catalan
 SUBJ_4ESO = {
     "code": "eso-4",
+    # El quadern d'avaluació, darrere del gate de functions/mates-4eso/.
+    "privat_url": "/mates-4eso/",
     "type": "regular",
     "lang_taught": "ca",
     "title": {"es": "Matemàtiques 4t ESO", "ca": "Matemàtiques 4t ESO", "en": "Mathematics 4t ESO"},
@@ -512,6 +516,8 @@ SUBJ_4ESO = {
 # 1r BTL MACS — language of instruction: Spanish
 SUBJ_1BTL = {
     "code": "ccss-1btl",
+    # El quadern d'avaluació, darrere del gate de functions/mates-1btl/.
+    "privat_url": "/mates-1btl/",
     "type": "regular",
     "lang_taught": "es",
     "title": {"es": "Mat. Aplicadas a las CCSS", "ca": "Mat. Aplicades a les CCSS", "en": "Applied Maths for Social Sciences"},
@@ -716,6 +722,8 @@ SUBJ_IBAI_2426 = make_ib_subject("2024-2026", 2026)
 # de que ya no se actualiza.
 SUBJ_IBAI_2426["archived"] = True
 SUBJ_IBAI_2527 = make_ib_subject("2025-2027", 2027)
+# El quadern d'avaluació de la promoció en curs, darrere de functions/mates-ib/.
+SUBJ_IBAI_2527["privat_url"] = "/mates-ib/"
 
 
 SUBJECTS = [SUBJ_2ESO, SUBJ_3ESO, SUBJ_4ESO, SUBJ_1BTL, SUBJ_IBAI_2426, SUBJ_IBAI_2527]
@@ -949,16 +957,7 @@ def render_regular_hub(s, lang):
     # Botón al área privada, junto al título y solo si la asignatura la tiene.
     # El contenido no está aquí: vive tras el gate de functions/<zona>/. Mismo
     # markup que en build_archived_subjects.py, para que se vean iguales.
-    titol_html = f'<h1 style="margin:0.3rem 0 0.6rem">{title}</h1>'
-    if s.get("privat_url"):
-        titol_html = (
-            '<div style="display:flex;align-items:center;justify-content:space-between;'
-            'gap:1rem;flex-wrap:wrap;margin:0.3rem 0 0.6rem">'
-            f'<h1 style="margin:0">{title}</h1>'
-            f'<a href="{s["privat_url"]}" class="btn btn-secondary" rel="nofollow" '
-            'style="flex:none;text-decoration:none">'
-            f'<span aria-hidden="true">\U0001F512</span>{L["privat_h"]}</a></div>'
-        )
+    titol_html = titol_amb_privat(s, title, L)
     section_label = picker_lang_value(s["section_label"], lang)
     info_url = f"{lang_prefix(lang)}/docencia/{code}/info/"
 
@@ -1340,6 +1339,20 @@ fetch('/assets/data/ejercicios-index.json', {{ cache: 'no-cache' }})
 """
 
 
+def titol_amb_privat(s, title, L):
+    """El títol del hub i, si la matèria en té, el botó a l'àrea privada."""
+    if not s.get("privat_url"):
+        return f'<h1 style="margin:0.3rem 0 0.6rem">{title}</h1>'
+    return (
+        '<div style="display:flex;align-items:center;justify-content:space-between;'
+        'gap:1rem;flex-wrap:wrap;margin:0.3rem 0 0.6rem">'
+        f'<h1 style="margin:0">{title}</h1>'
+        f'<a href="{s["privat_url"]}" class="btn btn-secondary" rel="nofollow" '
+        'style="flex:none;text-decoration:none">'
+        f'<span aria-hidden="true">\U0001F512</span>{L["privat_h"]}</a></div>'
+    )
+
+
 # ─── Render: IB AI hub (with HL/SL tabs) ─────────────────────────
 def render_ib_hub(s, lang):
     L = LABELS[lang]
@@ -1446,7 +1459,7 @@ def render_ib_hub(s, lang):
         <span class="level-badge level-sl">SL</span>
         <span class="tag tag-orange">{s['tag_year']}</span>
       </div>
-      <h1 style="margin:0.3rem 0 0.6rem">{title}</h1>
+      {titol_amb_privat(s, title, L)}
       <p style="font-size:0.98rem;color:var(--text-soft)">{subtitle}</p>
     </div>
 

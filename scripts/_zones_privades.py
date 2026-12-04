@@ -15,5 +15,9 @@ El nombre es <materia>-<curso>, para que escale: mates-2eso, mates-3eso…
 ZONES_PRIVADES = {
     "panel",       # el panel de administración del sitio
     "tutoria",     # tutoría de 2n ESO E
-    "mates-2eso",  # matemáticas de 2º de ESO: grupos de nivel y notas
+    "mates-2eso",  # matemáticas de 2º de ESO: grupos de nivel y cuaderno de evaluación
+    "mates-3eso",  # matemáticas de 3º de ESO: cuaderno de evaluación
+    "mates-4eso",  # matemáticas de 4º de ESO: cuaderno de evaluación
+    "mates-1btl",  # matemáticas CCSS de 1º de Bachillerato: cuaderno de evaluación
+    "mates-ib",    # IB Mathematics AI: cuaderno de evaluación
 }
