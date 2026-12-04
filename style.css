@@ -910,7 +910,9 @@ footer { border-top: 1px solid var(--border); margin-top: 4rem; padding: 2rem 0;
 
 /* ─── Disclaimer IBO obligatorio en páginas IB ─────────────────────── */
 .ibo-disclaimer {
-  margin: 2.5rem 0 0;
+  /* Fora del .container: el mateix ample que el text de la pàgina */
+  margin: 2.5rem auto 0; box-sizing: border-box;
+  width: min(calc(var(--ample) - 2 * var(--marge)), calc(100% - 2 * var(--marge)));
   padding: 1rem 1.2rem;
   background: var(--bg-subtle);
   border: 1px solid var(--border);
@@ -1175,3 +1177,5 @@ main :is(p, li, dd, blockquote) { text-align: justify; hyphens: auto; -webkit-hy
 .nov-llista .news-text { font-size: 0.95rem; text-align: justify; hyphens: auto; }
 .nov-fil { display: inline-block; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.15rem; }
 @media (max-width: 760px) { .nov-llista li { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; } }
+/* En columnes estretes (graelles, taules) el justificat deixa forats: a l'esquerra. */
+main :where([class*="-grid"], [class*="grid-"], table, .arx-l) :is(p, li, dd) { text-align: left; hyphens: manual; }
