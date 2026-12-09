@@ -461,6 +461,12 @@ SUBJ_3ESO = {
                            "es":"Monomios y polinomios, suma, resta, multiplicación y división, y productos notables.",
                            "en":"Monomials and polynomials, addition, subtraction, multiplication and division, and special products."},
                  "apunts":"/aula/eso-3/apuntes/2627-u-polinomis/"},
+                {"num":"03","slug":"equacions","title":"Equacions i sistemes",
+                 "desc_l":{"ca":"Equacions de primer i segon grau i sistemes d'equacions de primer grau.",
+                           "es":"Ecuaciones de primer y segundo grado y sistemas de ecuaciones de primer grado.",
+                           "en":"Linear and quadratic equations and systems of linear equations."},
+                 "apunts":"/aula/eso-3/apuntes/2627-u-equacions/",
+                 "manuscrits":"/aula/eso-3/manuscrits/2627-u-equacions/"},
     ],
     "archived_years": [],
 }
