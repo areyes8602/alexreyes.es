@@ -28,6 +28,9 @@ SKIP_DIRS = {"node_modules", ".git", "templates", "editor", "scripts", "assets"}
 BASELINE = REPO / "scripts" / "i18n-baseline.txt"
 
 SW_BLOCK_RE = re.compile(r'<div class="lang-sw">(.*?)</div>', re.S)
+# Un idioma que la pàgina declara que no té (10/12/2026: les matèries que es fan
+# en català no tenen versió en castellà i l'ES surt apagat, no com a enllaç).
+SW_OFF_RE = re.compile(r'<span class="lang-off"[^>]*>\s*(ES|CA|EN)\s*</span>')
 SW_LINK_RE = re.compile(r'<a\s+href="([^"]+)"((?:[^>]*))>\s*(ES|CA|EN)\s*</a>', re.S)
 
 
@@ -90,15 +93,19 @@ def main():
             if "lang-active" in attrs:
                 active = label
 
-        # C3: los tres idiomas, exactamente un activo
+        off = set(SW_OFF_RE.findall(mb.group(1)))
+        # C3: los tres idiomas (o declarados sin versión), exactamente un activo
         for lang in ("ES", "CA", "EN"):
-            if lang not in links:
+            if lang not in links and lang not in off:
                 errors.append(f"{rel}: falta el enlace {lang} en el selector")
         if active is None:
             errors.append(f"{rel}: ningún idioma marcado como lang-active")
 
         # C2: el activo corresponde al árbol
         exp = expected_active(rel)
+        # Sin versión en castellano, la raíz es la catalana.
+        if exp == "ES" and "ES" in off:
+            exp = "CA"
         if active and active != exp:
             errors.append(f"{rel}: activo={active} pero por su ruta debería ser {exp}")
 
