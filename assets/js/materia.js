@@ -138,14 +138,38 @@
   function deuresPendents(cfg) { return esdeveniments(cfg.codi).filter(e => e.mena === 'deures' && pendent(e)); }
   // La sessió del dia que es van posar uns deures, per enllaçar-ne els apunts.
   const sessioDe = (cfg, data) => (ag(cfg.codi).sessions || []).filter(x => x.data === data).pop();
+  // El mapa del curs (l'Àlex, 10/12/2026: la barra «es bonita pero poco útil»):
+  // cada tram és la seva unitat, amb el número a sota, el nom i els exàmens en
+  // passar-hi per sobre, i un clic hi porta. Un punt damunt del tram marca un
+  // examen d'aquella unitat (ple si encara ha de venir). Les unitats que encara
+  // no tenen pàgina surten sense enllaç; entre trimestres hi ha més aire.
   function progres(cfg, u) {
     const us = cfg.units || [];
     // El total del curs: el diu la pàgina (cfg.total) o cada unitat de /docencia/ («de»).
     const total = Math.max(+cfg.total || +((us[0] || {}).de) || 0, us.length);
-    const pos = Math.max(1, Math.min(total, +u.num || (us.indexOf(u) + 1)));
-    let h = '';
-    for (let i = 1; i <= total; i++) h += `<span class="${i < pos ? 'fet' : i === pos ? 'ara' : ''}"></span>`;
-    return { total, pos, barra: `<div class="mt-progres" style="--n:${total}" aria-hidden="true">${h}</div>` };
+    const ix = us.indexOf(u);
+    const pos = Math.max(1, Math.min(total, ix >= 0 ? ix + 1 : (+u.num || 1)));
+    const exs = (ag(cfg.codi).examens || []).filter(x => x.data);
+    let h = '', trim = null;
+    for (let i = 1; i <= total; i++) {
+      const un = us[i - 1];
+      const num = un ? String(un.num) : String(i).padStart(2, '0');
+      // L'examen diu la unitat pel número («03») o, a l'IB, per l'id («u13-variables-aleatorias»).
+      const ex = un ? exs.filter(x => { const k = String(x.unitat || ''); return k && (k === num || k === un.id || String(un.ruta || '').endsWith('#' + k)); }) : [];
+      const exVe = ex.some(x => x.data >= AVUI);
+      const nouTrim = un && un.trimestre && trim !== null && un.trimestre !== trim;
+      if (un && un.trimestre) trim = un.trimestre;
+      const cls = [i < pos ? 'fet' : i === pos ? 'ara' : '', nouTrim ? 'nou-trim' : '', un ? '' : 'sense'].filter(Boolean).join(' ');
+      const tip = [`${num} · ${un ? tl(un.title) : T('unitat_de', i, total)}`]
+        .concat(ex.map(x => `${T('examen')} ${fmt(x.data, { day: 'numeric', month: 'short' })}`)).join(' · ');
+      const dins = `<span class="mt-tram"></span>${ex.length ? `<span class="mt-pex${exVe ? ' ve' : ''}"></span>` : ''}<span class="mt-pn">${esc(num)}</span>`;
+      const href = un && cfg.unitHref ? cfg.unitHref(un.num) : '';
+      h += href
+        ? `<a class="${cls}" href="${esc(href)}" data-tip="${esc(tip)}" aria-label="${esc(tip)}"${i === pos ? ' aria-current="step"' : ''}>${dins}</a>`
+        : `<span class="${cls}" data-tip="${esc(tip)}">${dins}</span>`;
+    }
+    // El text («unitat 3 de 10») diu el número de la unitat; el mapa, la posició.
+    return { total, pos: Math.max(1, +u.num || pos), barra: `<div class="mt-progres" role="navigation" style="--n:${total}" aria-label="${esc(T('u_tria'))}">${h}</div>` };
   }
   function blocAra(cfg, ambBotons) {
     const u = unitatAra(cfg); if (!u) return '';
