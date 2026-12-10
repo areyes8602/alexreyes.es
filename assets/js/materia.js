@@ -28,7 +28,7 @@
       aquest_mes: 'Aquest mes', res_mes: 'Res apuntat aquest mes.',
       ara_som: 'Ara som a la unitat @ de @', apunts_ultima: "Apunts de l'última classe", deures_prop: 'Deures per a la propera classe',
       deures_dia: 'Deures per al @', posats: 'Posats el @', ultimes: 'Últimes classes', totes: 'Totes',
-      cap_ex_ara: 'Cap examen anunciat de moment.', apunts_aquella: "Apunts d'aquella classe", cerca_ph: 'Cerca apunts i exàmens',
+      cap_ex_ara: 'Cap examen anunciat de moment.', mat_u: 'Material de la unitat', mat_ap: 'Apunts', mat_ms: 'Apunts manuscrits', mat_ll: "Llista d'exercicis", mat_tot: 'Tota la unitat', apunts_aquella: "Apunts d'aquella classe", cerca_ph: 'Cerca apunts i exàmens',
     },
     es: {
       g: 'La materia', inici: 'Inicio', inici_s: 'Lo que toca ahora', cal: 'Calendario', cal_s: 'Exámenes, entregas, deberes y clases',
@@ -43,7 +43,7 @@
       aquest_mes: 'Este mes', res_mes: 'Nada apuntado este mes.',
       ara_som: 'Ahora estamos en la unidad @ de @', apunts_ultima: 'Apuntes de la última clase', deures_prop: 'Deberes para la próxima clase',
       deures_dia: 'Deberes para el @', posats: 'Puestos el @', ultimes: 'Últimas clases', totes: 'Todas',
-      cap_ex_ara: 'Ningún examen anunciado por ahora.', apunts_aquella: 'Apuntes de esa clase', cerca_ph: 'Buscar apuntes y exámenes',
+      cap_ex_ara: 'Ningún examen anunciado por ahora.', mat_u: 'Material de la unidad', mat_ap: 'Apuntes', mat_ms: 'Apuntes manuscritos', mat_ll: 'Lista de ejercicios', mat_tot: 'Toda la unidad', apunts_aquella: 'Apuntes de esa clase', cerca_ph: 'Buscar apuntes y exámenes',
     },
     en: {
       g: 'The subject', inici: 'Home', inici_s: "What's on now", cal: 'Calendar', cal_s: 'Exams, deadlines, homework and classes',
@@ -58,7 +58,7 @@
       aquest_mes: 'This month', res_mes: 'Nothing on this month.',
       ara_som: "We're on unit @ of @", apunts_ultima: 'Notes from the last class', deures_prop: 'Homework for the next class',
       deures_dia: 'Homework for @', posats: 'Set on @', ultimes: 'Recent classes', totes: 'All',
-      cap_ex_ara: 'No exam announced yet.', apunts_aquella: 'Notes from that class', cerca_ph: 'Search notes and exams',
+      cap_ex_ara: 'No exam announced yet.', mat_u: 'Unit material', mat_ap: 'Notes', mat_ms: 'Handwritten notes', mat_ll: 'Exercise list', mat_tot: 'Whole unit', apunts_aquella: 'Notes from that class', cerca_ph: 'Search notes and exams',
     },
   };
   const LOC = { ca: 'ca-ES', es: 'es-ES', en: 'en-GB' };
@@ -180,7 +180,15 @@
         + (ult && ult.apunts ? `<a class="btn btn-secondary" href="${esc(ult.apunts)}">${esc(T('apunts_ultima'))}</a>` : '') + '</p>'
       : '';
     return `<div class="mt-ara"><span class="mt-k">${esc(T('ara_som', p.pos, p.total))}</span>`
-      + `<h3 class="mt-ut">${esc(tl(u.title))}</h3>${desc ? `<p class="mt-um">${esc(desc)}</p>` : ''}${p.barra}${bots}</div>`;
+      + `<h3 class="mt-ut">${esc(tl(u.title))}</h3>${desc ? `<p class="mt-um">${esc(desc)}</p>` : ''}${p.barra}${materialAra(cfg, u, !bots)}${bots}</div>`;
+  }
+  // El material de la unitat d'ara, a un toc (l'Àlex, 10/12/2026: la pàgina és
+  // per als alumnes). El que no hi és no surt.
+  function materialAra(cfg, u, ambTota) {
+    const ll = [[u.apunts, 'apunts', 'mat_ap'], [u.manuscrits, 'manuscrit', 'mat_ms'], [u.fitxes, 'fitxa', 'mat_ll']]
+      .filter(x => x[0]).map(([h, i, k]) => `<a href="${esc(h)}">${ic(i)}${esc(T(k))}</a>`);
+    if (ambTota && cfg.unitHref) ll.push(`<a href="${esc(cfg.unitHref(u.num))}" class="mt-mat-tot">${esc(T('mat_tot'))} →</a>`);
+    return ll.length ? `<div class="mt-mat"><span class="mt-mat-k">${esc(T('mat_u'))}</span>${ll.join('')}</div>` : '';
   }
   function blocDeures(cfg) {
     const de = deuresPendents(cfg)[0];
@@ -219,11 +227,13 @@
     return `<div class="arx-pag mt">${cfg.cap || ''}<div class="mt-dalt">${blocAra(cfg, true)}${blocDeures(cfg)}</div>`
       + `<div class="mt-dues">${proximament(cfg)}${ultimes(cfg)}</div></div>`;
   }
-  // El resum de /docencia/: el mateix, sense els botons de la unitat.
+  // El resum de /docencia/.
   function resum(cfg) {
     if (!OK) return '';
-    return `<div class="mt mt-resum"><div class="mt-dalt">${blocAra(cfg, false)}${blocDeures(cfg)}</div>`
-      + `<div class="mt-dues">${proximament(cfg, 4)}${ultimes(cfg, 2)}</div></div>`;
+    // El mateix que l'Inici de la matèria (l'Àlex, 10/12/2026: és la seva
+    // vista prèvia): botons, material, el que ve i les últimes classes.
+    return `<div class="mt mt-resum"><div class="mt-dalt">${blocAra(cfg, true)}${blocDeures(cfg)}</div>`
+      + `<div class="mt-dues">${proximament(cfg)}${ultimes(cfg)}</div></div>`;
   }
 
   // ─── El calendari del mes ──────────────────────────────────────────────────
