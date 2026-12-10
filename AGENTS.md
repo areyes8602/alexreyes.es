@@ -912,7 +912,9 @@ Material con copyright del IB: solo lo ven los alumnos de IB de Àlex.
   (`banco/*.json` y `pdf/*.pdf`). **Ningún PDF ni texto de enunciado del IB entra
   en el repo**: la página es solo la estructura que pinta lo que llega de R2.
 - Fuera del sitemap, `Disallow` en robots y `noindex` en `_headers`; ningún
-  enlace público apunta aquí.
+  enlace público apunta aquí. Àlex entra desde su zona privada `/mates-ib/`
+  (enlace «Preguntes d'examen», `enllacos` en `build_quaderns.py`); los alumnos,
+  con la dirección (Àlex, 10/12/2026).
 
 ## Reglas de seguridad recurrentes
 
