@@ -1678,7 +1678,7 @@ const torna = `<button class="arx-torna" type="button" onclick="surt()">${{LABEL
 // La promoció viva, amb el resum, el calendari i la informació (assets/js/materia.js),
 // amb les unitats HL, que són les de les classes.
 const MT = UNIDAD_ACTUAL && window.Materia ? {{ codi: 'ib-ai', cap: torna, calHref: '#calendari',
-  units: UNIDADES_HL.map(u => ({{ num: numDe(u), title: u.title, desc: u.intro, id: u.id, trimestre: u.trimestre }})),
+  units: UNIDADES_HL.map(u => ({{ num: numDe(u), title: u.title, desc: u.intro, id: u.id, trimestre: u.trimestre, manuscrits: u.manuscritos }})),
   ara: numDe(UNIDADES_HL.find(u => u.id === UNIDAD_ACTUAL) || {{ orden: '' }}),
   unitHref: n => '#' + ((UNIDADES_HL.find(u => numDe(u) === n) || {{}}).id || '') }} : null;
 function pintaUnitat(u) {{
@@ -1886,6 +1886,7 @@ def escriu_unitats_docencia():
         # «de»: el total d'unitats del curs, per a «Ara som a la unitat 4 de 10».
         out[s["code"]] = [
             {"num": u["num"], "title": u["title"], "apunts": u.get("apunts"),
+             "manuscrits": u.get("manuscrits"), "fitxes": u.get("fitxes"),
              "desc": u.get("desc_l", {}), "trimestre": u.get("trimestre"),
              "de": total_unitats(s)}
             for u in s["units"]
@@ -1911,7 +1912,7 @@ def escriu_unitats_docencia():
             {"num": str(u.get("orden", "")).zfill(2), "title": u["title"],
              "ruta": f'{viva["promo"]}/#{u["id"]}', "n_apunts": n_apunts(u),
              "desc": u.get("intro", {}), "trimestre": u.get("trimestre"),
-             "ara": u["id"] == ara}
+             "manuscrits": u.get("manuscritos"), "ara": u["id"] == ara}
             for u in sorted(IB_UNIDADES_HL, key=lambda x: x.get("orden", 999))
         ]
     dest = REPO / "assets" / "data" / "docencia-unitats.json"
