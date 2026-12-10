@@ -2,8 +2,8 @@
 //
 // Els PDF de l'IB NO són fitxers estàtics del lloc ni passen pel repositori:
 // viuen al bucket R2 privat «ib-preguntas» (binding IB_PREGUNTAS) i només
-// surten per aquí, després del middleware d'Access.
-import { capcaleresPrivades } from "../_access.js";
+// surten per aquí, després del middleware (functions/ib-preguntas/_porta.js).
+import { capcaleresPrivades } from "../_porta.js";
 
 const NOM_SEGUR = /^[A-Za-z0-9_-]{1,80}\.pdf$/;
 

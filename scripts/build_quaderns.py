@@ -84,7 +84,7 @@ ZONES = [
         "grup": "IB AI 2025-27",
         # Les preguntes d'examen de l'IB (darrere de Cloudflare Access): l'Àlex
         # ho veu tot des d'aquí; l'alumnat només hi entra amb l'adreça.
-        "enllacos": [("/ib-preguntas/", "Preguntes d'examen")],
+        "enllacos": [("/mates-ib/api/preguntes", "Preguntes d'examen")],
     },
 ]
 
