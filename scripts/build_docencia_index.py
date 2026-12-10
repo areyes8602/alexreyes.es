@@ -28,10 +28,6 @@ CURSOS = [
     ({"es": "2.º ESO", "ca": "2n ESO", "en": "2nd ESO"}, [
         ("2eso", "/docencia/2eso/", {"es": "Matemáticas", "ca": "Matemàtiques", "en": "Mathematics"}, None,
          {"es": "Segundo de ESO — currículum LOMLOE en catalán.", "ca": "Segon d'ESO — currículum LOMLOE en català.", "en": "Second year of ESO — LOMLOE curriculum, taught in Catalan."}),
-        ("projectes-2eso", "/docencia/projectes-2eso/", {"es": "Proyectos", "ca": "Projectes", "en": "Projects"}, None,
-         {"es": "Segundo de ESO — trabajo por proyectos interdisciplinares.", "ca": "Segon d'ESO — treball per projectes interdisciplinaris.", "en": "Second year of ESO — interdisciplinary project-based work."}),
-        ("tutoria-2eso", "/docencia/tutoria-2eso/", {"es": "Tutoría", "ca": "Tutoria", "en": "Form tutor"}, {"es": "Grupo E", "ca": "Grup E", "en": "Group E"},
-         {"es": "Tutoría del grupo 2n ESO E — acción tutorial y acompañamiento.", "ca": "Tutoria del grup 2n ESO E — acció tutorial i acompanyament.", "en": "Form tutor for group 2n ESO E — tutorial and pastoral work."}),
     ]),
     ({"es": "3.º ESO", "ca": "3r ESO", "en": "3rd ESO"}, [
         ("eso-3", "/docencia/eso-3/", {"es": "Matemáticas", "ca": "Matemàtiques", "en": "Mathematics"}, None,
@@ -48,8 +44,6 @@ CURSOS = [
     ({"es": "2.º Bachillerato", "ca": "2n Batxillerat", "en": "2nd Bachillerato"}, [
         ("ib-ai", "/docencia/ib-ai/2025-2027/", {"es": "IB Mathematics AI", "ca": "IB Mathematics AI", "en": "IB Mathematics AI"}, {"es": "HL y SL · promoción 2025–27", "ca": "HL i SL · promoció 2025–27", "en": "HL and SL · cohort 2025–27"},
          {"es": "Applications &amp; Interpretation, niveles HL y SL. Promoción 2025–2027.", "ca": "Applications &amp; Interpretation, nivells HL i SL. Promoció 2025–2027.", "en": "Applications &amp; Interpretation, HL and SL levels. Cohort 2025–2027."}),
-        ("selectivitat", "/aula/selectivitat/", {"es": "Selectividad (PAU)", "ca": "Selectivitat (PAU)", "en": "University entrance (PAU)"}, None,
-         {"es": "Exámenes de PAU de Matemáticas y de Matemáticas Aplicadas a las CCSS, resueltos y comentados problema a problema.", "ca": "Exàmens de PAU de Matemàtiques i de Matemàtiques Aplicades a les CCSS, resolts i comentats problema a problema.", "en": "PAU university-entrance exams in Mathematics and in Applied Mathematics for the Social Sciences, fully solved and commented."}),
     ]),
     ({"es": "Competiciones", "ca": "Competicions", "en": "Competitions"}, [
         ("cangur", "/docencia/cangur/", {"es": "Copa &amp; Prova Cangur", "ca": "Copa &amp; Prova Cangur", "en": "Copa &amp; Prova Cangur"}, None,
@@ -57,18 +51,23 @@ CURSOS = [
     ]),
 ]
 ARXIU = [
+    # L'Àlex no les fa servir (10/12/2026): fora del curs, a l'arxiu. Les
+    # pàgines es mantenen (i /tutoria/ i el seu accés no canvien).
+    ("projectes-2eso", "/docencia/projectes-2eso/", {"es": "Proyectos 2.º ESO", "ca": "Projectes 2n ESO", "en": "Projects 2nd ESO"}),
+    ("tutoria-2eso", "/docencia/tutoria-2eso/", {"es": "Tutoría 2.º ESO", "ca": "Tutoria 2n ESO", "en": "Form tutor 2nd ESO"}),
+    ("selectivitat", "/aula/selectivitat/", {"es": "Selectividad (PAU)", "ca": "Selectivitat (PAU)", "en": "University entrance (PAU)"}),
     ("eso-1", "/docencia/eso-1/", {"es": "Matemáticas 1.º ESO", "ca": "Matemàtiques 1r ESO", "en": "Maths 1st ESO"}),
     ("ccss-2btl", "/docencia/ccss-2btl/", {"es": "Mat. Aplicadas CCSS 2.º BTL", "ca": "Mat. Aplicades CCSS 2n BTL", "en": "Applied Maths Social Sciences 2nd BTL"}),
     ("cientific-1btl", "/docencia/cientific-1btl/", {"es": "Matemáticas 1.º BTL Científico", "ca": "Matemàtiques 1r BTL Científic", "en": "Mathematics 1st BTL Science"}),
     ("cientific-2btl", "/docencia/cientific-2btl/", {"es": "Matemáticas 2.º BTL Científico", "ca": "Matemàtiques 2n BTL Científic", "en": "Mathematics 2nd BTL Science"}),
 ]
 TXT = {
-    "es": {"curs": "Curso 2026–27", "arxiu": "Archivo de cursos anteriores", "open": "Abrir la materia", "back": "‹ Todas",
-           "archived_p": "Material de un curso anterior.", "nav": "Materias del curso 2026–27"},
-    "ca": {"curs": "Curs 2026–27", "arxiu": "Arxiu de cursos anteriors", "open": "Obre la matèria", "back": "‹ Totes",
-           "archived_p": "Material d'un curs anterior.", "nav": "Matèries del curs 2026–27"},
-    "en": {"curs": "Academic year 2026–27", "arxiu": "Archive of previous years", "open": "Open the subject", "back": "‹ All",
-           "archived_p": "Material from a previous year.", "nav": "Subjects of 2026–27"},
+    "es": {"curs": "Curso 2026–27", "arxiu": "Archivo", "open": "Abrir la materia", "back": "‹ Todas",
+           "archived_p": "Material archivado: ya no se actualiza.", "nav": "Materias del curso 2026–27"},
+    "ca": {"curs": "Curs 2026–27", "arxiu": "Arxiu", "open": "Obre la matèria", "back": "‹ Totes",
+           "archived_p": "Material arxivat: ja no s'actualitza.", "nav": "Matèries del curs 2026–27"},
+    "en": {"curs": "Academic year 2026–27", "arxiu": "Archive", "open": "Open the subject", "back": "‹ All",
+           "archived_p": "Archived material: no longer updated.", "nav": "Subjects of 2026–27"},
 }
 # El curs de cada grup, curt: va a la dreta de cada entrada, un sol cop.
 CURT = {
