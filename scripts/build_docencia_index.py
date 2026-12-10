@@ -46,7 +46,7 @@ CURSOS = [
          {"es": "Matemáticas Aplicadas a las Ciencias Sociales. Currículum LOMLOE.", "ca": "Matemàtiques Aplicades a les Ciències Socials. Currículum LOMLOE.", "en": "Applied Mathematics for the Social Sciences. LOMLOE curriculum."}),
     ]),
     ({"es": "2.º Bachillerato", "ca": "2n Batxillerat", "en": "2nd Bachillerato"}, [
-        ("ib-ai", "/docencia/ib-ai/", {"es": "IB Mathematics AI", "ca": "IB Mathematics AI", "en": "IB Mathematics AI"}, {"es": "HL y SL · promoción 2025–27", "ca": "HL i SL · promoció 2025–27", "en": "HL and SL · cohort 2025–27"},
+        ("ib-ai", "/docencia/ib-ai/2025-2027/", {"es": "IB Mathematics AI", "ca": "IB Mathematics AI", "en": "IB Mathematics AI"}, {"es": "HL y SL · promoción 2025–27", "ca": "HL i SL · promoció 2025–27", "en": "HL and SL · cohort 2025–27"},
          {"es": "Applications &amp; Interpretation, niveles HL y SL. Promoción 2025–2027.", "ca": "Applications &amp; Interpretation, nivells HL i SL. Promoció 2025–2027.", "en": "Applications &amp; Interpretation, HL and SL levels. Cohort 2025–2027."}),
         ("selectivitat", "/aula/selectivitat/", {"es": "Selectividad (PAU)", "ca": "Selectivitat (PAU)", "en": "University entrance (PAU)"}, None,
          {"es": "Exámenes de PAU de Matemáticas y de Matemáticas Aplicadas a las CCSS, resueltos y comentados problema a problema.", "ca": "Exàmens de PAU de Matemàtiques i de Matemàtiques Aplicades a les CCSS, resolts i comentats problema a problema.", "en": "PAU university-entrance exams in Mathematics and in Applied Mathematics for the Social Sciences, fully solved and commented."}),
@@ -165,9 +165,9 @@ def script(lang):
     full.innerHTML = `<div class="arx-pag">
       <button class="arx-torna" type="button">${LB.back}</button>
       <span class="section-label">${esc(e.dataset.grup)}</span>
-      <div class="arx-cap"><h2>${titol}${sub ? ` <span class="dc-sub">${esc(sub)}</span>` : ''}</h2></div>
+      <div class="arx-cap dc-cap"><h2><a href="${esc(href)}">${titol}</a>${sub ? ` <span class="dc-sub">${esc(sub)}</span>` : ''}</h2>
+        <a class="btn btn-tonal dc-obre" href="${esc(href)}">${LB.open}<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       <p class="arx-desc">${e.dataset.desc}</p>
-      <p class="dc-obre"><a class="btn btn-primary" href="${esc(href)}">${LB.open} →</a></p>
       ${resum}
     </div>`;
     full.querySelector('.arx-torna').addEventListener('click', () => {
