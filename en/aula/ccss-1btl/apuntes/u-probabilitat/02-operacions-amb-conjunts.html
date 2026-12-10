@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en" data-versions="es=/aula/ccss-1btl/apuntes/u-probabilitat/02-operacions-amb-conjunts.html ca=/ca/aula/ccss-1btl/apuntes/u-probabilitat/02-operacions-amb-conjunts.html en=/en/aula/ccss-1btl/apuntes/u-probabilitat/02-operacions-amb-conjunts.html">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2. Operations with sets · Probability · 1st BTL CCSS</title>
+<meta name="description" content="Probability notes for Applied Maths CCSS 1st BTL: union, intersection, complement, De Morgan's laws, difference and conditional probability.">
+<script>(function(){var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);else document.documentElement.setAttribute('data-theme','light');})();</script>
+<script src="/assets/js/lang-persist.js?v=202612102213"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous"></noscript>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="/style.css?v=202612102213">
+<link rel="stylesheet" href="/assets/css/examenes.css?v=202612102213">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="canonical" href="https://alexreyes.es/en/aula/ccss-1btl/apuntes/u-probabilitat/02-operacions-amb-conjunts.html">
+<link rel="alternate" hreflang="es" href="https://alexreyes.es/aula/ccss-1btl/apuntes/u-probabilitat/02-operacions-amb-conjunts.html">
+<link rel="alternate" hreflang="ca" href="https://alexreyes.es/ca/aula/ccss-1btl/apuntes/u-probabilitat/02-operacions-amb-conjunts.html">
+<link rel="alternate" hreflang="en" href="https://alexreyes.es/en/aula/ccss-1btl/apuntes/u-probabilitat/02-operacions-amb-conjunts.html">
+<link rel="alternate" hreflang="x-default" href="https://alexreyes.es/aula/ccss-1btl/apuntes/u-probabilitat/02-operacions-amb-conjunts.html">
+<style>
+.morgan-app { background: var(--bg-subtle); border:1px solid var(--border); border-radius:10px; padding:1rem 1.1rem 1.2rem; margin: 1rem 0; }
+.morgan-tabs { display:flex; gap:0.4rem; flex-wrap:wrap; margin-bottom: 0.8rem; }
+.morgan-tab { background: var(--bg); border:1px solid var(--border); border-radius:6px; padding:0.45rem 0.9rem; font-size:0.86rem; font-family:inherit; color:var(--text-soft); cursor:pointer; transition: all 0.15s; }
+.morgan-tab:hover { border-color: var(--border-strong); color: var(--text); }
+.morgan-tab.active { background: #6366f1; border-color:#6366f1; color:#fff; font-weight:500; }
+.morgan-formula { text-align:center; font-size:1rem; padding:0.6rem 0 0.4rem; color: var(--text); }
+.morgan-stage { display:grid; grid-template-columns:1fr auto 1fr; gap:0.6rem; align-items:center; margin: 0.4rem 0 0.8rem; }
+.morgan-side { background: var(--bg); border:1px solid var(--border); border-radius:8px; padding:0.7rem 0.6rem 0.5rem; min-width:0; }
+.morgan-side h4 { margin:0 0 0.4rem; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-soft); text-align:center; font-weight:600; }
+.morgan-equals { font-size:1.4rem; color:#6366f1; font-weight:700; text-align:center; padding:0 0.2rem; }
+.venn-svg { display:block; width:100%; height:auto; }
+.venn-svg .region { fill: #34d399; fill-opacity: 0; transition: fill-opacity 0.5s ease, fill 0.4s ease; }
+.venn-svg .region.lit { fill-opacity: 0.55; }
+.venn-svg .venn-stroke { fill:none; stroke:#1d4ed8; stroke-width:1.6; }
+.venn-svg .venn-label { font-family:Inter, sans-serif; font-size:14px; font-weight:600; fill:#1d4ed8; }
+.venn-svg .venn-label-e { font-family:Inter, sans-serif; font-size:11px; fill:#475569; }
+.venn-caption { text-align:center; margin:0.3rem 0 0; font-size:0.78rem; color: var(--text-soft); min-height: 2.2em; line-height:1.35; }
+.morgan-controls { display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-top:0.7rem; }
+.morgan-controls button { background: var(--bg); border:1px solid var(--border); border-radius:6px; padding:0.45rem 0.9rem; font-size:0.86rem; font-family:inherit; color:var(--text); cursor:pointer; transition: all 0.15s; }
+.morgan-controls button:hover:not(:disabled) { border-color: var(--border-strong); }
+.morgan-controls button:disabled { opacity: 0.4; cursor:not-allowed; }
+.morgan-controls #morganStepInd { font-family:var(--mono); font-size:0.78rem; color:var(--text-soft); white-space:nowrap; }
+@media (max-width: 540px) {
+  .morgan-stage { grid-template-columns:1fr; gap:0.3rem; }
+  .morgan-equals { font-size:1.1rem; padding:0.2rem 0; }
+}
+.exercise-statement { margin:0.4rem 0 0.6rem; }
+.exercise details { margin-top:0.6rem; border-top:1px dashed var(--border); padding-top:0.7rem; }
+.exercise details summary { cursor:pointer; font-size:0.85rem; font-weight:600; color:#6366f1; list-style:none; user-select:none; padding:0.2rem 0; }
+.exercise details summary::-webkit-details-marker { display:none; }
+.exercise details summary::before { content:"▶ "; font-size:0.7em; transition: transform 0.15s; display:inline-block; margin-right:0.2rem; }
+.exercise details[open] summary::before { transform: rotate(90deg); }
+.exercise details .solution { padding:0.4rem 0 0; font-size:0.94rem; }
+.exercise details .solution p { margin:0.5rem 0; }
+.exercise details .solution ul { margin:0.4rem 0 0.6rem 1.2rem; }
+.cond-figs { display:grid; grid-template-columns:1fr auto 1fr; gap:0.6rem; align-items:center; margin:0.8rem 0; }
+.cond-figs .cond-card { background: var(--bg); border:1px solid var(--border); border-radius:8px; padding:0.6rem 0.5rem 0.4rem; min-width:0; }
+.cond-figs .cond-card h5 { margin:0 0 0.3rem; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-soft); text-align:center; font-weight:600; }
+.cond-figs .cond-card svg { display:block; margin:0 auto; max-width:100%; height:auto; }
+.cond-figs .cond-arrow { font-size:1.4rem; color:#10b981; font-weight:700; text-align:center; padding:0 0.2rem; }
+@media (max-width: 540px) {
+  .cond-figs { grid-template-columns:1fr; gap:0.3rem; }
+  .cond-figs .cond-arrow { font-size:1.1rem; transform:rotate(90deg); padding:0.2rem 0; }
+}
+[data-theme="dark"] .venn-svg .venn-label-e { fill:#94a3b8; }
+</style>
+<link rel="stylesheet" href="/assets/css/apunts.css?v=202612101907">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexreyes.es/en/aula/ccss-1btl/apuntes/u-probabilitat/02-operacions-amb-conjunts.html">
+<meta property="og:title" content="2. Operations with sets · Probability · 1st BTL CCSS">
+<meta property="og:description" content="Probability notes for Applied Maths CCSS 1st BTL: union, intersection, complement, De Morgan's laws, difference and conditional probability.">
+<meta property="og:image" content="https://alexreyes.es/og-image.jpg">
+<meta property="og:site_name" content="alexreyes.es">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2. Operations with sets · Probability · 1st BTL CCSS">
+<meta name="twitter:description" content="Probability notes for Applied Maths CCSS 1st BTL: union, intersection, complement, De Morgan's laws, difference and conditional probability.">
+<meta name="twitter:image" content="https://alexreyes.es/og-image.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://alexreyes.es/"},{"@type":"ListItem","position":2,"name":"Teaching","item":"https://alexreyes.es/docencia/"},{"@type":"ListItem","position":3,"name":"Applied Maths CCSS 1st BTL","item":"https://alexreyes.es/docencia/ccss-1btl/"},{"@type":"ListItem","position":4,"name":"Probability","item":"https://alexreyes.es/aula/ccss-1btl/apuntes/u-probabilitat/"},{"@type":"ListItem","position":5,"name":"02 · Operations with sets","item":"https://alexreyes.es/en/aula/ccss-1btl/apuntes/u-probabilitat/02-operacions-amb-conjunts.html"}]},{"@type":"LearningResource","name":"02 · Operations with sets","url":"https://alexreyes.es/en/aula/ccss-1btl/apuntes/u-probabilitat/02-operacions-amb-conjunts.html","inLanguage":"en","learningResourceType":"Apuntes","isAccessibleForFree":true,"author":{"@type":"Person","name":"Àlex Reyes","url":"https://alexreyes.es/cv/"},"publisher":{"@type":"Person","name":"Àlex Reyes"},"description":"Probability notes for Applied Maths CCSS 1st BTL: union, intersection, complement, De Morgan's laws, difference and conditional probability."}]}</script>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="/en/" class="nav-brand">alexreyes.es</a>
+    <div class="nav-links">
+      <a href="/en/docencia/" class="nav-active">Teaching</a>
+      <a href="/en/doctorado/">PhD</a>
+      <a href="/en/notas/">Notes</a>
+      <a href="/en/cv/">CV</a>
+      <a href="/en/contacto/">Contact</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-sw"><a href="/aula/ccss-1btl/apuntes/u-probabilitat/02-operacions-amb-conjunts.html">ES</a><span class="lang-sep">&middot;</span><a href="/ca/aula/ccss-1btl/apuntes/u-probabilitat/02-operacions-amb-conjunts.html">CA</a><span class="lang-sep">&middot;</span><a href="/en/aula/ccss-1btl/apuntes/u-probabilitat/02-operacions-amb-conjunts.html" class="lang-active">EN</a></div>
+      <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="container" style="padding-top:1.5rem;padding-bottom:5rem">
+
+    <div class="breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep">/</span>
+      <a href="/docencia/">Teaching</a>
+      <span class="sep">/</span>
+      <a href="/docencia/ccss-1btl/">Applied Maths CCSS 1st BTL</a>
+      <span class="sep">/</span>
+      <a href="/aula/ccss-1btl/apuntes/u-probabilitat/">Probability</a>
+      <span class="sep">/</span>
+      <span class="current">02 · Operations with sets</span>
+    </div>
+
+    <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.6rem">
+        <span class="section-label">1st BTL CCSS · Probability</span>
+        <span class="tag tag-orange">Notes</span>
+        <span class="tag tag-gray" style="font-size:0.7rem">17 Apr 2026</span>
+      </div>
+      <h1 style="margin:0">2. Operations with sets</h1>
+      <p style="color:var(--text-soft);margin:0.4rem 0 0;font-size:0.95rem">Union, intersection, complement, difference, De Morgan's laws and conditional probability.</p>
+    </div>
+
+    <!-- pdf-toolbar:start -->
+    <div class="pdf-toolbar" data-pdf-toolbar data-pdf-base="02-operacions-amb-conjunts" data-pdf-solutions="1">
+      <a href="/aula/ccss-1btl/apuntes/u-probabilitat/02-operacions-amb-conjunts.pdf" class="pdf-download" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="12" x2="12" y2="18"/><polyline points="9 15 12 18 15 15"/></svg> PDF without solutions</a>
+      <a href="/aula/ccss-1btl/apuntes/u-probabilitat/02-operacions-amb-conjunts-soluciones.pdf" class="pdf-download" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="12" x2="12" y2="18"/><polyline points="9 15 12 18 15 15"/></svg> PDF with solutions</a>
+    </div>
+    <!-- pdf-toolbar:end -->
+
+    <article class="question-block" style="border:none;padding:0;background:none">
+
+      <div class="apunt-section">
+        <h2>Union of sets</h2>
+
+        <div class="def-box">
+          <h3>Definition</h3>
+          <p>The <strong>union</strong> of 2 sets $A$ and $B$ is another set made up of the elements that belong to $A$ <strong>or</strong> to $B$. It is written $A \cup B$.</p>
+        </div>
+
+        <div class="example-box">
+          <h3>Example</h3>
+          <p>If $A = \{1, 2, 3\}$ and $B = \{2, 3, 4\}$, then:</p>
+          <p style="text-align:center">$A \cup B = \{1, 2, 3, 4\}$</p>
+        </div>
+      </div>
+
+      <div class="apunt-section">
+        <h2>Intersection of sets</h2>
+
+        <div class="def-box">
+          <h3>Definition</h3>
+          <p>The <strong>intersection</strong> of 2 sets $A$ and $B$ is another set made up of the elements that belong to both $A$ <strong>and</strong> $B$. It is written $A \cap B$.</p>
+        </div>
+
+        <div class="example-box">
+          <h3>Example</h3>
+          <p>If $A = \{1, 2, 3\}$ and $B = \{2, 3, 4\}$, then:</p>
+          <p style="text-align:center">$A \cap B = \{2, 3\}$</p>
+        </div>
+      </div>
+
+      <div class="apunt-section">
+        <h2>Complement of a set</h2>
+
+        <div class="def-box">
+          <h3>Definition</h3>
+          <p>The <strong>complement</strong> of a set $A$ is $\bar{A}$: the set of all the elements of the sample space that do <strong>not</strong> belong to $A$.</p>
+        </div>
+
+        <div class="example-box">
+          <h3>Example</h3>
+          <p>Let the sample space be $E = \{1, 2, 3, 4, 5, 6\}$ and:</p>
+          <p style="text-align:center">$A = \{2, 3, 4\}$ &nbsp;&nbsp;⇒&nbsp;&nbsp; $\bar{A} = \{1, 5, 6\}$</p>
+          <p style="text-align:center">$B = \{1, 2, 3\}$ &nbsp;&nbsp;⇒&nbsp;&nbsp; $\bar{B} = \{4, 5, 6\}$</p>
+        </div>
+
+        <div class="prop-box">
+          <h3>Properties</h3>
+          <p>$n(A) + n(\bar{A}) = n(E)$</p>
+          <p>$P(A) + P(\bar{A}) = 1$</p>
+        </div>
+      </div>
+
+      <div class="apunt-section">
+        <h2>De Morgan's laws</h2>
+
+        <div class="def-box">
+          <h3>Formulas</h3>
+          <div class="math-block" style="margin:0.6rem 0;padding:0.4rem">
+            $$\overline{A \cup B} = \bar{A} \cap \bar{B}$$
+          </div>
+          <div class="math-block" style="margin:0.6rem 0;padding:0.4rem">
+            $$\overline{A \cap B} = \bar{A} \cup \bar{B}$$
+          </div>
+        </div>
+
+        <div class="morgan-app" id="morganApp">
+          <p class="note" style="margin:0 0 0.6rem">Choose one of the two laws and step through it with the buttons. You will see that the two sides of the equality shade <strong>exactly the same region</strong> of the sample space.</p>
+
+          <div class="morgan-tabs" role="tablist" aria-label="De Morgan's laws">
+            <button class="morgan-tab active" type="button" data-law="1" aria-pressed="true">Law 1: $\overline{A\cup B}=\bar A\cap\bar B$</button>
+            <button class="morgan-tab" type="button" data-law="2" aria-pressed="false">Law 2: $\overline{A\cap B}=\bar A\cup\bar B$</button>
+          </div>
+
+          <div class="morgan-formula" id="morganFormula"></div>
+
+          <div class="morgan-stage">
+            <div class="morgan-side">
+              <h4 id="lhsLabel">Left-hand side</h4>
+              <svg class="venn-svg" id="vennLHS" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" aria-label="Venn diagram — left-hand side">
+                <defs>
+                  <mask id="m-out-L"><rect x="0" y="0" width="200" height="120" fill="white"/><ellipse cx="78" cy="62" rx="50" ry="34" fill="black"/><ellipse cx="128" cy="62" rx="50" ry="34" fill="black"/></mask>
+                  <mask id="m-only-a-L"><ellipse cx="78" cy="62" rx="50" ry="34" fill="white"/><ellipse cx="128" cy="62" rx="50" ry="34" fill="black"/></mask>
+                  <mask id="m-only-b-L"><ellipse cx="128" cy="62" rx="50" ry="34" fill="white"/><ellipse cx="78" cy="62" rx="50" ry="34" fill="black"/></mask>
+                  <clipPath id="clip-a-L"><ellipse cx="78" cy="62" rx="50" ry="34"/></clipPath>
+                </defs>
+                <rect class="region" data-region="0" x="0" y="0" width="200" height="120" mask="url(#m-out-L)"/>
+                <rect class="region" data-region="1" x="0" y="0" width="200" height="120" mask="url(#m-only-a-L)"/>
+                <rect class="region" data-region="2" x="0" y="0" width="200" height="120" mask="url(#m-only-b-L)"/>
+                <g clip-path="url(#clip-a-L)"><ellipse class="region" data-region="3" cx="128" cy="62" rx="50" ry="34"/></g>
+                <rect class="venn-stroke" x="2" y="2" width="196" height="116"/>
+                <ellipse class="venn-stroke" cx="78" cy="62" rx="50" ry="34"/>
+                <ellipse class="venn-stroke" cx="128" cy="62" rx="50" ry="34"/>
+                <text class="venn-label" x="32" y="66">A</text>
+                <text class="venn-label" x="166" y="66">B</text>
+                <text class="venn-label-e" x="186" y="116">E</text>
+              </svg>
+              <p class="venn-caption" id="lhsCaption">&nbsp;</p>
+            </div>
+            <div class="morgan-equals" id="morganEq">=</div>
+            <div class="morgan-side">
+              <h4 id="rhsLabel">Right-hand side</h4>
+              <svg class="venn-svg" id="vennRHS" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" aria-label="Venn diagram — right-hand side">
+                <defs>
+                  <mask id="m-out-R"><rect x="0" y="0" width="200" height="120" fill="white"/><ellipse cx="78" cy="62" rx="50" ry="34" fill="black"/><ellipse cx="128" cy="62" rx="50" ry="34" fill="black"/></mask>
+                  <mask id="m-only-a-R"><ellipse cx="78" cy="62" rx="50" ry="34" fill="white"/><ellipse cx="128" cy="62" rx="50" ry="34" fill="black"/></mask>
+                  <mask id="m-only-b-R"><ellipse cx="128" cy="62" rx="50" ry="34" fill="white"/><ellipse cx="78" cy="62" rx="50" ry="34" fill="black"/></mask>
+                  <clipPath id="clip-a-R"><ellipse cx="78" cy="62" rx="50" ry="34"/></clipPath>
+                </defs>
+                <rect class="region" data-region="0" x="0" y="0" width="200" height="120" mask="url(#m-out-R)"/>
+                <rect class="region" data-region="1" x="0" y="0" width="200" height="120" mask="url(#m-only-a-R)"/>
+                <rect class="region" data-region="2" x="0" y="0" width="200" height="120" mask="url(#m-only-b-R)"/>
+                <g clip-path="url(#clip-a-R)"><ellipse class="region" data-region="3" cx="128" cy="62" rx="50" ry="34"/></g>
+                <rect class="venn-stroke" x="2" y="2" width="196" height="116"/>
+                <ellipse class="venn-stroke" cx="78" cy="62" rx="50" ry="34"/>
+                <ellipse class="venn-stroke" cx="128" cy="62" rx="50" ry="34"/>
+                <text class="venn-label" x="32" y="66">A</text>
+                <text class="venn-label" x="166" y="66">B</text>
+                <text class="venn-label-e" x="186" y="116">E</text>
+              </svg>
+              <p class="venn-caption" id="rhsCaption">&nbsp;</p>
+            </div>
+          </div>
+
+          <div class="morgan-controls">
+            <button id="morganPrev" type="button" aria-label="Previous step">&larr; Previous step</button>
+            <span id="morganStepInd">Step 1 of 5</span>
+            <button id="morganNext" type="button" aria-label="Next step">Next step &rarr;</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="apunt-section">
+        <h2>Difference of sets</h2>
+
+        <div class="def-box">
+          <h3>Definition</h3>
+          <p>The <strong>difference</strong> of 2 sets $A$ and $B$, written $A - B$, is another set made up of all the elements of $A$ that are <strong>not</strong> in $B$.</p>
+          <div class="math-block" style="margin:0.6rem 0;padding:0.4rem">
+            $$A - B = A - (A \cap B)$$
+          </div>
+        </div>
+
+        <div class="example-box">
+          <h3>Example</h3>
+          <p>If $A = \{1, 2, 3\}$ and $B = \{3, 4, 5\}$, then:</p>
+          <p style="text-align:center">$A - B = \{1, 2\}$</p>
+        </div>
+      </div>
+
+      <div class="apunt-section">
+        <h2>Important properties</h2>
+
+        <div class="prop-box">
+          <h3>Cardinality of the union</h3>
+          <div class="math-block" style="margin:0.6rem 0;padding:0.4rem">
+            $$n(A \cup B) = n(A) + n(B) - n(A \cap B)$$
+          </div>
+        </div>
+
+        <div class="prop-box">
+          <h3>Probability of the union</h3>
+          <div class="math-block" style="margin:0.6rem 0;padding:0.4rem">
+            $$P(A \cup B) = P(A) + P(B) - P(A \cap B)$$
+          </div>
+        </div>
+
+        <p class="note">We subtract $P(A \cap B)$ because the elements common to both sets would otherwise be counted twice.</p>
+      </div>
+
+      <div class="apunt-section">
+        <h2>Conditional probability</h2>
+
+        <div class="def-box">
+          <h3>Definition</h3>
+          <p>$P(A \mid B)$ is the probability that event $A$ happens <em>given that</em> event $B$ <em>has already happened</em>. It is read &laquo;$A$ given $B$&raquo;.</p>
+          <p>When we condition on $B$, we restrict the sample space to the outcomes in $B$ and ask how many of them are also in $A$:</p>
+          <div class="math-block" style="margin:0.8rem 0 0;padding:0.6rem">
+            $$P(A \mid B) = \dfrac{P(A \cap B)}{P(B)}$$
+          </div>
+        </div>
+
+        <div class="example-box">
+          <h3>Example</h3>
+          <p>Let $E = \{1, 2, 3, 4, 5, 6\}$, and consider:</p>
+          <p style="text-align:center">$A = \{1, 3, 5, 6\}$ &nbsp;&nbsp; y &nbsp;&nbsp; $B = \{1, 2, 3\}$</p>
+
+          <div class="cond-figs" aria-label="Visualising conditional probability">
+            <div class="cond-card">
+              <h5>Sample space E</h5>
+              <svg viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Venn diagram with A and B inside E">
+                <rect x="2" y="2" width="236" height="136" fill="none" stroke="#1d4ed8" stroke-width="1.5"/>
+                <ellipse cx="95" cy="72" rx="58" ry="42" fill="none" stroke="#1d4ed8" stroke-width="1.5"/>
+                <ellipse cx="155" cy="72" rx="58" ry="42" fill="none" stroke="#1d4ed8" stroke-width="1.5"/>
+                <!-- Solo A: 5, 6 -->
+                <text x="62" y="68" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#1d4ed8">5</text>
+                <text x="62" y="92" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#1d4ed8">6</text>
+                <!-- A ∩ B: 1, 3 (destacados en verde) -->
+                <text x="125" y="68" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#047857">1</text>
+                <text x="125" y="92" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#047857">3</text>
+                <!-- Solo B: 2 -->
+                <text x="188" y="80" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#1d4ed8">2</text>
+                <!-- Fuera: 4 -->
+                <text x="218" y="128" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#475569">4</text>
+                <!-- Etiquetas -->
+                <text x="38" y="32" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#1d4ed8">A</text>
+                <text x="200" y="32" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#1d4ed8">B</text>
+                <text x="226" y="18" font-family="Inter, sans-serif" font-size="11" fill="#475569">E</text>
+              </svg>
+            </div>
+            <div class="cond-arrow" aria-hidden="true">→</div>
+            <div class="cond-card">
+              <h5>Restricted to B (new sample space)</h5>
+              <svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Espacio muestral reducido al conjunto B">
+                <ellipse cx="100" cy="72" rx="84" ry="54" fill="#d1fae5" stroke="#10b981" stroke-width="2"/>
+                <!-- A∩B destacados en verde fuerte -->
+                <text x="68" y="78" text-anchor="middle" font-family="Inter, sans-serif" font-size="22" font-weight="700" fill="#047857">1</text>
+                <text x="132" y="78" text-anchor="middle" font-family="Inter, sans-serif" font-size="22" font-weight="700" fill="#047857">3</text>
+                <!-- Solo B: 2 -->
+                <text x="100" y="115" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="500" fill="#1d4ed8">2</text>
+                <!-- Etiqueta B -->
+                <text x="22" y="30" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#047857">B</text>
+              </svg>
+            </div>
+          </div>
+
+          <p style="font-size:0.85rem;color:var(--text-soft);margin:0.2rem 0 0.8rem;text-align:center">In green, the elements of $A \cap B$ — the ones that "count" for the numerator.</p>
+
+          <p>Counting in the figure: $A \cap B = \{1, 3\}$. Therefore:</p>
+          <p style="text-align:center">$P(A) = \dfrac{4}{6}$, &nbsp;&nbsp; $P(B) = \dfrac{3}{6}$, &nbsp;&nbsp; $P(A \cap B) = \dfrac{2}{6}$</p>
+          <div class="math-block" style="margin:0.8rem 0 0;padding:0.6rem">
+            $$P(A \mid B) = \dfrac{P(A \cap B)}{P(B)} = \dfrac{\,2/6\,}{\,3/6\,} = \dfrac{2}{3}$$
+          </div>
+          <p class="note" style="margin-top:0.6rem"><strong>Reading the figure on the right:</strong> we know that the outcome is in $B$, so we work inside the green set. There are $3$ elements in total there, and only $2$ of them (the $1$ and the $3$) are also in $A$ — that is where $\tfrac{2}{3}$ comes from.</p>
+        </div>
+      </div>
+
+      <div class="apunt-section">
+        <h2>Exercises</h2>
+
+        <p class="note">Let's practise the ideas in this section: cardinality, union, intersection, complement and conditional probability. Each question has a hidden solution — try to solve it before you reveal it.</p>
+
+        <!-- ── Ejercicio 1 — 7C smartphones ── -->
+        <div class="exercise" id="ex-1">
+          <div class="exercise-head">
+            <span class="num">1</span>
+            <span class="ttl">Smartphones and tablets</span>
+          </div>
+          <div class="exercise-statement">
+            <p>127 consumers are surveyed. 81 have a <strong>tablet</strong> ($T$), 70 have a <strong>smartphone</strong> ($S$) and 29 have both.</p>
+            <p style="margin-left:1rem">a) How many of the consumers surveyed had neither a tablet nor a smartphone?<br>
+               b) If a consumer is chosen at random, what is the probability that they only have a smartphone?<br>
+               c) In a population of $10\,000$ consumers, how many would you expect to have only a tablet?</p>
+          </div>
+
+          <details>
+            <summary>Show solution</summary>
+            <div class="solution">
+              <p>We start by filling in the Venn diagram from the inside out:</p>
+              <div style="background:var(--bg-subtle);border:1px solid var(--border);border-radius:8px;padding:0.7rem 0.4rem 0.4rem;margin:0.6rem 0;text-align:center">
+                <svg viewBox="0 0 280 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Venn diagram of smartphones and tablets" style="display:block;margin:0 auto;max-width:100%;height:auto">
+                  <rect x="2" y="2" width="276" height="146" fill="none" stroke="#1d4ed8" stroke-width="1.5"/>
+                  <ellipse cx="110" cy="75" rx="62" ry="46" fill="none" stroke="#1d4ed8" stroke-width="1.5"/>
+                  <ellipse cx="180" cy="75" rx="62" ry="46" fill="none" stroke="#1d4ed8" stroke-width="1.5"/>
+                  <text x="80" y="80" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="700" fill="#1d4ed8">41</text>
+                  <text x="145" y="80" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="700" fill="#047857">29</text>
+                  <text x="210" y="80" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="700" fill="#1d4ed8">52</text>
+                  <text x="255" y="135" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#475569">5</text>
+                  <text x="55" y="32" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#1d4ed8">S</text>
+                  <text x="225" y="32" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#1d4ed8">T</text>
+                  <text x="262" y="18" font-family="Inter, sans-serif" font-size="11" fill="#475569">E (n=127)</text>
+                </svg>
+              </div>
+              <ul>
+                <li><strong>Intersection</strong>: $n(S \cap T) = 29$.</li>
+                <li><strong>Smartphone only</strong>: $n(S) - n(S \cap T) = 70 - 29 = 41$.</li>
+                <li><strong>Tablet only</strong>: $n(T) - n(S \cap T) = 81 - 29 = 52$.</li>
+              </ul>
+              <p><strong>(a)</strong> $n(S \cup T) = 41 + 29 + 52 = 122$. So the number who have neither is:</p>
+              <div class="math-block" style="margin:0.4rem 0;padding:0.4rem">
+                $$127 - 122 = 5 \text{ consumers}$$
+              </div>
+              <p><strong>(b)</strong> Probability of having <em>only</em> a smartphone:</p>
+              <div class="math-block" style="margin:0.4rem 0;padding:0.4rem">
+                $$P(\text{only } S) = \tfrac{41}{127} \approx 0.323$$
+              </div>
+              <p><strong>(c)</strong> In a sample of $10\,000$, the number with only a tablet would be approximately:</p>
+              <div class="math-block" style="margin:0.4rem 0;padding:0.4rem">
+                $$10\,000 \cdot \tfrac{52}{127} \approx 4\,094 \text{ consumers}$$
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- ── Ejercicio 2 — 7C biología/historia ── -->
+        <div class="exercise" id="ex-2">
+          <div class="exercise-head">
+            <span class="num">2</span>
+            <span class="ttl">Biology and history</span>
+          </div>
+          <div class="exercise-statement">
+            <p>In a class of 20 students, 12 study <strong>biology</strong> ($B$), 15 study <strong>history</strong> ($H$) and 2 students study neither biology nor history.</p>
+            <p style="margin-left:1rem">a) Find the probability that a student chosen at random studies <strong>both</strong> subjects.<br>
+               b) If a student chosen at random studies biology, what is the probability that they also study history?<br>
+               c) In an experiment, a student is chosen at random and the subjects they study are recorded. If the experiment is repeated 60 times, what is the expected number of times a student who studies <strong>both</strong> is chosen?</p>
+          </div>
+
+          <details>
+            <summary>Show solution</summary>
+            <div class="solution">
+              <p>If 2 students study neither, then $n(B \cup H) = 20 - 2 = 18$. By the inclusion–exclusion formula:</p>
+              <div class="math-block" style="margin:0.4rem 0;padding:0.4rem">
+                $$n(B \cap H) = n(B) + n(H) - n(B \cup H) = 12 + 15 - 18 = 9$$
+              </div>
+              <p><strong>(a)</strong> Probability of studying both:</p>
+              <div class="math-block" style="margin:0.4rem 0;padding:0.4rem">
+                $$P(B \cap H) = \tfrac{9}{20} = 0.45$$
+              </div>
+              <p><strong>(b)</strong> Conditional probability:</p>
+              <div class="math-block" style="margin:0.4rem 0;padding:0.4rem">
+                $$P(H \mid B) = \dfrac{P(B \cap H)}{P(B)} = \dfrac{9/20}{12/20} = \dfrac{9}{12} = \dfrac{3}{4} = 0.75$$
+              </div>
+              <p><strong>(c)</strong> The expected number in 60 independent repetitions is:</p>
+              <div class="math-block" style="margin:0.4rem 0;padding:0.4rem">
+                $$\mathbb{E}[\text{successes}] = 60 \cdot P(B \cap H) = 60 \cdot \tfrac{9}{20} = 27$$
+              </div>
+              <p class="note">This formula ($n \cdot p$) is the <em>mean</em> of a binomial distribution — we will formalise it in the unit on distributions.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <nav class="exam-nav" aria-label="Notes navigation" style="margin-top:2.5rem">
+        <a class="prev" href="/aula/ccss-1btl/apuntes/u-probabilitat/01-definicions-previes.html">&larr; Previous section</a>
+        <a class="index" href="/aula/ccss-1btl/apuntes/u-probabilitat/">Unit index</a>
+        <a class="next" href="/aula/ccss-1btl/apuntes/u-probabilitat/03-bayes.html">Next section &rarr;</a>
+      </nav>
+
+    </article>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <span><strong>Àlex Reyes</strong> &middot; Mathematics, teaching and PhD</span>
+      <span>Barcelona &middot; &copy; 2026 Àlex Reyes &middot; <a href="/assets/NOTICES.txt" style="color:inherit">Licences</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){document.querySelector("nav").classList.toggle("open");}
+function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('theme',n);}
+
+// ─── Interactive Morgan demo ──────────────────────────────────────
+(function() {
+  // Each step: { lhs, rhs }, where each side is { regions: [0..3 idxs], color: '#hex', caption: 'text', formula: '...' }
+  // Region indices: 0 = outside both, 1 = only A, 2 = only B, 3 = A∩B.
+  var BLUE = '#60a5fa', PINK = '#f472b6', CYAN = '#22d3ee', GREEN = '#34d399';
+
+  var STEPS = {
+    1: [ // Ley 1: ¬(A∪B) = ¬A ∩ ¬B
+      {
+        formula: 'We start by identifying the sets A and B.',
+        lhs: { regions: [], color: GREEN, caption: 'Sample space E with the sets A and B.' },
+        rhs: { regions: [], color: GREEN, caption: 'Same starting point on the right-hand side.' }
+      },
+      {
+        formula: '\\(A \\cup B\\) (left) &nbsp;·&nbsp; \\(\\bar{A}\\) (right)',
+        lhs: { regions: [1,2,3], color: BLUE, caption: 'A ∪ B: all the elements that are in A or in B.' },
+        rhs: { regions: [0,2], color: PINK, caption: '¬A: everything that is NOT in A (outside circle A).' }
+      },
+      {
+        formula: '\\(\\overline{A \\cup B}\\) (left) &nbsp;·&nbsp; still \\(\\bar{A}\\) (right)',
+        lhs: { regions: [0], color: GREEN, caption: '¬(A ∪ B): the complement, that is, outside both circles.' },
+        rhs: { regions: [0,2], color: PINK, caption: 'We keep ¬A. Now we look for the intersection with ¬B.' }
+      },
+      {
+        formula: 'Right-hand side: \\(\\bar{A} \\cap \\bar{B}\\)',
+        lhs: { regions: [0], color: GREEN, caption: '¬(A ∪ B) — outside both circles.' },
+        rhs: { regions: [0], color: GREEN, caption: '¬A ∩ ¬B: only the part that is outside A AND outside B at the same time.' }
+      },
+      {
+        formula: '\\(\\overline{A \\cup B} = \\bar{A} \\cap \\bar{B}\\) ✓',
+        lhs: { regions: [0], color: GREEN, caption: 'Same shaded region…' },
+        rhs: { regions: [0], color: GREEN, caption: '…on both sides. Law proved!' }
+      }
+    ],
+    2: [ // Ley 2: ¬(A∩B) = ¬A ∪ ¬B
+      {
+        formula: 'We start by identifying the sets A and B.',
+        lhs: { regions: [], color: GREEN, caption: 'Sample space E with the sets A and B.' },
+        rhs: { regions: [], color: GREEN, caption: 'Same starting point on the right-hand side.' }
+      },
+      {
+        formula: '\\(A \\cap B\\) (left) &nbsp;·&nbsp; \\(\\bar{A}\\) (right)',
+        lhs: { regions: [3], color: BLUE, caption: 'A ∩ B: only the elements that are in A AND in B at the same time (the central lens).' },
+        rhs: { regions: [0,2], color: PINK, caption: '¬A: everything that is NOT in A (outside circle A).' }
+      },
+      {
+        formula: '\\(\\overline{A \\cap B}\\) (left) &nbsp;·&nbsp; still \\(\\bar{A}\\) (right)',
+        lhs: { regions: [0,1,2], color: GREEN, caption: '¬(A ∩ B): everything except the central lens.' },
+        rhs: { regions: [0,2], color: PINK, caption: 'We keep ¬A. Now we will join ¬B to it.' }
+      },
+      {
+        formula: 'Right-hand side: \\(\\bar{A} \\cup \\bar{B}\\)',
+        lhs: { regions: [0,1,2], color: GREEN, caption: '¬(A ∩ B) — everything except the central lens.' },
+        rhs: { regions: [0,1,2], color: GREEN, caption: '¬A ∪ ¬B: the union of "outside A" with "outside B".' }
+      },
+      {
+        formula: '\\(\\overline{A \\cap B} = \\bar{A} \\cup \\bar{B}\\) ✓',
+        lhs: { regions: [0,1,2], color: GREEN, caption: 'Same shaded region…' },
+        rhs: { regions: [0,1,2], color: GREEN, caption: '…on both sides. Law proved!' }
+      }
+    ]
+  };
+
+  var state = { law: 1, step: 0 };
+  var app = document.getElementById('morganApp');
+  if (!app) return;
+  var lhs = document.getElementById('vennLHS');
+  var rhs = document.getElementById('vennRHS');
+  var formulaEl = document.getElementById('morganFormula');
+  var lhsCap = document.getElementById('lhsCaption');
+  var rhsCap = document.getElementById('rhsCaption');
+  var stepInd = document.getElementById('morganStepInd');
+  var prevBtn = document.getElementById('morganPrev');
+  var nextBtn = document.getElementById('morganNext');
+  var tabs = app.querySelectorAll('.morgan-tab');
+
+  function paint(svg, sideCfg) {
+    var regions = sideCfg.regions || [];
+    var color = sideCfg.color;
+    svg.querySelectorAll('.region').forEach(function(r) {
+      var idx = parseInt(r.getAttribute('data-region'), 10);
+      if (regions.indexOf(idx) >= 0) {
+        r.setAttribute('fill', color);
+        r.classList.add('lit');
+      } else {
+        r.classList.remove('lit');
+      }
+    });
+  }
+
+  function render() {
+    var steps = STEPS[state.law];
+    var s = steps[state.step];
+    paint(lhs, s.lhs);
+    paint(rhs, s.rhs);
+    lhsCap.textContent = s.lhs.caption;
+    rhsCap.textContent = s.rhs.caption;
+    formulaEl.innerHTML = s.formula;
+    stepInd.textContent = 'Step ' + (state.step + 1) + ' of ' + steps.length;
+    prevBtn.disabled = state.step === 0;
+    nextBtn.disabled = state.step === steps.length - 1;
+    if (window.renderMathInElement) {
+      try { window.renderMathInElement(formulaEl, {delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}], throwOnError:false}); } catch(e){}
+    }
+  }
+
+  prevBtn.addEventListener('click', function() {
+    if (state.step > 0) { state.step--; render(); }
+  });
+  nextBtn.addEventListener('click', function() {
+    if (state.step < STEPS[state.law].length - 1) { state.step++; render(); }
+  });
+  tabs.forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      var law = parseInt(tab.getAttribute('data-law'), 10);
+      if (state.law === law) return;
+      state.law = law;
+      state.step = 0;
+      tabs.forEach(function(t) {
+        var active = parseInt(t.getAttribute('data-law'), 10) === law;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      render();
+    });
+  });
+
+  // Render KaTeX inside tab labels once it's ready
+  function renderTabsMath() {
+    if (!window.renderMathInElement) { setTimeout(renderTabsMath, 60); return; }
+    try { window.renderMathInElement(app.querySelector('.morgan-tabs'), {delimiters:[{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}], throwOnError:false}); } catch(e){}
+  }
+  renderTabsMath();
+  render();
+})();
+</script>
+</body>
+</html>

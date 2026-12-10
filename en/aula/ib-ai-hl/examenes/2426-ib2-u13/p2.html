@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-versions="es=/aula/ib-ai-hl/examenes/2426-ib2-u13/p2.html ca=/ca/aula/ib-ai-hl/examenes/2426-ib2-u13/p2.html en=/en/aula/ib-ai-hl/examenes/2426-ib2-u13/p2.html">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P2 · Euler's method and coupled systems — IB2 U13</title>
+<meta name="description" content="Question 2 of the IB2 U13 exam: Euler for coupled systems, linearised predator-prey.">
+<script>(function(){var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);else document.documentElement.setAttribute('data-theme','light');})();</script>
+<script src="/assets/js/lang-persist.js?v=202612102213"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous"></noscript>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="/style.css?v=202612102213">
+<link rel="stylesheet" href="/assets/css/examenes.css?v=202612102213">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="canonical" href="https://alexreyes.es/en/aula/ib-ai-hl/examenes/2426-ib2-u13/p2.html">
+<link rel="alternate" hreflang="es" href="https://alexreyes.es/aula/ib-ai-hl/examenes/2426-ib2-u13/p2.html">
+<link rel="alternate" hreflang="ca" href="https://alexreyes.es/ca/aula/ib-ai-hl/examenes/2426-ib2-u13/p2.html">
+<link rel="alternate" hreflang="en" href="https://alexreyes.es/en/aula/ib-ai-hl/examenes/2426-ib2-u13/p2.html">
+<link rel="alternate" hreflang="x-default" href="https://alexreyes.es/aula/ib-ai-hl/examenes/2426-ib2-u13/p2.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexreyes.es/en/aula/ib-ai-hl/examenes/2426-ib2-u13/p2.html">
+<meta property="og:title" content="P2 · Euler's method and coupled systems — IB2 U13">
+<meta property="og:description" content="Question 2 of the IB2 U13 exam: Euler for coupled systems, linearised predator-prey.">
+<meta property="og:image" content="https://alexreyes.es/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="ca_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="alexreyes.es">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="P2 · Euler's method and coupled systems — IB2 U13">
+<meta name="twitter:description" content="Question 2 of the IB2 U13 exam: Euler for coupled systems, linearised predator-prey.">
+<meta name="twitter:image" content="https://alexreyes.es/og-image.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://alexreyes.es/"},{"@type":"ListItem","position":2,"name":"Teaching","item":"https://alexreyes.es/docencia/"},{"@type":"ListItem","position":3,"name":"Exam U13","item":"https://alexreyes.es/aula/ib-ai-hl/examenes/2426-ib2-u13/"},{"@type":"ListItem","position":4,"name":"P2","item":"https://alexreyes.es/en/aula/ib-ai-hl/examenes/2426-ib2-u13/p2.html"}]},{"@type":"LearningResource","name":"P2","url":"https://alexreyes.es/en/aula/ib-ai-hl/examenes/2426-ib2-u13/p2.html","inLanguage":"en","learningResourceType":"Examen","isAccessibleForFree":true,"author":{"@type":"Person","name":"Àlex Reyes","url":"https://alexreyes.es/cv/"},"publisher":{"@type":"Person","name":"Àlex Reyes"},"description":"Question 2 of the IB2 U13 exam: Euler for coupled systems, linearised predator-prey."}]}</script>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="/en/" class="nav-brand">alexreyes.es</a>
+    <div class="nav-links">
+      <a href="/en/docencia/" class="nav-active">Teaching</a>
+      <a href="/en/doctorado/">PhD</a>
+      <a href="/en/notas/">Notes</a>
+      <a href="/en/cv/">CV</a>
+      <a href="/en/contacto/">Contact</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-sw"><a href="/aula/ib-ai-hl/examenes/2426-ib2-u13/p2.html">ES</a><span class="lang-sep">&middot;</span><a href="/ca/aula/ib-ai-hl/examenes/2426-ib2-u13/p2.html">CA</a><span class="lang-sep">&middot;</span><a href="/en/aula/ib-ai-hl/examenes/2426-ib2-u13/p2.html" class="lang-active">EN</a></div>
+      <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="container" style="padding-top:1.5rem;padding-bottom:5rem">
+
+    <div class="breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep">/</span>
+      <a href="/docencia/">Teaching</a>
+      <span class="sep">/</span>
+      <a href="/aula/ib-ai-hl/examenes/2426-ib2-u13/">Exam U13</a>
+      <span class="sep">/</span>
+      <span class="current">P2</span>
+    </div>
+
+    <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:0.5rem">
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.4rem">
+        <span class="section-label">IB2 · U13</span>
+        <span class="level-badge level-hl">HL</span>
+        <span class="tag tag-gray">17&nbsp;Apr&nbsp;2026</span>
+      </div>
+    </div>
+
+    <nav class="exam-nav" aria-label="Exam navigation">
+      <a class="prev" href="/aula/ib-ai-hl/examenes/2426-ib2-u13/p1.html">&larr; Previous question</a>
+      <a class="index" href="/aula/ib-ai-hl/examenes/2426-ib2-u13/">Exam index</a>
+      <a class="next" href="/aula/ib-ai-hl/examenes/2426-ib2-u13/p3.html">Next question &rarr;</a>
+    </nav>
+
+    <article class="question-block">
+      <h1>Question 2 &middot; Euler's method</h1>
+      <p class="question-descriptor">System of coupled equations (linearised predator&ndash;prey model): two large steps, refinement on the calculator, comparison and equilibrium point.</p>
+      <span class="score-pill">Puntuación máxima · 15 puntos</span>
+
+      <div class="statement">
+        <div class="context">
+          <p>In a simplified ecosystem, $x$ is the rabbit population (in hundreds) and $y$ the fox population (in tens). Time $t$ is measured in months. The proposed model is:</p>
+          <p style="text-align:center">
+            $\dfrac{dx}{dt} = 0.4\, x - 0.2\, y, \qquad \dfrac{dy}{dt} = 0.1\, x - 0.3\, y$
+          </p>
+          <p>with initial conditions $x(0) = 5$, $y(0) = 2$. Using Euler's method with step $h = 0.5$:</p>
+        </div>
+        <ol class="apartados">
+          <li>Apply two steps of Euler's method with $h = 0.5$ to obtain $x(1)$ and $y(1)$. Write out the iterative formulas you use. <span class="apartado-puntos">5 p</span></li>
+          <li>Use your calculator to apply Euler with $h = 0.1$ up to $t = 1$ and obtain $x(1)$ and $y(1)$. <span class="apartado-puntos">4 p</span></li>
+          <li>Compare the results from a) and b). What do you conclude about the accuracy of Euler's method? <span class="apartado-puntos">3 p</span></li>
+          <li>Find the equilibrium point of the system and interpret it in the context of the ecosystem. <span class="apartado-puntos">3 p</span></li>
+        </ol>
+      </div>
+
+      <div class="ib-chips">
+        <span class="ib-chips-label">IB AI HL</span>
+        <span class="ib-chip">TANS&nbsp;5.16</span>
+        <span class="ib-chip">TANS&nbsp;5.17</span>
+      </div>
+
+      <button class="solution-toggle" data-toggles="sol-p2" data-show-label="Mostrar corrección" data-hide-label="Ocultar corrección" onclick="toggleSolucion('sol-p2')">
+        <span class="toggle-label">Show solution</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+
+      <section class="solution" id="sol-p2" hidden>
+        <h3>Step-by-step solution</h3>
+
+        <div class="apartado-sol">
+          <h4><span class="letra">a)</span> Two Euler steps with $h = 0.5$</h4>
+          <p>Euler's method for a system $\dfrac{dx}{dt} = f_1(x,y)$, $\dfrac{dy}{dt} = f_2(x,y)$ uses the iterative formulas:</p>
+          <div class="math-block">
+            $$x_{n+1} = x_n + h\, f_1(x_n, y_n), \qquad y_{n+1} = y_n + h\, f_2(x_n, y_n)$$
+          </div>
+          <p>with $f_1(x,y) = 0.4\,x - 0.2\,y$ and $f_2(x,y) = 0.1\,x - 0.3\,y$.</p>
+
+          <p><strong>Step 1</strong> ($t = 0 \to 0.5$), starting from $(x_0, y_0) = (5, 2)$:</p>
+          <div class="math-block">
+            $$f_1(5, 2) = 0.4(5) - 0.2(2) = 2 - 0.4 = 1.6$$
+            $$f_2(5, 2) = 0.1(5) - 0.3(2) = 0.5 - 0.6 = -0.1$$
+            $$x_1 = 5 + 0.5 \cdot 1.6 = 5.8$$
+            $$y_1 = 2 + 0.5 \cdot (-0.1) = 1.95$$
+          </div>
+
+          <p><strong>Step 2</strong> ($t = 0.5 \to 1$), starting from $(x_1, y_1) = (5.8\; ,\; 1.95)$:</p>
+          <div class="math-block">
+            $$f_1(5.8\; ;\; 1.95) = 0.4(5.8) - 0.2(1.95) = 2.32 - 0.39 = 1.93$$
+            $$f_2(5.8\; ;\; 1.95) = 0.1(5.8) - 0.3(1.95) = 0.58 - 0.585 = -0.005$$
+            $$x_2 = 5.8 + 0.5 \cdot 1.93 = 6.765$$
+            $$y_2 = 1.95 + 0.5 \cdot (-0.005) = 1.9475$$
+          </div>
+          <div class="final">$x(1) \approx 6.77$; $\ y(1) \approx 1.95$ (with $h = 0.5$).</div>
+        </div>
+
+        <div class="apartado-sol">
+          <h4><span class="letra">b)</span> Euler with $h = 0.1$ on the calculator</h4>
+          <p>We apply the same iterative formulas, now with $h = 0.1$, for $10$ steps (from $t=0$ to $t=1$). On the Casio CG-50 this can be done with a table or a loop <code>For</code>. Values rounded to 4 figures:</p>
+          <table>
+            <thead>
+              <tr><th>n</th><th>t</th><th>x</th><th>y</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>0</td><td>0.0</td><td>5.0000</td><td>2.0000</td></tr>
+              <tr><td>1</td><td>0.1</td><td>5.1600</td><td>1.9900</td></tr>
+              <tr><td>2</td><td>0.2</td><td>5.3266</td><td>1.9819</td></tr>
+              <tr><td>3</td><td>0.3</td><td>5.5000</td><td>1.9757</td></tr>
+              <tr><td>4</td><td>0.4</td><td>5.6805</td><td>1.9714</td></tr>
+              <tr><td>5</td><td>0.5</td><td>5.8683</td><td>1.9691</td></tr>
+              <tr><td>6</td><td>0.6</td><td>6.0637</td><td>1.9687</td></tr>
+              <tr><td>7</td><td>0.7</td><td>6.2668</td><td>1.9703</td></tr>
+              <tr><td>8</td><td>0.8</td><td>6.4781</td><td>1.9738</td></tr>
+              <tr><td>9</td><td>0.9</td><td>6.6977</td><td>1.9794</td></tr>
+              <tr><td>10</td><td>1.0</td><td>6.9261</td><td>1.9870</td></tr>
+            </tbody>
+          </table>
+          <div class="final">$x(1) \approx 6.93$; $\ y(1) \approx 1.99$ (with $h = 0.1$).</div>
+        </div>
+
+        <div class="apartado-sol">
+          <h4><span class="letra">c)</span> Comparison and accuracy</h4>
+          <p>We compare the two results:</p>
+          <div class="math-block">
+            $$\begin{array}{lcc}
+              & x(1) & y(1) \\
+              h = 0.5 & 6.765 & 1.9475 \\
+              h = 0.1 & 6.926 & 1.987
+            \end{array}$$
+          </div>
+          <p>The difference is noticeable: $|\Delta x| \approx 0.16$ ($\sim 2.3\%$) and $|\Delta y| \approx 0.04$ ($\sim 2\%$).</p>
+          <p><strong>Conclusion:</strong> Euler's method is <em>first order</em> &mdash; the global error is proportional to $h$. Reducing $h$ from $0.5$ to $0.1$ (five times smaller) brings the result much closer to the true value. With a large $h$ the approximation can be quite inaccurate, because Euler only uses the derivative at the start of each interval and ignores the curvature of the solution.</p>
+        </div>
+
+        <div class="apartado-sol">
+          <h4><span class="letra">d)</span> Equilibrium point</h4>
+          <p>The equilibrium point is found by setting $\dfrac{dx}{dt} = 0$ and $\dfrac{dy}{dt} = 0$ at the same time:</p>
+          <div class="math-block">
+            $$\begin{cases} 0.4\, x - 0.2\, y = 0 \\ 0.1\, x - 0.3\, y = 0 \end{cases}$$
+          </div>
+          <p>From the first equation: $y = 2x$. Substituting into the second:</p>
+          <div class="math-block">
+            $$0.1\, x - 0.3(2x) = 0 \;\Longrightarrow\; -0.5\, x = 0 \;\Longrightarrow\; x = 0,\ y = 0.$$
+          </div>
+          <div class="final">The only equilibrium point is $(x^*, y^*) = (0, 0)$.</div>
+          <p><strong>Interpretation:</strong> the model's only steady state is the simultaneous extinction of both populations. There is no non-trivial coexistence equilibrium, so this linear model does not predict stable coexistence of rabbits and foxes.</p>
+          <p class="note">Further analysis (beyond the question): the system matrix is $A = \begin{pmatrix} 0.4 & -0.2 \\ 0.1 & -0.3 \end{pmatrix}$, with $\operatorname{tr}(A) = 0.1$ and $\det(A) = -0.10$. The eigenvalues are $\lambda = \dfrac{0.1 \pm \sqrt{0.41}}{2} \approx 0.37$ and $-0.27$, real and of opposite sign. This means $(0,0)$ is a <em>saddle point</em>: unstable in one direction and stable in the other. Solutions that do not come in along the stable manifold move away from the origin, which explains the growth in $x$ and $y$ seen in the earlier steps.</p>
+        </div>
+
+      </section>
+    </article>
+
+    <nav class="exam-nav" aria-label="Exam navigation">
+      <a class="prev" href="/aula/ib-ai-hl/examenes/2426-ib2-u13/p1.html">&larr; Previous question</a>
+      <a class="index" href="/aula/ib-ai-hl/examenes/2426-ib2-u13/">Exam index</a>
+      <a class="next" href="/aula/ib-ai-hl/examenes/2426-ib2-u13/p3.html">Next question &rarr;</a>
+    </nav>
+
+  </div>
+  <aside class="ibo-disclaimer">
+  <p><strong>Aviso · Notice:</strong> Este material ha sido desarrollado de forma independiente y no está aprobado, patrocinado ni endorsado por la International Baccalaureate Organization. <em>This work has been developed independently from and is not endorsed by the International Baccalaureate Organization.</em></p>
+  <p class="ibo-disclaimer-marks">"International Baccalaureate®", "IB Diploma Programme®", "Bachillerato Internacional®" y "IB®" son marcas registradas de la International Baccalaureate Organization.</p>
+</aside>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <span><strong>Àlex Reyes</strong> &middot; Mathematics, teaching and PhD</span>
+      <span>Barcelona &middot; &copy; 2026 Àlex Reyes &middot; <a href="/assets/NOTICES.txt" style="color:inherit">Licences</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/examenes.js?v=202612102213"></script>
+<script>
+function toggleMenu(){document.querySelector("nav").classList.toggle("open");}
+function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('theme',n);}
+</script>
+</body>
+</html>

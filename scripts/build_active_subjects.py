@@ -302,7 +302,7 @@ SUBJ_2ESO = {
     "privat_url": "/mates-2eso/",
     "type": "regular",
     "lang_taught": "ca",
-    "title": {"es": "Matemàtiques 2n ESO", "ca": "Matemàtiques 2n ESO", "en": "Mathematics 2n ESO"},
+    "title": {"es": "Matemáticas 2º ESO", "ca": "Matemàtiques 2n ESO", "en": "Mathematics 2nd ESO"},
     "subtitle": {
         "es": "Grupos A y E &middot; Currículum LOMLOE",
         "ca": "Grups A i E &middot; Currículum LOMLOE",
@@ -435,7 +435,7 @@ SUBJ_3ESO = {
     "privat_url": "/mates-3eso/",
     "type": "regular",
     "lang_taught": "ca",
-    "title": {"es": "Matemàtiques 3r ESO", "ca": "Matemàtiques 3r ESO", "en": "Mathematics 3r ESO"},
+    "title": {"es": "Matemáticas 3º ESO", "ca": "Matemàtiques 3r ESO", "en": "Mathematics 3rd ESO"},
     "subtitle": {
         "es": "Grupo C &middot; Currículum LOMLOE",
         "ca": "Grup C &middot; Currículum LOMLOE",
@@ -457,7 +457,7 @@ SUBJ_3ESO = {
                 {"num":"00","slug":"reptes","title":"Reptes matemàtics",
                  "desc_l":{"ca":"Revisem 2n d'ESO amb problemes de context: superfícies, volums, litres, percentatges i equacions.",
                            "es":"Repasamos 2.º de ESO con problemas de contexto: superficies, volúmenes, litros, porcentajes y ecuaciones.",
-                           "en":"Revising 2n ESO through real-context problems: areas, volumes, litres, percentages and equations."},
+                           "en":"Revising 2nd ESO through real-context problems: areas, volumes, litres, percentages and equations."},
                  "apunts":"/aula/eso-3/apuntes/2627-u-reptes/",
                  "fitxes":"/aula/eso-3/ejercicios/2627-u-reptes/"},
                 {"num":"01","slug":"nombres-racionals","title":"Nombres racionals",
@@ -487,7 +487,7 @@ SUBJ_4ESO = {
     "privat_url": "/mates-4eso/",
     "type": "regular",
     "lang_taught": "ca",
-    "title": {"es": "Matemàtiques 4t ESO", "ca": "Matemàtiques 4t ESO", "en": "Mathematics 4t ESO"},
+    "title": {"es": "Matemáticas 4º ESO", "ca": "Matemàtiques 4t ESO", "en": "Mathematics 4th ESO"},
     "subtitle": {
         "es": "Grupo D &middot; Currículum LOMLOE",
         "ca": "Grup D &middot; Currículum LOMLOE",
