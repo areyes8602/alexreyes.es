@@ -911,9 +911,8 @@ Material con copyright del IB: solo lo ven los alumnos de IB de Àlex.
 - Se sube todo con `scripts/ib_preguntas_puja.sh <carpeta fuera del repo>`
   (`banco/*.json` y `pdf/*.pdf`). **Ningún PDF ni texto de enunciado del IB entra
   en el repo**: la página es solo la estructura que pinta lo que llega de R2.
-- Fuera del sitemap, `Disallow` en robots y `noindex` en `_headers`. El único
-  enlace es «Preguntas de examen», junto a «Área privada» en el hub de la promoción
-  viva de IB (Àlex, 10/12/2026), `privat_extra` en `build_active_subjects.py`.
+- Fuera del sitemap, `Disallow` en robots y `noindex` en `_headers`; ningún
+  enlace público apunta aquí.
 
 ## Reglas de seguridad recurrentes
 
