@@ -739,6 +739,7 @@ SUBJ_IBAI_2426["archived"] = True
 SUBJ_IBAI_2527 = make_ib_subject("2025-2027", 2027)
 # El quadern d'avaluació de la promoció en curs, darrere de functions/mates-ib/.
 SUBJ_IBAI_2527["privat_url"] = "/mates-ib/"
+SUBJ_IBAI_2527["privat_extra"] = [("/ib-preguntas/", {"es": "Preguntas de examen", "ca": "Preguntes d'examen", "en": "Exam questions"})]
 
 
 SUBJECTS = [SUBJ_2ESO, SUBJ_3ESO, SUBJ_4ESO, SUBJ_1BTL, SUBJ_IBAI_2426, SUBJ_IBAI_2527]
@@ -890,6 +891,10 @@ def hub_cap_html(s, lang, L, title, subtitle, extra_meta=""):
     taronja de l'any, que repetien el que ja diu la línia de dades."""
     privat = (f'<a href="{s["privat_url"]}" class="hub-privat" rel="nofollow">{ICO_PANY}{L["privat_h"]}</a>'
               if s.get("privat_url") else "")
+    # Altres zones privades de la matèria (p. ex. les preguntes d'examen de l'IB,
+    # darrere de Cloudflare Access): el mateix enllaç discret, al costat.
+    for url, noms in s.get("privat_extra", []):
+        privat += f'<a href="{url}" class="hub-privat" rel="nofollow">{ICO_PANY}{noms[lang]}</a>'
     meta = [f'<span>{subtitle}</span>'] if subtitle else []
     if extra_meta:
         meta.insert(0, extra_meta)
