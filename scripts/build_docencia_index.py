@@ -160,7 +160,10 @@ def script(lang):
     const us = EST.unitats && EST.unitats[code];
     if (window.Materia && e.dataset.mena === 'assig' && us) {
       const ara = (us.find(u => u.ara) || {}).num;
-      resum = Materia.resum({ codi: code, units: us, ara });
+      // Cada tram del mapa del curs porta a la seva unitat dins la matèria
+      // (l'IB, a la promoció: «2025-2027/#id»; la resta, «#u04»).
+      const unitHref = n => { const x = us.find(v => v.num === n) || {}; return href + (x.ruta ? x.ruta.replace(/^[^#]*/, '') : '#u' + n); };
+      resum = Materia.resum({ codi: code, units: us, ara, unitHref });
     }
     full.innerHTML = `<div class="arx-pag">
       <button class="arx-torna" type="button">${LB.back}</button>

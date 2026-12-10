@@ -1678,7 +1678,7 @@ const torna = `<button class="arx-torna" type="button" onclick="surt()">${{LABEL
 // La promoció viva, amb el resum, el calendari i la informació (assets/js/materia.js),
 // amb les unitats HL, que són les de les classes.
 const MT = UNIDAD_ACTUAL && window.Materia ? {{ codi: 'ib-ai', cap: torna, calHref: '#calendari',
-  units: UNIDADES_HL.map(u => ({{ num: numDe(u), title: u.title, desc: u.intro, id: u.id }})),
+  units: UNIDADES_HL.map(u => ({{ num: numDe(u), title: u.title, desc: u.intro, id: u.id, trimestre: u.trimestre }})),
   ara: numDe(UNIDADES_HL.find(u => u.id === UNIDAD_ACTUAL) || {{ orden: '' }}),
   unitHref: n => '#' + ((UNIDADES_HL.find(u => numDe(u) === n) || {{}}).id || '') }} : null;
 function pintaUnitat(u) {{

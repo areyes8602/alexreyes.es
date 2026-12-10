@@ -1456,9 +1456,6 @@ body:has(#arx), [data-theme="dark"] body:has(#arx) { background: var(--bg); }
 .mt-resum .mt-ut { font-size: 1.5rem; }
 .mt-um { font-size: 1rem; margin: 0.45rem 0 0; }
 .mt-progres { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 4px; margin-top: 1.1rem; max-width: 32rem; }
-.mt-progres span { height: 6px; border-radius: 3px; background: var(--border); }
-.mt-progres span.fet { background: var(--accent); }
-.mt-progres span.ara { background: var(--accent-line); outline: 2px solid var(--accent); outline-offset: 1px; }
 .mt-bots { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.3rem 0 0; }
 .mt-bots .btn { text-decoration: none; }
 .mt-dbox { flex: 2 1 18rem; min-width: 0; background: var(--accent-soft); border-radius: 12px; padding: 1.1rem 1.25rem; display: flex; flex-direction: column; gap: 0.35rem; }
@@ -1603,3 +1600,37 @@ body:has(#arx) .info-card + .info-card { padding-left: 1.3rem; }
   .arx-llista.amb-data a { grid-template-columns: 1.6rem minmax(0, 1fr) auto auto; }
   .arx-llista.amb-data .arx-dt { display: inline; }
 }
+
+/* El mapa del curs (10/12/2026): la barra d'unitats es pot clicar. Cada tram
+   és una unitat, amb el número a sota, el nom en passar-hi per sobre i un
+   punt si té examen (ple si encara ha de venir). */
+.mt-progres { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 4px; margin-top: 1.1rem; max-width: 40rem; }
+.mt-progres > * { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.3rem; padding: 0.55rem 0 0.1rem; color: inherit; text-decoration: none; height: auto; background: none; border-radius: 0; outline: 0; }
+.mt-progres .mt-tram { align-self: stretch; height: 6px; border-radius: 3px; background: var(--border); transition: transform .12s, background-color .12s; }
+.mt-progres .fet .mt-tram { background: var(--accent); }
+.mt-progres .ara .mt-tram { background: var(--accent-line); outline: 2px solid var(--accent); outline-offset: 1px; }
+.mt-progres .nou-trim { margin-left: 0.55rem; }
+.mt-progres .mt-pn { font-size: 0.7rem; font-variant-numeric: tabular-nums; color: var(--text-faint); line-height: 1; }
+.mt-progres .ara .mt-pn { color: var(--accent-ink); font-weight: 700; }
+.mt-progres .sense .mt-pn { opacity: 0.55; }
+.mt-progres .mt-pex { position: absolute; top: 0; width: 6px; height: 6px; border-radius: 50%; border: 1.5px solid var(--mt-ex); background: var(--bg); }
+.mt-progres .mt-pex.ve { background: var(--mt-ex); }
+.mt-progres a:hover .mt-tram, .mt-progres a:focus-visible .mt-tram { transform: scaleY(1.6); }
+.mt-progres a:hover .mt-pn, .mt-progres a:focus-visible .mt-pn { color: var(--text); }
+.mt-progres a:hover, .mt-progres a:focus-visible { opacity: 1; }
+.mt-progres a:focus-visible .mt-tram { box-shadow: 0 0 0 2px var(--accent-line); }
+/* El nom de la unitat, a sobre del tram. */
+.mt-progres [data-tip]::after {
+  content: attr(data-tip); position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translate(-50%, 4px);
+  white-space: nowrap; font-size: 0.78rem; font-weight: 500; color: var(--bg); background: var(--text);
+  padding: 0.3rem 0.55rem; border-radius: 6px; pointer-events: none; opacity: 0; transition: opacity .12s, transform .12s; z-index: 5;
+}
+.mt-progres > *:first-child::after { left: 0; transform: translate(0, 4px); }
+.mt-progres > *:last-child::after { left: auto; right: 0; transform: translate(0, 4px); }
+.mt-progres [data-tip]:hover::after, .mt-progres [data-tip]:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+.mt-progres > *:first-child:hover::after, .mt-progres > *:first-child:focus-visible::after,
+.mt-progres > *:last-child:hover::after, .mt-progres > *:last-child:focus-visible::after { transform: translate(0, 0); }
+@media (hover: none) { .mt-progres [data-tip]::after { display: none; } }
+/* Cada tram té un ample propi (com a molt 3.2rem), no un tros d'una barra
+   fixa: amb tres unitats no queden tres trams enormes (l'Àlex, 10/12/2026). */
+.mt-progres { grid-template-columns: repeat(var(--n), minmax(0, 3.2rem)); max-width: none; }
