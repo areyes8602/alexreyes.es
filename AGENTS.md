@@ -10,7 +10,9 @@ ensuciarlo. Si vas a crear o modificar páginas, lee esto primero.
   _chrome/
     nav.es.html          ← nav canónico para páginas con html lang="es"
     nav.ca.html          ← nav canónico para páginas con html lang="ca"
-    footer.html          ← footer canónico (siempre español, mismo en root)
+    footer.html          ← footer canónico en castellano
+    footer.ca.html       ← el mismo en catalán: sync-aula-chrome.py lo pone en las
+                            páginas con lang="ca" (10/12/2026)
     ibo-disclaimer.html  ← disclaimer IBO bilingüe (sólo IB)
   apunte.template.html   ← esqueleto para nuevas páginas de apuntes
   ejercicio.template.html← esqueleto para nuevas fichas de ejercicios
@@ -46,6 +48,9 @@ ensuciarlo. Si vas a crear o modificar páginas, lee esto primero.
                             y genera las 3 páginas completas (es/ca/en) de /doctorado/cronologia/
                             con línea del tiempo vertical graduada por años (2026–2033 color
                             principal, 2034–2035 prórroga) y marcador del momento actual.
+  catala_arrel.py        ← páginas con lang="ca": migas «Inici / Docència» y pie en
+                            catalán (muchas nacieron de las plantillas en castellano).
+                            Idempotente; correr tras copiar una plantilla a una página catalana.
   build_feed.py          ← genera feed.xml (RSS 2.0) desde las noticias de la home
   plegar_soluciones.py   ← comprueba que ninguna solución de /aula/ está a la
                             vista; --apply la pliega con el ▶ de 1r BTL CCSS
@@ -940,6 +945,28 @@ materias por curso, sin buscadores y con el archivo plegado
   Lo usan la barra, la etiqueta de la cabecera, la entrada elegida del arxiu,
   los números, los botones y la franja de datos. Para colorear algo por
   sección, `var(--accent)`; nunca el verde o el lila escritos a mano.
+
+**Rediseño del 10/12/2026** (Àlex: «algo le falla»; propuesta aprobada con vista
+previa). Sustituye al «arxiu sobre gris» del 04/12:
+
+- **Página blanca, sin hoja**: el arxiu ya no es un folio con borde y sombra sobre
+  gris; una línea separa el índice del contenido.
+- **Cabecera compacta** (`hub_cap_html`): título, una línea de datos con el curso
+  como pastilla «Curs 2026–27 ▾» (abre los cursos archivados) y «Àrea privada»
+  como enlace discreto. Sin etiqueta de sección ni etiqueta naranja del año.
+- **Inicio** (`materia.js`): «Ara som a la unitat 4 de 10» con barra de progreso
+  sobre el TOTAL del curso (`total_unitats`, de la franja «Unitats»), los deberes
+  en un bloque verde claro y dos listas, «Pròximament» y «Últimes classes». Unos
+  deberes sin fecha dicen «Propera classe», no el día que se pusieron. Sin examen,
+  una línea gris, no una casilla.
+- **Unidad**: el material en una franja, los apuntes en filas con la fecha en su
+  columna y los exámenes como filas con enlaces verdes (`.exam-fila`), no tarjetas.
+- **Una sola voz**: etiquetas en Inter, sin mayúsculas espaciadas ni monoespaciada;
+  iconos de línea (`Materia.ic`), **ningún emoji**. El verde de texto y botones es
+  `--accent-ink` (#047857), que contrasta sobre blanco.
+- **Idioma**: las materias en catalán (no IB) no tienen versión en castellano: el
+  selector marca CA en la raíz y ES sale apagado (`.lang-off`, `check_i18n.py` lo acepta).
+- **Móvil**: las secciones son pestañas arriba y el contenido se ve al entrar.
 
 Si modificas estilos visuales, edita `/assets/css/aula.css` (no inline). Los
 colores de las cajas de los apuntes están en `/assets/css/apunts.css` (ver

@@ -26,6 +26,9 @@
       examen: 'Examen', entrega: 'Entrega', classe: 'Classe',
       avui: 'avui', dema: 'demà', en_dies: "d'aquí a @ dies", mes_ant: 'Mes anterior', mes_seg: 'Mes següent',
       aquest_mes: 'Aquest mes', res_mes: 'Res apuntat aquest mes.',
+      ara_som: 'Ara som a la unitat @ de @', apunts_ultima: "Apunts de l'última classe", deures_prop: 'Deures per a la propera classe',
+      deures_dia: 'Deures per al @', posats: 'Posats el @', ultimes: 'Últimes classes', totes: 'Totes',
+      cap_ex_ara: 'Cap examen anunciat de moment.', apunts_aquella: "Apunts d'aquella classe", cerca_ph: 'Cerca apunts i exàmens',
     },
     es: {
       g: 'La materia', inici: 'Inicio', inici_s: 'Lo que toca ahora', cal: 'Calendario', cal_s: 'Exámenes, entregas, deberes y clases',
@@ -38,6 +41,9 @@
       examen: 'Examen', entrega: 'Entrega', classe: 'Clase',
       avui: 'hoy', dema: 'mañana', en_dies: 'dentro de @ días', mes_ant: 'Mes anterior', mes_seg: 'Mes siguiente',
       aquest_mes: 'Este mes', res_mes: 'Nada apuntado este mes.',
+      ara_som: 'Ahora estamos en la unidad @ de @', apunts_ultima: 'Apuntes de la última clase', deures_prop: 'Deberes para la próxima clase',
+      deures_dia: 'Deberes para el @', posats: 'Puestos el @', ultimes: 'Últimas clases', totes: 'Todas',
+      cap_ex_ara: 'Ningún examen anunciado por ahora.', apunts_aquella: 'Apuntes de esa clase', cerca_ph: 'Buscar apuntes y exámenes',
     },
     en: {
       g: 'The subject', inici: 'Home', inici_s: "What's on now", cal: 'Calendar', cal_s: 'Exams, deadlines, homework and classes',
@@ -50,6 +56,9 @@
       examen: 'Exam', entrega: 'Deadline', classe: 'Class',
       avui: 'today', dema: 'tomorrow', en_dies: 'in @ days', mes_ant: 'Previous month', mes_seg: 'Next month',
       aquest_mes: 'This month', res_mes: 'Nothing on this month.',
+      ara_som: "We're on unit @ of @", apunts_ultima: 'Notes from the last class', deures_prop: 'Homework for the next class',
+      deures_dia: 'Homework for @', posats: 'Set on @', ultimes: 'Recent classes', totes: 'All',
+      cap_ex_ara: 'No exam announced yet.', apunts_aquella: 'Notes from that class', cerca_ph: 'Search notes and exams',
     },
   };
   const LOC = { ca: 'ca-ES', es: 'es-ES', en: 'en-GB' };
@@ -119,39 +128,78 @@
   }
 
   // ─── «Inici» i el resum de /docencia/ ──────────────────────────────────────
-  function caixes(cfg) {
-    const ev = esdeveniments(cfg.codi);
-    const ex = ev.find(e => e.mena === 'examen' && e.data >= AVUI);
-    const de = ev.filter(e => e.mena === 'deures' && pendent(e));
-    const ses = ag(cfg.codi).sessions || [], ult = ses.length ? ses[ses.length - 1] : null;
-    const caixa = (k, cos) => `<div class="mt-caixa"><span class="mt-k">${esc(T(k))}</span>${cos}</div>`;
-    return '<div class="mt-caixes">'
-      + caixa('proper_ex', ex ? `<strong>${esc(ex.t)}</strong><span class="mt-ks">${esc(fmt(ex.data, LLARG))} · ${esc(falta(ex.data))}</span>` : `<span class="mt-ks">${esc(T('cap_ex'))}</span>`)
-      + caixa('deures', de.length ? `<strong>${esc(de[0].prop ? T('prop_classe') : T('deures_per', fmt(de[0].data, LLARG)))}</strong><span class="mt-ks">${esc(de[0].t)}</span>${de.length > 1 ? `<span class="mt-ks">+${de.length - 1}</span>` : ''}` : `<span class="mt-ks">${esc(T('cap_deures'))}</span>`)
-      + caixa('ultima', ult ? `<strong>${esc(tl(ult.titol) || T('classe'))}</strong><span class="mt-ks">${esc(fmt(ult.data, LLARG))}</span>${enllacos(ult)}` : `<span class="mt-ks">${esc(T('cap_classe'))}</span>`)
-      + '</div>';
+  // Redisseny del 10/12/2026 (l'Àlex: «algo le falla»): sense la graella de tres
+  // caselles. A dalt, on som (la unitat d'ara, amb una barra de progrés sobre el
+  // total d'unitats del curs) i, al costat, els deures que toquen; a sota, dues
+  // llistes: el que ve i les últimes classes. Si no hi ha cap examen, una línia
+  // grisa, no una casella buida.
+  const ICO_DEURES = '<svg class="mt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+  // Els deures pendents: el primer va a la caixa i la resta, a «Pròximament».
+  function deuresPendents(cfg) { return esdeveniments(cfg.codi).filter(e => e.mena === 'deures' && pendent(e)); }
+  // La sessió del dia que es van posar uns deures, per enllaçar-ne els apunts.
+  const sessioDe = (cfg, data) => (ag(cfg.codi).sessions || []).filter(x => x.data === data).pop();
+  function progres(cfg, u) {
+    const us = cfg.units || [];
+    // El total del curs: el diu la pàgina (cfg.total) o cada unitat de /docencia/ («de»).
+    const total = Math.max(+cfg.total || +((us[0] || {}).de) || 0, us.length);
+    const pos = Math.max(1, Math.min(total, +u.num || (us.indexOf(u) + 1)));
+    let h = '';
+    for (let i = 1; i <= total; i++) h += `<span class="${i < pos ? 'fet' : i === pos ? 'ara' : ''}"></span>`;
+    return { total, pos, barra: `<div class="mt-progres" style="--n:${total}" aria-hidden="true">${h}</div>` };
   }
-  function proximament(cfg, n) {
-    const ev = esdeveniments(cfg.codi).filter(e => e.mena !== 'classe' && pendent(e)).slice(0, n || 6);
-    return `<div class="mt-sec"><div class="mt-sec-h"><h3 class="arx-h3">${esc(T('prox'))}</h3>${cfg.calHref ? `<a href="${esc(cfg.calHref)}" class="mt-mes">${esc(T('veure_cal'))} ›</a>` : ''}</div>`
-      + (ev.length ? `<ul class="mt-llista">${ev.map(fila).join('')}</ul>` : `<p class="mt-buit">${esc(T('res_prox'))}</p>`) + '</div>';
-  }
-  function targetaUnitat(cfg, ambDesc) {
+  function blocAra(cfg, ambBotons) {
     const u = unitatAra(cfg); if (!u) return '';
-    const us = cfg.units || [], seg = us[us.indexOf(u) + 1];
-    const desc = ambDesc ? tl(u.desc) : '';
-    return `<div class="mt-unitat"><span class="mt-k">${esc(T('unitat_de', +u.num || u.num, us.length))} <span class="arx-ara">${esc(T('ara'))}</span></span>`
-      + `<h3 class="mt-ut">${esc(tl(u.title))}</h3>${desc ? `<p class="mt-um">${esc(desc)}</p>` : ''}${seg ? `<p class="mt-um">${esc(T('despres', tl(seg.title)))}</p>` : ''}`
-      + (cfg.unitHref ? `<p class="mt-boto"><a class="btn btn-primary" href="${esc(cfg.unitHref(u.num))}">${esc(T('obre_unitat'))}</a></p>` : '') + '</div>';
+    const p = progres(cfg, u), desc = tl(u.desc);
+    const ses = ag(cfg.codi).sessions || [], ult = ses.length ? ses[ses.length - 1] : null;
+    const bots = ambBotons && cfg.unitHref
+      ? `<p class="mt-bots"><a class="btn btn-primary" href="${esc(cfg.unitHref(u.num))}">${esc(T('obre_unitat'))}</a>`
+        + (ult && ult.apunts ? `<a class="btn btn-secondary" href="${esc(ult.apunts)}">${esc(T('apunts_ultima'))}</a>` : '') + '</p>'
+      : '';
+    return `<div class="mt-ara"><span class="mt-k">${esc(T('ara_som', p.pos, p.total))}</span>`
+      + `<h3 class="mt-ut">${esc(tl(u.title))}</h3>${desc ? `<p class="mt-um">${esc(desc)}</p>` : ''}${p.barra}${bots}</div>`;
+  }
+  function blocDeures(cfg) {
+    const de = deuresPendents(cfg)[0];
+    if (!de) return '';
+    const cap = de.prop ? T('deures_prop') : T('deures_dia', fmt(de.data, LLARG));
+    const ses = de.prop ? sessioDe(cfg, de.data) : null;
+    const peu = de.prop ? esc(T('posats', fmt(de.data, LLARG))) + (ses && ses.apunts ? ` · <a href="${esc(ses.apunts)}">${esc(T('apunts_aquella'))}</a>` : '') : esc(falta(de.data));
+    return `<div class="mt-dbox"><span class="mt-dk">${ICO_DEURES}${esc(cap)}</span><p class="mt-dt">${esc(de.t)}</p><span class="mt-ks">${peu}</span></div>`;
+  }
+  // El que ve: exàmens, entregues i deures (menys els de la caixa), amb la data
+  // a l'esquerra. Uns deures sense dia diuen «Propera classe», no el dia que es van posar.
+  function proximament(cfg, n) {
+    const primer = deuresPendents(cfg)[0];
+    const ev = esdeveniments(cfg.codi).filter(e => e.mena !== 'classe' && pendent(e) && e !== primer && !(primer && e.prop && primer.prop && e.t === primer.t && e.data === primer.data)).slice(0, n || 6);
+    const hiHaEx = esdeveniments(cfg.codi).some(e => e.mena === 'examen' && e.data >= AVUI);
+    const files = ev.map(e => {
+      const quan = e.prop ? T('prop_classe') : fmt(e.data);
+      const sub = e.prop ? T('posats', fmt(e.data)) : (e.s || falta(e.data));
+      return `<li class="mt-f"><span class="mt-d">${esc(quan)}</span><span class="mt-c"><span class="mt-t">${esc(e.t)}</span><span class="mt-fs">${esc(sub)}</span></span><span class="mt-x">${pill(e.mena)}</span></li>`;
+    }).join('');
+    const buit = !ev.length && !primer ? `<p class="mt-buit">${esc(T('res_prox'))}</p>` : '';
+    const capEx = hiHaEx ? '' : `<p class="mt-buit">${esc(T('cap_ex_ara'))}</p>`;
+    return `<div class="mt-sec"><div class="mt-sec-h"><h3 class="arx-h3">${esc(T('prox'))}</h3>${cfg.calHref ? `<a href="${esc(cfg.calHref)}" class="mt-mes">${esc(T('veure_cal'))}</a>` : ''}</div>`
+      + (files ? `<ul class="mt-llista">${files}</ul>` : '') + buit + capEx + '</div>';
+  }
+  // «Medias muestrales (4 dic)»: la data ja és a la seva columna.
+  const senseData = t => String(t || '').replace(/\s*\(\d{1,2}\s+[^()\d]+\)$/, '');
+  function ultimes(cfg, n) {
+    const ses = (ag(cfg.codi).sessions || []).slice(-(n || 3)).reverse();
+    if (!ses.length) return `<div class="mt-sec"><h3 class="arx-h3">${esc(T('ultimes'))}</h3><p class="mt-buit">${esc(T('cap_classe'))}</p></div>`;
+    return `<div class="mt-sec"><div class="mt-sec-h"><h3 class="arx-h3">${esc(T('ultimes'))}</h3>${cfg.calHref ? `<a href="${esc(cfg.calHref)}" class="mt-mes">${esc(T('totes'))}</a>` : ''}</div>`
+      + `<ul class="mt-llista">${ses.map(x => `<li class="mt-f"><span class="mt-d">${esc(fmt(x.data))}</span><span class="mt-c"><span class="mt-t">${esc(senseData(tl(x.titol)) || T('classe'))}</span></span><span class="mt-x">${enllacos(x)}</span></li>`).join('')}</ul></div>`;
   }
   function pintaInici(cfg) {
     if (!OK) return `<div class="arx-pag">${cfg.cap || ''}</div>`;
-    return `<div class="arx-pag mt">${cfg.cap || ''}${targetaUnitat(cfg, true)}${caixes(cfg)}${proximament(cfg)}</div>`;
+    return `<div class="arx-pag mt">${cfg.cap || ''}<div class="mt-dalt">${blocAra(cfg, true)}${blocDeures(cfg)}</div>`
+      + `<div class="mt-dues">${proximament(cfg)}${ultimes(cfg)}</div></div>`;
   }
-  // El resum de /docencia/: el mateix, sense el botó de la unitat.
+  // El resum de /docencia/: el mateix, sense els botons de la unitat.
   function resum(cfg) {
     if (!OK) return '';
-    return `<div class="mt mt-resum">${targetaUnitat(Object.assign({}, cfg, { unitHref: null }), false)}${caixes(cfg)}${proximament(cfg, 4)}</div>`;
+    return `<div class="mt mt-resum"><div class="mt-dalt">${blocAra(cfg, false)}${blocDeures(cfg)}</div>`
+      + `<div class="mt-dues">${proximament(cfg, 4)}${ultimes(cfg, 2)}</div></div>`;
   }
 
   // ─── El calendari del mes ──────────────────────────────────────────────────
@@ -223,7 +271,29 @@
     examens: '<rect x="5.5" y="4" width="13" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/>',
     syllabus: '<path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 19.5A2 2 0 0 0 6 21.5h14M8.5 7.5h7"/>',
     cerca: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
+    apunts: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
+    manuscrit: '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+    fitxa: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/>',
+    formulari: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h3M13 12h3M8 16h3M13 16h3"/>',
   };
+  // El material de les unitats el pinten els hubs amb una emoji per tipus: aquí
+  // es canvia per la icona de línia que li toca (l'Àlex, 10/12/2026: cap emoji).
+  const PER_EMOJI = { '📄': 'apunts', '✍️': 'manuscrit', '✍': 'manuscrit', '📝': 'fitxa', '📋': 'examens', '📐': 'formulari' };
+  const icEmoji = e => PER_EMOJI[e] ? ic(PER_EMOJI[e]) : '';
+  // El cercador de l'índex: un camp i dos botons, cap als dos bancs, amb el
+  // text a l'adreça (els bancs llegeixen «q» del hash).
+  function cerca(bancs, etiqueta, apunts, ex) {
+    return `<form class="arx-cerca" role="search"><label class="arx-cerca-c">${ic('cerca')}<input type="search" name="q" placeholder="${esc(T('cerca_ph'))}" aria-label="${esc(etiqueta || T('cerca_ph'))}"></label>`
+      + `<div class="arx-cerca-b"><button type="submit" data-b="${esc(bancs.apunts)}">${esc(apunts)}</button><button type="submit" data-b="${esc(bancs.ex)}">${esc(ex)}</button></div></form>`;
+  }
+  document.addEventListener('submit', ev => {
+    const f = ev.target.closest && ev.target.closest('.arx-cerca');
+    if (!f) return;
+    ev.preventDefault();
+    const b = (ev.submitter && ev.submitter.dataset.b) || f.querySelector('[data-b]').dataset.b;
+    const q = f.querySelector('input').value.trim();
+    location.href = b + (q ? (b.includes('#') ? '&' : '#') + 'q=' + encodeURIComponent(q) : '');
+  });
   const ic = nom => `<svg class="arx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[nom] || ''}</svg>`;
   // Una entrada de l'índex: icona, nom i, si cal, el comptador. Sense descripció
   // a sota (l'Àlex, 04/12/2026): el nom ja diu què hi ha.
@@ -271,5 +341,5 @@
     panell.querySelectorAll('.arx-mou [data-va]').forEach(b => b.addEventListener('click', () => b.dataset.va && ves(b.dataset.va)));
   }
 
-  window.Materia = { carrega, index, indexInfo, pinta, resum, lliga, IDS, T, ic, item, capUnitat, lligaUnitat };
+  window.Materia = { carrega, index, indexInfo, pinta, resum, lliga, IDS, T, ic, icEmoji, cerca, item, capUnitat, lligaUnitat };
 })();

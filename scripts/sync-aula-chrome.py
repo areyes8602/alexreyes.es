@@ -11,8 +11,9 @@ Por qué: cuando cambias el menú de navegación o el footer, modificarlo a mano
         lang="es" → nav.es.html (label "Docencia")
         lang="ca" → nav.ca.html (label "Docència")
         otros lang → se omite el nav, pero footer/ibo se sincronizan
-  4. Sustituye <footer>...</footer> por el footer canónico (siempre español, es el
-     patrón consistente en todas las páginas a la raíz)
+  4. Sustituye <footer>...</footer> por el footer canónico del idioma de la página:
+     footer.ca.html si lang="ca" (10/12/2026: las páginas en catalán llevaban el pie
+     en castellano), footer.html en el resto
   5. Sustituye <aside class="ibo-disclaimer">...</aside> por el canónico (sólo si
      ya existe en el archivo: el disclaimer es opcional y específico de páginas IB)
   6. Reporta diff por archivo
@@ -147,8 +148,9 @@ def sync_file(html_path, navs_by_lang, footer_html, ibo_html, dry_run=False):
     else:
         warnings.append(f'lang-desconocido:{lang}')
 
-    # Sincronizar <footer>...</footer> (siempre el español canónico)
-    text2, changed = replace_block(text, r'<footer>\s*\n', '</footer>', footer_html)
+    # Sincronizar <footer>...</footer>: el del idioma de la página (catalán o castellano)
+    footer_pagina = footer_html.get(lang, footer_html['es']) if isinstance(footer_html, dict) else footer_html
+    text2, changed = replace_block(text, r'<footer>\s*\n', '</footer>', footer_pagina)
     if changed and text2 != text:
         text = text2
         changes.append('footer')
@@ -185,7 +187,7 @@ def main():
         'es': load_template('nav.es.html'),
         'ca': load_template('nav.ca.html'),
     }
-    footer_html = load_template('footer.html')
+    footer_html = {'es': load_template('footer.html'), 'ca': load_template('footer.ca.html')}
     ibo_html = load_template('ibo-disclaimer.html')
 
     if only:

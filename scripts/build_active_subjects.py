@@ -26,6 +26,8 @@ LABELS = {
         "doctorado_nav": "Doctorado", "notas_nav": "Notas", "cv_nav": "CV", "contacto_nav": "Contacto",
         "info_cta_h": "Información de la asignatura",
         "privat_h": "Área privada",
+        "lang_no_es": "Esta materia se imparte en catalán: no tiene versión en castellano.",
+        "llicencies": "Licencias",
         "info_cta_p": "Horario, criterios de evaluación, temario, calendario y material necesario.",
         "year_picker_label": "Curso",
         "year_picker_current": "actual",
@@ -110,6 +112,8 @@ LABELS = {
         "doctorado_nav": "Doctorat", "notas_nav": "Notes", "cv_nav": "CV", "contacto_nav": "Contacte",
         "info_cta_h": "Informació de l'assignatura",
         "privat_h": "Àrea privada",
+        "lang_no_es": "Aquesta matèria es fa en català: no té versió en castellà.",
+        "llicencies": "Llicències",
         "info_cta_p": "Horari, criteris d'avaluació, temari, calendari i material necessari.",
         "year_picker_label": "Curs",
         "year_picker_current": "actual",
@@ -194,6 +198,8 @@ LABELS = {
         "doctorado_nav": "PhD", "notas_nav": "Notes", "cv_nav": "CV", "contacto_nav": "Contact",
         "info_cta_h": "Subject information",
         "privat_h": "Private area",
+        "lang_no_es": "This subject is taught in Catalan: there is no Spanish version.",
+        "llicencies": "Licences",
         "info_cta_p": "Schedule, assessment criteria, syllabus, calendar and required material.",
         "year_picker_label": "Year",
         "year_picker_current": "current",
@@ -740,10 +746,20 @@ def lang_prefix(lang):
     return "" if lang == "es" else f"/{lang}"
 
 
-def lang_switch(lang, code):
+def lang_switch(lang, code, sense_es=False):
+    """ES · CA · EN. Les matèries que es fan en català (`sense_es`) no tenen versió
+    en castellà: l'arrel /docencia/<codi>/ és la catalana, així que CA porta a
+    l'arrel i ES surt apagat, amb el perquè al títol (l'Àlex, 10/12/2026: sortia
+    «ES» marcat sobre una pàgina en català)."""
     parts = []
     for l in ("es", "ca", "en"):
-        href = f"/docencia/{code}/" if l == "es" else f"/{l}/docencia/{code}/"
+        if sense_es and l == "es":
+            parts.append(f'<span class="lang-off" title="{LABELS[lang]["lang_no_es"]}">ES</span>')
+            continue
+        if l == "es" or (l == "ca" and sense_es):
+            href = f"/docencia/{code}/"
+        else:
+            href = f"/{l}/docencia/{code}/"
         cls = ' class="lang-active"' if l == lang else ""
         parts.append(f'<a href="{href}"{cls}>{l.upper()}</a>')
     return '<span class="lang-sep">&middot;</span>'.join(parts)
@@ -818,13 +834,13 @@ def head_block(L, title, desc, code, extra_styles=""):
 </head>"""
 
 
-def nav_html(lang, code):
+def nav_html(lang, code, sense_es=False):
     return f"""<nav>
   <div class="nav-inner">
     <a href="{lang_prefix(lang)}/" class="nav-brand">alexreyes.es</a>
     <div class="nav-links">{nav_block(lang)}</div>
     <div class="nav-right">
-      <div class="lang-sw">{lang_switch(lang, code)}</div>
+      <div class="lang-sw">{lang_switch(lang, code, sense_es)}</div>
       <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
       <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
         <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
@@ -840,13 +856,56 @@ def footer_html(L):
   <div class="container">
     <div class="footer-inner">
       <span><strong>Àlex Reyes</strong> &middot; {L['footer_brand']}</span>
-      <span>Barcelona &middot; &copy; 2026 Àlex Reyes &middot; <a href="/assets/NOTICES.txt" style="color:inherit">Licencias</a></span>
+      <span>Barcelona &middot; &copy; 2026 Àlex Reyes &middot; <a href="/assets/NOTICES.txt" style="color:inherit">{L['llicencies']}</a></span>
     </div>
   </div>
 </footer>"""
 
 
 # ─── Render: regular subject hub (2eso, ccss-1btl) ───────────────
+def total_unitats(s):
+    """Les unitats del curs, no només les publicades: les diu la franja de dades
+    («Unitats: 10»). L'índex deia «4 de 4» quan el curs en té deu."""
+    for c in s.get("info_grid", []):
+        lab = c.get("label")
+        if isinstance(lab, dict) and lab.get("ca") == "Unitats":
+            v = picker_lang_value(c.get("value"), "ca")
+            if str(v).isdigit():
+                return max(int(v), len(s.get("units", [])))
+    return len(s.get("units", []))
+
+
+ICO_PANY = ('<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            'stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" '
+            'height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>')
+
+
+def hub_cap_html(s, lang, L, title, subtitle, extra_meta=""):
+    """La capçalera d'un hub (redisseny del 10/12/2026): el títol, una línia de
+    dades amb el curs com a pastilla que obre els cursos arxivats, i l'àrea
+    privada com un enllaç discret. Sense l'etiqueta de secció ni l'etiqueta
+    taronja de l'any, que repetien el que ja diu la línia de dades."""
+    privat = (f'<a href="{s["privat_url"]}" class="hub-privat" rel="nofollow">{ICO_PANY}{L["privat_h"]}</a>'
+              if s.get("privat_url") else "")
+    meta = [f'<span>{subtitle}</span>'] if subtitle else []
+    if extra_meta:
+        meta.insert(0, extra_meta)
+    curs = year_picker_html(s, lang, L)
+    if curs:
+        meta.append(curs)
+    elif s.get("tag_year"):
+        meta.append(f'<span>{s["tag_year"]}</span>')
+    sep = '<span class="hub-sep" aria-hidden="true">·</span>'
+    return f"""    <div class="hub-cap">
+      <div class="hub-cap-t">
+        <h1>{title}</h1>
+        <div class="hub-meta">{sep.join(meta)}</div>
+      </div>
+      {privat}
+    </div>
+"""
+
+
 def year_picker_html(s, lang, L):
     """Selector de curso: el vivo primero, luego los archivados (más reciente antes).
 
@@ -871,12 +930,11 @@ def year_picker_html(s, lang, L):
         parts.append(f'\n        <a href="{href}"{cls}>{year} ({note})</a>')
     items = "".join(parts)
     empty = f'\n        <p class="year-empty">{L["year_picker_empty"]}</p>' if len(rows) == 1 else ""
-    return f"""    <details class="year-picker">
-      <summary>📅 {L['year_picker_label']} {viewing}</summary>
-      <div class="year-menu">{items}{empty}
-      </div>
-    </details>
-"""
+    # Una pastilla «Curs 2026–27 ▾» dins la línia de dades; en obrir-la, els cursos.
+    return (f'<details class="curs-tria"><summary>{L["year_picker_label"]} {viewing}'
+            f'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            f'stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>'
+            f'<div class="curs-menu">{items}{empty}</div></details>')
 
 
 def archived_variant(s, a):
@@ -963,8 +1021,6 @@ def render_regular_hub(s, lang):
     # Botón al área privada, junto al título y solo si la asignatura la tiene.
     # El contenido no está aquí: vive tras el gate de functions/<zona>/. Mismo
     # markup que en build_archived_subjects.py, para que se vean iguales.
-    titol_html = titol_amb_privat(s, title, L)
-    section_label = picker_lang_value(s["section_label"], lang)
     info_url = f"{lang_prefix(lang)}/docencia/{code}/info/"
 
     # Etiqueta del curs tal com l'escriu el banc d'exercicis: "2026-2027".
@@ -986,7 +1042,6 @@ def render_regular_hub(s, lang):
     # Year picker: curso vivo arriba + un enlace por año archivado.
     # `s` puede ser la asignatura viva o la variante derivada de un año archivado
     # (misma función de render, distinto `code` y distintas unidades).
-    year_picker = year_picker_html(s, lang, L)
 
     # Sin unidades (curso vivo aún sin temario): estado vacío en vez de hueco mudo.
     units_empty = ("" if s["units"] else
@@ -999,7 +1054,7 @@ def render_regular_hub(s, lang):
                        f'gap:.75rem;align-items:flex-start;padding:.85rem 1rem;margin-bottom:1.25rem;'
                        f'border:1px solid var(--border);border-left:3px solid #6b7280;'
                        f'border-radius:var(--radius-sm,6px);background:var(--bg-subtle)">'
-                       f'<span aria-hidden="true">🗄️</span><span style="font-size:.92rem;'
+                       f'<span style="font-size:.92rem;'
                        f'color:var(--text-soft)">{L["archived_year_notice"]}</span></aside>\n')
 
     breadcrumb = (
@@ -1012,7 +1067,7 @@ def render_regular_hub(s, lang):
 
     info_grid = info_grid_html(s["info_grid"], lang)
     months_js = json.dumps(MONTHS[lang])
-    info_cta = (f'<a href="{info_url}" class="info-cta"><span class="info-cta-icon">📋</span>'
+    info_cta = (f'<a href="{info_url}" class="info-cta"><span class="info-cta-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.01"/></svg></span>'
                 f'<div class="info-cta-body"><h3>{L["info_cta_h"]}</h3><p>{L["info_cta_p"]}</p></div>'
                 f'<span class="info-cta-arrow">→</span></a>')
     # Al curs viu, la informació és un full més de l'arxiu («Informació», assets/js/materia.js);
@@ -1039,22 +1094,14 @@ def render_regular_hub(s, lang):
 
     return f"""{head_block(L, title, subtitle, code)}
 <body>
-{nav_html(lang, code)}
+{nav_html(lang, code, sense_es=True)}
 
 <main>
-  <div class="container ample" style="padding-top:2.2rem;padding-bottom:5rem">
+  <div class="container ample" style="padding-top:1.6rem;padding-bottom:4rem">
 
     <div class="breadcrumb">{breadcrumb}</div>
 
-{archived_banner}{year_picker}    <div class="page-header">
-      <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.6rem;flex-wrap:wrap">
-        <span class="section-label">{section_label}</span>
-        <span class="tag tag-orange">{s['tag_year']}</span>
-      </div>
-      {titol_html}
-      <p style="font-size:0.98rem;color:var(--text-soft)">{subtitle}</p>
-    </div>
-{notice_html}{info_block}
+{archived_banner}{hub_cap_html(s, lang, L, title, subtitle)}{notice_html}{info_block}
     <div class="arx" id="arx">
       <div class="arx-l" id="arx-l" role="navigation" aria-label="{L['units_h2_regular']}">{units_empty}</div>
       <section class="arx-p" id="arx-p" aria-live="polite"></section>
@@ -1126,18 +1173,20 @@ function unitatAra() {{
 }}
 const ARA = UNITS.length ? unitatAra() : null;
 const TORNA = `<button class="arx-torna" type="button" onclick="surt()">${{LABELS_JS.arx_back}}</button>`;
-const MT = VIVA && window.Materia ? {{ codi: {json.dumps(s['code'])}, units: UNITS, ara: ARA, unitHref: n => '#u' + n, calHref: '#calendari', cap: TORNA}} : null;
+const MT = VIVA && window.Materia ? {{ codi: {json.dumps(s['code'])}, units: UNITS, total: {total_unitats(s)}, ara: ARA, unitHref: n => '#u' + n, calHref: '#calendari', cap: TORNA}} : null;
 
 function renderExamCard(col, ejs) {{
   const ptos = ejs.reduce((s,e) => s + (e.puntuacion||0), 0);
   const npreg = ejs.length;
-  const pdfBtn = col.pdf_enunciados ? `<a class="exam-card-btn pdf" href="${{escHtml(col.pdf_enunciados)}}" target="_blank" rel="noopener" title="${{LABELS_JS.exam_btn_pdf}}">📄 ${{LABELS_JS.exam_btn_pdf}}</a>` : '';
-  const idxBtn = col.url_index ? `<a class="exam-card-btn html" href="${{escHtml(col.url_index)}}">📋 ${{LABELS_JS.exam_btn_html}}</a>` : '';
-  return `<article class="exam-card"><div class="exam-card-head"><span class="exam-card-date">${{escHtml(fmtFecha(col.fecha))}}</span>${{col.grupo?`<span class="tag tag-orange" style="font-size:0.7rem">${{escHtml(col.grupo)}}</span>`:''}}</div><h3 class="exam-card-title">${{escHtml(col.titulo||col.id)}}</h3><p class="exam-card-meta">${{npreg}} ${{npreg===1?LABELS_JS.exam_question:LABELS_JS.exam_questions}} &middot; ${{ptos}} ${{LABELS_JS.exam_points}}</p><div class="exam-card-actions">${{idxBtn}}${{pdfBtn}}</div></article>`;
+  const pdfBtn = col.pdf_enunciados ? `<a href="${{escHtml(col.pdf_enunciados)}}" target="_blank" rel="noopener">${{LABELS_JS.exam_btn_pdf}}</a>` : '';
+  const idxBtn = col.url_index ? `<a href="${{escHtml(col.url_index)}}">${{LABELS_JS.exam_btn_html}}</a>` : '';
+  // Una fila: la data, el títol amb les preguntes i els punts, i els enllaços (10/12/2026).
+  return `<article class="exam-fila"><span class="exam-fila-d">${{escHtml(fmtFecha(col.fecha))}}</span><div class="exam-fila-c"><h3 class="exam-fila-t">${{escHtml(col.titulo||col.id)}}</h3><p class="exam-fila-m">${{col.grupo?`${{escHtml(col.grupo)}} &middot; `:''}}${{npreg}} ${{npreg===1?LABELS_JS.exam_question:LABELS_JS.exam_questions}} &middot; ${{ptos}} ${{LABELS_JS.exam_points}}</p></div><div class="exam-fila-a">${{idxBtn}}${{pdfBtn}}</div></article>`;
 }}
 function buildSectionCard(href, icon, label) {{
-  if (href) return `<a href="${{href}}" class="chapter-section available" style="text-decoration:none"><span>${{icon}}</span><span>${{label}}</span></a>`;
-  return `<div class="chapter-section empty"><span>${{icon}}</span><span>${{label}}</span></div>`;
+  const ico = (window.Materia && Materia.icEmoji(icon)) || '';
+  if (href) return `<a href="${{href}}" class="chapter-section available" style="text-decoration:none">${{ico}}<span>${{label}}</span></a>`;
+  return `<div class="chapter-section empty">${{ico}}<span>${{label}}</span></div>`;
 }}
 
 // Els apunts d'una unitat, de l'índex del banc d'apunts: un per apartat, en
@@ -1177,17 +1226,19 @@ function pintaIndex(triat) {{
   const enUnitat = /^u\\d+$/.test(triat);
   const uIni = enUnitat ? triat : 'u' + (ARA || (UNITS[0] || {{}}).num || '');
   let html = MT ? Materia.index(triat, MT) : '';
-  if (UNITS.length) html += entrada(triat, uIni, LABELS_JS.arx_g_units, 'unitats', UNITS.length);
+  // Les publicades sobre el total del curs: «4/10» (10/12/2026).
+  if (UNITS.length) html += entrada(triat, uIni, LABELS_JS.arx_g_units, 'unitats', MT && MT.total > UNITS.length ? `${{UNITS.length}}/${{MT.total}}` : UNITS.length);
   const nG = EST.examsOk ? totsAra().length + Object.values(EST.prev).reduce((a, l) => a + l.length, 0) : '';
   html += entrada(triat, 'globals', LABELS_JS.exams_h2, 'examens', nG);
   if (MT) html += Materia.indexInfo(triat);
-  html += `<div class="arx-g">${{LABELS_JS.cerca_g}}</div>` + entrada(triat, '', LABELS_JS.cerca_apunts, 'cerca', '↗', BANCS.apunts) + entrada(triat, '', LABELS_JS.cerca_ex, 'cerca', '↗', BANCS.ex);
+  html += window.Materia ? Materia.cerca(BANCS, LABELS_JS.cerca_g, LABELS_JS.cerca_apunts, LABELS_JS.cerca_ex)
+    : `<div class="arx-g">${{LABELS_JS.cerca_g}}</div>` + entrada(triat, '', LABELS_JS.cerca_apunts, 'cerca', '↗', BANCS.apunts) + entrada(triat, '', LABELS_JS.cerca_ex, 'cerca', '↗', BANCS.ex);
   nav.innerHTML = html;
 }}
 
 function pintaUnitat(u) {{
   const exs = (EST.byUnit[u.num]||[]).slice().sort((a,b) => (a.col.fecha||'').localeCompare(b.col.fecha||''));
-  const meta = (u.llibre || u.inici || u.trimestre) ? `<div class="unit-meta">${{u.llibre?`<span>📖 ${{LABELS_JS.unit_meta_book}} ${{escHtml(u.llibre)}}</span>`:''}}${{u.inici?`<span>📅 ${{escHtml(u.inici)}} → ${{escHtml(u.final||'')}}</span>`:''}}${{u.trimestre?`<span>🎯 ${{escHtml(etiquetaTrim(u.trimestre))}}</span>`:''}}</div>` : '';
+  const meta = (u.llibre || u.inici || u.trimestre) ? `<div class="unit-meta">${{u.llibre?`<span>${{LABELS_JS.unit_meta_book}} ${{escHtml(u.llibre)}}</span>`:''}}${{u.inici?`<span>${{escHtml(u.inici)}} – ${{escHtml(u.final||'')}}</span>`:''}}${{u.trimestre?`<span>${{escHtml(etiquetaTrim(u.trimestre))}}</span>`:''}}</div>` : '';
   const prev = (EST.prevByUnit[u.num]||[]).slice().sort((a,b) => (b.col.fecha||'').localeCompare(a.col.fecha||''));
   // El material, igual i en el mateix ordre a totes les matèries (també a l'IB):
   // apunts, apunts manuscrits, llista d'exercicis i exàmens. El que no hi és surt apagat.
@@ -1196,7 +1247,7 @@ function pintaUnitat(u) {{
     buildSectionCard(u.apunts, '📄', LABELS_JS.section_card_apunts),
     buildSectionCard(u.manuscrits, '✍️', LABELS_JS.section_card_manuscrits),
     buildSectionCard(u.fitxes, '📝', LABELS_JS.section_card_fitxes),
-    nEx ? `<a href="#" class="chapter-section available" style="text-decoration:none" onclick="document.getElementById('arx-examens').scrollIntoView({{behavior:'smooth',block:'start'}});return false"><span>📋</span><span>${{LABELS_JS.section_card_examens}}</span><span class="chapter-section-meta">${{nEx}}</span></a>` : buildSectionCard(null, '📋', LABELS_JS.section_card_examens),
+    nEx ? `<a href="#" class="chapter-section available" style="text-decoration:none" onclick="document.getElementById('arx-examens').scrollIntoView({{behavior:'smooth',block:'start'}});return false">${{(window.Materia && Materia.icEmoji('📋')) || ''}}<span>${{LABELS_JS.section_card_examens}}</span><span class="chapter-section-meta">${{nEx}}</span></a>` : buildSectionCard(null, '📋', LABELS_JS.section_card_examens),
     u.formulari ? buildSectionCard(u.formulari, '📐', LABELS_JS.section_card_formulari) : '',
   ].join('');
   const ap = apuntsDe(u);
@@ -1204,7 +1255,11 @@ function pintaUnitat(u) {{
   if (u.apunts) {{
     if (ap === null) apHtml = `<p class="arx-buit">…</p>`;
     else if (!ap.length) apHtml = `<p class="arx-buit">${{LABELS_JS.arx_no_apunts}}</p>`;
-    else apHtml = `<ol class="arx-llista">${{ap.map(a => `<li><a href="${{escHtml(a.url)}}"><span class="arx-num">${{escHtml(a.num||'')}}</span><span>${{escHtml(a.titol)}}</span><span class="arx-fl">→</span></a></li>`).join('')}}</ol>`;
+    else apHtml = `<ol class="arx-llista amb-data">${{ap.map(a => {{
+      // «Domini d'una funció (2 des)»: la data va a la seva columna.
+      const m = String(a.titol).match(/^(.*?)\\s*\\((\\d{{1,2}}\\s+[^()\\d]+)\\)$/);
+      return `<li><a href="${{escHtml(a.url)}}"><span class="arx-num">${{escHtml(a.num||'')}}</span><span class="arx-dt">${{m ? escHtml(m[2]) : ''}}</span><span>${{escHtml(m ? m[1] : a.titol)}}</span><span class="arx-fl">→</span></a></li>`;
+    }}).join('')}}</ol>`;
   }} else apHtml = `<p class="arx-buit">${{LABELS_JS.arx_no_apunts}}</p>`;
   // Primer els d'aquest curs; després els d'aquesta unitat en cursos anteriors.
   const exHtml = EST.examsOk === null ? '' : ((exs.length || !prev.length)
@@ -1212,7 +1267,7 @@ function pintaUnitat(u) {{
     : '') + (prev.length ? `<p class="arx-sub">${{LABELS_JS.exams_prev}}</p><div class="exam-list">${{prev.map(({{col,ejs}}) => renderExamCard(col, ejs)).join('')}}</div>` : '');
   return `<div class="arx-pag">
     <button class="arx-torna" type="button" onclick="surt()">${{LABELS_JS.arx_back}}</button>
-    ${{window.Materia ? Materia.capUnitat(u.num, u.title, UNITS.map(x => ({{ id: 'u' + x.num, num: x.num, title: x.title }})), 'u' + u.num, u.num === ARA, LABELS_JS.arx_now) : `<div class="arx-cap"><span class="arx-capn">${{u.num}}</span><h2>${{escHtml(u.title)}}</h2></div>`}}
+    ${{window.Materia ? Materia.capUnitat(u.num, u.title, UNITS.map(x => ({{ id: 'u' + x.num, num: x.num, title: x.title }})), 'u' + u.num, VIVA && u.num === ARA, LABELS_JS.arx_now) : `<div class="arx-cap"><span class="arx-capn">${{u.num}}</span><h2>${{escHtml(u.title)}}</h2></div>`}}
     ${{meta}}<p class="arx-desc">${{escHtml(u.desc||'')}}</p>
     <h3 class="arx-h3">${{LABELS_JS.arx_material_h}}</h3>
     <div class="chapter-sections">${{seccions}}</div>
@@ -1433,7 +1488,7 @@ def render_ib_hub(s, lang):
 
     info_grid = info_grid_html(s["info_grid"], lang)
     months_js = json.dumps(MONTHS[lang])
-    info_cta = (f'<a href="{info_url}" class="info-cta"><span class="info-cta-icon">📋</span>'
+    info_cta = (f'<a href="{info_url}" class="info-cta"><span class="info-cta-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.01"/></svg></span>'
                 f'<div class="info-cta-body"><h3>{L["info_cta_h"]}</h3><p>{L["info_cta_p"]}</p></div>'
                 f'<span class="info-cta-arrow">→</span></a>')
     # La promoció viva porta la informació dins de l'arxiu («Informació»); les examinades, a dalt.
@@ -1448,7 +1503,7 @@ def render_ib_hub(s, lang):
                        f'gap:.75rem;align-items:flex-start;padding:.85rem 1rem;margin-bottom:1.25rem;'
                        f'border:1px solid var(--border);border-left:3px solid #6b7280;'
                        f'border-radius:var(--radius-sm,6px);background:var(--bg-subtle)">'
-                       f'<span aria-hidden="true">\U0001F5C4\uFE0F</span><span style="font-size:.92rem;'
+                       f'<span style="font-size:.92rem;'
                        f'color:var(--text-soft)">{L["archived_year_notice"]}</span></aside>\n')
 
     return f"""{head_block(L, title, subtitle, code)}
@@ -1456,22 +1511,11 @@ def render_ib_hub(s, lang):
 {nav_html(lang, code)}
 
 <main>
-  <div class="container ample" style="padding-top:2.2rem;padding-bottom:5rem">
+  <div class="container ample" style="padding-top:1.6rem;padding-bottom:4rem">
 
     <div class="breadcrumb">{breadcrumb}</div>
 
-{archived_banner}
-    <div class="page-header">
-      <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.6rem;flex-wrap:wrap">
-        <span class="section-label">{s['section_label']}</span>
-        <span class="level-badge level-hl">HL</span>
-        <span class="level-badge level-sl">SL</span>
-        <span class="tag tag-orange">{s['tag_year']}</span>
-      </div>
-      {titol_amb_privat(s, title, L)}
-      <p style="font-size:0.98rem;color:var(--text-soft)">{subtitle}</p>
-    </div>
-
+{archived_banner}{hub_cap_html(s, lang, L, title, subtitle, '<span><span class="level-badge level-hl">HL</span> <span class="level-badge level-sl">SL</span></span>')}
 {info_block}
 
     <!-- L'arxiu, com als altres hubs: a l'esquerra les unitats (HL o SL), els
@@ -1516,14 +1560,16 @@ function escHtml(s) {{ return String(s||'').replace(/[&<>"']/g, c => ({{'&':'&am
 function renderExamCard(col, ejs) {{
   const ptos = ejs.reduce((s,e) => s + (e.puntuacion||0), 0);
   const npreg = ejs.length;
-  const pdfBtn = col.pdf_enunciados ? `<a class="exam-card-btn pdf" href="${{escHtml(col.pdf_enunciados)}}" target="_blank" rel="noopener" title="${{LABELS_JS.exam_btn_pdf}}">📄 ${{LABELS_JS.exam_btn_pdf}}</a>` : '';
-  const idxBtn = col.url_index ? `<a class="exam-card-btn html" href="${{escHtml(col.url_index)}}">📋 ${{LABELS_JS.exam_btn_html}}</a>` : '';
-  return `<article class="exam-card"><div class="exam-card-head"><span class="exam-card-date">${{escHtml(fmtFecha(col.fecha))}}</span>${{col.grupo?`<span class="tag tag-orange" style="font-size:0.7rem">${{escHtml(col.grupo)}}</span>`:''}}</div><h3 class="exam-card-title">${{escHtml(col.titulo||col.id)}}</h3><p class="exam-card-meta">${{npreg}} ${{npreg===1?LABELS_JS.exam_question:LABELS_JS.exam_questions}} &middot; ${{ptos}} ${{LABELS_JS.exam_points}}</p><div class="exam-card-actions">${{idxBtn}}${{pdfBtn}}</div></article>`;
+  const pdfBtn = col.pdf_enunciados ? `<a href="${{escHtml(col.pdf_enunciados)}}" target="_blank" rel="noopener">${{LABELS_JS.exam_btn_pdf}}</a>` : '';
+  const idxBtn = col.url_index ? `<a href="${{escHtml(col.url_index)}}">${{LABELS_JS.exam_btn_html}}</a>` : '';
+  // Una fila: la data, el títol amb les preguntes i els punts, i els enllaços (10/12/2026).
+  return `<article class="exam-fila"><span class="exam-fila-d">${{escHtml(fmtFecha(col.fecha))}}</span><div class="exam-fila-c"><h3 class="exam-fila-t">${{escHtml(col.titulo||col.id)}}</h3><p class="exam-fila-m">${{col.grupo?`${{escHtml(col.grupo)}} &middot; `:''}}${{npreg}} ${{npreg===1?LABELS_JS.exam_question:LABELS_JS.exam_questions}} &middot; ${{ptos}} ${{LABELS_JS.exam_points}}</p></div><div class="exam-fila-a">${{idxBtn}}${{pdfBtn}}</div></article>`;
 }}
 function buildSectionCard(href, icon, label, meta) {{
   const metaHtml = meta ? `<span class="chapter-section-meta">${{escHtml(meta)}}</span>` : '';
-  if (href) return `<a href="${{escHtml(href)}}" class="chapter-section available" style="text-decoration:none"><span>${{icon}}</span><span>${{escHtml(label)}}</span>${{metaHtml}}</a>`;
-  return `<div class="chapter-section empty"><span>${{icon}}</span><span>${{escHtml(label)}}</span></div>`;
+  const ico = (window.Materia && Materia.icEmoji(icon)) || '';
+  if (href) return `<a href="${{escHtml(href)}}" class="chapter-section available" style="text-decoration:none">${{ico}}<span>${{escHtml(label)}}</span>${{metaHtml}}</a>`;
+  return `<div class="chapter-section empty">${{ico}}<span>${{escHtml(label)}}</span></div>`;
 }}
 
 // ─── Dades: es carreguen un cop i l'arxiu es torna a pintar quan arriben ──
@@ -1596,7 +1642,8 @@ function pintaIndex(triat) {{
   html += entrada(triat, 'examenes', LABELS_JS.exams_h2, 'examens', nEx)
     + entrada(triat, 'syllabus', LABELS_JS.ib_blocks_h2, 'syllabus');
   if (MT) html += Materia.indexInfo(triat);
-  html += `<div class="arx-g">${{LABELS_JS.cerca_g}}</div>` + entrada(triat, '', LABELS_JS.cerca_apunts, 'cerca', '↗', BANCS.apunts) + entrada(triat, '', LABELS_JS.cerca_ex, 'cerca', '↗', BANCS.ex);
+  html += window.Materia ? Materia.cerca(BANCS, LABELS_JS.cerca_g, LABELS_JS.cerca_apunts, LABELS_JS.cerca_ex)
+    : `<div class="arx-g">${{LABELS_JS.cerca_g}}</div>` + entrada(triat, '', LABELS_JS.cerca_apunts, 'cerca', '↗', BANCS.apunts) + entrada(triat, '', LABELS_JS.cerca_ex, 'cerca', '↗', BANCS.ex);
   document.getElementById('arx-l').innerHTML = html;
 }}
 
@@ -1609,7 +1656,7 @@ const MT = UNIDAD_ACTUAL && window.Materia ? {{ codi: 'ib-ai', cap: torna, calHr
   ara: numDe(UNIDADES_HL.find(u => u.id === UNIDAD_ACTUAL) || {{ orden: '' }}),
   unitHref: n => '#' + ((UNIDADES_HL.find(u => numDe(u) === n) || {{}}).id || '') }} : null;
 function pintaUnitat(u) {{
-  const trim = u.trimestre ? `<div class="unit-meta"><span>🎯 ${{escHtml(TRIMESTRES[u.trimestre] || u.trimestre)}}</span></div>` : '';
+  const trim = u.trimestre ? `<div class="unit-meta"><span>${{escHtml(TRIMESTRES[u.trimestre] || u.trimestre)}}</span></div>` : '';
   const tags = (u.tags_iba || []).map(t => {{
     const cls = t.startsWith('TANS') ? 'subtema-nivel-hl' : 'subtema-nivel-nm';
     return `<a href="${{LP}}/aula/ib-ai-hl/syllabus/#${{t.replace(/\\s|\\./g, '-')}}" class="unidad-tag ${{cls}}">${{escHtml(t)}}</a>`;
@@ -1624,7 +1671,7 @@ function pintaUnitat(u) {{
     buildSectionCard(ap.length ? `${{LP}}/aula/ib-ai-hl/apuntes/#${{u.id}}` : null, '📄', LABELS_JS.section_card_apunts, ''),
     buildSectionCard(u.manuscritos ? LP + u.manuscritos : null, '✍️', LABELS_JS.section_card_manuscrits, ''),
     buildSectionCard(fx[0] ? fx[0].url : null, '📝', LABELS_JS.section_card_fitxes, nFx ? `${{nFx}} ${{nFx === 1 ? LABELS_JS.meta_ejercicio : LABELS_JS.meta_ejercicios}}` : ''),
-    nEx ? `<a href="#" class="chapter-section available" style="text-decoration:none" onclick="document.getElementById('arx-examens').scrollIntoView({{behavior:'smooth',block:'start'}});return false"><span>📋</span><span>${{LABELS_JS.section_card_examens}}</span><span class="chapter-section-meta">${{nEx}}</span></a>` : buildSectionCard(null, '📋', LABELS_JS.section_card_examens, ''),
+    nEx ? `<a href="#" class="chapter-section available" style="text-decoration:none" onclick="document.getElementById('arx-examens').scrollIntoView({{behavior:'smooth',block:'start'}});return false">${{(window.Materia && Materia.icEmoji('📋')) || ''}}<span>${{LABELS_JS.section_card_examens}}</span><span class="chapter-section-meta">${{nEx}}</span></a>` : buildSectionCard(null, '📋', LABELS_JS.section_card_examens, ''),
   ].join('');
   const apHtml = ap.length
     ? `<ol class="arx-llista">${{ap.map(a => `<li><a href="${{escHtml(a.url)}}"><span class="arx-num">${{escHtml(a.code)}}</span><span>${{escHtml(a.titol)}}</span><span class="arx-fl">→</span></a></li>`).join('')}}</ol>`
@@ -1810,9 +1857,11 @@ def escriu_unitats_docencia():
     for s in SUBJECTS:
         if s["type"] == "ib" or not s.get("units"):
             continue
+        # «de»: el total d'unitats del curs, per a «Ara som a la unitat 4 de 10».
         out[s["code"]] = [
             {"num": u["num"], "title": u["title"], "apunts": u.get("apunts"),
-             "desc": u.get("desc_l", {}), "trimestre": u.get("trimestre")}
+             "desc": u.get("desc_l", {}), "trimestre": u.get("trimestre"),
+             "de": total_unitats(s)}
             for u in s["units"]
         ]
     # L'IB: les unitats HL de la promoció viva, amb la mateixa forma. El títol i
@@ -1977,21 +2026,9 @@ def main():
         html = html.replace(f'href="/ca/docencia/{code}/', f'href="/docencia/{code}/')
         html = _re.sub(r'href="/ca/(docencia|notas|cv|contacto|doctorado)/"', r'href="/\1/"', html)
         html = html.replace('href="/ca/"', 'href="/"')
-        # Lang switcher: tras estos replaces, "CA" apunta ahora a la URL raíz.
-        # Eso es lo que queremos: ES → raíz (CA real), CA → /ca/, EN → /en/.
-        # Pero la clase lang-active debe estar en la primera opción del switcher (ES,
-        # que es la URL que el visitante está viendo). Reasignamos:
-        # Quitar lang-active de CA (si lo tenía) y ponerlo en ES (la primera).
-        html = _re.sub(
-            r'<a href="/docencia/' + code + r'/" class="lang-active">CA</a>',
-            f'<a href="/docencia/{code}/">CA</a>',
-            html,
-        )
-        html = _re.sub(
-            r'<a href="/docencia/' + code + r'/">ES</a>',
-            f'<a href="/docencia/{code}/" class="lang-active">ES</a>',
-            html,
-        )
+        # El selector d'idioma ja surt bé de lang_switch(sense_es=True): CA marcat
+        # (porta a l'arrel, que és aquesta pàgina) i ES apagat, perquè no n'hi ha
+        # versió en castellà. Abans es marcava ES aquí, sobre una pàgina en català.
         dst.write_text(html, encoding="utf-8")
         print(f"  ✓ {dst.relative_to(REPO)} (post-build: CA→raíz)")
 
