@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" data-versions="es=/aula/ccss-1btl/apuntes/u-probabilitat/03-bayes.html ca=/ca/aula/ccss-1btl/apuntes/u-probabilitat/03-bayes.html en=/en/aula/ccss-1btl/apuntes/u-probabilitat/03-bayes.html">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3. Law of total probability and Bayes' theorem · Probability · 1st BTL CCSS</title>
+<meta name="description" content="Probability notes for Applied Maths CCSS 1st BTL: partition of the sample space, the law of total probability and Bayes' theorem, with an urn example.">
+<script>(function(){var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);else document.documentElement.setAttribute('data-theme','light');})();</script>
+<script src="/assets/js/lang-persist.js?v=202612102213"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous"></noscript>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="/style.css?v=202612102213">
+<link rel="stylesheet" href="/assets/css/examenes.css?v=202612102213">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="canonical" href="https://alexreyes.es/en/aula/ccss-1btl/apuntes/u-probabilitat/03-bayes.html">
+<link rel="alternate" hreflang="es" href="https://alexreyes.es/aula/ccss-1btl/apuntes/u-probabilitat/03-bayes.html">
+<link rel="alternate" hreflang="ca" href="https://alexreyes.es/ca/aula/ccss-1btl/apuntes/u-probabilitat/03-bayes.html">
+<link rel="alternate" hreflang="en" href="https://alexreyes.es/en/aula/ccss-1btl/apuntes/u-probabilitat/03-bayes.html">
+<link rel="alternate" hreflang="x-default" href="https://alexreyes.es/aula/ccss-1btl/apuntes/u-probabilitat/03-bayes.html">
+<style>
+.theorem-box { background: rgba(16,185,129,0.08); border-left: 3px solid #10b981; padding: 1rem 1.2rem; border-radius: 4px; margin: 1rem 0; }
+.theorem-box h3 { margin: 0 0 0.4rem; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #047857; }
+.tree-fig { background: var(--bg); border:1px solid var(--border); border-radius:8px; padding:1rem 0.5rem 0.6rem; margin:1rem 0; text-align:center; }
+.tree-fig svg { display:block; margin:0 auto; max-width:100%; height:auto; }
+.tree-fig figcaption { font-size:0.78rem; color:var(--text-faint); margin-top:0.4rem; }
+[data-theme="dark"] .theorem-box { background: rgba(16,185,129,0.14); }
+</style>
+<link rel="stylesheet" href="/assets/css/apunts.css?v=202612101907">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexreyes.es/en/aula/ccss-1btl/apuntes/u-probabilitat/03-bayes.html">
+<meta property="og:title" content="3. Law of total probability and Bayes' theorem · Probability · 1st BTL CCSS">
+<meta property="og:description" content="Probability notes for Applied Maths CCSS 1st BTL: partition of the sample space, the law of total probability and Bayes' theorem, with an urn example.">
+<meta property="og:image" content="https://alexreyes.es/og-image.jpg">
+<meta property="og:site_name" content="alexreyes.es">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="3. Law of total probability and Bayes' theorem · Probability · 1st BTL CCSS">
+<meta name="twitter:description" content="Probability notes for Applied Maths CCSS 1st BTL: partition of the sample space, the law of total probability and Bayes' theorem, with an urn example.">
+<meta name="twitter:image" content="https://alexreyes.es/og-image.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://alexreyes.es/"},{"@type":"ListItem","position":2,"name":"Teaching","item":"https://alexreyes.es/docencia/"},{"@type":"ListItem","position":3,"name":"Applied Maths CCSS 1st BTL","item":"https://alexreyes.es/docencia/ccss-1btl/"},{"@type":"ListItem","position":4,"name":"Probability","item":"https://alexreyes.es/aula/ccss-1btl/apuntes/u-probabilitat/"},{"@type":"ListItem","position":5,"name":"03 · Total probability and Bayes","item":"https://alexreyes.es/en/aula/ccss-1btl/apuntes/u-probabilitat/03-bayes.html"}]},{"@type":"LearningResource","name":"03 · Total probability and Bayes","url":"https://alexreyes.es/en/aula/ccss-1btl/apuntes/u-probabilitat/03-bayes.html","inLanguage":"en","learningResourceType":"Apuntes","isAccessibleForFree":true,"author":{"@type":"Person","name":"Àlex Reyes","url":"https://alexreyes.es/cv/"},"publisher":{"@type":"Person","name":"Àlex Reyes"},"description":"Probability notes for Applied Maths CCSS 1st BTL: partition of the sample space, the law of total probability and Bayes' theorem, with an urn example."}]}</script>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="/en/" class="nav-brand">alexreyes.es</a>
+    <div class="nav-links">
+      <a href="/en/docencia/" class="nav-active">Teaching</a>
+      <a href="/en/doctorado/">PhD</a>
+      <a href="/en/notas/">Notes</a>
+      <a href="/en/cv/">CV</a>
+      <a href="/en/contacto/">Contact</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-sw"><a href="/aula/ccss-1btl/apuntes/u-probabilitat/03-bayes.html">ES</a><span class="lang-sep">&middot;</span><a href="/ca/aula/ccss-1btl/apuntes/u-probabilitat/03-bayes.html">CA</a><span class="lang-sep">&middot;</span><a href="/en/aula/ccss-1btl/apuntes/u-probabilitat/03-bayes.html" class="lang-active">EN</a></div>
+      <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="container" style="padding-top:1.5rem;padding-bottom:5rem">
+
+    <div class="breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep">/</span>
+      <a href="/docencia/">Teaching</a>
+      <span class="sep">/</span>
+      <a href="/docencia/ccss-1btl/">Applied Maths CCSS 1st BTL</a>
+      <span class="sep">/</span>
+      <a href="/aula/ccss-1btl/apuntes/u-probabilitat/">Probability</a>
+      <span class="sep">/</span>
+      <span class="current">03 · Total probability and Bayes</span>
+    </div>
+
+    <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.6rem">
+        <span class="section-label">1st BTL CCSS · Probability</span>
+        <span class="tag tag-orange">Notes</span>
+        <span class="tag tag-gray" style="font-size:0.7rem">24 Apr 2026</span>
+      </div>
+      <h1 style="margin:0">3. Law of total probability and Bayes' theorem</h1>
+      <p style="color:var(--text-soft);margin:0.4rem 0 0;font-size:0.95rem">What happens when the experiment takes place <em>in two stages</em>: first we choose a box, then we look at what is inside.</p>
+    </div>
+
+    <!-- pdf-toolbar:start -->
+    <div class="pdf-toolbar" data-pdf-toolbar data-pdf-base="03-bayes" data-pdf-solutions="0">
+      <a href="/aula/ccss-1btl/apuntes/u-probabilitat/03-bayes.pdf" class="pdf-download" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="12" x2="12" y2="18"/><polyline points="9 15 12 18 15 15"/></svg> Download PDF</a>
+    </div>
+    <!-- pdf-toolbar:end -->
+    <article class="question-block" style="border:none;padding:0;background:none">
+
+      <div class="apunt-section">
+        <h2>Partition of the sample space</h2>
+
+        <div class="def-box">
+          <h3>Definition</h3>
+          <p>We say that the events $A_1, A_2, \dots, A_n$ form a <strong>partition</strong> of the sample space $E$ if they satisfy two conditions:</p>
+          <p style="margin:0.6rem 0 0.2rem"><strong>1)</strong> They are pairwise <strong>mutually exclusive</strong>: for every $i \neq j$,</p>
+          <div class="math-block" style="margin:0.4rem 0;padding:0.4rem">$$A_i \cap A_j = \emptyset$$</div>
+          <p style="margin:0.6rem 0 0.2rem"><strong>2)</strong> They are <strong>exhaustive</strong>: their union is the whole sample space,</p>
+          <div class="math-block" style="margin:0.4rem 0;padding:0.4rem">$$A_1 \cup A_2 \cup \dots \cup A_n = E$$</div>
+        </div>
+
+        <p class="note">You can think of a partition as a way of "cutting" the cake $E$ into pieces that do not overlap and that together cover the whole cake.</p>
+      </div>
+
+      <div class="apunt-section">
+        <h2>Law of total probability</h2>
+
+        <div class="prop-box">
+          <h3>Question</h3>
+          <p>Let $\{A_1, A_2, \dots, A_n\}$ be a partition of the sample space $E$ and $B$ any event. Then:</p>
+          <div class="math-block" style="margin:0.8rem 0 0.2rem;padding:0.6rem">
+            $$P(B) = \sum_{i=1}^{n} P(B \mid A_i) \cdot P(A_i)$$
+          </div>
+          <p>Or written out in full:</p>
+          <div class="math-block" style="margin:0.4rem 0 0;padding:0.6rem">
+            $$P(B) = P(B \mid A_1)\,P(A_1) + P(B \mid A_2)\,P(A_2) + \dots + P(B \mid A_n)\,P(A_n)$$
+          </div>
+        </div>
+
+        <p class="note"><strong>Idea:</strong> to find $P(B)$, we look at $B$ "along each branch" of the partition and add up.</p>
+
+        <figure class="tree-fig">
+          <svg viewBox="0 0 460 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tree diagram for the law of total probability with two branches">
+            <!-- Tronco -->
+            <circle cx="50" cy="110" r="6" fill="#1d4ed8"/>
+            <text x="50" y="100" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#1d4ed8">E</text>
+            <!-- Ramas nivel 1 -->
+            <line x1="56" y1="110" x2="170" y2="50" stroke="#1d4ed8" stroke-width="1.5"/>
+            <line x1="56" y1="110" x2="170" y2="170" stroke="#1d4ed8" stroke-width="1.5"/>
+            <text x="105" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#475569">P(A₁)</text>
+            <text x="105" y="160" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#475569">P(A₂)</text>
+            <!-- Nodos nivel 1 -->
+            <circle cx="180" cy="50" r="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+            <text x="180" y="55" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#1d4ed8">A₁</text>
+            <circle cx="180" cy="170" r="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+            <text x="180" y="175" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#1d4ed8">A₂</text>
+            <!-- Ramas nivel 2 (solo B) -->
+            <line x1="194" y1="50" x2="320" y2="50" stroke="#10b981" stroke-width="1.5"/>
+            <line x1="194" y1="170" x2="320" y2="170" stroke="#10b981" stroke-width="1.5"/>
+            <text x="257" y="42" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#047857">P(B|A₁)</text>
+            <text x="257" y="190" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#047857">P(B|A₂)</text>
+            <!-- Nodos finales -->
+            <circle cx="335" cy="50" r="14" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"/>
+            <text x="335" y="55" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#047857">B</text>
+            <circle cx="335" cy="170" r="14" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"/>
+            <text x="335" y="175" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#047857">B</text>
+            <!-- Resultados -->
+            <text x="365" y="55" font-family="JetBrains Mono, monospace" font-size="11" fill="#475569">P(A₁)·P(B|A₁)</text>
+            <text x="365" y="175" font-family="JetBrains Mono, monospace" font-size="11" fill="#475569">P(A₂)·P(B|A₂)</text>
+            <!-- Suma -->
+            <line x1="350" y1="110" x2="395" y2="110" stroke="#475569" stroke-width="0.6" stroke-dasharray="3,3"/>
+            <text x="372" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#475569" font-style="italic">add</text>
+          </svg>
+          <figcaption>Tree diagram for a partition with two branches. Multiply along each branch and add to get $P(B)$.</figcaption>
+        </figure>
+      </div>
+
+      <div class="apunt-section">
+        <h2>Bayes' theorem</h2>
+
+        <div class="prop-box">
+          <h3>Question</h3>
+          <p>With the same partition $\{A_1, \dots, A_n\}$ and the event $B$ with $P(B) > 0$:</p>
+          <div class="math-block" style="margin:0.8rem 0 0.2rem;padding:0.6rem">
+            $$P(A_j \mid B) = \dfrac{P(B \mid A_j)\,P(A_j)}{\displaystyle\sum_{i=1}^{n} P(B \mid A_i)\,P(A_i)} = \dfrac{P(B \mid A_j)\,P(A_j)}{P(B)}$$
+          </div>
+        </div>
+
+        <p class="note"><strong>Idea:</strong> Bayes' theorem lets us "<em>turn around</em>" a conditional probability. We know $P(B \mid A_j)$ (probability of the effect given the cause) and we want $P(A_j \mid B)$ (probability of the cause, given the effect).</p>
+
+        <p class="note">The denominator is exactly the law of total probability: that is why Bayes "needs" total probability — they are really two sides of the same coin.</p>
+      </div>
+
+      <div class="apunt-section">
+        <h2>Guided example: two boxes of balls</h2>
+
+        <div class="example-box">
+          <h3>Question</h3>
+          <p>We have two boxes:</p>
+          <ul style="margin:0.4rem 0 0.4rem 1.2rem;padding:0">
+            <li><strong>Box A:</strong> 6 white balls and 4 blue balls (10 in total).</li>
+            <li><strong>Box B:</strong> 5 white balls and 2 blue balls (7 in total).</li>
+          </ul>
+          <p>We choose a box at random (50% each) and draw a ball at random.</p>
+          <p><strong>(a)</strong> What is the probability that the ball is white?</p>
+          <p><strong>(b)</strong> If the ball drawn is white, what is the probability that it came from box A?</p>
+        </div>
+
+        <div class="example-box">
+          <h3>Solution — part (a) · total probability</h3>
+          <p>Let $W = \{\text{white ball}\}$. The boxes $\{A, B\}$ form a partition of the sample space. We apply the law of total probability:</p>
+          <p>Known probabilities:</p>
+          <p style="text-align:center">$P(A) = \tfrac{1}{2}$, &nbsp; $P(B) = \tfrac{1}{2}$, &nbsp; $P(W \mid A) = \tfrac{6}{10}$, &nbsp; $P(W \mid B) = \tfrac{5}{7}$</p>
+          <div class="math-block" style="margin:0.8rem 0 0;padding:0.6rem">
+            $$P(W) = P(W \mid A)\,P(A) + P(W \mid B)\,P(B) = \tfrac{6}{10} \cdot \tfrac{1}{2} + \tfrac{5}{7} \cdot \tfrac{1}{2}$$
+          </div>
+          <div class="math-block" style="margin:0.4rem 0 0;padding:0.6rem">
+            $$P(W) = \tfrac{3}{10} + \tfrac{5}{14} = \tfrac{21}{70} + \tfrac{25}{70} = \tfrac{46}{70} = \tfrac{23}{35} \approx 0.657$$
+          </div>
+          <p class="note" style="margin-top:0.6rem">So there is a little over a 65% chance of drawing a white ball.</p>
+        </div>
+
+        <div class="example-box">
+          <h3>Solution — part (b) · Bayes</h3>
+          <p>We want $P(A \mid W)$. We apply Bayes' theorem:</p>
+          <div class="math-block" style="margin:0.4rem 0 0;padding:0.6rem">
+            $$P(A \mid W) = \dfrac{P(W \mid A)\,P(A)}{P(W)} = \dfrac{\tfrac{6}{10} \cdot \tfrac{1}{2}}{\tfrac{23}{35}} = \dfrac{\tfrac{3}{10}}{\tfrac{23}{35}}$$
+          </div>
+          <div class="math-block" style="margin:0.4rem 0 0;padding:0.6rem">
+            $$P(A \mid W) = \tfrac{3}{10} \cdot \tfrac{35}{23} = \tfrac{105}{230} = \tfrac{21}{46} \approx 0.457$$
+          </div>
+          <p class="note" style="margin-top:0.6rem">Because box B has proportionally more white balls, the result is $\tfrac{21}{46} \approx 45.7\%$ — yes, it has "dropped" from the initial 50%: knowing that the ball is white is <em>slight</em> evidence against box A (which has proportionally fewer white balls).</p>
+        </div>
+      </div>
+
+      <nav class="exam-nav" aria-label="Notes navigation" style="margin-top:2.5rem">
+        <a class="prev" href="/aula/ccss-1btl/apuntes/u-probabilitat/02-operacions-amb-conjunts.html">&larr; Previous section</a>
+        <a class="index" href="/aula/ccss-1btl/apuntes/u-probabilitat/">Unit index</a>
+        <a class="next" href="/aula/ccss-1btl/apuntes/u-probabilitat/04-exercicis.html">Next section &rarr;</a>
+      </nav>
+
+    </article>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <span><strong>Àlex Reyes</strong> &middot; Mathematics, teaching and PhD</span>
+      <span>Barcelona &middot; &copy; 2026 Àlex Reyes &middot; <a href="/assets/NOTICES.txt" style="color:inherit">Licences</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){document.querySelector("nav").classList.toggle("open");}
+function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('theme',n);}
+</script>
+</body>
+</html>

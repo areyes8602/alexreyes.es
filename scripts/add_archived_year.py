@@ -34,17 +34,17 @@ LANGS = ["es", "ca", "en"]
 # Per-subject configuration (must match build_archived_subjects.py)
 SUBJECTS = {
     "eso-1": {
-        "title": {"es": "Matemàtiques 1r ESO", "ca": "Matemàtiques 1r ESO", "en": "Maths 1st ESO"},
+        "title": {"es": "Matemáticas 1º ESO", "ca": "Matemàtiques 1r ESO", "en": "Maths 1st ESO"},
         "block": {"es": "ESO", "ca": "ESO", "en": "ESO"},
         "curs":  {"es": "1º ESO", "ca": "1r ESO", "en": "1st ESO"},
     },
     "eso-3": {
-        "title": {"es": "Matemàtiques 3r ESO", "ca": "Matemàtiques 3r ESO", "en": "Maths 3rd ESO"},
+        "title": {"es": "Matemáticas 3º ESO", "ca": "Matemàtiques 3r ESO", "en": "Maths 3rd ESO"},
         "block": {"es": "ESO", "ca": "ESO", "en": "ESO"},
         "curs":  {"es": "3º ESO", "ca": "3r ESO", "en": "3rd ESO"},
     },
     "eso-4": {
-        "title": {"es": "Matemàtiques 4t ESO", "ca": "Matemàtiques 4t ESO", "en": "Maths 4th ESO"},
+        "title": {"es": "Matemáticas 4º ESO", "ca": "Matemàtiques 4t ESO", "en": "Maths 4th ESO"},
         "block": {"es": "ESO", "ca": "ESO", "en": "ESO"},
         "curs":  {"es": "4º ESO", "ca": "4t ESO", "en": "4th ESO"},
     },

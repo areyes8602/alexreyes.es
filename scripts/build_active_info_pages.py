@@ -164,10 +164,10 @@ LABELS = {
 # ─── Subject configs ─────────────────────────────────────────────
 SUBJ_2ESO = {
     "code": "2eso",
-    "title": {"es": "Matemàtiques 2n ESO", "ca": "Matemàtiques 2n ESO", "en": "Mathematics 2n ESO"},
+    "title": {"es": "Matemáticas 2º ESO", "ca": "Matemàtiques 2n ESO", "en": "Mathematics 2nd ESO"},
     "section_label": "ESO",
     "tag_year": "2026–27",
-    "subtitle_short": {"es": "Mat. 2n ESO", "ca": "Mat. 2n ESO", "en": "Maths 2n ESO"},
+    "subtitle_short": {"es": "Mat. 2º ESO", "ca": "Mat. 2n ESO", "en": "Maths 2nd ESO"},
     "is_ib": False,
     # Schedule per group
     # Horario 2026–27 (Untis). Los criterios de evaluación aún no están publicados.
@@ -221,14 +221,14 @@ SUBJ_2ESO = {
 
 SUBJ_3ESO = {
     "code": "eso-3",
-    "title": {"es": "Matemàtiques 3r ESO", "ca": "Matemàtiques 3r ESO", "en": "Mathematics 3r ESO"},
+    "title": {"es": "Matemáticas 3º ESO", "ca": "Matemàtiques 3r ESO", "en": "Mathematics 3rd ESO"},
     "section_label": "ESO",
     "tag_year": "2026–27",
-    "subtitle_short": {"es": "Mat. 3r ESO", "ca": "Mat. 3r ESO", "en": "Maths 3r ESO"},
+    "subtitle_short": {"es": "Mat. 3º ESO", "ca": "Mat. 3r ESO", "en": "Maths 3rd ESO"},
     "is_ib": False,
     # Horari 2026–27 (Untis). Criteris d'avaluació encara sense publicar.
     "schedule": [
-        {"name": {"es": "Grupo 3r ESO C", "ca": "Grup 3r ESO C", "en": "Group 3r ESO C"},
+        {"name": {"es": "Grupo 3º ESO C", "ca": "Grup 3r ESO C", "en": "Group 3rd ESO C"},
          "days": [(0, "10:00–11:00"), (2, "16:30–17:30"), (3, "16:30–17:30")]},
     ],
     "aval": [],
@@ -238,13 +238,13 @@ SUBJ_3ESO = {
 
 SUBJ_4ESO = {
     "code": "eso-4",
-    "title": {"es": "Matemàtiques 4t ESO", "ca": "Matemàtiques 4t ESO", "en": "Mathematics 4t ESO"},
+    "title": {"es": "Matemáticas 4º ESO", "ca": "Matemàtiques 4t ESO", "en": "Mathematics 4th ESO"},
     "section_label": "ESO",
     "tag_year": "2026–27",
-    "subtitle_short": {"es": "Mat. 4t ESO", "ca": "Mat. 4t ESO", "en": "Maths 4t ESO"},
+    "subtitle_short": {"es": "Mat. 4º ESO", "ca": "Mat. 4t ESO", "en": "Maths 4th ESO"},
     "is_ib": False,
     "schedule": [
-        {"name": {"es": "Grupo 4t ESO D", "ca": "Grup 4t ESO D", "en": "Group 4t ESO D"},
+        {"name": {"es": "Grupo 4º ESO D", "ca": "Grup 4t ESO D", "en": "Group 4th ESO D"},
          "days": [(0, "15:30–16:30"), (1, "9:00–10:00"), (2, "11:30–12:25"), (3, "15:30–16:30")]},
     ],
     "aval": [],
