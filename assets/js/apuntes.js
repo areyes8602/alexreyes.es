@@ -207,6 +207,23 @@
   };
 
   let allApuntes = [];
+
+  // El índice trae cada apunte en cada idioma en que existe. Se muestra uno
+  // solo por apunte: el del idioma de la página si lo hay; si no, el original
+  // (el de la raíz). Así en /en/ no salen mezclados castellano y catalán con
+  // la versión inglesa del mismo apunte (10/12/2026).
+  function unaPerIdioma(llista) {
+    const clau = u => (u || '').replace(/^\/(ca|en)\//, '/').replace(/\/index\.html$/, '/');
+    const arrel = u => !/^\/(ca|en)\//.test(u || '');
+    const triat = new Map();
+    const punts = a => (a.lang === LANG ? 2 : 0) + (arrel(a.url) ? 1 : 0);
+    llista.forEach(a => {
+      const k = clau(a.url);
+      const ara = triat.get(k);
+      if (!ara || punts(a) > punts(ara)) triat.set(k, a);
+    });
+    return llista.filter(a => triat.get(clau(a.url)) === a);
+  }
   const UNITATS = {};
   const UNITATS_MAT = {};
   // Les claus de docencia-unitats.json que no es diuen com la matèria del cercador.
@@ -244,7 +261,7 @@
     const res = await fetch('/assets/data/apuntes-index.json');
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const idx = await res.json();
-    allApuntes = idx.apuntes || [];
+    allApuntes = unaPerIdioma(idx.apuntes || []);
     // Els noms de les unitats (la carpeta dels apunts → «03 · Polinomis»). Si no
     // arriba, es queda el nom de la carpeta, com abans.
     try {

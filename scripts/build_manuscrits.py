@@ -75,6 +75,13 @@ def pagina(lang, curso, unidad, info, p):
     for q in ("", "ca/", "en/"):
         s = s.replace(f"https://alexreyes.es/{q}aula/{curso}/apuntes/{unidad}/",
                       f"https://alexreyes.es/{q}aula/{curso}/manuscrits/{unidad}/")
+    # El selector ES·CA·EN també ha de portar als manuscrits, no als apunts
+    # (abans hi duia: 10/12/2026). Només dins del selector: la molla de pa sí
+    # que porta als apunts de la unitat.
+    s = re.sub(r'<div class="lang-sw">.*?</div>',
+               lambda m: re.sub(rf'/((?:ca/|en/)?)aula/{curso}/apuntes/{unidad}/(?:index\.html)?',
+                                lambda k: f"/{k.group(1)}aula/{curso}/manuscrits/{unidad}/", m.group(0)),
+               s, count=1, flags=re.S)
     s = s.replace(viejo_crumb, f"{t['seccion']} · {titulo_u}")
     s = re.sub(r'(<span class="section-label">[^<]*</span>\s*<span class="tag tag-orange">)[^<]*(</span>)',
                lambda m: m.group(1) + t["seccion"] + m.group(2), s, count=1)

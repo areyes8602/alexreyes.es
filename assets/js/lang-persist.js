@@ -14,8 +14,15 @@
    no en adivinar por el path. Esto permite que algunas páginas raíz (/aula/...)
    tengan contenido catalán (lang="ca") y NO sean redirigidas si pref=ca.
 
-   Si la versión preferida no existe (404), el usuario ve la 404 y puede usar
-   el switcher (que actualiza la preferencia).
+   Solo se redirige a una versión que EXISTE: la lista sale de
+   <html data-versions="es=/… ca=/ca/… en=/en/…">, que escribe
+   scripts/add_hreflang.py con lo que hay en disco (10/12/2026). Antes se
+   adivinaba la ruta y, si la página no estaba traducida, se acababa en un 404.
+   Sin esa lista (página en un solo idioma), no se redirige.
+
+   4. En /ca/ y /en/, los enlaces a la raíz que tienen versión traducida se
+      cambian por ella (assets/data/i18n-rutes.json, del mismo script). Así los
+      hubs y los índices, que construyen enlaces a la raíz, no sacan del idioma.
 */
 (function(){
   'use strict';
@@ -57,22 +64,71 @@
     if (SUPPORTED.indexOf(lang) >= 0) setStored(lang);
   });
 
+  // 4) Enlaces a la raíz dentro de /ca/ y /en/ → su versión traducida.
+  localitzaEnllacos(getPrefix(location.pathname));
+
   // 3) Si el lang del documento ya coincide con la pref, no redirigir.
   //    Esto cubre el caso de páginas /aula/... raíz que tienen contenido
   //    catalán (lang="ca") y donde pref=ca: el usuario ya ve lo que quiere.
   if (!stored || SUPPORTED.indexOf(stored) < 0) return;
   if (docLang === stored) return;
 
-  // 4) El lang del documento NO coincide con pref → intentar redirigir
-  //    a la versión equivalente del árbol prefijado.
+  // El lang del documento NO coincide con pref → redirigir solo si esa
+  // versión existe (data-versions). Si no existe, se queda aquí.
+  var versions = {};
+  (document.documentElement.getAttribute('data-versions') || '').split(/\s+/).forEach(function(v){
+    var i = v.indexOf('=');
+    if (i > 0) versions[v.slice(0, i)] = v.slice(i + 1);
+  });
+  var newPath = versions[stored];
+  if (!newPath) return;
   var path = location.pathname;
-  var current = getPrefix(path);
-  if (current === stored) return; // path ya tiene el prefijo correcto (raro)
-
-  var newPath = stored === 'es' ? cleanPath(path) : '/' + stored + cleanPath(path);
-  if (newPath === path) return;
+  var norm = function(p){ return p.replace(/\/index\.html$/, '/'); };
+  if (norm(newPath) === norm(path)) return;
 
   location.replace(newPath + location.search + location.hash);
+
+  function localitzaEnllacos(tree){
+    if (tree !== 'ca' && tree !== 'en') return;
+    var rutes = null;
+    var norm = function(p){ return p.replace(/\/index\.html$/, '/'); };
+    function canvia(a){
+      var h = a.getAttribute('href');
+      if (!h || h.charAt(0) !== '/' || h.charAt(1) === '/' || a.closest('.lang-sw')) return;
+      if (/^\/(ca|en)(\/|$)/.test(h)) return;
+      var m = h.match(/^([^?#]*)(.*)$/);
+      if (rutes[norm(m[1])]) a.setAttribute('href', '/' + tree + m[1] + m[2]);
+    }
+    function tot(arrel){
+      var as = (arrel || document).querySelectorAll ? (arrel || document).querySelectorAll('a[href^="/"]') : [];
+      for (var i = 0; i < as.length; i++) canvia(as[i]);
+      if (arrel && arrel.tagName === 'A') canvia(arrel);
+    }
+    fetch('/assets/data/i18n-rutes.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+      if (!d || !d[tree]) return;
+      rutes = {};
+      d[tree].forEach(function(p){ rutes[p] = 1; });
+      var arrenca = function(){
+        tot();
+        // Hubs e índices pintan enlaces después de cargar: también esos.
+        new MutationObserver(function(ms){
+          ms.forEach(function(m){
+            for (var i = 0; i < m.addedNodes.length; i++){
+              var n = m.addedNodes[i];
+              if (n.nodeType === 1) tot(n);
+            }
+          });
+        }).observe(document.body, { childList: true, subtree: true });
+      };
+      if (document.body) arrenca(); else document.addEventListener('DOMContentLoaded', arrenca);
+    }).catch(function(){});
+    // Red de seguridad: enlaces cuyo href cambia el JS sin añadir nodos.
+    document.addEventListener('click', function(e){
+      if (!rutes || !e.target || typeof e.target.closest !== 'function') return;
+      var a = e.target.closest('a[href^="/"]');
+      if (a) canvia(a);
+    }, true);
+  }
 })();
 
 /* ── Accesibilidad: skip-link + foco en <main> ──────────────────────────────

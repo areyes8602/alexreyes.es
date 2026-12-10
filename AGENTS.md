@@ -33,8 +33,19 @@ ensuciarlo. Si vas a crear o modificar páginas, lee esto primero.
                             tras add_og_tags.py. No inventa datos: deriva del HTML.
   add_hreflang.py        ← PASO FINAL: canonical + <link rel=alternate hreflang>.
                             Solo emite hreflang para los idiomas que EXISTEN en disco
-                            (+ x-default→ES); las páginas aún sin traducir no apuntan
+                            (+ x-default→raíz); las páginas aún sin traducir no apuntan
                             a CA/EN 404. Re-ejecutable: se actualiza al traducir.
+                            La raíz cuenta como el idioma de su <html lang>: una raíz
+                            catalana es la versión «ca» y no hay «es». Además (10/12/2026):
+                            rehace el selector ES·CA·EN (lo que no existe sale apagado,
+                            lang-off), escribe <html data-versions> (lang-persist.js solo
+                            redirige a una versión que exista) y assets/data/i18n-rutes.json
+                            (en /ca/ y /en/, los enlaces a la raíz con traducción pasan a
+                            ella). Correrlo SIEMPRE tras publicar o traducir páginas.
+  etiquetes_examens.py   ← portadas de examen: etiquetas (Fecha/Curso/puntos/Fácil…) y
+                            fecha en el idioma de la página, tarjetas con el título y el
+                            resumen de la pregunta en su idioma, y raíz «es» con preguntas
+                            catalanas → lang="ca". Idempotente; antes de add_hreflang.py.
   add_skiplink.py        ← PASO FINAL: cablea el skip-link de accesibilidad
                             (<a class="skip-link" href="#main"> tras <body> + id="main"
                             en <main>), localizado es/ca/en. Idempotente y auto-corrige
