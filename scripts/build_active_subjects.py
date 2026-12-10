@@ -1280,9 +1280,13 @@ function pintaUnitat(u) {{
     if (ap === null) apHtml = `<p class="arx-buit">…</p>`;
     else if (!ap.length) apHtml = `<p class="arx-buit">${{LABELS_JS.arx_no_apunts}}</p>`;
     else apHtml = `<ol class="arx-llista amb-data">${{ap.map(a => {{
-      // «Domini d'una funció (2 des)»: la data va a la seva columna.
+      // «Domini d'una funció (2 des)» o «(10 de novembre)»: la data, curta
+      // («10 nov»), va a la dreta del títol, abans de la fletxa. Abans tenia
+      // una columna fixa a l'esquerra i les dates llargues trepitjaven el
+      // títol (l'Àlex, a l'iPad, 10/12/2026).
       const m = String(a.titol).match(/^(.*?)\\s*\\((\\d{{1,2}}\\s+[^()\\d]+)\\)$/);
-      return `<li><a href="${{escHtml(a.url)}}"><span class="arx-num">${{escHtml(a.num||'')}}</span><span class="arx-dt">${{m ? escHtml(m[2]) : ''}}</span><span>${{escHtml(m ? m[1] : a.titol)}}</span><span class="arx-fl">→</span></a></li>`;
+      const dt = m ? m[2].trim().replace(/^(\\d{{1,2}})\\s+(?:de\\s+|d['’]\\s*)?(\\p{{L}}{{3}})\\p{{L}}*\\.?$/u, '$1 $2') : '';
+      return `<li><a href="${{escHtml(a.url)}}"><span class="arx-num">${{escHtml(a.num||'')}}</span><span class="arx-tt">${{escHtml(m ? m[1] : a.titol)}}</span><span class="arx-dt">${{escHtml(dt)}}</span><span class="arx-fl">→</span></a></li>`;
     }}).join('')}}</ol>`;
   }} else apHtml = `<p class="arx-buit">${{LABELS_JS.arx_no_apunts}}</p>`;
   // Primer els d'aquest curs; després els d'aquesta unitat en cursos anteriors.
