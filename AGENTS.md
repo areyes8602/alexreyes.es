@@ -889,6 +889,22 @@ npx wrangler d1 execute tutoria --remote --command "SELECT
 - **D1 y R2** — `tutoria` (fichas) y `tutoria-fotos` (imágenes), enlazados a
   Pages como `TUTORIA_DB` y `TUTORIA_FOTOS`.
 
+## /ib-preguntas/ — preguntas de exámenes oficiales del IB
+
+Material con copyright del IB: solo lo ven los alumnos de IB de Àlex.
+
+- **Acceso**: aplicación de Cloudflare Access sobre `alexreyes.es/ib-preguntas/*`
+  (y sobre el dominio `*.pages.dev` del proyecto). La lista de correos vive
+  SOLO en Cloudflare; nunca en el repo ni en ningún fichero.
+- **Segunda comprobación**: `functions/ib-preguntas/_middleware.js` verifica el
+  JWT de Access (`ACCESS_TEAM_DOMAIN`, `ACCESS_AUD` en Pages). Sin ellas, 503.
+- **PDF**: bucket R2 privado `ib-preguntas` (binding `IB_PREGUNTAS`), claves
+  `u13/<convocatoria>_<prueba>_Qnn.pdf` y `…_MS.pdf`. Se suben con
+  `scripts/ib_preguntas_puja.sh <carpeta fuera del repo>`. **Ningún PDF ni
+  texto de enunciado del IB entra en el repo**: la página solo lleva referencias.
+- Fuera del sitemap, `Disallow` en robots y `noindex` en `_headers`; ningún
+  enlace público apunta aquí.
+
 ## Reglas de seguridad recurrentes
 
 - Nada de credenciales en el repo (`.gitignore` ya cubre `.env`, `*.key`).
