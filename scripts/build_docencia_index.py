@@ -88,6 +88,16 @@ ICONES = {
     "cangur": '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9.5 17h5"/>',
     "arxiu": '<rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v12h14V8M10 12h4"/>',
 }
+# El nom a la pestanya del mòbil (l'Àlex, 10/12/2026: al mòbil totes deien
+# «Matemàtiques» i no servien). El curs i, si cal, la matèria, curt.
+MOBIL = {
+    "2eso": {"es": "2.º ESO", "ca": "2n ESO", "en": "2nd ESO"},
+    "eso-3": {"es": "3.º ESO", "ca": "3r ESO", "en": "3rd ESO"},
+    "eso-4": {"es": "4.º ESO", "ca": "4t ESO", "en": "4th ESO"},
+    "ccss-1btl": {"es": "1.º BTL CCSS", "ca": "1r BTL CCSS", "en": "1st BTL Soc. Sci."},
+    "ib-ai": {"es": "IB AI", "ca": "IB AI", "en": "IB AI"},
+    "cangur": {"es": "Cangur", "ca": "Cangur", "en": "Cangur"},
+}
 ICONA = {"2eso": "mates", "eso-3": "mates", "eso-4": "mates", "ccss-1btl": "mates",
          "projectes-2eso": "projectes", "tutoria-2eso": "tutoria", "ib-ai": "ib",
          "selectivitat": "pau", "cangur": "cangur"}
@@ -119,9 +129,10 @@ def nav(lang):
         curt = CURT.get(grup["ca"], {}).get(lang, "")
         for code, h, tt, sub, desc in items:
             cur = f'<span class="arx-cur">{curt}</span>' if curt else ''
+            mob = f'<span class="arx-mob">{MOBIL[code][lang]}</span>' if code in MOBIL else ''
             ds = f' data-sub="{html.escape(sub[lang], quote=True)}"' if sub else ''
             out.append(f'        <a class="arx-i" href="{href(lang, h)}" data-id="{code}" data-mena="assig" data-grup="{html.escape(grup[lang])}"{ds} '
-                       f'data-desc="{html.escape(desc[lang], quote=True)}"><span class="arx-it">{ic(ICONA[code])}<span class="arx-tt">{tt[lang]}</span>{cur}</span></a>')
+                       f'data-desc="{html.escape(desc[lang], quote=True)}"><span class="arx-it">{ic(ICONA[code])}<span class="arx-tt">{tt[lang]}</span>{mob}{cur}</span></a>')
     out.append(f'        <details class="dc-arxiu" id="dc-arxiu"><summary class="arx-g">{t["arxiu"]}</summary>')
     for code, h, tt in ARXIU:
         out.append(f'          <a class="arx-i" href="{href(lang, h)}" data-id="{code}" data-mena="arxiu" data-grup="{html.escape(t["arxiu"])}" '
