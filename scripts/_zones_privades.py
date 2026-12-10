@@ -20,4 +20,5 @@ ZONES_PRIVADES = {
     "mates-4eso",  # matemáticas de 4º de ESO: cuaderno de evaluación
     "mates-1btl",  # matemáticas CCSS de 1º de Bachillerato: cuaderno de evaluación
     "mates-ib",    # IB Mathematics AI: cuaderno de evaluación
+    "ib-preguntas",  # preguntas de exámenes del IB (Cloudflare Access, alumnos de IB)
 }
