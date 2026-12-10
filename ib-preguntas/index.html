@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <title>IB AI HL · Preguntas de examen por unidad</title>
-<!-- Zona privada: la protegen Cloudflare Access y functions/ib-preguntas/.
+<!-- Zona privada: la protege functions/ib-preguntas/ (enlace de clase o sesión de /mates-ib/).
      Esta página es solo la estructura: las preguntas transcritas (texto del IB)
      viven en el bucket R2 privado y llegan por /ib-preguntas/banco/, nunca por
      el repositorio, que es público. -->
@@ -50,6 +50,10 @@
   .ib-avis { color: var(--text-faint); font-size: .88rem; max-width: 70ch; }
   .ib-estat { padding: 2rem 0; color: var(--text-soft); }
   #arx-p .arx-desc { margin-bottom: 1.2rem; }
+  .ib-profe { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; margin: .9rem 0 0; padding: .7rem .9rem; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: .88rem; }
+  .ib-profe code { font-family: var(--mono); font-size: .82rem; background: var(--bg-subtle); padding: .15rem .4rem; border-radius: 4px; word-break: break-all; }
+  .ib-profe button { font: inherit; font-size: .82rem; font-weight: 600; padding: .3rem .7rem; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--bg); color: var(--text); cursor: pointer; }
+  .ib-surt { font-size: .82rem; color: var(--text-faint); }
 </style>
 </head>
 <body>
@@ -72,7 +76,8 @@
   <div class="container ample" style="padding-top:1.6rem;padding-bottom:4rem">
     <div class="breadcrumb"><a href="/">Inicio</a><span class="sep">/</span><a href="/docencia/">Docencia</a><span class="sep">/</span><a href="/docencia/ib-ai/">IB Mathematics AI</a><span class="sep">/</span><span class="current">Preguntas de examen</span></div>
     <h1>Preguntas de examen por unidad</h1>
-    <p class="ib-avis">Preguntas de los exámenes oficiales de IB Matemáticas: Aplicaciones e Interpretación NS, ordenadas por unidad y por contenido (NM o TANS). Material del IB solo para esta clase: no lo compartas ni lo subas a ningún sitio.</p>
+    <p class="ib-avis">Preguntas de los exámenes oficiales de IB Matemáticas: Aplicaciones e Interpretación NS, ordenadas por unidad y por contenido (NM o TANS). Material del IB solo para esta clase: no lo compartas ni lo subas a ningún sitio. <a class="ib-surt" href="/ib-preguntas/surt">Salir</a></p>
+    <div id="ib-profe"></div>
 
     <div class="arx" id="arx">
       <div class="arx-l sense-num" role="navigation" aria-label="Unidades y contenidos">
@@ -93,7 +98,7 @@
 </footer>
 
 <script>
-// El banc arriba de R2 per /ib-preguntas/banco/ (darrere d'Access). Aquí
+// El banc arriba de R2 per /ib-preguntas/banco/ (darrere de functions/ib-preguntas/_porta.js). Aquí
 // només hi ha com pintar-lo: índex d'unitats i continguts a l'esquerra,
 // preguntes del contingut triat a la dreta. Adreça: #u13 o #u13/binomial.
 function toggleMenu(){document.querySelector("nav").classList.toggle("open");}
@@ -180,6 +185,17 @@ async function carrega(u) {
 }
 
 window.addEventListener('hashchange', () => { document.getElementById('arx').classList.add('dins'); pinta(); window.scrollTo(0, 0); });
+// Si és l'Àlex, l'enllaç de classe per passar-lo als alumnes.
+fetch('/ib-preguntas/qui', { credentials: 'same-origin', cache: 'no-store' })
+  .then(r => r.ok ? r.json() : null)
+  .then(d => {
+    if (!d || d.qui !== 'profe') return;
+    const el = document.getElementById('ib-profe');
+    el.className = 'ib-profe';
+    el.innerHTML = `<span>Enlace para tus alumnos:</span><code>${esc(d.enllac)}</code><button type="button">Copiar</button><span class="ib-surt">o el código <code>${esc(d.codi)}</code></span>`;
+    el.querySelector('button').onclick = e => { navigator.clipboard.writeText(d.enllac); e.target.textContent = 'Copiado'; };
+  }).catch(() => {});
+
 window.addEventListener('load', () => {
   json('index.json')
     .then(d => { EST.unitats = d.unidades || []; if (!EST.unitats.length) EST.error = 'Todavía no hay preguntas.'; pinta(); })

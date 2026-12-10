@@ -3,8 +3,8 @@
 // Les preguntes transcrites dels exàmens de l'IB NO són al repositori (és
 // públic): viuen al bucket R2 privat «ib-preguntas» (binding IB_PREGUNTAS),
 // a banco/index.json (les unitats) i banco/<unitat>.json (les preguntes), i
-// només surten per aquí, després del middleware d'Access.
-import { capcaleresPrivades } from "../_access.js";
+// només surten per aquí, després del middleware (functions/ib-preguntas/_porta.js).
+import { capcaleresPrivades } from "../_porta.js";
 
 const NOM_SEGUR = /^[a-z0-9-]{1,40}\.json$/;
 

@@ -893,11 +893,17 @@ npx wrangler d1 execute tutoria --remote --command "SELECT
 
 Material con copyright del IB: solo lo ven los alumnos de IB de Àlex.
 
-- **Acceso**: aplicación de Cloudflare Access sobre `alexreyes.es/ib-preguntas/*`
-  (y sobre el dominio `*.pages.dev` del proyecto). La lista de correos vive
-  SOLO en Cloudflare; nunca en el repo ni en ningún fichero.
-- **Segunda comprobación**: `functions/ib-preguntas/_middleware.js` verifica el
-  JWT de Access (`ACCESS_TEAM_DOMAIN`, `ACCESS_AUD` en Pages). Sin ellas, 503.
+- **Acceso, sin Cloudflare Access** (Àlex, 10/12/2026: no quiere entrar dos veces;
+  «en Aunova lo hace sin ello»). Como los grupos de Aunova, la identidad es la
+  clase: los alumnos entran con el **enlace de clase** `/ib-preguntas/entra?c=<código>`
+  (o escribiendo el código), sin cuentas ni datos suyos. Àlex entra desde su zona
+  `/mates-ib/` («Preguntes d'examen» → `/mates-ib/api/preguntes`, que ya exige su
+  login y le abre la sesión de profesor); arriba de la página ve el enlace para
+  pasarlo. Todo en `functions/ib-preguntas/_porta.js`: cookie `ibpreg_session`
+  (Path=/ib-preguntas, 30 días) firmada con `TUTORIA_SECRET`. El código sale de
+  ese secreto por HMAC; para cambiarlo (un enlace que ha corrido), poner
+  `IB_PREGUNTES_VERSIO` en Pages con otro valor: las sesiones de alumnos viejas
+  dejan de valer.
 - **Banco transcrito** (Àlex, 10/12/2026: «más que PDF, los ejercicios por unidades
   y por contenidos NM o TANS»): las preguntas van en HTML + KaTeX en
   `banco/index.json` (unidades) y `banco/<unidad>.json` (contenidos con su nivel
