@@ -1527,3 +1527,70 @@ main .arx-p :is(p, li, dd), main .arx-p .mt-t, main .arx-p .exam-fila-t { text-a
 .mt-dbox { align-self: flex-start; }
 @media (max-width: 760px) { .arx-l .arx-niv button { min-width: 2.8rem; padding: 0.45rem 0.6rem; border-radius: 999px; } }
 .info-card-label { font-family: var(--font); text-transform: none; letter-spacing: 0; font-size: 0.82rem; }
+
+/* ═══ DOCÈNCIA, SEGONA RONDA (10/12/2026) ═══════════════════════════════
+   Els botons: una sola família, de la mida del text del voltant. Primari
+   ple (verd fosc), tonal (fons verd clar) i secundari (vora). «Obre la
+   matèria» és tonal i va a la dreta del títol, que també és enllaç. */
+.arx-pag .btn {
+  height: 2.5rem; padding: 0 1rem; border-radius: 8px; font-size: 0.92rem; font-weight: 500;
+  gap: 0.45rem; text-decoration: none; transition: background-color .15s, border-color .15s, color .15s;
+}
+.arx-pag .btn:hover { opacity: 1; }
+.arx-pag .btn-primary { background: var(--accent-ink); color: #fff; }
+.arx-pag .btn-primary:hover { background: color-mix(in srgb, var(--accent-ink) 86%, #000); }
+[data-theme="dark"] .arx-pag .btn-primary { color: #0a0a0a; }
+[data-theme="dark"] .arx-pag .btn-primary:hover { background: color-mix(in srgb, var(--accent-ink) 82%, #fff); }
+.arx-pag .btn-secondary { background: var(--bg); border: 1px solid var(--border-strong); color: var(--text); }
+.arx-pag .btn-secondary:hover { border-color: var(--accent-ink); color: var(--accent-ink); }
+.btn-tonal { background: var(--accent-soft); color: var(--accent-ink); border: 1px solid transparent; }
+.btn-tonal:hover { border-color: var(--accent-line); }
+.btn svg { flex: 0 0 auto; transition: transform .15s; }
+.btn:hover svg { transform: translateX(2px); }
+
+.dc-cap { align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.dc-cap h2 a { color: inherit; text-decoration: none; }
+.dc-cap h2 a:hover { color: var(--accent-ink); opacity: 1; }
+.dc-cap .dc-obre { margin: 0; flex: 0 0 auto; }
+
+/* /docencia/: una sola ratlla entre la introducció i l'arxiu, un títol més
+   contingut i una columna que no parteix els noms llargs. */
+body:has(.dc-cap) .page-header { border-bottom: 0; padding-bottom: 0; margin-bottom: 2rem; }
+body:has(.dc-cap) .page-header h1 { font-size: clamp(2rem, 3.4vw, 2.6rem); }
+.arx:has(.dc-curs) { grid-template-columns: 290px minmax(0, 1fr); }
+
+/* HL / SL: un control segmentat, no dos botons plens. */
+.arx-niv { gap: 0; padding: 3px; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 9px; margin-bottom: 0.4rem; }
+.arx-niv button { border: 0; border-radius: 6px; background: transparent; color: var(--text-soft); font-family: var(--font); letter-spacing: 0.02em; }
+.arx-niv button:hover { color: var(--text); border: 0; }
+.arx-niv button.on { background: var(--bg); color: var(--accent-ink); box-shadow: 0 1px 2px rgba(16,24,40,.08), 0 0 0 1px var(--border); }
+[data-theme="dark"] .arx-niv button.on { background: #262626; }
+
+/* L'avís de l'IBO: text petit al peu, sense caixa. */
+.ibo-disclaimer { background: none; border: 0; border-top: 1px solid var(--border); border-radius: 0; padding: 1.2rem 0 0; }
+
+@media (max-width: 760px) {
+  .arx:has(.dc-curs) { grid-template-columns: minmax(0, 1fr); }
+  .arx-l .arx-niv { padding: 2px; background: none; border: 0; gap: 0.3rem; }
+  .arx-l .arx-niv button.on { background: var(--accent-soft); box-shadow: none; }
+  .dc-cap .dc-obre { width: 100%; justify-content: center; }
+}
+@media (max-width: 760px) {
+  /* Pestanyes: la triada en tonal, com a l'escriptori (no un botó ple). */
+  .arx-l .arx-i.on, [data-theme="dark"] .arx-l .arx-i.on { background: var(--accent-soft); color: var(--accent-ink); border-color: var(--accent-line); }
+  .mt-bots .btn { flex: 1 1 12rem; justify-content: center; }
+  .ibo-disclaimer, .ibo-disclaimer p { text-align: left; hyphens: manual; }
+}
+
+/* Cursos i promocions arxivats: les dades i l'enllaç a la informació, com a
+   franja i fila, sense caixes ni barra de color a l'esquerra. */
+body:has(#arx) .info-grid { background: none; border: 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); border-radius: 0; box-shadow: none; }
+body:has(#arx) .info-grid > * { background: none; }
+body:has(#arx) .info-grid > *:first-child { border-left: 0; box-shadow: none; }
+body:has(#arx) .info-cta { background: none; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; padding: 0.9rem 0; }
+body:has(#arx) .info-cta:hover { transform: none; }
+body:has(#arx) .info-cta:hover h3 { color: var(--accent-ink); }
+body:has(#arx) .curso-banner { border-left: 1px solid var(--border) !important; border-radius: 8px !important; }
+body:has(#arx) .info-grid { border-left: 0; }
+body:has(#arx) .info-card { padding-left: 0; }
+body:has(#arx) .info-card + .info-card { padding-left: 1.3rem; }

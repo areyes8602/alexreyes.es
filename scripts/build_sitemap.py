@@ -60,7 +60,7 @@ trilingual_paths = [
     '/notas/anillo-de-collatz/', '/notas/fibonacci-collatz/',
     '/notas/el-hombre-y-la-nota-al-margen/',
     '/docencia/', '/docencia/ejercicios/', '/docencia/apuntes/', '/docencia/mi-examen/', '/docencia/mis-apuntes/',
-    '/docencia/ib-ai/', '/docencia/ib-ai/2024-2026/', '/docencia/ib-ai/2025-2027/',
+    '/docencia/ib-ai/2024-2026/', '/docencia/ib-ai/2025-2027/',
     '/docencia/ccss-1btl/', '/docencia/cangur/', '/docencia/2eso/',
     # Asignaturas activas del curso 2026–27 sin temario propio todavía
     '/docencia/eso-3/', '/docencia/eso-4/',

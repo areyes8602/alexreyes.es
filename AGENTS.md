@@ -971,3 +971,5 @@ previa). Sustituye al «arxiu sobre gris» del 04/12:
 Si modificas estilos visuales, edita `/assets/css/aula.css` (no inline). Los
 colores de las cajas de los apuntes están en `/assets/css/apunts.css` (ver
 «Código de colores de los apuntes»).
+- Segunda ronda (10/12/2026): el IB ya no tiene pantalla para elegir promoción; /docencia/ib-ai/ redirige a la promoción viva (`_redirects` + página stub) y la promoción se elige en el hub con la misma pastilla que el curso (`promo_picker_html`). Botones de Docència: una familia (primario lleno `--accent-ink`, tonal `.btn-tonal`, secundario con borde), 2.5rem de alto y radio 8px. «Obre la matèria» es tonal, a la derecha del título (que también enlaza). HL/SL es un control segmentado. Avisos e info-grid de cursos archivados, sin cajas ni barra de color.
+

@@ -30,6 +30,7 @@ LABELS = {
         "llicencies": "Licencias",
         "info_cta_p": "Horario, criterios de evaluación, temario, calendario y material necesario.",
         "year_picker_label": "Curso",
+        "promo_label": "Promoción",
         "year_picker_current": "actual",
         "year_picker_empty": "No hay cursos archivados todavía.",
         "year_picker_archived": "archivado",
@@ -116,6 +117,7 @@ LABELS = {
         "llicencies": "Llicències",
         "info_cta_p": "Horari, criteris d'avaluació, temari, calendari i material necessari.",
         "year_picker_label": "Curs",
+        "promo_label": "Promoció",
         "year_picker_current": "actual",
         "year_picker_empty": "Encara no hi ha cursos arxivats.",
         "year_picker_archived": "arxivat",
@@ -202,6 +204,7 @@ LABELS = {
         "llicencies": "Licences",
         "info_cta_p": "Schedule, assessment criteria, syllabus, calendar and required material.",
         "year_picker_label": "Year",
+        "promo_label": "Cohort",
         "year_picker_current": "current",
         "year_picker_empty": "No archived years yet.",
         "year_picker_archived": "archived",
@@ -912,6 +915,8 @@ def year_picker_html(s, lang, L):
     Se renderiza igual para la página viva y para la de un año archivado; sólo
     cambia cuál lleva la clase `active`.
     """
+    if s.get("type") == "ib":
+        return promo_picker_html(s, lang, L)
     live_code = s.get("live_code", s["code"])
     if not s.get("year_current"):
         return ""
@@ -935,6 +940,25 @@ def year_picker_html(s, lang, L):
             f'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
             f'stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>'
             f'<div class="curs-menu">{items}{empty}</div></details>')
+
+
+def promo_picker_html(s, lang, L):
+    """A l'IB el «curs» és la promoció: la mateixa pastilla que el selector de
+    curs, amb la promoció viva primer i les examinades com a arxivades. Substitueix
+    la pantalla /docencia/ib-ai/ que només servia per triar la promoció (l'Àlex,
+    10/12/2026)."""
+    pre = lang_prefix(lang)
+    promos = [x for x in SUBJECTS if x.get("type") == "ib"]
+    promos.sort(key=lambda x: (bool(x.get("archived")), [-int(n) for n in x["promo"].split("-")]))
+    parts = []
+    for x in promos:
+        cls = ' class="active"' if x["code"] == s["code"] else ''
+        nota = L["year_picker_archived"] if x.get("archived") else L["year_picker_current"]
+        parts.append(f'\n        <a href="{pre}/docencia/{x["code"]}/"{cls}>{x["tag_year"]} ({nota})</a>')
+    return (f'<details class="curs-tria"><summary>{L["promo_label"]} {s["tag_year"]}'
+            f'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            f'stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>'
+            f'<div class="curs-menu">{"".join(parts)}</div></details>')
 
 
 def archived_variant(s, a):
@@ -1481,9 +1505,7 @@ def render_ib_hub(s, lang):
         f'<span class="sep">/</span>'
         f'<a href="{lang_prefix(lang)}/docencia/">{L["docencia"]}</a>'
         f'<span class="sep">/</span>'
-        f'<a href="{lang_prefix(lang)}/docencia/ib-ai/">IB Mathematics AI</a>'
-        f'<span class="sep">/</span>'
-        f'<span class="current">{title}</span>'
+        f'<span class="current">IB Mathematics AI</span>'
     )
 
     info_grid = info_grid_html(s["info_grid"], lang)
@@ -1506,7 +1528,7 @@ def render_ib_hub(s, lang):
                        f'<span style="font-size:.92rem;'
                        f'color:var(--text-soft)">{L["archived_year_notice"]}</span></aside>\n')
 
-    return f"""{head_block(L, title, subtitle, code)}
+    return f"""{head_block(L, "IB Mathematics AI · " + title, subtitle, code)}
 <body>
 {nav_html(lang, code)}
 
@@ -1515,7 +1537,7 @@ def render_ib_hub(s, lang):
 
     <div class="breadcrumb">{breadcrumb}</div>
 
-{archived_banner}{hub_cap_html(s, lang, L, title, subtitle, '<span><span class="level-badge level-hl">HL</span> <span class="level-badge level-sl">SL</span></span>')}
+{archived_banner}{hub_cap_html(s, lang, L, "IB Mathematics AI", subtitle, '<span><span class="level-badge level-hl">HL</span> <span class="level-badge level-sl">SL</span></span>')}
 {info_block}
 
     <!-- L'arxiu, com als altres hubs: a l'esquerra les unitats (HL o SL), els
