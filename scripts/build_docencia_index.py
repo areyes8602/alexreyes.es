@@ -173,7 +173,7 @@ def script(lang):
       // Cada tram del mapa del curs porta a la seva unitat dins la matèria
       // (l'IB, a la promoció: «2025-2027/#id»; la resta, «#u04»).
       const unitHref = n => { const x = us.find(v => v.num === n) || {}; return href + (x.ruta ? x.ruta.replace(/^[^#]*/, '') : '#u' + n); };
-      resum = Materia.resum({ codi: code, units: us, ara, unitHref });
+      resum = Materia.resum({ codi: code, units: us, ara, unitHref, calHref: href + '#calendari' });
     }
     full.innerHTML = `<div class="arx-pag">
       <button class="arx-torna" type="button">${LB.back}</button>

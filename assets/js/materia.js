@@ -227,11 +227,13 @@
     return `<div class="arx-pag mt">${cfg.cap || ''}<div class="mt-dalt">${blocAra(cfg, true)}${blocDeures(cfg)}</div>`
       + `<div class="mt-dues">${proximament(cfg)}${ultimes(cfg)}</div></div>`;
   }
-  // El resum de /docencia/: el mateix, sense els botons de la unitat.
+  // El resum de /docencia/.
   function resum(cfg) {
     if (!OK) return '';
-    return `<div class="mt mt-resum"><div class="mt-dalt">${blocAra(cfg, false)}${blocDeures(cfg)}</div>`
-      + `<div class="mt-dues">${proximament(cfg, 4)}${ultimes(cfg, 2)}</div></div>`;
+    // El mateix que l'Inici de la matèria (l'Àlex, 10/12/2026: és la seva
+    // vista prèvia): botons, material, el que ve i les últimes classes.
+    return `<div class="mt mt-resum"><div class="mt-dalt">${blocAra(cfg, true)}${blocDeures(cfg)}</div>`
+      + `<div class="mt-dues">${proximament(cfg)}${ultimes(cfg)}</div></div>`;
   }
 
   // ─── El calendari del mes ──────────────────────────────────────────────────
