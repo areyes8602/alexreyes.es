@@ -2,8 +2,9 @@
 // me gusta entrar dos veces; en Aunova lo hace sin ello»).
 //
 // Com a Aunova amb els grups: la identitat és la classe, no la persona.
-//  - L'alumnat entra amb l'ENLLAÇ DE CLASSE (/ib-preguntas/entra?c=<codi>) o
-//    escrivint el codi. No hi ha comptes ni contrasenyes ni cap dada seva.
+//  - L'alumnat entra escrivint el SEU CORREU (l'Àlex, 11/12/2026: «solo
+//    poniendo el mail de mis 3 alumnos»), si és a la llista IB_CORREUS de Pages.
+//    També val l'enllaç de classe (/ib-preguntas/entra?c=<codi>), de reserva.
 //  - L'Àlex hi entra des del seu quadern (/mates-ib/api/preguntes), que ja
 //    exigeix el seu usuari i contrasenya: no torna a fer login.
 //
@@ -34,12 +35,37 @@ export async function codiClasse(env) {
   return c;
 }
 
-// Qui és: "profe", "classe" o null. La sessió de classe porta el codi amb què
-// es va obrir: si el codi canvia, deixa de valer.
+// La llista de correus que poden entrar: variable IB_CORREUS de Pages (separats
+// per comes, espais o salts de línia). NO va al repositori, que és públic.
+export function correus(env) {
+  return String(env.IB_CORREUS || "").toLowerCase().split(/[\s,;]+/).filter((c) => c.includes("@"));
+}
+
+export function netejaCorreu(c) {
+  return String(c || "").trim().toLowerCase();
+}
+
+// La sessió d'un alumne no porta el correu, sinó una empremta (HMAC): si se'l
+// treu de la llista, la seva sessió deixa de valer.
+export async function empremta(correu, env) {
+  return (await hmacHex(env.TUTORIA_SECRET, `ib-correu|${correu}`)).slice(0, 24);
+}
+
+export async function correuPermes(correu, env) {
+  const net = netejaCorreu(correu);
+  return !!net && correus(env).some((c) => timingEqual(c, net));
+}
+
+// Qui és: "profe", "alumne", "classe" o null.
 export async function qui(request, env) {
   if (!env.TUTORIA_SECRET) return null;
   const u = await verifyToken(getCookie(request, COOKIE), env.TUTORIA_SECRET);
   if (u === "profe") return "profe";
+  if (u && u.startsWith("alumne:")) {
+    const e = u.slice(7);
+    for (const c of correus(env)) if (timingEqual(e, await empremta(c, env))) return "alumne";
+    return null;
+  }
   if (u && u.startsWith("classe:") && timingEqual(u.slice(7), await codiClasse(env))) return "classe";
   return null;
 }

@@ -1,4 +1,4 @@
-// Guarda /ib-preguntas/*: sense sessió (de classe o de l'Àlex) no surt res.
+// Guarda /ib-preguntas/*: sense sessió (d'un alumne de la llista o de l'Àlex) no surt res.
 import { qui, capcaleresPrivades } from "./_porta.js";
 
 export async function onRequest(context) {
@@ -29,7 +29,7 @@ export async function onRequest(context) {
 }
 
 function paginaEntrada(err) {
-  const msg = err === "1" ? '<p class="err">Ese código no es válido. Pídeselo a tu profesor.</p>' : "";
+  const msg = err === "1" ? '<p class="err">Ese correo no tiene acceso. Escribe el mismo que le diste a tu profesor.</p>' : "";
   return `<!DOCTYPE html><html lang="es"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>IB AI · Preguntas de examen</title>
@@ -43,17 +43,17 @@ function paginaEntrada(err) {
  h1{font-size:1.15rem;margin:.2rem 0 .3rem}
  p{color:#555;font-size:.9rem;margin:.3rem 0 1.1rem}
  input{width:100%;padding:12px;border:1px solid #d6d6d6;border-radius:10px;font-size:1.05rem;
-   text-align:center;letter-spacing:.12em}
+   text-align:center}
  button{width:100%;margin-top:12px;padding:12px;border:0;border-radius:10px;background:#0f766e;
    color:#fff;font-weight:600;font-size:1rem;cursor:pointer}
  .err{color:#b91c1c;font-weight:600}
  .profe{display:block;margin-top:16px;font-size:.8rem;color:#777}
 </style></head><body><div class="card">
 <h1>IB Mathematics: AI · Preguntas de examen</h1>
-<p>Entra con el enlace de clase o escribe el código que te ha dado tu profesor.</p>
+<p>Escribe tu correo para entrar.</p>
 ${msg}
 <form method="post" action="/ib-preguntas/entra">
-<input name="c" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Código de clase" required>
+<input name="correu" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="tu@correo.com" required>
 <button type="submit">Entrar</button>
 </form>
 <a class="profe" href="/mates-ib/">Soy el profesor</a>
