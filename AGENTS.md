@@ -905,12 +905,16 @@ npx wrangler d1 execute tutoria --remote --command "SELECT
 Material con copyright del IB: solo lo ven los alumnos de IB de Àlex.
 
 - **Acceso, sin Cloudflare Access** (Àlex, 10/12/2026: no quiere entrar dos veces;
-  «en Aunova lo hace sin ello»). Como los grupos de Aunova, la identidad es la
-  clase: los alumnos entran con el **enlace de clase** `/ib-preguntas/entra?c=<código>`
-  (o escribiendo el código), sin cuentas ni datos suyos. Àlex entra desde su zona
+  «en Aunova lo hace sin ello»). Los alumnos entran **escribiendo su correo**
+  (Àlex, 11/12/2026): solo vale si está en la variable de Pages `IB_CORREUS`
+  (separados por comas). Los correos NUNCA van al repositorio (es público), ni a
+  la memoria ni a ningún archivo: solo a esa variable, que pone Àlex. La sesión
+  guarda una huella HMAC del correo, no el correo; quitarlo de la lista la anula.
+  El enlace de clase `/ib-preguntas/entra?c=<código>` sigue valiendo de reserva.
+  Àlex entra desde su zona
   `/mates-ib/` («Preguntes d'examen» → `/mates-ib/api/preguntes`, que ya exige su
-  login y le abre la sesión de profesor); arriba de la página ve el enlace para
-  pasarlo. Todo en `functions/ib-preguntas/_porta.js`: cookie `ibpreg_session`
+  login y le abre la sesión de profesor); arriba de la página ve la dirección
+  para los alumnos y cuántos correos tienen acceso. Todo en `functions/ib-preguntas/_porta.js`: cookie `ibpreg_session`
   (Path=/ib-preguntas, 30 días) firmada con `TUTORIA_SECRET`. El código sale de
   ese secreto por HMAC; para cambiarlo (un enlace que ha corrido), poner
   `IB_PREGUNTES_VERSIO` en Pages con otro valor: las sesiones de alumnos viejas

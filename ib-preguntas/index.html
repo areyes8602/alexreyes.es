@@ -191,15 +191,17 @@ async function carrega(u) {
 }
 
 window.addEventListener('hashchange', () => { document.getElementById('arx').classList.add('dins'); pinta(); window.scrollTo(0, 0); });
-// Si és l'Àlex, l'enllaç de classe per passar-lo als alumnes.
+// Si és l'Àlex, l'adreça per passar-la als alumnes.
 fetch('/ib-preguntas/qui', { credentials: 'same-origin', cache: 'no-store' })
   .then(r => r.ok ? r.json() : null)
   .then(d => {
     if (!d || d.qui !== 'profe') return;
     const el = document.getElementById('ib-profe');
     el.className = 'ib-profe';
-    el.innerHTML = `<span>Enlace para tus alumnos:</span><code>${esc(d.enllac)}</code><button type="button">Copiar</button><span class="ib-surt">o el código <code>${esc(d.codi)}</code></span>`;
-    el.querySelector('button').onclick = e => { navigator.clipboard.writeText(d.enllac); e.target.textContent = 'Copiado'; };
+    const n = d.correus || 0;
+    const llista = n ? `${n} correo${n === 1 ? '' : 's'} con acceso` : 'Aún no hay correos con acceso (variable IB_CORREUS en Cloudflare Pages)';
+    el.innerHTML = `<span>Tus alumnos entran en</span><code>${esc(d.entrada)}</code><button type="button">Copiar</button><span>escribiendo su correo · ${esc(llista)}</span>`;
+    el.querySelector('button').onclick = e => { navigator.clipboard.writeText(d.entrada); e.target.textContent = 'Copiado'; };
   }).catch(() => {});
 
 window.addEventListener('load', () => {
