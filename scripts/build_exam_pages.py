@@ -56,7 +56,7 @@ LANGS = {
         "dl_enun": "Descargar enunciados (PDF)", "dl_sol": "Descargar soluciones (PDF)",
         "baremo": "Baremo de conversión",
         "baremo_help": "Conversión de puntos totales a nota IB (escala 1&ndash;7).",
-        "th_puntos": "Puntos", "th_nota": "Nota IB", "examen": "Examen",
+        "th_puntos": "Puntos", "th_nota": "Nota IB", "examen": "Examen", "ficha": "Ficha de ejercicios",
         "footer": "Matemáticas, docencia y doctorado", "licencias": "Licencias",
     },
     "ca": {
@@ -67,7 +67,7 @@ LANGS = {
         "dl_enun": "Descarrega els enunciats (PDF)", "dl_sol": "Descarrega les solucions (PDF)",
         "baremo": "Barem de conversió",
         "baremo_help": "Conversió de punts totals a nota IB (escala 1&ndash;7).",
-        "th_puntos": "Punts", "th_nota": "Nota IB", "examen": "Examen",
+        "th_puntos": "Punts", "th_nota": "Nota IB", "examen": "Examen", "ficha": "Fitxa d'exercicis",
         "footer": "Matemàtiques, docència i doctorat", "licencias": "Llicències",
     },
     "en": {
@@ -77,7 +77,7 @@ LANGS = {
         "preguntas": "Questions", "card_help": "Each card opens its question.",
         "dl_enun": "Download questions (PDF)", "dl_sol": "Download solutions (PDF)",
         "baremo": "Grade conversion", "baremo_help": "Total points converted to the IB grade (1&ndash;7).",
-        "th_puntos": "Points", "th_nota": "IB grade", "examen": "Exam",
+        "th_puntos": "Points", "th_nota": "IB grade", "examen": "Exam", "ficha": "Worksheet",
         "footer": "Mathematics, teaching and PhD", "licencias": "Licences",
     },
 }
@@ -378,7 +378,7 @@ def render_page(col, tags, lang='es'):
 
     <div class="exam-header">
       <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.6rem">
-        <span class="section-label">{L['examen']}</span>
+        <span class="section-label">{L['ficha'] if col.get('tipo_coleccion') == 'ficha' else L['examen']}</span>
         {hl_badge}{sl_badge}
         {cohort_tag}
         {badge}
