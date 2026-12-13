@@ -71,10 +71,10 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
 .prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
 .prob-card[open] > summary { border-bottom: 1px solid var(--border); }
 .prob-card > .statement { padding: 0.4rem 1rem 1rem; }
-.example-box h3 .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
-.example-box h3 .nivel.n1 { color: #166534; background: #dcfce7; }
-.example-box h3 .nivel.n2 { color: #92400e; background: #fef3c7; }
-.example-box h3 .nivel.n3 { color: #991b1b; background: #fee2e2; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
 p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
@@ -229,54 +229,43 @@ p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px
           <p>En la pantalla de datos, pon <b>Data: Variable</b> (<span class="cg">F2</span>) para escribir los números a mano. Baja hasta <b>Execute</b> y pulsa <span class="cg">EXE</span>.</p>
         </div>
 
-        <h3 class="caso">Caso 1 · De la tabla a $F(x)$</h3>
-        <p class="caso-met">Acumula las probabilidades de izquierda a derecha. Entre dos valores de $X$, $F$ no cambia.</p>
+        <div class="tip-box">
+          <h3>Consejos de examen</h3>
+          <ul>
+            <li>Las funciones «cd» de la CG50 (Bcd, Pcd, Ncd) son probabilidades acumuladas: entenderlas es lo que pide el examen, no la función $F$ en sí.</li>
+            <li>En una discreta, $P(X=a)=F(a)-F(a-1)$ y $P(X&gt;a)=1-F(a)$.</li>
+          </ul>
+        </div>
+
+        <p class="niveles">Cada ejemplo lleva su nivel, medido como las preguntas del IB: <b>nivel 1</b>, un paso con la CG50 (1–2 puntos); <b>nivel 2</b>, elegir el modelo, una inversa o una condicionada (3–4 puntos); <b>nivel 3</b>, modelos encadenados, un parámetro desconocido o una decisión (5 puntos o más, tipo Prueba 2).</p>
+
+        <h3 class="caso">Caso 1 · Leer una tabla acumulada</h3>
+        <p class="caso-met">Cada probabilidad suelta es un salto de la escalera: resta dos valores seguidos de $F$.</p>
 
         <div class="example-box">
-          <h3>Ejemplo 1 · Dos monedas <span class="tipo">Directo</span></h3>
-          <p>Halla la función de distribución del número de caras $X$ al lanzar dos monedas (apartado 1) y calcula $F(1)$.</p>
+          <h3>Ejemplo 1 · Quejas en un hotel <span class="nivel n1" title="Nivel 1">Nivel 1 ●○○</span></h3>
+          <p>El número de quejas diarias $Q$ en un hotel tiene esta distribución acumulada: $F(0)=0{,}30$, $F(1)=0{,}62$, $F(2)=0{,}84$, $F(3)=0{,}95$, $F(4)=1$. a) Halla $P(Q=2)$. b) Halla la probabilidad de más de $2$ quejas. c) El hotel revisa su servicio si hay $3$ quejas o más en un día. ¿Cuántos días de un mes de $30$ espera revisarlo?</p>
           <div class="apart"><details>
             <summary><span class="stmt">Ver la resolución</span></summary>
             <div class="apart-solution">
-              <div class="math-block">$$F(x)=\begin{cases}0 & x&lt;0\\[2pt] \tfrac14 & 0\le x&lt;1\\[2pt] \tfrac34 & 1\le x&lt;2\\[2pt] 1 & x\ge 2\end{cases}$$</div>
-              <p>$F(1)=P(X\le1)=\tfrac14+\tfrac12=\tfrac34$.</p>
-              <div class="final">$F(1)=\tfrac34$</div>
+              <div class="math-block">$$\text{a)}\ P(Q=2)=0{,}84-0{,}62=0{,}22\qquad \text{b)}\ P(Q&gt;2)=1-0{,}84=0{,}16$$</div>
+              <p><b>c)</b> $P(Q\ge3)=0{,}16$, así que $30\cdot0{,}16=4{,}8$: unos $5$ días al mes.</p>
+              <div class="final">$0{,}22\qquad 0{,}16\qquad \approx5$</div>
             </div>
           </details></div>
         </div>
 
-        <p>En la <a href="/aula/ib-ai-hl/apuntes/u13-distribuciones/04-esperanza-varianza/">mini-app del apartado 4</a> puedes ver la escalera de cualquier tabla que escribas.</p>
-
-        <h3 class="caso">Caso 2 · De $F(x)$ a la tabla</h3>
-        <p class="caso-met">$P(X=x)$ es el salto de la escalera en $x$: si los valores son $x_1&lt;x_2&lt;\dots$, entonces $P(X=x_k)=F(x_k)-F(x_{k-1})$.</p>
-
         <div class="example-box">
-          <h3>Ejemplo 2 <span class="tipo">Directo</span></h3>
-          <p>$X$ toma los valores $1$, $2$, $3$ y $4$, y $F(1)=0{,}2$, $F(2)=0{,}5$, $F(3)=0{,}9$ y $F(4)=1$. Halla la distribución de $X$ y $P(X&gt;2)$.</p>
+          <h3>Ejemplo 2 · Lo que hace Bcd <span class="nivel n2" title="Nivel 2">Nivel 2 ●●○</span></h3>
+          <p>Un $20\,\%$ de los clientes de un gimnasio va más de $3$ días por semana. Se eligen $12$ clientes y $X$ es cuántos van más de $3$ días. a) Escribe $P(3\le X\le6)$ con la función de distribución $F$. b) Calcúlalo con la CG50 de dos formas.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Ver la resolución</span></summary>
             <div class="apart-solution">
-              <div class="math-block">$$P(X=1)=0{,}2\quad P(X=2)=0{,}5-0{,}2=0{,}3\quad P(X=3)=0{,}9-0{,}5=0{,}4\quad P(X=4)=1-0{,}9=0{,}1$$</div>
-              <div class="math-block">$$P(X&gt;2)=1-F(2)=1-0{,}5=0{,}5$$</div>
-              <div class="final">$0{,}2\quad 0{,}3\quad 0{,}4\quad 0{,}1\qquad P(X&gt;2)=0{,}5$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <h3 class="caso">Caso 3 · Calcular probabilidades con $F$</h3>
-        <p class="caso-met">$P(X\le a)=F(a)$, $P(X&gt;a)=1-F(a)$ y $P(a&lt;X\le b)=F(b)-F(a)$. Si los valores son enteros, $P(X&lt;a)=F(a-1)$.</p>
-
-        <div class="example-box">
-          <h3>Ejemplo 3 · El mayor de dos dados <span class="tipo">En contexto</span></h3>
-          <p>Se lanzan dos dados y $X$ es el mayor de los dos números. $X\le x$ quiere decir que <strong>los dos</strong> dados dan $x$ o menos, así que $F(x)=\left(\dfrac{x}{6}\right)^2$ para $x=1,\dots,6$.</p>
-          <p>a) Halla $P(X=4)$. b) Halla $P(2&lt;X\le5)$. c) Halla la probabilidad de que el mayor sea al menos $3$.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Ver la resolución</span></summary>
-            <div class="apart-solution">
-              <div class="math-block">$$\text{a)}\ \ P(X=4)=F(4)-F(3)=\frac{16}{36}-\frac{9}{36}=\frac{7}{36}=0{,}194$$</div>
-              <div class="math-block">$$\text{b)}\ \ P(2&lt;X\le5)=F(5)-F(2)=\frac{25-4}{36}=\frac{21}{36}=0{,}583$$</div>
-              <div class="math-block">$$\text{c)}\ \ P(X\ge3)=1-F(2)=1-\frac{4}{36}=\frac{32}{36}=0{,}889$$</div>
-              <div class="final">$0{,}194\qquad 0{,}583\qquad 0{,}889$</div>
+              <p>$X\sim B(12;\ 0{,}2)$.</p>
+              <div class="math-block">$$\text{a)}\ P(3\le X\le6)=F(6)-F(2)$$</div>
+              <div class="math-block">$$\text{b)}\ F(6)-F(2)=0{,}9961-0{,}5583=0{,}438$$</div>
+              <p class="cg-l">CG50: Bcd con Lower $0$ y Upper $6$, y con Lower $0$ y Upper $2$, y restar; o directamente Bcd con Lower $3$ y Upper $6$.</p>
+              <div class="final">$0{,}438$</div>
             </div>
           </details></div>
         </div>

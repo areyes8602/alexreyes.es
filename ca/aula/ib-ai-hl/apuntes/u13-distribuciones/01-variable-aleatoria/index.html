@@ -71,10 +71,10 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
 .prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
 .prob-card[open] > summary { border-bottom: 1px solid var(--border); }
 .prob-card > .statement { padding: 0.4rem 1rem 1rem; }
-.example-box h3 .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
-.example-box h3 .nivel.n1 { color: #166534; background: #dcfce7; }
-.example-box h3 .nivel.n2 { color: #92400e; background: #fef3c7; }
-.example-box h3 .nivel.n3 { color: #991b1b; background: #fee2e2; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
 p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
@@ -221,95 +221,85 @@ p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px
           <p class="fb fb-no">No és al quadernet de fórmules: cal saber-la</p>
         </div>
 
+        <div class="tip-box invest">
+          <h3>Investiga amb la mini-app</h3>
+          <p>Com a les simulacions del llibre, deixa que la CG50 faci de daus i compara-ho amb la teoria.</p>
+          <ol>
+            <li>A <span class="cg">RUN</span>, escriu $\text{Abs}(\text{RanInt\#}(1,6)-\text{RanInt\#}(1,6))$ i prem EXE $30$ vegades, apuntant cada resultat.</li>
+            <li>Fes la taula de freqüències relatives i compara-la amb la distribució de l'exemple 1. Quin valor surt més? I menys?</li>
+            <li>Ajunta els teus resultats amb els de la classe. S'acosten més a la teoria?</li>
+          </ol>
+          <p>Conclusió: la distribució de probabilitat és el que prediu la freqüència relativa quan l'experiment es repeteix moltes vegades.</p>
+        </div>
+
+        <div class="tip-box">
+          <h3>Consells d'examen</h3>
+          <ul>
+            <li>Comprova sempre que les probabilitats sumen $1$: és l'equació per trobar una constant.</li>
+            <li>Per construir la distribució, una taula de doble entrada (dos daus) o un diagrama d'arbre (sense retorn) eviten oblidar casos.</li>
+            <li>Llegeix bé «com a màxim», «almenys» i «més de»: amb variables discretes canvien el valor que hi entra.</li>
+            <li>El nombre esperat de vegades que passa una cosa en $N$ repeticions és $N\cdot P$; no cal que sigui enter.</li>
+          </ul>
+        </div>
+
+        <p class="niveles">Cada exemple porta el seu nivell, mesurat com les preguntes de l'IB: <b>nivell 1</b>, un pas amb la CG50 (1–2 punts); <b>nivell 2</b>, triar el model, una inversa o una condicionada (3–4 punts); <b>nivell 3</b>, models encadenats, un paràmetre desconegut o una decisió (5 punts o més, tipus Prova 2).</p>
+
         <h3 class="caso">Cas 1 · Construir la distribució</h3>
-        <p class="caso-met">Escriu tots els valors que pot prendre $X$, calcula la probabilitat de cadascun i comprova que sumen $1$.</p>
+        <p class="caso-met">Escriu tots els resultats possibles (taula o arbre), calcula el valor de $X$ en cadascun i agrupa.</p>
 
         <div class="example-box">
-          <h3>Exemple 1 · Dues monedes <span class="tipo">Directe</span></h3>
-          <p>Llancem dues monedes i $X$ és el nombre de cares. Construeix la distribució de probabilitat de $X$.</p>
+          <h3>Exemple 1 · Un joc de taula <span class="nivel n1" title="Nivell 1">Nivell 1 ●○○</span></h3>
+          <p>En un joc de taula es llancen dos daus i la fitxa avança la diferència entre els dos nombres, $D$ (sense signe). a) Fes la distribució de probabilitat de $D$. b) Troba la probabilitat d'avançar almenys $3$ caselles. c) En $90$ torns, quantes vegades s'espera no avançar?</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
             <div class="apart-solution">
-              <p>Hi ha quatre resultats igual de probables (cara-cara, cara-creu, creu-cara i creu-creu), cadascun amb probabilitat $\tfrac14$. Una sola cara surt en dos d'ells:</p>
-              <div class="math-block">$$\begin{array}{c|ccc} x & 0 & 1 & 2 \\ \hline P(X=x) & \tfrac14 & \tfrac12 & \tfrac14 \end{array}\qquad \tfrac14+\tfrac12+\tfrac14=1$$</div>
-              <div class="final">$P(X=0)=\tfrac14\quad P(X=1)=\tfrac12\quad P(X=2)=\tfrac14$</div>
+              <p><b>a)</b> Amb la taula de $6\times6$ resultats:</p>
+              <div class="math-block">$$\begin{array}{c|cccccc} d & 0 & 1 & 2 & 3 & 4 & 5\\ \hline P(D=d) & \tfrac{6}{36} & \tfrac{10}{36} & \tfrac{8}{36} & \tfrac{6}{36} & \tfrac{4}{36} & \tfrac{2}{36}\end{array}$$</div>
+              <div class="math-block">$$\text{b)}\ P(D\ge3)=\tfrac{6+4+2}{36}=\tfrac13\qquad \text{c)}\ 90\cdot\tfrac{6}{36}=15$$</div>
+              <div class="final">$\tfrac13\qquad 15$</div>
             </div>
           </details></div>
         </div>
 
         <div class="example-box">
-          <h3>Exemple 2 · Boles sense retorn <span class="tipo">En context</span></h3>
-          <p>Una capsa té $3$ boles vermelles i $2$ de blaves. Se'n treuen dues, una darrere l'altra i sense retornar-les, i $X$ és el nombre de boles vermelles. Construeix la distribució de $X$ i troba la probabilitat de treure'n almenys una de vermella.</p>
+          <h3>Exemple 2 · Triar un equip <span class="nivel n2" title="Nivell 2">Nivell 2 ●●○</span></h3>
+          <p>D'un grup de $5$ noies i $4$ nois es trien a l'atzar $3$ persones per a un debat. $G$ és el nombre de noies triades. a) Fes la distribució de $G$. b) Troba la probabilitat que hi hagi més noies que nois. c) Explica per què $G$ no és binomial.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
             <div class="apart-solution">
-              <p>Sense retorn, la segona extracció depèn de la primera (un diagrama d'arbre ajuda):</p>
-              <div class="math-block">$$P(X=0)=\tfrac25\cdot\tfrac14=0{,}1\qquad P(X=2)=\tfrac35\cdot\tfrac24=0{,}3$$</div>
-              <div class="math-block">$$P(X=1)=\tfrac35\cdot\tfrac24+\tfrac25\cdot\tfrac34=0{,}6$$</div>
-              <p>Sumen $0{,}1+0{,}6+0{,}3=1$. Almenys una vermella és el contrari de cap: $P(X\ge1)=1-0{,}1=0{,}9$.</p>
-              <div class="final">$P(X=0)=0{,}1\quad P(X=1)=0{,}6\quad P(X=2)=0{,}3\qquad P(X\ge1)=0{,}9$</div>
+              <p><b>a)</b> Amb un arbre sense retorn ($\tfrac59$, després $\tfrac48$ o $\tfrac58$…):</p>
+              <div class="math-block">$$\begin{array}{c|cccc} g & 0 & 1 & 2 & 3\\ \hline P(G=g) & \tfrac{4}{84} & \tfrac{30}{84} & \tfrac{40}{84} & \tfrac{10}{84}\end{array}$$</div>
+              <p><b>b)</b> $P(G\ge2)=\tfrac{50}{84}=0{,}595$. <b>c)</b> En no retornar, la probabilitat de noia canvia a cada tria: les proves no són independents.</p>
+              <div class="final">$0{,}595$</div>
             </div>
           </details></div>
         </div>
 
         <h3 class="caso">Cas 2 · Trobar una constant</h3>
-        <p class="caso-met">Si la taula o la fórmula té una incògnita, planteja $\sum P(X=x)=1$. Amb dues incògnites cal una altra dada, normalment l'esperança (apartat 4). Al final, comprova que totes les probabilitats queden entre $0$ i $1$.</p>
+        <p class="caso-met">Si la distribució ve amb una $k$, planteja que la suma de probabilitats és $1$ i aïlla. Després, qualsevol probabilitat surt sumant.</p>
 
         <div class="example-box">
-          <h3>Exemple 3 · Una fórmula <span class="tipo">Directe</span></h3>
-          <p>$P(X=x)=k\,x$ per a $x=1,2,3,4$. Troba $k$ i $P(X\ge3)$.</p>
+          <h3>Exemple 3 · Taxis compartits <span class="nivel n2" title="Nivell 2">Nivell 2 ●●○</span></h3>
+          <p>En un servei de taxi compartit, el nombre de passatgers $X$ d'un viatge segueix $P(X=x)=k(6-x)$ per a $x=1,2,3,4$. a) Troba $k$. b) Troba la probabilitat que un viatge porti almenys $3$ passatgers. c) En $200$ viatges, en quants s'espera que vagi ple, amb $4$ passatgers?</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
             <div class="apart-solution">
-              <div class="math-block">$$k(1+2+3+4)=1\ \Rightarrow\ 10k=1\ \Rightarrow\ k=0{,}1$$</div>
-              <p>Les probabilitats són $0{,}1$, $0{,}2$, $0{,}3$ i $0{,}4$, així que $P(X\ge3)=0{,}3+0{,}4=0{,}7$.</p>
-              <div class="final">$k=0{,}1\qquad P(X\ge3)=0{,}7$</div>
+              <div class="math-block">$$5k+4k+3k+2k=14k=1\ \Rightarrow\ k=\tfrac{1}{14}$$</div>
+              <div class="math-block">$$\text{b)}\ P(X\ge3)=\tfrac{3}{14}+\tfrac{2}{14}=\tfrac{5}{14}=0{,}357\qquad \text{c)}\ 200\cdot\tfrac{2}{14}\approx28{,}6$$</div>
+              <p>Uns $29$ viatges, encara que el nombre esperat no ha de ser enter.</p>
+              <div class="final">$k=\tfrac1{14}\qquad 0{,}357\qquad \approx28{,}6$</div>
             </div>
           </details></div>
         </div>
 
         <div class="example-box">
-          <h3>Exemple 4 · Una taula <span class="tipo">Directe</span></h3>
-          <div class="math-block">$$\begin{array}{c|cccc} x & 0 & 1 & 2 & 3 \\ \hline P(X=x) & 0{,}1 & 2k & k & 0{,}3 \end{array}$$</div>
-          <p>Troba $k$, $P(X\ge1)$ i $P(X\le1)$.</p>
+          <h3>Exemple 4 · És una distribució? <span class="nivel n1" title="Nivell 1">Nivell 1 ●○○</span></h3>
+          <p>Una app de trànsit dona tres models per al nombre d'accidents en un encreuament en un mes: a) $P(0)=0{,}6$, $P(1)=0{,}3$, $P(2)=0{,}2$; b) $P(0)=0{,}7$, $P(1)=0{,}35$, $P(2)=-0{,}05$; c) $P(0)=0{,}55$, $P(1)=0{,}3$, $P(2)=0{,}15$. Quin pot ser una distribució de probabilitat?</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
             <div class="apart-solution">
-              <div class="math-block">$$0{,}1+2k+k+0{,}3=1\ \Rightarrow\ 3k=0{,}6\ \Rightarrow\ k=0{,}2$$</div>
-              <div class="math-block">$$P(X\ge1)=1-P(X=0)=0{,}9\qquad P(X\le1)=0{,}1+0{,}4=0{,}5$$</div>
-              <div class="final">$k=0{,}2\qquad P(X\ge1)=0{,}9\qquad P(X\le1)=0{,}5$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <div class="example-box">
-          <h3>Exemple 5 · La constant divideix <span class="tipo">Directe</span></h3>
-          <p>$P(X=x)=\dfrac{x^2}{c}$ per a $x=1,2,3,4$. Troba $c$ i $P(X&gt;2)$.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Mostra la resolució</span></summary>
-            <div class="apart-solution">
-              <div class="math-block">$$\frac{1+4+9+16}{c}=1\ \Rightarrow\ c=30$$</div>
-              <div class="math-block">$$P(X&gt;2)=P(X=3)+P(X=4)=\frac{9+16}{30}=\frac{25}{30}=0{,}833$$</div>
-              <div class="final">$c=30\qquad P(X&gt;2)=0{,}833$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <h3 class="caso">Cas 3 · Probabilitats a partir de la taula</h3>
-        <p class="caso-met">Suma les probabilitats dels valors que compleixen la condició, traduint bé «almenys», «més de» i «com a màxim». Per a una condicionada, $P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}$, amb les dues probabilitats tretes de la taula.</p>
-
-        <div class="example-box">
-          <h3>Exemple 6 · Gols en un partit <span class="tipo">En context</span></h3>
-          <p>El nombre de gols $X$ que marca un equip en un partit segueix aquesta distribució:</p>
-          <div class="math-block">$$\begin{array}{c|ccccc} x & 0 & 1 & 2 & 3 & 4 \\ \hline P(X=x) & 0{,}25 & 0{,}35 & 0{,}20 & 0{,}15 & 0{,}05 \end{array}$$</div>
-          <p>a) Troba la probabilitat que marqui almenys dos gols. b) Sabent que ha marcat, troba la probabilitat que n'hagi marcat almenys dos.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Mostra la resolució</span></summary>
-            <div class="apart-solution">
-              <p><b>a)</b> $P(X\ge2)=0{,}20+0{,}15+0{,}05=0{,}40$.</p>
-              <p><b>b)</b> «Ha marcat» és $X\ge1$, amb probabilitat $1-0{,}25=0{,}75$. Si $X\ge2$, també $X\ge1$, així que la intersecció és $X\ge2$:</p>
-              <div class="math-block">$$P(X\ge2\mid X\ge1)=\frac{0{,}40}{0{,}75}=0{,}533$$</div>
-              <div class="final">$0{,}40\qquad 0{,}533$</div>
+              <p>a) No: suma $1{,}1$. b) No: suma $1$, però té una probabilitat negativa. c) Sí: totes entre $0$ i $1$ i sumen $1$.</p>
+              <div class="final">només c</div>
             </div>
           </details></div>
         </div>

@@ -71,10 +71,10 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
 .prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
 .prob-card[open] > summary { border-bottom: 1px solid var(--border); }
 .prob-card > .statement { padding: 0.4rem 1rem 1rem; }
-.example-box h3 .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
-.example-box h3 .nivel.n1 { color: #166534; background: #dcfce7; }
-.example-box h3 .nivel.n2 { color: #92400e; background: #fef3c7; }
-.example-box h3 .nivel.n3 { color: #991b1b; background: #fee2e2; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
 p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
@@ -221,95 +221,85 @@ p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px
           <p class="fb fb-no">No está en el cuadernillo de fórmulas: hay que saberla</p>
         </div>
 
+        <div class="tip-box invest">
+          <h3>Investiga con la mini-app</h3>
+          <p>Como en las simulaciones del libro, deja que la CG50 haga de dados y compara con la teoría.</p>
+          <ol>
+            <li>En <span class="cg">RUN</span>, escribe $\text{Abs}(\text{RanInt\#}(1,6)-\text{RanInt\#}(1,6))$ y pulsa EXE $30$ veces, apuntando cada resultado.</li>
+            <li>Haz la tabla de frecuencias relativas y compárala con la distribución del ejemplo 1. ¿Qué valor sale más? ¿Y menos?</li>
+            <li>Junta tus resultados con los de la clase. ¿Se acercan más a la teoría?</li>
+          </ol>
+          <p>Conclusión: la distribución de probabilidad es lo que predice la frecuencia relativa cuando el experimento se repite muchas veces.</p>
+        </div>
+
+        <div class="tip-box">
+          <h3>Consejos de examen</h3>
+          <ul>
+            <li>Comprueba siempre que las probabilidades suman $1$: es la ecuación para hallar una constante.</li>
+            <li>Para construir la distribución, una tabla de doble entrada (dos dados) o un diagrama de árbol (sin devolución) evitan olvidar casos.</li>
+            <li>Lee bien «como mucho», «al menos» y «más de»: con variables discretas cambian el valor que entra.</li>
+            <li>El número esperado de veces que ocurre algo en $N$ repeticiones es $N\cdot P$; no hace falta que sea entero.</li>
+          </ul>
+        </div>
+
+        <p class="niveles">Cada ejemplo lleva su nivel, medido como las preguntas del IB: <b>nivel 1</b>, un paso con la CG50 (1–2 puntos); <b>nivel 2</b>, elegir el modelo, una inversa o una condicionada (3–4 puntos); <b>nivel 3</b>, modelos encadenados, un parámetro desconocido o una decisión (5 puntos o más, tipo Prueba 2).</p>
+
         <h3 class="caso">Caso 1 · Construir la distribución</h3>
-        <p class="caso-met">Escribe todos los valores que puede tomar $X$, calcula la probabilidad de cada uno y comprueba que suman $1$.</p>
+        <p class="caso-met">Escribe todos los resultados posibles (tabla o árbol), calcula el valor de $X$ en cada uno y agrupa.</p>
 
         <div class="example-box">
-          <h3>Ejemplo 1 · Dos monedas <span class="tipo">Directo</span></h3>
-          <p>Lanzamos dos monedas y $X$ es el número de caras. Construye la distribución de probabilidad de $X$.</p>
+          <h3>Ejemplo 1 · Un juego de mesa <span class="nivel n1" title="Nivel 1">Nivel 1 ●○○</span></h3>
+          <p>En un juego de mesa se lanzan dos dados y la ficha avanza la diferencia entre los dos números, $D$ (sin signo). a) Haz la distribución de probabilidad de $D$. b) Halla la probabilidad de avanzar al menos $3$ casillas. c) En $90$ turnos, ¿cuántas veces se espera no avanzar?</p>
           <div class="apart"><details>
             <summary><span class="stmt">Ver la resolución</span></summary>
             <div class="apart-solution">
-              <p>Hay cuatro resultados igual de probables (cara-cara, cara-cruz, cruz-cara y cruz-cruz), cada uno con probabilidad $\tfrac14$. Una sola cara sale en dos de ellos:</p>
-              <div class="math-block">$$\begin{array}{c|ccc} x & 0 & 1 & 2 \\ \hline P(X=x) & \tfrac14 & \tfrac12 & \tfrac14 \end{array}\qquad \tfrac14+\tfrac12+\tfrac14=1$$</div>
-              <div class="final">$P(X=0)=\tfrac14\quad P(X=1)=\tfrac12\quad P(X=2)=\tfrac14$</div>
+              <p><b>a)</b> Con la tabla de $6\times6$ resultados:</p>
+              <div class="math-block">$$\begin{array}{c|cccccc} d & 0 & 1 & 2 & 3 & 4 & 5\\ \hline P(D=d) & \tfrac{6}{36} & \tfrac{10}{36} & \tfrac{8}{36} & \tfrac{6}{36} & \tfrac{4}{36} & \tfrac{2}{36}\end{array}$$</div>
+              <div class="math-block">$$\text{b)}\ P(D\ge3)=\tfrac{6+4+2}{36}=\tfrac13\qquad \text{c)}\ 90\cdot\tfrac{6}{36}=15$$</div>
+              <div class="final">$\tfrac13\qquad 15$</div>
             </div>
           </details></div>
         </div>
 
         <div class="example-box">
-          <h3>Ejemplo 2 · Bolas sin devolución <span class="tipo">En contexto</span></h3>
-          <p>Una caja tiene $3$ bolas rojas y $2$ azules. Se sacan dos bolas, una tras otra y sin devolverlas, y $X$ es el número de bolas rojas. Construye la distribución de $X$ y halla la probabilidad de sacar al menos una roja.</p>
+          <h3>Ejemplo 2 · Elegir un equipo <span class="nivel n2" title="Nivel 2">Nivel 2 ●●○</span></h3>
+          <p>De un grupo de $5$ chicas y $4$ chicos se eligen al azar $3$ personas para un debate. $G$ es el número de chicas elegidas. a) Haz la distribución de $G$. b) Halla la probabilidad de que haya más chicas que chicos. c) Explica por qué $G$ no es binomial.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Ver la resolución</span></summary>
             <div class="apart-solution">
-              <p>Sin devolución, la segunda extracción depende de la primera (un diagrama de árbol ayuda):</p>
-              <div class="math-block">$$P(X=0)=\tfrac25\cdot\tfrac14=0{,}1\qquad P(X=2)=\tfrac35\cdot\tfrac24=0{,}3$$</div>
-              <div class="math-block">$$P(X=1)=\tfrac35\cdot\tfrac24+\tfrac25\cdot\tfrac34=0{,}6$$</div>
-              <p>Suman $0{,}1+0{,}6+0{,}3=1$. Al menos una roja es lo contrario de ninguna: $P(X\ge1)=1-0{,}1=0{,}9$.</p>
-              <div class="final">$P(X=0)=0{,}1\quad P(X=1)=0{,}6\quad P(X=2)=0{,}3\qquad P(X\ge1)=0{,}9$</div>
+              <p><b>a)</b> Con un árbol sin devolución ($\tfrac59$, luego $\tfrac48$ o $\tfrac58$…):</p>
+              <div class="math-block">$$\begin{array}{c|cccc} g & 0 & 1 & 2 & 3\\ \hline P(G=g) & \tfrac{4}{84} & \tfrac{30}{84} & \tfrac{40}{84} & \tfrac{10}{84}\end{array}$$</div>
+              <p><b>b)</b> $P(G\ge2)=\tfrac{50}{84}=0{,}595$. <b>c)</b> Al no devolver, la probabilidad de chica cambia en cada elección: las pruebas no son independientes.</p>
+              <div class="final">$0{,}595$</div>
             </div>
           </details></div>
         </div>
 
         <h3 class="caso">Caso 2 · Hallar una constante</h3>
-        <p class="caso-met">Si la tabla o la fórmula tiene una incógnita, plantea $\sum P(X=x)=1$. Con dos incógnitas hace falta otro dato, normalmente la esperanza (apartado 4). Al final, comprueba que todas las probabilidades quedan entre $0$ y $1$.</p>
+        <p class="caso-met">Si la distribución viene con una $k$, plantea que la suma de probabilidades es $1$ y despeja. Después, cualquier probabilidad sale sumando.</p>
 
         <div class="example-box">
-          <h3>Ejemplo 3 · Una fórmula <span class="tipo">Directo</span></h3>
-          <p>$P(X=x)=k\,x$ para $x=1,2,3,4$. Halla $k$ y $P(X\ge3)$.</p>
+          <h3>Ejemplo 3 · Taxis compartidos <span class="nivel n2" title="Nivel 2">Nivel 2 ●●○</span></h3>
+          <p>En un servicio de taxi compartido, el número de pasajeros $X$ de un viaje sigue $P(X=x)=k(6-x)$ para $x=1,2,3,4$. a) Halla $k$. b) Halla la probabilidad de que un viaje lleve al menos $3$ pasajeros. c) En $200$ viajes, ¿en cuántos se espera que vaya lleno, con $4$ pasajeros?</p>
           <div class="apart"><details>
             <summary><span class="stmt">Ver la resolución</span></summary>
             <div class="apart-solution">
-              <div class="math-block">$$k(1+2+3+4)=1\ \Rightarrow\ 10k=1\ \Rightarrow\ k=0{,}1$$</div>
-              <p>Las probabilidades son $0{,}1$, $0{,}2$, $0{,}3$ y $0{,}4$, así que $P(X\ge3)=0{,}3+0{,}4=0{,}7$.</p>
-              <div class="final">$k=0{,}1\qquad P(X\ge3)=0{,}7$</div>
+              <div class="math-block">$$5k+4k+3k+2k=14k=1\ \Rightarrow\ k=\tfrac{1}{14}$$</div>
+              <div class="math-block">$$\text{b)}\ P(X\ge3)=\tfrac{3}{14}+\tfrac{2}{14}=\tfrac{5}{14}=0{,}357\qquad \text{c)}\ 200\cdot\tfrac{2}{14}\approx28{,}6$$</div>
+              <p>Unos $29$ viajes, aunque el número esperado no tiene por qué ser entero.</p>
+              <div class="final">$k=\tfrac1{14}\qquad 0{,}357\qquad \approx28{,}6$</div>
             </div>
           </details></div>
         </div>
 
         <div class="example-box">
-          <h3>Ejemplo 4 · Una tabla <span class="tipo">Directo</span></h3>
-          <div class="math-block">$$\begin{array}{c|cccc} x & 0 & 1 & 2 & 3 \\ \hline P(X=x) & 0{,}1 & 2k & k & 0{,}3 \end{array}$$</div>
-          <p>Halla $k$, $P(X\ge1)$ y $P(X\le1)$.</p>
+          <h3>Ejemplo 4 · ¿Es una distribución? <span class="nivel n1" title="Nivel 1">Nivel 1 ●○○</span></h3>
+          <p>Una app de tráfico da tres modelos para el número de accidentes en un cruce en un mes: a) $P(0)=0{,}6$, $P(1)=0{,}3$, $P(2)=0{,}2$; b) $P(0)=0{,}7$, $P(1)=0{,}35$, $P(2)=-0{,}05$; c) $P(0)=0{,}55$, $P(1)=0{,}3$, $P(2)=0{,}15$. ¿Cuál puede ser una distribución de probabilidad?</p>
           <div class="apart"><details>
             <summary><span class="stmt">Ver la resolución</span></summary>
             <div class="apart-solution">
-              <div class="math-block">$$0{,}1+2k+k+0{,}3=1\ \Rightarrow\ 3k=0{,}6\ \Rightarrow\ k=0{,}2$$</div>
-              <div class="math-block">$$P(X\ge1)=1-P(X=0)=0{,}9\qquad P(X\le1)=0{,}1+0{,}4=0{,}5$$</div>
-              <div class="final">$k=0{,}2\qquad P(X\ge1)=0{,}9\qquad P(X\le1)=0{,}5$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <div class="example-box">
-          <h3>Ejemplo 5 · La constante divide <span class="tipo">Directo</span></h3>
-          <p>$P(X=x)=\dfrac{x^2}{c}$ para $x=1,2,3,4$. Halla $c$ y $P(X&gt;2)$.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Ver la resolución</span></summary>
-            <div class="apart-solution">
-              <div class="math-block">$$\frac{1+4+9+16}{c}=1\ \Rightarrow\ c=30$$</div>
-              <div class="math-block">$$P(X&gt;2)=P(X=3)+P(X=4)=\frac{9+16}{30}=\frac{25}{30}=0{,}833$$</div>
-              <div class="final">$c=30\qquad P(X&gt;2)=0{,}833$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <h3 class="caso">Caso 3 · Probabilidades a partir de la tabla</h3>
-        <p class="caso-met">Suma las probabilidades de los valores que cumplen la condición, traduciendo bien «al menos», «más de» y «como mucho». Para una condicionada, $P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}$, con las dos probabilidades sacadas de la tabla.</p>
-
-        <div class="example-box">
-          <h3>Ejemplo 6 · Goles en un partido <span class="tipo">En contexto</span></h3>
-          <p>El número de goles $X$ que marca un equipo en un partido sigue esta distribución:</p>
-          <div class="math-block">$$\begin{array}{c|ccccc} x & 0 & 1 & 2 & 3 & 4 \\ \hline P(X=x) & 0{,}25 & 0{,}35 & 0{,}20 & 0{,}15 & 0{,}05 \end{array}$$</div>
-          <p>a) Halla la probabilidad de que marque al menos dos goles. b) Sabiendo que ha marcado, halla la probabilidad de que haya marcado al menos dos.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Ver la resolución</span></summary>
-            <div class="apart-solution">
-              <p><b>a)</b> $P(X\ge2)=0{,}20+0{,}15+0{,}05=0{,}40$.</p>
-              <p><b>b)</b> «Ha marcado» es $X\ge1$, con probabilidad $1-0{,}25=0{,}75$. Si $X\ge2$, también $X\ge1$, así que la intersección es $X\ge2$:</p>
-              <div class="math-block">$$P(X\ge2\mid X\ge1)=\frac{0{,}40}{0{,}75}=0{,}533$$</div>
-              <div class="final">$0{,}40\qquad 0{,}533$</div>
+              <p>a) No: suma $1{,}1$. b) No: suma $1$, pero tiene una probabilidad negativa. c) Sí: todas entre $0$ y $1$ y suman $1$.</p>
+              <div class="final">solo c</div>
             </div>
           </details></div>
         </div>

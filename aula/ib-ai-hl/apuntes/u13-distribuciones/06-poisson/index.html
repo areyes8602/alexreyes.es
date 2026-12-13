@@ -71,10 +71,10 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
 .prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
 .prob-card[open] > summary { border-bottom: 1px solid var(--border); }
 .prob-card > .statement { padding: 0.4rem 1rem 1rem; }
-.example-box h3 .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
-.example-box h3 .nivel.n1 { color: #166534; background: #dcfce7; }
-.example-box h3 .nivel.n2 { color: #92400e; background: #fef3c7; }
-.example-box h3 .nivel.n3 { color: #991b1b; background: #fee2e2; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
 p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
@@ -247,92 +247,144 @@ p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px
         <div class="mini-app" data-app="poisson"></div>
         <p class="note">Deja «hasta» en blanco para calcular $P(X\ge a)$.</p>
 
-        <h3 class="caso">Caso 1 · Probabilidades directas</h3>
-        <p class="caso-met">Identifica $m$ y usa Ppd para un valor y Pcd para un intervalo. «Al menos $a$» es $1-P(X\le a-1)$.</p>
-
-        <div class="example-box">
-          <h3>Ejemplo 1 <span class="tipo">Directo</span></h3>
-          <p>$X\sim Po(3{,}2)$. Halla $P(X=2)$, $P(X\le3)$ y $P(X\ge5)$.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Ver la resolución</span></summary>
-            <div class="apart-solution">
-              <div class="math-block">$$P(X=2)=\frac{e^{-3{,}2}\,3{,}2^2}{2!}=0{,}209\qquad P(X\le3)=0{,}603$$</div>
-              <div class="math-block">$$P(X\ge5)=1-P(X\le4)=0{,}219$$</div>
-              <div class="final">$0{,}209\qquad 0{,}603\qquad 0{,}219$</div>
-            </div>
-          </details></div>
+        <div class="tip-box invest">
+          <h3>Investiga con la mini-app</h3>
+          <p>Con la mini-app de arriba, cambia la media $m$ y observa la forma del diagrama.</p>
+          <ol>
+            <li>Con $m=1$, $m=4$ y $m=12$: ¿cuándo es muy asimétrica y cuándo se parece a una campana?</li>
+            <li>¿Dónde está el pico respecto de $m$? ¿Cuánto vale la desviación típica comparada con $\sqrt m$?</li>
+            <li>Compara una $B(100;\ 0{,}03)$ de la mini-app de la binomial con una $Po(3)$: ¿se parecen?</li>
+          </ol>
+          <p>Conclusión: en la Poisson la media y la varianza son iguales, $E(X)=\operatorname{Var}(X)=m$, y cuanto mayor es $m$ más simétrica es.</p>
         </div>
 
-        <h3 class="caso">Caso 2 · Escalar la media al intervalo</h3>
-        <p class="caso-met">La media es proporcional al tamaño del intervalo: si el intervalo se multiplica por $k$, la media también. Escribe siempre la nueva distribución antes de calcular.</p>
-
-        <div class="example-box">
-          <h3>Ejemplo 2 · Una centralita <span class="tipo">En contexto</span></h3>
-          <p>A una centralita llegan de media $2{,}5$ llamadas cada $10$ minutos. a) Halla la probabilidad de que en $10$ minutos no llegue ninguna. b) Y de que lleguen al menos $4$. c) Halla la probabilidad de que en $20$ minutos lleguen exactamente $4$.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Ver la resolución</span></summary>
-            <div class="apart-solution">
-              <div class="math-block">$$X\sim Po(2{,}5):\quad P(X=0)=e^{-2{,}5}=0{,}0821\qquad P(X\ge4)=1-P(X\le3)=0{,}242$$</div>
-              <p><b>c)</b> En el doble de tiempo, el doble de llamadas de media: $Y\sim Po(5)$ y $P(Y=4)=0{,}175$.</p>
-              <div class="final">$0{,}0821\qquad 0{,}242\qquad 0{,}175$</div>
-            </div>
-          </details></div>
+        <div class="tip-box">
+          <h3>Consejos de examen</h3>
+          <ul>
+            <li>En el examen las probabilidades de Poisson se calculan con la calculadora (Ppd y Pcd): la fórmula no se pide.</li>
+            <li>Antes de calcular, ajusta la media al intervalo de la pregunta (por minuto, por hora, por semana) y escribe la nueva distribución, por ejemplo $X\sim Po(27)$.</li>
+            <li>«Al menos $a$»: Pcd con Lower $a$ y Upper muy grande, o $1-P(X\le a-1)$.</li>
+            <li>Si te piden justificar el modelo, di en el contexto que los sucesos son independientes, de uno en uno y a un ritmo medio constante.</li>
+            <li>Si te dan una probabilidad y falta la media, se despeja con SolveN o con la Tabla de la CG50.</li>
+          </ul>
         </div>
 
+        <p class="niveles">Cada ejemplo lleva su nivel, medido como las preguntas del IB: <b>nivel 1</b>, un paso con la CG50 (1–2 puntos); <b>nivel 2</b>, elegir el modelo, una inversa o una condicionada (3–4 puntos); <b>nivel 3</b>, modelos encadenados, un parámetro desconocido o una decisión (5 puntos o más, tipo Prueba 2).</p>
+
+        <h3 class="caso">Caso 1 · Reconocer una Poisson</h3>
+        <p class="caso-met">Una Poisson cuenta sucesos en un intervalo (de tiempo o de espacio) sin un número fijo de pruebas. Si hay $n$ pruebas fijas con dos resultados, es binomial.</p>
+
         <div class="example-box">
-          <h3>Ejemplo 3 · Erratas <span class="tipo">En contexto</span></h3>
-          <p>Un libro tiene de media $0{,}8$ erratas por página. Halla la probabilidad de que en un capítulo de $5$ páginas haya $7$ erratas o más.</p>
+          <h3>Ejemplo 1 · Llamadas al 112 <span class="nivel n1" title="Nivel 1">Nivel 1 ●○○</span></h3>
+          <p>Un centro de emergencias de una comarca recibe de media $3{,}2$ llamadas por hora a primera hora de la tarde. a) Explica por qué el número de llamadas en una hora se puede modelar con una Poisson. b) Halla la probabilidad de que en una hora haya exactamente $5$ llamadas. c) Halla la probabilidad de que haya al menos $6$.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Ver la resolución</span></summary>
             <div class="apart-solution">
-              <p>En $5$ páginas, $m=5\cdot0{,}8=4$: $X\sim Po(4)$.</p>
-              <div class="math-block">$$P(X\ge7)=1-P(X\le6)=0{,}111$$</div>
-              <p class="cg-l">CG50: Pcd con Lower $7$, Upper $1000$ y $\mu=4$.</p>
-              <div class="final">$0{,}111$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <h3 class="caso">Caso 3 · Hallar la media</h3>
-        <p class="caso-met">Si te dan una probabilidad, plantea la ecuación. Con $P(X=0)=e^{-m}$ se despeja con logaritmos; en otros casos, resuelve con la CG50 (<b>Ecuación</b> → Resolver, o la gráfica).</p>
-
-        <div class="example-box">
-          <h3>Ejemplo 4 <span class="tipo">Directo</span></h3>
-          <p>$X\sim Po(m)$ y $P(X=0)=0{,}2$. Halla $m$ y $P(X\ge2)$.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Ver la resolución</span></summary>
-            <div class="apart-solution">
-              <div class="math-block">$$e^{-m}=0{,}2\ \Rightarrow\ m=-\ln0{,}2=\ln5=1{,}61$$</div>
-              <div class="math-block">$$P(X\ge2)=1-P(X=0)-P(X=1)=1-e^{-m}(1+m)=1-0{,}2\cdot2{,}609=0{,}478$$</div>
-              <div class="final">$m=1{,}61\qquad P(X\ge2)=0{,}478$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <h3 class="caso">Caso 4 · Suma de Poisson, y Poisson con binomial</h3>
-        <p class="caso-met">Si dos fuentes independientes son Poisson, el total es Poisson con la suma de las medias. Si se repite un periodo varias veces y se cuenta en cuántos pasa algo, eso es una binomial.</p>
-
-        <div class="example-box">
-          <h3>Ejemplo 5 · Dos fuentes <span class="tipo">En contexto</span></h3>
-          <p>Una web recibe de media $2{,}5$ pedidos por hora desde el móvil y $1{,}5$ desde el ordenador, de forma independiente. Halla la probabilidad de que en una hora haya exactamente $5$ pedidos en total.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Ver la resolución</span></summary>
-            <div class="apart-solution">
-              <div class="math-block">$$T\sim Po(2{,}5+1{,}5)=Po(4)\qquad P(T=5)=0{,}156$$</div>
-              <div class="final">$0{,}156$</div>
+              <p><b>a)</b> Se cuentan sucesos en un intervalo de tiempo, llegan de uno en uno, unos no dependen de otros y a esa hora el ritmo medio es constante: $L\sim Po(3{,}2)$.</p>
+              <div class="math-block">$$\text{b)}\ P(L=5)=0{,}114\qquad \text{c)}\ P(L\ge6)=0{,}105$$</div>
+              <p class="cg-l">CG50: Ppd con x $5$ y $\mu=3{,}2$; Pcd con Lower $6$ y Upper $1000$.</p>
+              <div class="final">$0{,}114\qquad 0{,}105$</div>
             </div>
           </details></div>
         </div>
 
         <div class="example-box">
-          <h3>Ejemplo 6 · Noches tranquilas <span class="tipo">En contexto</span></h3>
-          <p>Las urgencias que llegan a un pequeño hospital por la noche siguen una Poisson de media $4$. Una noche es tranquila si llegan como mucho $2$. Halla la probabilidad de que en una semana haya al menos $2$ noches tranquilas.</p>
+          <h3>Ejemplo 2 · ¿Poisson, binomial o ninguna? <span class="nivel n2" title="Nivel 2">Nivel 2 ●●○</span></h3>
+          <p>Di qué modelo usarías en cada caso y por qué. a) El número de erratas por página de una novela, con una media de $0{,}4$ por página. b) El número de clientes que entran en una cafetería entre las $8$ y las $9$, si de media entran $50$. c) El número de caras en $20$ lanzamientos de una moneda.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Ver la resolución</span></summary>
             <div class="apart-solution">
-              <p>Una noche: $X\sim Po(4)$ y $p=P(X\le2)=0{,}238$. En $7$ noches independientes, las tranquilas son $Y\sim B(7;\ 0{,}238)$:</p>
-              <div class="math-block">$$P(Y\ge2)=1-P(Y\le1)=0{,}525$$</div>
-              <div class="final">$0{,}525$</div>
+              <p><b>a)</b> Poisson, $Po(0{,}4)$: erratas sueltas e independientes repartidas por la página.</p>
+              <p><b>b)</b> Dudoso: a las $8{:}30$ hay más gente que a las $8$ y los clientes suelen llegar en grupo, así que el ritmo no es constante ni los sucesos independientes.</p>
+              <p><b>c)</b> Binomial, $B(20;\ 0{,}5)$: hay un número fijo de pruebas con dos resultados.</p>
+              <div class="final">a Poisson · b dudoso · c binomial</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Caso 2 · Cambiar el intervalo</h3>
+        <p class="caso-met">La media es proporcional al tamaño del intervalo: si son $18$ por hora, en $10$ minutos son $3$ y en hora y media, $27$. Escribe la distribución nueva antes de usar la CG50.</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 3 · Bicis compartidas <span class="nivel n2" title="Nivel 2">Nivel 2 ●●○</span></h3>
+          <p>En una estación de bicis compartidas se alquilan de media $18$ bicis por hora en hora punta. a) Halla la probabilidad de que en $10$ minutos no se alquile ninguna. b) Halla la probabilidad de que en $90$ minutos se alquilen más de $25$. c) La estación tiene $25$ bicis al empezar la hora y media y no se repone. Interpreta el resultado de b).</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> En $10$ minutos, $A\sim Po(3)$: $P(A=0)=0{,}0498$.</p>
+              <p><b>b)</b> En $90$ minutos, $B\sim Po(27)$: $P(B&gt;25)=P(B\ge26)=0{,}602$.</p>
+              <p><b>c)</b> Seis de cada diez veces alguien se quedará sin bici: hay que reponer durante la hora punta.</p>
+              <div class="final">$0{,}0498\qquad 0{,}602$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Caso 3 · Decidir el stock</h3>
+        <p class="caso-met">«¿Cuántas unidades hacen falta para cubrir la demanda con un $95\,\%$ de seguridad?» es buscar el menor $k$ con $P(X\le k)\ge0{,}95$. Haz una Tabla con Pcd de $0$ a $k$, o prueba valores en Pcd.</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 4 · Repuestos en una tienda online <span class="nivel n3" title="Nivel 3">Nivel 3 ●●●</span></h3>
+          <p>Una tienda online vende de media $4{,}6$ baterías de un modelo de patinete por semana, según una Poisson. La tienda solo recibe pedidos del proveedor los lunes. Halla cuántas baterías debe tener el lunes para poder atender toda la demanda de la semana con una probabilidad de al menos $0{,}95$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <p>$D\sim Po(4{,}6)$ es la demanda semanal. Con $k$ baterías se cubre si $D\le k$:</p>
+              <div class="math-block">$$P(D\le7)=0{,}905\qquad P(D\le8)=0{,}955$$</div>
+              <p>Con $7$ no llega al $95\,\%$; con $8$ sí.</p>
+              <p class="cg-l">CG50: <span class="cg">MENU</span> → <b>Tabla</b>, $Y1=\text{PoissonCD}(0,X,4.6)$, SET de $4$ a $12$.</p>
+              <div class="final">$k=8$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Caso 4 · Una media desconocida</h3>
+        <p class="caso-met">Si te dan una probabilidad, la media es la incógnita de una ecuación. Para $P(X=0)$ sale directo, $e^{-m}=p$; para cualquier otra, usa SolveN o la Tabla.</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 5 · Errores de una web <span class="nivel n3" title="Nivel 3">Nivel 3 ●●●</span></h3>
+          <p>Los errores de un servidor web siguen una Poisson. La probabilidad de que pase una hora sin ningún error es $0{,}15$. a) Halla el número medio de errores por hora. b) Halla la probabilidad de que en una hora haya más de $3$ errores. c) Escribe la varianza del número de errores por hora.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> $E\sim Po(m)$ y $P(E=0)=e^{-m}=0{,}15$, así que $m=-\ln0{,}15=1{,}90$.</p>
+              <div class="math-block">$$\text{b)}\ P(E&gt;3)=P(E\ge4)=0{,}125\qquad \text{c)}\ \operatorname{Var}(E)=m=1{,}90$$</div>
+              <p class="cg-l">CG50: en <span class="cg">RUN</span>, $\text{SolveN}(\text{PoissonPD}(0,X)=0.15)$; guarda $m$ en una memoria antes de usarla en Pcd.</p>
+              <div class="final">$m=1{,}90\qquad 0{,}125\qquad \operatorname{Var}=1{,}90$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Caso 5 · Poisson dentro de una binomial</h3>
+        <p class="caso-met">Si cada día (o cada hora) es una prueba que sale bien o mal, la Poisson da la probabilidad $p$ de un día, y una binomial cuenta cuántos días de $n$ cumplen.</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 6 · Averías en el metro <span class="nivel n3" title="Nivel 3">Nivel 3 ●●●</span></h3>
+          <p>En una línea de metro hay de media $0{,}7$ averías por día laborable, según una Poisson. a) Halla la probabilidad de que un día no haya averías. b) Halla la probabilidad de que en una semana de $5$ días laborables haya al menos $3$ días sin averías. c) Halla la probabilidad de que en esa semana haya $4$ averías o más.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> $A\sim Po(0{,}7)$: $q=P(A=0)=0{,}497$.</p>
+              <p><b>b)</b> Días sin averías de $5$: $D\sim B(5;\ 0{,}497)$, suponiendo que un día no influye en otro. $P(D\ge3)=0{,}494$.</p>
+              <p><b>c)</b> Averías en la semana: $S\sim Po(5\cdot0{,}7)=Po(3{,}5)$. $P(S\ge4)=0{,}463$.</p>
+              <div class="final">$0{,}497\qquad 0{,}494\qquad 0{,}463$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Caso 6 · ¿Se ajusta el modelo a los datos?</h3>
+        <p class="caso-met">Una pista rápida: en una Poisson la media y la varianza son iguales. Si en los datos se parecen, compara además las frecuencias observadas con las esperadas, $N\cdot P(X=k)$.</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 7 · Correos en una oficina <span class="nivel n2" title="Nivel 2">Nivel 2 ●●○</span></h3>
+          <p>En una oficina se cuentan los correos que llegan en $80$ intervalos de $10$ minutos: $0$ correos en $12$ intervalos, $1$ en $22$, $2$ en $21$, $3$ en $14$, $4$ en $7$ y $5$ en $4$. a) Halla la media y la varianza de los datos. b) Explica por qué una Poisson puede ser un buen modelo y compara las frecuencias esperadas con las observadas.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> Con la CG50 (1-VAR con frecuencias): $\bar x=1{,}93$ y $s^2=1{,}87$.</p>
+              <p><b>b)</b> La media y la varianza casi coinciden. Con $X\sim Po(1{,}93)$, las frecuencias esperadas son:</p>
+              <p>$$\begin{array}{c|cccccc} k & 0 & 1 & 2 & 3 & 4 & \ge5\\ \hline \text{observadas} & 12 & 22 & 21 & 14 & 7 & 4\\ \text{esperadas} & 11{,}7 & 22{,}5 & 21{,}6 & 13{,}9 & 6{,}7 & 3{,}7\end{array}$$</p>
+              <p>Se parecen mucho: la Poisson describe bien la llegada de correos.</p>
+              <div class="final">$\bar x\approx s^2\approx1{,}9$; el modelo se ajusta bien</div>
             </div>
           </details></div>
         </div>

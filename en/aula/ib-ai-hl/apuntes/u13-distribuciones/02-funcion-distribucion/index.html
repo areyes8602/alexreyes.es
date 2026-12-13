@@ -71,10 +71,10 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
 .prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
 .prob-card[open] > summary { border-bottom: 1px solid var(--border); }
 .prob-card > .statement { padding: 0.4rem 1rem 1rem; }
-.example-box h3 .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
-.example-box h3 .nivel.n1 { color: #166534; background: #dcfce7; }
-.example-box h3 .nivel.n2 { color: #92400e; background: #fef3c7; }
-.example-box h3 .nivel.n3 { color: #991b1b; background: #fee2e2; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
 p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
@@ -229,54 +229,43 @@ p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px
           <p>On the data screen, choose <b>Data: Variable</b> (<span class="cg">F2</span>) to type the numbers in by hand. Scroll down to <b>Execute</b> and press <span class="cg">EXE</span>.</p>
         </div>
 
-        <h3 class="caso">Case 1 · From the table to $F(x)$</h3>
-        <p class="caso-met">Add up the probabilities from left to right. Between two values of $X$, $F$ does not change.</p>
+        <div class="tip-box">
+          <h3>Exam hints</h3>
+          <ul>
+            <li>The CG50 "cd" functions (Bcd, Pcd, Ncd) are cumulative probabilities: understanding them is what the exam asks, not the function $F$ itself.</li>
+            <li>For a discrete variable, $P(X=a)=F(a)-F(a-1)$ and $P(X&gt;a)=1-F(a)$.</li>
+          </ul>
+        </div>
+
+        <p class="niveles">Each example shows its level, measured like IB questions: <b>level 1</b>, one step on the CG50 (1–2 marks); <b>level 2</b>, choosing the model, an inverse or a conditional probability (3–4 marks); <b>level 3</b>, chained models, an unknown parameter or a decision (5 marks or more, Paper 2 style).</p>
+
+        <h3 class="caso">Case 1 · Reading a cumulative table</h3>
+        <p class="caso-met">Each single probability is a step in the staircase: subtract two consecutive values of $F$.</p>
 
         <div class="example-box">
-          <h3>Example 1 · Two coins <span class="tipo">Direct</span></h3>
-          <p>Find the cumulative distribution function of the number of heads $X$ when two coins are tossed (section 1), and work out $F(1)$.</p>
+          <h3>Example 1 · Complaints in a hotel <span class="nivel n1" title="Level 1">Level 1 ●○○</span></h3>
+          <p>The number of daily complaints $Q$ in a hotel has this cumulative distribution: $F(0)=0.30$, $F(1)=0.62$, $F(2)=0.84$, $F(3)=0.95$, $F(4)=1$. a) Find $P(Q=2)$. b) Find the probability of more than $2$ complaints. c) The hotel reviews its service if there are $3$ or more complaints in a day. On how many days of a $30$-day month does it expect to do so?</p>
           <div class="apart"><details>
             <summary><span class="stmt">Show the solution</span></summary>
             <div class="apart-solution">
-              <div class="math-block">$$F(x)=\begin{cases}0 & x&lt;0\\[2pt] \tfrac14 & 0\le x&lt;1\\[2pt] \tfrac34 & 1\le x&lt;2\\[2pt] 1 & x\ge 2\end{cases}$$</div>
-              <p>$F(1)=P(X\le1)=\tfrac14+\tfrac12=\tfrac34$.</p>
-              <div class="final">$F(1)=\tfrac34$</div>
+              <div class="math-block">$$\text{a)}\ P(Q=2)=0.84-0.62=0.22\qquad \text{b)}\ P(Q&gt;2)=1-0.84=0.16$$</div>
+              <p><b>c)</b> $P(Q\ge3)=0.16$, so $30\cdot0.16=4.8$: about $5$ days a month.</p>
+              <div class="final">$0.22\qquad 0.16\qquad \approx5$</div>
             </div>
           </details></div>
         </div>
 
-        <p>In the <a href="/en/aula/ib-ai-hl/apuntes/u13-distribuciones/04-esperanza-varianza/">mini-app in section 4</a> you can see the staircase of any table you type in.</p>
-
-        <h3 class="caso">Case 2 · From $F(x)$ to the table</h3>
-        <p class="caso-met">$P(X=x)$ is the height of the step at $x$: if the values are $x_1&lt;x_2&lt;\dots$, then $P(X=x_k)=F(x_k)-F(x_{k-1})$.</p>
-
         <div class="example-box">
-          <h3>Example 2 <span class="tipo">Direct</span></h3>
-          <p>$X$ takes the values $1$, $2$, $3$ and $4$, with $F(1)=0.2$, $F(2)=0.5$, $F(3)=0.9$ and $F(4)=1$. Find the distribution of $X$ and $P(X&gt;2)$.</p>
+          <h3>Example 2 · What Bcd does <span class="nivel n2" title="Level 2">Level 2 ●●○</span></h3>
+          <p>$20\,\%$ of a gym's members go more than $3$ days a week. $12$ members are chosen and $X$ is how many go more than $3$ days. a) Write $P(3\le X\le6)$ using the distribution function $F$. b) Work it out on the CG50 in two ways.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Show the solution</span></summary>
             <div class="apart-solution">
-              <div class="math-block">$$P(X=1)=0.2\quad P(X=2)=0.5-0.2=0.3\quad P(X=3)=0.9-0.5=0.4\quad P(X=4)=1-0.9=0.1$$</div>
-              <div class="math-block">$$P(X&gt;2)=1-F(2)=1-0.5=0.5$$</div>
-              <div class="final">$0.2\quad 0.3\quad 0.4\quad 0.1\qquad P(X&gt;2)=0.5$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <h3 class="caso">Case 3 · Probabilities from $F$</h3>
-        <p class="caso-met">$P(X\le a)=F(a)$, $P(X&gt;a)=1-F(a)$ and $P(a&lt;X\le b)=F(b)-F(a)$. If the values are integers, $P(X&lt;a)=F(a-1)$.</p>
-
-        <div class="example-box">
-          <h3>Example 3 · The larger of two dice <span class="tipo">In context</span></h3>
-          <p>Two dice are rolled and $X$ is the larger of the two scores. $X\le x$ means that <strong>both</strong> dice show $x$ or less, so $F(x)=\left(\dfrac{x}{6}\right)^2$ for $x=1,\dots,6$.</p>
-          <p>a) Find $P(X=4)$. b) Find $P(2&lt;X\le5)$. c) Find the probability that the larger score is at least $3$.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Show the solution</span></summary>
-            <div class="apart-solution">
-              <div class="math-block">$$\text{a)}\ \ P(X=4)=F(4)-F(3)=\frac{16}{36}-\frac{9}{36}=\frac{7}{36}=0.194$$</div>
-              <div class="math-block">$$\text{b)}\ \ P(2&lt;X\le5)=F(5)-F(2)=\frac{25-4}{36}=\frac{21}{36}=0.583$$</div>
-              <div class="math-block">$$\text{c)}\ \ P(X\ge3)=1-F(2)=1-\frac{4}{36}=\frac{32}{36}=0.889$$</div>
-              <div class="final">$0.194\qquad 0.583\qquad 0.889$</div>
+              <p>$X\sim B(12,\ 0.2)$.</p>
+              <div class="math-block">$$\text{a)}\ P(3\le X\le6)=F(6)-F(2)$$</div>
+              <div class="math-block">$$\text{b)}\ F(6)-F(2)=0.9961-0.5583=0.438$$</div>
+              <p class="cg-l">CG50: Bcd with Lower $0$ and Upper $6$, and with Lower $0$ and Upper $2$, then subtract; or directly Bcd with Lower $3$ and Upper $6$.</p>
+              <div class="final">$0.438$</div>
             </div>
           </details></div>
         </div>

@@ -71,10 +71,10 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
 .prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
 .prob-card[open] > summary { border-bottom: 1px solid var(--border); }
 .prob-card > .statement { padding: 0.4rem 1rem 1rem; }
-.example-box h3 .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
-.example-box h3 .nivel.n1 { color: #166534; background: #dcfce7; }
-.example-box h3 .nivel.n2 { color: #92400e; background: #fef3c7; }
-.example-box h3 .nivel.n3 { color: #991b1b; background: #fee2e2; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
 p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
@@ -244,91 +244,86 @@ p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px
         <p>Simulem $4000$ vegades $kX$ (gris) i $X_1+\dots+X_k$ (color), amb $X\sim N(10,\ 2^2)$. Totes dues estan centrades al mateix lloc, però mira'n l'amplada.</p>
         <div class="mini-app" data-app="suma"></div>
 
-        <h3 class="caso">Cas 1 · Sumes i restes de dues normals</h3>
-        <p class="caso-met">Calcula la mitjana i la variància de la combinació i escriu-ne la normal. Per comparar dues variables, $P(X&gt;Y)=P(X-Y&gt;0)$.</p>
+        <div class="tip-box invest">
+          <h3>Investiga amb la mini-app</h3>
+          <p>Amb la mini-app de dalt, compara $kX$ amb la suma de $k$ còpies independents de $X$:</p>
+          <ol>
+            <li>Amb $k=2$ i després $k=4$, quina de les dues és més ampla? Tenen la mateixa mitjana?</li>
+            <li>Calcula $\sqrt{k^2\cdot4}$ i $\sqrt{k\cdot4}$ i compara-ho amb el que veus.</li>
+          </ol>
+          <p>Conclusió: sumar individus diferents compensa unes desviacions amb unes altres; multiplicar-ne un de sol, no.</p>
+        </div>
+
+        <div class="tip-box">
+          <h3>Consells d'examen</h3>
+          <ul>
+            <li>Si el problema compara dues quantitats ($A&lt;B+3C$), passa-ho tot a un costat i treballa amb una sola variable, $A-B-3C&lt;0$.</li>
+            <li>Les variàncies se sumen també en restar, i se sumen variàncies, mai desviacions típiques.</li>
+            <li>Diverses persones o objectes són variables diferents: $M_1+M_2+M_3$, no $3M$. Escriu la suma terme a terme.</li>
+            <li>Si et demanen una suposició, gairebé sempre és la independència de les variables, dita en el context.</li>
+          </ul>
+        </div>
+
+        <p class="niveles">Cada exemple porta el seu nivell, mesurat com les preguntes de l'IB: <b>nivell 1</b>, un pas amb la CG50 (1–2 punts); <b>nivell 2</b>, triar el model, una inversa o una condicionada (3–4 punts); <b>nivell 3</b>, models encadenats, un paràmetre desconegut o una decisió (5 punts o més, tipus Prova 2).</p>
+
+        <h3 class="caso">Cas 1 · Sumar diversos individus</h3>
+        <p class="caso-met">La suma de $n$ normals independents és normal: suma les mitjanes i les variàncies.</p>
 
         <div class="example-box">
-          <h3>Exemple 1 <span class="tipo">Directe</span></h3>
-          <p>$X\sim N(20,\ 3^2)$ i $Y\sim N(15,\ 4^2)$ són independents. Troba la distribució de $X+Y$, $X-Y$ i $2X-3Y$, i $P(X&gt;Y)$.</p>
+          <h3>Exemple 1 · Una furgoneta de repartiment <span class="nivel n2" title="Nivell 2">Nivell 2 ●●○</span></h3>
+          <p>Una furgoneta pot portar com a màxim $480$ kg de càrrega. Porta $20$ caixes el pes de les quals segueix una $N(23,\ 3^2)$ kg, de manera independent. a) Troba la probabilitat que la càrrega superi el màxim. b) Explica per què no és el mateix que calcular $20C$ amb una sola caixa.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
             <div class="apart-solution">
-              <div class="math-block">$$X+Y\sim N(35,\ 9+16)=N(35,\ 5^2)\qquad X-Y\sim N(5,\ 5^2)$$</div>
-              <div class="math-block">$$2X-3Y\sim N(40-45,\ 4\cdot9+9\cdot16)=N(-5,\ 180)$$</div>
-              <div class="math-block">$$P(X&gt;Y)=P(X-Y&gt;0)=0{,}841$$</div>
-              <div class="final">$N(35,5^2)\quad N(5,5^2)\quad N(-5,180)\quad 0{,}841$</div>
+              <div class="math-block">$$T=C_1+\dots+C_{20}\qquad E(T)=460\qquad \operatorname{Var}(T)=20\cdot3^2=180\qquad T\sim N(460,\ 13{,}42^2)$$</div>
+              <div class="math-block">$$P(T&gt;480)=0{,}0680$$</div>
+              <p><b>b)</b> $20C$ suposa que totes les caixes pesen el mateix que una: tindria variància $400\cdot9=3600$, molt més gran. Amb caixes diferents, les més pesants es compensen amb les lleugeres.</p>
+              <div class="final">$0{,}0680$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Cas 2 · Comparar dues variables</h3>
+        <p class="caso-met">«$A$ és més gran que $B$» és $A-B&gt;0$: troba la mitjana i la variància de la diferència i fes servir Ncd.</p>
+
+        <div class="example-box">
+          <h3>Exemple 2 · Relleus <span class="nivel n3" title="Nivell 3">Nivell 3 ●●●</span></h3>
+          <p>En un relleu de natació, la Bea neda la seva posta en un temps $N(12{,}4;\ 0{,}6^2)$ s i la Carla en $N(12{,}9;\ 0{,}8^2)$ s, de manera independent. a) Troba la probabilitat que la Carla sigui més ràpida que la Bea. b) L'entrenador posa primer la més ràpida de les dues a l'última prova. Comenta si aquesta informació és suficient per triar.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$D=C-B\qquad E(D)=0{,}5\qquad \operatorname{Var}(D)=0{,}6^2+0{,}8^2=1\qquad P(D&lt;0)=0{,}309$$</div>
+              <p><b>b)</b> No: encara que la Bea és millor de mitjana, la Carla guanya gairebé una de cada tres vegades. Una sola cursa pot triar la pitjor.</p>
+              <div class="final">$0{,}309$</div>
             </div>
           </details></div>
         </div>
 
         <div class="example-box">
-          <h3>Exemple 2 · Dos corredors <span class="tipo">En context</span></h3>
-          <p>Els temps (en s) de dos corredors independents són $X\sim N(15{,}3;\ 2{,}2^2)$ i $Y\sim N(14{,}6;\ 1{,}7^2)$. Troba la probabilitat que guanyi el segon.</p>
+          <h3>Exemple 3 · Una de gran o dues de mitjanes? <span class="nivel n3" title="Nivell 3">Nivell 3 ●●●</span></h3>
+          <p>En una pizzeria, una pizza gran pesa $L\sim N(620,\ 30^2)$ g i una de mitjana $M\sim N(330,\ 25^2)$ g. a) Troba la probabilitat que dues de mitjanes pesin més que una de gran. b) Un alumne ho calcula com $2M-L$. Explica l'error i si canvia gaire el resultat.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
             <div class="apart-solution">
-              <p>Guanya el segon si tarda menys: $P(Y&lt;X)=P(X-Y&gt;0)$.</p>
-              <div class="math-block">$$D=X-Y\sim N(0{,}7;\ 2{,}2^2+1{,}7^2)=N(0{,}7;\ 2{,}78^2)\qquad P(D&gt;0)=0{,}599$$</div>
-              <div class="final">$0{,}599$</div>
+              <div class="math-block">$$D=M_1+M_2-L\qquad E(D)=40\qquad \operatorname{Var}(D)=25^2+25^2+30^2=2150\qquad P(D&gt;0)=0{,}806$$</div>
+              <p><b>b)</b> $2M$ seria una pizza mitjana pesada dues vegades: $\operatorname{Var}=4\cdot25^2+30^2=3400$ i $P=0{,}754$. Dona menys perquè exagera la dispersió.</p>
+              <div class="final">$0{,}806$</div>
             </div>
           </details></div>
         </div>
 
-        <h3 class="caso">Cas 2 · Sumar diversos individus</h3>
-        <p class="caso-met">Escriu la suma terme a terme, un terme per individu. $n$ individus són $X_1+\dots+X_n$, amb variància $n\operatorname{Var}(X)$, no $nX$, que tindria $n^2\operatorname{Var}(X)$.</p>
+        <h3 class="caso">Cas 3 · Sumar Poisson</h3>
+        <p class="caso-met">Dues Poisson independents sumen una Poisson amb la suma de mitjanes, ja ajustades al mateix interval. Una resta o un múltiple no són Poisson.</p>
 
         <div class="example-box">
-          <h3>Exemple 3 · L'ascensor <span class="tipo">En context</span></h3>
-          <p>Un ascensor admet $400$ kg. Els homes pesen $H\sim N(82,\ 9^2)$ i les dones $M\sim N(64,\ 7^2)$. Hi pugen dos homes i tres dones, triats a l'atzar. Troba la probabilitat que se superi el límit.</p>
+          <h3>Exemple 4 · Dues línies d'atenció <span class="nivel n2" title="Nivell 2">Nivell 2 ●●○</span></h3>
+          <p>Una empresa rep trucades per la línia de vendes, a $1{,}2$ cada $10$ minuts, i per la de suport, a $0{,}5$ cada $10$ minuts, de manera independent. a) Troba la probabilitat de rebre almenys $5$ trucades en total en $20$ minuts. b) És de Poisson la diferència entre les trucades de vendes i les de suport? Justifica-ho.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
             <div class="apart-solution">
-              <div class="math-block">$$A=H_1+H_2+M_1+M_2+M_3\qquad E(A)=2\cdot82+3\cdot64=356\text{ kg}$$</div>
-              <div class="math-block">$$\operatorname{Var}(A)=2\cdot9^2+3\cdot7^2=309=17{,}58^2\qquad P(A&gt;400)=0{,}00616$$</div>
-              <div class="final">$0{,}00616$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <div class="example-box">
-          <h3>Exemple 4 · Una filera de maons <span class="tipo">En context</span></h3>
-          <p>Cada maó fa $L\sim N(2{,}5;\ 0{,}1^2)$ dm. Se'n posen $20$ en filera. a) Troba la probabilitat que la filera faci més de $51$ dm. b) Què sortiria si es fes servir $20L$ i per què està malament?</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Mostra la resolució</span></summary>
-            <div class="apart-solution">
-              <div class="math-block">$$\text{a)}\ \ S=L_1+\dots+L_{20}\sim N(50;\ 20\cdot0{,}1^2)=N(50;\ 0{,}447^2)\qquad P(S&gt;51)=0{,}0127$$</div>
-              <p><b>b)</b> $20L\sim N(50;\ 2^2)$ donaria $P=0{,}309$. Però $20L$ és un maó multiplicat per $20$: suposa que tots $20$ es desvien igual. Amb maons diferents, uns se'n passen i d'altres no hi arriben, i la suma varia molt menys.</p>
-              <div class="final">$0{,}0127$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <div class="example-box">
-          <h3>Exemple 5 · Fruita a la bàscula <span class="tipo">En context</span></h3>
-          <p>Les pomes pesen $A\sim N(140,\ 6^2)$ g i les taronges $N\sim N(200,\ 9^2)$ g. Troba la probabilitat que $3$ pomes pesin més que $2$ taronges.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Mostra la resolució</span></summary>
-            <div class="apart-solution">
-              <div class="math-block">$$D=A_1+A_2+A_3-N_1-N_2\qquad E(D)=420-400=20$$</div>
-              <div class="math-block">$$\operatorname{Var}(D)=3\cdot6^2+2\cdot9^2=270=16{,}43^2\qquad P(D&gt;0)=0{,}888$$</div>
-              <p>Les variàncies se sumen encara que es restin les taronges.</p>
-              <div class="final">$0{,}888$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <h3 class="caso">Cas 3 · Combinar Poisson</h3>
-        <p class="caso-met">Una suma de Poisson independents és Poisson. Una resta no: té mitjana $m_1-m_2$ però variància $m_1+m_2$, i una Poisson necessita mitjana igual a la variància.</p>
-
-        <div class="example-box">
-          <h3>Exemple 6 · Correus <span class="tipo">En context</span></h3>
-          <p>Reps de mitjana $6$ correus de feina i $4$ de personals al dia, de manera independent. a) Troba la probabilitat de rebre'n més de $12$ en total. b) Troba la mitjana i la variància de la diferència entre els de feina i els personals. És una Poisson?</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Mostra la resolució</span></summary>
-            <div class="apart-solution">
-              <div class="math-block">$$\text{a)}\ \ T\sim Po(10)\qquad P(T&gt;12)=1-P(T\le12)=0{,}208$$</div>
-              <p><b>b)</b> $E(D)=6-4=2$ i $\operatorname{Var}(D)=6+4=10$. No és Poisson: la mitjana i la variància no coincideixen (i a més pot ser negativa).</p>
-              <div class="final">$0{,}208\qquad E(D)=2\qquad \operatorname{Var}(D)=10$</div>
+              <p><b>a)</b> En $20$ minuts, $V\sim Po(2{,}4)$ i $S\sim Po(1)$; el total $T\sim Po(3{,}4)$ i $P(T\ge5)=0{,}256$.</p>
+              <p><b>b)</b> No: pot ser negativa i la seva variància ($3{,}4$) no coincideix amb la mitjana ($1{,}4$).</p>
+              <div class="final">$0{,}256$</div>
             </div>
           </details></div>
         </div>
