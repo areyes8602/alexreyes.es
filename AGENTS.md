@@ -140,9 +140,27 @@ propias en `distribuciones.js` y enlaces «Para ampliar» a vídeos comprobados.
 - En `ib-unidades.json`, la unidad lleva `apuntes_fijos` (su URL) y el slug va el
   primero en `apuntes_orden`. En `conceptos-apuntes.json`, la entrada lleva
   `"fijos": true`.
-- El hub (`build_active_subjects.py`) los pone primero en «Apuntes de la unidad»,
-  con «Teoría» en la columna del código, y debajo «Clases de este curso». El
-  material «Apuntes» y el Inicio de la unidad llevan a ellos.
+- **Tres tipos de apuntes, con nombre fijo** (Àlex, 13/12/2026), en todas las
+  materias y en los tres idiomas: «Teoría de la unidad» (los fijos) · «Apuntes de
+  clase» (las clases del curso transcritas) · «Manuscritos de clase» (los PDF de
+  GoodNotes). En inglés: Unit theory · Class notes · Handwritten class notes. Así
+  se llaman en el material de Docència (`materia.js`, claves `mat_te`, `mat_ap`,
+  `mat_ms`), en las tarjetas de material de los hubs (`section_card_teoria`,
+  `section_card_apunts`, `section_card_manuscrits`) y en la etiqueta naranja de
+  cada página. Donde hay teoría, una línea corta debajo del material explica
+  cada uno (`mat_dte`…, `desc_teoria`…).
+- En `docencia-unitats.json` la unidad lleva `teoria` (los fijos) y `apunts` (las
+  clases: el hub `/aula/ib-ai-hl/apuntes/#<unidad>`). El hub de la materia los pone
+  primero en «Apuntes de la unidad», con «Teoría de la unidad» en la columna del
+  código, y debajo «Apuntes de clase».
+- Cada apartado abre con su código oficial (`p.temario`: NM/TANS en es y ca, SL/AHL
+  en inglés) y cada fórmula importante lleva debajo si está o no en el cuadernillo
+  de fórmulas oficial del IB (`p.fb.fb-si` / `p.fb.fb-no`). El resumen empieza con la
+  tabla de fórmulas clave de la unidad.
+- Dentro de cada apartado, casos («Caso N · …», `h3.caso` y una línea de método) y
+  varios ejemplos por caso, directos y con contexto (`span.tipo`), con TODAS las
+  resoluciones plegadas (`<details>`). «Al nivel del examen» incluye los problemas
+  de la ficha tipo Prueba 2 de la unidad; nunca preguntas oficiales del IB.
 - No llevan barra de PDF (`<!-- pdf-toolbar: off -->`): son interactivos.
 
 ## Código de colores de los apuntes

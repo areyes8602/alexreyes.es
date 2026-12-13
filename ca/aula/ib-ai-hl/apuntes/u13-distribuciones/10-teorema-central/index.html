@@ -37,6 +37,28 @@
 .dist-caps .fl { grid-row: 1 / span 2; grid-column: 2; align-self: center; color: var(--text-faint); }
 .dist-pos { font-size: 0.85rem; color: var(--text-faint); margin: 0.3rem 0 0; }
 .dist-pos a { color: inherit; }
+/* Temari oficial, quadernet de fórmules i casos */
+.temario { font-size: 0.88rem; color: var(--text-soft); margin: -0.4rem 0 1.2rem; }
+.temario .tm { display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--ap-teoria); border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35rem; margin-right: 0.3rem; }
+.fb { font-size: 0.8rem; margin: -0.2rem 0 0.7rem; color: var(--text-soft); }
+.fb::before { display: inline-block; width: 1.1em; font-weight: 700; }
+.fb-si::before { content: "✓"; color: #15803d; }
+.fb-no::before { content: "!"; color: #b45309; }
+span.fb { display: inline; margin: 0 0 0 0.3rem; }
+td.fb-si, td.fb-no { font-weight: 600; white-space: nowrap; }
+td.fb-si { color: #15803d; } td.fb-no { color: #b45309; }
+h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+.caso-met { color: var(--text-soft); margin: 0.3rem 0 0.8rem; }
+.example-box h3 .tipo { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); margin-left: 0.4rem; }
+.formules-clau td:first-child { white-space: nowrap; }
+.ficha-prob .statement { margin-top: 0.6rem; }
+/* Mini-app d'intervals */
+.ch-mu { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-int { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-int.fora { stroke: #dc2626; }
+.ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
+.ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
+.ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
@@ -161,16 +183,17 @@
     <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
       <div class="apunt-meta-row">
         <span class="section-label">IB Math AI HL · U13 · Distribucions de probabilitat</span>
-        <span class="tag tag-orange">Apunts de la unitat</span>
+        <span class="tag tag-orange">Teoria de la unitat</span>
       </div>
       <h1 style="margin:0">10. Teorema central del límit</h1>
-      <p class="dist-pos">Apartat 10 de 13 · <a href="/ca/aula/ib-ai-hl/apuntes/u13-distribuciones/">índex dels apunts</a></p>
+      <p class="dist-pos">Apartat 10 de 14 · <a href="/ca/aula/ib-ai-hl/apuntes/u13-distribuciones/">índex dels apunts</a></p>
     </div>
     <!-- pdf-toolbar: off -->
 
     <article class="question-block" style="border:none;padding:0;background:none">
 
       <section class="apunt-section">
+        <p class="temario"><span class="tm">TANS 4.14</span> <span class="tm">TANS 4.15</span> La mitjana mostral, les estimacions no esbiaixades (4.14) i el teorema central del límit (4.15).</p>
 
         <div class="def-box">
           <h3>La mitjana mostral</h3>
@@ -178,6 +201,7 @@
           <div class="math-block">$$\bar X=\frac{X_1+X_2+\dots+X_n}{n}$$</div>
           <p>És una combinació de variables, així que per l'<a href="/ca/aula/ib-ai-hl/apuntes/u13-distribuciones/09-combinaciones/">apartat anterior</a>:</p>
           <div class="math-block">$$E(\bar X)=\mu\qquad \operatorname{Var}(\bar X)=\frac{\sigma^2}{n}\qquad \sigma_{\bar X}=\frac{\sigma}{\sqrt n}$$</div>
+          <p class="fb fb-no">No és al quadernet de fórmules: cal saber-la</p>
           <p>La mitjana d'una mostra varia <strong>menys</strong> que un valor solt, i menys com més gran és la mostra.</p>
         </div>
 
@@ -189,12 +213,6 @@
           <p>El mateix val per a la suma: $X_1+\dots+X_n\approx N(n\mu,\ n\sigma^2)$.</p>
         </div>
 
-        <div class="example-box">
-          <h3>Exemple</h3>
-          <p>El retard d'un autobús té mitjana $4$ min i desviació típica $3$ min, i no és normal (hi ha molts retards petits i pocs de grans). En $40$ dies, pel teorema central del límit:</p>
-          <div class="math-block">$$\bar X\approx N\!\left(4,\ \frac{3^2}{40}\right)=N(4;\ 0{,}474^2)\qquad P(\bar X&gt;4{,}5)=0{,}146$$</div>
-        </div>
-
         <p>Tria una població (cap no és normal), la mida $n$ de cada mostra, i mira com es distribueixen les mitjanes de $2000$ mostres. La corba és $N(\mu,\ \sigma^2/n)$. Comença amb $n=1$ i ves pujant.</p>
         <div class="mini-app" data-app="tlc"></div>
 
@@ -202,7 +220,84 @@
           <h3>Estimacions no esbiaixades</h3>
           <p>Per estimar $\mu$ i $\sigma^2$ a partir d'una mostra es fan servir $\bar x$ i la variància amb $n-1$:</p>
           <div class="math-block">$$s_{n-1}^2=\frac{n}{n-1}\,s_n^2=\frac{\sum (x_i-\bar x)^2}{n-1}$$</div>
+          <p class="fb fb-si">Al quadernet de fórmules de l'IB (la primera igualtat).</p>
           <p>A la CG50 (<span class="cg">F2</span> CALC → <span class="cg">F1</span> 1-VAR amb les dades a List 1), $s_x$ és la que divideix entre $n-1$: $s_{n-1}^2=s_x^2$. La $\sigma_x$ divideix entre $n$.</p>
+        </div>
+
+        <h3 class="caso">Cas 1 · La mitjana d'una mostra d'una normal</h3>
+        <p class="caso-met">Si $X$ és normal, $\bar X\sim N(\mu,\ \sigma^2/n)$ per a qualsevol $n$. Fixa't si et pregunten per <strong>un</strong> valor o per la <strong>mitjana</strong> de diversos.</p>
+
+        <div class="example-box">
+          <h3>Exemple 1 <span class="tipo">Directe</span></h3>
+          <p>$X\sim N(80,\ 12^2)$. Troba $P(X&gt;85)$ i, per a una mostra de $9$ valors, $P(\bar X&gt;85)$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$P(X&gt;85)=0{,}338\qquad \bar X\sim N\!\left(80,\ \frac{12^2}{9}\right)=N(80,\ 4^2)\qquad P(\bar X&gt;85)=0{,}106$$</div>
+              <p>La mitjana de $9$ valors s'allunya menys de $80$ que un valor sol.</p>
+              <div class="final">$0{,}338\qquad 0{,}106$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Cas 2 · El teorema central del límit</h3>
+        <p class="caso-met">Si la variable no és normal però $n\ge30$, la mitjana (o la suma) és aproximadament normal. Digues que fas servir el teorema central del límit i per què es pot.</p>
+
+        <div class="example-box">
+          <h3>Exemple 2 · El retard de l'autobús <span class="tipo">En context</span></h3>
+          <p>El retard d'un autobús té mitjana $4$ min i desviació típica $3$ min, i no és normal (molts retards petits i pocs de grans). Troba la probabilitat que el retard mitjà de $40$ dies superi els $4{,}5$ minuts.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p>Com que $n=40\ge30$, pel teorema central del límit:</p>
+              <div class="math-block">$$\bar X\approx N\!\left(4,\ \frac{3^2}{40}\right)=N(4;\ 0{,}474^2)\qquad P(\bar X&gt;4{,}5)=0{,}146$$</div>
+              <div class="final">$0{,}146$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Exemple 3 · Equipatge en un avió <span class="tipo">En context</span></h3>
+          <p>Les maletes d'un vol pesen de mitjana $18$ kg amb desviació típica $6$ kg. La bodega admet $1900$ kg. Troba la probabilitat que $100$ maletes la sobrecarreguin.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p>No sabem la distribució d'una maleta, però amb $n=100$ la suma és aproximadament normal:</p>
+              <div class="math-block">$$S\approx N(100\cdot18,\ 100\cdot6^2)=N(1800,\ 60^2)\qquad P(S&gt;1900)=0{,}0478$$</div>
+              <div class="final">$0{,}0478$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Cas 3 · Trobar la mida de la mostra</h3>
+        <p class="caso-met">Escriu la condició amb $\sigma/\sqrt n$, aïlla $n$ i arrodoneix sempre <strong>cap amunt</strong>.</p>
+
+        <div class="example-box">
+          <h3>Exemple 4 <span class="tipo">Directe</span></h3>
+          <p>$X$ té mitjana $50$ i desviació típica $8$. Troba la $n$ més petita perquè $P(48&lt;\bar X&lt;52)\ge0{,}95$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p>L'interval central del $95\,\%$ va de $-1{,}96$ a $1{,}96$ desviacions típiques de $\bar X$:</p>
+              <div class="math-block">$$1{,}96\cdot\frac{8}{\sqrt n}\le2\ \Rightarrow\ \sqrt n\ge7{,}84\ \Rightarrow\ n\ge61{,}5$$</div>
+              <div class="final">$n=62$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Cas 4 · Estimacions no esbiaixades</h3>
+        <p class="caso-met">Amb les dades o amb $\sum x$ i $\sum x^2$: $\bar x$ estima $\mu$ i $s_{n-1}^2$ estima $\sigma^2$. A la CG50, la que busques és $s_x$.</p>
+
+        <div class="example-box">
+          <h3>Exemple 5 <span class="tipo">Directe</span></h3>
+          <p>D'una mostra de $12$ valors se sap que $\sum x=150$ i $\sum x^2=1980$. Troba estimacions no esbiaixades de $\mu$ i de $\sigma^2$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$\bar x=\frac{150}{12}=12{,}5\qquad s_n^2=\frac{1980}{12}-12{,}5^2=8{,}75\qquad s_{n-1}^2=\frac{12}{11}\cdot8{,}75=9{,}55$$</div>
+              <div class="final">$\bar x=12{,}5\qquad s_{n-1}^2=9{,}55$</div>
+            </div>
+          </details></div>
         </div>
 
         <div class="recursos">
@@ -218,7 +313,7 @@
       <nav class="exam-nav" id="apunt-nav" aria-label="Navegació dels apunts" style="margin-top:2.5rem">
         <a class="prev" href="/ca/aula/ib-ai-hl/apuntes/u13-distribuciones/09-combinaciones/" title="9. Combinació de variables">&larr; 9. Combinació de variables</a>
         <a class="index" href="/ca/aula/ib-ai-hl/apuntes/u13-distribuciones/">Índex</a>
-        <a class="next" href="/ca/aula/ib-ai-hl/apuntes/u13-distribuciones/resumen/" title="Resum">Resum &rarr;</a>
+        <a class="next" href="/ca/aula/ib-ai-hl/apuntes/u13-distribuciones/11-intervalos-confianza/" title="11. Intervals de confiança">11. Intervals de confiança &rarr;</a>
       </nav>
 
     </article>
@@ -250,6 +345,6 @@ function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-the
 // Si s'hi ha arribat des d'una unitat concreta, les migues hi tornen.
 (function(){var f=new URLSearchParams(location.search).get('from');if(!f)return;var a=document.getElementById('bc-apunts');if(a)a.href=a.href.split('#')[0]+'#'+encodeURIComponent(f);})();
 </script>
-<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612131930"></script>
+<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612132200"></script>
 </body>
 </html>

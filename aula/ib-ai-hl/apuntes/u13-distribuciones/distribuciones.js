@@ -16,6 +16,13 @@
   var LANG = (document.documentElement.lang || 'es').slice(0, 2);
   var TR = {
    "ca": {
+    "Nivel de confianza": "Nivell de confiança",
+    "Otras 50 muestras": "Unes altres 50 mostres",
+    " de ": " de ",
+    " intervalos contienen μ = 50 (se espera el ": " intervals contenen μ = 50 (s'espera el ",
+    "<br>Cada intervalo es x̄ ± z·σ/√n, con z = ": "<br>Cada interval és x̄ ± z·σ/√n, amb z = ",
+    ": su ancho es ": ": la seva amplada és ",
+    ". Sube el nivel y se ensanchan; sube n y se estrechan.": ". Puja el nivell i s'eixamplen; puja n i s'estrenyen.",
     "Distribución de probabilidad $P(X=x)$": "Distribució de probabilitat $P(X=x)$",
     "Función de distribución $F(x)=P(X\\le x)$": "Funció de distribució $F(x)=P(X\\le x)$",
     "Escribe algún valor de x con su probabilidad.": "Escriu algun valor de x amb la seva probabilitat.",
@@ -50,6 +57,13 @@
     "Poisson con m = 1": "Poisson amb m = 1"
    },
    "en": {
+    "Nivel de confianza": "Confidence level",
+    "Otras 50 muestras": "Another 50 samples",
+    " de ": " of ",
+    " intervalos contienen μ = 50 (se espera el ": " intervals contain μ = 50 (expected: ",
+    "<br>Cada intervalo es x̄ ± z·σ/√n, con z = ": "<br>Each interval is x̄ ± z·σ/√n, with z = ",
+    ": su ancho es ": ": its width is ",
+    ". Sube el nivel y se ensanchan; sube n y se estrechan.": ". Raise the level and they get wider; raise n and they get narrower.",
     "Distribución de probabilidad $P(X=x)$": "Probability distribution $P(X=x)$",
     "Función de distribución $F(x)=P(X\\le x)$": "Cumulative distribution function $F(x)=P(X\\le x)$",
     "Escribe algún valor de x con su probabilidad.": "Enter some values of x with their probabilities.",
@@ -470,6 +484,36 @@
       e.out.innerHTML = T('Población: μ = ') + fmt(P.mu, 2) + ', σ = ' + fmt(P.sd, 3) + T(' &nbsp;·&nbsp; Medias de ') + R + T(' muestras de tamaño n = ') + N
         + T('<br>La curva es N(μ, σ²/n): la media de X̄ es ') + fmt(P.mu, 2) + T(' y su desviación típica σ/√n = ') + fmt(se, 3)
         + (N < 30 && s.value === 'exp' ? T('<br>Con esta población tan asimétrica hace falta n grande para que las barras se ajusten a la curva.') : '');
+    }
+    s.addEventListener('change', pinta); n.el.addEventListener('input', pinta); bt.addEventListener('click', pinta); pinta();
+  };
+
+  // 11. Intervals de confiança: 50 mostres de N(50, 10²); en vermell, els que no contenen μ.
+  APPS.intervals = function (arrel) {
+    var e = esquelet(arrel);
+    var sel = el('label', { 'class': 'ma-ctl ma-num' });
+    sel.appendChild(el('span', { 'class': 'ma-lab' }, T('Nivel de confianza')));
+    var s = el('select', {}, '<option value="0.9">90 %</option><option value="0.95" selected>95 %</option><option value="0.99">99 %</option>');
+    sel.appendChild(s); e.ctl.appendChild(sel);
+    var n = lliscador(e.ctl, 'n', 4, 100, 1, 10, 0);
+    var bt = el('button', { type: 'button', 'class': 'btn btn-secondary ma-btn' }, T('Otras 50 muestras'));
+    e.ctl.appendChild(bt);
+    var MU = 50, SD = 10, K = 50;
+    function pinta() {
+      var c = Number(s.value), N = n.v, z = invNorm(1 - (1 - c) / 2, 0, 1), m = z * SD / Math.sqrt(N), dins = 0;
+      var pl = Pla(e.svg, { x0: 35, x1: 65, y0: 0, y1: K + 1, H: 340 });
+      pl.eixos([35, 40, 45, 50, 55, 60, 65], []);
+      pl.add('line', { x1: pl.sx(MU), x2: pl.sx(MU), y1: pl.sy(0), y2: pl.sy(K + 1), 'class': 'ch-mu' });
+      for (var i = 0; i < K; i++) {
+        var t = 0; for (var j = 0; j < N; j++) t += MU + SD * randNorm();
+        var xb = t / N, ok = Math.abs(xb - MU) <= m; if (ok) dins++;
+        var y = pl.sy(i + 1);
+        pl.add('line', { x1: pl.sx(Math.max(35, xb - m)), x2: pl.sx(Math.min(65, xb + m)), y1: y, y2: y, 'class': 'ch-int' + (ok ? '' : ' fora') });
+        pl.add('circle', { cx: pl.sx(Math.max(35, Math.min(65, xb))), cy: y, r: 2, 'class': 'ch-int-c' + (ok ? '' : ' fora') });
+      }
+      e.out.innerHTML = dins + T(' de ') + K + T(' intervalos contienen μ = 50 (se espera el ') + fmt(c * 100, 0) + ' %).'
+        + T('<br>Cada intervalo es x̄ ± z·σ/√n, con z = ') + fmt(z, 3) + T(': su ancho es ') + fmt(2 * m, 2)
+        + T('. Sube el nivel y se ensanchan; sube n y se estrechan.');
     }
     s.addEventListener('change', pinta); n.el.addEventListener('input', pinta); bt.addEventListener('click', pinta); pinta();
   };

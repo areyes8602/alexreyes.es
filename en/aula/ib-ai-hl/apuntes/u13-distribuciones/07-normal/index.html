@@ -37,6 +37,28 @@
 .dist-caps .fl { grid-row: 1 / span 2; grid-column: 2; align-self: center; color: var(--text-faint); }
 .dist-pos { font-size: 0.85rem; color: var(--text-faint); margin: 0.3rem 0 0; }
 .dist-pos a { color: inherit; }
+/* Temari oficial, quadernet de fórmules i casos */
+.temario { font-size: 0.88rem; color: var(--text-soft); margin: -0.4rem 0 1.2rem; }
+.temario .tm { display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--ap-teoria); border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35rem; margin-right: 0.3rem; }
+.fb { font-size: 0.8rem; margin: -0.2rem 0 0.7rem; color: var(--text-soft); }
+.fb::before { display: inline-block; width: 1.1em; font-weight: 700; }
+.fb-si::before { content: "✓"; color: #15803d; }
+.fb-no::before { content: "!"; color: #b45309; }
+span.fb { display: inline; margin: 0 0 0 0.3rem; }
+td.fb-si, td.fb-no { font-weight: 600; white-space: nowrap; }
+td.fb-si { color: #15803d; } td.fb-no { color: #b45309; }
+h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+.caso-met { color: var(--text-soft); margin: 0.3rem 0 0.8rem; }
+.example-box h3 .tipo { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); margin-left: 0.4rem; }
+.formules-clau td:first-child { white-space: nowrap; }
+.ficha-prob .statement { margin-top: 0.6rem; }
+/* Mini-app d'intervals */
+.ch-mu { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-int { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-int.fora { stroke: #dc2626; }
+.ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
+.ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
+.ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
@@ -161,16 +183,17 @@
     <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
       <div class="apunt-meta-row">
         <span class="section-label">IB Math AI HL · U13 · Probability distributions</span>
-        <span class="tag tag-orange">Unit notes</span>
+        <span class="tag tag-orange">Unit theory</span>
       </div>
       <h1 style="margin:0">7. Normal</h1>
-      <p class="dist-pos">Section 7 of 13 · <a href="/en/aula/ib-ai-hl/apuntes/u13-distribuciones/">contents</a></p>
+      <p class="dist-pos">Section 7 of 14 · <a href="/en/aula/ib-ai-hl/apuntes/u13-distribuciones/">contents</a></p>
     </div>
     <!-- pdf-toolbar: off -->
 
     <article class="question-block" style="border:none;padding:0;background:none">
 
       <section class="apunt-section">
+        <p class="temario"><span class="tm">SL 4.9</span> The normal distribution, the inverse normal and standardisation.</p>
 
         <div class="def-box">
           <h3>Definition</h3>
@@ -183,7 +206,7 @@
           <ul>
             <li>Mean, median and mode are all equal to $\mu$.</li>
             <li>The $68$–$95$–$99.7$ rule: $68\,\%$ of the values lie within $\mu\pm\sigma$; $95\,\%$ within $\mu\pm2\sigma$; $99.7\,\%$ within $\mu\pm3\sigma$.</li>
-            <li><strong>Standardising:</strong> if $X\sim N(\mu,\sigma^2)$, then $Z=\dfrac{X-\mu}{\sigma}\sim N(0,1)$. The value $z$ tells you how many standard deviations $x$ is from the mean.</li>
+            <li><strong>Standardising:</strong> if $X\sim N(\mu,\sigma^2)$, then $Z=\dfrac{X-\mu}{\sigma}\sim N(0,1)$. The value $z$ tells you how many standard deviations $x$ is from the mean. <span class="fb fb-no">Not in the booklet</span></li>
           </ul>
         </div>
 
@@ -197,21 +220,138 @@
           <p>If $\mu$ or $\sigma$ is missing, standardise: InvN with $\sigma=1$ and $\mu=0$ gives $z$, and you solve $z=\dfrac{k-\mu}{\sigma}$.</p>
         </div>
 
-        <div class="example-box">
-          <h3>Example</h3>
-          <p>The height of the students at a school is $X\sim N(170,\ 8^2)$ (in cm).</p>
-          <div class="math-block">$$P(160&lt;X&lt;180)=0.789\qquad P(X&gt;185)=0.0304$$</div>
-          <p>The tallest $5\,\%$ are taller than $k$: $P(X&lt;k)=0.95\Rightarrow k=183.2$ cm.</p>
-        </div>
-
-        <div class="example-box">
-          <h3>Example: the standard deviation is missing</h3>
-          <p>Some apples have a mean weight of $145$ g and $5\,\%$ weigh more than $170$ g. Since $P(Z&lt;z)=0.95$ gives $z=1.645$:</p>
-          <div class="math-block">$$1.645=\frac{170-145}{\sigma}\ \Rightarrow\ \sigma=\frac{25}{1.645}=15.2\text{ g}$$</div>
-        </div>
-
         <p>Enter $\mu$, $\sigma$ and the endpoints $a$ and $b$ (leave one blank for “less than” or “greater than”). Below, the inverse normal. The values on the axis are $\mu\pm\sigma$, $\mu\pm2\sigma$ and $\mu\pm3\sigma$: check them with the $68$–$95$–$99.7$ rule.</p>
         <div class="mini-app" data-app="normal"></div>
+
+        <h3 class="caso">Case 1 · Direct probabilities</h3>
+        <p class="caso-met">Sketch the bell curve, shade the region you want and use Ncd. A sketch prevents half of the mistakes.</p>
+
+        <div class="example-box">
+          <h3>Example 1 <span class="tipo">Direct</span></h3>
+          <p>$X\sim N(50,\ 6^2)$. Find $P(X&lt;45)$, $P(44&lt;X&lt;56)$ and $P(X&gt;62)$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$P(X&lt;45)=0.202\qquad P(44&lt;X&lt;56)=0.683\qquad P(X&gt;62)=0.0228$$</div>
+              <p>The second one is $\mu\pm\sigma$ and the third lies beyond $\mu+2\sigma$: they agree with the $68$–$95$–$99.7$ rule ($68\,\%$ and half of $5\,\%$).</p>
+              <div class="final">$0.202\qquad 0.683\qquad 0.0228$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Example 2 · Heights <span class="tipo">In context</span></h3>
+          <p>The heights of the students at a school are $X\sim N(170,\ 8^2)$, in cm. a) What proportion are between $160$ and $180$ cm tall? b) What proportion are taller than $185$ cm? c) In a group of $30$, how many students are expected to be taller than $185$ cm?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$\text{a)}\ \ P(160&lt;X&lt;180)=0.789\qquad \text{b)}\ \ P(X&gt;185)=0.0304$$</div>
+              <p><b>c)</b> $30\cdot0.0304=0.912$: about one.</p>
+              <div class="final">$0.789\qquad 0.0304\qquad 0.912$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Case 2 · The inverse normal</h3>
+        <p class="caso-met">You know the probability and want the value: InvN with the right tail. "The top $5\,\%$" is Tail Right with Area $0.05$, or Tail Left with Area $0.95$. For an interval centred on $\mu$, use Tail Central.</p>
+
+        <div class="example-box">
+          <h3>Example 3 · The tallest 5 % <span class="tipo">In context</span></h3>
+          <p>With the heights $X\sim N(170,\ 8^2)$ from the previous example, find the height $k$ exceeded by only $5\,\%$ of the students.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$P(X&gt;k)=0.05\ \Leftrightarrow\ P(X&lt;k)=0.95\ \Rightarrow\ k=183.2\text{ cm}$$</div>
+              <p class="cg-l">CG50: InvN, Tail Left, Area $0.95$, $\sigma=8$, $\mu=170$.</p>
+              <div class="final">$k=183.2\text{ cm}$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Example 4 · A symmetric interval <span class="tipo">Direct</span></h3>
+          <p>$X\sim N(40,\ 6^2)$. Find $a$ such that $P(40-a&lt;X&lt;40+a)=0.9$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p>That leaves $0.05$ outside on each side, so $40+a$ has $0.95$ to its left: $z=1.645$.</p>
+              <div class="math-block">$$a=1.645\cdot6=9.87$$</div>
+              <p class="cg-l">CG50: InvN, Tail Central, Area $0.9$, $\sigma=6$, $\mu=40$ → $30.13$ and $49.87$.</p>
+              <div class="final">$a=9.87$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Case 3 · Unknown $\mu$ or $\sigma$</h3>
+        <p class="caso-met">InvN cannot be used if a parameter is missing. Find $z$ in the standard normal ($\sigma=1$, $\mu=0$) and set up $z=\dfrac{x-\mu}{\sigma}$. If both are missing, you need two pieces of information and a system.</p>
+
+        <div class="example-box">
+          <h3>Example 5 · Apples <span class="tipo">In context</span></h3>
+          <p>Some apples have a mean mass of $145$ g and $5\,\%$ weigh more than $170$ g. Find the standard deviation.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p>$P(Z&lt;z)=0.95$ gives $z=1.645$:</p>
+              <div class="math-block">$$1.645=\frac{170-145}{\sigma}\ \Rightarrow\ \sigma=\frac{25}{1.645}=15.2\text{ g}$$</div>
+              <div class="final">$\sigma=15.2\text{ g}$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Example 6 · Filling bottles <span class="tipo">In context</span></h3>
+          <p>A machine fills bottles with a standard deviation of $4$ ml. What mean should it be set to so that only $2\,\%$ of bottles contain less than $500$ ml?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p>$P(Z&lt;z)=0.02$ gives $z=-2.054$:</p>
+              <div class="math-block">$$-2.054=\frac{500-\mu}{4}\ \Rightarrow\ \mu=500+2.054\cdot4=508.2\text{ ml}$$</div>
+              <div class="final">$\mu=508.2\text{ ml}$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Example 7 · Both unknown <span class="tipo">In context</span></h3>
+          <p>The lengths of some parts are normally distributed. $20\,\%$ are shorter than $9.8$ cm and $5\,\%$ are longer than $10.6$ cm. Find $\mu$ and $\sigma$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p>Tail Left, Area $0.2$ → $z=-0.8416$; Tail Right, Area $0.05$ → $z=1.6449$.</p>
+              <div class="math-block">$$\mu-0.8416\,\sigma=9.8\qquad \mu+1.6449\,\sigma=10.6$$</div>
+              <p>Subtracting, $2.4865\,\sigma=0.8$, so $\sigma=0.322$ and $\mu=9.8+0.8416\cdot0.322=10.07$.</p>
+              <div class="final">$\mu=10.07\text{ cm}\qquad \sigma=0.322\text{ cm}$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Case 4 · Normal with binomial and conditional probability</h3>
+        <p class="caso-met">If you pick several items and count how many satisfy something, the probability for one comes from the normal and the count is binomial. For a conditional probability, draw both regions: the intersection is usually the smaller one.</p>
+
+        <div class="example-box">
+          <h3>Example 8 · Passing the exam <span class="tipo">In context</span></h3>
+          <p>The marks in an exam follow $N(65,\ 12^2)$ and the pass mark is $50$. $10$ students are chosen at random. Find the probability that they all pass and the probability that at least $9$ pass.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p>One student: $p=P(X\ge50)=0.894$. The number who pass is $Y\sim B(10,\ 0.894)$:</p>
+              <div class="math-block">$$P(Y=10)=0.894^{10}=0.327\qquad P(Y\ge9)=0.714$$</div>
+              <div class="final">$0.327\qquad 0.714$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Example 9 · Battery life <span class="tipo">In context</span></h3>
+          <p>A phone battery lasts $N(20,\ 2.5^2)$ hours. Given that a battery has lasted more than $18$ hours, find the probability that it lasts more than $22$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$P(X&gt;22\mid X&gt;18)=\frac{P(X&gt;22)}{P(X&gt;18)}=\frac{0.212}{0.788}=0.269$$</div>
+              <div class="final">$0.269$</div>
+            </div>
+          </details></div>
+        </div>
 
         <div class="recursos">
           <h3>Further reading</h3>
@@ -259,6 +399,6 @@ function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-the
 // Si s'hi ha arribat des d'una unitat concreta, les migues hi tornen.
 (function(){var f=new URLSearchParams(location.search).get('from');if(!f)return;var a=document.getElementById('bc-apunts');if(a)a.href=a.href.split('#')[0]+'#'+encodeURIComponent(f);})();
 </script>
-<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612131930"></script>
+<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612132200"></script>
 </body>
 </html>

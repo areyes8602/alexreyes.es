@@ -37,6 +37,28 @@
 .dist-caps .fl { grid-row: 1 / span 2; grid-column: 2; align-self: center; color: var(--text-faint); }
 .dist-pos { font-size: 0.85rem; color: var(--text-faint); margin: 0.3rem 0 0; }
 .dist-pos a { color: inherit; }
+/* Temari oficial, quadernet de fórmules i casos */
+.temario { font-size: 0.88rem; color: var(--text-soft); margin: -0.4rem 0 1.2rem; }
+.temario .tm { display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--ap-teoria); border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35rem; margin-right: 0.3rem; }
+.fb { font-size: 0.8rem; margin: -0.2rem 0 0.7rem; color: var(--text-soft); }
+.fb::before { display: inline-block; width: 1.1em; font-weight: 700; }
+.fb-si::before { content: "✓"; color: #15803d; }
+.fb-no::before { content: "!"; color: #b45309; }
+span.fb { display: inline; margin: 0 0 0 0.3rem; }
+td.fb-si, td.fb-no { font-weight: 600; white-space: nowrap; }
+td.fb-si { color: #15803d; } td.fb-no { color: #b45309; }
+h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+.caso-met { color: var(--text-soft); margin: 0.3rem 0 0.8rem; }
+.example-box h3 .tipo { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); margin-left: 0.4rem; }
+.formules-clau td:first-child { white-space: nowrap; }
+.ficha-prob .statement { margin-top: 0.6rem; }
+/* Mini-app d'intervals */
+.ch-mu { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-int { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-int.fora { stroke: #dc2626; }
+.ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
+.ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
+.ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
@@ -161,16 +183,17 @@
     <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
       <div class="apunt-meta-row">
         <span class="section-label">IB Math AI HL · U13 · Distribucions de probabilitat</span>
-        <span class="tag tag-orange">Apunts de la unitat</span>
+        <span class="tag tag-orange">Teoria de la unitat</span>
       </div>
       <h1 style="margin:0">5. Binomial</h1>
-      <p class="dist-pos">Apartat 5 de 13 · <a href="/ca/aula/ib-ai-hl/apuntes/u13-distribuciones/">índex dels apunts</a></p>
+      <p class="dist-pos">Apartat 5 de 14 · <a href="/ca/aula/ib-ai-hl/apuntes/u13-distribuciones/">índex dels apunts</a></p>
     </div>
     <!-- pdf-toolbar: off -->
 
     <article class="question-block" style="border:none;padding:0;background:none">
 
       <section class="apunt-section">
+        <p class="temario"><span class="tm">NM 4.8</span> La distribució binomial, la seva mitjana i la seva variància.</p>
 
         <div class="def-box">
           <h3>Quan és binomial</h3>
@@ -186,7 +209,9 @@
         <div class="prop-box">
           <h3>Fórmules</h3>
           <div class="math-block">$$P(X=r)=\binom{n}{r}p^{\,r}(1-p)^{\,n-r},\qquad r=0,1,\dots,n$$</div>
+          <p class="fb fb-no">No és al quadernet de fórmules: cal saber-la (es calcula amb Bpd).</p>
           <div class="math-block">$$E(X)=np\qquad \operatorname{Var}(X)=np(1-p)$$</div>
+          <p class="fb fb-si">Al quadernet de fórmules de l'IB</p>
         </div>
 
         <div class="tip-box">
@@ -199,13 +224,6 @@
           <p>Per a «almenys 3» de $10$ no cal restar: Bcd amb Lower $3$ i Upper $10$.</p>
         </div>
 
-        <div class="example-box">
-          <h3>Exemple</h3>
-          <p>El $30\,\%$ dels clients d'una botiga paguen en efectiu. S'escullen $10$ clients a l'atzar: $X\sim B(10;\ 0{,}3)$.</p>
-          <div class="math-block">$$P(X=3)=0{,}267\qquad P(X\le3)=0{,}650\qquad P(X\ge3)=1-P(X\le2)=0{,}617$$</div>
-          <div class="math-block">$$E(X)=10\cdot0{,}3=3\qquad \operatorname{Var}(X)=10\cdot0{,}3\cdot0{,}7=2{,}1$$</div>
-        </div>
-
         <div class="warn-box">
           <h3>Compte</h3>
           <p>Tradueix bé la frase abans de posar els límits: «almenys 3» és $X\ge3$ (Lower $3$), «més de 3» és $X\ge4$ (Lower $4$) i «menys de 3» és $X\le2$ (Upper $2$). Si ho fas restant: $P(X\ge3)=1-P(X\le2)$, no $1-P(X\le3)$.</p>
@@ -213,6 +231,114 @@
 
         <p>Canvia $n$ i $p$ i tria un interval. Fixa't que amb $p=0{,}5$ la distribució és simètrica i que, quan $n$ creix, pren forma de campana.</p>
         <div class="mini-app" data-app="binomial"></div>
+
+        <h3 class="caso">Cas 1 · Reconèixer una binomial</h3>
+        <p class="caso-met">Comprova les quatre condicions i escriu què és un èxit, quant val $n$ i quant val $p$.</p>
+
+        <div class="example-box">
+          <h3>Exemple 1 <span class="tipo">Directe</span></h3>
+          <p>Quines són binomials? a) El nombre de sisos en $12$ llançaments d'un dau. b) El nombre de llançaments fins que surt el primer sis. c) El nombre d'asos en treure $5$ cartes d'una baralla sense retornar-les. d) El nombre d'alumnes amb ulleres en un grup de $25$ triat a l'atzar, si el $30\,\%$ dels alumnes porta ulleres.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p>a) Sí: $B(12,\ \tfrac16)$. b) No: el nombre de proves no és fix. c) No: sense retorn la probabilitat d'as canvia d'una carta a l'altra. d) Sí, a la pràctica: $B(25;\ 0{,}3)$, si el centre és gran i triar-ne un gairebé no canvia la proporció de la resta.</p>
+              <div class="final">a i d sí · b i c no</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Cas 2 · Probabilitats: igual, com a màxim, almenys, entre</h3>
+        <p class="caso-met">Tradueix la frase a una desigualtat amb $\le$ i posa Lower i Upper a Bcd. «Més de $8$» és $X\ge9$; «menys de $9$» és $X\le8$.</p>
+
+        <div class="example-box">
+          <h3>Exemple 2 <span class="tipo">Directe</span></h3>
+          <p>$X\sim B(15;\ 0{,}4)$. Troba $P(X=6)$, $P(X\le4)$, $P(X&gt;8)$ i $P(5\le X&lt;9)$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$P(X=6)=0{,}207\qquad P(X\le4)=0{,}217$$</div>
+              <div class="math-block">$$P(X&gt;8)=P(9\le X\le15)=0{,}0950\qquad P(5\le X&lt;9)=P(5\le X\le8)=0{,}688$$</div>
+              <p class="cg-l">CG50: Bpd amb x $6$; Bcd amb Lower $0$ i Upper $4$; Lower $9$ i Upper $15$; Lower $5$ i Upper $8$. Numtrial $15$ i p $0{,}4$ a totes.</p>
+              <div class="final">$0{,}207\qquad 0{,}217\qquad 0{,}0950\qquad 0{,}688$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Exemple 3 · Pagar en efectiu <span class="tipo">En context</span></h3>
+          <p>El $30\,\%$ dels clients d'una botiga paguen en efectiu. Es trien $10$ clients a l'atzar. Troba la probabilitat que paguin en efectiu exactament $3$, com a màxim $3$ i almenys $3$, i el nombre esperat de clients que paguen en efectiu.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p>$X\sim B(10;\ 0{,}3)$, amb èxit «paga en efectiu».</p>
+              <div class="math-block">$$P(X=3)=0{,}267\qquad P(X\le3)=0{,}650\qquad P(X\ge3)=1-P(X\le2)=0{,}617$$</div>
+              <div class="math-block">$$E(X)=10\cdot0{,}3=3\qquad \operatorname{Var}(X)=10\cdot0{,}3\cdot0{,}7=2{,}1$$</div>
+              <div class="final">$0{,}267\qquad 0{,}650\qquad 0{,}617\qquad E(X)=3$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Exemple 4 · Contestar a l'atzar <span class="tipo">En context</span></h3>
+          <p>Un test té $20$ preguntes de $4$ opcions i un alumne les contesta totes a l'atzar. a) Troba la mitjana i la desviació típica del nombre d'encerts. b) Per aprovar cal encertar-ne almenys $10$. Troba la probabilitat d'aprovar.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p>$X\sim B(20;\ 0{,}25)$.</p>
+              <div class="math-block">$$\text{a)}\ \ E(X)=20\cdot0{,}25=5\qquad \sigma=\sqrt{20\cdot0{,}25\cdot0{,}75}=1{,}94$$</div>
+              <div class="math-block">$$\text{b)}\ \ P(X\ge10)=P(10\le X\le20)=0{,}0139$$</div>
+              <p>Contestant a l'atzar s'aprova menys de $2$ de cada $100$ vegades.</p>
+              <div class="final">$E(X)=5\qquad \sigma=1{,}94\qquad 0{,}0139$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Cas 3 · Trobar $n$</h3>
+        <p class="caso-met">Per a «almenys un», fes servir el contrari: $P(X\ge1)=1-(1-p)^n$. Aïlla $n$ amb logaritmes o busca a la taula de la CG50 la primera $n$ que compleix la condició.</p>
+
+        <div class="example-box">
+          <h3>Exemple 5 · Almenys un sis <span class="tipo">En context</span></h3>
+          <p>Quantes vegades cal llançar un dau, com a mínim, perquè la probabilitat de treure almenys un sis sigui més gran que $0{,}95$?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$1-\left(\tfrac56\right)^n&gt;0{,}95\ \Rightarrow\ \left(\tfrac56\right)^n&lt;0{,}05\ \Rightarrow\ n&gt;\frac{\ln0{,}05}{\ln(5/6)}=16{,}4$$</div>
+              <p>En dividir entre $\ln(5/6)$, que és negatiu, la desigualtat canvia de sentit. Comprovació: amb $16$ llançaments surt $0{,}946$ i amb $17$, $0{,}955$.</p>
+              <p class="cg-l">CG50: <span class="cg">MENU</span> → <b>Taula</b>, $Y1=1-(5\div6)^{X}$, SET de $10$ a $20$.</p>
+              <div class="final">$n=17$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Cas 4 · Condicionades i binomial dins de binomial</h3>
+        <p class="caso-met">Una condicionada es calcula com sempre, $P(A\mid B)=\frac{P(A\cap B)}{P(B)}$, amb Bcd per a cada part. Quan l'«èxit» d'una nova binomial és un succés d'una altra, primer calcula'n la probabilitat $p$.</p>
+
+        <div class="example-box">
+          <h3>Exemple 6 · Tir amb arc <span class="tipo">En context</span></h3>
+          <p>Una arquera encerta la diana el $70\,\%$ de les vegades, de manera independent. Llança $8$ fletxes. Sabent que n'ha encertat almenys $5$, troba la probabilitat que les hagi encertat totes $8$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p>$X\sim B(8;\ 0{,}7)$. Si les encerta totes $8$, també n'ha encertat almenys $5$:</p>
+              <div class="math-block">$$P(X=8\mid X\ge5)=\frac{P(X=8)}{P(X\ge5)}=\frac{0{,}0576}{0{,}806}=0{,}0715$$</div>
+              <div class="final">$0{,}0715$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Exemple 7 · Capses d'ous <span class="tipo">En context</span></h3>
+          <p>El $5\,\%$ dels ous d'una granja arriba trencat, de manera independent. Una capsa de $12$ ous s'accepta si en té com a màxim un de trencat. a) Troba la probabilitat d'acceptar una capsa. b) Un supermercat rep $10$ capses: troba la probabilitat d'acceptar-les totes i la d'acceptar-ne almenys $8$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> Ous trencats en una capsa: $X\sim B(12;\ 0{,}05)$ i $p=P(X\le1)=0{,}882$.</p>
+              <p><b>b)</b> Ara l'èxit és «capsa acceptada»: $Y\sim B(10;\ 0{,}882)$, amb el valor de $p$ sense arrodonir.</p>
+              <div class="math-block">$$P(Y=10)=0{,}882^{10}=0{,}284\qquad P(Y\ge8)=0{,}895$$</div>
+              <div class="final">$0{,}882\qquad 0{,}284\qquad 0{,}895$</div>
+            </div>
+          </details></div>
+        </div>
 
         <div class="recursos">
           <h3>Per ampliar</h3>
@@ -259,6 +385,6 @@ function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-the
 // Si s'hi ha arribat des d'una unitat concreta, les migues hi tornen.
 (function(){var f=new URLSearchParams(location.search).get('from');if(!f)return;var a=document.getElementById('bc-apunts');if(a)a.href=a.href.split('#')[0]+'#'+encodeURIComponent(f);})();
 </script>
-<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612131930"></script>
+<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612132200"></script>
 </body>
 </html>

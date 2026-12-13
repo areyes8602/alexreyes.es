@@ -37,6 +37,28 @@
 .dist-caps .fl { grid-row: 1 / span 2; grid-column: 2; align-self: center; color: var(--text-faint); }
 .dist-pos { font-size: 0.85rem; color: var(--text-faint); margin: 0.3rem 0 0; }
 .dist-pos a { color: inherit; }
+/* Temari oficial, quadernet de fórmules i casos */
+.temario { font-size: 0.88rem; color: var(--text-soft); margin: -0.4rem 0 1.2rem; }
+.temario .tm { display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--ap-teoria); border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35rem; margin-right: 0.3rem; }
+.fb { font-size: 0.8rem; margin: -0.2rem 0 0.7rem; color: var(--text-soft); }
+.fb::before { display: inline-block; width: 1.1em; font-weight: 700; }
+.fb-si::before { content: "✓"; color: #15803d; }
+.fb-no::before { content: "!"; color: #b45309; }
+span.fb { display: inline; margin: 0 0 0 0.3rem; }
+td.fb-si, td.fb-no { font-weight: 600; white-space: nowrap; }
+td.fb-si { color: #15803d; } td.fb-no { color: #b45309; }
+h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+.caso-met { color: var(--text-soft); margin: 0.3rem 0 0.8rem; }
+.example-box h3 .tipo { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); margin-left: 0.4rem; }
+.formules-clau td:first-child { white-space: nowrap; }
+.ficha-prob .statement { margin-top: 0.6rem; }
+/* Mini-app d'intervals */
+.ch-mu { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-int { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-int.fora { stroke: #dc2626; }
+.ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
+.ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
+.ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
@@ -161,21 +183,23 @@
     <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
       <div class="apunt-meta-row">
         <span class="section-label">IB Math AI HL · U13 · Distribuciones de probabilidad</span>
-        <span class="tag tag-orange">Apuntes de la unidad</span>
+        <span class="tag tag-orange">Teoría de la unidad</span>
       </div>
       <h1 style="margin:0">8. Transformaciones</h1>
-      <p class="dist-pos">Apartado 8 de 13 · <a href="/aula/ib-ai-hl/apuntes/u13-distribuciones/">índice de los apuntes</a></p>
+      <p class="dist-pos">Apartado 8 de 14 · <a href="/aula/ib-ai-hl/apuntes/u13-distribuciones/">índice de los apuntes</a></p>
     </div>
     <!-- pdf-toolbar: off -->
 
     <article class="question-block" style="border:none;padding:0;background:none">
 
       <section class="apunt-section">
+        <p class="temario"><span class="tm">TANS 4.14</span> Transformación lineal de una variable aleatoria.</p>
 
         <div class="prop-box">
           <h3>Propiedad</h3>
           <p>Si $Y=aX+b$ (cambiar de unidades, sumar una cantidad fija, aplicar un precio por unidad…):</p>
           <div class="math-block">$$E(aX+b)=a\,E(X)+b\qquad \operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)\qquad \sigma_{aX+b}=|a|\,\sigma_X$$</div>
+          <p class="fb fb-si">En el cuadernillo de fórmulas del IB ($E$ y $\operatorname{Var}$).</p>
           <p>Sumar $b$ <strong>desplaza</strong> la distribución pero no cambia la dispersión. Multiplicar por $a$ la <strong>estira</strong>. Si $X$ es normal, $aX+b$ también es normal.</p>
         </div>
 
@@ -184,14 +208,68 @@
           <p>La $b$ no aparece en la varianza, y la $a$ sale <strong>al cuadrado</strong>. Por eso $\operatorname{Var}(-X)=\operatorname{Var}(X)$.</p>
         </div>
 
-        <div class="example-box">
-          <h3>Ejemplo</h3>
-          <p>Un taxi cobra $2{,}50$ € de bajada de bandera y $1{,}20$ € por km. Los km de un trayecto son $X$ con $E(X)=8$ y $\operatorname{Var}(X)=9$. El precio es $P=1{,}2X+2{,}5$:</p>
-          <div class="math-block">$$E(P)=1{,}2\cdot8+2{,}5=12{,}10\text{ €}\qquad \operatorname{Var}(P)=1{,}2^2\cdot9=12{,}96\qquad \sigma_P=3{,}60\text{ €}$$</div>
-        </div>
-
         <p>$X\sim N(10,\ 2^2)$ en gris. Mueve $a$ y $b$ y observa $Y=aX+b$.</p>
         <div class="mini-app" data-app="transformacio"></div>
+
+        <h3 class="caso">Caso 1 · Aplicar las propiedades</h3>
+        <p class="caso-met">Escribe la nueva variable como $aX+b$ y aplica las dos fórmulas. El signo de $a$ no importa en la varianza.</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 1 <span class="tipo">Directo</span></h3>
+          <p>$E(X)=4$ y $\operatorname{Var}(X)=2{,}25$. Halla $E(3X-5)$, $\operatorname{Var}(3X-5)$ y $\operatorname{Var}(5-2X)$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$E(3X-5)=3\cdot4-5=7\qquad \operatorname{Var}(3X-5)=9\cdot2{,}25=20{,}25\qquad \operatorname{Var}(5-2X)=(-2)^2\cdot2{,}25=9$$</div>
+              <div class="final">$7\qquad 20{,}25\qquad 9$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Caso 2 · Cambios de unidades y precios</h3>
+        <p class="caso-met">Un precio fijo más un precio por unidad, o un cambio de unidades, es siempre $aX+b$: identifica $a$ y $b$ en el enunciado.</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 2 · El taxi <span class="tipo">En contexto</span></h3>
+          <p>Un taxi cobra $2{,}50$ € de bajada de bandera y $1{,}20$ € por km. Los km de un trayecto son $X$, con $E(X)=8$ y $\operatorname{Var}(X)=9$. Halla la media y la desviación típica del precio.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <p>El precio es $P=1{,}2X+2{,}5$:</p>
+              <div class="math-block">$$E(P)=1{,}2\cdot8+2{,}5=12{,}10\text{ €}\qquad \operatorname{Var}(P)=1{,}2^2\cdot9=12{,}96\qquad \sigma_P=3{,}60\text{ €}$$</div>
+              <div class="final">$E(P)=12{,}10\text{ €}\qquad \sigma_P=3{,}60\text{ €}$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Ejemplo 3 · De Celsius a Fahrenheit <span class="tipo">En contexto</span></h3>
+          <p>La temperatura máxima de agosto en una ciudad tiene media $28$ °C y desviación típica $3$ °C. Halla la media y la desviación típica en grados Fahrenheit, sabiendo que $F=1{,}8\,C+32$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$E(F)=1{,}8\cdot28+32=82{,}4\qquad \sigma_F=1{,}8\cdot3=5{,}4$$</div>
+              <p>Sumar $32$ mueve la media pero no cambia la desviación típica.</p>
+              <div class="final">$82{,}4\text{ °F}\qquad 5{,}4\text{ °F}$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Caso 3 · Transformar una normal</h3>
+        <p class="caso-met">Si $X$ es normal, $aX+b$ también: calcula su media y su varianza y usa Ncd con la nueva distribución.</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 4 · El coste de una pieza <span class="tipo">En contexto</span></h3>
+          <p>El tiempo de fabricación de una pieza es $X\sim N(12;\ 1{,}5^2)$ minutos y su coste es $C=0{,}8X+3$ euros. Halla la distribución de $C$ y $P(C&gt;14)$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$E(C)=0{,}8\cdot12+3=12{,}6\qquad \sigma_C=0{,}8\cdot1{,}5=1{,}2\qquad C\sim N(12{,}6;\ 1{,}2^2)$$</div>
+              <div class="math-block">$$P(C&gt;14)=0{,}122$$</div>
+              <div class="final">$C\sim N(12{,}6;\ 1{,}2^2)\qquad 0{,}122$</div>
+            </div>
+          </details></div>
+        </div>
       </section>
 
       <nav class="exam-nav" id="apunt-nav" aria-label="Navegación de los apuntes" style="margin-top:2.5rem">
@@ -229,6 +307,6 @@ function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-the
 // Si s'hi ha arribat des d'una unitat concreta, les migues hi tornen.
 (function(){var f=new URLSearchParams(location.search).get('from');if(!f)return;var a=document.getElementById('bc-apunts');if(a)a.href=a.href.split('#')[0]+'#'+encodeURIComponent(f);})();
 </script>
-<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612131930"></script>
+<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612132200"></script>
 </body>
 </html>

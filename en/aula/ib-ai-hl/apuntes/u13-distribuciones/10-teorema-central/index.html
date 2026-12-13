@@ -37,6 +37,28 @@
 .dist-caps .fl { grid-row: 1 / span 2; grid-column: 2; align-self: center; color: var(--text-faint); }
 .dist-pos { font-size: 0.85rem; color: var(--text-faint); margin: 0.3rem 0 0; }
 .dist-pos a { color: inherit; }
+/* Temari oficial, quadernet de fórmules i casos */
+.temario { font-size: 0.88rem; color: var(--text-soft); margin: -0.4rem 0 1.2rem; }
+.temario .tm { display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--ap-teoria); border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35rem; margin-right: 0.3rem; }
+.fb { font-size: 0.8rem; margin: -0.2rem 0 0.7rem; color: var(--text-soft); }
+.fb::before { display: inline-block; width: 1.1em; font-weight: 700; }
+.fb-si::before { content: "✓"; color: #15803d; }
+.fb-no::before { content: "!"; color: #b45309; }
+span.fb { display: inline; margin: 0 0 0 0.3rem; }
+td.fb-si, td.fb-no { font-weight: 600; white-space: nowrap; }
+td.fb-si { color: #15803d; } td.fb-no { color: #b45309; }
+h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+.caso-met { color: var(--text-soft); margin: 0.3rem 0 0.8rem; }
+.example-box h3 .tipo { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); margin-left: 0.4rem; }
+.formules-clau td:first-child { white-space: nowrap; }
+.ficha-prob .statement { margin-top: 0.6rem; }
+/* Mini-app d'intervals */
+.ch-mu { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-int { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-int.fora { stroke: #dc2626; }
+.ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
+.ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
+.ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
@@ -161,16 +183,17 @@
     <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
       <div class="apunt-meta-row">
         <span class="section-label">IB Math AI HL · U13 · Probability distributions</span>
-        <span class="tag tag-orange">Unit notes</span>
+        <span class="tag tag-orange">Unit theory</span>
       </div>
       <h1 style="margin:0">10. Central limit theorem</h1>
-      <p class="dist-pos">Section 10 of 13 · <a href="/en/aula/ib-ai-hl/apuntes/u13-distribuciones/">contents</a></p>
+      <p class="dist-pos">Section 10 of 14 · <a href="/en/aula/ib-ai-hl/apuntes/u13-distribuciones/">contents</a></p>
     </div>
     <!-- pdf-toolbar: off -->
 
     <article class="question-block" style="border:none;padding:0;background:none">
 
       <section class="apunt-section">
+        <p class="temario"><span class="tm">AHL 4.14</span> <span class="tm">AHL 4.15</span> The sample mean, unbiased estimates (4.14) and the central limit theorem (4.15).</p>
 
         <div class="def-box">
           <h3>The sample mean</h3>
@@ -178,6 +201,7 @@
           <div class="math-block">$$\bar X=\frac{X_1+X_2+\dots+X_n}{n}$$</div>
           <p>It is a combination of variables, so by the <a href="/en/aula/ib-ai-hl/apuntes/u13-distribuciones/09-combinaciones/">previous section</a>:</p>
           <div class="math-block">$$E(\bar X)=\mu\qquad \operatorname{Var}(\bar X)=\frac{\sigma^2}{n}\qquad \sigma_{\bar X}=\frac{\sigma}{\sqrt n}$$</div>
+          <p class="fb fb-no">Not in the formula booklet: learn it</p>
           <p>The mean of a sample varies <strong>less</strong> than a single value, and less the larger the sample.</p>
         </div>
 
@@ -189,12 +213,6 @@
           <p>The same holds for the sum: $X_1+\dots+X_n\approx N(n\mu,\ n\sigma^2)$.</p>
         </div>
 
-        <div class="example-box">
-          <h3>Example</h3>
-          <p>A bus delay has mean $4$ min and standard deviation $3$ min, and is not normal (there are many short delays and few long ones). Over $40$ days, by the central limit theorem:</p>
-          <div class="math-block">$$\bar X\approx N\!\left(4,\ \frac{3^2}{40}\right)=N(4,\ 0.474^2)\qquad P(\bar X&gt;4.5)=0.146$$</div>
-        </div>
-
         <p>Choose a population (none of them is normal) and the size $n$ of each sample, and see how the means of $2000$ samples are distributed. The curve is $N(\mu,\ \sigma^2/n)$. Start with $n=1$ and go up.</p>
         <div class="mini-app" data-app="tlc"></div>
 
@@ -202,7 +220,84 @@
           <h3>Unbiased estimates</h3>
           <p>To estimate $\mu$ and $\sigma^2$ from a sample, use $\bar x$ and the variance with $n-1$:</p>
           <div class="math-block">$$s_{n-1}^2=\frac{n}{n-1}\,s_n^2=\frac{\sum (x_i-\bar x)^2}{n-1}$$</div>
+          <p class="fb fb-si">In the IB formula booklet (the first equality).</p>
           <p>On the CG50 (<span class="cg">F2</span> CALC → <span class="cg">F1</span> 1-VAR with the data in List 1), $s_x$ is the one that divides by $n-1$: $s_{n-1}^2=s_x^2$. $\sigma_x$ divides by $n$.</p>
+        </div>
+
+        <h3 class="caso">Case 1 · The mean of a sample from a normal</h3>
+        <p class="caso-met">If $X$ is normal, $\bar X\sim N(\mu,\ \sigma^2/n)$ for any $n$. Check whether the question is about <strong>one</strong> value or the <strong>mean</strong> of several.</p>
+
+        <div class="example-box">
+          <h3>Example 1 <span class="tipo">Direct</span></h3>
+          <p>$X\sim N(80,\ 12^2)$. Find $P(X&gt;85)$ and, for a sample of $9$ values, $P(\bar X&gt;85)$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$P(X&gt;85)=0.338\qquad \bar X\sim N\!\left(80,\ \frac{12^2}{9}\right)=N(80,\ 4^2)\qquad P(\bar X&gt;85)=0.106$$</div>
+              <p>The mean of $9$ values strays less from $80$ than a single value does.</p>
+              <div class="final">$0.338\qquad 0.106$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Case 2 · The central limit theorem</h3>
+        <p class="caso-met">If the variable is not normal but $n\ge30$, the mean (or the sum) is approximately normal. Say that you are using the central limit theorem and why it applies.</p>
+
+        <div class="example-box">
+          <h3>Example 2 · The late bus <span class="tipo">In context</span></h3>
+          <p>A bus's delay has mean $4$ min and standard deviation $3$ min, and is not normal (many small delays and a few large ones). Find the probability that the mean delay over $40$ days exceeds $4.5$ minutes.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p>Since $n=40\ge30$, by the central limit theorem:</p>
+              <div class="math-block">$$\bar X\approx N\!\left(4,\ \frac{3^2}{40}\right)=N(4,\ 0.474^2)\qquad P(\bar X&gt;4.5)=0.146$$</div>
+              <div class="final">$0.146$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Example 3 · Luggage on a plane <span class="tipo">In context</span></h3>
+          <p>Suitcases on a flight weigh $18$ kg on average with standard deviation $6$ kg. The hold takes $1900$ kg. Find the probability that $100$ suitcases overload it.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p>We do not know the distribution of one suitcase, but with $n=100$ the sum is approximately normal:</p>
+              <div class="math-block">$$S\approx N(100\cdot18,\ 100\cdot6^2)=N(1800,\ 60^2)\qquad P(S&gt;1900)=0.0478$$</div>
+              <div class="final">$0.0478$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Case 3 · Finding the sample size</h3>
+        <p class="caso-met">Write the condition using $\sigma/\sqrt n$, solve for $n$ and always round <strong>up</strong>.</p>
+
+        <div class="example-box">
+          <h3>Example 4 <span class="tipo">Direct</span></h3>
+          <p>$X$ has mean $50$ and standard deviation $8$. Find the least $n$ such that $P(48&lt;\bar X&lt;52)\ge0.95$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p>The central $95\,\%$ interval runs from $-1.96$ to $1.96$ standard deviations of $\bar X$:</p>
+              <div class="math-block">$$1.96\cdot\frac{8}{\sqrt n}\le2\ \Rightarrow\ \sqrt n\ge7.84\ \Rightarrow\ n\ge61.5$$</div>
+              <div class="final">$n=62$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Case 4 · Unbiased estimates</h3>
+        <p class="caso-met">From the data, or from $\sum x$ and $\sum x^2$: $\bar x$ estimates $\mu$ and $s_{n-1}^2$ estimates $\sigma^2$. On the CG50, the one you want is $s_x$.</p>
+
+        <div class="example-box">
+          <h3>Example 5 <span class="tipo">Direct</span></h3>
+          <p>For a sample of $12$ values, $\sum x=150$ and $\sum x^2=1980$. Find unbiased estimates of $\mu$ and $\sigma^2$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$\bar x=\frac{150}{12}=12.5\qquad s_n^2=\frac{1980}{12}-12.5^2=8.75\qquad s_{n-1}^2=\frac{12}{11}\cdot8.75=9.55$$</div>
+              <div class="final">$\bar x=12.5\qquad s_{n-1}^2=9.55$</div>
+            </div>
+          </details></div>
         </div>
 
         <div class="recursos">
@@ -218,7 +313,7 @@
       <nav class="exam-nav" id="apunt-nav" aria-label="Notes navigation" style="margin-top:2.5rem">
         <a class="prev" href="/en/aula/ib-ai-hl/apuntes/u13-distribuciones/09-combinaciones/" title="9. Combining variables">&larr; 9. Combining variables</a>
         <a class="index" href="/en/aula/ib-ai-hl/apuntes/u13-distribuciones/">Contents</a>
-        <a class="next" href="/en/aula/ib-ai-hl/apuntes/u13-distribuciones/resumen/" title="Summary">Summary &rarr;</a>
+        <a class="next" href="/en/aula/ib-ai-hl/apuntes/u13-distribuciones/11-intervalos-confianza/" title="11. Confidence intervals">11. Confidence intervals &rarr;</a>
       </nav>
 
     </article>
@@ -250,6 +345,6 @@ function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-the
 // Si s'hi ha arribat des d'una unitat concreta, les migues hi tornen.
 (function(){var f=new URLSearchParams(location.search).get('from');if(!f)return;var a=document.getElementById('bc-apunts');if(a)a.href=a.href.split('#')[0]+'#'+encodeURIComponent(f);})();
 </script>
-<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612131930"></script>
+<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612132200"></script>
 </body>
 </html>

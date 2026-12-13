@@ -37,6 +37,28 @@
 .dist-caps .fl { grid-row: 1 / span 2; grid-column: 2; align-self: center; color: var(--text-faint); }
 .dist-pos { font-size: 0.85rem; color: var(--text-faint); margin: 0.3rem 0 0; }
 .dist-pos a { color: inherit; }
+/* Temari oficial, quadernet de fórmules i casos */
+.temario { font-size: 0.88rem; color: var(--text-soft); margin: -0.4rem 0 1.2rem; }
+.temario .tm { display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--ap-teoria); border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35rem; margin-right: 0.3rem; }
+.fb { font-size: 0.8rem; margin: -0.2rem 0 0.7rem; color: var(--text-soft); }
+.fb::before { display: inline-block; width: 1.1em; font-weight: 700; }
+.fb-si::before { content: "✓"; color: #15803d; }
+.fb-no::before { content: "!"; color: #b45309; }
+span.fb { display: inline; margin: 0 0 0 0.3rem; }
+td.fb-si, td.fb-no { font-weight: 600; white-space: nowrap; }
+td.fb-si { color: #15803d; } td.fb-no { color: #b45309; }
+h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+.caso-met { color: var(--text-soft); margin: 0.3rem 0 0.8rem; }
+.example-box h3 .tipo { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); margin-left: 0.4rem; }
+.formules-clau td:first-child { white-space: nowrap; }
+.ficha-prob .statement { margin-top: 0.6rem; }
+/* Mini-app d'intervals */
+.ch-mu { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-int { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-int.fora { stroke: #dc2626; }
+.ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
+.ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
+.ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
@@ -161,16 +183,17 @@
     <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
       <div class="apunt-meta-row">
         <span class="section-label">IB Math AI HL · U13 · Distribucions de probabilitat</span>
-        <span class="tag tag-orange">Apunts de la unitat</span>
+        <span class="tag tag-orange">Teoria de la unitat</span>
       </div>
       <h1 style="margin:0">9. Combinació de variables</h1>
-      <p class="dist-pos">Apartat 9 de 13 · <a href="/ca/aula/ib-ai-hl/apuntes/u13-distribuciones/">índex dels apunts</a></p>
+      <p class="dist-pos">Apartat 9 de 14 · <a href="/ca/aula/ib-ai-hl/apuntes/u13-distribuciones/">índex dels apunts</a></p>
     </div>
     <!-- pdf-toolbar: off -->
 
     <article class="question-block" style="border:none;padding:0;background:none">
 
       <section class="apunt-section">
+        <p class="temario"><span class="tm">TANS 4.14</span> <span class="tm">TANS 4.15</span> <span class="tm">TANS 4.17</span> Combinacions lineals de variables independents (4.14), de normals (4.15) i sumes de Poisson (4.17).</p>
 
         <div class="prop-box">
           <h3>Propietat</h3>
@@ -178,6 +201,7 @@
           <div class="math-block">$$E(aX\pm bY)=a\,E(X)\pm b\,E(Y)$$</div>
           <p>Si, a més, $X$ i $Y$ són <strong>independents</strong>:</p>
           <div class="math-block">$$\operatorname{Var}(aX\pm bY)=a^2\operatorname{Var}(X)+b^2\operatorname{Var}(Y)$$</div>
+          <p class="fb fb-si">Al quadernet de fórmules de l'IB (per a $n$ variables).</p>
           <p>I val igual per a tres variables o més.</p>
         </div>
 
@@ -201,22 +225,97 @@
           </ul>
         </div>
 
-        <div class="example-box">
-          <h3>Exemple: l'ascensor</h3>
-          <p>Un ascensor admet $400$ kg. Els homes pesen $H\sim N(82,\ 9^2)$ i les dones $M\sim N(64,\ 7^2)$. Hi pugen dos homes i tres dones, independents: $A=H+H+M+M+M$.</p>
-          <div class="math-block">$$E(A)=82+82+64+64+64=356\text{ kg}$$</div>
-          <div class="math-block">$$\operatorname{Var}(A)=9^2+9^2+7^2+7^2+7^2=309=17{,}58^2$$</div>
-          <div class="math-block">$$A\sim N(356,\ 17{,}58^2)\qquad P(A&gt;400)=0{,}00616$$</div>
-        </div>
-
-        <div class="example-box">
-          <h3>Exemple: comparar dues variables</h3>
-          <p>Qui guanya? Si $X\sim N(15{,}3;\ 2{,}2^2)$ i $Y\sim N(14{,}6;\ 1{,}7^2)$ són els temps de dos corredors independents, que guanyi el segon és $P(Y&lt;X)=P(X-Y&gt;0)$:</p>
-          <div class="math-block">$$D=X-Y\sim N(0{,}7;\ 2{,}2^2+1{,}7^2)=N(0{,}7;\ 2{,}78^2)\qquad P(D&gt;0)=0{,}599$$</div>
-        </div>
-
         <p>Simulem $4000$ vegades $kX$ (gris) i $X_1+\dots+X_k$ (color), amb $X\sim N(10,\ 2^2)$. Totes dues estan centrades al mateix lloc, però mira'n l'amplada.</p>
         <div class="mini-app" data-app="suma"></div>
+
+        <h3 class="caso">Cas 1 · Sumes i restes de dues normals</h3>
+        <p class="caso-met">Calcula la mitjana i la variància de la combinació i escriu-ne la normal. Per comparar dues variables, $P(X&gt;Y)=P(X-Y&gt;0)$.</p>
+
+        <div class="example-box">
+          <h3>Exemple 1 <span class="tipo">Directe</span></h3>
+          <p>$X\sim N(20,\ 3^2)$ i $Y\sim N(15,\ 4^2)$ són independents. Troba la distribució de $X+Y$, $X-Y$ i $2X-3Y$, i $P(X&gt;Y)$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$X+Y\sim N(35,\ 9+16)=N(35,\ 5^2)\qquad X-Y\sim N(5,\ 5^2)$$</div>
+              <div class="math-block">$$2X-3Y\sim N(40-45,\ 4\cdot9+9\cdot16)=N(-5,\ 180)$$</div>
+              <div class="math-block">$$P(X&gt;Y)=P(X-Y&gt;0)=0{,}841$$</div>
+              <div class="final">$N(35,5^2)\quad N(5,5^2)\quad N(-5,180)\quad 0{,}841$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Exemple 2 · Dos corredors <span class="tipo">En context</span></h3>
+          <p>Els temps (en s) de dos corredors independents són $X\sim N(15{,}3;\ 2{,}2^2)$ i $Y\sim N(14{,}6;\ 1{,}7^2)$. Troba la probabilitat que guanyi el segon.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p>Guanya el segon si tarda menys: $P(Y&lt;X)=P(X-Y&gt;0)$.</p>
+              <div class="math-block">$$D=X-Y\sim N(0{,}7;\ 2{,}2^2+1{,}7^2)=N(0{,}7;\ 2{,}78^2)\qquad P(D&gt;0)=0{,}599$$</div>
+              <div class="final">$0{,}599$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Cas 2 · Sumar diversos individus</h3>
+        <p class="caso-met">Escriu la suma terme a terme, un terme per individu. $n$ individus són $X_1+\dots+X_n$, amb variància $n\operatorname{Var}(X)$, no $nX$, que tindria $n^2\operatorname{Var}(X)$.</p>
+
+        <div class="example-box">
+          <h3>Exemple 3 · L'ascensor <span class="tipo">En context</span></h3>
+          <p>Un ascensor admet $400$ kg. Els homes pesen $H\sim N(82,\ 9^2)$ i les dones $M\sim N(64,\ 7^2)$. Hi pugen dos homes i tres dones, triats a l'atzar. Troba la probabilitat que se superi el límit.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$A=H_1+H_2+M_1+M_2+M_3\qquad E(A)=2\cdot82+3\cdot64=356\text{ kg}$$</div>
+              <div class="math-block">$$\operatorname{Var}(A)=2\cdot9^2+3\cdot7^2=309=17{,}58^2\qquad P(A&gt;400)=0{,}00616$$</div>
+              <div class="final">$0{,}00616$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Exemple 4 · Una filera de maons <span class="tipo">En context</span></h3>
+          <p>Cada maó fa $L\sim N(2{,}5;\ 0{,}1^2)$ dm. Se'n posen $20$ en filera. a) Troba la probabilitat que la filera faci més de $51$ dm. b) Què sortiria si es fes servir $20L$ i per què està malament?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$\text{a)}\ \ S=L_1+\dots+L_{20}\sim N(50;\ 20\cdot0{,}1^2)=N(50;\ 0{,}447^2)\qquad P(S&gt;51)=0{,}0127$$</div>
+              <p><b>b)</b> $20L\sim N(50;\ 2^2)$ donaria $P=0{,}309$. Però $20L$ és un maó multiplicat per $20$: suposa que tots $20$ es desvien igual. Amb maons diferents, uns se'n passen i d'altres no hi arriben, i la suma varia molt menys.</p>
+              <div class="final">$0{,}0127$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Exemple 5 · Fruita a la bàscula <span class="tipo">En context</span></h3>
+          <p>Les pomes pesen $A\sim N(140,\ 6^2)$ g i les taronges $N\sim N(200,\ 9^2)$ g. Troba la probabilitat que $3$ pomes pesin més que $2$ taronges.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$D=A_1+A_2+A_3-N_1-N_2\qquad E(D)=420-400=20$$</div>
+              <div class="math-block">$$\operatorname{Var}(D)=3\cdot6^2+2\cdot9^2=270=16{,}43^2\qquad P(D&gt;0)=0{,}888$$</div>
+              <p>Les variàncies se sumen encara que es restin les taronges.</p>
+              <div class="final">$0{,}888$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Cas 3 · Combinar Poisson</h3>
+        <p class="caso-met">Una suma de Poisson independents és Poisson. Una resta no: té mitjana $m_1-m_2$ però variància $m_1+m_2$, i una Poisson necessita mitjana igual a la variància.</p>
+
+        <div class="example-box">
+          <h3>Exemple 6 · Correus <span class="tipo">En context</span></h3>
+          <p>Reps de mitjana $6$ correus de feina i $4$ de personals al dia, de manera independent. a) Troba la probabilitat de rebre'n més de $12$ en total. b) Troba la mitjana i la variància de la diferència entre els de feina i els personals. És una Poisson?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$\text{a)}\ \ T\sim Po(10)\qquad P(T&gt;12)=1-P(T\le12)=0{,}208$$</div>
+              <p><b>b)</b> $E(D)=6-4=2$ i $\operatorname{Var}(D)=6+4=10$. No és Poisson: la mitjana i la variància no coincideixen (i a més pot ser negativa).</p>
+              <div class="final">$0{,}208\qquad E(D)=2\qquad \operatorname{Var}(D)=10$</div>
+            </div>
+          </details></div>
+        </div>
 
         <div class="recursos">
           <h3>Per ampliar</h3>
@@ -263,6 +362,6 @@ function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-the
 // Si s'hi ha arribat des d'una unitat concreta, les migues hi tornen.
 (function(){var f=new URLSearchParams(location.search).get('from');if(!f)return;var a=document.getElementById('bc-apunts');if(a)a.href=a.href.split('#')[0]+'#'+encodeURIComponent(f);})();
 </script>
-<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612131930"></script>
+<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612132200"></script>
 </body>
 </html>
