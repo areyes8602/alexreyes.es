@@ -37,6 +37,28 @@
 .dist-caps .fl { grid-row: 1 / span 2; grid-column: 2; align-self: center; color: var(--text-faint); }
 .dist-pos { font-size: 0.85rem; color: var(--text-faint); margin: 0.3rem 0 0; }
 .dist-pos a { color: inherit; }
+/* Temari oficial, quadernet de fórmules i casos */
+.temario { font-size: 0.88rem; color: var(--text-soft); margin: -0.4rem 0 1.2rem; }
+.temario .tm { display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--ap-teoria); border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35rem; margin-right: 0.3rem; }
+.fb { font-size: 0.8rem; margin: -0.2rem 0 0.7rem; color: var(--text-soft); }
+.fb::before { display: inline-block; width: 1.1em; font-weight: 700; }
+.fb-si::before { content: "✓"; color: #15803d; }
+.fb-no::before { content: "!"; color: #b45309; }
+span.fb { display: inline; margin: 0 0 0 0.3rem; }
+td.fb-si, td.fb-no { font-weight: 600; white-space: nowrap; }
+td.fb-si { color: #15803d; } td.fb-no { color: #b45309; }
+h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+.caso-met { color: var(--text-soft); margin: 0.3rem 0 0.8rem; }
+.example-box h3 .tipo { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); margin-left: 0.4rem; }
+.formules-clau td:first-child { white-space: nowrap; }
+.ficha-prob .statement { margin-top: 0.6rem; }
+/* Mini-app d'intervals */
+.ch-mu { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-int { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-int.fora { stroke: #dc2626; }
+.ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
+.ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
+.ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
@@ -161,16 +183,17 @@
     <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
       <div class="apunt-meta-row">
         <span class="section-label">IB Math AI HL · U13 · Probability distributions</span>
-        <span class="tag tag-orange">Unit notes</span>
+        <span class="tag tag-orange">Unit theory</span>
       </div>
       <h1 style="margin:0">6. Poisson</h1>
-      <p class="dist-pos">Section 6 of 13 · <a href="/en/aula/ib-ai-hl/apuntes/u13-distribuciones/">contents</a></p>
+      <p class="dist-pos">Section 6 of 14 · <a href="/en/aula/ib-ai-hl/apuntes/u13-distribuciones/">contents</a></p>
     </div>
     <!-- pdf-toolbar: off -->
 
     <article class="question-block" style="border:none;padding:0;background:none">
 
       <section class="apunt-section">
+        <p class="temario"><span class="tm">AHL 4.17</span> The Poisson distribution, its mean and variance, and sums of independent Poisson variables.</p>
 
         <div class="def-box">
           <h3>When it is Poisson</h3>
@@ -185,7 +208,9 @@
         <div class="prop-box">
           <h3>Formulae</h3>
           <div class="math-block">$$P(X=r)=\frac{e^{-m}\,m^{r}}{r!},\qquad r=0,1,2,\dots$$</div>
+          <p class="fb fb-no">Not in the formula booklet: learn it (use Ppd).</p>
           <div class="math-block">$$E(X)=\operatorname{Var}(X)=m$$</div>
+          <p class="fb fb-si">In the IB formula booklet</p>
         </div>
 
         <div class="tip-box">
@@ -203,15 +228,98 @@
           <p>A hint in the data: if the mean and the variance of a sample are close, the Poisson model is reasonable.</p>
         </div>
 
-        <div class="example-box">
-          <h3>Example</h3>
-          <p>A switchboard receives $2.5$ calls every $10$ minutes: $X\sim Po(2.5)$.</p>
-          <div class="math-block">$$P(X=0)=e^{-2.5}=0.0821\qquad P(X\ge4)=1-P(X\le3)=0.242$$</div>
-          <p>In $20$ minutes, $Y\sim Po(5)$ and $P(Y=4)=0.175$.</p>
-        </div>
-
         <div class="mini-app" data-app="poisson"></div>
         <p class="note">Leave “to” blank to work out $P(X\ge a)$.</p>
+
+        <h3 class="caso">Case 1 · Direct probabilities</h3>
+        <p class="caso-met">Identify $m$ and use Ppd for a single value and Pcd for a range. "At least $a$" is $1-P(X\le a-1)$.</p>
+
+        <div class="example-box">
+          <h3>Example 1 <span class="tipo">Direct</span></h3>
+          <p>$X\sim Po(3.2)$. Find $P(X=2)$, $P(X\le3)$ and $P(X\ge5)$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$P(X=2)=\frac{e^{-3.2}\,3.2^2}{2!}=0.209\qquad P(X\le3)=0.603$$</div>
+              <div class="math-block">$$P(X\ge5)=1-P(X\le4)=0.219$$</div>
+              <div class="final">$0.209\qquad 0.603\qquad 0.219$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Case 2 · Scaling the mean to the interval</h3>
+        <p class="caso-met">The mean is proportional to the size of the interval: if the interval is multiplied by $k$, so is the mean. Always write down the new distribution before calculating.</p>
+
+        <div class="example-box">
+          <h3>Example 2 · A switchboard <span class="tipo">In context</span></h3>
+          <p>A switchboard receives an average of $2.5$ calls every $10$ minutes. a) Find the probability of no calls in $10$ minutes. b) Find the probability of at least $4$. c) Find the probability of exactly $4$ calls in $20$ minutes.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$X\sim Po(2.5):\quad P(X=0)=e^{-2.5}=0.0821\qquad P(X\ge4)=1-P(X\le3)=0.242$$</div>
+              <p><b>c)</b> Twice the time means twice as many calls on average: $Y\sim Po(5)$ and $P(Y=4)=0.175$.</p>
+              <div class="final">$0.0821\qquad 0.242\qquad 0.175$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Example 3 · Typos <span class="tipo">In context</span></h3>
+          <p>A book has an average of $0.8$ typos per page. Find the probability that a $5$-page chapter contains $7$ or more typos.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p>In $5$ pages, $m=5\cdot0.8=4$: $X\sim Po(4)$.</p>
+              <div class="math-block">$$P(X\ge7)=1-P(X\le6)=0.111$$</div>
+              <p class="cg-l">CG50: Pcd with Lower $7$, Upper $1000$ and $\mu=4$.</p>
+              <div class="final">$0.111$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Case 3 · Finding the mean</h3>
+        <p class="caso-met">If you are given a probability, set up the equation. With $P(X=0)=e^{-m}$ you can solve it with logarithms; otherwise solve it on the CG50 (<b>Equation</b> → Solver, or a graph).</p>
+
+        <div class="example-box">
+          <h3>Example 4 <span class="tipo">Direct</span></h3>
+          <p>$X\sim Po(m)$ and $P(X=0)=0.2$. Find $m$ and $P(X\ge2)$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$e^{-m}=0.2\ \Rightarrow\ m=-\ln0.2=\ln5=1.61$$</div>
+              <div class="math-block">$$P(X\ge2)=1-P(X=0)-P(X=1)=1-e^{-m}(1+m)=1-0.2\cdot2.609=0.478$$</div>
+              <div class="final">$m=1.61\qquad P(X\ge2)=0.478$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Case 4 · Sums of Poisson variables, and Poisson with binomial</h3>
+        <p class="caso-met">If two independent sources are Poisson, the total is Poisson with the sum of the means. If a period is repeated several times and you count in how many of them something happens, that is a binomial.</p>
+
+        <div class="example-box">
+          <h3>Example 5 · Two sources <span class="tipo">In context</span></h3>
+          <p>A website receives on average $2.5$ orders per hour from phones and $1.5$ from computers, independently. Find the probability of exactly $5$ orders in total in one hour.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$T\sim Po(2.5+1.5)=Po(4)\qquad P(T=5)=0.156$$</div>
+              <div class="final">$0.156$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Example 6 · Quiet nights <span class="tipo">In context</span></h3>
+          <p>Emergencies arriving at a small hospital at night follow a Poisson distribution with mean $4$. A night is quiet if at most $2$ arrive. Find the probability that a week has at least $2$ quiet nights.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p>One night: $X\sim Po(4)$ and $p=P(X\le2)=0.238$. Over $7$ independent nights, the number of quiet ones is $Y\sim B(7,\ 0.238)$:</p>
+              <div class="math-block">$$P(Y\ge2)=1-P(Y\le1)=0.525$$</div>
+              <div class="final">$0.525$</div>
+            </div>
+          </details></div>
+        </div>
 
         <div class="recursos">
           <h3>Further reading</h3>
@@ -257,6 +365,6 @@ function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-the
 // Si s'hi ha arribat des d'una unitat concreta, les migues hi tornen.
 (function(){var f=new URLSearchParams(location.search).get('from');if(!f)return;var a=document.getElementById('bc-apunts');if(a)a.href=a.href.split('#')[0]+'#'+encodeURIComponent(f);})();
 </script>
-<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612131930"></script>
+<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612132200"></script>
 </body>
 </html>

@@ -46,8 +46,8 @@ LABELS = {
         "arx_globals_sub": "Globales, simulacros y finales",
         "arx_no_apunts": "Todavía no hay apuntes publicados de esta unidad.",
         "arx_n_apunts": "apuntes",
-        "arx_fixos": "Teoría",
-        "arx_classes": "Clases de este curso",
+        "arx_fixos": "Teoría de la unidad",
+        "arx_classes": "Apuntes de clase",
         "ib_blocks_h2": "Buscar por syllabus IB",
         "units_help_regular": "Cada unidad contiene los apuntes de clase, las fichas de ejercicios con sus soluciones, y los exámenes realizados.",
         "ib_blocks_help": "Índice del syllabus oficial: 5 bloques (T1-T5) con sus subtemas NM (común SL/HL) y TANS (solo HL). Útil para revisar de cara al examen — cada subtema lista las unidades didácticas y ejercicios que lo cubren.",
@@ -84,11 +84,15 @@ LABELS = {
         "meta_conceptos": "apartados",
         "meta_ejercicio": "ejercicio",
         "meta_ejercicios": "ejercicios",
-        "section_card_apunts": "Apuntes",
+        "section_card_apunts": "Apuntes de clase",
+        "section_card_teoria": "Teoría de la unidad",
+        "desc_teoria": "lo esencial, igual cada curso",
+        "desc_apunts": "las clases de este curso, a limpio",
+        "desc_manuscrits": "las mismas clases, tal como las escribo",
         "section_card_fitxes": "Lista de ejercicios",
         "section_card_solucions": "Soluciones",
         "section_card_formulari": "Formulario",
-        "section_card_manuscrits": "Apuntes manuscritos",
+        "section_card_manuscrits": "Manuscritos de clase",
         "section_card_examens": "Exámenes",
         "cerca_g": "Buscar",
         "cerca_apunts": "En los apuntes",
@@ -135,8 +139,8 @@ LABELS = {
         "arx_globals_sub": "Globals, simulacres i finals",
         "arx_no_apunts": "Encara no hi ha apunts publicats d'aquesta unitat.",
         "arx_n_apunts": "apunts",
-        "arx_fixos": "Teoria",
-        "arx_classes": "Classes d'aquest curs",
+        "arx_fixos": "Teoria de la unitat",
+        "arx_classes": "Apunts de classe",
         "ib_blocks_h2": "Cercar pel syllabus IB",
         "units_help_regular": "Cada unitat conté els apunts de classe, les fitxes d'exercicis amb les seves solucions, i els exàmens realitzats.",
         "ib_blocks_help": "Índex del syllabus oficial: 5 blocs (T1-T5) amb els seus subtemes NM (comú SL/HL) i TANS (només HL). Útil per repassar de cara a l'examen — cada subtema llista les unitats didàctiques i exercicis que el cobreixen.",
@@ -173,11 +177,15 @@ LABELS = {
         "meta_conceptos": "apartats",
         "meta_ejercicio": "exercici",
         "meta_ejercicios": "exercicis",
-        "section_card_apunts": "Apunts",
+        "section_card_apunts": "Apunts de classe",
+        "section_card_teoria": "Teoria de la unitat",
+        "desc_teoria": "l'essencial, igual cada curs",
+        "desc_apunts": "les classes d'aquest curs, en net",
+        "desc_manuscrits": "les mateixes classes, tal com les escric",
         "section_card_fitxes": "Llista d'exercicis",
         "section_card_solucions": "Solucions",
         "section_card_formulari": "Formulari",
-        "section_card_manuscrits": "Apunts manuscrits",
+        "section_card_manuscrits": "Manuscrits de classe",
         "section_card_examens": "Exàmens",
         "cerca_g": "Cercar",
         "cerca_apunts": "Als apunts",
@@ -224,8 +232,8 @@ LABELS = {
         "arx_globals_sub": "Comprehensive, mock and final exams",
         "arx_no_apunts": "No notes published for this unit yet.",
         "arx_n_apunts": "notes",
-        "arx_fixos": "Theory",
-        "arx_classes": "This year's classes",
+        "arx_fixos": "Unit theory",
+        "arx_classes": "Class notes",
         "ib_blocks_h2": "Search by IB syllabus",
         "units_help_regular": "Each unit contains the class notes, exercise sheets with solutions, and the exams from that unit.",
         "ib_blocks_help": "Official syllabus index: 5 topics (T1-T5) with their NM subtopics (shared SL/HL) and TANS (HL only). Useful for exam revision — each subtopic lists the teaching units and exercises that cover it.",
@@ -262,11 +270,15 @@ LABELS = {
         "meta_conceptos": "sections",
         "meta_ejercicio": "exercise",
         "meta_ejercicios": "exercises",
-        "section_card_apunts": "Notes",
+        "section_card_apunts": "Class notes",
+        "section_card_teoria": "Unit theory",
+        "desc_teoria": "the essentials, the same every year",
+        "desc_apunts": "this year's classes, written up",
+        "desc_manuscrits": "the same classes, as I wrote them",
         "section_card_fitxes": "Exercise list",
         "section_card_solucions": "Solutions",
         "section_card_formulari": "Formula sheet",
-        "section_card_manuscrits": "Handwritten notes",
+        "section_card_manuscrits": "Handwritten class notes",
         "section_card_examens": "Exams",
         "cerca_g": "Search",
         "cerca_apunts": "In the notes",
@@ -1687,7 +1699,7 @@ const torna = `<button class="arx-torna" type="button" onclick="surt()">${{LABEL
 // La promoció viva, amb el resum, el calendari i la informació (assets/js/materia.js),
 // amb les unitats HL, que són les de les classes.
 const MT = UNIDAD_ACTUAL && window.Materia ? {{ codi: 'ib-ai', cap: torna, calHref: '#calendari',
-  units: UNIDADES_HL.map(u => ({{ num: numDe(u), title: u.title, desc: u.intro, id: u.id, trimestre: u.trimestre, manuscrits: u.manuscritos, apunts: u.apuntes_fijos ? LP + u.apuntes_fijos : null }})),
+  units: UNIDADES_HL.map(u => ({{ num: numDe(u), title: u.title, desc: u.intro, id: u.id, trimestre: u.trimestre, manuscrits: u.manuscritos, teoria: u.apuntes_fijos ? LP + u.apuntes_fijos : null, apunts: u.apuntes_fijos ? `${{LP}}/aula/ib-ai-hl/apuntes/#${{u.id}}` : null }})),
   ara: numDe(UNIDADES_HL.find(u => u.id === UNIDAD_ACTUAL) || {{ orden: '' }}),
   unitHref: n => '#' + ((UNIDADES_HL.find(u => numDe(u) === n) || {{}}).id || '') }} : null;
 function pintaUnitat(u) {{
@@ -1703,11 +1715,14 @@ function pintaUnitat(u) {{
   // El material, igual i en el mateix ordre que a les altres matèries:
   // apunts, apunts manuscrits, llista d'exercicis i exàmens.
   const seccions = [
-    buildSectionCard(u.apuntes_fijos ? LP + u.apuntes_fijos : (ap.length ? `${{LP}}/aula/ib-ai-hl/apuntes/#${{u.id}}` : null), '📄', LABELS_JS.section_card_apunts, ''),
+    u.apuntes_fijos ? buildSectionCard(LP + u.apuntes_fijos, '📘', LABELS_JS.section_card_teoria, '') : '',
+    buildSectionCard(ap.some(a => !a.fix) ? `${{LP}}/aula/ib-ai-hl/apuntes/#${{u.id}}` : null, '📄', LABELS_JS.section_card_apunts, ''),
     buildSectionCard(u.manuscritos ? LP + u.manuscritos : null, '✍️', LABELS_JS.section_card_manuscrits, ''),
     buildSectionCard(fx[0] ? fx[0].url : null, '📝', LABELS_JS.section_card_fitxes, nFx ? `${{nFx}} ${{nFx === 1 ? LABELS_JS.meta_ejercicio : LABELS_JS.meta_ejercicios}}` : ''),
     nEx ? `<a href="#" class="chapter-section available" style="text-decoration:none" onclick="document.getElementById('arx-examens').scrollIntoView({{behavior:'smooth',block:'start'}});return false">${{(window.Materia && Materia.icEmoji('📋')) || ''}}<span>${{LABELS_JS.section_card_examens}}</span><span class="chapter-section-meta">${{nEx}}</span></a>` : buildSectionCard(null, '📋', LABELS_JS.section_card_examens, ''),
   ].join('');
+  // Si hi ha teoria, una línia diu què és cada mena d'apunts (l'Àlex, 13/12/2026).
+  const nota = u.apuntes_fijos ? `<p class="mt-mat-nota" style="font-size:.82rem;color:var(--text-faint);margin:.5rem 0 0"><b>${{escHtml(LABELS_JS.section_card_teoria)}}</b>: ${{escHtml(LABELS_JS.desc_teoria)}} · <b>${{escHtml(LABELS_JS.section_card_apunts)}}</b>: ${{escHtml(LABELS_JS.desc_apunts)}} · <b>${{escHtml(LABELS_JS.section_card_manuscrits)}}</b>: ${{escHtml(LABELS_JS.desc_manuscrits)}}</p>` : '';
   // Els apunts fixos de la unitat (els de l'Àlex, que no canvien d'un curs a
   // l'altre) van primer i sempre; a sota, les classes del curs. De moment només
   // són en castellà: l'enllaç va a l'arrel, i i18n-rutes.json el passa a /ca/ o
@@ -1727,7 +1742,7 @@ function pintaUnitat(u) {{
     ${{trim}}<p class="arx-desc">${{escHtml(u.intro)}}</p>
     ${{tagsBox}}
     <h3 class="arx-h3">${{LABELS_JS.arx_material_h}}</h3>
-    <div class="chapter-sections">${{seccions}}</div>
+    <div class="chapter-sections">${{seccions}}</div>${{nota}}
     <h3 class="arx-h3">${{LABELS_JS.arx_apunts_h}}${{ap.length ? ` <span class="arx-comp">${{ap.length}}</span>` : ''}}</h3>
     ${{apHtml}}
     <h3 class="arx-h3" id="arx-examens">${{LABELS_JS.exams_unit_title}}${{nEx ? ` <span class="arx-comp">${{nEx}}</span>` : ''}}</h3>
@@ -1928,7 +1943,7 @@ def escriu_unitats_docencia():
             {"num": str(u.get("orden", "")).zfill(2), "title": u["title"],
              "ruta": f'{viva["promo"]}/#{u["id"]}', "n_apunts": n_apunts(u),
              "desc": u.get("intro", {}), "trimestre": u.get("trimestre"),
-             "apunts": u.get("apuntes_fijos"),
+             "teoria": u.get("apuntes_fijos"), "apunts": ("/aula/ib-ai-hl/apuntes/#" + u["id"]) if u.get("apuntes_fijos") else None,
              "manuscrits": u.get("manuscritos"), "ara": u["id"] == ara}
             for u in sorted(IB_UNIDADES_HL, key=lambda x: x.get("orden", 999))
         ]

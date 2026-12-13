@@ -37,6 +37,28 @@
 .dist-caps .fl { grid-row: 1 / span 2; grid-column: 2; align-self: center; color: var(--text-faint); }
 .dist-pos { font-size: 0.85rem; color: var(--text-faint); margin: 0.3rem 0 0; }
 .dist-pos a { color: inherit; }
+/* Temari oficial, quadernet de fórmules i casos */
+.temario { font-size: 0.88rem; color: var(--text-soft); margin: -0.4rem 0 1.2rem; }
+.temario .tm { display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--ap-teoria); border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35rem; margin-right: 0.3rem; }
+.fb { font-size: 0.8rem; margin: -0.2rem 0 0.7rem; color: var(--text-soft); }
+.fb::before { display: inline-block; width: 1.1em; font-weight: 700; }
+.fb-si::before { content: "✓"; color: #15803d; }
+.fb-no::before { content: "!"; color: #b45309; }
+span.fb { display: inline; margin: 0 0 0 0.3rem; }
+td.fb-si, td.fb-no { font-weight: 600; white-space: nowrap; }
+td.fb-si { color: #15803d; } td.fb-no { color: #b45309; }
+h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+.caso-met { color: var(--text-soft); margin: 0.3rem 0 0.8rem; }
+.example-box h3 .tipo { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); margin-left: 0.4rem; }
+.formules-clau td:first-child { white-space: nowrap; }
+.ficha-prob .statement { margin-top: 0.6rem; }
+/* Mini-app d'intervals */
+.ch-mu { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-int { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-int.fora { stroke: #dc2626; }
+.ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
+.ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
+.ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
@@ -161,16 +183,17 @@
     <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
       <div class="apunt-meta-row">
         <span class="section-label">IB Math AI HL · U13 · Distribucions de probabilitat</span>
-        <span class="tag tag-orange">Apunts de la unitat</span>
+        <span class="tag tag-orange">Teoria de la unitat</span>
       </div>
       <h1 style="margin:0">3. Discreta i contínua</h1>
-      <p class="dist-pos">Apartat 3 de 13 · <a href="/ca/aula/ib-ai-hl/apuntes/u13-distribuciones/">índex dels apunts</a></p>
+      <p class="dist-pos">Apartat 3 de 14 · <a href="/ca/aula/ib-ai-hl/apuntes/u13-distribuciones/">índex dels apunts</a></p>
     </div>
     <!-- pdf-toolbar: off -->
 
     <article class="question-block" style="border:none;padding:0;background:none">
 
       <section class="apunt-section">
+        <p class="temario"><span class="tm">NM 4.7</span> <span class="tm">NM 4.9</span> Variables discretes i la contínua del curs, la normal. Les densitats en general no entren a Matemàtiques AI.</p>
 
         <div class="def-box">
           <h3>Dos tipus de variable</h3>
@@ -189,6 +212,68 @@
         </div>
 
         <p class="note">A Matemàtiques AI la variable contínua amb què es treballa és la normal (<a href="/ca/aula/ib-ai-hl/apuntes/u13-distribuciones/07-normal/">apartat 7</a>), i les seves àrees es calculen amb la calculadora, no integrant.</p>
+
+        <h3 class="caso">Cas 1 · Discreta o contínua?</h3>
+        <p class="caso-met">Pregunta't si els valors <strong>es compten</strong> (discreta) o <strong>es mesuren</strong> (contínua).</p>
+
+        <div class="example-box">
+          <h3>Exemple 1 <span class="tipo">Directe</span></h3>
+          <p>Classifica cada variable: a) els missatges que reps en una hora; b) el temps que tardes a arribar a l'institut; c) el nombre de sisos en $10$ llançaments d'un dau; d) la massa d'una poma; e) el nombre de germans d'un alumne.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p>Es compten: a), c) i e) són discretes. Es mesuren: b) i d) són contínues (un temps o una massa poden prendre qualsevol valor d'un interval, encara que després els arrodonim).</p>
+              <div class="final">Discretes: a, c, e · Contínues: b, d</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Cas 2 · Probabilitats com a àrees</h3>
+        <p class="caso-met">En una contínua, la probabilitat és una àrea sota la densitat. Si la densitat és un rectangle o un triangle, l'àrea es calcula amb geometria.</p>
+
+        <div class="example-box">
+          <h3>Exemple 2 · Esperar l'autobús <span class="tipo">En context</span></h3>
+          <p>Un autobús passa cada $12$ minuts i arribes a la parada sense mirar l'horari. El temps d'espera $X$ (en minuts) té densitat constant $f(x)=\tfrac1{12}$ entre $0$ i $12$. a) Troba $P(X&lt;4)$. b) Troba $P(3&lt;X&lt;5)$. c) Troba $P(X=6)$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p>Les àrees són rectangles d'altura $\tfrac1{12}$:</p>
+              <div class="math-block">$$P(X&lt;4)=4\cdot\tfrac1{12}=\tfrac13\qquad P(3&lt;X&lt;5)=2\cdot\tfrac1{12}=\tfrac16\qquad P(X=6)=0$$</div>
+              <p>L'última és $0$ perquè un sol punt no té amplada: esperar exactament $6{,}000\ldots$ minuts és impossible d'encertar.</p>
+              <div class="final">$\tfrac13\qquad \tfrac16\qquad 0$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Exemple 3 · Una densitat triangular <span class="tipo">Directe</span></h3>
+          <p>$f(x)=\tfrac{x}{8}$ per a $0\le x\le4$. Comprova que l'àrea total és $1$ i troba $P(X\le2)$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p>La gràfica és un triangle de base $4$ i altura $f(4)=\tfrac12$. Fins a $x=2$, un altre triangle de base $2$ i altura $f(2)=\tfrac14$:</p>
+              <div class="math-block">$$\tfrac12\cdot4\cdot\tfrac12=1\qquad P(X\le2)=\tfrac12\cdot2\cdot\tfrac14=0{,}25$$</div>
+              <p>Comprova-ho a la mini-app de dalt amb $a=0$ i $b=2$.</p>
+              <div class="final">$P(X\le2)=0{,}25$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Cas 3 · $&lt;$ o $\le$</h3>
+        <p class="caso-met">En una discreta, passa la desigualtat a $\le$ abans de calcular: amb valors enters, $X&lt;a$ és $X\le a-1$. En una contínua, és igual.</p>
+
+        <div class="example-box">
+          <h3>Exemple 4 <span class="tipo">Directe</span></h3>
+          <p>$X\sim B(20;\ 0{,}1)$ (apartat 5). Troba $P(X&lt;3)$ i $P(X\le3)$, i explica la diferència.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$P(X&lt;3)=P(X\le2)=0{,}677\qquad P(X\le3)=0{,}867$$</div>
+              <p>La diferència és just $P(X=3)=0{,}190$: en una discreta l'extrem compta. Si $X$ fos normal, totes dues donarien el mateix.</p>
+              <div class="final">$0{,}677\qquad 0{,}867$</div>
+            </div>
+          </details></div>
+        </div>
 
         <div class="recursos">
           <h3>Per ampliar</h3>
@@ -234,6 +319,6 @@ function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-the
 // Si s'hi ha arribat des d'una unitat concreta, les migues hi tornen.
 (function(){var f=new URLSearchParams(location.search).get('from');if(!f)return;var a=document.getElementById('bc-apunts');if(a)a.href=a.href.split('#')[0]+'#'+encodeURIComponent(f);})();
 </script>
-<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612131930"></script>
+<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612132200"></script>
 </body>
 </html>

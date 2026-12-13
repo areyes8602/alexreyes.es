@@ -37,6 +37,28 @@
 .dist-caps .fl { grid-row: 1 / span 2; grid-column: 2; align-self: center; color: var(--text-faint); }
 .dist-pos { font-size: 0.85rem; color: var(--text-faint); margin: 0.3rem 0 0; }
 .dist-pos a { color: inherit; }
+/* Temari oficial, quadernet de fórmules i casos */
+.temario { font-size: 0.88rem; color: var(--text-soft); margin: -0.4rem 0 1.2rem; }
+.temario .tm { display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--ap-teoria); border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35rem; margin-right: 0.3rem; }
+.fb { font-size: 0.8rem; margin: -0.2rem 0 0.7rem; color: var(--text-soft); }
+.fb::before { display: inline-block; width: 1.1em; font-weight: 700; }
+.fb-si::before { content: "✓"; color: #15803d; }
+.fb-no::before { content: "!"; color: #b45309; }
+span.fb { display: inline; margin: 0 0 0 0.3rem; }
+td.fb-si, td.fb-no { font-weight: 600; white-space: nowrap; }
+td.fb-si { color: #15803d; } td.fb-no { color: #b45309; }
+h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+.caso-met { color: var(--text-soft); margin: 0.3rem 0 0.8rem; }
+.example-box h3 .tipo { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); margin-left: 0.4rem; }
+.formules-clau td:first-child { white-space: nowrap; }
+.ficha-prob .statement { margin-top: 0.6rem; }
+/* Mini-app d'intervals */
+.ch-mu { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-int { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-int.fora { stroke: #dc2626; }
+.ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
+.ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
+.ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
@@ -161,16 +183,17 @@
     <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
       <div class="apunt-meta-row">
         <span class="section-label">IB Math AI HL · U13 · Probability distributions</span>
-        <span class="tag tag-orange">Unit notes</span>
+        <span class="tag tag-orange">Unit theory</span>
       </div>
       <h1 style="margin:0">1. Random variables</h1>
-      <p class="dist-pos">Section 1 of 13 · <a href="/en/aula/ib-ai-hl/apuntes/u13-distribuciones/">contents</a></p>
+      <p class="dist-pos">Section 1 of 14 · <a href="/en/aula/ib-ai-hl/apuntes/u13-distribuciones/">contents</a></p>
     </div>
     <!-- pdf-toolbar: off -->
 
     <article class="question-block" style="border:none;padding:0;background:none">
 
       <section class="apunt-section">
+        <p class="temario"><span class="tm">SL 4.7</span> Discrete random variables and their probability distributions.</p>
 
         <div class="def-box">
           <h3>Definition</h3>
@@ -179,18 +202,100 @@
           <div class="math-block">$$\begin{array}{c|cccc} x & x_1 & x_2 & \cdots & x_n \\ \hline P(X=x) & p_1 & p_2 & \cdots & p_n \end{array}$$</div>
           <p>For it to be a probability distribution, two conditions must hold:</p>
           <div class="math-block">$$0\le P(X=x)\le 1 \qquad\text{and}\qquad \sum P(X=x)=1$$</div>
+          <p class="fb fb-no">Not in the formula booklet: learn it</p>
+        </div>
+
+        <h3 class="caso">Case 1 · Building the distribution</h3>
+        <p class="caso-met">List every value $X$ can take, find the probability of each one and check that they add up to $1$.</p>
+
+        <div class="example-box">
+          <h3>Example 1 · Two coins <span class="tipo">Direct</span></h3>
+          <p>Two coins are tossed and $X$ is the number of heads. Write down the probability distribution of $X$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p>There are four equally likely outcomes (head-head, head-tail, tail-head and tail-tail), each with probability $\tfrac14$. Exactly one head appears in two of them:</p>
+              <div class="math-block">$$\begin{array}{c|ccc} x & 0 & 1 & 2 \\ \hline P(X=x) & \tfrac14 & \tfrac12 & \tfrac14 \end{array}\qquad \tfrac14+\tfrac12+\tfrac14=1$$</div>
+              <div class="final">$P(X=0)=\tfrac14\quad P(X=1)=\tfrac12\quad P(X=2)=\tfrac14$</div>
+            </div>
+          </details></div>
         </div>
 
         <div class="example-box">
-          <h3>Example</h3>
-          <p>We toss two coins and $X$ is the number of heads. The possible outcomes are HH, HT, TH and TT, each with probability $\tfrac14$:</p>
-          <div class="math-block">$$\begin{array}{c|ccc} x & 0 & 1 & 2 \\ \hline P(X=x) & \tfrac14 & \tfrac12 & \tfrac14 \end{array}\qquad \tfrac14+\tfrac12+\tfrac14=1\ \checkmark$$</div>
+          <h3>Example 2 · Without replacement <span class="tipo">In context</span></h3>
+          <p>A box contains $3$ red balls and $2$ blue balls. Two balls are taken out one after the other without replacement, and $X$ is the number of red balls. Find the distribution of $X$ and the probability of getting at least one red ball.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p>Without replacement the second draw depends on the first (a tree diagram helps):</p>
+              <div class="math-block">$$P(X=0)=\tfrac25\cdot\tfrac14=0.1\qquad P(X=2)=\tfrac35\cdot\tfrac24=0.3$$</div>
+              <div class="math-block">$$P(X=1)=\tfrac35\cdot\tfrac24+\tfrac25\cdot\tfrac34=0.6$$</div>
+              <p>They add up to $0.1+0.6+0.3=1$. At least one red is the complement of none: $P(X\ge1)=1-0.1=0.9$.</p>
+              <div class="final">$P(X=0)=0.1\quad P(X=1)=0.6\quad P(X=2)=0.3\qquad P(X\ge1)=0.9$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Case 2 · Finding a constant</h3>
+        <p class="caso-met">If the table or the formula has an unknown, use $\sum P(X=x)=1$. With two unknowns you need another piece of information, usually the expectation (section 4). At the end, check that every probability lies between $0$ and $1$.</p>
+
+        <div class="example-box">
+          <h3>Example 3 · A formula <span class="tipo">Direct</span></h3>
+          <p>$P(X=x)=k\,x$ for $x=1,2,3,4$. Find $k$ and $P(X\ge3)$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$k(1+2+3+4)=1\ \Rightarrow\ 10k=1\ \Rightarrow\ k=0.1$$</div>
+              <p>The probabilities are $0.1$, $0.2$, $0.3$ and $0.4$, so $P(X\ge3)=0.3+0.4=0.7$.</p>
+              <div class="final">$k=0.1\qquad P(X\ge3)=0.7$</div>
+            </div>
+          </details></div>
         </div>
 
         <div class="example-box">
-          <h3>Example: finding a constant</h3>
-          <p>$P(X=x)=k\,x$ for $x=1,2,3,4$. Since the probabilities add up to $1$:</p>
-          <div class="math-block">$$k(1+2+3+4)=1\ \Rightarrow\ 10k=1\ \Rightarrow\ k=0.1$$</div>
+          <h3>Example 4 · A table <span class="tipo">Direct</span></h3>
+          <div class="math-block">$$\begin{array}{c|cccc} x & 0 & 1 & 2 & 3 \\ \hline P(X=x) & 0.1 & 2k & k & 0.3 \end{array}$$</div>
+          <p>Find $k$, $P(X\ge1)$ and $P(X\le1)$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$0.1+2k+k+0.3=1\ \Rightarrow\ 3k=0.6\ \Rightarrow\ k=0.2$$</div>
+              <div class="math-block">$$P(X\ge1)=1-P(X=0)=0.9\qquad P(X\le1)=0.1+0.4=0.5$$</div>
+              <div class="final">$k=0.2\qquad P(X\ge1)=0.9\qquad P(X\le1)=0.5$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Example 5 · The constant divides <span class="tipo">Direct</span></h3>
+          <p>$P(X=x)=\dfrac{x^2}{c}$ for $x=1,2,3,4$. Find $c$ and $P(X&gt;2)$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$\frac{1+4+9+16}{c}=1\ \Rightarrow\ c=30$$</div>
+              <div class="math-block">$$P(X&gt;2)=P(X=3)+P(X=4)=\frac{9+16}{30}=\frac{25}{30}=0.833$$</div>
+              <div class="final">$c=30\qquad P(X&gt;2)=0.833$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Case 3 · Probabilities from the table</h3>
+        <p class="caso-met">Add the probabilities of the values that satisfy the condition, translating "at least", "more than" and "at most" carefully. For a conditional probability, $P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}$, with both probabilities taken from the table.</p>
+
+        <div class="example-box">
+          <h3>Example 6 · Goals in a match <span class="tipo">In context</span></h3>
+          <p>The number of goals $X$ a team scores in a match has this distribution:</p>
+          <div class="math-block">$$\begin{array}{c|ccccc} x & 0 & 1 & 2 & 3 & 4 \\ \hline P(X=x) & 0.25 & 0.35 & 0.20 & 0.15 & 0.05 \end{array}$$</div>
+          <p>a) Find the probability that the team scores at least two goals. b) Given that it has scored, find the probability that it scored at least two.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> $P(X\ge2)=0.20+0.15+0.05=0.40$.</p>
+              <p><b>b)</b> "It has scored" is $X\ge1$, with probability $1-0.25=0.75$. If $X\ge2$ then also $X\ge1$, so the intersection is $X\ge2$:</p>
+              <div class="math-block">$$P(X\ge2\mid X\ge1)=\frac{0.40}{0.75}=0.533$$</div>
+              <div class="final">$0.40\qquad 0.533$</div>
+            </div>
+          </details></div>
         </div>
 
         <div class="recursos">
@@ -237,6 +342,6 @@ function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-the
 // Si s'hi ha arribat des d'una unitat concreta, les migues hi tornen.
 (function(){var f=new URLSearchParams(location.search).get('from');if(!f)return;var a=document.getElementById('bc-apunts');if(a)a.href=a.href.split('#')[0]+'#'+encodeURIComponent(f);})();
 </script>
-<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612131930"></script>
+<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612132200"></script>
 </body>
 </html>

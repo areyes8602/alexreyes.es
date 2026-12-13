@@ -37,6 +37,28 @@
 .dist-caps .fl { grid-row: 1 / span 2; grid-column: 2; align-self: center; color: var(--text-faint); }
 .dist-pos { font-size: 0.85rem; color: var(--text-faint); margin: 0.3rem 0 0; }
 .dist-pos a { color: inherit; }
+/* Temari oficial, quadernet de fórmules i casos */
+.temario { font-size: 0.88rem; color: var(--text-soft); margin: -0.4rem 0 1.2rem; }
+.temario .tm { display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--ap-teoria); border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35rem; margin-right: 0.3rem; }
+.fb { font-size: 0.8rem; margin: -0.2rem 0 0.7rem; color: var(--text-soft); }
+.fb::before { display: inline-block; width: 1.1em; font-weight: 700; }
+.fb-si::before { content: "✓"; color: #15803d; }
+.fb-no::before { content: "!"; color: #b45309; }
+span.fb { display: inline; margin: 0 0 0 0.3rem; }
+td.fb-si, td.fb-no { font-weight: 600; white-space: nowrap; }
+td.fb-si { color: #15803d; } td.fb-no { color: #b45309; }
+h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+.caso-met { color: var(--text-soft); margin: 0.3rem 0 0.8rem; }
+.example-box h3 .tipo { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); margin-left: 0.4rem; }
+.formules-clau td:first-child { white-space: nowrap; }
+.ficha-prob .statement { margin-top: 0.6rem; }
+/* Mini-app d'intervals */
+.ch-mu { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-int { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-int.fora { stroke: #dc2626; }
+.ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
+.ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
+.ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
@@ -161,29 +183,24 @@
     <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
       <div class="apunt-meta-row">
         <span class="section-label">IB Math AI HL · U13 · Distribucions de probabilitat</span>
-        <span class="tag tag-orange">Apunts de la unitat</span>
+        <span class="tag tag-orange">Teoria de la unitat</span>
       </div>
       <h1 style="margin:0">2. Funció de distribució</h1>
-      <p class="dist-pos">Apartat 2 de 13 · <a href="/ca/aula/ib-ai-hl/apuntes/u13-distribuciones/">índex dels apunts</a></p>
+      <p class="dist-pos">Apartat 2 de 14 · <a href="/ca/aula/ib-ai-hl/apuntes/u13-distribuciones/">índex dels apunts</a></p>
     </div>
     <!-- pdf-toolbar: off -->
 
     <article class="question-block" style="border:none;padding:0;background:none">
 
       <section class="apunt-section">
+        <p class="temario"><span class="tm">NM 4.7</span> Probabilitats acumulades $P(X\le x)$. El temari no demana $F(x)$ com a funció, però ajuda a entendre Bcd, Pcd i Ncd.</p>
 
         <div class="def-box">
           <h3>Definició</h3>
           <p>La <strong>funció de distribució</strong> (o de probabilitat acumulada) de $X$ és</p>
           <div class="math-block">$$F(x)=P(X\le x)$$</div>
+          <p class="fb fb-no">No és al quadernet de fórmules: cal saber-la</p>
           <p>Acumula la probabilitat de tots els valors fins a $x$. Sempre comença a $0$, mai no baixa i acaba a $1$. En una variable discreta és una <strong>escala</strong>: salta a cada valor de $X$ i el salt és just $P(X=x)$.</p>
-        </div>
-
-        <div class="example-box">
-          <h3>Exemple</h3>
-          <p>Amb les dues monedes de l'<a href="/ca/aula/ib-ai-hl/apuntes/u13-distribuciones/01-variable-aleatoria/">apartat anterior</a>:</p>
-          <div class="math-block">$$F(x)=\begin{cases}0 & x&lt;0\\[2pt] \tfrac14 & 0\le x&lt;1\\[2pt] \tfrac34 & 1\le x&lt;2\\[2pt] 1 & x\ge 2\end{cases}$$</div>
-          <p>$F(1)=P(X\le1)=\tfrac14+\tfrac12=\tfrac34$. A la <a href="/ca/aula/ib-ai-hl/apuntes/u13-distribuciones/04-esperanza-varianza/">mini-app de l'apartat 4</a> pots veure l'escala de qualsevol taula que escriguis.</p>
         </div>
 
         <div class="tip-box">
@@ -194,6 +211,58 @@
             <li>les que acaben en <b>cd</b> (Bcd, Pcd, Ncd) donen la probabilitat <strong>entre dos valors</strong>, Lower i Upper: $P(\text{Lower}\le X\le\text{Upper})$.</li>
           </ul>
           <p>A la pantalla de dades, posa <b>Data: Variable</b> (<span class="cg">F2</span>) per escriure els nombres a mà. Baixa fins a <b>Execute</b> i prem <span class="cg">EXE</span>.</p>
+        </div>
+
+        <h3 class="caso">Cas 1 · De la taula a $F(x)$</h3>
+        <p class="caso-met">Acumula les probabilitats d'esquerra a dreta. Entre dos valors de $X$, $F$ no canvia.</p>
+
+        <div class="example-box">
+          <h3>Exemple 1 · Dues monedes <span class="tipo">Directe</span></h3>
+          <p>Troba la funció de distribució del nombre de cares $X$ en llançar dues monedes (apartat 1) i calcula $F(1)$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$F(x)=\begin{cases}0 & x&lt;0\\[2pt] \tfrac14 & 0\le x&lt;1\\[2pt] \tfrac34 & 1\le x&lt;2\\[2pt] 1 & x\ge 2\end{cases}$$</div>
+              <p>$F(1)=P(X\le1)=\tfrac14+\tfrac12=\tfrac34$.</p>
+              <div class="final">$F(1)=\tfrac34$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <p>A la <a href="/ca/aula/ib-ai-hl/apuntes/u13-distribuciones/04-esperanza-varianza/">mini-app de l'apartat 4</a> pots veure l'escala de qualsevol taula que escriguis.</p>
+
+        <h3 class="caso">Cas 2 · De $F(x)$ a la taula</h3>
+        <p class="caso-met">$P(X=x)$ és el salt de l'escala a $x$: si els valors són $x_1&lt;x_2&lt;\dots$, aleshores $P(X=x_k)=F(x_k)-F(x_{k-1})$.</p>
+
+        <div class="example-box">
+          <h3>Exemple 2 <span class="tipo">Directe</span></h3>
+          <p>$X$ pren els valors $1$, $2$, $3$ i $4$, i $F(1)=0{,}2$, $F(2)=0{,}5$, $F(3)=0{,}9$ i $F(4)=1$. Troba la distribució de $X$ i $P(X&gt;2)$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$P(X=1)=0{,}2\quad P(X=2)=0{,}5-0{,}2=0{,}3\quad P(X=3)=0{,}9-0{,}5=0{,}4\quad P(X=4)=1-0{,}9=0{,}1$$</div>
+              <div class="math-block">$$P(X&gt;2)=1-F(2)=1-0{,}5=0{,}5$$</div>
+              <div class="final">$0{,}2\quad 0{,}3\quad 0{,}4\quad 0{,}1\qquad P(X&gt;2)=0{,}5$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Cas 3 · Calcular probabilitats amb $F$</h3>
+        <p class="caso-met">$P(X\le a)=F(a)$, $P(X&gt;a)=1-F(a)$ i $P(a&lt;X\le b)=F(b)-F(a)$. Si els valors són enters, $P(X&lt;a)=F(a-1)$.</p>
+
+        <div class="example-box">
+          <h3>Exemple 3 · El més gran de dos daus <span class="tipo">En context</span></h3>
+          <p>Es llancen dos daus i $X$ és el més gran dels dos nombres. $X\le x$ vol dir que <strong>tots dos</strong> daus donen $x$ o menys, així que $F(x)=\left(\dfrac{x}{6}\right)^2$ per a $x=1,\dots,6$.</p>
+          <p>a) Troba $P(X=4)$. b) Troba $P(2&lt;X\le5)$. c) Troba la probabilitat que el més gran sigui almenys $3$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$\text{a)}\ \ P(X=4)=F(4)-F(3)=\frac{16}{36}-\frac{9}{36}=\frac{7}{36}=0{,}194$$</div>
+              <div class="math-block">$$\text{b)}\ \ P(2&lt;X\le5)=F(5)-F(2)=\frac{25-4}{36}=\frac{21}{36}=0{,}583$$</div>
+              <div class="math-block">$$\text{c)}\ \ P(X\ge3)=1-F(2)=1-\frac{4}{36}=\frac{32}{36}=0{,}889$$</div>
+              <div class="final">$0{,}194\qquad 0{,}583\qquad 0{,}889$</div>
+            </div>
+          </details></div>
         </div>
 
         <div class="recursos">
@@ -239,6 +308,6 @@ function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-the
 // Si s'hi ha arribat des d'una unitat concreta, les migues hi tornen.
 (function(){var f=new URLSearchParams(location.search).get('from');if(!f)return;var a=document.getElementById('bc-apunts');if(a)a.href=a.href.split('#')[0]+'#'+encodeURIComponent(f);})();
 </script>
-<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612131930"></script>
+<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612132200"></script>
 </body>
 </html>

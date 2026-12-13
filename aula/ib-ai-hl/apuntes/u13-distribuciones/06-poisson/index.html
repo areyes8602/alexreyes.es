@@ -37,6 +37,28 @@
 .dist-caps .fl { grid-row: 1 / span 2; grid-column: 2; align-self: center; color: var(--text-faint); }
 .dist-pos { font-size: 0.85rem; color: var(--text-faint); margin: 0.3rem 0 0; }
 .dist-pos a { color: inherit; }
+/* Temari oficial, quadernet de fórmules i casos */
+.temario { font-size: 0.88rem; color: var(--text-soft); margin: -0.4rem 0 1.2rem; }
+.temario .tm { display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--ap-teoria); border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35rem; margin-right: 0.3rem; }
+.fb { font-size: 0.8rem; margin: -0.2rem 0 0.7rem; color: var(--text-soft); }
+.fb::before { display: inline-block; width: 1.1em; font-weight: 700; }
+.fb-si::before { content: "✓"; color: #15803d; }
+.fb-no::before { content: "!"; color: #b45309; }
+span.fb { display: inline; margin: 0 0 0 0.3rem; }
+td.fb-si, td.fb-no { font-weight: 600; white-space: nowrap; }
+td.fb-si { color: #15803d; } td.fb-no { color: #b45309; }
+h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+.caso-met { color: var(--text-soft); margin: 0.3rem 0 0.8rem; }
+.example-box h3 .tipo { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); margin-left: 0.4rem; }
+.formules-clau td:first-child { white-space: nowrap; }
+.ficha-prob .statement { margin-top: 0.6rem; }
+/* Mini-app d'intervals */
+.ch-mu { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-int { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-int.fora { stroke: #dc2626; }
+.ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
+.ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
+.ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
@@ -161,16 +183,17 @@
     <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
       <div class="apunt-meta-row">
         <span class="section-label">IB Math AI HL · U13 · Distribuciones de probabilidad</span>
-        <span class="tag tag-orange">Apuntes de la unidad</span>
+        <span class="tag tag-orange">Teoría de la unidad</span>
       </div>
       <h1 style="margin:0">6. Poisson</h1>
-      <p class="dist-pos">Apartado 6 de 13 · <a href="/aula/ib-ai-hl/apuntes/u13-distribuciones/">índice de los apuntes</a></p>
+      <p class="dist-pos">Apartado 6 de 14 · <a href="/aula/ib-ai-hl/apuntes/u13-distribuciones/">índice de los apuntes</a></p>
     </div>
     <!-- pdf-toolbar: off -->
 
     <article class="question-block" style="border:none;padding:0;background:none">
 
       <section class="apunt-section">
+        <p class="temario"><span class="tm">TANS 4.17</span> La distribución de Poisson, su media y su varianza, y la suma de Poisson independientes.</p>
 
         <div class="def-box">
           <h3>Cuándo es Poisson</h3>
@@ -185,7 +208,9 @@
         <div class="prop-box">
           <h3>Fórmulas</h3>
           <div class="math-block">$$P(X=r)=\frac{e^{-m}\,m^{r}}{r!},\qquad r=0,1,2,\dots$$</div>
+          <p class="fb fb-no">No está en el cuadernillo de fórmulas: hay que saberla (se calcula con Ppd).</p>
           <div class="math-block">$$E(X)=\operatorname{Var}(X)=m$$</div>
+          <p class="fb fb-si">En el cuadernillo de fórmulas del IB</p>
         </div>
 
         <div class="tip-box">
@@ -203,15 +228,98 @@
           <p>Una pista en los datos: si la media y la varianza de una muestra son parecidas, el modelo de Poisson es razonable.</p>
         </div>
 
-        <div class="example-box">
-          <h3>Ejemplo</h3>
-          <p>A una centralita llegan $2{,}5$ llamadas cada $10$ minutos: $X\sim Po(2{,}5)$.</p>
-          <div class="math-block">$$P(X=0)=e^{-2{,}5}=0{,}0821\qquad P(X\ge4)=1-P(X\le3)=0{,}242$$</div>
-          <p>En $20$ minutos, $Y\sim Po(5)$ y $P(Y=4)=0{,}175$.</p>
-        </div>
-
         <div class="mini-app" data-app="poisson"></div>
         <p class="note">Deja «hasta» en blanco para calcular $P(X\ge a)$.</p>
+
+        <h3 class="caso">Caso 1 · Probabilidades directas</h3>
+        <p class="caso-met">Identifica $m$ y usa Ppd para un valor y Pcd para un intervalo. «Al menos $a$» es $1-P(X\le a-1)$.</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 1 <span class="tipo">Directo</span></h3>
+          <p>$X\sim Po(3{,}2)$. Halla $P(X=2)$, $P(X\le3)$ y $P(X\ge5)$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$P(X=2)=\frac{e^{-3{,}2}\,3{,}2^2}{2!}=0{,}209\qquad P(X\le3)=0{,}603$$</div>
+              <div class="math-block">$$P(X\ge5)=1-P(X\le4)=0{,}219$$</div>
+              <div class="final">$0{,}209\qquad 0{,}603\qquad 0{,}219$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Caso 2 · Escalar la media al intervalo</h3>
+        <p class="caso-met">La media es proporcional al tamaño del intervalo: si el intervalo se multiplica por $k$, la media también. Escribe siempre la nueva distribución antes de calcular.</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 2 · Una centralita <span class="tipo">En contexto</span></h3>
+          <p>A una centralita llegan de media $2{,}5$ llamadas cada $10$ minutos. a) Halla la probabilidad de que en $10$ minutos no llegue ninguna. b) Y de que lleguen al menos $4$. c) Halla la probabilidad de que en $20$ minutos lleguen exactamente $4$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$X\sim Po(2{,}5):\quad P(X=0)=e^{-2{,}5}=0{,}0821\qquad P(X\ge4)=1-P(X\le3)=0{,}242$$</div>
+              <p><b>c)</b> En el doble de tiempo, el doble de llamadas de media: $Y\sim Po(5)$ y $P(Y=4)=0{,}175$.</p>
+              <div class="final">$0{,}0821\qquad 0{,}242\qquad 0{,}175$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Ejemplo 3 · Erratas <span class="tipo">En contexto</span></h3>
+          <p>Un libro tiene de media $0{,}8$ erratas por página. Halla la probabilidad de que en un capítulo de $5$ páginas haya $7$ erratas o más.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <p>En $5$ páginas, $m=5\cdot0{,}8=4$: $X\sim Po(4)$.</p>
+              <div class="math-block">$$P(X\ge7)=1-P(X\le6)=0{,}111$$</div>
+              <p class="cg-l">CG50: Pcd con Lower $7$, Upper $1000$ y $\mu=4$.</p>
+              <div class="final">$0{,}111$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Caso 3 · Hallar la media</h3>
+        <p class="caso-met">Si te dan una probabilidad, plantea la ecuación. Con $P(X=0)=e^{-m}$ se despeja con logaritmos; en otros casos, resuelve con la CG50 (<b>Ecuación</b> → Resolver, o la gráfica).</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 4 <span class="tipo">Directo</span></h3>
+          <p>$X\sim Po(m)$ y $P(X=0)=0{,}2$. Halla $m$ y $P(X\ge2)$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$e^{-m}=0{,}2\ \Rightarrow\ m=-\ln0{,}2=\ln5=1{,}61$$</div>
+              <div class="math-block">$$P(X\ge2)=1-P(X=0)-P(X=1)=1-e^{-m}(1+m)=1-0{,}2\cdot2{,}609=0{,}478$$</div>
+              <div class="final">$m=1{,}61\qquad P(X\ge2)=0{,}478$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Caso 4 · Suma de Poisson, y Poisson con binomial</h3>
+        <p class="caso-met">Si dos fuentes independientes son Poisson, el total es Poisson con la suma de las medias. Si se repite un periodo varias veces y se cuenta en cuántos pasa algo, eso es una binomial.</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 5 · Dos fuentes <span class="tipo">En contexto</span></h3>
+          <p>Una web recibe de media $2{,}5$ pedidos por hora desde el móvil y $1{,}5$ desde el ordenador, de forma independiente. Halla la probabilidad de que en una hora haya exactamente $5$ pedidos en total.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$T\sim Po(2{,}5+1{,}5)=Po(4)\qquad P(T=5)=0{,}156$$</div>
+              <div class="final">$0{,}156$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Ejemplo 6 · Noches tranquilas <span class="tipo">En contexto</span></h3>
+          <p>Las urgencias que llegan a un pequeño hospital por la noche siguen una Poisson de media $4$. Una noche es tranquila si llegan como mucho $2$. Halla la probabilidad de que en una semana haya al menos $2$ noches tranquilas.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <p>Una noche: $X\sim Po(4)$ y $p=P(X\le2)=0{,}238$. En $7$ noches independientes, las tranquilas son $Y\sim B(7;\ 0{,}238)$:</p>
+              <div class="math-block">$$P(Y\ge2)=1-P(Y\le1)=0{,}525$$</div>
+              <div class="final">$0{,}525$</div>
+            </div>
+          </details></div>
+        </div>
 
         <div class="recursos">
           <h3>Para ampliar</h3>
@@ -257,6 +365,6 @@ function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-the
 // Si s'hi ha arribat des d'una unitat concreta, les migues hi tornen.
 (function(){var f=new URLSearchParams(location.search).get('from');if(!f)return;var a=document.getElementById('bc-apunts');if(a)a.href=a.href.split('#')[0]+'#'+encodeURIComponent(f);})();
 </script>
-<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612131930"></script>
+<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612132200"></script>
 </body>
 </html>

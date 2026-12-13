@@ -37,6 +37,28 @@
 .dist-caps .fl { grid-row: 1 / span 2; grid-column: 2; align-self: center; color: var(--text-faint); }
 .dist-pos { font-size: 0.85rem; color: var(--text-faint); margin: 0.3rem 0 0; }
 .dist-pos a { color: inherit; }
+/* Temari oficial, quadernet de fórmules i casos */
+.temario { font-size: 0.88rem; color: var(--text-soft); margin: -0.4rem 0 1.2rem; }
+.temario .tm { display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--ap-teoria); border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35rem; margin-right: 0.3rem; }
+.fb { font-size: 0.8rem; margin: -0.2rem 0 0.7rem; color: var(--text-soft); }
+.fb::before { display: inline-block; width: 1.1em; font-weight: 700; }
+.fb-si::before { content: "✓"; color: #15803d; }
+.fb-no::before { content: "!"; color: #b45309; }
+span.fb { display: inline; margin: 0 0 0 0.3rem; }
+td.fb-si, td.fb-no { font-weight: 600; white-space: nowrap; }
+td.fb-si { color: #15803d; } td.fb-no { color: #b45309; }
+h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+.caso-met { color: var(--text-soft); margin: 0.3rem 0 0.8rem; }
+.example-box h3 .tipo { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); margin-left: 0.4rem; }
+.formules-clau td:first-child { white-space: nowrap; }
+.ficha-prob .statement { margin-top: 0.6rem; }
+/* Mini-app d'intervals */
+.ch-mu { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-int { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-int.fora { stroke: #dc2626; }
+.ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
+.ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
+.ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
@@ -161,16 +183,17 @@
     <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
       <div class="apunt-meta-row">
         <span class="section-label">IB Math AI HL · U13 · Distribuciones de probabilidad</span>
-        <span class="tag tag-orange">Apuntes de la unidad</span>
+        <span class="tag tag-orange">Teoría de la unidad</span>
       </div>
       <h1 style="margin:0">9. Combinación de variables</h1>
-      <p class="dist-pos">Apartado 9 de 13 · <a href="/aula/ib-ai-hl/apuntes/u13-distribuciones/">índice de los apuntes</a></p>
+      <p class="dist-pos">Apartado 9 de 14 · <a href="/aula/ib-ai-hl/apuntes/u13-distribuciones/">índice de los apuntes</a></p>
     </div>
     <!-- pdf-toolbar: off -->
 
     <article class="question-block" style="border:none;padding:0;background:none">
 
       <section class="apunt-section">
+        <p class="temario"><span class="tm">TANS 4.14</span> <span class="tm">TANS 4.15</span> <span class="tm">TANS 4.17</span> Combinaciones lineales de variables independientes (4.14), de normales (4.15) y sumas de Poisson (4.17).</p>
 
         <div class="prop-box">
           <h3>Propiedad</h3>
@@ -178,6 +201,7 @@
           <div class="math-block">$$E(aX\pm bY)=a\,E(X)\pm b\,E(Y)$$</div>
           <p>Si además $X$ e $Y$ son <strong>independientes</strong>:</p>
           <div class="math-block">$$\operatorname{Var}(aX\pm bY)=a^2\operatorname{Var}(X)+b^2\operatorname{Var}(Y)$$</div>
+          <p class="fb fb-si">En el cuadernillo de fórmulas del IB (para $n$ variables).</p>
           <p>Y vale igual para tres o más variables.</p>
         </div>
 
@@ -201,22 +225,97 @@
           </ul>
         </div>
 
-        <div class="example-box">
-          <h3>Ejemplo: el ascensor</h3>
-          <p>Un ascensor admite $400$ kg. Los hombres pesan $H\sim N(82,\ 9^2)$ y las mujeres $M\sim N(64,\ 7^2)$. Suben dos hombres y tres mujeres, independientes: $A=H+H+M+M+M$.</p>
-          <div class="math-block">$$E(A)=82+82+64+64+64=356\text{ kg}$$</div>
-          <div class="math-block">$$\operatorname{Var}(A)=9^2+9^2+7^2+7^2+7^2=309=17{,}58^2$$</div>
-          <div class="math-block">$$A\sim N(356,\ 17{,}58^2)\qquad P(A&gt;400)=0{,}00616$$</div>
-        </div>
-
-        <div class="example-box">
-          <h3>Ejemplo: comparar dos variables</h3>
-          <p>¿Quién gana? Si $X\sim N(15{,}3;\ 2{,}2^2)$ e $Y\sim N(14{,}6;\ 1{,}7^2)$ son los tiempos de dos corredores independientes, que gane el segundo es $P(Y&lt;X)=P(X-Y&gt;0)$:</p>
-          <div class="math-block">$$D=X-Y\sim N(0{,}7;\ 2{,}2^2+1{,}7^2)=N(0{,}7;\ 2{,}78^2)\qquad P(D&gt;0)=0{,}599$$</div>
-        </div>
-
         <p>Simulamos $4000$ veces $kX$ (gris) y $X_1+\dots+X_k$ (color), con $X\sim N(10,\ 2^2)$. Las dos están centradas en el mismo sitio, pero mira el ancho.</p>
         <div class="mini-app" data-app="suma"></div>
+
+        <h3 class="caso">Caso 1 · Sumas y restas de dos normales</h3>
+        <p class="caso-met">Calcula la media y la varianza de la combinación y escribe su normal. Para comparar dos variables, $P(X&gt;Y)=P(X-Y&gt;0)$.</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 1 <span class="tipo">Directo</span></h3>
+          <p>$X\sim N(20,\ 3^2)$ e $Y\sim N(15,\ 4^2)$ son independientes. Halla la distribución de $X+Y$, $X-Y$ y $2X-3Y$, y $P(X&gt;Y)$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$X+Y\sim N(35,\ 9+16)=N(35,\ 5^2)\qquad X-Y\sim N(5,\ 5^2)$$</div>
+              <div class="math-block">$$2X-3Y\sim N(40-45,\ 4\cdot9+9\cdot16)=N(-5,\ 180)$$</div>
+              <div class="math-block">$$P(X&gt;Y)=P(X-Y&gt;0)=0{,}841$$</div>
+              <div class="final">$N(35,5^2)\quad N(5,5^2)\quad N(-5,180)\quad 0{,}841$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Ejemplo 2 · Dos corredores <span class="tipo">En contexto</span></h3>
+          <p>Los tiempos (en s) de dos corredores independientes son $X\sim N(15{,}3;\ 2{,}2^2)$ e $Y\sim N(14{,}6;\ 1{,}7^2)$. Halla la probabilidad de que gane el segundo.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <p>Gana el segundo si tarda menos: $P(Y&lt;X)=P(X-Y&gt;0)$.</p>
+              <div class="math-block">$$D=X-Y\sim N(0{,}7;\ 2{,}2^2+1{,}7^2)=N(0{,}7;\ 2{,}78^2)\qquad P(D&gt;0)=0{,}599$$</div>
+              <div class="final">$0{,}599$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Caso 2 · Sumar varios individuos</h3>
+        <p class="caso-met">Escribe la suma término a término, un término por individuo. $n$ individuos son $X_1+\dots+X_n$, con varianza $n\operatorname{Var}(X)$, no $nX$, que tendría $n^2\operatorname{Var}(X)$.</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 3 · El ascensor <span class="tipo">En contexto</span></h3>
+          <p>Un ascensor admite $400$ kg. Los hombres pesan $H\sim N(82,\ 9^2)$ y las mujeres $M\sim N(64,\ 7^2)$. Suben dos hombres y tres mujeres, elegidos al azar. Halla la probabilidad de que se supere el límite.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$A=H_1+H_2+M_1+M_2+M_3\qquad E(A)=2\cdot82+3\cdot64=356\text{ kg}$$</div>
+              <div class="math-block">$$\operatorname{Var}(A)=2\cdot9^2+3\cdot7^2=309=17{,}58^2\qquad P(A&gt;400)=0{,}00616$$</div>
+              <div class="final">$0{,}00616$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Ejemplo 4 · Una fila de ladrillos <span class="tipo">En contexto</span></h3>
+          <p>Cada ladrillo mide $L\sim N(2{,}5;\ 0{,}1^2)$ dm. Se ponen $20$ en fila. a) Halla la probabilidad de que la fila mida más de $51$ dm. b) ¿Qué saldría si se usara $20L$ y por qué está mal?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$\text{a)}\ \ S=L_1+\dots+L_{20}\sim N(50;\ 20\cdot0{,}1^2)=N(50;\ 0{,}447^2)\qquad P(S&gt;51)=0{,}0127$$</div>
+              <p><b>b)</b> $20L\sim N(50;\ 2^2)$ daría $P=0{,}309$. Pero $20L$ es un ladrillo multiplicado por $20$: supone que los $20$ se desvían igual. Con ladrillos distintos, unos se pasan y otros no llegan, y la suma varía mucho menos.</p>
+              <div class="final">$0{,}0127$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Ejemplo 5 · Fruta en la báscula <span class="tipo">En contexto</span></h3>
+          <p>Las manzanas pesan $A\sim N(140,\ 6^2)$ g y las naranjas $N\sim N(200,\ 9^2)$ g. Halla la probabilidad de que $3$ manzanas pesen más que $2$ naranjas.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$D=A_1+A_2+A_3-N_1-N_2\qquad E(D)=420-400=20$$</div>
+              <div class="math-block">$$\operatorname{Var}(D)=3\cdot6^2+2\cdot9^2=270=16{,}43^2\qquad P(D&gt;0)=0{,}888$$</div>
+              <p>Las varianzas se suman aunque se resten las naranjas.</p>
+              <div class="final">$0{,}888$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Caso 3 · Combinar Poisson</h3>
+        <p class="caso-met">Una suma de Poisson independientes es Poisson. Una resta no: tiene media $m_1-m_2$ pero varianza $m_1+m_2$, y una Poisson necesita media igual a la varianza.</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 6 · Correos <span class="tipo">En contexto</span></h3>
+          <p>Recibes de media $6$ correos de trabajo y $4$ personales al día, de forma independiente. a) Halla la probabilidad de recibir más de $12$ en total. b) Halla la media y la varianza de la diferencia entre los de trabajo y los personales. ¿Es una Poisson?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$\text{a)}\ \ T\sim Po(10)\qquad P(T&gt;12)=1-P(T\le12)=0{,}208$$</div>
+              <p><b>b)</b> $E(D)=6-4=2$ y $\operatorname{Var}(D)=6+4=10$. No es Poisson: la media y la varianza no coinciden (y además puede ser negativa).</p>
+              <div class="final">$0{,}208\qquad E(D)=2\qquad \operatorname{Var}(D)=10$</div>
+            </div>
+          </details></div>
+        </div>
 
         <div class="recursos">
           <h3>Para ampliar</h3>
@@ -263,6 +362,6 @@ function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-the
 // Si s'hi ha arribat des d'una unitat concreta, les migues hi tornen.
 (function(){var f=new URLSearchParams(location.search).get('from');if(!f)return;var a=document.getElementById('bc-apunts');if(a)a.href=a.href.split('#')[0]+'#'+encodeURIComponent(f);})();
 </script>
-<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612131930"></script>
+<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612132200"></script>
 </body>
 </html>

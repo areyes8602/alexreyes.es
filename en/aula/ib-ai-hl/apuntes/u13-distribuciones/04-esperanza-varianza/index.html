@@ -37,6 +37,28 @@
 .dist-caps .fl { grid-row: 1 / span 2; grid-column: 2; align-self: center; color: var(--text-faint); }
 .dist-pos { font-size: 0.85rem; color: var(--text-faint); margin: 0.3rem 0 0; }
 .dist-pos a { color: inherit; }
+/* Temari oficial, quadernet de fórmules i casos */
+.temario { font-size: 0.88rem; color: var(--text-soft); margin: -0.4rem 0 1.2rem; }
+.temario .tm { display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--ap-teoria); border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35rem; margin-right: 0.3rem; }
+.fb { font-size: 0.8rem; margin: -0.2rem 0 0.7rem; color: var(--text-soft); }
+.fb::before { display: inline-block; width: 1.1em; font-weight: 700; }
+.fb-si::before { content: "✓"; color: #15803d; }
+.fb-no::before { content: "!"; color: #b45309; }
+span.fb { display: inline; margin: 0 0 0 0.3rem; }
+td.fb-si, td.fb-no { font-weight: 600; white-space: nowrap; }
+td.fb-si { color: #15803d; } td.fb-no { color: #b45309; }
+h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+.caso-met { color: var(--text-soft); margin: 0.3rem 0 0.8rem; }
+.example-box h3 .tipo { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); margin-left: 0.4rem; }
+.formules-clau td:first-child { white-space: nowrap; }
+.ficha-prob .statement { margin-top: 0.6rem; }
+/* Mini-app d'intervals */
+.ch-mu { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-int { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-int.fora { stroke: #dc2626; }
+.ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
+.ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
+.ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
@@ -161,23 +183,26 @@
     <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
       <div class="apunt-meta-row">
         <span class="section-label">IB Math AI HL · U13 · Probability distributions</span>
-        <span class="tag tag-orange">Unit notes</span>
+        <span class="tag tag-orange">Unit theory</span>
       </div>
       <h1 style="margin:0">4. Expectation and variance</h1>
-      <p class="dist-pos">Section 4 of 13 · <a href="/en/aula/ib-ai-hl/apuntes/u13-distribuciones/">contents</a></p>
+      <p class="dist-pos">Section 4 of 14 · <a href="/en/aula/ib-ai-hl/apuntes/u13-distribuciones/">contents</a></p>
     </div>
     <!-- pdf-toolbar: off -->
 
     <article class="question-block" style="border:none;padding:0;background:none">
 
       <section class="apunt-section">
+        <p class="temario"><span class="tm">SL 4.7</span> <span class="tm">AHL 4.14</span> Expectation and fair games (SL); the variance is used in transformations and combinations (AHL).</p>
 
         <div class="def-box">
           <h3>Definition</h3>
           <p>The <strong>expectation</strong> (or mean) is the average value of $X$ if the experiment were repeated a great many times:</p>
           <div class="math-block">$$E(X)=\mu=\sum x\,P(X=x)$$</div>
+          <p class="fb fb-si">In the IB formula booklet</p>
           <p>The <strong>variance</strong> measures how far the values spread from the mean; the <strong>standard deviation</strong> is its square root:</p>
           <div class="math-block">$$\operatorname{Var}(X)=E(X^2)-\big(E(X)\big)^2,\qquad E(X^2)=\sum x^2\,P(X=x),\qquad \sigma=\sqrt{\operatorname{Var}(X)}$$</div>
+          <p class="fb fb-no">Not in the formula booklet: learn it (it only gives the binomial and Poisson ones).</p>
         </div>
 
         <div class="tip-box">
@@ -196,15 +221,89 @@
           <p>If $X$ is a player's gain, the game is <strong>fair</strong> when $E(X)=0$: in the long run you neither win nor lose.</p>
         </div>
 
-        <div class="example-box">
-          <h3>Example</h3>
-          <p>With $P(X=x)=0.1\,x$ for $x=1,2,3,4$ (the <a href="/en/aula/ib-ai-hl/apuntes/u13-distribuciones/01-variable-aleatoria/">example in section 1</a>):</p>
-          <div class="math-block">$$E(X)=1\cdot0.1+2\cdot0.2+3\cdot0.3+4\cdot0.4=3$$</div>
-          <div class="math-block">$$E(X^2)=1\cdot0.1+4\cdot0.2+9\cdot0.3+16\cdot0.4=10\qquad \operatorname{Var}(X)=10-3^2=1$$</div>
-        </div>
-
         <p>Enter your own table (leave the columns you don't use blank). The mini-app checks that it is a probability distribution, draws $P(X=x)$ and the staircase of $F(x)$, and works out the expectation and the variance.</p>
         <div class="mini-app" data-app="taula"></div>
+
+        <h3 class="caso">Case 1 · $E(X)$ and $\operatorname{Var}(X)$ from a table</h3>
+        <p class="caso-met">Multiply each value by its probability and add; for the variance, work out $E(X^2)$ first. On the CG50, use 1-VAR with the probabilities as frequencies.</p>
+
+        <div class="example-box">
+          <h3>Example 1 <span class="tipo">Direct</span></h3>
+          <p>$P(X=x)=0.1\,x$ for $x=1,2,3,4$ (example 3 in section 1). Find $E(X)$ and $\operatorname{Var}(X)$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$E(X)=1\cdot0.1+2\cdot0.2+3\cdot0.3+4\cdot0.4=3$$</div>
+              <div class="math-block">$$E(X^2)=1\cdot0.1+4\cdot0.2+9\cdot0.3+16\cdot0.4=10\qquad \operatorname{Var}(X)=10-3^2=1$$</div>
+              <div class="final">$E(X)=3\qquad \operatorname{Var}(X)=1$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Example 2 · With negative values <span class="tipo">Direct</span></h3>
+          <div class="math-block">$$\begin{array}{c|cccc} x & -1 & 0 & 2 & 5 \\ \hline P(X=x) & 0.3 & 0.2 & 0.4 & 0.1 \end{array}$$</div>
+          <p>Find the mean, the variance and the standard deviation of $X$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$E(X)=-0.3+0+0.8+0.5=1$$</div>
+              <div class="math-block">$$E(X^2)=1\cdot0.3+0+4\cdot0.4+25\cdot0.1=4.4\qquad \operatorname{Var}(X)=4.4-1^2=3.4\qquad \sigma=\sqrt{3.4}=1.84$$</div>
+              <p class="cg-l">CG50: List 1 = $-1,0,2,5$; List 2 = $0.3,\,0.2,\,0.4,\,0.1$; 1-VAR with Freq List2 → $\bar x=1$, $\sigma_x=1.84$.</p>
+              <div class="final">$E(X)=1\qquad \operatorname{Var}(X)=3.4\qquad \sigma=1.84$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Case 2 · Two unknowns: the sum and the expectation</h3>
+        <p class="caso-met">Set up a system with $\sum P=1$ and the value of $E(X)$ given in the question.</p>
+
+        <div class="example-box">
+          <h3>Example 3 <span class="tipo">Direct</span></h3>
+          <div class="math-block">$$\begin{array}{c|cccc} x & 0 & 1 & 2 & 3 \\ \hline P(X=x) & 0.1 & a & b & 0.2 \end{array}\qquad E(X)=1.6$$</div>
+          <p>Find $a$, $b$ and $\operatorname{Var}(X)$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$0.1+a+b+0.2=1\ \Rightarrow\ a+b=0.7\qquad a+2b+0.6=1.6\ \Rightarrow\ a+2b=1$$</div>
+              <p>Subtracting gives $b=0.3$ and $a=0.4$. Then:</p>
+              <div class="math-block">$$E(X^2)=0.4+4\cdot0.3+9\cdot0.2=3.4\qquad \operatorname{Var}(X)=3.4-1.6^2=0.84$$</div>
+              <div class="final">$a=0.4\qquad b=0.3\qquad \operatorname{Var}(X)=0.84$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Case 3 · Games, gains and fair games</h3>
+        <p class="caso-met">Let $G$ be the <strong>net</strong> gain (what you receive minus what you pay), make its table and work out $E(G)$. If $E(G)=0$ the game is fair; the fair price is the one that makes $E(G)=0$.</p>
+
+        <div class="example-box">
+          <h3>Example 4 · A dice game <span class="tipo">In context</span></h3>
+          <p>It costs $2$ € to play. A die is rolled: a six pays $9$ €; a $4$ or a $5$ pays $2$ €; anything else pays nothing. a) Is the game fair? b) How much should it cost to play for the game to be fair?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> Net gain $G$: with a six, $9-2=7$; with a $4$ or a $5$, $0$; otherwise $-2$.</p>
+              <div class="math-block">$$\begin{array}{c|ccc} g & -2 & 0 & 7 \\ \hline P(G=g) & \tfrac36 & \tfrac26 & \tfrac16 \end{array}\qquad E(G)=-\tfrac66+0+\tfrac76=\tfrac16=0.167\text{ €}$$</div>
+              <p>It is not fair: in the long run the player wins about $17$ cents per game.</p>
+              <p><b>b)</b> The average amount received is $9\cdot\tfrac16+2\cdot\tfrac26=\tfrac{13}{6}=2.17$ €. That is the fair price.</p>
+              <div class="final">$E(G)=0.167\text{ €}\qquad 2.17\text{ €}$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Example 5 · An insurance company <span class="tipo">In context</span></h3>
+          <p>Phone insurance costs $150$ € a year. Each year, with probability $0.05$ the company pays for a $600$ € repair and with probability $0.02$ it pays for a new $1200$ € phone (never both). a) Find the expected profit per customer. b) What price would give an expected profit of zero?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> The profit $B$ is $150$, $150-600=-450$ or $150-1200=-1050$:</p>
+              <div class="math-block">$$E(B)=150\cdot0.93-450\cdot0.05-1050\cdot0.02=96\text{ €}$$</div>
+              <p><b>b)</b> The company pays out $600\cdot0.05+1200\cdot0.02=54$ € on average: at a price of $54$ €, $E(B)=0$.</p>
+              <div class="final">$E(B)=96\text{ €}\qquad 54\text{ €}$</div>
+            </div>
+          </details></div>
+        </div>
 
         <div class="recursos">
           <h3>Further reading</h3>
@@ -249,6 +348,6 @@ function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-the
 // Si s'hi ha arribat des d'una unitat concreta, les migues hi tornen.
 (function(){var f=new URLSearchParams(location.search).get('from');if(!f)return;var a=document.getElementById('bc-apunts');if(a)a.href=a.href.split('#')[0]+'#'+encodeURIComponent(f);})();
 </script>
-<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612131930"></script>
+<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612132200"></script>
 </body>
 </html>

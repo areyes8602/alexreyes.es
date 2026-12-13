@@ -37,6 +37,28 @@
 .dist-caps .fl { grid-row: 1 / span 2; grid-column: 2; align-self: center; color: var(--text-faint); }
 .dist-pos { font-size: 0.85rem; color: var(--text-faint); margin: 0.3rem 0 0; }
 .dist-pos a { color: inherit; }
+/* Temari oficial, quadernet de fórmules i casos */
+.temario { font-size: 0.88rem; color: var(--text-soft); margin: -0.4rem 0 1.2rem; }
+.temario .tm { display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--ap-teoria); border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35rem; margin-right: 0.3rem; }
+.fb { font-size: 0.8rem; margin: -0.2rem 0 0.7rem; color: var(--text-soft); }
+.fb::before { display: inline-block; width: 1.1em; font-weight: 700; }
+.fb-si::before { content: "✓"; color: #15803d; }
+.fb-no::before { content: "!"; color: #b45309; }
+span.fb { display: inline; margin: 0 0 0 0.3rem; }
+td.fb-si, td.fb-no { font-weight: 600; white-space: nowrap; }
+td.fb-si { color: #15803d; } td.fb-no { color: #b45309; }
+h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+.caso-met { color: var(--text-soft); margin: 0.3rem 0 0.8rem; }
+.example-box h3 .tipo { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); margin-left: 0.4rem; }
+.formules-clau td:first-child { white-space: nowrap; }
+.ficha-prob .statement { margin-top: 0.6rem; }
+/* Mini-app d'intervals */
+.ch-mu { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-int { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-int.fora { stroke: #dc2626; }
+.ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
+.ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
+.ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
@@ -161,23 +183,26 @@
     <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
       <div class="apunt-meta-row">
         <span class="section-label">IB Math AI HL · U13 · Distribuciones de probabilidad</span>
-        <span class="tag tag-orange">Apuntes de la unidad</span>
+        <span class="tag tag-orange">Teoría de la unidad</span>
       </div>
       <h1 style="margin:0">4. Esperanza y varianza</h1>
-      <p class="dist-pos">Apartado 4 de 13 · <a href="/aula/ib-ai-hl/apuntes/u13-distribuciones/">índice de los apuntes</a></p>
+      <p class="dist-pos">Apartado 4 de 14 · <a href="/aula/ib-ai-hl/apuntes/u13-distribuciones/">índice de los apuntes</a></p>
     </div>
     <!-- pdf-toolbar: off -->
 
     <article class="question-block" style="border:none;padding:0;background:none">
 
       <section class="apunt-section">
+        <p class="temario"><span class="tm">NM 4.7</span> <span class="tm">TANS 4.14</span> Esperanza y juego justo (NM); la varianza se usa en las transformaciones y combinaciones (TANS).</p>
 
         <div class="def-box">
           <h3>Definición</h3>
           <p>La <strong>esperanza</strong> (o media) es el valor medio de $X$ si repitiéramos el experimento muchísimas veces:</p>
           <div class="math-block">$$E(X)=\mu=\sum x\,P(X=x)$$</div>
+          <p class="fb fb-si">En el cuadernillo de fórmulas del IB</p>
           <p>La <strong>varianza</strong> mide cuánto se separan los valores de la media; la <strong>desviación típica</strong> es su raíz:</p>
           <div class="math-block">$$\operatorname{Var}(X)=E(X^2)-\big(E(X)\big)^2,\qquad E(X^2)=\sum x^2\,P(X=x),\qquad \sigma=\sqrt{\operatorname{Var}(X)}$$</div>
+          <p class="fb fb-no">No está en el cuadernillo de fórmulas: hay que saberla (solo trae la de la binomial y la de Poisson).</p>
         </div>
 
         <div class="tip-box">
@@ -196,15 +221,89 @@
           <p>Si $X$ es la ganancia de un jugador, el juego es <strong>justo</strong> cuando $E(X)=0$: a la larga ni se gana ni se pierde.</p>
         </div>
 
-        <div class="example-box">
-          <h3>Ejemplo</h3>
-          <p>Con $P(X=x)=0{,}1\,x$ para $x=1,2,3,4$ (el <a href="/aula/ib-ai-hl/apuntes/u13-distribuciones/01-variable-aleatoria/">ejemplo del apartado 1</a>):</p>
-          <div class="math-block">$$E(X)=1\cdot0{,}1+2\cdot0{,}2+3\cdot0{,}3+4\cdot0{,}4=3$$</div>
-          <div class="math-block">$$E(X^2)=1\cdot0{,}1+4\cdot0{,}2+9\cdot0{,}3+16\cdot0{,}4=10\qquad \operatorname{Var}(X)=10-3^2=1$$</div>
-        </div>
-
         <p>Escribe tu propia tabla (deja en blanco las columnas que no uses). La mini-app comprueba que sea una distribución de probabilidad, dibuja $P(X=x)$ y la escalera de $F(x)$, y calcula la esperanza y la varianza.</p>
         <div class="mini-app" data-app="taula"></div>
+
+        <h3 class="caso">Caso 1 · $E(X)$ y $\operatorname{Var}(X)$ de una tabla</h3>
+        <p class="caso-met">Multiplica cada valor por su probabilidad y suma; para la varianza, calcula antes $E(X^2)$. Con la CG50, 1-VAR con las probabilidades como frecuencias.</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 1 <span class="tipo">Directo</span></h3>
+          <p>$P(X=x)=0{,}1\,x$ para $x=1,2,3,4$ (el ejemplo 3 del apartado 1). Halla $E(X)$ y $\operatorname{Var}(X)$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$E(X)=1\cdot0{,}1+2\cdot0{,}2+3\cdot0{,}3+4\cdot0{,}4=3$$</div>
+              <div class="math-block">$$E(X^2)=1\cdot0{,}1+4\cdot0{,}2+9\cdot0{,}3+16\cdot0{,}4=10\qquad \operatorname{Var}(X)=10-3^2=1$$</div>
+              <div class="final">$E(X)=3\qquad \operatorname{Var}(X)=1$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Ejemplo 2 · Con valores negativos <span class="tipo">Directo</span></h3>
+          <div class="math-block">$$\begin{array}{c|cccc} x & -1 & 0 & 2 & 5 \\ \hline P(X=x) & 0{,}3 & 0{,}2 & 0{,}4 & 0{,}1 \end{array}$$</div>
+          <p>Halla la media, la varianza y la desviación típica de $X$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$E(X)=-0{,}3+0+0{,}8+0{,}5=1$$</div>
+              <div class="math-block">$$E(X^2)=1\cdot0{,}3+0+4\cdot0{,}4+25\cdot0{,}1=4{,}4\qquad \operatorname{Var}(X)=4{,}4-1^2=3{,}4\qquad \sigma=\sqrt{3{,}4}=1{,}84$$</div>
+              <p class="cg-l">CG50: List 1 = $-1,0,2,5$; List 2 = $0{,}3;\,0{,}2;\,0{,}4;\,0{,}1$; 1-VAR con Freq List2 → $\bar x=1$, $\sigma_x=1{,}84$.</p>
+              <div class="final">$E(X)=1\qquad \operatorname{Var}(X)=3{,}4\qquad \sigma=1{,}84$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Caso 2 · Dos incógnitas: la suma y la esperanza</h3>
+        <p class="caso-met">Plantea un sistema con $\sum P=1$ y con el valor de $E(X)$ que da el enunciado.</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 3 <span class="tipo">Directo</span></h3>
+          <div class="math-block">$$\begin{array}{c|cccc} x & 0 & 1 & 2 & 3 \\ \hline P(X=x) & 0{,}1 & a & b & 0{,}2 \end{array}\qquad E(X)=1{,}6$$</div>
+          <p>Halla $a$, $b$ y $\operatorname{Var}(X)$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$0{,}1+a+b+0{,}2=1\ \Rightarrow\ a+b=0{,}7\qquad a+2b+0{,}6=1{,}6\ \Rightarrow\ a+2b=1$$</div>
+              <p>Restando, $b=0{,}3$ y $a=0{,}4$. Luego:</p>
+              <div class="math-block">$$E(X^2)=0{,}4+4\cdot0{,}3+9\cdot0{,}2=3{,}4\qquad \operatorname{Var}(X)=3{,}4-1{,}6^2=0{,}84$$</div>
+              <div class="final">$a=0{,}4\qquad b=0{,}3\qquad \operatorname{Var}(X)=0{,}84$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Caso 3 · Juegos, ganancias y juego justo</h3>
+        <p class="caso-met">Define $G$ como la ganancia <strong>neta</strong> (lo que recibes menos lo que pagas), haz su tabla y calcula $E(G)$. Si $E(G)=0$ el juego es justo; el precio justo es el que hace $E(G)=0$.</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 4 · Un juego con un dado <span class="tipo">En contexto</span></h3>
+          <p>Por jugar se pagan $2$ €. Se lanza un dado: con un seis te dan $9$ €; con un $4$ o un $5$, $2$ €; con el resto, nada. a) ¿Es un juego justo? b) ¿Cuánto debería costar jugar para que lo fuera?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> Ganancia neta $G$: con un seis, $9-2=7$; con un $4$ o un $5$, $0$; si no, $-2$.</p>
+              <div class="math-block">$$\begin{array}{c|ccc} g & -2 & 0 & 7 \\ \hline P(G=g) & \tfrac36 & \tfrac26 & \tfrac16 \end{array}\qquad E(G)=-\tfrac66+0+\tfrac76=\tfrac16=0{,}167\text{ €}$$</div>
+              <p>No es justo: a la larga el jugador gana unos $17$ céntimos por partida.</p>
+              <p><b>b)</b> Lo que se recibe de media es $9\cdot\tfrac16+2\cdot\tfrac26=\tfrac{13}{6}=2{,}17$ €. Ese es el precio justo.</p>
+              <div class="final">$E(G)=0{,}167\text{ €}\qquad 2{,}17\text{ €}$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Ejemplo 5 · Una aseguradora <span class="tipo">En contexto</span></h3>
+          <p>Un seguro de móvil cuesta $150$ € al año. Cada año, con probabilidad $0{,}05$ la aseguradora paga una reparación de $600$ € y con probabilidad $0{,}02$ paga un móvil nuevo de $1200$ € (nunca las dos cosas). a) Halla el beneficio esperado por cliente. b) ¿Qué precio daría beneficio esperado cero?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> El beneficio $B$ vale $150$, $150-600=-450$ o $150-1200=-1050$:</p>
+              <div class="math-block">$$E(B)=150\cdot0{,}93-450\cdot0{,}05-1050\cdot0{,}02=96\text{ €}$$</div>
+              <p><b>b)</b> Lo que paga de media la aseguradora es $600\cdot0{,}05+1200\cdot0{,}02=54$ €: con un precio de $54$ €, $E(B)=0$.</p>
+              <div class="final">$E(B)=96\text{ €}\qquad 54\text{ €}$</div>
+            </div>
+          </details></div>
+        </div>
 
         <div class="recursos">
           <h3>Para ampliar</h3>
@@ -249,6 +348,6 @@ function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-the
 // Si s'hi ha arribat des d'una unitat concreta, les migues hi tornen.
 (function(){var f=new URLSearchParams(location.search).get('from');if(!f)return;var a=document.getElementById('bc-apunts');if(a)a.href=a.href.split('#')[0]+'#'+encodeURIComponent(f);})();
 </script>
-<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612131930"></script>
+<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612132200"></script>
 </body>
 </html>

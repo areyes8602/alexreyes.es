@@ -37,6 +37,28 @@
 .dist-caps .fl { grid-row: 1 / span 2; grid-column: 2; align-self: center; color: var(--text-faint); }
 .dist-pos { font-size: 0.85rem; color: var(--text-faint); margin: 0.3rem 0 0; }
 .dist-pos a { color: inherit; }
+/* Temari oficial, quadernet de fórmules i casos */
+.temario { font-size: 0.88rem; color: var(--text-soft); margin: -0.4rem 0 1.2rem; }
+.temario .tm { display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--ap-teoria); border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35rem; margin-right: 0.3rem; }
+.fb { font-size: 0.8rem; margin: -0.2rem 0 0.7rem; color: var(--text-soft); }
+.fb::before { display: inline-block; width: 1.1em; font-weight: 700; }
+.fb-si::before { content: "✓"; color: #15803d; }
+.fb-no::before { content: "!"; color: #b45309; }
+span.fb { display: inline; margin: 0 0 0 0.3rem; }
+td.fb-si, td.fb-no { font-weight: 600; white-space: nowrap; }
+td.fb-si { color: #15803d; } td.fb-no { color: #b45309; }
+h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+.caso-met { color: var(--text-soft); margin: 0.3rem 0 0.8rem; }
+.example-box h3 .tipo { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); margin-left: 0.4rem; }
+.formules-clau td:first-child { white-space: nowrap; }
+.ficha-prob .statement { margin-top: 0.6rem; }
+/* Mini-app d'intervals */
+.ch-mu { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-int { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-int.fora { stroke: #dc2626; }
+.ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
+.ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
+.ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
@@ -161,16 +183,17 @@
     <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
       <div class="apunt-meta-row">
         <span class="section-label">IB Math AI HL · U13 · Probability distributions</span>
-        <span class="tag tag-orange">Unit notes</span>
+        <span class="tag tag-orange">Unit theory</span>
       </div>
       <h1 style="margin:0">5. Binomial</h1>
-      <p class="dist-pos">Section 5 of 13 · <a href="/en/aula/ib-ai-hl/apuntes/u13-distribuciones/">contents</a></p>
+      <p class="dist-pos">Section 5 of 14 · <a href="/en/aula/ib-ai-hl/apuntes/u13-distribuciones/">contents</a></p>
     </div>
     <!-- pdf-toolbar: off -->
 
     <article class="question-block" style="border:none;padding:0;background:none">
 
       <section class="apunt-section">
+        <p class="temario"><span class="tm">SL 4.8</span> The binomial distribution, its mean and variance.</p>
 
         <div class="def-box">
           <h3>When it is binomial</h3>
@@ -186,7 +209,9 @@
         <div class="prop-box">
           <h3>Formulae</h3>
           <div class="math-block">$$P(X=r)=\binom{n}{r}p^{\,r}(1-p)^{\,n-r},\qquad r=0,1,\dots,n$$</div>
+          <p class="fb fb-no">Not in the formula booklet: learn it (use Bpd).</p>
           <div class="math-block">$$E(X)=np\qquad \operatorname{Var}(X)=np(1-p)$$</div>
+          <p class="fb fb-si">In the IB formula booklet</p>
         </div>
 
         <div class="tip-box">
@@ -199,13 +224,6 @@
           <p>For “at least 3” out of $10$ there is no need to subtract: Bcd with Lower $3$ and Upper $10$.</p>
         </div>
 
-        <div class="example-box">
-          <h3>Example</h3>
-          <p>$30\,\%$ of a shop's customers pay in cash. $10$ customers are chosen at random: $X\sim B(10,\ 0.3)$.</p>
-          <div class="math-block">$$P(X=3)=0.267\qquad P(X\le3)=0.650\qquad P(X\ge3)=1-P(X\le2)=0.617$$</div>
-          <div class="math-block">$$E(X)=10\cdot0.3=3\qquad \operatorname{Var}(X)=10\cdot0.3\cdot0.7=2.1$$</div>
-        </div>
-
         <div class="warn-box">
           <h3>Watch out</h3>
           <p>Translate the wording carefully before setting the limits: “at least 3” is $X\ge3$ (Lower $3$), “more than 3” is $X\ge4$ (Lower $4$) and “fewer than 3” is $X\le2$ (Upper $2$). If you subtract: $P(X\ge3)=1-P(X\le2)$, not $1-P(X\le3)$.</p>
@@ -213,6 +231,114 @@
 
         <p>Change $n$ and $p$ and choose an interval. Notice that with $p=0.5$ the distribution is symmetric and that, as $n$ grows, it becomes bell-shaped.</p>
         <div class="mini-app" data-app="binomial"></div>
+
+        <h3 class="caso">Case 1 · Recognising a binomial</h3>
+        <p class="caso-met">Check the four conditions and write down what a success is and the values of $n$ and $p$.</p>
+
+        <div class="example-box">
+          <h3>Example 1 <span class="tipo">Direct</span></h3>
+          <p>Which are binomial? a) The number of sixes in $12$ rolls of a die. b) The number of rolls until the first six. c) The number of aces when $5$ cards are dealt from a pack without replacement. d) The number of students wearing glasses in a random group of $25$, if $30\,\%$ of students wear glasses.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p>a) Yes: $B(12,\ \tfrac16)$. b) No: the number of trials is not fixed. c) No: without replacement the probability of an ace changes from one card to the next. d) Yes, in practice: $B(25,\ 0.3)$, if the school is large so that choosing one student hardly changes the proportion among the rest.</p>
+              <div class="final">a and d yes · b and c no</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Case 2 · Probabilities: exactly, at most, at least, between</h3>
+        <p class="caso-met">Turn the sentence into an inequality with $\le$ and enter Lower and Upper in Bcd. "More than $8$" is $X\ge9$; "fewer than $9$" is $X\le8$.</p>
+
+        <div class="example-box">
+          <h3>Example 2 <span class="tipo">Direct</span></h3>
+          <p>$X\sim B(15,\ 0.4)$. Find $P(X=6)$, $P(X\le4)$, $P(X&gt;8)$ and $P(5\le X&lt;9)$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$P(X=6)=0.207\qquad P(X\le4)=0.217$$</div>
+              <div class="math-block">$$P(X&gt;8)=P(9\le X\le15)=0.0950\qquad P(5\le X&lt;9)=P(5\le X\le8)=0.688$$</div>
+              <p class="cg-l">CG50: Bpd with x $6$; Bcd with Lower $0$ and Upper $4$; Lower $9$ and Upper $15$; Lower $5$ and Upper $8$. Numtrial $15$ and p $0.4$ every time.</p>
+              <div class="final">$0.207\qquad 0.217\qquad 0.0950\qquad 0.688$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Example 3 · Paying in cash <span class="tipo">In context</span></h3>
+          <p>$30\,\%$ of a shop's customers pay in cash. $10$ customers are chosen at random. Find the probability that exactly $3$, at most $3$ and at least $3$ of them pay in cash, and the expected number who pay in cash.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p>$X\sim B(10,\ 0.3)$, where a success is "pays in cash".</p>
+              <div class="math-block">$$P(X=3)=0.267\qquad P(X\le3)=0.650\qquad P(X\ge3)=1-P(X\le2)=0.617$$</div>
+              <div class="math-block">$$E(X)=10\cdot0.3=3\qquad \operatorname{Var}(X)=10\cdot0.3\cdot0.7=2.1$$</div>
+              <div class="final">$0.267\qquad 0.650\qquad 0.617\qquad E(X)=3$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Example 4 · Guessing <span class="tipo">In context</span></h3>
+          <p>A test has $20$ questions with $4$ options each and a student guesses every answer. a) Find the mean and standard deviation of the number of correct answers. b) At least $10$ correct answers are needed to pass. Find the probability of passing.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p>$X\sim B(20,\ 0.25)$.</p>
+              <div class="math-block">$$\text{a)}\ \ E(X)=20\cdot0.25=5\qquad \sigma=\sqrt{20\cdot0.25\cdot0.75}=1.94$$</div>
+              <div class="math-block">$$\text{b)}\ \ P(X\ge10)=P(10\le X\le20)=0.0139$$</div>
+              <p>Guessing gets a pass fewer than $2$ times in $100$.</p>
+              <div class="final">$E(X)=5\qquad \sigma=1.94\qquad 0.0139$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Case 3 · Finding $n$</h3>
+        <p class="caso-met">For "at least one", use the complement: $P(X\ge1)=1-(1-p)^n$. Solve for $n$ with logarithms or use a CG50 table to find the first $n$ that meets the condition.</p>
+
+        <div class="example-box">
+          <h3>Example 5 · At least one six <span class="tipo">In context</span></h3>
+          <p>What is the least number of times a die must be rolled so that the probability of getting at least one six is greater than $0.95$?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$1-\left(\tfrac56\right)^n&gt;0.95\ \Rightarrow\ \left(\tfrac56\right)^n&lt;0.05\ \Rightarrow\ n&gt;\frac{\ln0.05}{\ln(5/6)}=16.4$$</div>
+              <p>Dividing by $\ln(5/6)$, which is negative, reverses the inequality. Check: $16$ rolls give $0.946$ and $17$ give $0.955$.</p>
+              <p class="cg-l">CG50: <span class="cg">MENU</span> → <b>Table</b>, $Y1=1-(5\div6)^{X}$, SET from $10$ to $20$.</p>
+              <div class="final">$n=17$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Case 4 · Conditional probabilities and a binomial inside a binomial</h3>
+        <p class="caso-met">A conditional probability is worked out as usual, $P(A\mid B)=\frac{P(A\cap B)}{P(B)}$, with Bcd for each part. When the "success" of a new binomial is an event of another one, first find its probability $p$.</p>
+
+        <div class="example-box">
+          <h3>Example 6 · Archery <span class="tipo">In context</span></h3>
+          <p>An archer hits the target $70\,\%$ of the time, independently. She shoots $8$ arrows. Given that she hit the target at least $5$ times, find the probability that she hit it with all $8$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p>$X\sim B(8,\ 0.7)$. If she hits with all $8$, she has also hit at least $5$:</p>
+              <div class="math-block">$$P(X=8\mid X\ge5)=\frac{P(X=8)}{P(X\ge5)}=\frac{0.0576}{0.806}=0.0715$$</div>
+              <div class="final">$0.0715$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Example 7 · Boxes of eggs <span class="tipo">In context</span></h3>
+          <p>$5\,\%$ of the eggs from a farm arrive broken, independently. A box of $12$ eggs is accepted if at most one egg is broken. a) Find the probability that a box is accepted. b) A supermarket receives $10$ boxes: find the probability that all of them are accepted, and that at least $8$ are.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> Broken eggs in a box: $X\sim B(12,\ 0.05)$ and $p=P(X\le1)=0.882$.</p>
+              <p><b>b)</b> Now a success is "box accepted": $Y\sim B(10,\ 0.882)$, using the unrounded value of $p$.</p>
+              <div class="math-block">$$P(Y=10)=0.882^{10}=0.284\qquad P(Y\ge8)=0.895$$</div>
+              <div class="final">$0.882\qquad 0.284\qquad 0.895$</div>
+            </div>
+          </details></div>
+        </div>
 
         <div class="recursos">
           <h3>Further reading</h3>
@@ -259,6 +385,6 @@ function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-the
 // Si s'hi ha arribat des d'una unitat concreta, les migues hi tornen.
 (function(){var f=new URLSearchParams(location.search).get('from');if(!f)return;var a=document.getElementById('bc-apunts');if(a)a.href=a.href.split('#')[0]+'#'+encodeURIComponent(f);})();
 </script>
-<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612131930"></script>
+<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612132200"></script>
 </body>
 </html>

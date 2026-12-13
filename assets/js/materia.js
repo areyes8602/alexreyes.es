@@ -28,7 +28,7 @@
       aquest_mes: 'Aquest mes', res_mes: 'Res apuntat aquest mes.',
       ara_som: 'Ara som a la unitat @ de @', apunts_ultima: "Apunts de l'última classe", deures_prop: 'Deures per a la propera classe',
       deures_dia: 'Deures per al @', posats: 'Posats el @', ultimes: 'Últimes classes', totes: 'Totes',
-      cap_ex_ara: 'Cap examen anunciat de moment.', mat_u: 'Material de la unitat', mat_ap: 'Apunts', mat_ms: 'Apunts manuscrits', mat_ll: "Llista d'exercicis", mat_tot: 'Tota la unitat', apunts_aquella: "Apunts d'aquella classe", cerca_ph: 'Cerca apunts i exàmens',
+      cap_ex_ara: 'Cap examen anunciat de moment.', mat_u: 'Material de la unitat', mat_te: "Teoria de la unitat", mat_ap: "Apunts de classe", mat_ms: "Manuscrits de classe", mat_dte: "l'essencial, igual cada curs", mat_dap: "les classes d'aquest curs, en net", mat_dms: "les mateixes classes, tal com les escric", mat_ll: "Llista d'exercicis", mat_tot: 'Tota la unitat', apunts_aquella: "Apunts d'aquella classe", cerca_ph: 'Cerca apunts i exàmens',
     },
     es: {
       g: 'La materia', inici: 'Inicio', inici_s: 'Lo que toca ahora', cal: 'Calendario', cal_s: 'Exámenes, entregas, deberes y clases',
@@ -43,7 +43,7 @@
       aquest_mes: 'Este mes', res_mes: 'Nada apuntado este mes.',
       ara_som: 'Ahora estamos en la unidad @ de @', apunts_ultima: 'Apuntes de la última clase', deures_prop: 'Deberes para la próxima clase',
       deures_dia: 'Deberes para el @', posats: 'Puestos el @', ultimes: 'Últimas clases', totes: 'Todas',
-      cap_ex_ara: 'Ningún examen anunciado por ahora.', mat_u: 'Material de la unidad', mat_ap: 'Apuntes', mat_ms: 'Apuntes manuscritos', mat_ll: 'Lista de ejercicios', mat_tot: 'Toda la unidad', apunts_aquella: 'Apuntes de esa clase', cerca_ph: 'Buscar apuntes y exámenes',
+      cap_ex_ara: 'Ningún examen anunciado por ahora.', mat_u: 'Material de la unidad', mat_te: "Teoría de la unidad", mat_ap: "Apuntes de clase", mat_ms: "Manuscritos de clase", mat_dte: "lo esencial, igual cada curso", mat_dap: "las clases de este curso, a limpio", mat_dms: "las mismas clases, tal como las escribo", mat_ll: 'Lista de ejercicios', mat_tot: 'Toda la unidad', apunts_aquella: 'Apuntes de esa clase', cerca_ph: 'Buscar apuntes y exámenes',
     },
     en: {
       g: 'The subject', inici: 'Home', inici_s: "What's on now", cal: 'Calendar', cal_s: 'Exams, deadlines, homework and classes',
@@ -58,7 +58,7 @@
       aquest_mes: 'This month', res_mes: 'Nothing on this month.',
       ara_som: "We're on unit @ of @", apunts_ultima: 'Notes from the last class', deures_prop: 'Homework for the next class',
       deures_dia: 'Homework for @', posats: 'Set on @', ultimes: 'Recent classes', totes: 'All',
-      cap_ex_ara: 'No exam announced yet.', mat_u: 'Unit material', mat_ap: 'Notes', mat_ms: 'Handwritten notes', mat_ll: 'Exercise list', mat_tot: 'Whole unit', apunts_aquella: 'Notes from that class', cerca_ph: 'Search notes and exams',
+      cap_ex_ara: 'No exam announced yet.', mat_u: 'Unit material', mat_te: "Unit theory", mat_ap: "Class notes", mat_ms: "Handwritten class notes", mat_dte: "the essentials, the same every year", mat_dap: "this year's classes, written up", mat_dms: "the same classes, as I wrote them", mat_ll: 'Exercise list', mat_tot: 'Whole unit', apunts_aquella: 'Notes from that class', cerca_ph: 'Search notes and exams',
     },
   };
   const LOC = { ca: 'ca-ES', es: 'es-ES', en: 'en-GB' };
@@ -185,10 +185,14 @@
   // El material de la unitat d'ara, a un toc (l'Àlex, 10/12/2026: la pàgina és
   // per als alumnes). El que no hi és no surt.
   function materialAra(cfg, u, ambTota) {
-    const ll = [[u.apunts, 'apunts', 'mat_ap'], [u.manuscrits, 'manuscrit', 'mat_ms'], [u.fitxes, 'fitxa', 'mat_ll']]
-      .filter(x => x[0]).map(([h, i, k]) => `<a href="${esc(h)}">${ic(i)}${esc(T(k))}</a>`);
+    // Tres menes d'apunts (l'Àlex, 13/12/2026): la teoria de la unitat (fixa),
+    // els apunts de classe d'aquest curs i els manuscrits d'aquestes classes.
+    // Si n'hi ha teoria, una línia diu què és cadascun.
+    const ll = [[u.teoria, 'teoria', 'mat_te'], [u.apunts, 'apunts', 'mat_ap'], [u.manuscrits, 'manuscrit', 'mat_ms'], [u.fitxes, 'fitxa', 'mat_ll']]
+      .filter(x => x[0]).map(([h, i, k]) => `<a href="${esc(h)}"${k === 'mat_ll' ? '' : ` title="${esc(T(k.replace('mat_', 'mat_d')))}"`}>${ic(i)}${esc(T(k))}</a>`);
+    const nota = u.teoria ? `<p class="mt-mat-nota">${[['mat_te', u.teoria], ['mat_ap', u.apunts], ['mat_ms', u.manuscrits]].filter(x => x[1]).map(([k]) => `<b>${esc(T(k))}</b>: ${esc(T(k.replace('mat_', 'mat_d')))}`).join(' · ')}</p>` : '';
     if (ambTota && cfg.unitHref) ll.push(`<a href="${esc(cfg.unitHref(u.num))}" class="mt-mat-tot">${esc(T('mat_tot'))} →</a>`);
-    return ll.length ? `<div class="mt-mat"><span class="mt-mat-k">${esc(T('mat_u'))}</span>${ll.join('')}</div>` : '';
+    return ll.length ? `<div class="mt-mat"><span class="mt-mat-k">${esc(T('mat_u'))}</span>${ll.join('')}</div>${nota}` : '';
   }
   function blocDeures(cfg) {
     const de = deuresPendents(cfg)[0];
@@ -306,6 +310,7 @@
     examens: '<rect x="5.5" y="4" width="13" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/>',
     syllabus: '<path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 19.5A2 2 0 0 0 6 21.5h14M8.5 7.5h7"/>',
     cerca: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
+    teoria: '<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5Z"/><path d="M12 6.5v13"/>',
     apunts: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
     manuscrit: '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
     fitxa: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/>',
@@ -313,7 +318,8 @@
   };
   // El material de les unitats el pinten els hubs amb una emoji per tipus: aquí
   // es canvia per la icona de línia que li toca (l'Àlex, 10/12/2026: cap emoji).
-  const PER_EMOJI = { '📄': 'apunts', '✍️': 'manuscrit', '✍': 'manuscrit', '📝': 'fitxa', '📋': 'examens', '📐': 'formulari' };
+  if (!document.getElementById('mt-mat-nota-css')) document.head.insertAdjacentHTML('beforeend', '<style id="mt-mat-nota-css">.mt-mat-nota{font-size:.8rem;color:var(--text-faint);margin:.4rem 0 .9rem;line-height:1.5}.mt-mat-nota b{font-weight:600;color:var(--text-soft)}</style>');
+  const PER_EMOJI = { '📘': 'teoria', '📄': 'apunts', '✍️': 'manuscrit', '✍': 'manuscrit', '📝': 'fitxa', '📋': 'examens', '📐': 'formulari' };
   const icEmoji = e => PER_EMOJI[e] ? ic(PER_EMOJI[e]) : '';
   // El cercador de l'índex: un camp i dos botons, cap als dos bancs, amb el
   // text a l'adreça (els bancs llegeixen «q» del hash).

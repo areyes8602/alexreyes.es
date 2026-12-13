@@ -37,6 +37,28 @@
 .dist-caps .fl { grid-row: 1 / span 2; grid-column: 2; align-self: center; color: var(--text-faint); }
 .dist-pos { font-size: 0.85rem; color: var(--text-faint); margin: 0.3rem 0 0; }
 .dist-pos a { color: inherit; }
+/* Temari oficial, quadernet de fórmules i casos */
+.temario { font-size: 0.88rem; color: var(--text-soft); margin: -0.4rem 0 1.2rem; }
+.temario .tm { display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--ap-teoria); border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35rem; margin-right: 0.3rem; }
+.fb { font-size: 0.8rem; margin: -0.2rem 0 0.7rem; color: var(--text-soft); }
+.fb::before { display: inline-block; width: 1.1em; font-weight: 700; }
+.fb-si::before { content: "✓"; color: #15803d; }
+.fb-no::before { content: "!"; color: #b45309; }
+span.fb { display: inline; margin: 0 0 0 0.3rem; }
+td.fb-si, td.fb-no { font-weight: 600; white-space: nowrap; }
+td.fb-si { color: #15803d; } td.fb-no { color: #b45309; }
+h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+.caso-met { color: var(--text-soft); margin: 0.3rem 0 0.8rem; }
+.example-box h3 .tipo { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); margin-left: 0.4rem; }
+.formules-clau td:first-child { white-space: nowrap; }
+.ficha-prob .statement { margin-top: 0.6rem; }
+/* Mini-app d'intervals */
+.ch-mu { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-int { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-int.fora { stroke: #dc2626; }
+.ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
+.ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
+.ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
@@ -161,16 +183,17 @@
     <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
       <div class="apunt-meta-row">
         <span class="section-label">IB Math AI HL · U13 · Probability distributions</span>
-        <span class="tag tag-orange">Unit notes</span>
+        <span class="tag tag-orange">Unit theory</span>
       </div>
       <h1 style="margin:0">9. Combining variables</h1>
-      <p class="dist-pos">Section 9 of 13 · <a href="/en/aula/ib-ai-hl/apuntes/u13-distribuciones/">contents</a></p>
+      <p class="dist-pos">Section 9 of 14 · <a href="/en/aula/ib-ai-hl/apuntes/u13-distribuciones/">contents</a></p>
     </div>
     <!-- pdf-toolbar: off -->
 
     <article class="question-block" style="border:none;padding:0;background:none">
 
       <section class="apunt-section">
+        <p class="temario"><span class="tm">AHL 4.14</span> <span class="tm">AHL 4.15</span> <span class="tm">AHL 4.17</span> Linear combinations of independent variables (4.14), of normals (4.15) and sums of Poisson variables (4.17).</p>
 
         <div class="prop-box">
           <h3>Property</h3>
@@ -178,6 +201,7 @@
           <div class="math-block">$$E(aX\pm bY)=a\,E(X)\pm b\,E(Y)$$</div>
           <p>If, in addition, $X$ and $Y$ are <strong>independent</strong>:</p>
           <div class="math-block">$$\operatorname{Var}(aX\pm bY)=a^2\operatorname{Var}(X)+b^2\operatorname{Var}(Y)$$</div>
+          <p class="fb fb-si">In the IB formula booklet (for $n$ variables).</p>
           <p>The same holds for three or more variables.</p>
         </div>
 
@@ -201,22 +225,97 @@
           </ul>
         </div>
 
-        <div class="example-box">
-          <h3>Example: the lift</h3>
-          <p>A lift can carry $400$ kg. Men weigh $H\sim N(82,\ 9^2)$ and women $M\sim N(64,\ 7^2)$. Two men and three women get in, independently: $A=H+H+M+M+M$.</p>
-          <div class="math-block">$$E(A)=82+82+64+64+64=356\text{ kg}$$</div>
-          <div class="math-block">$$\operatorname{Var}(A)=9^2+9^2+7^2+7^2+7^2=309=17.58^2$$</div>
-          <div class="math-block">$$A\sim N(356,\ 17.58^2)\qquad P(A&gt;400)=0.00616$$</div>
-        </div>
-
-        <div class="example-box">
-          <h3>Example: comparing two variables</h3>
-          <p>Who wins? If $X\sim N(15.3,\ 2.2^2)$ and $Y\sim N(14.6,\ 1.7^2)$ are the times of two independent runners, the probability that the second one wins is $P(Y&lt;X)=P(X-Y&gt;0)$:</p>
-          <div class="math-block">$$D=X-Y\sim N(0.7,\ 2.2^2+1.7^2)=N(0.7,\ 2.78^2)\qquad P(D&gt;0)=0.599$$</div>
-        </div>
-
         <p>We simulate $kX$ (grey) and $X_1+\dots+X_k$ (colour) $4000$ times, with $X\sim N(10,\ 2^2)$. Both are centred in the same place, but look at the width.</p>
         <div class="mini-app" data-app="suma"></div>
+
+        <h3 class="caso">Case 1 · Sums and differences of two normals</h3>
+        <p class="caso-met">Find the mean and variance of the combination and write down its normal distribution. To compare two variables, $P(X&gt;Y)=P(X-Y&gt;0)$.</p>
+
+        <div class="example-box">
+          <h3>Example 1 <span class="tipo">Direct</span></h3>
+          <p>$X\sim N(20,\ 3^2)$ and $Y\sim N(15,\ 4^2)$ are independent. Find the distributions of $X+Y$, $X-Y$ and $2X-3Y$, and $P(X&gt;Y)$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$X+Y\sim N(35,\ 9+16)=N(35,\ 5^2)\qquad X-Y\sim N(5,\ 5^2)$$</div>
+              <div class="math-block">$$2X-3Y\sim N(40-45,\ 4\cdot9+9\cdot16)=N(-5,\ 180)$$</div>
+              <div class="math-block">$$P(X&gt;Y)=P(X-Y&gt;0)=0.841$$</div>
+              <div class="final">$N(35,5^2)\quad N(5,5^2)\quad N(-5,180)\quad 0.841$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Example 2 · Two runners <span class="tipo">In context</span></h3>
+          <p>The times (in s) of two independent runners are $X\sim N(15.3,\ 2.2^2)$ and $Y\sim N(14.6,\ 1.7^2)$. Find the probability that the second runner wins.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p>The second runner wins with the shorter time: $P(Y&lt;X)=P(X-Y&gt;0)$.</p>
+              <div class="math-block">$$D=X-Y\sim N(0.7,\ 2.2^2+1.7^2)=N(0.7,\ 2.78^2)\qquad P(D&gt;0)=0.599$$</div>
+              <div class="final">$0.599$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Case 2 · Adding several individuals</h3>
+        <p class="caso-met">Write the sum term by term, one term per individual. $n$ individuals give $X_1+\dots+X_n$, with variance $n\operatorname{Var}(X)$, not $nX$, which would have $n^2\operatorname{Var}(X)$.</p>
+
+        <div class="example-box">
+          <h3>Example 3 · The lift <span class="tipo">In context</span></h3>
+          <p>A lift has a limit of $400$ kg. Men weigh $H\sim N(82,\ 9^2)$ and women $M\sim N(64,\ 7^2)$. Two men and three women, chosen at random, get in. Find the probability that the limit is exceeded.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$A=H_1+H_2+M_1+M_2+M_3\qquad E(A)=2\cdot82+3\cdot64=356\text{ kg}$$</div>
+              <div class="math-block">$$\operatorname{Var}(A)=2\cdot9^2+3\cdot7^2=309=17.58^2\qquad P(A&gt;400)=0.00616$$</div>
+              <div class="final">$0.00616$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Example 4 · A row of bricks <span class="tipo">In context</span></h3>
+          <p>Each brick is $L\sim N(2.5,\ 0.1^2)$ dm long. $20$ are laid in a row. a) Find the probability that the row is longer than $51$ dm. b) What would you get using $20L$, and why is it wrong?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$\text{a)}\ \ S=L_1+\dots+L_{20}\sim N(50,\ 20\cdot0.1^2)=N(50,\ 0.447^2)\qquad P(S&gt;51)=0.0127$$</div>
+              <p><b>b)</b> $20L\sim N(50,\ 2^2)$ would give $P=0.309$. But $20L$ is one brick multiplied by $20$: it assumes all $20$ deviate in the same way. With different bricks some are too long and some too short, so the sum varies much less.</p>
+              <div class="final">$0.0127$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Example 5 · Fruit on the scales <span class="tipo">In context</span></h3>
+          <p>Apples weigh $A\sim N(140,\ 6^2)$ g and oranges $N\sim N(200,\ 9^2)$ g. Find the probability that $3$ apples weigh more than $2$ oranges.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$D=A_1+A_2+A_3-N_1-N_2\qquad E(D)=420-400=20$$</div>
+              <div class="math-block">$$\operatorname{Var}(D)=3\cdot6^2+2\cdot9^2=270=16.43^2\qquad P(D&gt;0)=0.888$$</div>
+              <p>The variances add even though the oranges are subtracted.</p>
+              <div class="final">$0.888$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Case 3 · Combining Poisson variables</h3>
+        <p class="caso-met">A sum of independent Poisson variables is Poisson. A difference is not: its mean is $m_1-m_2$ but its variance is $m_1+m_2$, and a Poisson variable needs its mean to equal its variance.</p>
+
+        <div class="example-box">
+          <h3>Example 6 · Emails <span class="tipo">In context</span></h3>
+          <p>You receive on average $6$ work emails and $4$ personal emails a day, independently. a) Find the probability of receiving more than $12$ in total. b) Find the mean and variance of the difference between work and personal emails. Is it Poisson?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$\text{a)}\ \ T\sim Po(10)\qquad P(T&gt;12)=1-P(T\le12)=0.208$$</div>
+              <p><b>b)</b> $E(D)=6-4=2$ and $\operatorname{Var}(D)=6+4=10$. It is not Poisson: the mean and the variance are different (and it can also be negative).</p>
+              <div class="final">$0.208\qquad E(D)=2\qquad \operatorname{Var}(D)=10$</div>
+            </div>
+          </details></div>
+        </div>
 
         <div class="recursos">
           <h3>Further reading</h3>
@@ -263,6 +362,6 @@ function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-the
 // Si s'hi ha arribat des d'una unitat concreta, les migues hi tornen.
 (function(){var f=new URLSearchParams(location.search).get('from');if(!f)return;var a=document.getElementById('bc-apunts');if(a)a.href=a.href.split('#')[0]+'#'+encodeURIComponent(f);})();
 </script>
-<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612131930"></script>
+<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612132200"></script>
 </body>
 </html>

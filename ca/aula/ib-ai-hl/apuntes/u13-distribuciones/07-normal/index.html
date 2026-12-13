@@ -37,6 +37,28 @@
 .dist-caps .fl { grid-row: 1 / span 2; grid-column: 2; align-self: center; color: var(--text-faint); }
 .dist-pos { font-size: 0.85rem; color: var(--text-faint); margin: 0.3rem 0 0; }
 .dist-pos a { color: inherit; }
+/* Temari oficial, quadernet de fórmules i casos */
+.temario { font-size: 0.88rem; color: var(--text-soft); margin: -0.4rem 0 1.2rem; }
+.temario .tm { display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--ap-teoria); border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35rem; margin-right: 0.3rem; }
+.fb { font-size: 0.8rem; margin: -0.2rem 0 0.7rem; color: var(--text-soft); }
+.fb::before { display: inline-block; width: 1.1em; font-weight: 700; }
+.fb-si::before { content: "✓"; color: #15803d; }
+.fb-no::before { content: "!"; color: #b45309; }
+span.fb { display: inline; margin: 0 0 0 0.3rem; }
+td.fb-si, td.fb-no { font-weight: 600; white-space: nowrap; }
+td.fb-si { color: #15803d; } td.fb-no { color: #b45309; }
+h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+.caso-met { color: var(--text-soft); margin: 0.3rem 0 0.8rem; }
+.example-box h3 .tipo { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); margin-left: 0.4rem; }
+.formules-clau td:first-child { white-space: nowrap; }
+.ficha-prob .statement { margin-top: 0.6rem; }
+/* Mini-app d'intervals */
+.ch-mu { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-int { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-int.fora { stroke: #dc2626; }
+.ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
+.ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
+.ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
@@ -161,16 +183,17 @@
     <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
       <div class="apunt-meta-row">
         <span class="section-label">IB Math AI HL · U13 · Distribucions de probabilitat</span>
-        <span class="tag tag-orange">Apunts de la unitat</span>
+        <span class="tag tag-orange">Teoria de la unitat</span>
       </div>
       <h1 style="margin:0">7. Normal</h1>
-      <p class="dist-pos">Apartat 7 de 13 · <a href="/ca/aula/ib-ai-hl/apuntes/u13-distribuciones/">índex dels apunts</a></p>
+      <p class="dist-pos">Apartat 7 de 14 · <a href="/ca/aula/ib-ai-hl/apuntes/u13-distribuciones/">índex dels apunts</a></p>
     </div>
     <!-- pdf-toolbar: off -->
 
     <article class="question-block" style="border:none;padding:0;background:none">
 
       <section class="apunt-section">
+        <p class="temario"><span class="tm">NM 4.9</span> La distribució normal, la normal inversa i la tipificació.</p>
 
         <div class="def-box">
           <h3>Definició</h3>
@@ -183,7 +206,7 @@
           <ul>
             <li>Mitjana, mediana i moda coincideixen a $\mu$.</li>
             <li>Regla $68$–$95$–$99{,}7$: entre $\mu\pm\sigma$ hi ha el $68\,\%$ dels valors; entre $\mu\pm2\sigma$, el $95\,\%$; entre $\mu\pm3\sigma$, el $99{,}7\,\%$.</li>
-            <li><strong>Tipificar:</strong> si $X\sim N(\mu,\sigma^2)$, aleshores $Z=\dfrac{X-\mu}{\sigma}\sim N(0,1)$. El valor $z$ diu a quantes desviacions típiques és $x$ de la mitjana.</li>
+            <li><strong>Tipificar:</strong> si $X\sim N(\mu,\sigma^2)$, aleshores $Z=\dfrac{X-\mu}{\sigma}\sim N(0,1)$. El valor $z$ diu a quantes desviacions típiques és $x$ de la mitjana. <span class="fb fb-no">No és al quadernet</span></li>
           </ul>
         </div>
 
@@ -197,21 +220,138 @@
           <p>Si et falta $\mu$ o $\sigma$, tipifica: InvN amb $\sigma=1$ i $\mu=0$ dona la $z$, i resols $z=\dfrac{k-\mu}{\sigma}$.</p>
         </div>
 
-        <div class="example-box">
-          <h3>Exemple</h3>
-          <p>L'alçada dels alumnes d'un centre és $X\sim N(170,\ 8^2)$ (en cm).</p>
-          <div class="math-block">$$P(160&lt;X&lt;180)=0{,}789\qquad P(X&gt;185)=0{,}0304$$</div>
-          <p>El $5\,\%$ més alt fa més de $k$: $P(X&lt;k)=0{,}95\Rightarrow k=183{,}2$ cm.</p>
-        </div>
-
-        <div class="example-box">
-          <h3>Exemple: falta la desviació típica</h3>
-          <p>Unes pomes pesen de mitjana $145$ g i el $5\,\%$ pesa més de $170$ g. Com que $P(Z&lt;z)=0{,}95$ dona $z=1{,}645$:</p>
-          <div class="math-block">$$1{,}645=\frac{170-145}{\sigma}\ \Rightarrow\ \sigma=\frac{25}{1{,}645}=15{,}2\text{ g}$$</div>
-        </div>
-
         <p>Escriu $\mu$, $\sigma$ i els extrems $a$ i $b$ (deixa'n un en blanc per a «menor que» o «major que»). A sota, la normal inversa. Els valors de l'eix són $\mu\pm\sigma$, $\mu\pm2\sigma$ i $\mu\pm3\sigma$: comprova-ho amb la regla $68$–$95$–$99{,}7$.</p>
         <div class="mini-app" data-app="normal"></div>
+
+        <h3 class="caso">Cas 1 · Probabilitats directes</h3>
+        <p class="caso-met">Fes un esbós de la campana amb la zona que busques i fes servir Ncd. Un esbós evita la meitat dels errors.</p>
+
+        <div class="example-box">
+          <h3>Exemple 1 <span class="tipo">Directe</span></h3>
+          <p>$X\sim N(50,\ 6^2)$. Troba $P(X&lt;45)$, $P(44&lt;X&lt;56)$ i $P(X&gt;62)$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$P(X&lt;45)=0{,}202\qquad P(44&lt;X&lt;56)=0{,}683\qquad P(X&gt;62)=0{,}0228$$</div>
+              <p>La segona és $\mu\pm\sigma$ i la tercera, més enllà de $\mu+2\sigma$: quadren amb la regla $68$–$95$–$99{,}7$ ($68\,\%$ i la meitat de $5\,\%$).</p>
+              <div class="final">$0{,}202\qquad 0{,}683\qquad 0{,}0228$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Exemple 2 · Altures <span class="tipo">En context</span></h3>
+          <p>L'altura dels alumnes d'un centre és $X\sim N(170,\ 8^2)$, en cm. a) Quina proporció fa entre $160$ i $180$ cm? b) I més de $185$ cm? c) En un grup de $30$, quants alumnes s'espera que facin més de $185$ cm?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$\text{a)}\ \ P(160&lt;X&lt;180)=0{,}789\qquad \text{b)}\ \ P(X&gt;185)=0{,}0304$$</div>
+              <p><b>c)</b> $30\cdot0{,}0304=0{,}912$: aproximadament un.</p>
+              <div class="final">$0{,}789\qquad 0{,}0304\qquad 0{,}912$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Cas 2 · La normal inversa</h3>
+        <p class="caso-met">Saps la probabilitat i busques el valor: InvN amb la cua adequada. «El $5\,\%$ més alt» és Tail Right amb Area $0{,}05$, o Tail Left amb Area $0{,}95$. Per a un interval centrat en $\mu$, Tail Central.</p>
+
+        <div class="example-box">
+          <h3>Exemple 3 · El 5 % més alt <span class="tipo">En context</span></h3>
+          <p>Amb les altures $X\sim N(170,\ 8^2)$ de l'exemple anterior, troba l'altura $k$ que només supera el $5\,\%$ dels alumnes.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$P(X&gt;k)=0{,}05\ \Leftrightarrow\ P(X&lt;k)=0{,}95\ \Rightarrow\ k=183{,}2\text{ cm}$$</div>
+              <p class="cg-l">CG50: InvN, Tail Left, Area $0{,}95$, $\sigma=8$, $\mu=170$.</p>
+              <div class="final">$k=183{,}2\text{ cm}$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Exemple 4 · Un interval simètric <span class="tipo">Directe</span></h3>
+          <p>$X\sim N(40,\ 6^2)$. Troba $a$ tal que $P(40-a&lt;X&lt;40+a)=0{,}9$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p>Fora queden $0{,}05$ per cada banda, així que $40+a$ deixa $0{,}95$ a la seva esquerra: $z=1{,}645$.</p>
+              <div class="math-block">$$a=1{,}645\cdot6=9{,}87$$</div>
+              <p class="cg-l">CG50: InvN, Tail Central, Area $0{,}9$, $\sigma=6$, $\mu=40$ → $30{,}13$ i $49{,}87$.</p>
+              <div class="final">$a=9{,}87$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Cas 3 · $\mu$ o $\sigma$ desconegudes</h3>
+        <p class="caso-met">InvN no serveix si falta un paràmetre. Busca la $z$ a la normal estàndard ($\sigma=1$, $\mu=0$) i planteja $z=\dfrac{x-\mu}{\sigma}$. Si falten tots dos, necessites dues dades i un sistema.</p>
+
+        <div class="example-box">
+          <h3>Exemple 5 · Pomes <span class="tipo">En context</span></h3>
+          <p>Unes pomes pesen de mitjana $145$ g i el $5\,\%$ pesa més de $170$ g. Troba la desviació típica.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p>$P(Z&lt;z)=0{,}95$ dona $z=1{,}645$:</p>
+              <div class="math-block">$$1{,}645=\frac{170-145}{\sigma}\ \Rightarrow\ \sigma=\frac{25}{1{,}645}=15{,}2\text{ g}$$</div>
+              <div class="final">$\sigma=15{,}2\text{ g}$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Exemple 6 · Omplir ampolles <span class="tipo">En context</span></h3>
+          <p>Una màquina omple ampolles amb una desviació típica de $4$ ml. Quina mitjana cal programar perquè només el $2\,\%$ de les ampolles tingui menys de $500$ ml?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p>$P(Z&lt;z)=0{,}02$ dona $z=-2{,}054$:</p>
+              <div class="math-block">$$-2{,}054=\frac{500-\mu}{4}\ \Rightarrow\ \mu=500+2{,}054\cdot4=508{,}2\text{ ml}$$</div>
+              <div class="final">$\mu=508{,}2\text{ ml}$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Exemple 7 · Totes dues desconegudes <span class="tipo">En context</span></h3>
+          <p>Unes peces tenen una longitud normal. El $20\,\%$ fa menys de $9{,}8$ cm i el $5\,\%$, més de $10{,}6$ cm. Troba $\mu$ i $\sigma$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p>Tail Left, Area $0{,}2$ → $z=-0{,}8416$; Tail Right, Area $0{,}05$ → $z=1{,}6449$.</p>
+              <div class="math-block">$$\mu-0{,}8416\,\sigma=9{,}8\qquad \mu+1{,}6449\,\sigma=10{,}6$$</div>
+              <p>Restant, $2{,}4865\,\sigma=0{,}8$, així que $\sigma=0{,}322$ i $\mu=9{,}8+0{,}8416\cdot0{,}322=10{,}07$.</p>
+              <div class="final">$\mu=10{,}07\text{ cm}\qquad \sigma=0{,}322\text{ cm}$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Cas 4 · Normal amb binomial i condicionades</h3>
+        <p class="caso-met">Si tries diversos elements i comptes quants compleixen alguna cosa, la probabilitat d'un surt de la normal i el recompte és una binomial. En una condicionada, dibuixa les dues zones: la intersecció sol ser la més petita.</p>
+
+        <div class="example-box">
+          <h3>Exemple 8 · Aprovar l'examen <span class="tipo">En context</span></h3>
+          <p>Les notes d'un examen segueixen $N(65,\ 12^2)$ i s'aprova amb $50$ o més. Es trien $10$ alumnes a l'atzar. Troba la probabilitat que aprovin tots i la que n'aprovin almenys $9$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p>Un alumne: $p=P(X\ge50)=0{,}894$. El nombre d'aprovats és $Y\sim B(10;\ 0{,}894)$:</p>
+              <div class="math-block">$$P(Y=10)=0{,}894^{10}=0{,}327\qquad P(Y\ge9)=0{,}714$$</div>
+              <div class="final">$0{,}327\qquad 0{,}714$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Exemple 9 · La bateria <span class="tipo">En context</span></h3>
+          <p>La durada de la bateria d'un mòbil és $N(20;\ 2{,}5^2)$ hores. Sabent que una bateria ha durat més de $18$ hores, troba la probabilitat que duri més de $22$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$P(X&gt;22\mid X&gt;18)=\frac{P(X&gt;22)}{P(X&gt;18)}=\frac{0{,}212}{0{,}788}=0{,}269$$</div>
+              <div class="final">$0{,}269$</div>
+            </div>
+          </details></div>
+        </div>
 
         <div class="recursos">
           <h3>Per ampliar</h3>
@@ -259,6 +399,6 @@ function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-the
 // Si s'hi ha arribat des d'una unitat concreta, les migues hi tornen.
 (function(){var f=new URLSearchParams(location.search).get('from');if(!f)return;var a=document.getElementById('bc-apunts');if(a)a.href=a.href.split('#')[0]+'#'+encodeURIComponent(f);})();
 </script>
-<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612131930"></script>
+<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612132200"></script>
 </body>
 </html>

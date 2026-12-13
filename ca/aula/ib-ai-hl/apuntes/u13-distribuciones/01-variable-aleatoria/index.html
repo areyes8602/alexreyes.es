@@ -37,6 +37,28 @@
 .dist-caps .fl { grid-row: 1 / span 2; grid-column: 2; align-self: center; color: var(--text-faint); }
 .dist-pos { font-size: 0.85rem; color: var(--text-faint); margin: 0.3rem 0 0; }
 .dist-pos a { color: inherit; }
+/* Temari oficial, quadernet de fórmules i casos */
+.temario { font-size: 0.88rem; color: var(--text-soft); margin: -0.4rem 0 1.2rem; }
+.temario .tm { display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--ap-teoria); border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35rem; margin-right: 0.3rem; }
+.fb { font-size: 0.8rem; margin: -0.2rem 0 0.7rem; color: var(--text-soft); }
+.fb::before { display: inline-block; width: 1.1em; font-weight: 700; }
+.fb-si::before { content: "✓"; color: #15803d; }
+.fb-no::before { content: "!"; color: #b45309; }
+span.fb { display: inline; margin: 0 0 0 0.3rem; }
+td.fb-si, td.fb-no { font-weight: 600; white-space: nowrap; }
+td.fb-si { color: #15803d; } td.fb-no { color: #b45309; }
+h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+.caso-met { color: var(--text-soft); margin: 0.3rem 0 0.8rem; }
+.example-box h3 .tipo { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); margin-left: 0.4rem; }
+.formules-clau td:first-child { white-space: nowrap; }
+.ficha-prob .statement { margin-top: 0.6rem; }
+/* Mini-app d'intervals */
+.ch-mu { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-int { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-int.fora { stroke: #dc2626; }
+.ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
+.ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
+.ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
@@ -161,16 +183,17 @@
     <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
       <div class="apunt-meta-row">
         <span class="section-label">IB Math AI HL · U13 · Distribucions de probabilitat</span>
-        <span class="tag tag-orange">Apunts de la unitat</span>
+        <span class="tag tag-orange">Teoria de la unitat</span>
       </div>
       <h1 style="margin:0">1. Variable aleatòria</h1>
-      <p class="dist-pos">Apartat 1 de 13 · <a href="/ca/aula/ib-ai-hl/apuntes/u13-distribuciones/">índex dels apunts</a></p>
+      <p class="dist-pos">Apartat 1 de 14 · <a href="/ca/aula/ib-ai-hl/apuntes/u13-distribuciones/">índex dels apunts</a></p>
     </div>
     <!-- pdf-toolbar: off -->
 
     <article class="question-block" style="border:none;padding:0;background:none">
 
       <section class="apunt-section">
+        <p class="temario"><span class="tm">NM 4.7</span> Variables aleatòries discretes i les seves distribucions de probabilitat.</p>
 
         <div class="def-box">
           <h3>Definició</h3>
@@ -179,18 +202,100 @@
           <div class="math-block">$$\begin{array}{c|cccc} x & x_1 & x_2 & \cdots & x_n \\ \hline P(X=x) & p_1 & p_2 & \cdots & p_n \end{array}$$</div>
           <p>Perquè sigui una distribució de probabilitat s'han de complir dues condicions:</p>
           <div class="math-block">$$0\le P(X=x)\le 1 \qquad\text{i}\qquad \sum P(X=x)=1$$</div>
+          <p class="fb fb-no">No és al quadernet de fórmules: cal saber-la</p>
+        </div>
+
+        <h3 class="caso">Cas 1 · Construir la distribució</h3>
+        <p class="caso-met">Escriu tots els valors que pot prendre $X$, calcula la probabilitat de cadascun i comprova que sumen $1$.</p>
+
+        <div class="example-box">
+          <h3>Exemple 1 · Dues monedes <span class="tipo">Directe</span></h3>
+          <p>Llancem dues monedes i $X$ és el nombre de cares. Construeix la distribució de probabilitat de $X$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p>Hi ha quatre resultats igual de probables (cara-cara, cara-creu, creu-cara i creu-creu), cadascun amb probabilitat $\tfrac14$. Una sola cara surt en dos d'ells:</p>
+              <div class="math-block">$$\begin{array}{c|ccc} x & 0 & 1 & 2 \\ \hline P(X=x) & \tfrac14 & \tfrac12 & \tfrac14 \end{array}\qquad \tfrac14+\tfrac12+\tfrac14=1$$</div>
+              <div class="final">$P(X=0)=\tfrac14\quad P(X=1)=\tfrac12\quad P(X=2)=\tfrac14$</div>
+            </div>
+          </details></div>
         </div>
 
         <div class="example-box">
-          <h3>Exemple</h3>
-          <p>Llancem dues monedes i $X$ és el nombre de cares. Els resultats possibles són CC, C+, +C i ++, tots amb probabilitat $\tfrac14$:</p>
-          <div class="math-block">$$\begin{array}{c|ccc} x & 0 & 1 & 2 \\ \hline P(X=x) & \tfrac14 & \tfrac12 & \tfrac14 \end{array}\qquad \tfrac14+\tfrac12+\tfrac14=1\ \checkmark$$</div>
+          <h3>Exemple 2 · Boles sense retorn <span class="tipo">En context</span></h3>
+          <p>Una capsa té $3$ boles vermelles i $2$ de blaves. Se'n treuen dues, una darrere l'altra i sense retornar-les, i $X$ és el nombre de boles vermelles. Construeix la distribució de $X$ i troba la probabilitat de treure'n almenys una de vermella.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p>Sense retorn, la segona extracció depèn de la primera (un diagrama d'arbre ajuda):</p>
+              <div class="math-block">$$P(X=0)=\tfrac25\cdot\tfrac14=0{,}1\qquad P(X=2)=\tfrac35\cdot\tfrac24=0{,}3$$</div>
+              <div class="math-block">$$P(X=1)=\tfrac35\cdot\tfrac24+\tfrac25\cdot\tfrac34=0{,}6$$</div>
+              <p>Sumen $0{,}1+0{,}6+0{,}3=1$. Almenys una vermella és el contrari de cap: $P(X\ge1)=1-0{,}1=0{,}9$.</p>
+              <div class="final">$P(X=0)=0{,}1\quad P(X=1)=0{,}6\quad P(X=2)=0{,}3\qquad P(X\ge1)=0{,}9$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Cas 2 · Trobar una constant</h3>
+        <p class="caso-met">Si la taula o la fórmula té una incògnita, planteja $\sum P(X=x)=1$. Amb dues incògnites cal una altra dada, normalment l'esperança (apartat 4). Al final, comprova que totes les probabilitats queden entre $0$ i $1$.</p>
+
+        <div class="example-box">
+          <h3>Exemple 3 · Una fórmula <span class="tipo">Directe</span></h3>
+          <p>$P(X=x)=k\,x$ per a $x=1,2,3,4$. Troba $k$ i $P(X\ge3)$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$k(1+2+3+4)=1\ \Rightarrow\ 10k=1\ \Rightarrow\ k=0{,}1$$</div>
+              <p>Les probabilitats són $0{,}1$, $0{,}2$, $0{,}3$ i $0{,}4$, així que $P(X\ge3)=0{,}3+0{,}4=0{,}7$.</p>
+              <div class="final">$k=0{,}1\qquad P(X\ge3)=0{,}7$</div>
+            </div>
+          </details></div>
         </div>
 
         <div class="example-box">
-          <h3>Exemple: trobar una constant</h3>
-          <p>$P(X=x)=k\,x$ per a $x=1,2,3,4$. Com que les probabilitats sumen $1$:</p>
-          <div class="math-block">$$k(1+2+3+4)=1\ \Rightarrow\ 10k=1\ \Rightarrow\ k=0{,}1$$</div>
+          <h3>Exemple 4 · Una taula <span class="tipo">Directe</span></h3>
+          <div class="math-block">$$\begin{array}{c|cccc} x & 0 & 1 & 2 & 3 \\ \hline P(X=x) & 0{,}1 & 2k & k & 0{,}3 \end{array}$$</div>
+          <p>Troba $k$, $P(X\ge1)$ i $P(X\le1)$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$0{,}1+2k+k+0{,}3=1\ \Rightarrow\ 3k=0{,}6\ \Rightarrow\ k=0{,}2$$</div>
+              <div class="math-block">$$P(X\ge1)=1-P(X=0)=0{,}9\qquad P(X\le1)=0{,}1+0{,}4=0{,}5$$</div>
+              <div class="final">$k=0{,}2\qquad P(X\ge1)=0{,}9\qquad P(X\le1)=0{,}5$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Exemple 5 · La constant divideix <span class="tipo">Directe</span></h3>
+          <p>$P(X=x)=\dfrac{x^2}{c}$ per a $x=1,2,3,4$. Troba $c$ i $P(X&gt;2)$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$\frac{1+4+9+16}{c}=1\ \Rightarrow\ c=30$$</div>
+              <div class="math-block">$$P(X&gt;2)=P(X=3)+P(X=4)=\frac{9+16}{30}=\frac{25}{30}=0{,}833$$</div>
+              <div class="final">$c=30\qquad P(X&gt;2)=0{,}833$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Cas 3 · Probabilitats a partir de la taula</h3>
+        <p class="caso-met">Suma les probabilitats dels valors que compleixen la condició, traduint bé «almenys», «més de» i «com a màxim». Per a una condicionada, $P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}$, amb les dues probabilitats tretes de la taula.</p>
+
+        <div class="example-box">
+          <h3>Exemple 6 · Gols en un partit <span class="tipo">En context</span></h3>
+          <p>El nombre de gols $X$ que marca un equip en un partit segueix aquesta distribució:</p>
+          <div class="math-block">$$\begin{array}{c|ccccc} x & 0 & 1 & 2 & 3 & 4 \\ \hline P(X=x) & 0{,}25 & 0{,}35 & 0{,}20 & 0{,}15 & 0{,}05 \end{array}$$</div>
+          <p>a) Troba la probabilitat que marqui almenys dos gols. b) Sabent que ha marcat, troba la probabilitat que n'hagi marcat almenys dos.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> $P(X\ge2)=0{,}20+0{,}15+0{,}05=0{,}40$.</p>
+              <p><b>b)</b> «Ha marcat» és $X\ge1$, amb probabilitat $1-0{,}25=0{,}75$. Si $X\ge2$, també $X\ge1$, així que la intersecció és $X\ge2$:</p>
+              <div class="math-block">$$P(X\ge2\mid X\ge1)=\frac{0{,}40}{0{,}75}=0{,}533$$</div>
+              <div class="final">$0{,}40\qquad 0{,}533$</div>
+            </div>
+          </details></div>
         </div>
 
         <div class="recursos">
@@ -237,6 +342,6 @@ function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-the
 // Si s'hi ha arribat des d'una unitat concreta, les migues hi tornen.
 (function(){var f=new URLSearchParams(location.search).get('from');if(!f)return;var a=document.getElementById('bc-apunts');if(a)a.href=a.href.split('#')[0]+'#'+encodeURIComponent(f);})();
 </script>
-<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612131930"></script>
+<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612132200"></script>
 </body>
 </html>

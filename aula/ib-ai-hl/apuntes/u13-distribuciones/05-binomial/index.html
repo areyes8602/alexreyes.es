@@ -37,6 +37,28 @@
 .dist-caps .fl { grid-row: 1 / span 2; grid-column: 2; align-self: center; color: var(--text-faint); }
 .dist-pos { font-size: 0.85rem; color: var(--text-faint); margin: 0.3rem 0 0; }
 .dist-pos a { color: inherit; }
+/* Temari oficial, quadernet de fórmules i casos */
+.temario { font-size: 0.88rem; color: var(--text-soft); margin: -0.4rem 0 1.2rem; }
+.temario .tm { display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--ap-teoria); border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35rem; margin-right: 0.3rem; }
+.fb { font-size: 0.8rem; margin: -0.2rem 0 0.7rem; color: var(--text-soft); }
+.fb::before { display: inline-block; width: 1.1em; font-weight: 700; }
+.fb-si::before { content: "✓"; color: #15803d; }
+.fb-no::before { content: "!"; color: #b45309; }
+span.fb { display: inline; margin: 0 0 0 0.3rem; }
+td.fb-si, td.fb-no { font-weight: 600; white-space: nowrap; }
+td.fb-si { color: #15803d; } td.fb-no { color: #b45309; }
+h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+.caso-met { color: var(--text-soft); margin: 0.3rem 0 0.8rem; }
+.example-box h3 .tipo { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); margin-left: 0.4rem; }
+.formules-clau td:first-child { white-space: nowrap; }
+.ficha-prob .statement { margin-top: 0.6rem; }
+/* Mini-app d'intervals */
+.ch-mu { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-int { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-int.fora { stroke: #dc2626; }
+.ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
+.ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
+.ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
@@ -161,16 +183,17 @@
     <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
       <div class="apunt-meta-row">
         <span class="section-label">IB Math AI HL · U13 · Distribuciones de probabilidad</span>
-        <span class="tag tag-orange">Apuntes de la unidad</span>
+        <span class="tag tag-orange">Teoría de la unidad</span>
       </div>
       <h1 style="margin:0">5. Binomial</h1>
-      <p class="dist-pos">Apartado 5 de 13 · <a href="/aula/ib-ai-hl/apuntes/u13-distribuciones/">índice de los apuntes</a></p>
+      <p class="dist-pos">Apartado 5 de 14 · <a href="/aula/ib-ai-hl/apuntes/u13-distribuciones/">índice de los apuntes</a></p>
     </div>
     <!-- pdf-toolbar: off -->
 
     <article class="question-block" style="border:none;padding:0;background:none">
 
       <section class="apunt-section">
+        <p class="temario"><span class="tm">NM 4.8</span> La distribución binomial, su media y su varianza.</p>
 
         <div class="def-box">
           <h3>Cuándo es binomial</h3>
@@ -186,7 +209,9 @@
         <div class="prop-box">
           <h3>Fórmulas</h3>
           <div class="math-block">$$P(X=r)=\binom{n}{r}p^{\,r}(1-p)^{\,n-r},\qquad r=0,1,\dots,n$$</div>
+          <p class="fb fb-no">No está en el cuadernillo de fórmulas: hay que saberla (se calcula con Bpd).</p>
           <div class="math-block">$$E(X)=np\qquad \operatorname{Var}(X)=np(1-p)$$</div>
+          <p class="fb fb-si">En el cuadernillo de fórmulas del IB</p>
         </div>
 
         <div class="tip-box">
@@ -199,13 +224,6 @@
           <p>Para «al menos 3» de $10$ no hace falta restar: Bcd con Lower $3$ y Upper $10$.</p>
         </div>
 
-        <div class="example-box">
-          <h3>Ejemplo</h3>
-          <p>El $30\,\%$ de los clientes de una tienda pagan en efectivo. Se eligen $10$ clientes al azar: $X\sim B(10;\ 0{,}3)$.</p>
-          <div class="math-block">$$P(X=3)=0{,}267\qquad P(X\le3)=0{,}650\qquad P(X\ge3)=1-P(X\le2)=0{,}617$$</div>
-          <div class="math-block">$$E(X)=10\cdot0{,}3=3\qquad \operatorname{Var}(X)=10\cdot0{,}3\cdot0{,}7=2{,}1$$</div>
-        </div>
-
         <div class="warn-box">
           <h3>Cuidado</h3>
           <p>Traduce bien la frase antes de poner los límites: «al menos 3» es $X\ge3$ (Lower $3$), «más de 3» es $X\ge4$ (Lower $4$) y «menos de 3» es $X\le2$ (Upper $2$). Si lo haces restando: $P(X\ge3)=1-P(X\le2)$, no $1-P(X\le3)$.</p>
@@ -213,6 +231,114 @@
 
         <p>Cambia $n$ y $p$ y elige un intervalo. Fíjate en que con $p=0{,}5$ la distribución es simétrica y en que, al crecer $n$, toma forma de campana.</p>
         <div class="mini-app" data-app="binomial"></div>
+
+        <h3 class="caso">Caso 1 · Reconocer una binomial</h3>
+        <p class="caso-met">Comprueba las cuatro condiciones y escribe qué es un éxito, cuánto vale $n$ y cuánto vale $p$.</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 1 <span class="tipo">Directo</span></h3>
+          <p>¿Cuáles son binomiales? a) El número de seises en $12$ lanzamientos de un dado. b) El número de lanzamientos hasta que sale el primer seis. c) El número de ases al sacar $5$ cartas de una baraja sin devolverlas. d) El número de alumnos con gafas en un grupo de $25$ elegido al azar, si el $30\,\%$ de los alumnos lleva gafas.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <p>a) Sí: $B(12,\ \tfrac16)$. b) No: el número de pruebas no es fijo. c) No: sin devolución la probabilidad de as cambia de una carta a otra. d) Sí, en la práctica: $B(25;\ 0{,}3)$, si el centro es grande y elegir a uno apenas cambia la proporción del resto.</p>
+              <div class="final">a y d sí · b y c no</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Caso 2 · Probabilidades: igual, como mucho, al menos, entre</h3>
+        <p class="caso-met">Traduce la frase a una desigualdad con $\le$ y pon Lower y Upper en Bcd. «Más de $8$» es $X\ge9$; «menos de $9$» es $X\le8$.</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 2 <span class="tipo">Directo</span></h3>
+          <p>$X\sim B(15;\ 0{,}4)$. Halla $P(X=6)$, $P(X\le4)$, $P(X&gt;8)$ y $P(5\le X&lt;9)$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$P(X=6)=0{,}207\qquad P(X\le4)=0{,}217$$</div>
+              <div class="math-block">$$P(X&gt;8)=P(9\le X\le15)=0{,}0950\qquad P(5\le X&lt;9)=P(5\le X\le8)=0{,}688$$</div>
+              <p class="cg-l">CG50: Bpd con x $6$; Bcd con Lower $0$ y Upper $4$; Lower $9$ y Upper $15$; Lower $5$ y Upper $8$. Numtrial $15$ y p $0{,}4$ en todas.</p>
+              <div class="final">$0{,}207\qquad 0{,}217\qquad 0{,}0950\qquad 0{,}688$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Ejemplo 3 · Pagar en efectivo <span class="tipo">En contexto</span></h3>
+          <p>El $30\,\%$ de los clientes de una tienda pagan en efectivo. Se eligen $10$ clientes al azar. Halla la probabilidad de que paguen en efectivo exactamente $3$, como mucho $3$ y al menos $3$, y el número esperado de clientes que pagan en efectivo.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <p>$X\sim B(10;\ 0{,}3)$, con éxito «paga en efectivo».</p>
+              <div class="math-block">$$P(X=3)=0{,}267\qquad P(X\le3)=0{,}650\qquad P(X\ge3)=1-P(X\le2)=0{,}617$$</div>
+              <div class="math-block">$$E(X)=10\cdot0{,}3=3\qquad \operatorname{Var}(X)=10\cdot0{,}3\cdot0{,}7=2{,}1$$</div>
+              <div class="final">$0{,}267\qquad 0{,}650\qquad 0{,}617\qquad E(X)=3$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Ejemplo 4 · Contestar al azar <span class="tipo">En contexto</span></h3>
+          <p>Un test tiene $20$ preguntas de $4$ opciones y un alumno contesta todas al azar. a) Halla la media y la desviación típica del número de aciertos. b) Para aprobar hay que acertar al menos $10$. Halla la probabilidad de aprobar.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <p>$X\sim B(20;\ 0{,}25)$.</p>
+              <div class="math-block">$$\text{a)}\ \ E(X)=20\cdot0{,}25=5\qquad \sigma=\sqrt{20\cdot0{,}25\cdot0{,}75}=1{,}94$$</div>
+              <div class="math-block">$$\text{b)}\ \ P(X\ge10)=P(10\le X\le20)=0{,}0139$$</div>
+              <p>Contestando al azar se aprueba menos de $2$ de cada $100$ veces.</p>
+              <div class="final">$E(X)=5\qquad \sigma=1{,}94\qquad 0{,}0139$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Caso 3 · Hallar $n$</h3>
+        <p class="caso-met">Para «al menos uno», usa el contrario: $P(X\ge1)=1-(1-p)^n$. Despeja $n$ con logaritmos o busca en la tabla de la CG50 el primer $n$ que cumple la condición.</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 5 · Al menos un seis <span class="tipo">En contexto</span></h3>
+          <p>¿Cuántas veces hay que lanzar un dado, como mínimo, para que la probabilidad de sacar al menos un seis sea mayor que $0{,}95$?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$1-\left(\tfrac56\right)^n&gt;0{,}95\ \Rightarrow\ \left(\tfrac56\right)^n&lt;0{,}05\ \Rightarrow\ n&gt;\frac{\ln0{,}05}{\ln(5/6)}=16{,}4$$</div>
+              <p>Al dividir entre $\ln(5/6)$, que es negativo, la desigualdad cambia de sentido. Comprobación: con $16$ lanzamientos sale $0{,}946$ y con $17$, $0{,}955$.</p>
+              <p class="cg-l">CG50: <span class="cg">MENU</span> → <b>Tabla</b>, $Y1=1-(5\div6)^{X}$, SET de $10$ a $20$.</p>
+              <div class="final">$n=17$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Caso 4 · Condicionadas y binomial dentro de binomial</h3>
+        <p class="caso-met">Una condicionada se calcula como siempre, $P(A\mid B)=\frac{P(A\cap B)}{P(B)}$, con Bcd para cada parte. Cuando el «éxito» de una nueva binomial es un suceso de otra, primero calcula su probabilidad $p$.</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 6 · Tiro con arco <span class="tipo">En contexto</span></h3>
+          <p>Una arquera da en la diana el $70\,\%$ de las veces, de forma independiente. Lanza $8$ flechas. Sabiendo que ha acertado al menos $5$, halla la probabilidad de que haya acertado las $8$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <p>$X\sim B(8;\ 0{,}7)$. Si acierta las $8$, también ha acertado al menos $5$:</p>
+              <div class="math-block">$$P(X=8\mid X\ge5)=\frac{P(X=8)}{P(X\ge5)}=\frac{0{,}0576}{0{,}806}=0{,}0715$$</div>
+              <div class="final">$0{,}0715$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Ejemplo 7 · Cajas de huevos <span class="tipo">En contexto</span></h3>
+          <p>El $5\,\%$ de los huevos de una granja llega roto, de forma independiente. Una caja de $12$ huevos se acepta si tiene como mucho uno roto. a) Halla la probabilidad de aceptar una caja. b) Un supermercado recibe $10$ cajas: halla la probabilidad de aceptarlas todas y la de aceptar al menos $8$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> Huevos rotos en una caja: $X\sim B(12;\ 0{,}05)$ y $p=P(X\le1)=0{,}882$.</p>
+              <p><b>b)</b> Ahora el éxito es «caja aceptada»: $Y\sim B(10;\ 0{,}882)$, con el valor de $p$ sin redondear.</p>
+              <div class="math-block">$$P(Y=10)=0{,}882^{10}=0{,}284\qquad P(Y\ge8)=0{,}895$$</div>
+              <div class="final">$0{,}882\qquad 0{,}284\qquad 0{,}895$</div>
+            </div>
+          </details></div>
+        </div>
 
         <div class="recursos">
           <h3>Para ampliar</h3>
@@ -259,6 +385,6 @@ function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-the
 // Si s'hi ha arribat des d'una unitat concreta, les migues hi tornen.
 (function(){var f=new URLSearchParams(location.search).get('from');if(!f)return;var a=document.getElementById('bc-apunts');if(a)a.href=a.href.split('#')[0]+'#'+encodeURIComponent(f);})();
 </script>
-<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612131930"></script>
+<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612132200"></script>
 </body>
 </html>
