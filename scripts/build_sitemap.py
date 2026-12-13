@@ -142,6 +142,11 @@ for p in sorted(_REPO.glob("aula/*/apuntes/*/*.html")):
     if p.name == "index.html" or _is_retired(p):
         continue
     single_paths.append('/' + str(p.relative_to(_REPO)))
+# Apuntes fijos partidos en un apartado por carpeta (u13-distribuciones/05-binomial/)
+for p in sorted(_REPO.glob("aula/*/apuntes/*/*/index.html")):
+    if _is_retired(p):
+        continue
+    single_paths.append('/' + str(p.parent.relative_to(_REPO)) + '/')
 
 # Apuntes manuscritos (PDF de GoodNotes): índice por unidad
 for p in sorted(_REPO.glob("aula/*/manuscrits/*/index.html")):

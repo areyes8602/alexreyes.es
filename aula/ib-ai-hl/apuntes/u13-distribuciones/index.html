@@ -19,6 +19,24 @@
 <link rel="stylesheet" href="/assets/css/examenes.css?v=202612102213">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
+/* Per ampliar: cada recurs amb la seva icona (vídeo o web interactiva). */
+.recursos ul { list-style: none; padding-left: 0; }
+.recursos li { display: grid; grid-template-columns: 1.6rem 1fr; column-gap: 0.4rem; align-items: start; margin: 0.45rem 0; }
+.recursos li a { font-weight: 500; }
+.rec-ic { width: 1.25rem; height: 1.25rem; margin-top: 0.1rem; color: var(--text-faint); grid-row: span 2; }
+.rec-video .rec-ic { color: #dc2626; }
+.rec-web .rec-ic { color: var(--ap-teoria); }
+.rec-meta { grid-column: 2; display: block; }
+/* Índex dels apunts fixos */
+.dist-caps { list-style: none; padding: 0; margin: 1rem 0 0; border-top: 1px solid var(--border); }
+.dist-caps li { border-bottom: 1px solid var(--border); }
+.dist-caps a { display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.75rem 0.2rem; color: var(--text); text-decoration: none; }
+.dist-caps a:hover { background: var(--bg-hover); }
+.dist-caps .t { font-weight: 600; }
+.dist-caps .d { grid-column: 1; color: var(--text-soft); font-size: 0.9rem; }
+.dist-caps .fl { grid-row: 1 / span 2; grid-column: 2; align-self: center; color: var(--text-faint); }
+.dist-pos { font-size: 0.85rem; color: var(--text-faint); margin: 0.3rem 0 0; }
+.dist-pos a { color: inherit; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
@@ -49,7 +67,7 @@
 .ma-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.5rem 1.5rem; }
 .ma-dos figure { margin: 0; }
 .ma-dos figcaption { font-size: 0.82rem; color: var(--text-faint); text-align: center; }
-.ma-taula { border-collapse: collapse; margin: 0 0 0.6rem; font-size: 0.9rem; }
+.ma-taula { border-collapse: collapse; margin: 0 0 0.6rem; font-size: 0.9rem; display: block; max-width: 100%; overflow-x: auto; }
 .ma-taula th { text-align: left; padding: 0.2rem 0.6rem 0.2rem 0; color: var(--text-soft); font-weight: 500; white-space: nowrap; }
 .ma-taula td { padding: 0.15rem 0.2rem; }
 .ma-taula input { width: 3.6rem; text-align: center; }
@@ -137,687 +155,40 @@
 
     <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
       <div class="apunt-meta-row">
-        <span class="section-label">IB Math AI HL · U13 · Variables aleatorias</span>
+        <span class="section-label">IB Math AI HL · U13 · Distribuciones de probabilidad</span>
         <span class="tag tag-orange">Apuntes de la unidad</span>
       </div>
       <h1 style="margin:0">Distribuciones de probabilidad</h1>
-      <p style="color:var(--text-soft);margin:0.5rem 0 0;font-size:0.95rem">
-        Toda la teoría de la unidad en una página, con los pasos de la CG50, ejemplos resueltos, mini-apps para experimentar y vídeos para ampliar. Las clases de este curso están en el <a href="/docencia/ib-ai/#u13-variables-aleatorias">material de la unidad</a>.
-      </p>
+      
     </div>
     <!-- pdf-toolbar: off -->
 
-    <div class="dist-index" role="navigation" aria-label="Contenido de la página">
-      <ol>
-        <li><a href="#variable-aleatoria">Variable aleatoria y distribución de probabilidad</a></li>
-        <li><a href="#funcion-distribucion">Función de distribución</a></li>
-        <li><a href="#discreta-continua">Discreta y continua</a></li>
-        <li><a href="#esperanza-varianza">Esperanza y varianza</a></li>
-        <li><a href="#binomial">Distribución binomial</a></li>
-        <li><a href="#poisson">Distribución de Poisson</a></li>
-        <li><a href="#normal">Distribución normal</a></li>
-        <li><a href="#transformaciones">Transformaciones lineales</a></li>
-        <li><a href="#combinaciones">Combinación de variables</a></li>
-        <li><a href="#tlc">Media muestral y teorema central del límite</a></li>
-        <li><a href="#resumen">Resumen</a></li>
-        <li><a href="#practicar">Ejemplos resueltos</a></li>
-        <li><a href="#examen">Al nivel del examen</a></li>
-      </ol>
-    </div>
-
     <article class="question-block" style="border:none;padding:0;background:none">
 
-      <!-- ═════════════════════════ 1 ═════════════════════════ -->
-      <section class="apunt-section" id="variable-aleatoria">
-        <h2>1. Variable aleatoria y distribución de probabilidad</h2>
-
-        <div class="def-box">
-          <h3>Definición</h3>
-          <p>Una <strong>variable aleatoria</strong> $X$ asigna un número a cada resultado de un experimento aleatorio. Se escribe en mayúscula ($X$) y sus valores concretos en minúscula ($x$).</p>
-          <p>La <strong>distribución de probabilidad</strong> de una variable discreta es la lista de sus valores con sus probabilidades, normalmente en una tabla:</p>
-          <div class="math-block">$$\begin{array}{c|cccc} x & x_1 & x_2 & \cdots & x_n \\ \hline P(X=x) & p_1 & p_2 & \cdots & p_n \end{array}$$</div>
-          <p>Para que sea una distribución de probabilidad tienen que cumplirse dos condiciones:</p>
-          <div class="math-block">$$0\le P(X=x)\le 1 \qquad\text{y}\qquad \sum P(X=x)=1$$</div>
-        </div>
-
-        <div class="example-box">
-          <h3>Ejemplo</h3>
-          <p>Lanzamos dos monedas y $X$ es el número de caras. Los resultados posibles son CC, C+, +C y ++, todos con probabilidad $\tfrac14$:</p>
-          <div class="math-block">$$\begin{array}{c|ccc} x & 0 & 1 & 2 \\ \hline P(X=x) & \tfrac14 & \tfrac12 & \tfrac14 \end{array}\qquad \tfrac14+\tfrac12+\tfrac14=1\ \checkmark$$</div>
-        </div>
-
-        <div class="example-box">
-          <h3>Ejemplo: hallar una constante</h3>
-          <p>$P(X=x)=k\,x$ para $x=1,2,3,4$. Como las probabilidades suman $1$:</p>
-          <div class="math-block">$$k(1+2+3+4)=1\ \Rightarrow\ 10k=1\ \Rightarrow\ k=0{,}1$$</div>
-        </div>
-
-        <div class="recursos">
-          <h3>Para ampliar</h3>
-          <ul>
-            <li><a href="https://www.youtube.com/watch?v=_wonmKS4Blk" target="_blank" rel="noopener">Variables aleatorias discretas y continuas</a> <span class="rec-meta">Matemóvil · vídeo, 20 min</span></li>
-            <li><a href="https://www.youtube.com/watch?v=UnCiwsbtL0s" target="_blank" rel="noopener">Probability Distribution [IB Math AI SL/HL]</a> <span class="rec-meta">Revision Village · vídeo en inglés, 7 min</span></li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- ═════════════════════════ 2 ═════════════════════════ -->
-      <section class="apunt-section" id="funcion-distribucion">
-        <h2>2. Función de distribución</h2>
-
-        <div class="def-box">
-          <h3>Definición</h3>
-          <p>La <strong>función de distribución</strong> (o de probabilidad acumulada) de $X$ es</p>
-          <div class="math-block">$$F(x)=P(X\le x)$$</div>
-          <p>Acumula la probabilidad de todos los valores hasta $x$. Siempre empieza en $0$, nunca baja y acaba en $1$. En una variable discreta es una <strong>escalera</strong>: salta en cada valor de $X$ y el salto es justo $P(X=x)$.</p>
-        </div>
-
-        <div class="example-box">
-          <h3>Ejemplo</h3>
-          <p>Con las dos monedas del apartado anterior:</p>
-          <div class="math-block">$$F(x)=\begin{cases}0 & x&lt;0\\[2pt] \tfrac14 & 0\le x&lt;1\\[2pt] \tfrac34 & 1\le x&lt;2\\[2pt] 1 & x\ge 2\end{cases}$$</div>
-          <p>$F(1)=P(X\le1)=\tfrac14+\tfrac12=\tfrac34$. En la mini-app del apartado 4 puedes ver la escalera de cualquier tabla que escribas.</p>
-        </div>
-
-        <div class="tip-box">
-          <h3>Con la CG50</h3>
-          <p>Todas las distribuciones están en <span class="cg">MENU</span> → <b>Estadística</b> → <span class="cg">F5</span> DIST. En cada una hay dos funciones:</p>
-          <ul>
-            <li>las que acaban en <b>pd</b> (Bpd, Ppd, Npd) dan la probabilidad de un valor, $P(X=x)$;</li>
-            <li>las que acaban en <b>cd</b> (Bcd, Pcd, Ncd) dan la probabilidad <strong>entre dos valores</strong>, Lower y Upper: $P(\text{Lower}\le X\le\text{Upper})$.</li>
-          </ul>
-          <p>En la pantalla de datos, pon <b>Data: Variable</b> (<span class="cg">F2</span>) para escribir los números a mano. Baja hasta <b>Execute</b> y pulsa <span class="cg">EXE</span>.</p>
-        </div>
-
-        <div class="recursos">
-          <h3>Para ampliar</h3>
-          <ul>
-            <li><a href="https://www.youtube.com/watch?v=OftL6S127wc" target="_blank" rel="noopener">Función de distribución acumulativa de una variable aleatoria discreta</a> <span class="rec-meta">Matemóvil · vídeo, 25 min</span></li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- ═════════════════════════ 3 ═════════════════════════ -->
-      <section class="apunt-section" id="discreta-continua">
-        <h2>3. Discreta y continua</h2>
-
-        <div class="def-box">
-          <h3>Dos tipos de variable</h3>
-          <p><strong>Discreta:</strong> toma valores aislados que se pueden contar (número de caras, de errores por página, de llamadas en una hora). Cada valor tiene su probabilidad $P(X=x)$.</p>
-          <p><strong>Continua:</strong> puede tomar cualquier valor de un intervalo (altura, peso, tiempo). Se describe con una <strong>función de densidad</strong> $f(x)\ge0$ con área total $1$, y la probabilidad es el <strong>área</strong> bajo la curva:</p>
-          <div class="math-block">$$P(a\le X\le b)=\text{área bajo } f \text{ entre } a \text{ y } b=\int_a^b f(x)\,dx$$</div>
-        </div>
-
-        <p>Mueve $a$ y $b$: la densidad es $f(x)=\tfrac{x}{8}$ entre $0$ y $4$. Junta $a$ y $b$ en el mismo punto y mira qué le pasa a la probabilidad.</p>
-        <div class="mini-app" data-app="densitat"></div>
-
-        <div class="warn-box">
-          <h3>Cuidado</h3>
-          <p>En una <strong>continua</strong>, $P(X=a)=0$, así que da igual escribir $&lt;$ o $\le$: $P(X&lt;5)=P(X\le5)$.</p>
-          <p>En una <strong>discreta</strong>, no: $P(X&lt;5)=P(X\le4)$ y $P(X\ge5)=1-P(X\le4)$. Es el error más frecuente con la binomial y la Poisson.</p>
-        </div>
-
-        <p class="note">En Matemáticas AI la variable continua con la que se trabaja es la normal (apartado 7), y sus áreas se calculan con la calculadora, no integrando.</p>
-
-        <div class="recursos">
-          <h3>Para ampliar</h3>
-          <ul>
-            <li><a href="https://www.youtube.com/watch?v=6SfHVDH5nvo" target="_blank" rel="noopener">Variable aleatoria continua: función de densidad y función de distribución</a> <span class="rec-meta">Universitat Politècnica de València · vídeo, 10 min</span></li>
-            <li><a href="https://seeing-theory.brown.edu/probability-distributions/es.html" target="_blank" rel="noopener">Viendo la Teoría: distribuciones de probabilidad</a> <span class="rec-meta">Brown University · web interactiva en castellano</span></li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- ═════════════════════════ 4 ═════════════════════════ -->
-      <section class="apunt-section" id="esperanza-varianza">
-        <h2>4. Esperanza y varianza</h2>
-
-        <div class="def-box">
-          <h3>Definición</h3>
-          <p>La <strong>esperanza</strong> (o media) es el valor medio de $X$ si repitiéramos el experimento muchísimas veces:</p>
-          <div class="math-block">$$E(X)=\mu=\sum x\,P(X=x)$$</div>
-          <p>La <strong>varianza</strong> mide cuánto se separan los valores de la media; la <strong>desviación típica</strong> es su raíz:</p>
-          <div class="math-block">$$\operatorname{Var}(X)=E(X^2)-\big(E(X)\big)^2,\qquad E(X^2)=\sum x^2\,P(X=x),\qquad \sigma=\sqrt{\operatorname{Var}(X)}$$</div>
-        </div>
-
-        <div class="tip-box">
-          <h3>Con la CG50</h3>
-          <p>La esperanza y la desviación típica salen de la estadística de una variable, usando las probabilidades como frecuencias:</p>
-          <ol>
-            <li><span class="cg">MENU</span> → <b>Estadística</b>. Escribe los valores $x$ en <b>List 1</b> y las probabilidades en <b>List 2</b>.</li>
-            <li><span class="cg">F2</span> CALC → <span class="cg">F6</span> SET: <b>1Var XList</b> List1 y <b>1Var Freq</b> List2. <span class="cg">EXIT</span>.</li>
-            <li><span class="cg">F1</span> 1-VAR: $\bar x$ es $E(X)$ y $\sigma_x$ es la desviación típica $\sigma$. La varianza es $\sigma_x^2$.</li>
-          </ol>
-          <p>Comprueba antes que la suma de List 2 sea $1$: en 1-VAR, $n$ tiene que salir $1$.</p>
-        </div>
-
-        <div class="tip-box">
-          <h3>Juego justo</h3>
-          <p>Si $X$ es la ganancia de un jugador, el juego es <strong>justo</strong> cuando $E(X)=0$: a la larga ni se gana ni se pierde.</p>
-        </div>
-
-        <div class="example-box">
-          <h3>Ejemplo</h3>
-          <p>Con $P(X=x)=0{,}1\,x$ para $x=1,2,3,4$ (el ejemplo del apartado 1):</p>
-          <div class="math-block">$$E(X)=1\cdot0{,}1+2\cdot0{,}2+3\cdot0{,}3+4\cdot0{,}4=3$$</div>
-          <div class="math-block">$$E(X^2)=1\cdot0{,}1+4\cdot0{,}2+9\cdot0{,}3+16\cdot0{,}4=10\qquad \operatorname{Var}(X)=10-3^2=1$$</div>
-        </div>
-
-        <p>Escribe tu propia tabla (deja en blanco las columnas que no uses). La mini-app comprueba que sea una distribución de probabilidad, dibuja $P(X=x)$ y la escalera de $F(x)$, y calcula la esperanza y la varianza.</p>
-        <div class="mini-app" data-app="taula"></div>
-
-        <div class="recursos">
-          <h3>Para ampliar</h3>
-          <ul>
-            <li><a href="https://www.youtube.com/watch?v=oB48B-WUwJk" target="_blank" rel="noopener">Media o valor esperado, varianza y desviación estándar de una variable aleatoria discreta</a> <span class="rec-meta">Matemóvil · vídeo, 13 min</span></li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- ═════════════════════════ 5 ═════════════════════════ -->
-      <section class="apunt-section" id="binomial">
-        <h2>5. Distribución binomial</h2>
-
-        <div class="def-box">
-          <h3>Cuándo es binomial</h3>
-          <p>$X\sim B(n,\,p)$ cuenta el número de <strong>éxitos</strong> en $n$ pruebas cuando:</p>
-          <ul>
-            <li>el número de pruebas $n$ es fijo;</li>
-            <li>cada prueba tiene solo dos resultados, éxito o fracaso;</li>
-            <li>la probabilidad de éxito $p$ es la misma en todas;</li>
-            <li>las pruebas son independientes.</li>
-          </ul>
-        </div>
-
-        <div class="prop-box">
-          <h3>Fórmulas</h3>
-          <div class="math-block">$$P(X=r)=\binom{n}{r}p^{\,r}(1-p)^{\,n-r},\qquad r=0,1,\dots,n$$</div>
-          <div class="math-block">$$E(X)=np\qquad \operatorname{Var}(X)=np(1-p)$$</div>
-        </div>
-
-        <div class="tip-box">
-          <h3>Con la CG50</h3>
-          <p><span class="cg">F5</span> DIST → <span class="cg">F5</span> BINOMIAL:</p>
-          <ul>
-            <li><span class="cg">F1</span> <b>Bpd</b>: $P(X=x)$. Datos: x, Numtrial ($n$), p.</li>
-            <li><span class="cg">F2</span> <b>Bcd</b>: $P(\text{Lower}\le X\le \text{Upper})$. Datos: Lower, Upper, Numtrial, p.</li>
-          </ul>
-          <p>Para «al menos 3» de $10$ no hace falta restar: Bcd con Lower $3$ y Upper $10$.</p>
-        </div>
-
-        <div class="example-box">
-          <h3>Ejemplo</h3>
-          <p>El $30\,\%$ de los clientes de una tienda pagan en efectivo. Se eligen $10$ clientes al azar: $X\sim B(10;\ 0{,}3)$.</p>
-          <div class="math-block">$$P(X=3)=0{,}267\qquad P(X\le3)=0{,}650\qquad P(X\ge3)=1-P(X\le2)=0{,}617$$</div>
-          <div class="math-block">$$E(X)=10\cdot0{,}3=3\qquad \operatorname{Var}(X)=10\cdot0{,}3\cdot0{,}7=2{,}1$$</div>
-        </div>
-
-        <div class="warn-box">
-          <h3>Cuidado</h3>
-          <p>Traduce bien la frase antes de poner los límites: «al menos 3» es $X\ge3$ (Lower $3$), «más de 3» es $X\ge4$ (Lower $4$) y «menos de 3» es $X\le2$ (Upper $2$). Si lo haces restando: $P(X\ge3)=1-P(X\le2)$, no $1-P(X\le3)$.</p>
-        </div>
-
-        <p>Cambia $n$ y $p$ y elige un intervalo. Fíjate en que con $p=0{,}5$ la distribución es simétrica y en que, al crecer $n$, toma forma de campana.</p>
-        <div class="mini-app" data-app="binomial"></div>
-
-        <div class="recursos">
-          <h3>Para ampliar</h3>
-          <ul>
-            <li><a href="https://www.youtube.com/watch?v=f0h4ldtbgiw" target="_blank" rel="noopener">Distribución binomial desde cero</a> <span class="rec-meta">Mates con Andrés · vídeo, 10 min</span></li>
-            <li><a href="https://www.youtube.com/watch?v=bYp0Ga_BksU" target="_blank" rel="noopener">Binomial Distribution [IB Math AI SL/HL]</a> <span class="rec-meta">Revision Village · vídeo en inglés, 7 min</span></li>
-            <li><a href="https://phet.colorado.edu/es/simulations/plinko-probability" target="_blank" rel="noopener">Probabilidad Plinko</a> <span class="rec-meta">PhET · simulación en castellano: cada bola rebota $n$ veces y el histograma es una binomial</span></li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- ═════════════════════════ 6 ═════════════════════════ -->
-      <section class="apunt-section" id="poisson">
-        <h2>6. Distribución de Poisson</h2>
-
-        <div class="def-box">
-          <h3>Cuándo es Poisson</h3>
-          <p>$X\sim Po(m)$ cuenta cuántas veces ocurre un suceso en un intervalo (de tiempo, de longitud, de superficie…) cuando:</p>
-          <ul>
-            <li>los sucesos ocurren de uno en uno y al azar;</li>
-            <li>son independientes entre sí;</li>
-            <li>ocurren a un ritmo medio constante: $m$ sucesos por intervalo.</li>
-          </ul>
-        </div>
-
-        <div class="prop-box">
-          <h3>Fórmulas</h3>
-          <div class="math-block">$$P(X=r)=\frac{e^{-m}\,m^{r}}{r!},\qquad r=0,1,2,\dots$$</div>
-          <div class="math-block">$$E(X)=\operatorname{Var}(X)=m$$</div>
-        </div>
-
-        <div class="tip-box">
-          <h3>Con la CG50</h3>
-          <p><span class="cg">F5</span> DIST → <span class="cg">F6</span> (▷) → <span class="cg">F1</span> POISSON:</p>
-          <ul>
-            <li><span class="cg">F1</span> <b>Ppd</b>: $P(X=x)$. Datos: x y la media, que la CG50 llama $\mu$ (es nuestra $m$).</li>
-            <li><span class="cg">F2</span> <b>Pcd</b>: $P(\text{Lower}\le X\le\text{Upper})$. Para «al menos $a$», Upper un número muy grande, por ejemplo $1000$.</li>
-          </ul>
-        </div>
-
-        <div class="tip-box">
-          <h3>La media se escala con el intervalo</h3>
-          <p>Si hay $2{,}5$ llamadas cada $10$ minutos, en $20$ minutos hay de media $5$: $X\sim Po(5)$. Y en $4$ minutos, $Po(1)$.</p>
-          <p>Una pista en los datos: si la media y la varianza de una muestra son parecidas, el modelo de Poisson es razonable.</p>
-        </div>
-
-        <div class="example-box">
-          <h3>Ejemplo</h3>
-          <p>A una centralita llegan $2{,}5$ llamadas cada $10$ minutos: $X\sim Po(2{,}5)$.</p>
-          <div class="math-block">$$P(X=0)=e^{-2{,}5}=0{,}0821\qquad P(X\ge4)=1-P(X\le3)=0{,}242$$</div>
-          <p>En $20$ minutos, $Y\sim Po(5)$ y $P(Y=4)=0{,}175$.</p>
-        </div>
-
-        <div class="mini-app" data-app="poisson"></div>
-        <p class="note">Deja «hasta» en blanco para calcular $P(X\ge a)$.</p>
-
-        <div class="recursos">
-          <h3>Para ampliar</h3>
-          <ul>
-            <li><a href="https://www.youtube.com/watch?v=hmAfNpD7Eps" target="_blank" rel="noopener">Distribución de Poisson: teoría y ejercicio resuelto</a> <span class="rec-meta">FísicayMates · vídeo, 15 min</span></li>
-            <li><a href="https://www.youtube.com/watch?v=iY7GOIJllt4" target="_blank" rel="noopener">Poisson Distribution [IB Math AI HL]</a> <span class="rec-meta">Revision Village · vídeo en inglés, 10 min</span></li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- ═════════════════════════ 7 ═════════════════════════ -->
-      <section class="apunt-section" id="normal">
-        <h2>7. Distribución normal</h2>
-
-        <div class="def-box">
-          <h3>Definición</h3>
-          <p>$X\sim N(\mu,\,\sigma^2)$ es una variable continua con forma de <strong>campana</strong>: simétrica respecto a la media $\mu$, y más ancha cuanto mayor es la desviación típica $\sigma$. Modela muchas medidas naturales: alturas, pesos, tiempos, errores de medida.</p>
-          <p>Fíjate en que el segundo parámetro es la <strong>varianza</strong>: con media $85$ y desviación típica $10$ se escribe $N(85,\,10^2)$.</p>
-        </div>
-
-        <div class="prop-box">
-          <h3>Propiedades</h3>
-          <ul>
-            <li>Media, mediana y moda coinciden en $\mu$.</li>
-            <li>Regla $68$–$95$–$99{,}7$: entre $\mu\pm\sigma$ queda el $68\,\%$ de los valores; entre $\mu\pm2\sigma$, el $95\,\%$; entre $\mu\pm3\sigma$, el $99{,}7\,\%$.</li>
-            <li><strong>Tipificar:</strong> si $X\sim N(\mu,\sigma^2)$, entonces $Z=\dfrac{X-\mu}{\sigma}\sim N(0,1)$. El valor $z$ dice a cuántas desviaciones típicas está $x$ de la media.</li>
-          </ul>
-        </div>
-
-        <div class="tip-box">
-          <h3>Con la CG50</h3>
-          <p><span class="cg">F5</span> DIST → <span class="cg">F1</span> NORM:</p>
-          <ul>
-            <li><span class="cg">F2</span> <b>Ncd</b>: $P(\text{Lower}&lt;X&lt;\text{Upper})$. Datos: Lower, Upper, $\sigma$, $\mu$. Ojo, la CG50 pide <strong>primero $\sigma$ y después $\mu$</strong>. Para «menor que», Lower $-1\text{E}99$; para «mayor que», Upper $1\text{E}99$ (la tecla <span class="cg">×10<sup>x</sup></span> escribe la E).</li>
-            <li><span class="cg">F3</span> <b>InvN</b>, la normal inversa: sabes la probabilidad y buscas el valor. Datos: Tail, Area, $\sigma$, $\mu$. Con <b>Tail: Left</b> da el $k$ con $P(X&lt;k)=\text{Area}$; con <b>Right</b>, el de $P(X&gt;k)=\text{Area}$; con <b>Central</b>, los dos extremos que dejan dentro esa área.</li>
-          </ul>
-          <p>Si te falta $\mu$ o $\sigma$, tipifica: InvN con $\sigma=1$ y $\mu=0$ da el $z$, y resuelves $z=\dfrac{k-\mu}{\sigma}$.</p>
-        </div>
-
-        <div class="example-box">
-          <h3>Ejemplo</h3>
-          <p>La altura de los alumnos de un centro es $X\sim N(170,\ 8^2)$ (en cm).</p>
-          <div class="math-block">$$P(160&lt;X&lt;180)=0{,}789\qquad P(X&gt;185)=0{,}0304$$</div>
-          <p>El $5\,\%$ más alto mide más de $k$: $P(X&lt;k)=0{,}95\Rightarrow k=183{,}2$ cm.</p>
-        </div>
-
-        <div class="example-box">
-          <h3>Ejemplo: falta la desviación típica</h3>
-          <p>Unas manzanas pesan de media $145$ g y el $5\,\%$ pesa más de $170$ g. Como $P(Z&lt;z)=0{,}95$ da $z=1{,}645$:</p>
-          <div class="math-block">$$1{,}645=\frac{170-145}{\sigma}\ \Rightarrow\ \sigma=\frac{25}{1{,}645}=15{,}2\text{ g}$$</div>
-        </div>
-
-        <p>Escribe $\mu$, $\sigma$ y los extremos $a$ y $b$ (deja uno en blanco para «menor que» o «mayor que»). Debajo, la normal inversa. Los valores del eje son $\mu\pm\sigma$, $\mu\pm2\sigma$ y $\mu\pm3\sigma$: compruébalo con la regla $68$–$95$–$99{,}7$.</p>
-        <div class="mini-app" data-app="normal"></div>
-
-        <div class="recursos">
-          <h3>Para ampliar</h3>
-          <ul>
-            <li><a href="https://www.youtube.com/watch?v=2v_0AmKIuAA" target="_blank" rel="noopener">Distribución normal desde cero</a> <span class="rec-meta">Mates con Andrés · vídeo, 9 min</span></li>
-            <li><a href="https://www.youtube.com/watch?v=Y0QZ0cWQ0lU" target="_blank" rel="noopener">Tipificar una variable de una distribución normal</a> <span class="rec-meta">Susi Profe · vídeo, 12 min</span></li>
-            <li><a href="https://www.youtube.com/watch?v=Hkz5hKUNPcw" target="_blank" rel="noopener">Normal Distribution [IB Math AI SL/HL]</a> <span class="rec-meta">Revision Village · vídeo en inglés, 9 min</span></li>
-            <li><a href="https://www.geogebra.org/probability" target="_blank" rel="noopener">Calculadora de probabilidad de GeoGebra</a> <span class="rec-meta">binomial, Poisson, normal y muchas más, con su gráfica</span></li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- ═════════════════════════ 8 ═════════════════════════ -->
-      <section class="apunt-section" id="transformaciones">
-        <h2>8. Transformaciones lineales</h2>
-
-        <div class="prop-box">
-          <h3>Propiedad</h3>
-          <p>Si $Y=aX+b$ (cambiar de unidades, sumar una cantidad fija, aplicar un precio por unidad…):</p>
-          <div class="math-block">$$E(aX+b)=a\,E(X)+b\qquad \operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)\qquad \sigma_{aX+b}=|a|\,\sigma_X$$</div>
-          <p>Sumar $b$ <strong>desplaza</strong> la distribución pero no cambia la dispersión. Multiplicar por $a$ la <strong>estira</strong>. Si $X$ es normal, $aX+b$ también es normal.</p>
-        </div>
-
-        <div class="warn-box">
-          <h3>Cuidado</h3>
-          <p>La $b$ no aparece en la varianza, y la $a$ sale <strong>al cuadrado</strong>. Por eso $\operatorname{Var}(-X)=\operatorname{Var}(X)$.</p>
-        </div>
-
-        <div class="example-box">
-          <h3>Ejemplo</h3>
-          <p>Un taxi cobra $2{,}50$ € de bajada de bandera y $1{,}20$ € por km. Los km de un trayecto son $X$ con $E(X)=8$ y $\operatorname{Var}(X)=9$. El precio es $P=1{,}2X+2{,}5$:</p>
-          <div class="math-block">$$E(P)=1{,}2\cdot8+2{,}5=12{,}10\text{ €}\qquad \operatorname{Var}(P)=1{,}2^2\cdot9=12{,}96\qquad \sigma_P=3{,}60\text{ €}$$</div>
-        </div>
-
-        <p>$X\sim N(10,\ 2^2)$ en gris. Mueve $a$ y $b$ y observa $Y=aX+b$.</p>
-        <div class="mini-app" data-app="transformacio"></div>
-      </section>
-
-      <!-- ═════════════════════════ 9 ═════════════════════════ -->
-      <section class="apunt-section" id="combinaciones">
-        <h2>9. Combinación de variables</h2>
-
-        <div class="prop-box">
-          <h3>Propiedad</h3>
-          <p>Para dos variables cualesquiera:</p>
-          <div class="math-block">$$E(aX\pm bY)=a\,E(X)\pm b\,E(Y)$$</div>
-          <p>Si además $X$ e $Y$ son <strong>independientes</strong>:</p>
-          <div class="math-block">$$\operatorname{Var}(aX\pm bY)=a^2\operatorname{Var}(X)+b^2\operatorname{Var}(Y)$$</div>
-          <p>Y vale igual para tres o más variables.</p>
-        </div>
-
-        <div class="warn-box">
-          <h3>Cuidado: con independientes, las varianzas se suman</h3>
-          <p>Si $X$ e $Y$ son independientes, $\operatorname{Var}(X-Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)$. Restar dos variables no reduce la incertidumbre: se acumula. Y se suman las <strong>varianzas</strong>, nunca las desviaciones típicas.</p>
-        </div>
-
-        <div class="def-box">
-          <h3>$2X$ no es $X_1+X_2$</h3>
-          <p>$2X$ es <strong>un</strong> valor de $X$ multiplicado por dos (una persona que pesa el doble). $X_1+X_2$ son <strong>dos</strong> valores independientes de $X$ sumados (dos personas distintas). Tienen la misma media pero no la misma varianza:</p>
-          <div class="math-block">$$\operatorname{Var}(2X)=4\operatorname{Var}(X)\qquad\qquad \operatorname{Var}(X_1+X_2)=2\operatorname{Var}(X)$$</div>
-          <p>En un problema con varias personas u objetos, escribe la suma término a término: tres mujeres y dos hombres son $M+M+M+H+H$, no $3M+2H$.</p>
-        </div>
-
-        <div class="prop-box">
-          <h3>La forma de la suma</h3>
-          <ul>
-            <li>Una combinación lineal de normales independientes es <strong>normal</strong>.</li>
-            <li>La suma de Poisson independientes es <strong>Poisson</strong>: si $X\sim Po(m_1)$ e $Y\sim Po(m_2)$, entonces $X+Y\sim Po(m_1+m_2)$. (Una resta de Poisson, en cambio, no es Poisson.)</li>
-          </ul>
-        </div>
-
-        <div class="example-box">
-          <h3>Ejemplo: el ascensor</h3>
-          <p>Un ascensor admite $400$ kg. Los hombres pesan $H\sim N(82,\ 9^2)$ y las mujeres $M\sim N(64,\ 7^2)$. Suben dos hombres y tres mujeres, independientes: $A=H+H+M+M+M$.</p>
-          <div class="math-block">$$E(A)=82+82+64+64+64=356\text{ kg}$$</div>
-          <div class="math-block">$$\operatorname{Var}(A)=9^2+9^2+7^2+7^2+7^2=309=17{,}58^2$$</div>
-          <div class="math-block">$$A\sim N(356,\ 17{,}58^2)\qquad P(A&gt;400)=0{,}00616$$</div>
-        </div>
-
-        <div class="example-box">
-          <h3>Ejemplo: comparar dos variables</h3>
-          <p>¿Quién gana? Si $X\sim N(15{,}3;\ 2{,}2^2)$ e $Y\sim N(14{,}6;\ 1{,}7^2)$ son los tiempos de dos corredores independientes, que gane el segundo es $P(Y&lt;X)=P(X-Y&gt;0)$:</p>
-          <div class="math-block">$$D=X-Y\sim N(0{,}7;\ 2{,}2^2+1{,}7^2)=N(0{,}7;\ 2{,}78^2)\qquad P(D&gt;0)=0{,}599$$</div>
-        </div>
-
-        <p>Simulamos $4000$ veces $kX$ (gris) y $X_1+\dots+X_k$ (color), con $X\sim N(10,\ 2^2)$. Las dos están centradas en el mismo sitio, pero mira el ancho.</p>
-        <div class="mini-app" data-app="suma"></div>
-
-        <div class="recursos">
-          <h3>Para ampliar</h3>
-          <ul>
-            <li><a href="https://www.youtube.com/watch?v=vne1ESAFc7w" target="_blank" rel="noopener">Combinación lineal de variables aleatorias independientes</a> <span class="rec-meta">Universitat Politècnica de València · vídeo, 10 min</span></li>
-            <li><a href="https://www.youtube.com/watch?v=OyIOMTv9ixw" target="_blank" rel="noopener">Combination of Random Variables [IB Math AI HL]</a> <span class="rec-meta">Revision Village · vídeo en inglés, 8 min</span></li>
-            <li><a href="https://www.youtube.com/watch?v=d_qvLDhkg00" target="_blank" rel="noopener">A pretty reason why Gaussian + Gaussian = Gaussian</a> <span class="rec-meta">3Blue1Brown · vídeo en inglés: por qué la suma de normales es normal</span></li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- ═════════════════════════ 10 ═════════════════════════ -->
-      <section class="apunt-section" id="tlc">
-        <h2>10. Media muestral y teorema central del límite</h2>
-
-        <div class="def-box">
-          <h3>La media muestral</h3>
-          <p>Tomamos una muestra de $n$ valores independientes de $X$ (con media $\mu$ y varianza $\sigma^2$) y calculamos su media:</p>
-          <div class="math-block">$$\bar X=\frac{X_1+X_2+\dots+X_n}{n}$$</div>
-          <p>Es una combinación de variables, así que por el apartado anterior:</p>
-          <div class="math-block">$$E(\bar X)=\mu\qquad \operatorname{Var}(\bar X)=\frac{\sigma^2}{n}\qquad \sigma_{\bar X}=\frac{\sigma}{\sqrt n}$$</div>
-          <p>La media de una muestra varía <strong>menos</strong> que un valor suelto, y menos cuanto más grande es la muestra.</p>
-        </div>
-
-        <div class="prop-box">
-          <h3>Teorema central del límite</h3>
-          <p>Si $X$ es normal, $\bar X\sim N\!\left(\mu,\ \dfrac{\sigma^2}{n}\right)$ para cualquier $n$.</p>
-          <p>Si $X$ <strong>no</strong> es normal (o no sabemos cómo es), para $n$ grande, en la práctica $n\ge30$, la media muestral es <strong>aproximadamente</strong> normal:</p>
-          <div class="math-block">$$\bar X\approx N\!\left(\mu,\ \frac{\sigma^2}{n}\right)$$</div>
-          <p>Lo mismo vale para la suma: $X_1+\dots+X_n\approx N(n\mu,\ n\sigma^2)$.</p>
-        </div>
-
-        <div class="example-box">
-          <h3>Ejemplo</h3>
-          <p>El retraso de un autobús tiene media $4$ min y desviación típica $3$ min, y no es normal (hay muchos retrasos pequeños y pocos grandes). En $40$ días, por el teorema central del límite:</p>
-          <div class="math-block">$$\bar X\approx N\!\left(4,\ \frac{3^2}{40}\right)=N(4;\ 0{,}474^2)\qquad P(\bar X&gt;4{,}5)=0{,}146$$</div>
-        </div>
-
-        <p>Elige una población (ninguna es normal), el tamaño $n$ de cada muestra, y mira cómo se distribuyen las medias de $2000$ muestras. La curva es $N(\mu,\ \sigma^2/n)$. Empieza con $n=1$ y ve subiendo.</p>
-        <div class="mini-app" data-app="tlc"></div>
-
-        <div class="tip-box">
-          <h3>Estimaciones insesgadas</h3>
-          <p>Para estimar $\mu$ y $\sigma^2$ a partir de una muestra se usan $\bar x$ y la varianza con $n-1$:</p>
-          <div class="math-block">$$s_{n-1}^2=\frac{n}{n-1}\,s_n^2=\frac{\sum (x_i-\bar x)^2}{n-1}$$</div>
-          <p>En la CG50 (<span class="cg">F2</span> CALC → <span class="cg">F1</span> 1-VAR con los datos en List 1), $s_x$ es la que divide entre $n-1$: $s_{n-1}^2=s_x^2$. La $\sigma_x$ divide entre $n$.</p>
-        </div>
-
-        <div class="recursos">
-          <h3>Para ampliar</h3>
-          <ul>
-            <li><a href="https://www.youtube.com/watch?v=z2V1LX8tK7U" target="_blank" rel="noopener">Teorema central del límite</a> <span class="rec-meta">Universitat Politècnica de València · vídeo, 11 min</span></li>
-            <li><a href="https://www.youtube.com/watch?v=D2kqSOOheUE" target="_blank" rel="noopener">Teorema central del límite</a> <span class="rec-meta">Khan Academy Español · vídeo, 10 min</span></li>
-            <li><a href="https://www.youtube.com/watch?v=zeJD6dqJ5lo" target="_blank" rel="noopener">But what is the Central Limit Theorem?</a> <span class="rec-meta">3Blue1Brown · vídeo en inglés, 31 min: para quien quiera entender de verdad por qué aparece la campana</span></li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- ═════════════════════════ Resum ═════════════════════════ -->
-      <section class="apunt-section" id="resumen">
-        <h2>Resumen</h2>
-        <div class="dist-taula-wrap">
-        <table class="dist-taula">
-          <thead><tr><th>Distribución</th><th>Cuenta o mide</th><th>$E(X)$</th><th>$\operatorname{Var}(X)$</th><th>CG50</th></tr></thead>
-          <tbody>
-            <tr><td>$B(n,p)$</td><td>Éxitos en $n$ pruebas independientes</td><td>$np$</td><td>$np(1-p)$</td><td>Bpd, Bcd</td></tr>
-            <tr><td>$Po(m)$</td><td>Sucesos en un intervalo, a ritmo $m$</td><td>$m$</td><td>$m$</td><td>Ppd, Pcd</td></tr>
-            <tr><td>$N(\mu,\sigma^2)$</td><td>Una medida continua, en campana</td><td>$\mu$</td><td>$\sigma^2$</td><td>Ncd, InvN</td></tr>
-            <tr><td>$aX+b$</td><td>Una transformación lineal</td><td>$aE(X)+b$</td><td>$a^2\operatorname{Var}(X)$</td><td>—</td></tr>
-            <tr><td>$aX\pm bY$</td><td>Una combinación (independientes)</td><td>$aE(X)\pm bE(Y)$</td><td>$a^2\operatorname{Var}(X)+b^2\operatorname{Var}(Y)$</td><td>—</td></tr>
-            <tr><td>$\bar X$</td><td>La media de $n$ valores</td><td>$\mu$</td><td>$\sigma^2/n$</td><td>1-VAR</td></tr>
-          </tbody>
-        </table>
-        </div>
-      </section>
-
-      <!-- ═════════════════════════ Exemples resolts ═════════════════════════ -->
-      <section class="apunt-section" id="practicar">
-        <h2>Ejemplos resueltos</h2>
-        <p class="note">Un ejemplo de cada parte de la unidad. Intenta resolverlo antes de abrir la resolución. Los problemas de examen y los de clase están en el <a href="/docencia/ib-ai/#u13-variables-aleatorias">material de la unidad</a>.</p>
-
-        <div class="example-box">
-          <h3>Ejemplo 1 · Una distribución discreta</h3>
-          <p>Una variable $X$ toma los valores $1$, $2$, $3$ y $4$ con $P(X=x)=k\,x$. a) Halla $k$. b) Calcula $P(X\ge3)$, $E(X)$ y $\operatorname{Var}(X)$. c) Halla la media y la desviación típica de $Y=5X-2$.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Ver la resolución</span></summary>
-            <div class="apart-solution">
-              <p><b>a)</b> $k(1+2+3+4)=1\Rightarrow k=0{,}1$.</p>
-              <p><b>b)</b> $P(X\ge3)=0{,}3+0{,}4=0{,}7$. $E(X)=3$, $E(X^2)=10$, $\operatorname{Var}(X)=10-3^2=1$.</p>
-              <p class="cg-l">CG50: List 1 = $1,2,3,4$; List 2 = $0{,}1;\,0{,}2;\,0{,}3;\,0{,}4$; 1-VAR con Freq List2 → $\bar x=3$, $\sigma_x=1$.</p>
-              <p><b>c)</b> $E(Y)=5\cdot3-2=13$, $\operatorname{Var}(Y)=5^2\cdot1=25$.</p>
-              <div class="final">$k=0{,}1\quad E(X)=3\quad \operatorname{Var}(X)=1\quad E(Y)=13\quad \sigma_Y=5$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <div class="example-box">
-          <h3>Ejemplo 2 · Binomial: semillas</h3>
-          <p>El $85\,\%$ de las semillas de una marca germinan, de forma independiente. Un sobre trae $12$. a) ¿Probabilidad de que germinen exactamente $10$? b) ¿Y al menos $10$? c) Se compran $5$ sobres: ¿probabilidad de que en al menos $4$ germinen al menos $10$ semillas?</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Ver la resolución</span></summary>
-            <div class="apart-solution">
-              <p>$X\sim B(12;\ 0{,}85)$.</p>
-              <p><b>a)</b> Bpd: x $10$, Numtrial $12$, p $0{,}85$ → $P(X=10)=0{,}292$.</p>
-              <p><b>b)</b> Bcd: Lower $10$, Upper $12$ → $P(X\ge10)=0{,}736$.</p>
-              <p><b>c)</b> Ahora el «éxito» es un sobre con al menos $10$: $S\sim B(5;\ 0{,}736)$. Bcd: Lower $4$, Upper $5$ → $0{,}603$.</p>
-              <div class="final">$0{,}292\qquad 0{,}736\qquad 0{,}603$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <div class="example-box">
-          <h3>Ejemplo 3 · Poisson: llamadas</h3>
-          <p>A un teléfono de atención llegan de media $3$ llamadas cada $10$ minutos, al azar e independientes. a) ¿Probabilidad de exactamente $2$ llamadas en $10$ minutos? b) ¿De más de $5$ en $20$ minutos? c) ¿De pasar $5$ minutos sin ninguna?</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Ver la resolución</span></summary>
-            <div class="apart-solution">
-              <p><b>a)</b> $X\sim Po(3)$. Ppd: x $2$, $\mu$ $3$ → $0{,}224$.</p>
-              <p><b>b)</b> En $20$ minutos la media se dobla: $Y\sim Po(6)$. Más de $5$ es $Y\ge6$. Pcd: Lower $6$, Upper $1000$ → $0{,}554$.</p>
-              <p><b>c)</b> En $5$ minutos, $W\sim Po(1{,}5)$: $P(W=0)=e^{-1{,}5}=0{,}223$.</p>
-              <div class="final">$0{,}224\qquad 0{,}554\qquad 0{,}223$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <div class="example-box">
-          <h3>Ejemplo 4 · Normal: manzanas</h3>
-          <p>El peso de las manzanas de un huerto es $X\sim N(150,\ 12^2)$, en gramos. a) Halla $P(140&lt;X&lt;165)$. b) El $10\,\%$ más pesado se vende como «extra»: ¿a partir de qué peso? c) ¿Probabilidad de que $4$ manzanas al azar pesen en total más de $620$ g?</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Ver la resolución</span></summary>
-            <div class="apart-solution">
-              <p><b>a)</b> Ncd: Lower $140$, Upper $165$, $\sigma$ $12$, $\mu$ $150$ → $0{,}692$.</p>
-              <p><b>b)</b> InvN: Tail Right, Area $0{,}1$, $\sigma$ $12$, $\mu$ $150$ → $k=165{,}4$ g.</p>
-              <p><b>c)</b> Cuatro manzanas distintas: $T=X_1+X_2+X_3+X_4$, no $4X$. $E(T)=600$, $\operatorname{Var}(T)=4\cdot12^2=24^2$, $T\sim N(600,\ 24^2)$. Ncd: Lower $620$, Upper $1\text{E}99$ → $0{,}202$.</p>
-              <div class="final">$0{,}692\qquad 165{,}4\text{ g}\qquad 0{,}202$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <div class="example-box">
-          <h3>Ejemplo 5 · Combinación: la máquina de café</h3>
-          <p>Una máquina sirve $C\sim N(200,\ 6^2)$ ml de café en vasos de capacidad $K\sim N(210,\ 4^2)$ ml, independientes. a) ¿Probabilidad de que un vaso se desborde? b) En una bandeja hay $4$ cafés: ¿probabilidad de que sumen más de $820$ ml?</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Ver la resolución</span></summary>
-            <div class="apart-solution">
-              <p><b>a)</b> Se desborda si $D=C-K&gt;0$. Las varianzas se suman: $D\sim N(-10,\ 6^2+4^2)=N(-10,\ 7{,}21^2)$. Ncd: Lower $0$, Upper $1\text{E}99$ → $0{,}0828$.</p>
-              <p><b>b)</b> $T=C_1+C_2+C_3+C_4\sim N(800,\ 4\cdot6^2)=N(800,\ 12^2)$. Ncd: Lower $820$ → $0{,}0478$.</p>
-              <div class="final">$0{,}0828\qquad 0{,}0478$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <div class="example-box">
-          <h3>Ejemplo 6 · Medias de muestras: el tren</h3>
-          <p>El retraso de un tren tiene media $4$ min y desviación típica $3$ min. a) Halla la probabilidad de que la media de $40$ días supere los $4{,}5$ min y explica por qué puedes usar la normal. b) Una muestra de $8$ días da $3,\ 5,\ 2,\ 6,\ 4,\ 7,\ 3,\ 2$ minutos: halla estimaciones insesgadas de la media y la varianza.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Ver la resolución</span></summary>
-            <div class="apart-solution">
-              <p><b>a)</b> No sabemos si el retraso es normal, pero $n=40\ge30$: por el teorema central del límite, $\bar X\approx N\!\left(4,\ \tfrac{3^2}{40}\right)=N(4;\ 0{,}474^2)$. Ncd: Lower $4{,}5$, $\sigma$ $0{,}474$, $\mu$ $4$ → $0{,}146$.</p>
-              <p><b>b)</b> Datos en List 1 y 1-VAR: $\bar x=4$, $s_x=1{,}852$, así que $s_{n-1}^2=1{,}852^2=3{,}43$.</p>
-              <div class="final">$0{,}146\qquad \bar x=4\qquad s_{n-1}^2=3{,}43$</div>
-            </div>
-          </details></div>
-        </div>
-      </section>
-
-      <!-- ═════════════════════════ Nivell d'examen ═════════════════════════ -->
-      <section class="apunt-section" id="examen">
-        <h2>Al nivel del examen</h2>
-        <p class="note">Problemas largos, como los de la Prueba 2, con los tipos de pregunta que más se repiten. Redondea a $3$ cifras significativas, pero arrastra los valores sin redondear de un apartado a otro.</p>
-
-        <div class="example-box">
-          <h3>Problema 1 · Bombillas</h3>
-          <p>El $4\,\%$ de las bombillas de una fábrica salen defectuosas, de forma independiente. Se empaquetan en cajas de $25$.</p>
-          <p>a) Halla la probabilidad de que una caja tenga al menos $2$ bombillas defectuosas. b) Un lote tiene $60$ cajas: halla el número esperado de cajas con al menos $2$ defectuosas. c) Halla el menor número de bombillas que hay que revisar para que la probabilidad de encontrar al menos una defectuosa sea mayor que $0{,}9$. d) Indica una suposición del modelo y explica por qué podría no cumplirse.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Ver la resolución</span></summary>
-            <div class="apart-solution">
-              <p><b>a)</b> $X\sim B(25;\ 0{,}04)$. Bcd: Lower $2$, Upper $25$ → $P(X\ge2)=0{,}264$.</p>
-              <p><b>b)</b> Número esperado $=n\cdot p=60\cdot0{,}264=15{,}9$ cajas.</p>
-              <p><b>c)</b> $P(\text{al menos una})=1-0{,}96^{\,n}&gt;0{,}9\Rightarrow 0{,}96^{\,n}&lt;0{,}1\Rightarrow n&gt;\dfrac{\ln0{,}1}{\ln0{,}96}=56{,}4$. El menor es $n=57$.</p>
-              <p class="cg-l">CG50: también con <span class="cg">MENU</span> → <b>Tabla</b>, $Y1=1-0{,}96^{X}$ y SET de $50$ a $60$: el primer valor mayor que $0{,}9$ está en $X=57$ ($0{,}902$; en $56$ da $0{,}898$).</p>
-              <p><b>d)</b> Que las bombillas son defectuosas de forma independiente con la misma probabilidad. Puede fallar si un problema de la máquina afecta a muchas bombillas seguidas, que acaban en la misma caja.</p>
-              <div class="final">$0{,}264\qquad 15{,}9\text{ cajas}\qquad n=57$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <div class="example-box">
-          <h3>Problema 2 · Una carrera: $\mu$ y $\sigma$ desconocidas</h3>
-          <p>Los tiempos de los participantes de una carrera siguen una normal. El $10\,\%$ tarda menos de $42$ minutos y el $15\,\%$, más de $58$.</p>
-          <p>a) Halla la media y la desviación típica. b) Sabiendo que un corredor tarda más de $50$ minutos, halla la probabilidad de que tarde más de $55$. c) Se eligen $3$ participantes al azar: halla la probabilidad de que exactamente uno tarde más de $58$ minutos.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Ver la resolución</span></summary>
-            <div class="apart-solution">
-              <p><b>a)</b> Tipificamos los dos datos. InvN con $\sigma=1$, $\mu=0$: Tail Left, Area $0{,}1$ → $z=-1{,}2816$; Tail Right, Area $0{,}15$ → $z=1{,}0364$.</p>
-              <div class="math-block">$$\frac{42-\mu}{\sigma}=-1{,}2816\qquad \frac{58-\mu}{\sigma}=1{,}0364$$</div>
-              <p>Restando: $16=2{,}3180\,\sigma\Rightarrow\sigma=6{,}90$ y $\mu=42+1{,}2816\,\sigma=50{,}8$. (Con la CG50, también como sistema en <b>Ecuación</b> → Simultánea: $\mu-1{,}2816\,\sigma=42$, $\mu+1{,}0364\,\sigma=58$.)</p>
-              <p><b>b)</b> Probabilidad condicionada:</p>
-              <div class="math-block">$$P(X&gt;55\mid X&gt;50)=\frac{P(X&gt;55)}{P(X&gt;50)}=\frac{0{,}273}{0{,}549}=0{,}499$$</div>
-              <p><b>c)</b> $P(X&gt;58)=0{,}15$ por el enunciado. $Y\sim B(3;\ 0{,}15)$ y Bpd: x $1$ → $0{,}325$.</p>
-              <div class="final">$\mu=50{,}8\quad \sigma=6{,}90\qquad 0{,}499\qquad 0{,}325$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <div class="example-box">
-          <h3>Problema 3 · Errores en dos servidores</h3>
-          <p>Los errores de una web vienen de dos servidores independientes: el A da de media $1{,}8$ errores al día y el B, $1{,}2$, según distribuciones de Poisson.</p>
-          <p>a) Halla la probabilidad de que en un día haya como mucho $2$ errores en total. b) Halla la probabilidad de que en una semana haya al menos $25$. c) Un día hubo $4$ errores en total: halla la probabilidad de que $3$ fueran del servidor A. d) En $50$ días el número total de errores diario tuvo media $3{,}1$ y varianza $3{,}0$. Comenta si el modelo de Poisson es adecuado.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Ver la resolución</span></summary>
-            <div class="apart-solution">
-              <p><b>a)</b> La suma de Poisson independientes es Poisson: $T=A+B\sim Po(3)$. Pcd: Lower $0$, Upper $2$ → $0{,}423$.</p>
-              <p><b>b)</b> En $7$ días, $S\sim Po(21)$. Pcd: Lower $25$, Upper $1000$ → $0{,}218$.</p>
-              <p><b>c)</b> Probabilidad condicionada, con $A$ y $B$ independientes:</p>
-              <div class="math-block">$$P(A=3\mid T=4)=\frac{P(A=3)\,P(B=1)}{P(T=4)}=\frac{0{,}1607\cdot0{,}3614}{0{,}1680}=0{,}346$$</div>
-              <p><b>d)</b> En una Poisson la media y la varianza coinciden. Aquí $3{,}1\approx3{,}0$, y además la media es parecida al $3$ del modelo: es adecuado.</p>
-              <div class="final">$0{,}423\qquad 0{,}218\qquad 0{,}346$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <div class="example-box">
-          <h3>Problema 4 · Paquetes de café</h3>
-          <p>El café de un paquete pesa $C\sim N(250,\ 4^2)$ g y el envase, $E\sim N(20;\ 1{,}5^2)$ g, independientes.</p>
-          <p>a) Halla la probabilidad de que un paquete pese en total más de $275$ g. b) Se meten $12$ paquetes en una caja que pesa $K\sim N(150,\ 10^2)$ g. Halla la probabilidad de que la caja llena pese más de $3420$ g. c) Se eligen dos paquetes al azar. Halla la probabilidad de que la cantidad de café de uno y otro difiera en más de $5$ g.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Ver la resolución</span></summary>
-            <div class="apart-solution">
-              <p><b>a)</b> $P=C+E\sim N(270,\ 4^2+1{,}5^2)=N(270;\ 4{,}27^2)$. Ncd: Lower $275$ → $0{,}121$.</p>
-              <p><b>b)</b> Doce paquetes distintos y la caja: $W=P_1+\dots+P_{12}+K$.</p>
-              <div class="math-block">$$E(W)=12\cdot270+150=3390\qquad \operatorname{Var}(W)=12\cdot18{,}25+10^2=319=17{,}9^2$$</div>
-              <p>Ncd: Lower $3420$, $\sigma$ $\sqrt{319}$, $\mu$ $3390$ → $0{,}0465$.</p>
-              <p><b>c)</b> $D=C_1-C_2\sim N(0,\ 4^2+4^2)=N(0;\ 5{,}66^2)$. Difieren en más de $5$ g si $|D|&gt;5$; por simetría, $2\,P(D&gt;5)=0{,}377$.</p>
-              <div class="final">$0{,}121\qquad 0{,}0465\qquad 0{,}377$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <div class="example-box">
-          <h3>Problema 5 · Tiempos de atención</h3>
-          <p>En una oficina se anota el tiempo de atención, en minutos, de $50$ clientes: $\sum x=210$ y $\sum x^2=1150$. La distribución de los tiempos es muy asimétrica.</p>
-          <p>a) Halla estimaciones insesgadas de la media y de la varianza. b) Usándolas, halla la probabilidad de que el tiempo medio de los próximos $40$ clientes supere los $4{,}5$ minutos. c) Halla la probabilidad de que atender a esos $40$ clientes lleve menos de $3$ horas. d) Explica por qué puedes usar la normal aunque los tiempos no lo sean.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Ver la resolución</span></summary>
-            <div class="apart-solution">
-              <p><b>a)</b> $\bar x=\dfrac{210}{50}=4{,}2$ min.</p>
-              <div class="math-block">$$s_{n-1}^2=\frac{\sum x^2-n\bar x^2}{n-1}=\frac{1150-50\cdot4{,}2^2}{49}=5{,}47$$</div>
-              <p><b>b)</b> $\bar X\approx N\!\left(4{,}2;\ \tfrac{5{,}47}{40}\right)=N(4{,}2;\ 0{,}370^2)$. Ncd: Lower $4{,}5$ → $0{,}209$.</p>
-              <p><b>c)</b> La suma: $S\approx N(40\cdot4{,}2;\ 40\cdot5{,}47)=N(168;\ 14{,}8^2)$. Tres horas son $180$ min. Ncd: Lower $-1\text{E}99$, Upper $180$ → $0{,}791$.</p>
-              <p><b>d)</b> Por el teorema central del límite: con $n=40\ge30$, la media y la suma de los tiempos son aproximadamente normales aunque cada tiempo no lo sea.</p>
-              <div class="final">$\bar x=4{,}2\quad s_{n-1}^2=5{,}47\qquad 0{,}209\qquad 0{,}791$</div>
-            </div>
-          </details></div>
-        </div>
+      <section class="apunt-section">
+        <p>Los apuntes de toda la unidad, apartado por apartado: la teoría, los pasos de la CG50, mini-apps para experimentar y vídeos para ampliar. Al final, ejemplos resueltos y problemas al nivel del examen. Las clases de este curso están en el <a href="/docencia/ib-ai/#u13-variables-aleatorias">material de la unidad</a>.</p>
+        <ol class="dist-caps">
+        <li><a href="/aula/ib-ai-hl/apuntes/u13-distribuciones/01-variable-aleatoria/"><span class="t">1. Variable aleatoria</span><span class="d">Qué es una variable aleatoria y cuándo una tabla es una distribución de probabilidad.</span><span class="fl">→</span></a></li>
+        <li><a href="/aula/ib-ai-hl/apuntes/u13-distribuciones/02-funcion-distribucion/"><span class="t">2. Función de distribución</span><span class="d">La probabilidad acumulada $F(x)=P(X\le x)$ y la escalera de una variable discreta.</span><span class="fl">→</span></a></li>
+        <li><a href="/aula/ib-ai-hl/apuntes/u13-distribuciones/03-discreta-continua/"><span class="t">3. Discreta y continua</span><span class="d">Probabilidades de valores o áreas bajo una densidad, y el error de $&lt;$ y $\le$.</span><span class="fl">→</span></a></li>
+        <li><a href="/aula/ib-ai-hl/apuntes/u13-distribuciones/04-esperanza-varianza/"><span class="t">4. Esperanza y varianza</span><span class="d">$E(X)$, $\operatorname{Var}(X)$ y $\sigma$, a mano y con la CG50.</span><span class="fl">→</span></a></li>
+        <li><a href="/aula/ib-ai-hl/apuntes/u13-distribuciones/05-binomial/"><span class="t">5. Binomial</span><span class="d">$B(n,p)$: cuándo se usa, fórmulas y Bpd/Bcd.</span><span class="fl">→</span></a></li>
+        <li><a href="/aula/ib-ai-hl/apuntes/u13-distribuciones/06-poisson/"><span class="t">6. Poisson</span><span class="d">$Po(m)$: sucesos en un intervalo y cómo escalar la media.</span><span class="fl">→</span></a></li>
+        <li><a href="/aula/ib-ai-hl/apuntes/u13-distribuciones/07-normal/"><span class="t">7. Normal</span><span class="d">$N(\mu,\sigma^2)$: tipificar, Ncd, la inversa y $\mu$ o $\sigma$ desconocidas.</span><span class="fl">→</span></a></li>
+        <li><a href="/aula/ib-ai-hl/apuntes/u13-distribuciones/08-transformaciones/"><span class="t">8. Transformaciones</span><span class="d">Media y varianza de $aX+b$.</span><span class="fl">→</span></a></li>
+        <li><a href="/aula/ib-ai-hl/apuntes/u13-distribuciones/09-combinaciones/"><span class="t">9. Combinación de variables</span><span class="d">Sumas y restas de variables independientes; $2X$ no es $X_1+X_2$.</span><span class="fl">→</span></a></li>
+        <li><a href="/aula/ib-ai-hl/apuntes/u13-distribuciones/10-teorema-central/"><span class="t">10. Teorema central del límite</span><span class="d">La media muestral, el teorema central del límite y las estimaciones insesgadas.</span><span class="fl">→</span></a></li>
+        <li><a href="/aula/ib-ai-hl/apuntes/u13-distribuciones/resumen/"><span class="t">Resumen</span><span class="d">Todas las distribuciones y propiedades en una tabla.</span><span class="fl">→</span></a></li>
+        <li><a href="/aula/ib-ai-hl/apuntes/u13-distribuciones/ejemplos-resueltos/"><span class="t">Ejemplos resueltos</span><span class="d">Un ejemplo resuelto de cada parte, con los datos para la CG50.</span><span class="fl">→</span></a></li>
+        <li><a href="/aula/ib-ai-hl/apuntes/u13-distribuciones/examen/"><span class="t">Al nivel del examen</span><span class="d">Cinco problemas largos como los de la Prueba 2.</span><span class="fl">→</span></a></li>
+        </ol>
       </section>
 
       <nav class="exam-nav" id="apunt-nav" aria-label="Navegación de los apuntes" style="margin-top:2.5rem"
            data-slug="u13-distribuciones" data-pre="">
         <span class="disabled prev">&larr; Apartado anterior</span>
         <a class="index" href="/aula/ib-ai-hl/apuntes/#u13-variables-aleatorias">Índice de la unidad</a>
-        <span class="disabled next">Apartado siguiente &rarr;</span>
+        <a class="next" href="/aula/ib-ai-hl/apuntes/u13-distribuciones/01-variable-aleatoria/">Empezar: 1. Variable aleatoria &rarr;</a>
       </nav>
 
     </article>
@@ -849,7 +220,7 @@ function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-the
 // Si s'hi ha arribat des d'una unitat concreta, les migues hi tornen.
 (function(){var f=new URLSearchParams(location.search).get('from');if(!f)return;var a=document.getElementById('bc-apunts');if(a)a.href=a.href.split('#')[0]+'#'+encodeURIComponent(f);})();
 </script>
-<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612131800"></script>
 <script defer src="/assets/js/apunts-ib-nav.js?v=202612102213"></script>
+<script defer src="/aula/ib-ai-hl/apuntes/u13-distribuciones/distribuciones.js?v=202612131800"></script>
 </body>
 </html>

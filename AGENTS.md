@@ -120,9 +120,17 @@ ensuciarlo. Si vas a crear o modificar páginas, lee esto primero.
 
 Àlex (13/12/2026): además de las clases del curso (GoodNotes), cada unidad puede
 tener sus **apuntes fijos**: los suyos, que no cambian de un curso a otro y se ven
-siempre. El primero es `aula/ib-ai-hl/apuntes/u13-distribuciones/` (una sola
-página con toda la teoría, mini-apps propias en `distribuciones.js` y enlaces
-«Para ampliar» a vídeos comprobados).
+siempre. El primero es `aula/ib-ai-hl/apuntes/u13-distribuciones/`, con mini-apps
+propias en `distribuciones.js` y enlaces «Para ampliar» a vídeos comprobados.
+
+- Una página por apartado, no todo seguido (Àlex, 13/12/2026): `index.html` es la
+  portada con el índice de apartados (`.dist-caps`) y cada apartado vive en su
+  carpeta (`01-variable-aleatoria/`, …, `resumen/`, `ejemplos-resueltos/`,
+  `examen/`) con navegación fija anterior · índice · siguiente al pie. Solo la
+  portada carga `apunts-ib-nav.js` (navegación entre apuntes de la unidad).
+- Los enlaces «Para ampliar» llevan icono según el tipo: `rec-video` (YouTube)
+  o `rec-web` (simulación o web).
+- `build_sitemap.py` recoge también `aula/*/apuntes/*/*/index.html`.
 
 - En `ib-unidades.json`, la unidad lleva `apuntes_fijos` (su URL) y el slug va el
   primero en `apuntes_orden`. En `conceptos-apuntes.json`, la entrada lleva
