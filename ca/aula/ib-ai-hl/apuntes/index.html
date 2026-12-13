@@ -180,7 +180,7 @@ function apunteHref(slug) { return (TRAD.indexOf(slug) >= 0 ? '/ca' : '') + '/au
         const info = subtemasInfo[e.code];
         const tituloRaw = (e.titulo && (e.titulo.ca || e.titulo.es)) || info?.label?.ca || info?.label?.es || e.code;
         const titulo = !e.titulo && tituloRaw.includes(' — ') ? tituloRaw.split(' — ')[1] : tituloRaw;
-        return { code: e.code, slug: e.slug, titulo, secciones: e.secciones || [] };
+        return { code: e.code, slug: e.slug, fijos: !!e.fijos, titulo, secciones: e.secciones || [] };
       });
 
     if (conceptosConApuntes.length === 0) {
@@ -195,7 +195,7 @@ function apunteHref(slug) { return (TRAD.indexOf(slug) >= 0 ? '/ca' : '') + '/au
         ? `<span class="meta">${c.secciones.length} seccions · ${escHtml(c.secciones.map(trSecc).join(' · '))}</span>`
         : '';
       return `<a href="${apunteHref(c.slug)}?from=${encodeURIComponent(u.id)}" class="tipo-apuntes">
-        <span class="num">${escHtml(c.code)}</span>
+        <span class="num">${escHtml(c.fijos ? 'Teoria' : c.code)}</span>
         <span class="ttl">${escHtml(c.titulo)}</span>
         <span style="font-family:var(--mono);font-size:0.72rem;color:var(--text-faint)">Apt. ${i+1}/${total}</span>
         ${seccionesText}
