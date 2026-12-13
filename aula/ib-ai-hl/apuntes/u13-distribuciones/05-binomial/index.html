@@ -71,6 +71,11 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
 .prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
 .prob-card[open] > summary { border-bottom: 1px solid var(--border); }
 .prob-card > .statement { padding: 0.4rem 1rem 1rem; }
+.example-box h3 .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.example-box h3 .nivel.n1 { color: #166534; background: #dcfce7; }
+.example-box h3 .nivel.n2 { color: #92400e; background: #fef3c7; }
+.example-box h3 .nivel.n3 { color: #991b1b; background: #fee2e2; }
+p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
@@ -221,7 +226,7 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         <div class="prop-box">
           <h3>Fórmulas</h3>
           <div class="math-block">$$P(X=r)=\binom{n}{r}p^{\,r}(1-p)^{\,n-r},\qquad r=0,1,\dots,n$$</div>
-          <p class="fb fb-no">No está en el cuadernillo de fórmulas: hay que saberla (se calcula con Bpd).</p>
+          <p class="fb fb-no">No está en el cuadernillo ni hace falta saberla: en AI se calcula siempre con Bpd.</p>
           <div class="math-block">$$E(X)=np\qquad \operatorname{Var}(X)=np(1-p)$$</div>
           <p class="fb fb-si">En el cuadernillo de fórmulas del IB</p>
         </div>
@@ -244,110 +249,160 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         <p>Cambia $n$ y $p$ y elige un intervalo. Fíjate en que con $p=0{,}5$ la distribución es simétrica y en que, al crecer $n$, toma forma de campana.</p>
         <div class="mini-app" data-app="binomial"></div>
 
-        <h3 class="caso">Caso 1 · Reconocer una binomial</h3>
-        <p class="caso-met">Comprueba las cuatro condiciones y escribe qué es un éxito, cuánto vale $n$ y cuánto vale $p$.</p>
+        <p class="niveles">Cada ejemplo lleva su nivel, medido como las preguntas del IB: <b>nivel 1</b>, un paso con la CG50 (1–2 puntos); <b>nivel 2</b>, elegir el modelo, una inversa o una condicionada (3–4 puntos); <b>nivel 3</b>, modelos encadenados, un parámetro desconocido o una decisión (5 puntos o más, tipo Prueba 2).</p>
+
+        <h3 class="caso">Caso 1 · Elegir el modelo y decir las suposiciones</h3>
+        <p class="caso-met">Antes de calcular, escribe qué cuenta la variable, qué es un éxito y por qué sirve la binomial. En el examen dan puntos por escribir $X\sim B(n,\,p)$ y por la suposición; la que casi siempre falla en la vida real es la independencia o que $p$ sea la misma.</p>
 
         <div class="example-box">
-          <h3>Ejemplo 1 <span class="tipo">Directo</span></h3>
-          <p>¿Cuáles son binomiales? a) El número de seises en $12$ lanzamientos de un dado. b) El número de lanzamientos hasta que sale el primer seis. c) El número de ases al sacar $5$ cartas de una baraja sin devolverlas. d) El número de alumnos con gafas en un grupo de $25$ elegido al azar, si el $30\,\%$ de los alumnos lleva gafas.</p>
+          <h3>Ejemplo 1 · Citas en el centro de salud <span class="nivel n1" title="Nivel 1">Nivel 1 ●○○</span></h3>
+          <p>En un centro de salud, el $8\,\%$ de los pacientes con cita no se presenta. Un médico tiene $25$ citas un lunes. a) Define una variable y justifica que se puede modelar con una binomial. Indica una suposición que podría no cumplirse. b) Halla la probabilidad de que falten exactamente $2$ pacientes.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Ver la resolución</span></summary>
             <div class="apart-solution">
-              <p>a) Sí: $B(12,\ \tfrac16)$. b) No: el número de pruebas no es fijo. c) No: sin devolución la probabilidad de as cambia de una carta a otra. d) Sí, en la práctica: $B(25;\ 0{,}3)$, si el centro es grande y elegir a uno apenas cambia la proporción del resto.</p>
-              <div class="final">a y d sí · b y c no</div>
-            </div>
-          </details></div>
-        </div>
-
-        <h3 class="caso">Caso 2 · Probabilidades: igual, como mucho, al menos, entre</h3>
-        <p class="caso-met">Traduce la frase a una desigualdad con $\le$ y pon Lower y Upper en Bcd. «Más de $8$» es $X\ge9$; «menos de $9$» es $X\le8$.</p>
-
-        <div class="example-box">
-          <h3>Ejemplo 2 <span class="tipo">Directo</span></h3>
-          <p>$X\sim B(15;\ 0{,}4)$. Halla $P(X=6)$, $P(X\le4)$, $P(X&gt;8)$ y $P(5\le X&lt;9)$.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Ver la resolución</span></summary>
-            <div class="apart-solution">
-              <div class="math-block">$$P(X=6)=0{,}207\qquad P(X\le4)=0{,}217$$</div>
-              <div class="math-block">$$P(X&gt;8)=P(9\le X\le15)=0{,}0950\qquad P(5\le X&lt;9)=P(5\le X\le8)=0{,}688$$</div>
-              <p class="cg-l">CG50: Bpd con x $6$; Bcd con Lower $0$ y Upper $4$; Lower $9$ y Upper $15$; Lower $5$ y Upper $8$. Numtrial $15$ y p $0{,}4$ en todas.</p>
-              <div class="final">$0{,}207\qquad 0{,}217\qquad 0{,}0950\qquad 0{,}688$</div>
+              <p><b>Modelo.</b> $F$ = número de pacientes que faltan de los $25$. Hay $25$ pruebas fijas, cada una con dos resultados (viene o falta) y $p=0{,}08$: $F\sim B(25;\ 0{,}08)$.</p>
+              <p><b>Suposición.</b> Que unos pacientes faltan independientemente de otros. Un día de lluvia o de huelga de transporte faltarían varios a la vez, y tampoco tienen por qué faltar todos con la misma probabilidad.</p>
+              <p class="cg-l">CG50: Bpd con x $2$, Numtrial $25$, p $0{,}08$.</p>
+              <div class="final">$P(F=2)=0{,}282$</div>
             </div>
           </details></div>
         </div>
 
         <div class="example-box">
-          <h3>Ejemplo 3 · Pagar en efectivo <span class="tipo">En contexto</span></h3>
-          <p>El $30\,\%$ de los clientes de una tienda pagan en efectivo. Se eligen $10$ clientes al azar. Halla la probabilidad de que paguen en efectivo exactamente $3$, como mucho $3$ y al menos $3$, y el número esperado de clientes que pagan en efectivo.</p>
+          <h3>Ejemplo 2 · ¿Es binomial? <span class="nivel n2" title="Nivel 2">Nivel 2 ●●○</span></h3>
+          <p>Di si cada variable se puede modelar con una binomial y, si no, qué condición falla. a) El número de días de lluvia en una semana de abril, si llueve el $30\,\%$ de los días de abril. b) El número de bombillas defectuosas en una muestra de $20$ tomada de un lote de $5000$ en el que el $2\,\%$ son defectuosas. c) El número de chicas en un grupo de $6$ elegido de una clase de $10$ chicas y $8$ chicos.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Ver la resolución</span></summary>
             <div class="apart-solution">
-              <p>$X\sim B(10;\ 0{,}3)$, con éxito «paga en efectivo».</p>
-              <div class="math-block">$$P(X=3)=0{,}267\qquad P(X\le3)=0{,}650\qquad P(X\ge3)=1-P(X\le2)=0{,}617$$</div>
-              <div class="math-block">$$E(X)=10\cdot0{,}3=3\qquad \operatorname{Var}(X)=10\cdot0{,}3\cdot0{,}7=2{,}1$$</div>
-              <div class="final">$0{,}267\qquad 0{,}650\qquad 0{,}617\qquad E(X)=3$</div>
+              <p><b>a)</b> Dudoso: los días de lluvia suelen ir seguidos, así que un día depende del anterior y falla la independencia.</p>
+              <p><b>b)</b> Sí, aproximadamente: se saca sin devolver, pero el lote es tan grande que $p$ casi no cambia. $X\sim B(20;\ 0{,}02)$.</p>
+              <p><b>c)</b> No: la clase es pequeña y, sin devolución, la probabilidad de chica cambia mucho de una elección a la siguiente ($\tfrac{10}{18}$, luego $\tfrac{9}{17}$ o $\tfrac{10}{17}$…).</p>
+              <div class="final">a dudoso · b sí · c no</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Caso 2 · Calcular con la CG50 e interpretar</h3>
+        <p class="caso-met">Traduce la frase a un intervalo con $\le$ («más de $8$» es $X\ge9$) y usa Bcd. Termina con una frase en el contexto: qué significa ese número para la empresa, el cliente o el alumno. El número esperado de veces que pasa algo en $N$ ocasiones es $N\cdot P$.</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 3 · Pedidos con retraso <span class="nivel n1" title="Nivel 1">Nivel 1 ●○○</span></h3>
+          <p>Una app de comida a domicilio entrega con retraso el $15\,\%$ de los pedidos. Un viernes por la noche un restaurante recibe $40$ pedidos. a) Halla la probabilidad de que más de $8$ lleguen con retraso. b) Halla la media y la desviación típica del número de pedidos con retraso e interpreta la media.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <p>$R\sim B(40;\ 0{,}15)$, con $R$ el número de pedidos con retraso.</p>
+              <div class="math-block">$$P(R&gt;8)=P(9\le R\le 40)=0{,}135$$</div>
+              <div class="math-block">$$E(R)=40\cdot0{,}15=6\qquad \sigma=\sqrt{40\cdot0{,}15\cdot0{,}85}=2{,}26$$</div>
+              <p><b>Interpretación.</b> En muchos viernes como este, el restaurante tendría de media $6$ pedidos con retraso; uno de cada siete viernes, más o menos, tendría más de $8$.</p>
+              <p class="cg-l">CG50: Bcd con Lower $9$, Upper $40$, Numtrial $40$, p $0{,}15$.</p>
+              <div class="final">$P(R&gt;8)=0{,}135\qquad E(R)=6\qquad \sigma=2{,}26$</div>
             </div>
           </details></div>
         </div>
 
         <div class="example-box">
-          <h3>Ejemplo 4 · Contestar al azar <span class="tipo">En contexto</span></h3>
-          <p>Un test tiene $20$ preguntas de $4$ opciones y un alumno contesta todas al azar. a) Halla la media y la desviación típica del número de aciertos. b) Para aprobar hay que acertar al menos $10$. Halla la probabilidad de aprobar.</p>
+          <h3>Ejemplo 4 · Sobres de semillas <span class="nivel n2" title="Nivel 2">Nivel 2 ●●○</span></h3>
+          <p>Una marca vende sobres de $30$ semillas de tomate y dice que germina el $85\,\%$. En el sobre promete «al menos $24$ plantas». a) Halla la probabilidad de que un sobre cumpla la promesa. b) Una cooperativa compra $200$ sobres. ¿En cuántos espera que no se cumpla? c) Indica una razón por la que el modelo podría no ser bueno para las semillas de un mismo sobre.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Ver la resolución</span></summary>
             <div class="apart-solution">
-              <p>$X\sim B(20;\ 0{,}25)$.</p>
-              <div class="math-block">$$\text{a)}\ \ E(X)=20\cdot0{,}25=5\qquad \sigma=\sqrt{20\cdot0{,}25\cdot0{,}75}=1{,}94$$</div>
-              <div class="math-block">$$\text{b)}\ \ P(X\ge10)=P(10\le X\le20)=0{,}0139$$</div>
-              <p>Contestando al azar se aprueba menos de $2$ de cada $100$ veces.</p>
-              <div class="final">$E(X)=5\qquad \sigma=1{,}94\qquad 0{,}0139$</div>
+              <p><b>a)</b> $G\sim B(30;\ 0{,}85)$, con $G$ las semillas que germinan.</p>
+              <div class="math-block">$$P(G\ge24)=P(24\le G\le30)=0{,}847$$</div>
+              <p><b>b)</b> Un sobre incumple con probabilidad $1-0{,}847=0{,}153$, así que se esperan $200\cdot0{,}153\approx31$ sobres.</p>
+              <p><b>c)</b> Las semillas de un sobre vienen de la misma planta y se guardan juntas: si el sobre se ha estropeado (humedad, calor), fallan muchas a la vez y no son independientes.</p>
+              <div class="final">$0{,}847$ · unos $31$ sobres</div>
             </div>
           </details></div>
         </div>
 
-        <h3 class="caso">Caso 3 · Hallar $n$</h3>
-        <p class="caso-met">Para «al menos uno», usa el contrario: $P(X\ge1)=1-(1-p)^n$. Despeja $n$ con logaritmos o busca en la tabla de la CG50 el primer $n$ que cumple la condición.</p>
+        <h3 class="caso">Caso 3 · Decidir: plazas, lotes y riesgos</h3>
+        <p class="caso-met">Muchas preguntas de AI acaban en una decisión: cuántos billetes vender, si aceptar un lote, si un juego es justo. Calcula la probabilidad para cada opción (la <b>Tabla</b> de la CG50 o Bcd con varios valores) y justifica la elección con el número.</p>
 
         <div class="example-box">
-          <h3>Ejemplo 5 · Al menos un seis <span class="tipo">En contexto</span></h3>
-          <p>¿Cuántas veces hay que lanzar un dado, como mínimo, para que la probabilidad de sacar al menos un seis sea mayor que $0{,}95$?</p>
+          <h3>Ejemplo 5 · Vender más billetes que plazas <span class="nivel n3" title="Nivel 3">Nivel 3 ●●●</span></h3>
+          <p>Un avión regional tiene $72$ plazas. Cada pasajero con billete se presenta con probabilidad $0{,}93$, de forma independiente. a) La compañía vende $76$ billetes. Halla la probabilidad de que se presenten más pasajeros que plazas. b) La compañía quiere que esa probabilidad sea menor que $0{,}05$. Halla el número máximo de billetes que puede vender. c) Comenta si la suposición de independencia es razonable.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Ver la resolución</span></summary>
             <div class="apart-solution">
-              <div class="math-block">$$1-\left(\tfrac56\right)^n&gt;0{,}95\ \Rightarrow\ \left(\tfrac56\right)^n&lt;0{,}05\ \Rightarrow\ n&gt;\frac{\ln0{,}05}{\ln(5/6)}=16{,}4$$</div>
-              <p>Al dividir entre $\ln(5/6)$, que es negativo, la desigualdad cambia de sentido. Comprobación: con $16$ lanzamientos sale $0{,}946$ y con $17$, $0{,}955$.</p>
-              <p class="cg-l">CG50: <span class="cg">MENU</span> → <b>Tabla</b>, $Y1=1-(5\div6)^{X}$, SET de $10$ a $20$.</p>
-              <div class="final">$n=17$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <h3 class="caso">Caso 4 · Condicionadas y binomial dentro de binomial</h3>
-        <p class="caso-met">Una condicionada se calcula como siempre, $P(A\mid B)=\frac{P(A\cap B)}{P(B)}$, con Bcd para cada parte. Cuando el «éxito» de una nueva binomial es un suceso de otra, primero calcula su probabilidad $p$.</p>
-
-        <div class="example-box">
-          <h3>Ejemplo 6 · Tiro con arco <span class="tipo">En contexto</span></h3>
-          <p>Una arquera da en la diana el $70\,\%$ de las veces, de forma independiente. Lanza $8$ flechas. Sabiendo que ha acertado al menos $5$, halla la probabilidad de que haya acertado las $8$.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Ver la resolución</span></summary>
-            <div class="apart-solution">
-              <p>$X\sim B(8;\ 0{,}7)$. Si acierta las $8$, también ha acertado al menos $5$:</p>
-              <div class="math-block">$$P(X=8\mid X\ge5)=\frac{P(X=8)}{P(X\ge5)}=\frac{0{,}0576}{0{,}806}=0{,}0715$$</div>
-              <div class="final">$0{,}0715$</div>
+              <p><b>a)</b> Con $n$ billetes, $T\sim B(n;\ 0{,}93)$ son los que se presentan. Con $n=76$:</p>
+              <div class="math-block">$$P(T&gt;72)=P(73\le T\le 76)=0{,}213$$</div>
+              <p><b>b)</b> Se prueba con varios $n$:</p>
+              <div class="math-block">$$n=74:\ P(T\ge73)=0{,}0306\qquad n=75:\ P(T\ge73)=0{,}0968$$</div>
+              <p>Con $74$ billetes el riesgo es del $3\,\%$ y con $75$ ya pasa del $5\,\%$: el máximo es $74$.</p>
+              <p><b>c)</b> No del todo: familias y grupos viajan juntos y, si uno no viene, a menudo no viene ninguno.</p>
+              <p class="cg-l">CG50: en la pantalla Bcd, Lower $73$ y Upper igual a Numtrial; cambia Numtrial a $74$, $75$… y compara.</p>
+              <div class="final">$0{,}213\qquad n_{\max}=74$</div>
             </div>
           </details></div>
         </div>
 
         <div class="example-box">
-          <h3>Ejemplo 7 · Cajas de huevos <span class="tipo">En contexto</span></h3>
-          <p>El $5\,\%$ de los huevos de una granja llega roto, de forma independiente. Una caja de $12$ huevos se acepta si tiene como mucho uno roto. a) Halla la probabilidad de aceptar una caja. b) Un supermercado recibe $10$ cajas: halla la probabilidad de aceptarlas todas y la de aceptar al menos $8$.</p>
+          <h3>Ejemplo 6 · Aceptar un lote <span class="nivel n3" title="Nivel 3">Nivel 3 ●●●</span></h3>
+          <p>Una farmacia recibe lotes grandes de test de antígenos. Revisa $50$ test de cada lote y lo acepta si hay como mucho $2$ defectuosos. a) Halla la probabilidad de aceptar un lote si el $2\,\%$ de sus test son defectuosos. b) Halla la probabilidad de aceptar un lote si el $8\,\%$ son defectuosos. c) Comenta qué riesgo corre la farmacia con este criterio.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Ver la resolución</span></summary>
             <div class="apart-solution">
-              <p><b>a)</b> Huevos rotos en una caja: $X\sim B(12;\ 0{,}05)$ y $p=P(X\le1)=0{,}882$.</p>
-              <p><b>b)</b> Ahora el éxito es «caja aceptada»: $Y\sim B(10;\ 0{,}882)$, con el valor de $p$ sin redondear.</p>
-              <div class="math-block">$$P(Y=10)=0{,}882^{10}=0{,}284\qquad P(Y\ge8)=0{,}895$$</div>
-              <div class="final">$0{,}882\qquad 0{,}284\qquad 0{,}895$</div>
+              <p>$D\sim B(50,\ p)$ es el número de defectuosos en la muestra; el lote es grande, así que $p$ casi no cambia al sacar test.</p>
+              <div class="math-block">$$p=0{,}02:\ P(D\le2)=0{,}922\qquad p=0{,}08:\ P(D\le2)=0{,}226$$</div>
+              <p><b>c)</b> Un lote bueno se rechaza un $8\,\%$ de las veces, pero un lote con el cuádruple de defectos todavía se acepta casi una de cada cuatro veces. Para protegerse mejor habría que revisar más test.</p>
+              <div class="final">$0{,}922\qquad 0{,}226$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Caso 4 · Encadenar dos modelos</h3>
+        <p class="caso-met">Cuando cada «prueba» es a su vez un experimento (una serie, una caja, un día), calcula primero la probabilidad de que esa prueba salga bien con el primer modelo. Esa probabilidad, sin redondear, es la $p$ de una nueva binomial.</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 7 · Tiros libres <span class="nivel n3" title="Nivel 3">Nivel 3 ●●●</span></h3>
+          <p>Una jugadora de baloncesto encesta cada tiro libre con probabilidad $0{,}78$. En los entrenamientos tira series de $10$ y una serie es «buena» si encesta al menos $9$. a) Halla la probabilidad de que una serie sea buena. b) Un día tira $6$ series. Halla la probabilidad de que al menos $2$ sean buenas. c) Indica qué suposición haces en b).</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> Encestes en una serie: $X\sim B(10;\ 0{,}78)$ y $q=P(X\ge9)=0{,}318$.</p>
+              <p><b>b)</b> Series buenas de $6$: $Y\sim B(6;\ 0{,}318)$.</p>
+              <div class="math-block">$$P(Y\ge2)=P(2\le Y\le6)=0{,}619$$</div>
+              <p><b>c)</b> Que las series son independientes y que no se cansa: la probabilidad $0{,}78$ es la misma en la primera serie y en la sexta.</p>
+              <p class="cg-l">CG50: guarda el resultado de a) en una memoria (<span class="cg">→</span> <span class="cg">ALPHA</span> A) y úsalo como p en b).</p>
+              <div class="final">$0{,}318\qquad 0{,}619$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Caso 5 · Un parámetro desconocido</h3>
+        <p class="caso-met">Si lo que falta es $n$, haz una <b>Tabla</b> en la CG50 con la probabilidad en función de $n$ y busca el primer valor que cumple. Si te dan $E(X)$ y $\operatorname{Var}(X)$, plantea $np$ y $np(1-p)$ y divide.</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 8 · Sensores redundantes <span class="nivel n3" title="Nivel 3">Nivel 3 ●●●</span></h3>
+          <p>Un dron lleva varios sensores de altura iguales. Cada uno funciona durante un vuelo con probabilidad $0{,}85$, independientemente de los demás, y el dron necesita que funcionen al menos $2$. Halla el mínimo número de sensores para que la probabilidad de que el dron funcione sea al menos $0{,}999$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <p>Con $n$ sensores, $S\sim B(n;\ 0{,}85)$ y hace falta $P(S\ge2)\ge0{,}999$. Con la tabla:</p>
+              <div class="math-block">$$n=5:\ 0{,}99777\qquad n=6:\ 0{,}99960$$</div>
+              <p>Con $5$ no llega a $0{,}999$; con $6$ sí.</p>
+              <p class="cg-l">CG50: <span class="cg">MENU</span> → <b>Tabla</b>, $Y1=\text{BinomialCD}(2,X,X,0.85)$, SET de $2$ a $8$. BinomialCD está en <span class="cg">OPTN</span> → STAT → DIST → BINOMIAL.</p>
+              <div class="final">$n=6$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Caso 6 · ¿Se ajusta el modelo a los datos?</h3>
+        <p class="caso-met">Con datos reales, estima $p$ con la media ($\bar x=np$), calcula las frecuencias que esperaría el modelo ($N\cdot P(X=k)$) y compáralas con las observadas. Si se parecen, el modelo es razonable; la prueba formal es la $\chi^2$ de la unidad de estadística inferencial.</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 9 · Bombillas por caja <span class="nivel n2" title="Nivel 2">Nivel 2 ●●○</span></h3>
+          <p>Un almacén revisa $100$ cajas de $5$ bombillas y anota cuántas defectuosas tiene cada una: $0$ defectuosas en $59$ cajas, $1$ en $31$, $2$ en $8$, $3$ en $2$ y ninguna caja con más. a) Estima la probabilidad de que una bombilla sea defectuosa. b) Calcula las frecuencias esperadas con una binomial y comenta si el modelo se ajusta.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> Hay $31+2\cdot8+3\cdot2=53$ defectuosas en $500$ bombillas: $\hat p=\frac{53}{500}=0{,}106$.</p>
+              <p><b>b)</b> Con $X\sim B(5;\ 0{,}106)$, las frecuencias esperadas son $100\cdot P(X=k)$:</p>
+              <p>$$\begin{array}{c|cccc} k & 0 & 1 & 2 & \ge3\\ \hline \text{observadas} & 59 & 31 & 8 & 2\\ \text{esperadas} & 57{,}1 & 33{,}9 & 8{,}0 & 1{,}1\end{array}$$</p>
+              <p>Se parecen mucho: la binomial es un buen modelo, lo que indica que los defectos de una caja son independientes entre sí.</p>
+              <p class="cg-l">CG50: en STAT, lista 1 con $0$ a $5$; en la lista 2, $100\times\text{BinomialPD}(\text{List }1,5,0.106)$.</p>
+              <div class="final">$\hat p=0{,}106$; el modelo se ajusta bien</div>
             </div>
           </details></div>
         </div>

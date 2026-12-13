@@ -71,6 +71,11 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
 .prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
 .prob-card[open] > summary { border-bottom: 1px solid var(--border); }
 .prob-card > .statement { padding: 0.4rem 1rem 1rem; }
+.example-box h3 .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.example-box h3 .nivel.n1 { color: #166534; background: #dcfce7; }
+.example-box h3 .nivel.n2 { color: #92400e; background: #fef3c7; }
+.example-box h3 .nivel.n3 { color: #991b1b; background: #fee2e2; }
+p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
@@ -221,7 +226,7 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         <div class="prop-box">
           <h3>Formulae</h3>
           <div class="math-block">$$P(X=r)=\binom{n}{r}p^{\,r}(1-p)^{\,n-r},\qquad r=0,1,\dots,n$$</div>
-          <p class="fb fb-no">Not in the formula booklet: learn it (use Bpd).</p>
+          <p class="fb fb-no">Not in the formula booklet and not needed: in AI it is always done with Bpd.</p>
           <div class="math-block">$$E(X)=np\qquad \operatorname{Var}(X)=np(1-p)$$</div>
           <p class="fb fb-si">In the IB formula booklet</p>
         </div>
@@ -244,110 +249,160 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         <p>Change $n$ and $p$ and choose an interval. Notice that with $p=0.5$ the distribution is symmetric and that, as $n$ grows, it becomes bell-shaped.</p>
         <div class="mini-app" data-app="binomial"></div>
 
-        <h3 class="caso">Case 1 · Recognising a binomial</h3>
-        <p class="caso-met">Check the four conditions and write down what a success is and the values of $n$ and $p$.</p>
+        <p class="niveles">Each example shows its level, measured like IB questions: <b>level 1</b>, one step on the CG50 (1–2 marks); <b>level 2</b>, choosing the model, an inverse or a conditional probability (3–4 marks); <b>level 3</b>, chained models, an unknown parameter or a decision (5 marks or more, Paper 2 style).</p>
+
+        <h3 class="caso">Case 1 · Choosing the model and stating assumptions</h3>
+        <p class="caso-met">Before calculating, write down what the variable counts, what a success is and why the binomial fits. Exams give marks for writing $X\sim B(n,\,p)$ and for the assumption; in real life it is usually independence or a constant $p$ that fails.</p>
 
         <div class="example-box">
-          <h3>Example 1 <span class="tipo">Direct</span></h3>
-          <p>Which are binomial? a) The number of sixes in $12$ rolls of a die. b) The number of rolls until the first six. c) The number of aces when $5$ cards are dealt from a pack without replacement. d) The number of students wearing glasses in a random group of $25$, if $30\,\%$ of students wear glasses.</p>
+          <h3>Example 1 · Health centre appointments <span class="nivel n1" title="Level 1">Level 1 ●○○</span></h3>
+          <p>At a health centre, $8\,\%$ of patients with an appointment do not turn up. A doctor has $25$ appointments on a Monday. a) Define a variable and justify that it can be modelled by a binomial. State an assumption that might not hold. b) Find the probability that exactly $2$ patients miss their appointment.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Show the solution</span></summary>
             <div class="apart-solution">
-              <p>a) Yes: $B(12,\ \tfrac16)$. b) No: the number of trials is not fixed. c) No: without replacement the probability of an ace changes from one card to the next. d) Yes, in practice: $B(25,\ 0.3)$, if the school is large so that choosing one student hardly changes the proportion among the rest.</p>
-              <div class="final">a and d yes · b and c no</div>
-            </div>
-          </details></div>
-        </div>
-
-        <h3 class="caso">Case 2 · Probabilities: exactly, at most, at least, between</h3>
-        <p class="caso-met">Turn the sentence into an inequality with $\le$ and enter Lower and Upper in Bcd. "More than $8$" is $X\ge9$; "fewer than $9$" is $X\le8$.</p>
-
-        <div class="example-box">
-          <h3>Example 2 <span class="tipo">Direct</span></h3>
-          <p>$X\sim B(15,\ 0.4)$. Find $P(X=6)$, $P(X\le4)$, $P(X&gt;8)$ and $P(5\le X&lt;9)$.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Show the solution</span></summary>
-            <div class="apart-solution">
-              <div class="math-block">$$P(X=6)=0.207\qquad P(X\le4)=0.217$$</div>
-              <div class="math-block">$$P(X&gt;8)=P(9\le X\le15)=0.0950\qquad P(5\le X&lt;9)=P(5\le X\le8)=0.688$$</div>
-              <p class="cg-l">CG50: Bpd with x $6$; Bcd with Lower $0$ and Upper $4$; Lower $9$ and Upper $15$; Lower $5$ and Upper $8$. Numtrial $15$ and p $0.4$ every time.</p>
-              <div class="final">$0.207\qquad 0.217\qquad 0.0950\qquad 0.688$</div>
+              <p><b>Model.</b> $F$ = number of the $25$ patients who miss their appointment. There are $25$ fixed trials, each with two outcomes (comes or misses) and $p=0.08$: $F\sim B(25,\ 0.08)$.</p>
+              <p><b>Assumption.</b> That patients miss appointments independently of each other. On a day of heavy rain or a transport strike several would miss at once, and they need not all have the same probability of missing.</p>
+              <p class="cg-l">CG50: Bpd with x $2$, Numtrial $25$, p $0.08$.</p>
+              <div class="final">$P(F=2)=0.282$</div>
             </div>
           </details></div>
         </div>
 
         <div class="example-box">
-          <h3>Example 3 · Paying in cash <span class="tipo">In context</span></h3>
-          <p>$30\,\%$ of a shop's customers pay in cash. $10$ customers are chosen at random. Find the probability that exactly $3$, at most $3$ and at least $3$ of them pay in cash, and the expected number who pay in cash.</p>
+          <h3>Example 2 · Is it binomial? <span class="nivel n2" title="Level 2">Level 2 ●●○</span></h3>
+          <p>Say whether each variable can be modelled by a binomial and, if not, which condition fails. a) The number of rainy days in a week in April, if it rains on $30\,\%$ of April days. b) The number of faulty bulbs in a sample of $20$ taken from a batch of $5000$ of which $2\,\%$ are faulty. c) The number of girls in a group of $6$ chosen from a class of $10$ girls and $8$ boys.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Show the solution</span></summary>
             <div class="apart-solution">
-              <p>$X\sim B(10,\ 0.3)$, where a success is "pays in cash".</p>
-              <div class="math-block">$$P(X=3)=0.267\qquad P(X\le3)=0.650\qquad P(X\ge3)=1-P(X\le2)=0.617$$</div>
-              <div class="math-block">$$E(X)=10\cdot0.3=3\qquad \operatorname{Var}(X)=10\cdot0.3\cdot0.7=2.1$$</div>
-              <div class="final">$0.267\qquad 0.650\qquad 0.617\qquad E(X)=3$</div>
+              <p><b>a)</b> Doubtful: rainy days tend to come in runs, so one day depends on the previous one and independence fails.</p>
+              <p><b>b)</b> Yes, approximately: the sample is taken without replacement, but the batch is so large that $p$ hardly changes. $X\sim B(20,\ 0.02)$.</p>
+              <p><b>c)</b> No: the class is small and, without replacement, the probability of a girl changes a lot from one choice to the next ($\tfrac{10}{18}$, then $\tfrac{9}{17}$ or $\tfrac{10}{17}$…).</p>
+              <div class="final">a doubtful · b yes · c no</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Case 2 · Calculating on the CG50 and interpreting</h3>
+        <p class="caso-met">Turn the sentence into an interval with $\le$ ("more than $8$" is $X\ge9$) and use Bcd. Finish with a sentence in context: what the number means for the company, the customer or the student. The expected number of times something happens in $N$ occasions is $N\cdot P$.</p>
+
+        <div class="example-box">
+          <h3>Example 3 · Late deliveries <span class="nivel n1" title="Level 1">Level 1 ●○○</span></h3>
+          <p>A food delivery app delivers $15\,\%$ of orders late. On a Friday night a restaurant receives $40$ orders. a) Find the probability that more than $8$ arrive late. b) Find the mean and standard deviation of the number of late orders and interpret the mean.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p>$R\sim B(40,\ 0.15)$, where $R$ is the number of late orders.</p>
+              <div class="math-block">$$P(R&gt;8)=P(9\le R\le 40)=0.135$$</div>
+              <div class="math-block">$$E(R)=40\cdot0.15=6\qquad \sigma=\sqrt{40\cdot0.15\cdot0.85}=2.26$$</div>
+              <p><b>Interpretation.</b> Over many Fridays like this one, the restaurant would have $6$ late orders on average; roughly one Friday in seven it would have more than $8$.</p>
+              <p class="cg-l">CG50: Bcd with Lower $9$, Upper $40$, Numtrial $40$, p $0.15$.</p>
+              <div class="final">$P(R&gt;8)=0.135\qquad E(R)=6\qquad \sigma=2.26$</div>
             </div>
           </details></div>
         </div>
 
         <div class="example-box">
-          <h3>Example 4 · Guessing <span class="tipo">In context</span></h3>
-          <p>A test has $20$ questions with $4$ options each and a student guesses every answer. a) Find the mean and standard deviation of the number of correct answers. b) At least $10$ correct answers are needed to pass. Find the probability of passing.</p>
+          <h3>Example 4 · Seed packets <span class="nivel n2" title="Level 2">Level 2 ●●○</span></h3>
+          <p>A brand sells packets of $30$ tomato seeds and claims that $85\,\%$ germinate. The packet promises "at least $24$ plants". a) Find the probability that a packet keeps the promise. b) A cooperative buys $200$ packets. In how many does it expect the promise to be broken? c) Give a reason why the model might not be good for seeds from the same packet.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Show the solution</span></summary>
             <div class="apart-solution">
-              <p>$X\sim B(20,\ 0.25)$.</p>
-              <div class="math-block">$$\text{a)}\ \ E(X)=20\cdot0.25=5\qquad \sigma=\sqrt{20\cdot0.25\cdot0.75}=1.94$$</div>
-              <div class="math-block">$$\text{b)}\ \ P(X\ge10)=P(10\le X\le20)=0.0139$$</div>
-              <p>Guessing gets a pass fewer than $2$ times in $100$.</p>
-              <div class="final">$E(X)=5\qquad \sigma=1.94\qquad 0.0139$</div>
+              <p><b>a)</b> $G\sim B(30,\ 0.85)$, where $G$ is the number of seeds that germinate.</p>
+              <div class="math-block">$$P(G\ge24)=P(24\le G\le30)=0.847$$</div>
+              <p><b>b)</b> A packet breaks the promise with probability $1-0.847=0.153$, so about $200\cdot0.153\approx31$ packets are expected.</p>
+              <p><b>c)</b> Seeds in one packet come from the same plant and are stored together: if the packet has been damaged (damp, heat), many fail at once and they are not independent.</p>
+              <div class="final">$0.847$ · about $31$ packets</div>
             </div>
           </details></div>
         </div>
 
-        <h3 class="caso">Case 3 · Finding $n$</h3>
-        <p class="caso-met">For "at least one", use the complement: $P(X\ge1)=1-(1-p)^n$. Solve for $n$ with logarithms or use a CG50 table to find the first $n$ that meets the condition.</p>
+        <h3 class="caso">Case 3 · Making decisions: seats, batches and risks</h3>
+        <p class="caso-met">Many AI questions end with a decision: how many tickets to sell, whether to accept a batch, whether a game is fair. Work out the probability for each option (the CG50 <b>Table</b> or Bcd with several values) and justify the choice with the number.</p>
 
         <div class="example-box">
-          <h3>Example 5 · At least one six <span class="tipo">In context</span></h3>
-          <p>What is the least number of times a die must be rolled so that the probability of getting at least one six is greater than $0.95$?</p>
+          <h3>Example 5 · Selling more tickets than seats <span class="nivel n3" title="Level 3">Level 3 ●●●</span></h3>
+          <p>A regional plane has $72$ seats. Each passenger with a ticket turns up with probability $0.93$, independently. a) The airline sells $76$ tickets. Find the probability that more passengers turn up than there are seats. b) The airline wants that probability to be less than $0.05$. Find the greatest number of tickets it can sell. c) Comment on whether the independence assumption is reasonable.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Show the solution</span></summary>
             <div class="apart-solution">
-              <div class="math-block">$$1-\left(\tfrac56\right)^n&gt;0.95\ \Rightarrow\ \left(\tfrac56\right)^n&lt;0.05\ \Rightarrow\ n&gt;\frac{\ln0.05}{\ln(5/6)}=16.4$$</div>
-              <p>Dividing by $\ln(5/6)$, which is negative, reverses the inequality. Check: $16$ rolls give $0.946$ and $17$ give $0.955$.</p>
-              <p class="cg-l">CG50: <span class="cg">MENU</span> → <b>Table</b>, $Y1=1-(5\div6)^{X}$, SET from $10$ to $20$.</p>
-              <div class="final">$n=17$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <h3 class="caso">Case 4 · Conditional probabilities and a binomial inside a binomial</h3>
-        <p class="caso-met">A conditional probability is worked out as usual, $P(A\mid B)=\frac{P(A\cap B)}{P(B)}$, with Bcd for each part. When the "success" of a new binomial is an event of another one, first find its probability $p$.</p>
-
-        <div class="example-box">
-          <h3>Example 6 · Archery <span class="tipo">In context</span></h3>
-          <p>An archer hits the target $70\,\%$ of the time, independently. She shoots $8$ arrows. Given that she hit the target at least $5$ times, find the probability that she hit it with all $8$.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Show the solution</span></summary>
-            <div class="apart-solution">
-              <p>$X\sim B(8,\ 0.7)$. If she hits with all $8$, she has also hit at least $5$:</p>
-              <div class="math-block">$$P(X=8\mid X\ge5)=\frac{P(X=8)}{P(X\ge5)}=\frac{0.0576}{0.806}=0.0715$$</div>
-              <div class="final">$0.0715$</div>
+              <p><b>a)</b> With $n$ tickets, $T\sim B(n,\ 0.93)$ is the number who turn up. With $n=76$:</p>
+              <div class="math-block">$$P(T&gt;72)=P(73\le T\le 76)=0.213$$</div>
+              <p><b>b)</b> Try several values of $n$:</p>
+              <div class="math-block">$$n=74:\ P(T\ge73)=0.0306\qquad n=75:\ P(T\ge73)=0.0968$$</div>
+              <p>With $74$ tickets the risk is $3\,\%$ and with $75$ it is already above $5\,\%$: the maximum is $74$.</p>
+              <p><b>c)</b> Not entirely: families and groups travel together and, if one does not come, often none of them do.</p>
+              <p class="cg-l">CG50: on the Bcd screen, Lower $73$ and Upper equal to Numtrial; change Numtrial to $74$, $75$… and compare.</p>
+              <div class="final">$0.213\qquad n_{\max}=74$</div>
             </div>
           </details></div>
         </div>
 
         <div class="example-box">
-          <h3>Example 7 · Boxes of eggs <span class="tipo">In context</span></h3>
-          <p>$5\,\%$ of the eggs from a farm arrive broken, independently. A box of $12$ eggs is accepted if at most one egg is broken. a) Find the probability that a box is accepted. b) A supermarket receives $10$ boxes: find the probability that all of them are accepted, and that at least $8$ are.</p>
+          <h3>Example 6 · Accepting a batch <span class="nivel n3" title="Level 3">Level 3 ●●●</span></h3>
+          <p>A pharmacy receives large batches of antigen tests. It checks $50$ tests from each batch and accepts it if at most $2$ are faulty. a) Find the probability of accepting a batch if $2\,\%$ of its tests are faulty. b) Find the probability of accepting a batch if $8\,\%$ are faulty. c) Comment on the risk the pharmacy takes with this rule.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Show the solution</span></summary>
             <div class="apart-solution">
-              <p><b>a)</b> Broken eggs in a box: $X\sim B(12,\ 0.05)$ and $p=P(X\le1)=0.882$.</p>
-              <p><b>b)</b> Now a success is "box accepted": $Y\sim B(10,\ 0.882)$, using the unrounded value of $p$.</p>
-              <div class="math-block">$$P(Y=10)=0.882^{10}=0.284\qquad P(Y\ge8)=0.895$$</div>
-              <div class="final">$0.882\qquad 0.284\qquad 0.895$</div>
+              <p>$D\sim B(50,\ p)$ is the number of faulty tests in the sample; the batch is large, so $p$ hardly changes as tests are taken.</p>
+              <div class="math-block">$$p=0.02:\ P(D\le2)=0.922\qquad p=0.08:\ P(D\le2)=0.226$$</div>
+              <p><b>c)</b> A good batch is rejected $8\,\%$ of the time, but a batch with four times as many faults is still accepted almost one time in four. To be better protected the pharmacy would need to check more tests.</p>
+              <div class="final">$0.922\qquad 0.226$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Case 4 · Chaining two models</h3>
+        <p class="caso-met">When each "trial" is itself an experiment (a set, a box, a day), first find the probability that this trial succeeds with the first model. That probability, unrounded, is the $p$ of a new binomial.</p>
+
+        <div class="example-box">
+          <h3>Example 7 · Free throws <span class="nivel n3" title="Level 3">Level 3 ●●●</span></h3>
+          <p>A basketball player scores each free throw with probability $0.78$. In training she shoots sets of $10$ and a set is "good" if she scores at least $9$. a) Find the probability that a set is good. b) One day she shoots $6$ sets. Find the probability that at least $2$ are good. c) State the assumption you make in b).</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> Baskets in one set: $X\sim B(10,\ 0.78)$ and $q=P(X\ge9)=0.318$.</p>
+              <p><b>b)</b> Good sets out of $6$: $Y\sim B(6,\ 0.318)$.</p>
+              <div class="math-block">$$P(Y\ge2)=P(2\le Y\le6)=0.619$$</div>
+              <p><b>c)</b> That the sets are independent and she does not tire: the probability $0.78$ is the same in the first set and the sixth.</p>
+              <p class="cg-l">CG50: store the answer to a) in a memory (<span class="cg">→</span> <span class="cg">ALPHA</span> A) and use it as p in b).</p>
+              <div class="final">$0.318\qquad 0.619$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Case 5 · An unknown parameter</h3>
+        <p class="caso-met">If $n$ is unknown, make a CG50 <b>Table</b> of the probability as a function of $n$ and look for the first value that works. If you are given $E(X)$ and $\operatorname{Var}(X)$, set up $np$ and $np(1-p)$ and divide.</p>
+
+        <div class="example-box">
+          <h3>Example 8 · Redundant sensors <span class="nivel n3" title="Level 3">Level 3 ●●●</span></h3>
+          <p>A drone carries several identical altitude sensors. Each works during a flight with probability $0.85$, independently of the others, and the drone needs at least $2$ to work. Find the least number of sensors so that the probability that the drone works is at least $0.999$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p>With $n$ sensors, $S\sim B(n,\ 0.85)$ and we need $P(S\ge2)\ge0.999$. From the table:</p>
+              <div class="math-block">$$n=5:\ 0.99777\qquad n=6:\ 0.99960$$</div>
+              <p>With $5$ it does not reach $0.999$; with $6$ it does.</p>
+              <p class="cg-l">CG50: <span class="cg">MENU</span> → <b>Table</b>, $Y1=\text{BinomialCD}(2,X,X,0.85)$, SET from $2$ to $8$. BinomialCD is under <span class="cg">OPTN</span> → STAT → DIST → BINOMIAL.</p>
+              <div class="final">$n=6$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Case 6 · Does the model fit the data?</h3>
+        <p class="caso-met">With real data, estimate $p$ from the mean ($\bar x=np$), work out the frequencies the model would expect ($N\cdot P(X=k)$) and compare them with the observed ones. If they are close, the model is reasonable; the formal test is the $\chi^2$ test in the inferential statistics unit.</p>
+
+        <div class="example-box">
+          <h3>Example 9 · Bulbs per box <span class="nivel n2" title="Level 2">Level 2 ●●○</span></h3>
+          <p>A warehouse checks $100$ boxes of $5$ bulbs and records how many faulty bulbs each contains: $0$ faulty in $59$ boxes, $1$ in $31$, $2$ in $8$, $3$ in $2$ and no box with more. a) Estimate the probability that a bulb is faulty. b) Work out the expected frequencies with a binomial and comment on whether the model fits.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> There are $31+2\cdot8+3\cdot2=53$ faulty bulbs out of $500$: $\hat p=\frac{53}{500}=0.106$.</p>
+              <p><b>b)</b> With $X\sim B(5,\ 0.106)$, the expected frequencies are $100\cdot P(X=k)$:</p>
+              <p>$$\begin{array}{c|cccc} k & 0 & 1 & 2 & \ge3\\ \hline \text{observed} & 59 & 31 & 8 & 2\\ \text{expected} & 57.1 & 33.9 & 8.0 & 1.1\end{array}$$</p>
+              <p>They are very close: the binomial is a good model, which suggests that faults within a box are independent of each other.</p>
+              <p class="cg-l">CG50: in STAT, list 1 with $0$ to $5$; in list 2, $100\times\text{BinomialPD}(\text{List }1,5,0.106)$.</p>
+              <div class="final">$\hat p=0.106$; the model fits well</div>
             </div>
           </details></div>
         </div>
