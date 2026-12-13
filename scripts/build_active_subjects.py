@@ -2006,8 +2006,26 @@ def escriu_sessions_docencia(unitats):
                 t[idioma] = re.sub(r"^\d+\.\s*", "", nom)
         return t or None
 
+    # L'IB: «ib-ai-hl» → {slug de l'apartat: dia}; el títol, de
+    # conceptos-apuntes.json, i la unitat, la que té l'apartat a apuntes_orden.
+    ib_titol = {c.get("slug"): c.get("titulo") for c in conceptes}
+    ib_unitat = {slug: str(u.get("orden", "")).zfill(2)
+                 for u in ibu.get("unidades_hl", []) for slug in (u.get("apuntes_orden") or [])}
+    ib_per_dia = {}
+    ja = {x.get("apunts") for x in out.get("ib-ai", [])}
+    for slug, data in (onenote.get("ib-ai-hl") or {}).items():
+        url = f"/aula/ib-ai-hl/apuntes/{slug}/"
+        if url in ja or not (REPO / url.lstrip("/") / "index.html").is_file():
+            continue
+        ib_per_dia.setdefault((data, ib_unitat.get(slug)), []).append((slug, url))
+    for (data, num), llista in ib_per_dia.items():
+        titols = [ib_titol.get(slug) for slug, _ in llista if ib_titol.get(slug)]
+        titol = {i: " · ".join(t.get(i) or t.get("es") or "" for t in titols)
+                 for i in ("es", "ca", "en")} if titols else None
+        out.setdefault("ib-ai", []).append({"data": data, "titol": titol, "unitat": num,
+                                            "apunts": llista[0][1], "origen": "onenote"})
     for clau, apartats in onenote.items():
-        if clau.startswith("_") or not isinstance(apartats, dict):
+        if clau.startswith("_") or clau == "ib-ai-hl" or not isinstance(apartats, dict):
             continue
         curs, unitat = clau.split("/", 1)
         hub = per_aula.get(curs)
