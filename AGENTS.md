@@ -131,6 +131,11 @@ propias en `distribuciones.js` y enlaces «Para ampliar» a vídeos comprobados.
 - Los enlaces «Para ampliar» llevan icono según el tipo: `rec-video` (YouTube)
   o `rec-web` (simulación o web).
 - `build_sitemap.py` recoge también `aula/*/apuntes/*/*/index.html`.
+- Están en castellano (raíz), catalán (`/ca/`) y inglés (`/en/`), con los mismos
+  slugs. Las mini-apps (`distribuciones.js`) traducen sus textos según
+  `<html lang>` y en inglés escriben los decimales con punto. El hub enlaza los
+  apuntes fijos con el prefijo de idioma, y la lista `TRAD` de
+  `/ca|en/aula/ib-ai-hl/apuntes/index.html` debe incluir todo slug traducido.
 
 - En `ib-unidades.json`, la unidad lleva `apuntes_fijos` (su URL) y el slug va el
   primero en `apuntes_orden`. En `conceptos-apuntes.json`, la entrada lleva

@@ -1625,7 +1625,7 @@ function apuntsDe(u) {{
       const info = EST.subtemas[e.code];
       const t0 = (e.titulo && (e.titulo[LANG] || e.titulo.es)) || (info && info.label && (info.label[LANG] || info.label.es)) || e.code;
       const titol = !e.titulo && t0.includes(' — ') ? t0.split(' — ')[1] : t0;
-      return {{ code: e.code, titol, fix: !!e.fijos, url: `${{e.fijos ? '' : LP}}/aula/ib-ai-hl/apuntes/${{e.slug}}/?from=${{encodeURIComponent(u.id)}}` }};
+      return {{ code: e.code, titol, fix: !!e.fijos, url: `${{LP}}/aula/ib-ai-hl/apuntes/${{e.slug}}/?from=${{encodeURIComponent(u.id)}}` }};
     }});
 }}
 // Fitxes (per solapament d'etiquetes NM/TANS) i exàmens (la col·lecció declara
@@ -1687,7 +1687,7 @@ const torna = `<button class="arx-torna" type="button" onclick="surt()">${{LABEL
 // La promoció viva, amb el resum, el calendari i la informació (assets/js/materia.js),
 // amb les unitats HL, que són les de les classes.
 const MT = UNIDAD_ACTUAL && window.Materia ? {{ codi: 'ib-ai', cap: torna, calHref: '#calendari',
-  units: UNIDADES_HL.map(u => ({{ num: numDe(u), title: u.title, desc: u.intro, id: u.id, trimestre: u.trimestre, manuscrits: u.manuscritos, apunts: u.apuntes_fijos || null }})),
+  units: UNIDADES_HL.map(u => ({{ num: numDe(u), title: u.title, desc: u.intro, id: u.id, trimestre: u.trimestre, manuscrits: u.manuscritos, apunts: u.apuntes_fijos ? LP + u.apuntes_fijos : null }})),
   ara: numDe(UNIDADES_HL.find(u => u.id === UNIDAD_ACTUAL) || {{ orden: '' }}),
   unitHref: n => '#' + ((UNIDADES_HL.find(u => numDe(u) === n) || {{}}).id || '') }} : null;
 function pintaUnitat(u) {{
@@ -1703,7 +1703,7 @@ function pintaUnitat(u) {{
   // El material, igual i en el mateix ordre que a les altres matèries:
   // apunts, apunts manuscrits, llista d'exercicis i exàmens.
   const seccions = [
-    buildSectionCard(u.apuntes_fijos ? u.apuntes_fijos : (ap.length ? `${{LP}}/aula/ib-ai-hl/apuntes/#${{u.id}}` : null), '📄', LABELS_JS.section_card_apunts, ''),
+    buildSectionCard(u.apuntes_fijos ? LP + u.apuntes_fijos : (ap.length ? `${{LP}}/aula/ib-ai-hl/apuntes/#${{u.id}}` : null), '📄', LABELS_JS.section_card_apunts, ''),
     buildSectionCard(u.manuscritos ? LP + u.manuscritos : null, '✍️', LABELS_JS.section_card_manuscrits, ''),
     buildSectionCard(fx[0] ? fx[0].url : null, '📝', LABELS_JS.section_card_fitxes, nFx ? `${{nFx}} ${{nFx === 1 ? LABELS_JS.meta_ejercicio : LABELS_JS.meta_ejercicios}}` : ''),
     nEx ? `<a href="#" class="chapter-section available" style="text-decoration:none" onclick="document.getElementById('arx-examens').scrollIntoView({{behavior:'smooth',block:'start'}});return false">${{(window.Materia && Materia.icEmoji('📋')) || ''}}<span>${{LABELS_JS.section_card_examens}}</span><span class="chapter-section-meta">${{nEx}}</span></a>` : buildSectionCard(null, '📋', LABELS_JS.section_card_examens, ''),
