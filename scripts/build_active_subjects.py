@@ -1928,6 +1928,7 @@ def escriu_unitats_docencia():
             {"num": str(u.get("orden", "")).zfill(2), "title": u["title"],
              "ruta": f'{viva["promo"]}/#{u["id"]}', "n_apunts": n_apunts(u),
              "desc": u.get("intro", {}), "trimestre": u.get("trimestre"),
+             "apunts": u.get("apuntes_fijos"),
              "manuscrits": u.get("manuscritos"), "ara": u["id"] == ara}
             for u in sorted(IB_UNIDADES_HL, key=lambda x: x.get("orden", 999))
         ]

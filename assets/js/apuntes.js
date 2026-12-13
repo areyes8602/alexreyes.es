@@ -268,8 +268,9 @@
       const r2 = await fetch('/assets/data/docencia-unitats.json');
       const du = r2.ok ? await r2.json() : {};
       for (const [mk, us] of Object.entries(du)) for (const u of us) {
-        // IB: la unitat és a la ruta del hub (2025-2027/#u08-…).
-        const m = String(u.apunts || '').match(/\/apuntes\/([^/]+)\/?$/) || String(u.ruta || '').match(/#(u\d+[^/]*)$/);
+        // IB: la unitat és a la ruta del hub (2025-2027/#u08-…), encara que tingui
+        // apunts fixos.
+        const m = String(u.ruta || '').match(/#(u\d+[^/]*)$/) || String(u.apunts || '').match(/\/apuntes\/([^/]+)\/?$/);
         const tt = typeof u.title === 'object' ? (u.title[LANG] || u.title.es) : u.title;
         if (!m) continue;
         // La mateixa carpeta pot ser de dues matèries (2627-u-polinomis és a 3r, 4t i
