@@ -1144,7 +1144,7 @@ def render_regular_hub(s, lang):
 
 {footer_html(L)}
 
-<script src="/assets/js/materia.js?v=202612042139"></script>
+<script src="/assets/js/materia.js?v=202612122030"></script>
 <script>
 function toggleMenu(){{document.querySelector("nav").classList.toggle("open");}}
 function toggleTheme(){{var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('theme',n);}}
@@ -1575,7 +1575,7 @@ def render_ib_hub(s, lang):
 
 {footer_html(L)}
 
-<script src="/assets/js/materia.js?v=202612042139"></script>
+<script src="/assets/js/materia.js?v=202612122030"></script>
 <script>
 const TEMAS = {temas_json};
 const UNIDADES_HL = {unidades_hl_json};
@@ -1951,6 +1951,8 @@ def escriu_sessions_docencia(unitats):
       · sessions: data/manuscrits.json (una classe = un PDF de GoodNotes i, si
         n'hi ha, la seva transcripció) i, a l'IB, els PDF de la carpeta de
         manuscrits de la unitat i els apartats transcrits que porten el dia al nom;
+      · i les classes de setembre a novembre, d'abans de GoodNotes: els apartats
+        importats de OneNote amb el dia que diu data/classes-onenote.json;
       · deures, exàmens i entregues: data/agenda.json, que omple la pasada de
         després de cada classe amb el que l'Àlex hi apunta a GoodNotes.
     """
@@ -1997,6 +1999,69 @@ def escriu_sessions_docencia(unitats):
                     ses["apunts"] = f"/aula/ib-ai-hl/apuntes/{c['slug']}/"
                     break
             out.setdefault("ib-ai", []).append(ses)
+    # Les classes d'abans de GoodNotes (setembre-novembre), importades de
+    # OneNote: data/classes-onenote.json diu el dia de cada apartat. Els apartats
+    # del mateix dia i de la mateixa unitat fan una sola classe; els que ja són
+    # la transcripció d'una classe de GoodNotes no es repeteixen.
+    try:
+        onenote = json.loads((REPO / "data" / "classes-onenote.json").read_text(encoding="utf-8"))
+    except Exception:
+        onenote = {}
+
+    def titol_apartat(curs, unitat, fitxer):
+        t = {}
+        for idioma, pre in (("es", ""), ("ca", "ca/"), ("en", "en/")):
+            f = REPO / f"{pre}aula/{curs}/apuntes/{unitat}/{fitxer}.html"
+            if not f.is_file():
+                continue
+            m = re.search(r"<title>([^<]*)", f.read_text(encoding="utf-8"))
+            if m:
+                nom = re.split(r"\s+[·—]\s+", m.group(1).strip())[0]
+                t[idioma] = re.sub(r"^\d+\.\s*", "", nom)
+        return t or None
+
+    # L'IB: «ib-ai-hl» → {slug de l'apartat: dia}; el títol, de
+    # conceptos-apuntes.json, i la unitat, la que té l'apartat a apuntes_orden.
+    ib_titol = {c.get("slug"): c.get("titulo") for c in conceptes}
+    ib_unitat = {slug: str(u.get("orden", "")).zfill(2)
+                 for u in ibu.get("unidades_hl", []) for slug in (u.get("apuntes_orden") or [])}
+    ib_per_dia = {}
+    ja = {x.get("apunts") for x in out.get("ib-ai", [])}
+    for slug, data in (onenote.get("ib-ai-hl") or {}).items():
+        url = f"/aula/ib-ai-hl/apuntes/{slug}/"
+        if url in ja or not (REPO / url.lstrip("/") / "index.html").is_file():
+            continue
+        ib_per_dia.setdefault((data, ib_unitat.get(slug)), []).append((slug, url))
+    for (data, num), llista in ib_per_dia.items():
+        titols = [ib_titol.get(slug) for slug, _ in llista if ib_titol.get(slug)]
+        titol = {i: " · ".join(t.get(i) or t.get("es") or "" for t in titols)
+                 for i in ("es", "ca", "en")} if titols else None
+        out.setdefault("ib-ai", []).append({"data": data, "titol": titol, "unitat": num,
+                                            "apunts": llista[0][1], "origen": "onenote"})
+    for clau, apartats in onenote.items():
+        if clau.startswith("_") or clau == "ib-ai-hl" or not isinstance(apartats, dict):
+            continue
+        curs, unitat = clau.split("/", 1)
+        hub = per_aula.get(curs)
+        if not hub:
+            continue
+        num = next((u["num"] for u in unitats.get(hub, [])
+                    if (u.get("apunts") or "").rstrip("/").endswith("/" + unitat)), None)
+        ja = {x.get("apunts") for x in out.get(hub, [])}
+        per_dia = {}
+        for fitxer, data in apartats.items():
+            url = f"/aula/{curs}/apuntes/{unitat}/{fitxer}.html"
+            if url in ja or not (REPO / url.lstrip("/")).is_file():
+                continue
+            per_dia.setdefault(data, []).append((fitxer, url))
+        for data, llista in per_dia.items():
+            llista.sort()
+            titols = [titol_apartat(curs, unitat, f) for f, _ in llista]
+            titols = [t for t in titols if t]
+            titol = {i: " · ".join(t.get(i) or t.get("ca") or t.get("es") or "" for t in titols)
+                     for i in ("es", "ca", "en")} if titols else None
+            out.setdefault(hub, []).append({"data": data, "titol": titol, "unitat": num,
+                                            "apunts": llista[0][1], "origen": "onenote"})
     # Deures, exàmens i entregues (data/agenda.json), amb el número de la unitat.
     try:
         agenda = json.loads((REPO / "data" / "agenda.json").read_text(encoding="utf-8"))
@@ -2005,7 +2070,7 @@ def escriu_sessions_docencia(unitats):
     per_aula["ib-ai-hl"] = "ib-ai"
     res = {}
     for hub, ses in out.items():
-        res.setdefault(hub, {})["sessions"] = sorted(ses, key=lambda x: x["data"])
+        res.setdefault(hub, {})["sessions"] = sorted(ses, key=lambda x: (x["data"], x.get("origen") != "onenote"))
     for curs, ag in agenda.items():
         hub = per_aula.get(curs)
         if not hub or not isinstance(ag, dict):

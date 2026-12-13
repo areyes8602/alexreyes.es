@@ -268,7 +268,8 @@
     h += '</div><div class="mt-llegenda">'
       + ['classe', 'examen', 'entrega', 'deures'].map(k => `<span><i class="mt-${k}"></i>${esc(T(k))}</span>`).join('') + '</div>';
     const delMes = ev.filter(x => x.data.slice(0, 7) === mes);
-    h += `<div class="mt-sec"><h3 class="arx-h3">${esc(T('aquest_mes'))}</h3>` + (delMes.length ? `<ul class="mt-llista">${delMes.map(fila).join('')}</ul>` : `<p class="mt-buit">${esc(T('res_mes'))}</p>`) + '</div>';
+    // En un altre mes, el seu nom: «Aquest mes» només és el d'ara.
+    h += `<div class="mt-sec"><h3 class="arx-h3">${esc(mes === lim(AVUI) ? T('aquest_mes') : nom)}</h3>` + (delMes.length ? `<ul class="mt-llista">${delMes.map(fila).join('')}</ul>` : `<p class="mt-buit">${esc(T('res_mes'))}</p>`) + '</div>';
     return `<div class="arx-pag mt">${cfg.cap || ''}${h}</div>`;
   }
 
