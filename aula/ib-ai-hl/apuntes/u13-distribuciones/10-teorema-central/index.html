@@ -59,10 +59,26 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
 .ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
 .ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
 .ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
+/* Problemes d'examen: plegats com a targetes */
+.prob-card { border: 1px solid var(--border-strong); border-left: 4px solid #d97706; border-radius: 8px; margin: 0.8rem 0; background: var(--bg); }
+.prob-card > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.85rem 1rem; }
+.prob-card > summary::-webkit-details-marker { display: none; }
+.prob-card > summary::after { content: "▸"; grid-column: 2; grid-row: 1; color: var(--text-faint); transition: transform 0.15s; }
+.prob-card[open] > summary::after { transform: rotate(90deg); }
+.prob-card > summary:hover { background: var(--bg-hover); }
+.prob-card .pc-t { font-weight: 600; }
+.prob-card .pc-d { grid-column: 1; font-size: 0.88rem; color: var(--text-soft); }
+.prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
+.prob-card[open] > summary { border-bottom: 1px solid var(--border); }
+.prob-card > .statement { padding: 0.4rem 1rem 1rem; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
+p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
-.apunt-section { scroll-margin-top: 4.5rem; }
 /* Per ampliar: llista d'enllaços amb el canal i la durada en gris. */
 .recursos { margin: 1.2rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
 .recursos h3 { font-size: 0.82rem; font-weight: 600; color: var(--text-soft); margin: 0 0 0.3rem; }
@@ -224,78 +240,103 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
           <p>En la CG50 (<span class="cg">F2</span> CALC → <span class="cg">F1</span> 1-VAR con los datos en List 1), $s_x$ es la que divide entre $n-1$: $s_{n-1}^2=s_x^2$. La $\sigma_x$ divide entre $n$.</p>
         </div>
 
-        <h3 class="caso">Caso 1 · La media de una muestra de una normal</h3>
-        <p class="caso-met">Si $X$ es normal, $\bar X\sim N(\mu,\ \sigma^2/n)$ para cualquier $n$. Fíjate en si te preguntan por <strong>un</strong> valor o por la <strong>media</strong> de varios.</p>
+        <div class="tip-box invest">
+          <h3>Investiga con la mini-app</h3>
+          <p>Como en la simulación de pasajeros de avión del libro, la mini-app de arriba toma $2000$ muestras y dibuja sus medias.</p>
+          <ol>
+            <li>Elige la población más asimétrica y empieza con $n=1$. Sube a $n=5$, $n=15$ y $n=30$. ¿Cuándo parece una campana?</li>
+            <li>¿Cambia el centro de las medias al subir $n$? ¿Y su anchura? Compáralo con $\sigma/\sqrt n$.</li>
+          </ol>
+          <p>Conclusión: sea cual sea la población, con $n\ge30$ la media muestral es casi normal, centrada en $\mu$ y con desviación $\sigma/\sqrt n$.</p>
+        </div>
+
+        <div class="tip-box">
+          <h3>Consejos de examen</h3>
+          <ul>
+            <li>Escribe la distribución de la media antes de calcular, $\bar X\sim N\!\left(\mu,\ \frac{\sigma^2}{n}\right)$, y pon en la CG50 la desviación $\sigma/\sqrt n$.</li>
+            <li>Si la población es normal, la media es normal con cualquier $n$; si no lo es, di que usas el teorema central del límite porque $n\ge30$.</li>
+            <li>Para estimar $\sigma^2$ con datos, usa $s_x^2$ de la CG50 (divide entre $n-1$), no $\sigma_x^2$.</li>
+          </ul>
+        </div>
+
+        <p class="niveles">Cada ejemplo lleva su nivel, medido como las preguntas del IB: <b>nivel 1</b>, un paso con la CG50 (1–2 puntos); <b>nivel 2</b>, elegir el modelo, una inversa o una condicionada (3–4 puntos); <b>nivel 3</b>, modelos encadenados, un parámetro desconocido o una decisión (5 puntos o más, tipo Prueba 2).</p>
+
+        <h3 class="caso">Caso 1 · La media de una muestra</h3>
+        <p class="caso-met">La media de $n$ valores varía menos que un valor suelto: misma media, desviación dividida entre $\sqrt n$.</p>
 
         <div class="example-box">
-          <h3>Ejemplo 1 <span class="tipo">Directo</span></h3>
-          <p>$X\sim N(80,\ 12^2)$. Halla $P(X&gt;85)$ y, para una muestra de $9$ valores, $P(\bar X&gt;85)$.</p>
+          <h3>Ejemplo 1 · Bolsas de tomates <span class="nivel n1" title="Nivel 1">Nivel 1 ●○○</span></h3>
+          <p>El peso de los tomates de un huerto sigue una $N(140,\ 18^2)$ g. Se venden en bolsas de $6$. a) Halla la probabilidad de que un tomate pese más de $150$ g. b) Halla la probabilidad de que el peso medio de una bolsa pase de $150$ g. c) Explica la diferencia.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Ver la resolución</span></summary>
             <div class="apart-solution">
-              <div class="math-block">$$P(X&gt;85)=0{,}338\qquad \bar X\sim N\!\left(80,\ \frac{12^2}{9}\right)=N(80,\ 4^2)\qquad P(\bar X&gt;85)=0{,}106$$</div>
-              <p>La media de $9$ valores se aleja menos de $80$ que un valor suelto.</p>
-              <div class="final">$0{,}338\qquad 0{,}106$</div>
+              <div class="math-block">$$\text{a)}\ P(X&gt;150)=0{,}289\qquad \text{b)}\ \bar X\sim N\!\left(140,\ \tfrac{18^2}{6}\right),\ \ P(\bar X&gt;150)=0{,}0868$$</div>
+              <p><b>c)</b> En una bolsa, los tomates grandes se compensan con los pequeños: es más raro que la media sea alta que un tomate suelto.</p>
+              <p class="cg-l">CG50: en b), Ncd con $\sigma=18\div\sqrt{6}$ y $\mu=140$.</p>
+              <div class="final">$0{,}289\qquad 0{,}0868$</div>
             </div>
           </details></div>
         </div>
 
         <h3 class="caso">Caso 2 · El teorema central del límite</h3>
-        <p class="caso-met">Si la variable no es normal pero $n\ge30$, la media (o la suma) es aproximadamente normal. Di que usas el teorema central del límite y por qué se puede.</p>
+        <p class="caso-met">Si la población no es normal (tiempos de espera, Poisson, datos asimétricos) pero $n\ge30$, la media es aproximadamente normal.</p>
 
         <div class="example-box">
-          <h3>Ejemplo 2 · El retraso del autobús <span class="tipo">En contexto</span></h3>
-          <p>El retraso de un autobús tiene media $4$ min y desviación típica $3$ min, y no es normal (muchos retrasos pequeños y pocos grandes). Halla la probabilidad de que el retraso medio de $40$ días supere los $4{,}5$ minutos.</p>
+          <h3>Ejemplo 2 · Esperas en un chat de soporte <span class="nivel n2" title="Nivel 2">Nivel 2 ●●○</span></h3>
+          <p>El tiempo de espera en el chat de soporte de una compañía tiene media $4{,}2$ min y desviación típica $3{,}5$ min, y es muy asimétrico. Se toma una muestra de $40$ conversaciones. a) Explica por qué no se puede usar una normal para una sola espera pero sí para la media. b) Halla la probabilidad de que la espera media de la muestra pase de $5$ minutos.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Ver la resolución</span></summary>
             <div class="apart-solution">
-              <p>Como $n=40\ge30$, por el teorema central del límite:</p>
-              <div class="math-block">$$\bar X\approx N\!\left(4,\ \frac{3^2}{40}\right)=N(4;\ 0{,}474^2)\qquad P(\bar X&gt;4{,}5)=0{,}146$$</div>
-              <div class="final">$0{,}146$</div>
+              <p><b>a)</b> Una espera no puede ser negativa y la distribución es asimétrica; pero con $n=40\ge30$, por el teorema central del límite, $\bar X\approx N\!\left(4{,}2;\ \tfrac{3{,}5^2}{40}\right)$.</p>
+              <div class="math-block">$$\text{b)}\ P(\bar X&gt;5)=0{,}0741$$</div>
+              <div class="final">$0{,}0741$</div>
             </div>
           </details></div>
         </div>
 
         <div class="example-box">
-          <h3>Ejemplo 3 · Equipaje en un avión <span class="tipo">En contexto</span></h3>
-          <p>Las maletas de un vuelo pesan de media $18$ kg con desviación típica $6$ kg. La bodega admite $1900$ kg. Halla la probabilidad de que $100$ maletas la sobrecarguen.</p>
+          <h3>Ejemplo 3 · Pedidos por hora <span class="nivel n3" title="Nivel 3">Nivel 3 ●●●</span></h3>
+          <p>Una pastelería recibe pedidos online según una $Po(3{,}8)$ por hora. Se observan $50$ horas. Halla la probabilidad de que la media de pedidos por hora de esas $50$ horas sea menor que $3{,}5$, y comenta si sería una buena razón para pensar que la demanda ha bajado.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Ver la resolución</span></summary>
             <div class="apart-solution">
-              <p>No sabemos la distribución de una maleta, pero con $n=100$ la suma es aproximadamente normal:</p>
-              <div class="math-block">$$S\approx N(100\cdot18,\ 100\cdot6^2)=N(1800,\ 60^2)\qquad P(S&gt;1900)=0{,}0478$$</div>
-              <div class="final">$0{,}0478$</div>
+              <p>La población tiene media y varianza $3{,}8$. Con $n=50$, $\bar X\approx N\!\left(3{,}8;\ \tfrac{3{,}8}{50}\right)$:</p>
+              <div class="math-block">$$P(\bar X&lt;3{,}5)=0{,}138$$</div>
+              <p>Pasa más de una vez de cada diez sin que cambie nada: una media de $3{,}5$ no basta para decir que la demanda ha bajado.</p>
+              <div class="final">$0{,}138$</div>
             </div>
           </details></div>
         </div>
 
-        <h3 class="caso">Caso 3 · Hallar el tamaño de la muestra</h3>
-        <p class="caso-met">Escribe la condición con $\sigma/\sqrt n$, despeja $n$ y redondea siempre <strong>hacia arriba</strong>.</p>
+        <h3 class="caso">Caso 3 · El tamaño de la muestra</h3>
+        <p class="caso-met">Si piden el $n$ mínimo, la desviación $\sigma/\sqrt n$ depende de $n$: haz una Tabla de la probabilidad en función de $n$.</p>
 
         <div class="example-box">
-          <h3>Ejemplo 4 <span class="tipo">Directo</span></h3>
-          <p>$X$ tiene media $50$ y desviación típica $8$. Halla el menor $n$ para que $P(48&lt;\bar X&lt;52)\ge0{,}95$.</p>
+          <h3>Ejemplo 4 · Medir el ruido de una calle <span class="nivel n3" title="Nivel 3">Nivel 3 ●●●</span></h3>
+          <p>Un sensor mide el ruido de una calle con medidas de desviación típica $6$ dB. El ayuntamiento quiere que la media de $n$ medidas esté a menos de $1$ dB de la media real con probabilidad al menos $0{,}95$. Halla el mínimo $n$.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Ver la resolución</span></summary>
             <div class="apart-solution">
-              <p>El intervalo central del $95\,\%$ va de $-1{,}96$ a $1{,}96$ desviaciones típicas de $\bar X$:</p>
-              <div class="math-block">$$1{,}96\cdot\frac{8}{\sqrt n}\le2\ \Rightarrow\ \sqrt n\ge7{,}84\ \Rightarrow\ n\ge61{,}5$$</div>
-              <div class="final">$n=62$</div>
+              <p>$\bar X\sim N\!\left(\mu,\ \tfrac{6^2}{n}\right)$ y hace falta $P(\mu-1&lt;\bar X&lt;\mu+1)\ge0{,}95$. Como solo importa la distancia a $\mu$, se puede poner $\mu=0$:</p>
+              <div class="math-block">$$n=138:\ 0{,}9496\qquad n=139:\ 0{,}9506$$</div>
+              <p class="cg-l">CG50: <b>Tabla</b> con $Y1=\text{NormCD}(-1,1,6\div\sqrt{X},0)$ y SET de $130$ a $145$.</p>
+              <div class="final">$n=139$</div>
             </div>
           </details></div>
         </div>
 
         <h3 class="caso">Caso 4 · Estimaciones insesgadas</h3>
-        <p class="caso-met">Con los datos o con $\sum x$ y $\sum x^2$: $\bar x$ estima $\mu$ y $s_{n-1}^2$ estima $\sigma^2$. En la CG50, la que buscas es $s_x$.</p>
+        <p class="caso-met">Con una muestra, $\bar x$ estima $\mu$ y $s_{n-1}^2$ estima $\sigma^2$. En la CG50, $s_x$ es la que divide entre $n-1$.</p>
 
         <div class="example-box">
-          <h3>Ejemplo 5 <span class="tipo">Directo</span></h3>
-          <p>De una muestra de $12$ valores se sabe que $\sum x=150$ y $\sum x^2=1980$. Halla estimaciones insesgadas de $\mu$ y de $\sigma^2$.</p>
+          <h3>Ejemplo 5 · Latas de refresco <span class="nivel n1" title="Nivel 1">Nivel 1 ●○○</span></h3>
+          <p>Se mide el contenido de $8$ latas de una máquina, en ml: $312$, $298$, $305$, $301$, $295$, $310$, $307$, $299$. Halla estimaciones insesgadas de la media y de la varianza del contenido.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Ver la resolución</span></summary>
             <div class="apart-solution">
-              <div class="math-block">$$\bar x=\frac{150}{12}=12{,}5\qquad s_n^2=\frac{1980}{12}-12{,}5^2=8{,}75\qquad s_{n-1}^2=\frac{12}{11}\cdot8{,}75=9{,}55$$</div>
-              <div class="final">$\bar x=12{,}5\qquad s_{n-1}^2=9{,}55$</div>
+              <div class="math-block">$$\bar x=303{,}4\ \text{ml}\qquad s_{n-1}^2=s_x^2=6{,}070^2=36{,}8$$</div>
+              <p>Ojo: $\sigma_x^2=5{,}678^2=32{,}2$ divide entre $n$ y subestima la varianza.</p>
+              <div class="final">$\bar x=303{,}4\qquad s_{n-1}^2=36{,}8$</div>
             </div>
           </details></div>
         </div>

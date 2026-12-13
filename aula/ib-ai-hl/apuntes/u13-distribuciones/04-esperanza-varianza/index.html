@@ -59,10 +59,26 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
 .ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
 .ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
 .ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
+/* Problemes d'examen: plegats com a targetes */
+.prob-card { border: 1px solid var(--border-strong); border-left: 4px solid #d97706; border-radius: 8px; margin: 0.8rem 0; background: var(--bg); }
+.prob-card > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.85rem 1rem; }
+.prob-card > summary::-webkit-details-marker { display: none; }
+.prob-card > summary::after { content: "▸"; grid-column: 2; grid-row: 1; color: var(--text-faint); transition: transform 0.15s; }
+.prob-card[open] > summary::after { transform: rotate(90deg); }
+.prob-card > summary:hover { background: var(--bg-hover); }
+.prob-card .pc-t { font-weight: 600; }
+.prob-card .pc-d { grid-column: 1; font-size: 0.88rem; color: var(--text-soft); }
+.prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
+.prob-card[open] > summary { border-bottom: 1px solid var(--border); }
+.prob-card > .statement { padding: 0.4rem 1rem 1rem; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
+p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
-.apunt-section { scroll-margin-top: 4.5rem; }
 /* Per ampliar: llista d'enllaços amb el canal i la durada en gris. */
 .recursos { margin: 1.2rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
 .recursos h3 { font-size: 0.82rem; font-weight: 600; color: var(--text-soft); margin: 0 0 0.3rem; }
@@ -224,83 +240,89 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         <p>Escribe tu propia tabla (deja en blanco las columnas que no uses). La mini-app comprueba que sea una distribución de probabilidad, dibuja $P(X=x)$ y la escalera de $F(x)$, y calcula la esperanza y la varianza.</p>
         <div class="mini-app" data-app="taula"></div>
 
-        <h3 class="caso">Caso 1 · $E(X)$ y $\operatorname{Var}(X)$ de una tabla</h3>
-        <p class="caso-met">Multiplica cada valor por su probabilidad y suma; para la varianza, calcula antes $E(X^2)$. Con la CG50, 1-VAR con las probabilidades como frecuencias.</p>
-
-        <div class="example-box">
-          <h3>Ejemplo 1 <span class="tipo">Directo</span></h3>
-          <p>$P(X=x)=0{,}1\,x$ para $x=1,2,3,4$ (el ejemplo 3 del apartado 1). Halla $E(X)$ y $\operatorname{Var}(X)$.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Ver la resolución</span></summary>
-            <div class="apart-solution">
-              <div class="math-block">$$E(X)=1\cdot0{,}1+2\cdot0{,}2+3\cdot0{,}3+4\cdot0{,}4=3$$</div>
-              <div class="math-block">$$E(X^2)=1\cdot0{,}1+4\cdot0{,}2+9\cdot0{,}3+16\cdot0{,}4=10\qquad \operatorname{Var}(X)=10-3^2=1$$</div>
-              <div class="final">$E(X)=3\qquad \operatorname{Var}(X)=1$</div>
-            </div>
-          </details></div>
+        <div class="tip-box invest">
+          <h3>Investiga con la mini-app</h3>
+          <p>Con la mini-app de la tabla de arriba, diseña tu propio juego de feria como el proyecto CAS del libro.</p>
+          <ol>
+            <li>Escribe como valores la ganancia del jugador (premio menos lo que paga) y sus probabilidades.</li>
+            <li>Cambia el precio o un premio hasta que $E(X)=0$: el juego es justo.</li>
+            <li>Ahora haz que la organización gane de media $0{,}50$ € por partida pero con algún premio atractivo. ¿Qué pasa con la varianza?</li>
+          </ol>
+          <p>Conclusión: $E(X)$ dice lo que se gana a la larga y la varianza, cuánto se arriesga en cada partida.</p>
         </div>
 
+        <div class="tip-box">
+          <h3>Consejos de examen</h3>
+          <ul>
+            <li>$E(X)$ y $\sigma$ de una tabla se sacan con 1-VAR de la CG50 (valores en List 1 y probabilidades en List 2): no hace falta calcular $E(X^2)$ a mano.</li>
+            <li>En 1-VAR, comprueba que $n=1$: si no, las probabilidades no suman $1$.</li>
+            <li>Un juego es justo si la ganancia esperada del jugador es $0$. Cuidado con restar el precio de la partida.</li>
+            <li>$E(X)$ no tiene por qué ser un valor posible de $X$: interprétalo como la media a largo plazo.</li>
+          </ul>
+        </div>
+
+        <p class="niveles">Cada ejemplo lleva su nivel, medido como las preguntas del IB: <b>nivel 1</b>, un paso con la CG50 (1–2 puntos); <b>nivel 2</b>, elegir el modelo, una inversa o una condicionada (3–4 puntos); <b>nivel 3</b>, modelos encadenados, un parámetro desconocido o una decisión (5 puntos o más, tipo Prueba 2).</p>
+
+        <h3 class="caso">Caso 1 · Media y desviación típica con la CG50</h3>
+        <p class="caso-met">Pasa la tabla a dos listas y usa 1-VAR. Interpreta la media en el contexto.</p>
+
         <div class="example-box">
-          <h3>Ejemplo 2 · Con valores negativos <span class="tipo">Directo</span></h3>
-          <div class="math-block">$$\begin{array}{c|cccc} x & -1 & 0 & 2 & 5 \\ \hline P(X=x) & 0{,}3 & 0{,}2 & 0{,}4 & 0{,}1 \end{array}$$</div>
-          <p>Halla la media, la varianza y la desviación típica de $X$.</p>
+          <h3>Ejemplo 1 · Dispositivos por alumno <span class="nivel n1" title="Nivel 1">Nivel 1 ●○○</span></h3>
+          <p>En un instituto, el número de dispositivos con pantalla que lleva un alumno elegido al azar tiene esta distribución: $0$ con probabilidad $0{,}05$; $1$, $0{,}3$; $2$, $0{,}4$; $3$, $0{,}2$; $4$, $0{,}05$. Halla la media y la desviación típica e interpreta la media para un instituto de $600$ alumnos.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Ver la resolución</span></summary>
             <div class="apart-solution">
-              <div class="math-block">$$E(X)=-0{,}3+0+0{,}8+0{,}5=1$$</div>
-              <div class="math-block">$$E(X^2)=1\cdot0{,}3+0+4\cdot0{,}4+25\cdot0{,}1=4{,}4\qquad \operatorname{Var}(X)=4{,}4-1^2=3{,}4\qquad \sigma=\sqrt{3{,}4}=1{,}84$$</div>
-              <p class="cg-l">CG50: List 1 = $-1,0,2,5$; List 2 = $0{,}3;\,0{,}2;\,0{,}4;\,0{,}1$; 1-VAR con Freq List2 → $\bar x=1$, $\sigma_x=1{,}84$.</p>
-              <div class="final">$E(X)=1\qquad \operatorname{Var}(X)=3{,}4\qquad \sigma=1{,}84$</div>
+              <div class="math-block">$$E(X)=1{,}9\qquad \sigma=0{,}943$$</div>
+              <p>De media cada alumno lleva $1{,}9$ dispositivos: en el instituto habrá unos $600\cdot1{,}9=1140$ dispositivos.</p>
+              <p class="cg-l">CG50: valores en List 1, probabilidades en List 2; 1-VAR con Freq List 2: $\bar x=1{,}9$ y $\sigma_x=0{,}943$.</p>
+              <div class="final">$E(X)=1{,}9\qquad \sigma=0{,}943$</div>
             </div>
           </details></div>
         </div>
 
         <h3 class="caso">Caso 2 · Dos incógnitas: la suma y la esperanza</h3>
-        <p class="caso-met">Plantea un sistema con $\sum P=1$ y con el valor de $E(X)$ que da el enunciado.</p>
+        <p class="caso-met">Las probabilidades suman $1$ y $\sum xP(X=x)$ es la media que te dan: dos ecuaciones para dos incógnitas.</p>
 
         <div class="example-box">
-          <h3>Ejemplo 3 <span class="tipo">Directo</span></h3>
-          <div class="math-block">$$\begin{array}{c|cccc} x & 0 & 1 & 2 & 3 \\ \hline P(X=x) & 0{,}1 & a & b & 0{,}2 \end{array}\qquad E(X)=1{,}6$$</div>
-          <p>Halla $a$, $b$ y $\operatorname{Var}(X)$.</p>
+          <h3>Ejemplo 2 · Alquiler de bicis <span class="nivel n2" title="Nivel 2">Nivel 2 ●●○</span></h3>
+          <p>Una tienda alquila bicis por horas. El número de horas $H$ de un alquiler toma los valores $1$, $2$, $3$ y $4$ con probabilidades $0{,}35$, $a$, $b$ y $0{,}1$. Se sabe que la media es $2{,}2$ horas. a) Halla $a$ y $b$. b) Halla la desviación típica de $H$.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Ver la resolución</span></summary>
             <div class="apart-solution">
-              <div class="math-block">$$0{,}1+a+b+0{,}2=1\ \Rightarrow\ a+b=0{,}7\qquad a+2b+0{,}6=1{,}6\ \Rightarrow\ a+2b=1$$</div>
-              <p>Restando, $b=0{,}3$ y $a=0{,}4$. Luego:</p>
-              <div class="math-block">$$E(X^2)=0{,}4+4\cdot0{,}3+9\cdot0{,}2=3{,}4\qquad \operatorname{Var}(X)=3{,}4-1{,}6^2=0{,}84$$</div>
-              <div class="final">$a=0{,}4\qquad b=0{,}3\qquad \operatorname{Var}(X)=0{,}84$</div>
+              <div class="math-block">$$\begin{cases}0{,}35+a+b+0{,}1=1\\ 0{,}35+2a+3b+0{,}4=2{,}2\end{cases}\ \Rightarrow\ a=0{,}2,\ b=0{,}35$$</div>
+              <div class="math-block">$$\sigma=1{,}03\ \text{h}$$</div>
+              <p class="cg-l">CG50: el sistema con <span class="cg">MENU</span> → <b>Ecuación</b> → SIMUL con $2$ incógnitas; la desviación con 1-VAR.</p>
+              <div class="final">$a=0{,}2\qquad b=0{,}35\qquad \sigma=1{,}03$</div>
             </div>
           </details></div>
         </div>
 
-        <h3 class="caso">Caso 3 · Juegos, ganancias y juego justo</h3>
-        <p class="caso-met">Define $G$ como la ganancia <strong>neta</strong> (lo que recibes menos lo que pagas), haz su tabla y calcula $E(G)$. Si $E(G)=0$ el juego es justo; el precio justo es el que hace $E(G)=0$.</p>
+        <h3 class="caso">Caso 3 · Juegos justos y decisiones</h3>
+        <p class="caso-met">Define la ganancia de quien juega (o de la empresa), calcula su esperanza y decide con ella: si es $0$, justo; si es negativa para el jugador, la organización gana a la larga.</p>
 
         <div class="example-box">
-          <h3>Ejemplo 4 · Un juego con un dado <span class="tipo">En contexto</span></h3>
-          <p>Por jugar se pagan $2$ €. Se lanza un dado: con un seis te dan $9$ €; con un $4$ o un $5$, $2$ €; con el resto, nada. a) ¿Es un juego justo? b) ¿Cuánto debería costar jugar para que lo fuera?</p>
+          <h3>Ejemplo 3 · Ruleta en la feria del instituto <span class="nivel n3" title="Nivel 3">Nivel 3 ●●●</span></h3>
+          <p>Para un viaje de fin de curso, un grupo monta una ruleta de $10$ sectores iguales: $1$ da $20$ €, $2$ dan $5$ €, $3$ dan $1$ € y $4$ no dan nada. a) Halla el premio medio. b) ¿Qué precio haría el juego justo? c) Deciden cobrar $4$ €. ¿Cuánto esperan ganar en $300$ partidas? d) Comenta una razón para no subir más el precio.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Ver la resolución</span></summary>
             <div class="apart-solution">
-              <p><b>a)</b> Ganancia neta $G$: con un seis, $9-2=7$; con un $4$ o un $5$, $0$; si no, $-2$.</p>
-              <div class="math-block">$$\begin{array}{c|ccc} g & -2 & 0 & 7 \\ \hline P(G=g) & \tfrac36 & \tfrac26 & \tfrac16 \end{array}\qquad E(G)=-\tfrac66+0+\tfrac76=\tfrac16=0{,}167\text{ €}$$</div>
-              <p>No es justo: a la larga el jugador gana unos $17$ céntimos por partida.</p>
-              <p><b>b)</b> Lo que se recibe de media es $9\cdot\tfrac16+2\cdot\tfrac26=\tfrac{13}{6}=2{,}17$ €. Ese es el precio justo.</p>
-              <div class="final">$E(G)=0{,}167\text{ €}\qquad 2{,}17\text{ €}$</div>
+              <div class="math-block">$$\text{a)}\ E(P)=20\cdot0{,}1+5\cdot0{,}2+1\cdot0{,}3+0\cdot0{,}4=3{,}30\ \text{€}$$</div>
+              <p><b>b)</b> $3{,}30$ €: la ganancia esperada del jugador sería $0$. <b>c)</b> El grupo gana de media $4-3{,}30=0{,}70$ € por partida: $300\cdot0{,}70=210$ €.</p>
+              <p><b>d)</b> Si el juego es caro, juega menos gente y se puede ganar menos en total; además, es una feria del instituto.</p>
+              <div class="final">$3{,}30\ \text{€}\qquad 210\ \text{€}$</div>
             </div>
           </details></div>
         </div>
 
         <div class="example-box">
-          <h3>Ejemplo 5 · Una aseguradora <span class="tipo">En contexto</span></h3>
-          <p>Un seguro de móvil cuesta $150$ € al año. Cada año, con probabilidad $0{,}05$ la aseguradora paga una reparación de $600$ € y con probabilidad $0{,}02$ paga un móvil nuevo de $1200$ € (nunca las dos cosas). a) Halla el beneficio esperado por cliente. b) ¿Qué precio daría beneficio esperado cero?</p>
+          <h3>Ejemplo 4 · El precio de un seguro <span class="nivel n3" title="Nivel 3">Nivel 3 ●●●</span></h3>
+          <p>Una aseguradora de patinetes paga $600$ € si el patinete se roba (probabilidad $0{,}02$ al año) y $150$ € si hay una avería cubierta (probabilidad $0{,}05$); en el resto de casos no paga. a) Halla lo que espera pagar por cada póliza. b) Sus gastos fijos son $8$ € por póliza y quiere ganar $5$ € de media. ¿Qué precio anual debe poner? c) ¿Por qué la aseguradora puede perder dinero un año aunque el precio sea correcto?</p>
           <div class="apart"><details>
             <summary><span class="stmt">Ver la resolución</span></summary>
             <div class="apart-solution">
-              <p><b>a)</b> El beneficio $B$ vale $150$, $150-600=-450$ o $150-1200=-1050$:</p>
-              <div class="math-block">$$E(B)=150\cdot0{,}93-450\cdot0{,}05-1050\cdot0{,}02=96\text{ €}$$</div>
-              <p><b>b)</b> Lo que paga de media la aseguradora es $600\cdot0{,}05+1200\cdot0{,}02=54$ €: con un precio de $54$ €, $E(B)=0$.</p>
-              <div class="final">$E(B)=96\text{ €}\qquad 54\text{ €}$</div>
+              <div class="math-block">$$\text{a)}\ E(P)=600\cdot0{,}02+150\cdot0{,}05=19{,}50\ \text{€}\qquad \text{b)}\ 19{,}50+8+5=32{,}50\ \text{€}$$</div>
+              <p><b>c)</b> $E$ es la media a largo plazo: un año con más robos de lo normal (o con pocas pólizas) el total pagado puede superar lo cobrado.</p>
+              <div class="final">$19{,}50\ \text{€}\qquad 32{,}50\ \text{€}$</div>
             </div>
           </details></div>
         </div>

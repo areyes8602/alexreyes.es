@@ -59,10 +59,26 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
 .ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
 .ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
 .ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
+/* Problemes d'examen: plegats com a targetes */
+.prob-card { border: 1px solid var(--border-strong); border-left: 4px solid #d97706; border-radius: 8px; margin: 0.8rem 0; background: var(--bg); }
+.prob-card > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.85rem 1rem; }
+.prob-card > summary::-webkit-details-marker { display: none; }
+.prob-card > summary::after { content: "▸"; grid-column: 2; grid-row: 1; color: var(--text-faint); transition: transform 0.15s; }
+.prob-card[open] > summary::after { transform: rotate(90deg); }
+.prob-card > summary:hover { background: var(--bg-hover); }
+.prob-card .pc-t { font-weight: 600; }
+.prob-card .pc-d { grid-column: 1; font-size: 0.88rem; color: var(--text-soft); }
+.prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
+.prob-card[open] > summary { border-bottom: 1px solid var(--border); }
+.prob-card > .statement { padding: 0.4rem 1rem 1rem; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
+p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
-.apunt-section { scroll-margin-top: 4.5rem; }
 /* Per ampliar: llista d'enllaços amb el canal i la durada en gris. */
 .recursos { margin: 1.2rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
 .recursos h3 { font-size: 0.82rem; font-weight: 600; color: var(--text-soft); margin: 0 0 0.3rem; }
@@ -208,7 +224,7 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         <div class="prop-box">
           <h3>Formulae</h3>
           <div class="math-block">$$P(X=r)=\frac{e^{-m}\,m^{r}}{r!},\qquad r=0,1,2,\dots$$</div>
-          <p class="fb fb-no">Not in the formula booklet: learn it (use Ppd).</p>
+          <p class="fb fb-no">Not in the formula booklet and not used: in AI the probability is always found on the CG50 (Ppd and Pcd). It is here to show where it comes from.</p>
           <div class="math-block">$$E(X)=\operatorname{Var}(X)=m$$</div>
           <p class="fb fb-si">In the IB formula booklet</p>
         </div>
@@ -231,92 +247,144 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         <div class="mini-app" data-app="poisson"></div>
         <p class="note">Leave “to” blank to work out $P(X\ge a)$.</p>
 
-        <h3 class="caso">Case 1 · Direct probabilities</h3>
-        <p class="caso-met">Identify $m$ and use Ppd for a single value and Pcd for a range. "At least $a$" is $1-P(X\le a-1)$.</p>
-
-        <div class="example-box">
-          <h3>Example 1 <span class="tipo">Direct</span></h3>
-          <p>$X\sim Po(3.2)$. Find $P(X=2)$, $P(X\le3)$ and $P(X\ge5)$.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Show the solution</span></summary>
-            <div class="apart-solution">
-              <div class="math-block">$$P(X=2)=\frac{e^{-3.2}\,3.2^2}{2!}=0.209\qquad P(X\le3)=0.603$$</div>
-              <div class="math-block">$$P(X\ge5)=1-P(X\le4)=0.219$$</div>
-              <div class="final">$0.209\qquad 0.603\qquad 0.219$</div>
-            </div>
-          </details></div>
+        <div class="tip-box invest">
+          <h3>Investigate with the mini-app</h3>
+          <p>With the mini-app above, change the mean $m$ and watch the shape of the chart.</p>
+          <ol>
+            <li>With $m=1$, $m=4$ and $m=12$: when is it very skewed and when does it look like a bell?</li>
+            <li>Where is the peak compared with $m$? How does the standard deviation compare with $\sqrt m$?</li>
+            <li>Compare a $B(100,\ 0.03)$ in the binomial mini-app with a $Po(3)$: are they alike?</li>
+          </ol>
+          <p>Conclusion: in the Poisson distribution the mean and the variance are equal, $E(X)=\operatorname{Var}(X)=m$, and the larger $m$ is, the more symmetric it becomes.</p>
         </div>
 
-        <h3 class="caso">Case 2 · Scaling the mean to the interval</h3>
-        <p class="caso-met">The mean is proportional to the size of the interval: if the interval is multiplied by $k$, so is the mean. Always write down the new distribution before calculating.</p>
-
-        <div class="example-box">
-          <h3>Example 2 · A switchboard <span class="tipo">In context</span></h3>
-          <p>A switchboard receives an average of $2.5$ calls every $10$ minutes. a) Find the probability of no calls in $10$ minutes. b) Find the probability of at least $4$. c) Find the probability of exactly $4$ calls in $20$ minutes.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Show the solution</span></summary>
-            <div class="apart-solution">
-              <div class="math-block">$$X\sim Po(2.5):\quad P(X=0)=e^{-2.5}=0.0821\qquad P(X\ge4)=1-P(X\le3)=0.242$$</div>
-              <p><b>c)</b> Twice the time means twice as many calls on average: $Y\sim Po(5)$ and $P(Y=4)=0.175$.</p>
-              <div class="final">$0.0821\qquad 0.242\qquad 0.175$</div>
-            </div>
-          </details></div>
+        <div class="tip-box">
+          <h3>Exam hints</h3>
+          <ul>
+            <li>In the exam Poisson probabilities are found with the calculator (Ppd and Pcd): the formula is not asked for.</li>
+            <li>Before calculating, adjust the mean to the interval in the question (per minute, per hour, per week) and write the new distribution, for example $X\sim Po(27)$.</li>
+            <li>"At least $a$": Pcd with Lower $a$ and a very large Upper, or $1-P(X\le a-1)$.</li>
+            <li>If you are asked to justify the model, say in context that the events are independent, happen one at a time and at a constant average rate.</li>
+            <li>If you are given a probability and the mean is missing, solve for it with SolveN or the CG50 Table.</li>
+          </ul>
         </div>
 
+        <p class="niveles">Each example shows its level, measured like IB questions: <b>level 1</b>, one step on the CG50 (1–2 marks); <b>level 2</b>, choosing the model, an inverse or a conditional probability (3–4 marks); <b>level 3</b>, chained models, an unknown parameter or a decision (5 marks or more, Paper 2 style).</p>
+
+        <h3 class="caso">Case 1 · Recognising a Poisson</h3>
+        <p class="caso-met">A Poisson variable counts events in an interval (of time or space) with no fixed number of trials. If there are $n$ fixed trials with two outcomes, it is binomial.</p>
+
         <div class="example-box">
-          <h3>Example 3 · Typos <span class="tipo">In context</span></h3>
-          <p>A book has an average of $0.8$ typos per page. Find the probability that a $5$-page chapter contains $7$ or more typos.</p>
+          <h3>Example 1 · Emergency calls <span class="nivel n1" title="Level 1">Level 1 ●○○</span></h3>
+          <p>A local emergency centre receives on average $3.2$ calls per hour in the early afternoon. a) Explain why the number of calls in an hour can be modelled by a Poisson distribution. b) Find the probability of exactly $5$ calls in an hour. c) Find the probability of at least $6$.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Show the solution</span></summary>
             <div class="apart-solution">
-              <p>In $5$ pages, $m=5\cdot0.8=4$: $X\sim Po(4)$.</p>
-              <div class="math-block">$$P(X\ge7)=1-P(X\le6)=0.111$$</div>
-              <p class="cg-l">CG50: Pcd with Lower $7$, Upper $1000$ and $\mu=4$.</p>
-              <div class="final">$0.111$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <h3 class="caso">Case 3 · Finding the mean</h3>
-        <p class="caso-met">If you are given a probability, set up the equation. With $P(X=0)=e^{-m}$ you can solve it with logarithms; otherwise solve it on the CG50 (<b>Equation</b> → Solver, or a graph).</p>
-
-        <div class="example-box">
-          <h3>Example 4 <span class="tipo">Direct</span></h3>
-          <p>$X\sim Po(m)$ and $P(X=0)=0.2$. Find $m$ and $P(X\ge2)$.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Show the solution</span></summary>
-            <div class="apart-solution">
-              <div class="math-block">$$e^{-m}=0.2\ \Rightarrow\ m=-\ln0.2=\ln5=1.61$$</div>
-              <div class="math-block">$$P(X\ge2)=1-P(X=0)-P(X=1)=1-e^{-m}(1+m)=1-0.2\cdot2.609=0.478$$</div>
-              <div class="final">$m=1.61\qquad P(X\ge2)=0.478$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <h3 class="caso">Case 4 · Sums of Poisson variables, and Poisson with binomial</h3>
-        <p class="caso-met">If two independent sources are Poisson, the total is Poisson with the sum of the means. If a period is repeated several times and you count in how many of them something happens, that is a binomial.</p>
-
-        <div class="example-box">
-          <h3>Example 5 · Two sources <span class="tipo">In context</span></h3>
-          <p>A website receives on average $2.5$ orders per hour from phones and $1.5$ from computers, independently. Find the probability of exactly $5$ orders in total in one hour.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Show the solution</span></summary>
-            <div class="apart-solution">
-              <div class="math-block">$$T\sim Po(2.5+1.5)=Po(4)\qquad P(T=5)=0.156$$</div>
-              <div class="final">$0.156$</div>
+              <p><b>a)</b> We count events in a time interval, they arrive one at a time, independently of each other, and at that time of day the average rate is constant: $L\sim Po(3.2)$.</p>
+              <div class="math-block">$$\text{b)}\ P(L=5)=0.114\qquad \text{c)}\ P(L\ge6)=0.105$$</div>
+              <p class="cg-l">CG50: Ppd with x $5$ and $\mu=3.2$; Pcd with Lower $6$ and Upper $1000$.</p>
+              <div class="final">$0.114\qquad 0.105$</div>
             </div>
           </details></div>
         </div>
 
         <div class="example-box">
-          <h3>Example 6 · Quiet nights <span class="tipo">In context</span></h3>
-          <p>Emergencies arriving at a small hospital at night follow a Poisson distribution with mean $4$. A night is quiet if at most $2$ arrive. Find the probability that a week has at least $2$ quiet nights.</p>
+          <h3>Example 2 · Poisson, binomial or neither? <span class="nivel n2" title="Level 2">Level 2 ●●○</span></h3>
+          <p>Say which model you would use in each case and why. a) The number of typos per page in a novel, with a mean of $0.4$ per page. b) The number of customers entering a café between $8$ and $9$ am, if on average $50$ come in. c) The number of heads in $20$ tosses of a coin.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Show the solution</span></summary>
             <div class="apart-solution">
-              <p>One night: $X\sim Po(4)$ and $p=P(X\le2)=0.238$. Over $7$ independent nights, the number of quiet ones is $Y\sim B(7,\ 0.238)$:</p>
-              <div class="math-block">$$P(Y\ge2)=1-P(Y\le1)=0.525$$</div>
-              <div class="final">$0.525$</div>
+              <p><b>a)</b> Poisson, $Po(0.4)$: separate, independent typos spread over the page.</p>
+              <p><b>b)</b> Doubtful: there are more people at $8{:}30$ than at $8$ and customers often arrive in groups, so the rate is not constant and the events are not independent.</p>
+              <p><b>c)</b> Binomial, $B(20,\ 0.5)$: there is a fixed number of trials with two outcomes.</p>
+              <div class="final">a Poisson · b doubtful · c binomial</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Case 2 · Changing the interval</h3>
+        <p class="caso-met">The mean is proportional to the length of the interval: if it is $18$ per hour, it is $3$ in $10$ minutes and $27$ in an hour and a half. Write the new distribution before using the CG50.</p>
+
+        <div class="example-box">
+          <h3>Example 3 · Bike sharing <span class="nivel n2" title="Level 2">Level 2 ●●○</span></h3>
+          <p>At a bike-sharing station an average of $18$ bikes per hour are hired at peak time. a) Find the probability that no bike is hired in $10$ minutes. b) Find the probability that more than $25$ are hired in $90$ minutes. c) The station has $25$ bikes at the start of the hour and a half and is not restocked. Interpret the answer to b).</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> In $10$ minutes, $A\sim Po(3)$: $P(A=0)=0.0498$.</p>
+              <p><b>b)</b> In $90$ minutes, $B\sim Po(27)$: $P(B&gt;25)=P(B\ge26)=0.602$.</p>
+              <p><b>c)</b> Six times out of ten someone will be left without a bike: the station needs restocking during the peak.</p>
+              <div class="final">$0.0498\qquad 0.602$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Case 3 · Deciding the stock</h3>
+        <p class="caso-met">"How many units are needed to meet demand with $95\,\%$ certainty?" means finding the smallest $k$ with $P(X\le k)\ge0.95$. Make a Table with Pcd from $0$ to $k$, or try values in Pcd.</p>
+
+        <div class="example-box">
+          <h3>Example 4 · Spare parts in an online shop <span class="nivel n3" title="Level 3">Level 3 ●●●</span></h3>
+          <p>An online shop sells on average $4.6$ batteries for one scooter model per week, following a Poisson distribution. The shop only receives deliveries from the supplier on Mondays. Find how many batteries it must have on Monday to meet the whole week's demand with probability at least $0.95$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p>$D\sim Po(4.6)$ is the weekly demand. With $k$ batteries it is met if $D\le k$:</p>
+              <div class="math-block">$$P(D\le7)=0.905\qquad P(D\le8)=0.955$$</div>
+              <p>With $7$ it does not reach $95\,\%$; with $8$ it does.</p>
+              <p class="cg-l">CG50: <span class="cg">MENU</span> → <b>Table</b>, $Y1=\text{PoissonCD}(0,X,4.6)$, SET from $4$ to $12$.</p>
+              <div class="final">$k=8$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Case 4 · An unknown mean</h3>
+        <p class="caso-met">If you are given a probability, the mean is the unknown in an equation. For $P(X=0)$ it is direct, $e^{-m}=p$; for anything else, use SolveN or the Table.</p>
+
+        <div class="example-box">
+          <h3>Example 5 · Website errors <span class="nivel n3" title="Level 3">Level 3 ●●●</span></h3>
+          <p>The errors on a web server follow a Poisson distribution. The probability that an hour passes with no errors is $0.15$. a) Find the mean number of errors per hour. b) Find the probability of more than $3$ errors in an hour. c) Write down the variance of the number of errors per hour.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> $E\sim Po(m)$ and $P(E=0)=e^{-m}=0.15$, so $m=-\ln0.15=1.90$.</p>
+              <div class="math-block">$$\text{b)}\ P(E&gt;3)=P(E\ge4)=0.125\qquad \text{c)}\ \operatorname{Var}(E)=m=1.90$$</div>
+              <p class="cg-l">CG50: in <span class="cg">RUN</span>, $\text{SolveN}(\text{PoissonPD}(0,X)=0.15)$; store $m$ in a memory before using it in Pcd.</p>
+              <div class="final">$m=1.90\qquad 0.125\qquad \operatorname{Var}=1.90$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Case 5 · A Poisson inside a binomial</h3>
+        <p class="caso-met">If each day (or hour) is a trial that succeeds or fails, the Poisson gives the probability $p$ for one day, and a binomial counts how many of the $n$ days succeed.</p>
+
+        <div class="example-box">
+          <h3>Example 6 · Metro breakdowns <span class="nivel n3" title="Level 3">Level 3 ●●●</span></h3>
+          <p>A metro line has on average $0.7$ breakdowns per working day, following a Poisson distribution. a) Find the probability of no breakdowns on a given day. b) Find the probability that in a week of $5$ working days there are at least $3$ days without breakdowns. c) Find the probability of $4$ or more breakdowns in that week.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> $A\sim Po(0.7)$: $q=P(A=0)=0.497$.</p>
+              <p><b>b)</b> Days without breakdowns out of $5$: $D\sim B(5,\ 0.497)$, assuming one day does not affect another. $P(D\ge3)=0.494$.</p>
+              <p><b>c)</b> Breakdowns in the week: $S\sim Po(5\cdot0.7)=Po(3.5)$. $P(S\ge4)=0.463$.</p>
+              <div class="final">$0.497\qquad 0.494\qquad 0.463$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Case 6 · Does the model fit the data?</h3>
+        <p class="caso-met">A quick check: in a Poisson distribution the mean and variance are equal. If they are close in the data, also compare observed frequencies with expected ones, $N\cdot P(X=k)$.</p>
+
+        <div class="example-box">
+          <h3>Example 7 · Emails in an office <span class="nivel n2" title="Level 2">Level 2 ●●○</span></h3>
+          <p>An office counts the emails arriving in $80$ ten-minute intervals: $0$ emails in $12$ intervals, $1$ in $22$, $2$ in $21$, $3$ in $14$, $4$ in $7$ and $5$ in $4$. a) Find the mean and variance of the data. b) Explain why a Poisson distribution may be a good model and compare expected and observed frequencies.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> On the CG50 (1-VAR with frequencies): $\bar x=1.93$ and $s^2=1.87$.</p>
+              <p><b>b)</b> The mean and variance almost coincide. With $X\sim Po(1.93)$, the expected frequencies are:</p>
+              <p>$$\begin{array}{c|cccccc} k & 0 & 1 & 2 & 3 & 4 & \ge5\\ \hline \text{observed} & 12 & 22 & 21 & 14 & 7 & 4\\ \text{expected} & 11.7 & 22.5 & 21.6 & 13.9 & 6.7 & 3.7\end{array}$$</p>
+              <p>They are very close: the Poisson model describes the arrival of emails well.</p>
+              <div class="final">$\bar x\approx s^2\approx1.9$; the model fits well</div>
             </div>
           </details></div>
         </div>

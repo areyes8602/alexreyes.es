@@ -59,10 +59,26 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
 .ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
 .ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
 .ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
+/* Problemes d'examen: plegats com a targetes */
+.prob-card { border: 1px solid var(--border-strong); border-left: 4px solid #d97706; border-radius: 8px; margin: 0.8rem 0; background: var(--bg); }
+.prob-card > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.85rem 1rem; }
+.prob-card > summary::-webkit-details-marker { display: none; }
+.prob-card > summary::after { content: "▸"; grid-column: 2; grid-row: 1; color: var(--text-faint); transition: transform 0.15s; }
+.prob-card[open] > summary::after { transform: rotate(90deg); }
+.prob-card > summary:hover { background: var(--bg-hover); }
+.prob-card .pc-t { font-weight: 600; }
+.prob-card .pc-d { grid-column: 1; font-size: 0.88rem; color: var(--text-soft); }
+.prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
+.prob-card[open] > summary { border-bottom: 1px solid var(--border); }
+.prob-card > .statement { padding: 0.4rem 1rem 1rem; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
+p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
-.apunt-section { scroll-margin-top: 4.5rem; }
 /* Per ampliar: llista d'enllaços amb el canal i la durada en gris. */
 .recursos { margin: 1.2rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
 .recursos h3 { font-size: 0.82rem; font-weight: 600; color: var(--text-soft); margin: 0 0 0.3rem; }
@@ -213,64 +229,54 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
 
         <p class="note">A Matemàtiques AI la variable contínua amb què es treballa és la normal (<a href="/ca/aula/ib-ai-hl/apuntes/u13-distribuciones/07-normal/">apartat 7</a>), i les seves àrees es calculen amb la calculadora, no integrant.</p>
 
-        <h3 class="caso">Cas 1 · Discreta o contínua?</h3>
-        <p class="caso-met">Pregunta't si els valors <strong>es compten</strong> (discreta) o <strong>es mesuren</strong> (contínua).</p>
+        <div class="tip-box invest">
+          <h3>Investiga amb la mini-app</h3>
+          <p>Amb la mini-app de la densitat de dalt:</p>
+          <ol>
+            <li>Acosta $a$ i $b$ fins que gairebé coincideixin. Què li passa a l'àrea?</li>
+            <li>Compara $P(1\le X\le3)$ amb $P(1&lt;X&lt;3)$. Canvia res?</li>
+          </ol>
+          <p>Conclusió: en una variable contínua un valor solt té probabilitat $0$; només els intervals tenen probabilitat.</p>
+        </div>
+
+        <div class="tip-box">
+          <h3>Consells d'examen</h3>
+          <ul>
+            <li>A AI l'única contínua del curs és la normal i les seves àrees es calculen amb la CG50: la integral hi és només per entendre què és l'àrea.</li>
+            <li>Abans de calcular, pregunta't si la variable es compta o es mesura: decideix si $&lt;$ i $\le$ donen el mateix.</li>
+          </ul>
+        </div>
+
+        <p class="niveles">Cada exemple porta el seu nivell, mesurat com les preguntes de l'IB: <b>nivell 1</b>, un pas amb la CG50 (1–2 punts); <b>nivell 2</b>, triar el model, una inversa o una condicionada (3–4 punts); <b>nivell 3</b>, models encadenats, un paràmetre desconegut o una decisió (5 punts o més, tipus Prova 2).</p>
+
+        <h3 class="caso">Cas 1 · Es compta o es mesura?</h3>
+        <p class="caso-met">Discreta si es compta (encara que prengui molts valors); contínua si es mesura amb la precisió que vulguem.</p>
 
         <div class="example-box">
-          <h3>Exemple 1 <span class="tipo">Directe</span></h3>
-          <p>Classifica cada variable: a) els missatges que reps en una hora; b) el temps que tardes a arribar a l'institut; c) el nombre de sisos en $10$ llançaments d'un dau; d) la massa d'una poma; e) el nombre de germans d'un alumne.</p>
+          <h3>Exemple 1 · En una sabateria <span class="nivel n1" title="Nivell 1">Nivell 1 ●○○</span></h3>
+          <p>Digues si cada variable és discreta o contínua: a) el nombre de parells venuts en un dia; b) el temps que un client passa a la botiga; c) la talla de sabata d'un client; d) la llargada del seu peu.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
             <div class="apart-solution">
-              <p>Es compten: a), c) i e) són discretes. Es mesuren: b) i d) són contínues (un temps o una massa poden prendre qualsevol valor d'un interval, encara que després els arrodonim).</p>
-              <div class="final">Discretes: a, c, e · Contínues: b, d</div>
+              <p>a) Discreta. b) Contínua. c) Discreta: només pren talles concretes ($38$, $38{,}5$, $39$…), encara que no siguin enteres. d) Contínua.</p>
+              <div class="final">a i c discretes · b i d contínues</div>
             </div>
           </details></div>
         </div>
 
-        <h3 class="caso">Cas 2 · Probabilitats com a àrees</h3>
-        <p class="caso-met">En una contínua, la probabilitat és una àrea sota la densitat. Si la densitat és un rectangle o un triangle, l'àrea es calcula amb geometria.</p>
+        <h3 class="caso">Cas 2 · $&lt;$ o $\le$</h3>
+        <p class="caso-met">En una discreta, «menys de $5$» és «com a màxim $4$»; en una contínua, tant és.</p>
 
         <div class="example-box">
-          <h3>Exemple 2 · Esperar l'autobús <span class="tipo">En context</span></h3>
-          <p>Un autobús passa cada $12$ minuts i arribes a la parada sense mirar l'horari. El temps d'espera $X$ (en minuts) té densitat constant $f(x)=\tfrac1{12}$ entre $0$ i $12$. a) Troba $P(X&lt;4)$. b) Troba $P(3&lt;X&lt;5)$. c) Troba $P(X=6)$.</p>
+          <h3>Exemple 2 · Dues variables, la mateixa frase <span class="nivel n2" title="Nivell 2">Nivell 2 ●●○</span></h3>
+          <p>En un forn, el nombre de barres defectuoses en una fornada de $40$ és $D\sim B(40;\ 0{,}05)$ i el pes d'una barra és $W\sim N(250,\ 8^2)$ g. Troba $P(D&lt;3)$, $P(D\le3)$, $P(W&lt;245)$ i $P(W\le245)$ i explica per què unes canvien i les altres no.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
             <div class="apart-solution">
-              <p>Les àrees són rectangles d'altura $\tfrac1{12}$:</p>
-              <div class="math-block">$$P(X&lt;4)=4\cdot\tfrac1{12}=\tfrac13\qquad P(3&lt;X&lt;5)=2\cdot\tfrac1{12}=\tfrac16\qquad P(X=6)=0$$</div>
-              <p>L'última és $0$ perquè un sol punt no té amplada: esperar exactament $6{,}000\ldots$ minuts és impossible d'encertar.</p>
-              <div class="final">$\tfrac13\qquad \tfrac16\qquad 0$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <div class="example-box">
-          <h3>Exemple 3 · Una densitat triangular <span class="tipo">Directe</span></h3>
-          <p>$f(x)=\tfrac{x}{8}$ per a $0\le x\le4$. Comprova que l'àrea total és $1$ i troba $P(X\le2)$.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Mostra la resolució</span></summary>
-            <div class="apart-solution">
-              <p>La gràfica és un triangle de base $4$ i altura $f(4)=\tfrac12$. Fins a $x=2$, un altre triangle de base $2$ i altura $f(2)=\tfrac14$:</p>
-              <div class="math-block">$$\tfrac12\cdot4\cdot\tfrac12=1\qquad P(X\le2)=\tfrac12\cdot2\cdot\tfrac14=0{,}25$$</div>
-              <p>Comprova-ho a la mini-app de dalt amb $a=0$ i $b=2$.</p>
-              <div class="final">$P(X\le2)=0{,}25$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <h3 class="caso">Cas 3 · $&lt;$ o $\le$</h3>
-        <p class="caso-met">En una discreta, passa la desigualtat a $\le$ abans de calcular: amb valors enters, $X&lt;a$ és $X\le a-1$. En una contínua, és igual.</p>
-
-        <div class="example-box">
-          <h3>Exemple 4 <span class="tipo">Directe</span></h3>
-          <p>$X\sim B(20;\ 0{,}1)$ (apartat 5). Troba $P(X&lt;3)$ i $P(X\le3)$, i explica la diferència.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Mostra la resolució</span></summary>
-            <div class="apart-solution">
-              <div class="math-block">$$P(X&lt;3)=P(X\le2)=0{,}677\qquad P(X\le3)=0{,}867$$</div>
-              <p>La diferència és just $P(X=3)=0{,}190$: en una discreta l'extrem compta. Si $X$ fos normal, totes dues donarien el mateix.</p>
-              <div class="final">$0{,}677\qquad 0{,}867$</div>
+              <div class="math-block">$$P(D&lt;3)=P(D\le2)=0{,}677\qquad P(D\le3)=0{,}862$$</div>
+              <div class="math-block">$$P(W&lt;245)=P(W\le245)=0{,}266$$</div>
+              <p>$D$ és discreta i el valor $3$ té probabilitat pròpia; $W$ és contínua i $P(W=245)=0$.</p>
+              <div class="final">$0{,}677\qquad 0{,}862\qquad 0{,}266$</div>
             </div>
           </details></div>
         </div>

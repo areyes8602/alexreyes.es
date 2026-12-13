@@ -59,10 +59,26 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
 .ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
 .ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
 .ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
+/* Problemes d'examen: plegats com a targetes */
+.prob-card { border: 1px solid var(--border-strong); border-left: 4px solid #d97706; border-radius: 8px; margin: 0.8rem 0; background: var(--bg); }
+.prob-card > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.85rem 1rem; }
+.prob-card > summary::-webkit-details-marker { display: none; }
+.prob-card > summary::after { content: "▸"; grid-column: 2; grid-row: 1; color: var(--text-faint); transition: transform 0.15s; }
+.prob-card[open] > summary::after { transform: rotate(90deg); }
+.prob-card > summary:hover { background: var(--bg-hover); }
+.prob-card .pc-t { font-weight: 600; }
+.prob-card .pc-d { grid-column: 1; font-size: 0.88rem; color: var(--text-soft); }
+.prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
+.prob-card[open] > summary { border-bottom: 1px solid var(--border); }
+.prob-card > .statement { padding: 0.4rem 1rem 1rem; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
+p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
-.apunt-section { scroll-margin-top: 4.5rem; }
 /* Per ampliar: llista d'enllaços amb el canal i la durada en gris. */
 .recursos { margin: 1.2rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
 .recursos h3 { font-size: 0.82rem; font-weight: 600; color: var(--text-soft); margin: 0 0 0.3rem; }
@@ -206,7 +222,7 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
           <ul>
             <li>Mitjana, mediana i moda coincideixen a $\mu$.</li>
             <li>Regla $68$–$95$–$99{,}7$: entre $\mu\pm\sigma$ hi ha el $68\,\%$ dels valors; entre $\mu\pm2\sigma$, el $95\,\%$; entre $\mu\pm3\sigma$, el $99{,}7\,\%$.</li>
-            <li><strong>Tipificar:</strong> si $X\sim N(\mu,\sigma^2)$, aleshores $Z=\dfrac{X-\mu}{\sigma}\sim N(0,1)$. El valor $z$ diu a quantes desviacions típiques és $x$ de la mitjana. <span class="fb fb-no">No és al quadernet</span></li>
+            <li><strong>Tipificar:</strong> si $X\sim N(\mu,\sigma^2)$, aleshores $Z=\dfrac{X-\mu}{\sigma}\sim N(0,1)$. El valor $z$ diu a quantes desviacions típiques és $x$ de la mitjana. <span class="fb fb-no">No es fa servir per calcular: la CG50 treballa directament amb $\mu$ i $\sigma$</span></li>
           </ul>
         </div>
 
@@ -217,138 +233,143 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
             <li><span class="cg">F2</span> <b>Ncd</b>: $P(\text{Lower}&lt;X&lt;\text{Upper})$. Dades: Lower, Upper, $\sigma$, $\mu$. Compte, la CG50 demana <strong>primer $\sigma$ i després $\mu$</strong>. Per a «menor que», Lower $-1\text{E}99$; per a «major que», Upper $1\text{E}99$ (la tecla <span class="cg">×10<sup>x</sup></span> escriu la E).</li>
             <li><span class="cg">F3</span> <b>InvN</b>, la normal inversa: saps la probabilitat i busques el valor. Dades: Tail, Area, $\sigma$, $\mu$. Amb <b>Tail: Left</b> dona el $k$ amb $P(X&lt;k)=\text{Area}$; amb <b>Right</b>, el de $P(X&gt;k)=\text{Area}$; amb <b>Central</b>, els dos extrems que deixen dins aquesta àrea.</li>
           </ul>
-          <p>Si et falta $\mu$ o $\sigma$, tipifica: InvN amb $\sigma=1$ i $\mu=0$ dona la $z$, i resols $z=\dfrac{k-\mu}{\sigma}$.</p>
+          <p>Només si et falta $\mu$ o $\sigma$: InvN amb $\sigma=1$ i $\mu=0$ dona la $z$ del valor, i l'equació $z=\dfrac{k-\mu}{\sigma}$ es resol amb SolveN.</p>
         </div>
 
         <p>Escriu $\mu$, $\sigma$ i els extrems $a$ i $b$ (deixa'n un en blanc per a «menor que» o «major que»). A sota, la normal inversa. Els valors de l'eix són $\mu\pm\sigma$, $\mu\pm2\sigma$ i $\mu\pm3\sigma$: comprova-ho amb la regla $68$–$95$–$99{,}7$.</p>
         <div class="mini-app" data-app="normal"></div>
 
-        <h3 class="caso">Cas 1 · Probabilitats directes</h3>
-        <p class="caso-met">Fes un esbós de la campana amb la zona que busques i fes servir Ncd. Un esbós evita la meitat dels errors.</p>
+        <div class="tip-box invest">
+          <h3>Investiga amb la mini-app</h3>
+          <p>Amb la mini-app de dalt, mou $\mu$ i $\sigma$ i fixa't en què canvia de la corba.</p>
+          <ol>
+            <li>Quin paràmetre mou l'eix de simetria? Quin fa la corba més alta i estreta?</li>
+            <li>Calcula $P(\mu-\sigma&lt;X&lt;\mu+\sigma)$, $P(\mu-2\sigma&lt;X&lt;\mu+2\sigma)$ i $P(\mu-3\sigma&lt;X&lt;\mu+3\sigma)$ amb dues normals diferents. Què observes?</li>
+            <li>Amb la normal inversa, busca la $k$ que deixa un $50\,\%$ a l'esquerra. Per què ha de ser $\mu$?</li>
+          </ol>
+          <p>Conclusió: el $68$, el $95$ i el $99{,}7\,\%$ surten igual amb qualsevol $\mu$ i $\sigma$; per això un esbós de la campana ja diu si una resposta és raonable.</p>
+        </div>
+
+        <div class="tip-box">
+          <h3>Consells d'examen</h3>
+          <ul>
+            <li>Les probabilitats de la normal es calculen sempre amb la calculadora (Ncd i InvN): la fórmula de la corba i la tipificació no es fan servir.</li>
+            <li>La CG50 demana la desviació típica, no la variància: a $N(39,\ 6{,}1^2)$ es posa $\sigma=6{,}1$.</li>
+            <li>Fes un esbós de la campana amb la zona que busques: evita confondre «més gran que» amb «més petit que» i comprova si el resultat ha de ser més gran o més petit que $0{,}5$.</li>
+            <li>A la normal inversa, fixa't en quina cua és la probabilitat: «el $8\,\%$ més pesant» és Tail Right $0{,}08$ (o Left $0{,}92$).</li>
+            <li>Escriu la variable i la seva distribució, $L\sim N(39,\ 6{,}1^2)$, i el succés: donen punts de mètode.</li>
+          </ul>
+        </div>
+
+        <p class="niveles">Cada exemple porta el seu nivell, mesurat com les preguntes de l'IB: <b>nivell 1</b>, un pas amb la CG50 (1–2 punts); <b>nivell 2</b>, triar el model, una inversa o una condicionada (3–4 punts); <b>nivell 3</b>, models encadenats, un paràmetre desconegut o una decisió (5 punts o més, tipus Prova 2).</p>
+
+        <h3 class="caso">Cas 1 · Probabilitats amb Ncd</h3>
+        <p class="caso-met">Escriu la distribució, dibuixa la zona i fes servir Ncd. Per a «menor que», Lower $-1\text{E}99$; per a «major que», Upper $1\text{E}99$. En una contínua tant és $&lt;$ com $\le$.</p>
 
         <div class="example-box">
-          <h3>Exemple 1 <span class="tipo">Directe</span></h3>
-          <p>$X\sim N(50,\ 6^2)$. Troba $P(X&lt;45)$, $P(44&lt;X&lt;56)$ i $P(X&gt;62)$.</p>
+          <h3>Exemple 1 · Pomes d'una cooperativa <span class="nivel n1" title="Nivell 1">Nivell 1 ●○○</span></h3>
+          <p>El pes de les pomes d'una cooperativa segueix una normal de mitjana $185$ g i desviació típica $14$ g. a) Troba la probabilitat que una poma pesi menys de $170$ g. b) Troba la probabilitat que pesi entre $180$ i $200$ g. c) En una caixa de $120$ pomes, quantes s'espera que pesin menys de $170$ g?</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
             <div class="apart-solution">
-              <div class="math-block">$$P(X&lt;45)=0{,}202\qquad P(44&lt;X&lt;56)=0{,}683\qquad P(X&gt;62)=0{,}0228$$</div>
-              <p>La segona és $\mu\pm\sigma$ i la tercera, més enllà de $\mu+2\sigma$: quadren amb la regla $68$–$95$–$99{,}7$ ($68\,\%$ i la meitat de $5\,\%$).</p>
-              <div class="final">$0{,}202\qquad 0{,}683\qquad 0{,}0228$</div>
+              <p>$M\sim N(185,\ 14^2)$.</p>
+              <div class="math-block">$$\text{a)}\ P(M&lt;170)=0{,}142\qquad \text{b)}\ P(180&lt;M&lt;200)=0{,}498$$</div>
+              <p><b>c)</b> $120\cdot0{,}142\approx17$ pomes.</p>
+              <p class="cg-l">CG50: Ncd amb Lower $-1\text{E}99$, Upper $170$, $\sigma=14$, $\mu=185$; després Lower $180$ i Upper $200$.</p>
+              <div class="final">$0{,}142\qquad 0{,}498\qquad \approx17$</div>
             </div>
           </details></div>
         </div>
 
         <div class="example-box">
-          <h3>Exemple 2 · Altures <span class="tipo">En context</span></h3>
-          <p>L'altura dels alumnes d'un centre és $X\sim N(170,\ 8^2)$, en cm. a) Quina proporció fa entre $160$ i $180$ cm? b) I més de $185$ cm? c) En un grup de $30$, quants alumnes s'espera que facin més de $185$ cm?</p>
+          <h3>Exemple 2 · Condicionada i dependència <span class="nivel n2" title="Nivell 2">Nivell 2 ●●○</span></h3>
+          <p>Amb les pomes de l'exemple anterior, una poma «extra» pesa més de $200$ g. a) Sabent que una poma pesa més de $190$ g, troba la probabilitat que sigui extra. b) Són independents els successos «pesa més de $200$ g» i «pesa més de $190$ g»?</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
             <div class="apart-solution">
-              <div class="math-block">$$\text{a)}\ \ P(160&lt;X&lt;180)=0{,}789\qquad \text{b)}\ \ P(X&gt;185)=0{,}0304$$</div>
-              <p><b>c)</b> $30\cdot0{,}0304=0{,}912$: aproximadament un.</p>
-              <div class="final">$0{,}789\qquad 0{,}0304\qquad 0{,}912$</div>
+              <p><b>a)</b> Si pesa més de $200$, també pesa més de $190$:</p>
+              <div class="math-block">$$P(M&gt;200\mid M&gt;190)=\frac{P(M&gt;200)}{P(M&gt;190)}=\frac{0{,}142}{0{,}360}=0{,}394$$</div>
+              <p><b>b)</b> No: $P(M&gt;200)=0{,}142$ i, en saber que pesa més de $190$, passa a $0{,}394$.</p>
+              <div class="final">$0{,}394$ · no són independents</div>
             </div>
           </details></div>
         </div>
 
-        <h3 class="caso">Cas 2 · La normal inversa</h3>
-        <p class="caso-met">Saps la probabilitat i busques el valor: InvN amb la cua adequada. «El $5\,\%$ més alt» és Tail Right amb Area $0{,}05$, o Tail Left amb Area $0{,}95$. Per a un interval centrat en $\mu$, Tail Central.</p>
+        <h3 class="caso">Cas 2 · Normal inversa: llindars i garanties</h3>
+        <p class="caso-met">Si saps la probabilitat i busques el valor, és InvN. Compte amb la cua: «el $5\,\%$ més alt» és Right $0{,}05$; «no més del $2\,\%$ per sota» és Left $0{,}02$.</p>
 
         <div class="example-box">
-          <h3>Exemple 3 · El 5 % més alt <span class="tipo">En context</span></h3>
-          <p>Amb les altures $X\sim N(170,\ 8^2)$ de l'exemple anterior, troba l'altura $k$ que només supera el $5\,\%$ dels alumnes.</p>
+          <h3>Exemple 3 · Paquets de cereals <span class="nivel n2" title="Nivell 2">Nivell 2 ●●○</span></h3>
+          <p>Una màquina omple paquets de cereals amb un pes que segueix una normal de mitjana $510$ g i desviació típica $6$ g. Al paquet hi diu $500$ g. a) Troba el percentatge de paquets que pesen menys del que hi diu. b) En un dia s'omplen $2000$ paquets: quants s'espera que pesin menys de $500$ g? c) Els paquets del $5\,\%$ més pesant es tornen a pesar. Troba a partir de quin pes.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
             <div class="apart-solution">
-              <div class="math-block">$$P(X&gt;k)=0{,}05\ \Leftrightarrow\ P(X&lt;k)=0{,}95\ \Rightarrow\ k=183{,}2\text{ cm}$$</div>
-              <p class="cg-l">CG50: InvN, Tail Left, Area $0{,}95$, $\sigma=8$, $\mu=170$.</p>
-              <div class="final">$k=183{,}2\text{ cm}$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <div class="example-box">
-          <h3>Exemple 4 · Un interval simètric <span class="tipo">Directe</span></h3>
-          <p>$X\sim N(40,\ 6^2)$. Troba $a$ tal que $P(40-a&lt;X&lt;40+a)=0{,}9$.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Mostra la resolució</span></summary>
-            <div class="apart-solution">
-              <p>Fora queden $0{,}05$ per cada banda, així que $40+a$ deixa $0{,}95$ a la seva esquerra: $z=1{,}645$.</p>
-              <div class="math-block">$$a=1{,}645\cdot6=9{,}87$$</div>
-              <p class="cg-l">CG50: InvN, Tail Central, Area $0{,}9$, $\sigma=6$, $\mu=40$ → $30{,}13$ i $49{,}87$.</p>
-              <div class="final">$a=9{,}87$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <h3 class="caso">Cas 3 · $\mu$ o $\sigma$ desconegudes</h3>
-        <p class="caso-met">InvN no serveix si falta un paràmetre. Busca la $z$ a la normal estàndard ($\sigma=1$, $\mu=0$) i planteja $z=\dfrac{x-\mu}{\sigma}$. Si falten tots dos, necessites dues dades i un sistema.</p>
-
-        <div class="example-box">
-          <h3>Exemple 5 · Pomes <span class="tipo">En context</span></h3>
-          <p>Unes pomes pesen de mitjana $145$ g i el $5\,\%$ pesa més de $170$ g. Troba la desviació típica.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Mostra la resolució</span></summary>
-            <div class="apart-solution">
-              <p>$P(Z&lt;z)=0{,}95$ dona $z=1{,}645$:</p>
-              <div class="math-block">$$1{,}645=\frac{170-145}{\sigma}\ \Rightarrow\ \sigma=\frac{25}{1{,}645}=15{,}2\text{ g}$$</div>
-              <div class="final">$\sigma=15{,}2\text{ g}$</div>
+              <p>$C\sim N(510,\ 6^2)$.</p>
+              <p><b>a)</b> $P(C&lt;500)=0{,}0478$, un $4{,}8\,\%$. <b>b)</b> $2000\cdot0{,}0478\approx96$ paquets.</p>
+              <p><b>c)</b> Busquem $k$ amb $P(C&gt;k)=0{,}05$: $k=519{,}9$ g.</p>
+              <p class="cg-l">CG50: InvN amb Tail Right, Area $0{,}05$, $\sigma=6$, $\mu=510$.</p>
+              <div class="final">$4{,}8\,\%\qquad \approx96\qquad 519{,}9\ \text{g}$</div>
             </div>
           </details></div>
         </div>
 
         <div class="example-box">
-          <h3>Exemple 6 · Omplir ampolles <span class="tipo">En context</span></h3>
-          <p>Una màquina omple ampolles amb una desviació típica de $4$ ml. Quina mitjana cal programar perquè només el $2\,\%$ de les ampolles tingui menys de $500$ ml?</p>
+          <h3>Exemple 4 · Garantia d'una bateria <span class="nivel n2" title="Nivell 2">Nivell 2 ●●○</span></h3>
+          <p>La vida de les bateries d'una bici elèctrica, en cicles de càrrega, segueix una normal de mitjana $1400$ i desviació típica $120$. El fabricant vol donar una garantia de $g$ cicles de manera que només en falli abans un $2\,\%$. Troba $g$ i explica per què el fabricant arrodoniria cap avall.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
             <div class="apart-solution">
-              <p>$P(Z&lt;z)=0{,}02$ dona $z=-2{,}054$:</p>
-              <div class="math-block">$$-2{,}054=\frac{500-\mu}{4}\ \Rightarrow\ \mu=500+2{,}054\cdot4=508{,}2\text{ ml}$$</div>
-              <div class="final">$\mu=508{,}2\text{ ml}$</div>
+              <p>$V\sim N(1400,\ 120^2)$ i $P(V&lt;g)=0{,}02$: InvN amb Tail Left dona $g=1153{,}6$.</p>
+              <p>Amb $1150$ cicles en fallen una mica menys del $2\,\%$; amb $1160$ ja en fallarien més, i cada bateria que falla en garantia li costa diners.</p>
+              <div class="final">$g\approx1150$ cicles</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Cas 3 · Una mitjana o una desviació desconeguda</h3>
+        <p class="caso-met">Si falta $\mu$ o $\sigma$, InvN amb $\sigma=1$ i $\mu=0$ dona a quantes desviacions típiques és el valor, i es planteja $k=\mu+z\sigma$. És l'únic moment en què apareix la $z$.</p>
+
+        <div class="example-box">
+          <h3>Exemple 5 · Ajustar la màquina de suc <span class="nivel n3" title="Nivell 3">Nivell 3 ●●●</span></h3>
+          <p>Una màquina omple ampolles de suc amb una desviació típica de $4$ ml. L'etiqueta diu $330$ ml i l'empresa vol que només un $1\,\%$ de les ampolles en tingui menys. a) Troba la mitjana a què cal ajustar la màquina. b) Si s'ajusta a aquesta mitjana, troba quantes de les $5000$ ampolles d'un torn s'espera que tinguin més de $345$ ml.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> $P(X&lt;330)=0{,}01$. InvN amb Left $0{,}01$, $\sigma=1$, $\mu=0$: $z=-2{,}326$.</p>
+              <div class="math-block">$$330=\mu-2{,}326\cdot4\ \Rightarrow\ \mu=339{,}3\ \text{ml}$$</div>
+              <p><b>b)</b> $X\sim N(339{,}3;\ 4^2)$: $P(X&gt;345)=0{,}0773$, unes $5000\cdot0{,}0773\approx386$ ampolles.</p>
+              <div class="final">$\mu=339{,}3\ \text{ml}\qquad \approx386$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Cas 4 · Normal dins d'una binomial i decisions</h3>
+        <p class="caso-met">La normal dona la probabilitat $p$ d'un dia, un objecte o un intent; una binomial compta quants de $n$ compleixen. Per decidir entre dues opcions, calcula la mateixa probabilitat amb cadascuna.</p>
+
+        <div class="example-box">
+          <h3>Exemple 6 · Arribar a classe a temps <span class="nivel n3" title="Nivell 3">Nivell 3 ●●●</span></h3>
+          <p>El trajecte en autobús d'una alumna dura un temps normal de mitjana $34$ minuts i desviació típica $5$. Si triga com a màxim $40$ minuts, arriba a temps. a) Troba la probabilitat que un dia arribi a temps. b) Troba la probabilitat que en una setmana de $5$ dies arribi a temps almenys $4$ dies. c) Indica una suposició de l'apartat b) i si és realista.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> $T\sim N(34,\ 5^2)$: $p=P(T\le40)=0{,}885$.</p>
+              <p><b>b)</b> Dies a temps: $D\sim B(5;\ 0{,}885)$ i $P(D\ge4)=0{,}896$.</p>
+              <p><b>c)</b> Que els temps dels cinc dies són independents. No del tot: una setmana d'obres o de pluja endarrereix diversos dies seguits.</p>
+              <div class="final">$0{,}885\qquad 0{,}896$</div>
             </div>
           </details></div>
         </div>
 
         <div class="example-box">
-          <h3>Exemple 7 · Totes dues desconegudes <span class="tipo">En context</span></h3>
-          <p>Unes peces tenen una longitud normal. El $20\,\%$ fa menys de $9{,}8$ cm i el $5\,\%$, més de $10{,}6$ cm. Troba $\mu$ i $\sigma$.</p>
+          <h3>Exemple 7 · Triar la ruta <span class="nivel n3" title="Nivell 3">Nivell 3 ●●●</span></h3>
+          <p>Una furgoneta de repartiment pot anar per l'autopista, amb un temps normal de mitjana $48$ min i desviació típica $4$ min, o per la ciutat, amb mitjana $42$ min i desviació típica $9$ min. a) Ha d'arribar en $55$ minuts com a màxim. Quina ruta li convé? b) I si té $50$ minuts? c) Explica per què canvia la resposta.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
             <div class="apart-solution">
-              <p>Tail Left, Area $0{,}2$ → $z=-0{,}8416$; Tail Right, Area $0{,}05$ → $z=1{,}6449$.</p>
-              <div class="math-block">$$\mu-0{,}8416\,\sigma=9{,}8\qquad \mu+1{,}6449\,\sigma=10{,}6$$</div>
-              <p>Restant, $2{,}4865\,\sigma=0{,}8$, així que $\sigma=0{,}322$ i $\mu=9{,}8+0{,}8416\cdot0{,}322=10{,}07$.</p>
-              <div class="final">$\mu=10{,}07\text{ cm}\qquad \sigma=0{,}322\text{ cm}$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <h3 class="caso">Cas 4 · Normal amb binomial i condicionades</h3>
-        <p class="caso-met">Si tries diversos elements i comptes quants compleixen alguna cosa, la probabilitat d'un surt de la normal i el recompte és una binomial. En una condicionada, dibuixa les dues zones: la intersecció sol ser la més petita.</p>
-
-        <div class="example-box">
-          <h3>Exemple 8 · Aprovar l'examen <span class="tipo">En context</span></h3>
-          <p>Les notes d'un examen segueixen $N(65,\ 12^2)$ i s'aprova amb $50$ o més. Es trien $10$ alumnes a l'atzar. Troba la probabilitat que aprovin tots i la que n'aprovin almenys $9$.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Mostra la resolució</span></summary>
-            <div class="apart-solution">
-              <p>Un alumne: $p=P(X\ge50)=0{,}894$. El nombre d'aprovats és $Y\sim B(10;\ 0{,}894)$:</p>
-              <div class="math-block">$$P(Y=10)=0{,}894^{10}=0{,}327\qquad P(Y\ge9)=0{,}714$$</div>
-              <div class="final">$0{,}327\qquad 0{,}714$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <div class="example-box">
-          <h3>Exemple 9 · La bateria <span class="tipo">En context</span></h3>
-          <p>La durada de la bateria d'un mòbil és $N(20;\ 2{,}5^2)$ hores. Sabent que una bateria ha durat més de $18$ hores, troba la probabilitat que duri més de $22$.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Mostra la resolució</span></summary>
-            <div class="apart-solution">
-              <div class="math-block">$$P(X&gt;22\mid X&gt;18)=\frac{P(X&gt;22)}{P(X&gt;18)}=\frac{0{,}212}{0{,}788}=0{,}269$$</div>
-              <div class="final">$0{,}269$</div>
+              <p>$A\sim N(48,\ 4^2)$ per autopista i $C\sim N(42,\ 9^2)$ per ciutat.</p>
+              <div class="math-block">$$\text{a)}\ P(A\le55)=0{,}960\quad P(C\le55)=0{,}926\qquad \text{b)}\ P(A\le50)=0{,}691\quad P(C\le50)=0{,}813$$</div>
+              <p><b>a)</b> Autopista. <b>b)</b> Ciutat. <b>c)</b> Amb marge, convé la ruta més regular (menor $\sigma$); amb poc marge, la més ràpida de mitjana, encara que sigui més variable.</p>
+              <div class="final">a autopista · b ciutat</div>
             </div>
           </details></div>
         </div>

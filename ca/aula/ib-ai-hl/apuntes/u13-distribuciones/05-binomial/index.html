@@ -59,10 +59,26 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
 .ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
 .ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
 .ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
+/* Problemes d'examen: plegats com a targetes */
+.prob-card { border: 1px solid var(--border-strong); border-left: 4px solid #d97706; border-radius: 8px; margin: 0.8rem 0; background: var(--bg); }
+.prob-card > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.85rem 1rem; }
+.prob-card > summary::-webkit-details-marker { display: none; }
+.prob-card > summary::after { content: "▸"; grid-column: 2; grid-row: 1; color: var(--text-faint); transition: transform 0.15s; }
+.prob-card[open] > summary::after { transform: rotate(90deg); }
+.prob-card > summary:hover { background: var(--bg-hover); }
+.prob-card .pc-t { font-weight: 600; }
+.prob-card .pc-d { grid-column: 1; font-size: 0.88rem; color: var(--text-soft); }
+.prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
+.prob-card[open] > summary { border-bottom: 1px solid var(--border); }
+.prob-card > .statement { padding: 0.4rem 1rem 1rem; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
+p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
-.apunt-section { scroll-margin-top: 4.5rem; }
 /* Per ampliar: llista d'enllaços amb el canal i la durada en gris. */
 .recursos { margin: 1.2rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
 .recursos h3 { font-size: 0.82rem; font-weight: 600; color: var(--text-soft); margin: 0 0 0.3rem; }
@@ -209,7 +225,7 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         <div class="prop-box">
           <h3>Fórmules</h3>
           <div class="math-block">$$P(X=r)=\binom{n}{r}p^{\,r}(1-p)^{\,n-r},\qquad r=0,1,\dots,n$$</div>
-          <p class="fb fb-no">No és al quadernet de fórmules: cal saber-la (es calcula amb Bpd).</p>
+          <p class="fb fb-no">No és al quadernet i no es fa servir: a AI la probabilitat es calcula sempre amb la CG50 (Bpd i Bcd). Hi és per entendre d'on surt.</p>
           <div class="math-block">$$E(X)=np\qquad \operatorname{Var}(X)=np(1-p)$$</div>
           <p class="fb fb-si">Al quadernet de fórmules de l'IB</p>
         </div>
@@ -232,110 +248,182 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         <p>Canvia $n$ i $p$ i tria un interval. Fixa't que amb $p=0{,}5$ la distribució és simètrica i que, quan $n$ creix, pren forma de campana.</p>
         <div class="mini-app" data-app="binomial"></div>
 
-        <h3 class="caso">Cas 1 · Reconèixer una binomial</h3>
-        <p class="caso-met">Comprova les quatre condicions i escriu què és un èxit, quant val $n$ i quant val $p$.</p>
-
-        <div class="example-box">
-          <h3>Exemple 1 <span class="tipo">Directe</span></h3>
-          <p>Quines són binomials? a) El nombre de sisos en $12$ llançaments d'un dau. b) El nombre de llançaments fins que surt el primer sis. c) El nombre d'asos en treure $5$ cartes d'una baralla sense retornar-les. d) El nombre d'alumnes amb ulleres en un grup de $25$ triat a l'atzar, si el $30\,\%$ dels alumnes porta ulleres.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Mostra la resolució</span></summary>
-            <div class="apart-solution">
-              <p>a) Sí: $B(12,\ \tfrac16)$. b) No: el nombre de proves no és fix. c) No: sense retorn la probabilitat d'as canvia d'una carta a l'altra. d) Sí, a la pràctica: $B(25;\ 0{,}3)$, si el centre és gran i triar-ne un gairebé no canvia la proporció de la resta.</p>
-              <div class="final">a i d sí · b i c no</div>
-            </div>
-          </details></div>
+        <div class="tip-box invest">
+          <h3>Investiga amb la mini-app</h3>
+          <p>Fes servir la mini-app de dalt com si fos el full de càlcul del llibre: canvia $n$ i $p$ i mira la forma, la mitjana i la dispersió.</p>
+          <ol>
+            <li>Amb $n=20$, compara $p=0{,}15$, $p=0{,}5$ i $p=0{,}85$. Quan és simètrica? Què tenen en comú $p=0{,}15$ i $p=0{,}85$?</li>
+            <li>Abans de mirar el resultat, prediu $E(X)$ a partir de la forma del diagrama i comprova-ho amb $np$.</li>
+            <li>Deixa $n$ fix i canvia $p$: amb quina $p$ és més gran $\sigma$? Deixa $p$ fix i canvia $n$ de $5$ a $40$: què li passa a $\sigma$?</li>
+          </ol>
+          <p>Conclusió: la dispersió és màxima amb $p=0{,}5$ i creix amb $n$, com diu $\operatorname{Var}(X)=np(1-p)$.</p>
         </div>
 
-        <h3 class="caso">Cas 2 · Probabilitats: igual, com a màxim, almenys, entre</h3>
-        <p class="caso-met">Tradueix la frase a una desigualtat amb $\le$ i posa Lower i Upper a Bcd. «Més de $8$» és $X\ge9$; «menys de $9$» és $X\le8$.</p>
-
-        <div class="example-box">
-          <h3>Exemple 2 <span class="tipo">Directe</span></h3>
-          <p>$X\sim B(15;\ 0{,}4)$. Troba $P(X=6)$, $P(X\le4)$, $P(X&gt;8)$ i $P(5\le X&lt;9)$.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Mostra la resolució</span></summary>
-            <div class="apart-solution">
-              <div class="math-block">$$P(X=6)=0{,}207\qquad P(X\le4)=0{,}217$$</div>
-              <div class="math-block">$$P(X&gt;8)=P(9\le X\le15)=0{,}0950\qquad P(5\le X&lt;9)=P(5\le X\le8)=0{,}688$$</div>
-              <p class="cg-l">CG50: Bpd amb x $6$; Bcd amb Lower $0$ i Upper $4$; Lower $9$ i Upper $15$; Lower $5$ i Upper $8$. Numtrial $15$ i p $0{,}4$ a totes.</p>
-              <div class="final">$0{,}207\qquad 0{,}217\qquad 0{,}0950\qquad 0{,}688$</div>
-            </div>
-          </details></div>
+        <div class="tip-box">
+          <h3>Consells d'examen</h3>
+          <ul>
+            <li>A l'examen les probabilitats binomials es calculen amb la calculadora: no es demana la fórmula, es demana saber triar Bpd o Bcd i els límits.</li>
+            <li>Escriu sempre la variable i la distribució, per exemple $X\sim B(25;\ 0{,}08)$: dona punts de mètode encara que el nombre final surti malament.</li>
+            <li>Escriu també el succés que calcules, com $P(X\ge9)$, abans de passar-lo a Lower i Upper.</li>
+            <li>Dona els resultats amb $3$ xifres significatives, però desa els valors intermedis a la memòria sense arrodonir.</li>
+            <li>Si et demanen una suposició o interpretar, contesta en el context del problema (pacients, comandes, llavors), no amb la definició general.</li>
+          </ul>
         </div>
 
+        <p class="niveles">Cada exemple porta el seu nivell, mesurat com les preguntes de l'IB: <b>nivell 1</b>, un pas amb la CG50 (1–2 punts); <b>nivell 2</b>, triar el model, una inversa o una condicionada (3–4 punts); <b>nivell 3</b>, models encadenats, un paràmetre desconegut o una decisió (5 punts o més, tipus Prova 2).</p>
+
+        <h3 class="caso">Cas 1 · Triar el model i dir les suposicions</h3>
+        <p class="caso-met">Abans de calcular, escriu què compta la variable, què és un èxit i per què serveix la binomial. A l'examen donen punts per escriure $X\sim B(n,\,p)$ i per la suposició; la que gairebé sempre falla a la vida real és la independència o que $p$ sigui la mateixa.</p>
+
         <div class="example-box">
-          <h3>Exemple 3 · Pagar en efectiu <span class="tipo">En context</span></h3>
-          <p>El $30\,\%$ dels clients d'una botiga paguen en efectiu. Es trien $10$ clients a l'atzar. Troba la probabilitat que paguin en efectiu exactament $3$, com a màxim $3$ i almenys $3$, i el nombre esperat de clients que paguen en efectiu.</p>
+          <h3>Exemple 1 · Cites al CAP <span class="nivel n1" title="Nivell 1">Nivell 1 ●○○</span></h3>
+          <p>En un CAP, el $8\,\%$ dels pacients amb cita no s'hi presenta. Una metgessa té $25$ cites un dilluns. a) Defineix una variable i justifica que es pot modelitzar amb una binomial. Indica una suposició que podria no complir-se. b) Troba la probabilitat que hi faltin exactament $2$ pacients.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
             <div class="apart-solution">
-              <p>$X\sim B(10;\ 0{,}3)$, amb èxit «paga en efectiu».</p>
-              <div class="math-block">$$P(X=3)=0{,}267\qquad P(X\le3)=0{,}650\qquad P(X\ge3)=1-P(X\le2)=0{,}617$$</div>
-              <div class="math-block">$$E(X)=10\cdot0{,}3=3\qquad \operatorname{Var}(X)=10\cdot0{,}3\cdot0{,}7=2{,}1$$</div>
-              <div class="final">$0{,}267\qquad 0{,}650\qquad 0{,}617\qquad E(X)=3$</div>
+              <p><b>Model.</b> $F$ = nombre de pacients que falten dels $25$. Hi ha $25$ proves fixes, cadascuna amb dos resultats (ve o falta) i $p=0{,}08$: $F\sim B(25;\ 0{,}08)$.</p>
+              <p><b>Suposició.</b> Que uns pacients falten independentment dels altres. Un dia de pluja o de vaga de transport en faltarien uns quants alhora, i tampoc no han de faltar tots amb la mateixa probabilitat.</p>
+              <p class="cg-l">CG50: Bpd amb x $2$, Numtrial $25$, p $0{,}08$.</p>
+              <div class="final">$P(F=2)=0{,}282$</div>
             </div>
           </details></div>
         </div>
 
         <div class="example-box">
-          <h3>Exemple 4 · Contestar a l'atzar <span class="tipo">En context</span></h3>
-          <p>Un test té $20$ preguntes de $4$ opcions i un alumne les contesta totes a l'atzar. a) Troba la mitjana i la desviació típica del nombre d'encerts. b) Per aprovar cal encertar-ne almenys $10$. Troba la probabilitat d'aprovar.</p>
+          <h3>Exemple 2 · És binomial? <span class="nivel n2" title="Nivell 2">Nivell 2 ●●○</span></h3>
+          <p>Digues si cada variable es pot modelitzar amb una binomial i, si no, quina condició falla. a) El nombre de dies de pluja en una setmana d'abril, si plou el $30\,\%$ dels dies d'abril. b) El nombre de bombetes defectuoses en una mostra de $20$ presa d'un lot de $5000$ en què el $2\,\%$ són defectuoses. c) El nombre de noies en un grup de $6$ triat d'una classe de $10$ noies i $8$ nois.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
             <div class="apart-solution">
-              <p>$X\sim B(20;\ 0{,}25)$.</p>
-              <div class="math-block">$$\text{a)}\ \ E(X)=20\cdot0{,}25=5\qquad \sigma=\sqrt{20\cdot0{,}25\cdot0{,}75}=1{,}94$$</div>
-              <div class="math-block">$$\text{b)}\ \ P(X\ge10)=P(10\le X\le20)=0{,}0139$$</div>
-              <p>Contestant a l'atzar s'aprova menys de $2$ de cada $100$ vegades.</p>
-              <div class="final">$E(X)=5\qquad \sigma=1{,}94\qquad 0{,}0139$</div>
+              <p><b>a)</b> Dubtós: els dies de pluja solen anar seguits, de manera que un dia depèn de l'anterior i falla la independència.</p>
+              <p><b>b)</b> Sí, aproximadament: es treu sense retornar, però el lot és tan gran que $p$ gairebé no canvia. $X\sim B(20;\ 0{,}02)$.</p>
+              <p><b>c)</b> No: la classe és petita i, sense retorn, la probabilitat de noia canvia molt d'una tria a la següent ($\tfrac{10}{18}$, després $\tfrac{9}{17}$ o $\tfrac{10}{17}$…).</p>
+              <div class="final">a dubtós · b sí · c no</div>
             </div>
           </details></div>
         </div>
 
-        <h3 class="caso">Cas 3 · Trobar $n$</h3>
-        <p class="caso-met">Per a «almenys un», fes servir el contrari: $P(X\ge1)=1-(1-p)^n$. Aïlla $n$ amb logaritmes o busca a la taula de la CG50 la primera $n$ que compleix la condició.</p>
+        <h3 class="caso">Cas 2 · Calcular amb la CG50 i interpretar</h3>
+        <p class="caso-met">Tradueix la frase a un interval amb $\le$ («més de $8$» és $X\ge9$) i fes servir Bcd. Acaba amb una frase en el context: què vol dir aquest nombre per a l'empresa, el client o l'alumne. El nombre esperat de vegades que passa una cosa en $N$ ocasions és $N\cdot P$.</p>
 
         <div class="example-box">
-          <h3>Exemple 5 · Almenys un sis <span class="tipo">En context</span></h3>
-          <p>Quantes vegades cal llançar un dau, com a mínim, perquè la probabilitat de treure almenys un sis sigui més gran que $0{,}95$?</p>
+          <h3>Exemple 3 · Comandes amb retard <span class="nivel n1" title="Nivell 1">Nivell 1 ●○○</span></h3>
+          <p>Una app de menjar a domicili entrega amb retard el $15\,\%$ de les comandes. Un divendres al vespre un restaurant rep $40$ comandes. a) Troba la probabilitat que més de $8$ arribin amb retard. b) Troba la mitjana i la desviació típica del nombre de comandes amb retard i interpreta la mitjana.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
             <div class="apart-solution">
-              <div class="math-block">$$1-\left(\tfrac56\right)^n&gt;0{,}95\ \Rightarrow\ \left(\tfrac56\right)^n&lt;0{,}05\ \Rightarrow\ n&gt;\frac{\ln0{,}05}{\ln(5/6)}=16{,}4$$</div>
-              <p>En dividir entre $\ln(5/6)$, que és negatiu, la desigualtat canvia de sentit. Comprovació: amb $16$ llançaments surt $0{,}946$ i amb $17$, $0{,}955$.</p>
-              <p class="cg-l">CG50: <span class="cg">MENU</span> → <b>Taula</b>, $Y1=1-(5\div6)^{X}$, SET de $10$ a $20$.</p>
-              <div class="final">$n=17$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <h3 class="caso">Cas 4 · Condicionades i binomial dins de binomial</h3>
-        <p class="caso-met">Una condicionada es calcula com sempre, $P(A\mid B)=\frac{P(A\cap B)}{P(B)}$, amb Bcd per a cada part. Quan l'«èxit» d'una nova binomial és un succés d'una altra, primer calcula'n la probabilitat $p$.</p>
-
-        <div class="example-box">
-          <h3>Exemple 6 · Tir amb arc <span class="tipo">En context</span></h3>
-          <p>Una arquera encerta la diana el $70\,\%$ de les vegades, de manera independent. Llança $8$ fletxes. Sabent que n'ha encertat almenys $5$, troba la probabilitat que les hagi encertat totes $8$.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Mostra la resolució</span></summary>
-            <div class="apart-solution">
-              <p>$X\sim B(8;\ 0{,}7)$. Si les encerta totes $8$, també n'ha encertat almenys $5$:</p>
-              <div class="math-block">$$P(X=8\mid X\ge5)=\frac{P(X=8)}{P(X\ge5)}=\frac{0{,}0576}{0{,}806}=0{,}0715$$</div>
-              <div class="final">$0{,}0715$</div>
+              <p>$R\sim B(40;\ 0{,}15)$, amb $R$ el nombre de comandes amb retard.</p>
+              <div class="math-block">$$P(R&gt;8)=P(9\le R\le 40)=0{,}135$$</div>
+              <div class="math-block">$$E(R)=40\cdot0{,}15=6\qquad \sigma=\sqrt{40\cdot0{,}15\cdot0{,}85}=2{,}26$$</div>
+              <p><b>Interpretació.</b> En molts divendres com aquest, el restaurant tindria de mitjana $6$ comandes amb retard; un de cada set divendres, més o menys, en tindria més de $8$.</p>
+              <p class="cg-l">CG50: Bcd amb Lower $9$, Upper $40$, Numtrial $40$, p $0{,}15$.</p>
+              <div class="final">$P(R&gt;8)=0{,}135\qquad E(R)=6\qquad \sigma=2{,}26$</div>
             </div>
           </details></div>
         </div>
 
         <div class="example-box">
-          <h3>Exemple 7 · Capses d'ous <span class="tipo">En context</span></h3>
-          <p>El $5\,\%$ dels ous d'una granja arriba trencat, de manera independent. Una capsa de $12$ ous s'accepta si en té com a màxim un de trencat. a) Troba la probabilitat d'acceptar una capsa. b) Un supermercat rep $10$ capses: troba la probabilitat d'acceptar-les totes i la d'acceptar-ne almenys $8$.</p>
+          <h3>Exemple 4 · Sobres de llavors <span class="nivel n2" title="Nivell 2">Nivell 2 ●●○</span></h3>
+          <p>Una marca ven sobres de $30$ llavors de tomàquet i diu que en germina el $85\,\%$. Al sobre promet «almenys $24$ plantes». a) Troba la probabilitat que un sobre compleixi la promesa. b) Una cooperativa compra $200$ sobres. En quants espera que no es compleixi? c) Indica una raó per la qual el model podria no ser bo per a les llavors d'un mateix sobre.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
             <div class="apart-solution">
-              <p><b>a)</b> Ous trencats en una capsa: $X\sim B(12;\ 0{,}05)$ i $p=P(X\le1)=0{,}882$.</p>
-              <p><b>b)</b> Ara l'èxit és «capsa acceptada»: $Y\sim B(10;\ 0{,}882)$, amb el valor de $p$ sense arrodonir.</p>
-              <div class="math-block">$$P(Y=10)=0{,}882^{10}=0{,}284\qquad P(Y\ge8)=0{,}895$$</div>
-              <div class="final">$0{,}882\qquad 0{,}284\qquad 0{,}895$</div>
+              <p><b>a)</b> $G\sim B(30;\ 0{,}85)$, amb $G$ les llavors que germinen.</p>
+              <div class="math-block">$$P(G\ge24)=P(24\le G\le30)=0{,}847$$</div>
+              <p><b>b)</b> Un sobre incompleix amb probabilitat $1-0{,}847=0{,}153$, així que s'esperen $200\cdot0{,}153\approx31$ sobres.</p>
+              <p><b>c)</b> Les llavors d'un sobre vénen de la mateixa planta i es guarden juntes: si el sobre s'ha fet malbé (humitat, calor), en fallen moltes alhora i no són independents.</p>
+              <div class="final">$0{,}847$ · uns $31$ sobres</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Cas 3 · Decidir: places, lots i riscos</h3>
+        <p class="caso-met">Moltes preguntes d'AI acaben en una decisió: quants bitllets vendre, si acceptar un lot, si un joc és just. Calcula la probabilitat per a cada opció (la <b>Taula</b> de la CG50 o Bcd amb diversos valors) i justifica l'elecció amb el nombre.</p>
+
+        <div class="example-box">
+          <h3>Exemple 5 · Vendre més bitllets que places <span class="nivel n3" title="Nivell 3">Nivell 3 ●●●</span></h3>
+          <p>Un avió regional té $72$ places. Cada passatger amb bitllet s'hi presenta amb probabilitat $0{,}93$, de manera independent. a) La companyia ven $76$ bitllets. Troba la probabilitat que s'hi presentin més passatgers que places. b) La companyia vol que aquesta probabilitat sigui menor que $0{,}05$. Troba el nombre màxim de bitllets que pot vendre. c) Comenta si la suposició d'independència és raonable.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> Amb $n$ bitllets, $T\sim B(n;\ 0{,}93)$ són els que s'hi presenten. Amb $n=76$:</p>
+              <div class="math-block">$$P(T&gt;72)=P(73\le T\le 76)=0{,}213$$</div>
+              <p><b>b)</b> Es prova amb diverses $n$:</p>
+              <div class="math-block">$$n=74:\ P(T\ge73)=0{,}0306\qquad n=75:\ P(T\ge73)=0{,}0968$$</div>
+              <p>Amb $74$ bitllets el risc és del $3\,\%$ i amb $75$ ja passa del $5\,\%$: el màxim és $74$.</p>
+              <p><b>c)</b> No del tot: famílies i grups viatgen junts i, si un no ve, sovint no en ve cap.</p>
+              <p class="cg-l">CG50: a la pantalla Bcd, Lower $73$ i Upper igual a Numtrial; canvia Numtrial a $74$, $75$… i compara.</p>
+              <div class="final">$0{,}213\qquad n_{\max}=74$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Exemple 6 · Acceptar un lot <span class="nivel n3" title="Nivell 3">Nivell 3 ●●●</span></h3>
+          <p>Una farmàcia rep lots grans de tests d'antígens. En revisa $50$ de cada lot i l'accepta si n'hi ha com a màxim $2$ de defectuosos. a) Troba la probabilitat d'acceptar un lot si el $2\,\%$ dels tests són defectuosos. b) Troba la probabilitat d'acceptar un lot si el $8\,\%$ són defectuosos. c) Comenta quin risc corre la farmàcia amb aquest criteri.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p>$D\sim B(50,\ p)$ és el nombre de defectuosos de la mostra; el lot és gran, així que $p$ gairebé no canvia en treure tests.</p>
+              <div class="math-block">$$p=0{,}02:\ P(D\le2)=0{,}922\qquad p=0{,}08:\ P(D\le2)=0{,}226$$</div>
+              <p><b>c)</b> Un lot bo es rebutja un $8\,\%$ de les vegades, però un lot amb el quàdruple de defectes encara s'accepta gairebé una de cada quatre vegades. Per protegir-se millor caldria revisar més tests.</p>
+              <div class="final">$0{,}922\qquad 0{,}226$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Cas 4 · Encadenar dos models</h3>
+        <p class="caso-met">Quan cada «prova» és alhora un experiment (una sèrie, una capsa, un dia), calcula primer la probabilitat que aquesta prova surti bé amb el primer model. Aquesta probabilitat, sense arrodonir, és la $p$ d'una nova binomial.</p>
+
+        <div class="example-box">
+          <h3>Exemple 7 · Tirs lliures <span class="nivel n3" title="Nivell 3">Nivell 3 ●●●</span></h3>
+          <p>Una jugadora de bàsquet encistella cada tir lliure amb probabilitat $0{,}78$. Als entrenaments tira sèries de $10$ i una sèrie és «bona» si n'encistella almenys $9$. a) Troba la probabilitat que una sèrie sigui bona. b) Un dia tira $6$ sèries. Troba la probabilitat que almenys $2$ siguin bones. c) Indica quina suposició fas a b).</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> Cistelles en una sèrie: $X\sim B(10;\ 0{,}78)$ i $q=P(X\ge9)=0{,}318$.</p>
+              <p><b>b)</b> Sèries bones de $6$: $Y\sim B(6;\ 0{,}318)$.</p>
+              <div class="math-block">$$P(Y\ge2)=P(2\le Y\le6)=0{,}619$$</div>
+              <p><b>c)</b> Que les sèries són independents i que no es cansa: la probabilitat $0{,}78$ és la mateixa a la primera sèrie i a la sisena.</p>
+              <p class="cg-l">CG50: desa el resultat d'a) en una memòria (<span class="cg">→</span> <span class="cg">ALPHA</span> A) i fes-lo servir com a p a b).</p>
+              <div class="final">$0{,}318\qquad 0{,}619$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Cas 5 · Un paràmetre desconegut</h3>
+        <p class="caso-met">Si el que falta és $n$, fes una <b>Taula</b> a la CG50 amb la probabilitat en funció de $n$ i busca el primer valor que compleix. Si et donen $E(X)$ i $\operatorname{Var}(X)$, planteja $np$ i $np(1-p)$ i divideix.</p>
+
+        <div class="example-box">
+          <h3>Exemple 8 · Sensors redundants <span class="nivel n3" title="Nivell 3">Nivell 3 ●●●</span></h3>
+          <p>Un dron porta diversos sensors d'altura iguals. Cadascun funciona durant un vol amb probabilitat $0{,}85$, independentment dels altres, i el dron necessita que en funcionin almenys $2$. Troba el nombre mínim de sensors perquè la probabilitat que el dron funcioni sigui almenys $0{,}999$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p>Amb $n$ sensors, $S\sim B(n;\ 0{,}85)$ i cal $P(S\ge2)\ge0{,}999$. Amb la taula:</p>
+              <div class="math-block">$$n=5:\ 0{,}99777\qquad n=6:\ 0{,}99960$$</div>
+              <p>Amb $5$ no arriba a $0{,}999$; amb $6$ sí.</p>
+              <p class="cg-l">CG50: <span class="cg">MENU</span> → <b>Taula</b>, $Y1=\text{BinomialCD}(2,X,X,0.85)$, SET de $2$ a $8$. BinomialCD és a <span class="cg">OPTN</span> → STAT → DIST → BINOMIAL.</p>
+              <div class="final">$n=6$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Cas 6 · S'ajusta el model a les dades?</h3>
+        <p class="caso-met">Amb dades reals, estima $p$ amb la mitjana ($\bar x=np$), calcula les freqüències que esperaria el model ($N\cdot P(X=k)$) i compara-les amb les observades. Si s'assemblen, el model és raonable; la prova formal és la $\chi^2$ de la unitat d'estadística inferencial.</p>
+
+        <div class="example-box">
+          <h3>Exemple 9 · Bombetes per capsa <span class="nivel n2" title="Nivell 2">Nivell 2 ●●○</span></h3>
+          <p>Un magatzem revisa $100$ capses de $5$ bombetes i anota quantes de defectuoses té cadascuna: $0$ defectuoses en $59$ capses, $1$ en $31$, $2$ en $8$, $3$ en $2$ i cap capsa amb més. a) Estima la probabilitat que una bombeta sigui defectuosa. b) Calcula les freqüències esperades amb una binomial i comenta si el model s'ajusta.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> Hi ha $31+2\cdot8+3\cdot2=53$ defectuoses en $500$ bombetes: $\hat p=\frac{53}{500}=0{,}106$.</p>
+              <p><b>b)</b> Amb $X\sim B(5;\ 0{,}106)$, les freqüències esperades són $100\cdot P(X=k)$:</p>
+              <p>$$\begin{array}{c|cccc} k & 0 & 1 & 2 & \ge3\\ \hline \text{observades} & 59 & 31 & 8 & 2\\ \text{esperades} & 57{,}1 & 33{,}9 & 8{,}0 & 1{,}1\end{array}$$</p>
+              <p>S'assemblen molt: la binomial és un bon model, cosa que indica que els defectes d'una capsa són independents entre si.</p>
+              <p class="cg-l">CG50: a STAT, llista 1 amb $0$ a $5$; a la llista 2, $100\times\text{BinomialPD}(\text{List }1,5,0.106)$.</p>
+              <div class="final">$\hat p=0{,}106$; el model s'ajusta bé</div>
             </div>
           </details></div>
         </div>

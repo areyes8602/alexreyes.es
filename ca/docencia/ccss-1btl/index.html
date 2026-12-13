@@ -9,7 +9,7 @@
 <script src="/assets/js/lang-persist.js?v=202612102213"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
-<link rel="stylesheet" href="/style.css?v=202612102213">
+<link rel="stylesheet" href="/style.css?v=202612132215">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/ccss-1btl/">
 <link rel="alternate" hreflang="ca" href="https://alexreyes.es/docencia/ccss-1btl/">
@@ -98,7 +98,7 @@
   </div>
 </footer>
 
-<script src="/assets/js/materia.js?v=202612132230"></script>
+<script src="/assets/js/materia.js?v=202612132215"></script>
 <script>
 function toggleMenu(){document.querySelector("nav").classList.toggle("open");}
 function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('theme',n);}
@@ -169,10 +169,14 @@ function renderExamCard(col, ejs) {
   // Una fila: la data, el títol amb les preguntes i els punts, i els enllaços (10/12/2026).
   return `<article class="exam-fila"><span class="exam-fila-d">${escHtml(fmtFecha(col.fecha))}</span><div class="exam-fila-c"><h3 class="exam-fila-t">${escHtml(col.titulo||col.id)}</h3><p class="exam-fila-m">${col.grupo?`${escHtml(col.grupo)} &middot; `:''}${npreg} ${npreg===1?LABELS_JS.exam_question:LABELS_JS.exam_questions} &middot; ${ptos} ${LABELS_JS.exam_points}</p></div><div class="exam-fila-a">${idxBtn}${pdfBtn}</div></article>`;
 }
-function buildSectionCard(href, icon, label) {
+// Els tres tipus d'apunts (te, ap, ms) porten el seu color i una línia que diu què són.
+const TIPUS_DESC = { te: 'desc_teoria', ap: 'desc_apunts', ms: 'desc_manuscrits' };
+function buildSectionCard(href, icon, label, tipus) {
   const ico = (window.Materia && Materia.icEmoji(icon)) || '';
-  if (href) return `<a href="${href}" class="chapter-section available" style="text-decoration:none">${ico}<span>${label}</span></a>`;
-  return `<div class="chapter-section empty">${ico}<span>${label}</span></div>`;
+  const cls = tipus ? ` cs-tipus cs-${tipus}` : '';
+  const txt = tipus ? `<span class="cs-t"><b>${label}</b><small>${LABELS_JS[TIPUS_DESC[tipus]] || ''}</small></span>` : `<span>${label}</span>`;
+  if (href) return `<a href="${href}" class="chapter-section available${cls}" style="text-decoration:none">${ico}${txt}</a>`;
+  return `<div class="chapter-section empty${cls}">${ico}${txt}</div>`;
 }
 
 // Els apunts d'una unitat, de l'índex del banc d'apunts: un per apartat, en
@@ -230,8 +234,8 @@ function pintaUnitat(u) {
   // apunts, apunts manuscrits, llista d'exercicis i exàmens. El que no hi és surt apagat.
   const nEx = exs.length + prev.length;
   const seccions = [
-    buildSectionCard(u.apunts, '📄', LABELS_JS.section_card_apunts),
-    buildSectionCard(u.manuscrits, '✍️', LABELS_JS.section_card_manuscrits),
+    buildSectionCard(u.apunts, '📄', LABELS_JS.section_card_apunts, 'ap'),
+    buildSectionCard(u.manuscrits, '✍️', LABELS_JS.section_card_manuscrits, 'ms'),
     buildSectionCard(u.fitxes, '📝', LABELS_JS.section_card_fitxes),
     nEx ? `<a href="#" class="chapter-section available" style="text-decoration:none" onclick="document.getElementById('arx-examens').scrollIntoView({behavior:'smooth',block:'start'});return false">${(window.Materia && Materia.icEmoji('📋')) || ''}<span>${LABELS_JS.section_card_examens}</span><span class="chapter-section-meta">${nEx}</span></a>` : buildSectionCard(null, '📋', LABELS_JS.section_card_examens),
     u.formulari ? buildSectionCard(u.formulari, '📐', LABELS_JS.section_card_formulari) : '',

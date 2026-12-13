@@ -59,10 +59,26 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
 .ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
 .ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
 .ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
+/* Problemes d'examen: plegats com a targetes */
+.prob-card { border: 1px solid var(--border-strong); border-left: 4px solid #d97706; border-radius: 8px; margin: 0.8rem 0; background: var(--bg); }
+.prob-card > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.85rem 1rem; }
+.prob-card > summary::-webkit-details-marker { display: none; }
+.prob-card > summary::after { content: "▸"; grid-column: 2; grid-row: 1; color: var(--text-faint); transition: transform 0.15s; }
+.prob-card[open] > summary::after { transform: rotate(90deg); }
+.prob-card > summary:hover { background: var(--bg-hover); }
+.prob-card .pc-t { font-weight: 600; }
+.prob-card .pc-d { grid-column: 1; font-size: 0.88rem; color: var(--text-soft); }
+.prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
+.prob-card[open] > summary { border-bottom: 1px solid var(--border); }
+.prob-card > .statement { padding: 0.4rem 1rem 1rem; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
+p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
-.apunt-section { scroll-margin-top: 4.5rem; }
 /* Per ampliar: llista d'enllaços amb el canal i la durada en gris. */
 .recursos { margin: 1.2rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
 .recursos h3 { font-size: 0.82rem; font-weight: 600; color: var(--text-soft); margin: 0 0 0.3rem; }
@@ -208,7 +224,7 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         <div class="prop-box">
           <h3>Fórmules</h3>
           <div class="math-block">$$P(X=r)=\frac{e^{-m}\,m^{r}}{r!},\qquad r=0,1,2,\dots$$</div>
-          <p class="fb fb-no">No és al quadernet de fórmules: cal saber-la (es calcula amb Ppd).</p>
+          <p class="fb fb-no">No és al quadernet i no es fa servir: a AI la probabilitat es calcula sempre amb la CG50 (Ppd i Pcd). Hi és per entendre d'on surt.</p>
           <div class="math-block">$$E(X)=\operatorname{Var}(X)=m$$</div>
           <p class="fb fb-si">Al quadernet de fórmules de l'IB</p>
         </div>
@@ -231,92 +247,144 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         <div class="mini-app" data-app="poisson"></div>
         <p class="note">Deixa «fins a» en blanc per calcular $P(X\ge a)$.</p>
 
-        <h3 class="caso">Cas 1 · Probabilitats directes</h3>
-        <p class="caso-met">Identifica $m$ i fes servir Ppd per a un valor i Pcd per a un interval. «Almenys $a$» és $1-P(X\le a-1)$.</p>
-
-        <div class="example-box">
-          <h3>Exemple 1 <span class="tipo">Directe</span></h3>
-          <p>$X\sim Po(3{,}2)$. Troba $P(X=2)$, $P(X\le3)$ i $P(X\ge5)$.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Mostra la resolució</span></summary>
-            <div class="apart-solution">
-              <div class="math-block">$$P(X=2)=\frac{e^{-3{,}2}\,3{,}2^2}{2!}=0{,}209\qquad P(X\le3)=0{,}603$$</div>
-              <div class="math-block">$$P(X\ge5)=1-P(X\le4)=0{,}219$$</div>
-              <div class="final">$0{,}209\qquad 0{,}603\qquad 0{,}219$</div>
-            </div>
-          </details></div>
+        <div class="tip-box invest">
+          <h3>Investiga amb la mini-app</h3>
+          <p>Amb la mini-app de dalt, canvia la mitjana $m$ i observa la forma del diagrama.</p>
+          <ol>
+            <li>Amb $m=1$, $m=4$ i $m=12$: quan és molt asimètrica i quan s'assembla a una campana?</li>
+            <li>On és el pic respecte de $m$? Quant val la desviació típica comparada amb $\sqrt m$?</li>
+            <li>Compara una $B(100;\ 0{,}03)$ de la mini-app de la binomial amb una $Po(3)$: s'assemblen?</li>
+          </ol>
+          <p>Conclusió: a la Poisson la mitjana i la variància són iguals, $E(X)=\operatorname{Var}(X)=m$, i com més gran és $m$ més simètrica és.</p>
         </div>
 
-        <h3 class="caso">Cas 2 · Escalar la mitjana a l'interval</h3>
-        <p class="caso-met">La mitjana és proporcional a la mida de l'interval: si l'interval es multiplica per $k$, la mitjana també. Escriu sempre la distribució nova abans de calcular.</p>
-
-        <div class="example-box">
-          <h3>Exemple 2 · Una centraleta <span class="tipo">En context</span></h3>
-          <p>A una centraleta arriben de mitjana $2{,}5$ trucades cada $10$ minuts. a) Troba la probabilitat que en $10$ minuts no n'arribi cap. b) I que n'arribin almenys $4$. c) Troba la probabilitat que en $20$ minuts n'arribin exactament $4$.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Mostra la resolució</span></summary>
-            <div class="apart-solution">
-              <div class="math-block">$$X\sim Po(2{,}5):\quad P(X=0)=e^{-2{,}5}=0{,}0821\qquad P(X\ge4)=1-P(X\le3)=0{,}242$$</div>
-              <p><b>c)</b> En el doble de temps, el doble de trucades de mitjana: $Y\sim Po(5)$ i $P(Y=4)=0{,}175$.</p>
-              <div class="final">$0{,}0821\qquad 0{,}242\qquad 0{,}175$</div>
-            </div>
-          </details></div>
+        <div class="tip-box">
+          <h3>Consells d'examen</h3>
+          <ul>
+            <li>A l'examen les probabilitats de Poisson es calculen amb la calculadora (Ppd i Pcd): la fórmula no es demana.</li>
+            <li>Abans de calcular, ajusta la mitjana a l'interval de la pregunta (per minut, per hora, per setmana) i escriu la nova distribució, per exemple $X\sim Po(27)$.</li>
+            <li>«Almenys $a$»: Pcd amb Lower $a$ i Upper molt gran, o $1-P(X\le a-1)$.</li>
+            <li>Si et demanen justificar el model, digues en el context que els successos són independents, d'un en un i a un ritme mitjà constant.</li>
+            <li>Si et donen una probabilitat i falta la mitjana, s'aïlla amb SolveN o amb la Taula de la CG50.</li>
+          </ul>
         </div>
 
+        <p class="niveles">Cada exemple porta el seu nivell, mesurat com les preguntes de l'IB: <b>nivell 1</b>, un pas amb la CG50 (1–2 punts); <b>nivell 2</b>, triar el model, una inversa o una condicionada (3–4 punts); <b>nivell 3</b>, models encadenats, un paràmetre desconegut o una decisió (5 punts o més, tipus Prova 2).</p>
+
+        <h3 class="caso">Cas 1 · Reconèixer una Poisson</h3>
+        <p class="caso-met">Una Poisson compta successos en un interval (de temps o d'espai) sense un nombre fix de proves. Si hi ha $n$ proves fixes amb dos resultats, és binomial.</p>
+
         <div class="example-box">
-          <h3>Exemple 3 · Errades <span class="tipo">En context</span></h3>
-          <p>Un llibre té de mitjana $0{,}8$ errades per pàgina. Troba la probabilitat que en un capítol de $5$ pàgines hi hagi $7$ errades o més.</p>
+          <h3>Exemple 1 · Trucades al 112 <span class="nivel n1" title="Nivell 1">Nivell 1 ●○○</span></h3>
+          <p>Un centre d'emergències d'una comarca rep de mitjana $3{,}2$ trucades per hora a primera hora de la tarda. a) Explica per què el nombre de trucades en una hora es pot modelitzar amb una Poisson. b) Troba la probabilitat que en una hora hi hagi exactament $5$ trucades. c) Troba la probabilitat que n'hi hagi almenys $6$.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
             <div class="apart-solution">
-              <p>En $5$ pàgines, $m=5\cdot0{,}8=4$: $X\sim Po(4)$.</p>
-              <div class="math-block">$$P(X\ge7)=1-P(X\le6)=0{,}111$$</div>
-              <p class="cg-l">CG50: Pcd amb Lower $7$, Upper $1000$ i $\mu=4$.</p>
-              <div class="final">$0{,}111$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <h3 class="caso">Cas 3 · Trobar la mitjana</h3>
-        <p class="caso-met">Si et donen una probabilitat, planteja l'equació. Amb $P(X=0)=e^{-m}$ s'aïlla amb logaritmes; en altres casos, resol-la amb la CG50 (<b>Equació</b> → Resoldre, o la gràfica).</p>
-
-        <div class="example-box">
-          <h3>Exemple 4 <span class="tipo">Directe</span></h3>
-          <p>$X\sim Po(m)$ i $P(X=0)=0{,}2$. Troba $m$ i $P(X\ge2)$.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Mostra la resolució</span></summary>
-            <div class="apart-solution">
-              <div class="math-block">$$e^{-m}=0{,}2\ \Rightarrow\ m=-\ln0{,}2=\ln5=1{,}61$$</div>
-              <div class="math-block">$$P(X\ge2)=1-P(X=0)-P(X=1)=1-e^{-m}(1+m)=1-0{,}2\cdot2{,}609=0{,}478$$</div>
-              <div class="final">$m=1{,}61\qquad P(X\ge2)=0{,}478$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <h3 class="caso">Cas 4 · Suma de Poisson, i Poisson amb binomial</h3>
-        <p class="caso-met">Si dues fonts independents són Poisson, el total és Poisson amb la suma de les mitjanes. Si es repeteix un període diverses vegades i es compta en quants passa alguna cosa, això és una binomial.</p>
-
-        <div class="example-box">
-          <h3>Exemple 5 · Dues fonts <span class="tipo">En context</span></h3>
-          <p>Un web rep de mitjana $2{,}5$ comandes per hora des del mòbil i $1{,}5$ des de l'ordinador, de manera independent. Troba la probabilitat que en una hora hi hagi exactament $5$ comandes en total.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Mostra la resolució</span></summary>
-            <div class="apart-solution">
-              <div class="math-block">$$T\sim Po(2{,}5+1{,}5)=Po(4)\qquad P(T=5)=0{,}156$$</div>
-              <div class="final">$0{,}156$</div>
+              <p><b>a)</b> Es compten successos en un interval de temps, arriben d'un en un, uns no depenen dels altres i a aquesta hora el ritme mitjà és constant: $L\sim Po(3{,}2)$.</p>
+              <div class="math-block">$$\text{b)}\ P(L=5)=0{,}114\qquad \text{c)}\ P(L\ge6)=0{,}105$$</div>
+              <p class="cg-l">CG50: Ppd amb x $5$ i $\mu=3{,}2$; Pcd amb Lower $6$ i Upper $1000$.</p>
+              <div class="final">$0{,}114\qquad 0{,}105$</div>
             </div>
           </details></div>
         </div>
 
         <div class="example-box">
-          <h3>Exemple 6 · Nits tranquil·les <span class="tipo">En context</span></h3>
-          <p>Les urgències que arriben a un hospital petit de nit segueixen una Poisson de mitjana $4$. Una nit és tranquil·la si n'arriben com a màxim $2$. Troba la probabilitat que en una setmana hi hagi almenys $2$ nits tranquil·les.</p>
+          <h3>Exemple 2 · Poisson, binomial o cap? <span class="nivel n2" title="Nivell 2">Nivell 2 ●●○</span></h3>
+          <p>Digues quin model faries servir en cada cas i per què. a) El nombre d'errates per pàgina d'una novel·la, amb una mitjana de $0{,}4$ per pàgina. b) El nombre de clients que entren en una cafeteria entre les $8$ i les $9$, si de mitjana n'entren $50$. c) El nombre de cares en $20$ llançaments d'una moneda.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
             <div class="apart-solution">
-              <p>Una nit: $X\sim Po(4)$ i $p=P(X\le2)=0{,}238$. En $7$ nits independents, les tranquil·les són $Y\sim B(7;\ 0{,}238)$:</p>
-              <div class="math-block">$$P(Y\ge2)=1-P(Y\le1)=0{,}525$$</div>
-              <div class="final">$0{,}525$</div>
+              <p><b>a)</b> Poisson, $Po(0{,}4)$: errates soltes i independents repartides per la pàgina.</p>
+              <p><b>b)</b> Dubtós: a les $8{:}30$ hi ha més gent que a les $8$ i els clients solen arribar en grup, així que el ritme no és constant ni els successos independents.</p>
+              <p><b>c)</b> Binomial, $B(20;\ 0{,}5)$: hi ha un nombre fix de proves amb dos resultats.</p>
+              <div class="final">a Poisson · b dubtós · c binomial</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Cas 2 · Canviar l'interval</h3>
+        <p class="caso-met">La mitjana és proporcional a la mida de l'interval: si en són $18$ per hora, en $10$ minuts en són $3$ i en una hora i mitja, $27$. Escriu la distribució nova abans de fer servir la CG50.</p>
+
+        <div class="example-box">
+          <h3>Exemple 3 · Bicis compartides <span class="nivel n2" title="Nivell 2">Nivell 2 ●●○</span></h3>
+          <p>En una estació de bicis compartides es lloguen de mitjana $18$ bicis per hora en hora punta. a) Troba la probabilitat que en $10$ minuts no se'n llogui cap. b) Troba la probabilitat que en $90$ minuts se'n llogui més de $25$. c) L'estació té $25$ bicis en començar l'hora i mitja i no es reposa. Interpreta el resultat de b).</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> En $10$ minuts, $A\sim Po(3)$: $P(A=0)=0{,}0498$.</p>
+              <p><b>b)</b> En $90$ minuts, $B\sim Po(27)$: $P(B&gt;25)=P(B\ge26)=0{,}602$.</p>
+              <p><b>c)</b> Sis de cada deu vegades algú es quedarà sense bici: cal reposar durant l'hora punta.</p>
+              <div class="final">$0{,}0498\qquad 0{,}602$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Cas 3 · Decidir l'estoc</h3>
+        <p class="caso-met">«Quantes unitats calen per cobrir la demanda amb un $95\,\%$ de seguretat?» és buscar la $k$ més petita amb $P(X\le k)\ge0{,}95$. Fes una Taula amb Pcd de $0$ a $k$, o prova valors a Pcd.</p>
+
+        <div class="example-box">
+          <h3>Exemple 4 · Recanvis en una botiga en línia <span class="nivel n3" title="Nivell 3">Nivell 3 ●●●</span></h3>
+          <p>Una botiga en línia ven de mitjana $4{,}6$ bateries d'un model de patinet per setmana, segons una Poisson. La botiga només rep comandes del proveïdor els dilluns. Troba quantes bateries ha de tenir el dilluns per poder atendre tota la demanda de la setmana amb una probabilitat d'almenys $0{,}95$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p>$D\sim Po(4{,}6)$ és la demanda setmanal. Amb $k$ bateries es cobreix si $D\le k$:</p>
+              <div class="math-block">$$P(D\le7)=0{,}905\qquad P(D\le8)=0{,}955$$</div>
+              <p>Amb $7$ no arriba al $95\,\%$; amb $8$ sí.</p>
+              <p class="cg-l">CG50: <span class="cg">MENU</span> → <b>Taula</b>, $Y1=\text{PoissonCD}(0,X,4.6)$, SET de $4$ a $12$.</p>
+              <div class="final">$k=8$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Cas 4 · Una mitjana desconeguda</h3>
+        <p class="caso-met">Si et donen una probabilitat, la mitjana és la incògnita d'una equació. Per a $P(X=0)$ surt directe, $e^{-m}=p$; per a qualsevol altra, fes servir SolveN o la Taula.</p>
+
+        <div class="example-box">
+          <h3>Exemple 5 · Errors d'una web <span class="nivel n3" title="Nivell 3">Nivell 3 ●●●</span></h3>
+          <p>Els errors d'un servidor web segueixen una Poisson. La probabilitat que passi una hora sense cap error és $0{,}15$. a) Troba el nombre mitjà d'errors per hora. b) Troba la probabilitat que en una hora hi hagi més de $3$ errors. c) Escriu la variància del nombre d'errors per hora.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> $E\sim Po(m)$ i $P(E=0)=e^{-m}=0{,}15$, així que $m=-\ln0{,}15=1{,}90$.</p>
+              <div class="math-block">$$\text{b)}\ P(E&gt;3)=P(E\ge4)=0{,}125\qquad \text{c)}\ \operatorname{Var}(E)=m=1{,}90$$</div>
+              <p class="cg-l">CG50: a <span class="cg">RUN</span>, $\text{SolveN}(\text{PoissonPD}(0,X)=0.15)$; desa $m$ en una memòria abans de fer-la servir a Pcd.</p>
+              <div class="final">$m=1{,}90\qquad 0{,}125\qquad \operatorname{Var}=1{,}90$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Cas 5 · Poisson dins d'una binomial</h3>
+        <p class="caso-met">Si cada dia (o cada hora) és una prova que surt bé o malament, la Poisson dona la probabilitat $p$ d'un dia, i una binomial compta quants dies de $n$ compleixen.</p>
+
+        <div class="example-box">
+          <h3>Exemple 6 · Avaries al metro <span class="nivel n3" title="Nivell 3">Nivell 3 ●●●</span></h3>
+          <p>En una línia de metro hi ha de mitjana $0{,}7$ avaries per dia feiner, segons una Poisson. a) Troba la probabilitat que un dia no hi hagi avaries. b) Troba la probabilitat que en una setmana de $5$ dies feiners hi hagi almenys $3$ dies sense avaries. c) Troba la probabilitat que en aquesta setmana hi hagi $4$ avaries o més.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> $A\sim Po(0{,}7)$: $q=P(A=0)=0{,}497$.</p>
+              <p><b>b)</b> Dies sense avaries de $5$: $D\sim B(5;\ 0{,}497)$, suposant que un dia no influeix en un altre. $P(D\ge3)=0{,}494$.</p>
+              <p><b>c)</b> Avaries a la setmana: $S\sim Po(5\cdot0{,}7)=Po(3{,}5)$. $P(S\ge4)=0{,}463$.</p>
+              <div class="final">$0{,}497\qquad 0{,}494\qquad 0{,}463$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Cas 6 · S'ajusta el model a les dades?</h3>
+        <p class="caso-met">Una pista ràpida: a la Poisson la mitjana i la variància són iguals. Si a les dades s'assemblen, compara a més les freqüències observades amb les esperades, $N\cdot P(X=k)$.</p>
+
+        <div class="example-box">
+          <h3>Exemple 7 · Correus en una oficina <span class="nivel n2" title="Nivell 2">Nivell 2 ●●○</span></h3>
+          <p>En una oficina es compten els correus que arriben en $80$ intervals de $10$ minuts: $0$ correus en $12$ intervals, $1$ en $22$, $2$ en $21$, $3$ en $14$, $4$ en $7$ i $5$ en $4$. a) Troba la mitjana i la variància de les dades. b) Explica per què una Poisson pot ser un bon model i compara les freqüències esperades amb les observades.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> Amb la CG50 (1-VAR amb freqüències): $\bar x=1{,}93$ i $s^2=1{,}87$.</p>
+              <p><b>b)</b> La mitjana i la variància gairebé coincideixen. Amb $X\sim Po(1{,}93)$, les freqüències esperades són:</p>
+              <p>$$\begin{array}{c|cccccc} k & 0 & 1 & 2 & 3 & 4 & \ge5\\ \hline \text{observades} & 12 & 22 & 21 & 14 & 7 & 4\\ \text{esperades} & 11{,}7 & 22{,}5 & 21{,}6 & 13{,}9 & 6{,}7 & 3{,}7\end{array}$$</p>
+              <p>S'assemblen molt: la Poisson descriu bé l'arribada de correus.</p>
+              <div class="final">$\bar x\approx s^2\approx1{,}9$; el model s'ajusta bé</div>
             </div>
           </details></div>
         </div>

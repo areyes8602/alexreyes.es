@@ -59,10 +59,26 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
 .ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
 .ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
 .ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
+/* Problemes d'examen: plegats com a targetes */
+.prob-card { border: 1px solid var(--border-strong); border-left: 4px solid #d97706; border-radius: 8px; margin: 0.8rem 0; background: var(--bg); }
+.prob-card > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.85rem 1rem; }
+.prob-card > summary::-webkit-details-marker { display: none; }
+.prob-card > summary::after { content: "▸"; grid-column: 2; grid-row: 1; color: var(--text-faint); transition: transform 0.15s; }
+.prob-card[open] > summary::after { transform: rotate(90deg); }
+.prob-card > summary:hover { background: var(--bg-hover); }
+.prob-card .pc-t { font-weight: 600; }
+.prob-card .pc-d { grid-column: 1; font-size: 0.88rem; color: var(--text-soft); }
+.prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
+.prob-card[open] > summary { border-bottom: 1px solid var(--border); }
+.prob-card > .statement { padding: 0.4rem 1rem 1rem; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
+p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
-.apunt-section { scroll-margin-top: 4.5rem; }
 /* Per ampliar: llista d'enllaços amb el canal i la durada en gris. */
 .recursos { margin: 1.2rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
 .recursos h3 { font-size: 0.82rem; font-weight: 600; color: var(--text-soft); margin: 0 0 0.3rem; }
@@ -211,62 +227,69 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         <p>$X\sim N(10,\ 2^2)$ en gris. Mou $a$ i $b$ i observa $Y=aX+b$.</p>
         <div class="mini-app" data-app="transformacio"></div>
 
-        <h3 class="caso">Cas 1 · Aplicar les propietats</h3>
-        <p class="caso-met">Escriu la variable nova com $aX+b$ i aplica les dues fórmules. El signe d'$a$ no importa a la variància.</p>
+        <div class="tip-box invest">
+          <h3>Investiga amb la mini-app</h3>
+          <p>Amb la mini-app de dalt, $X\sim N(10,\ 2^2)$ en gris i $Y=aX+b$ en color:</p>
+          <ol>
+            <li>Deixa $a=1$ i mou $b$. Canvia l'amplada de la corba?</li>
+            <li>Deixa $b=0$ i posa $a=2$ i després $a=-2$. Què els passa a la mitjana i a la desviació típica?</li>
+          </ol>
+          <p>Conclusió: sumar desplaça i no canvia la dispersió; multiplicar per $a$ multiplica $\sigma$ per $|a|$ i la variància per $a^2$.</p>
+        </div>
+
+        <div class="tip-box">
+          <h3>Consells d'examen</h3>
+          <ul>
+            <li>Escriu primer la relació en el context, per exemple $C=3+1{,}2X$, i després aplica les propietats: és el que puntua.</li>
+            <li>La constant $b$ no apareix a la variància i la $a$ va al quadrat. Si demanen la desviació típica, fes l'arrel al final.</li>
+            <li>Una transformació d'una normal és normal, així que després es pot fer servir Ncd amb la nova mitjana i desviació.</li>
+          </ul>
+        </div>
+
+        <p class="niveles">Cada exemple porta el seu nivell, mesurat com les preguntes de l'IB: <b>nivell 1</b>, un pas amb la CG50 (1–2 punts); <b>nivell 2</b>, triar el model, una inversa o una condicionada (3–4 punts); <b>nivell 3</b>, models encadenats, un paràmetre desconegut o una decisió (5 punts o més, tipus Prova 2).</p>
+
+        <h3 class="caso">Cas 1 · Preus i unitats</h3>
+        <p class="caso-met">Un preu fix més un preu per unitat, o un canvi d'unitats, és una transformació $aX+b$.</p>
 
         <div class="example-box">
-          <h3>Exemple 1 <span class="tipo">Directe</span></h3>
-          <p>$E(X)=4$ i $\operatorname{Var}(X)=2{,}25$. Troba $E(3X-5)$, $\operatorname{Var}(3X-5)$ i $\operatorname{Var}(5-2X)$.</p>
+          <h3>Exemple 1 · Viatges en taxi <span class="nivel n1" title="Nivell 1">Nivell 1 ●○○</span></h3>
+          <p>La distància $X$ d'un viatge en taxi en una ciutat té mitjana $6{,}5$ km i variància $4{,}8$ km². La tarifa és $3$ € de baixada de bandera més $1{,}20$ € per km. Troba la mitjana i la desviació típica del preu d'un viatge.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
             <div class="apart-solution">
-              <div class="math-block">$$E(3X-5)=3\cdot4-5=7\qquad \operatorname{Var}(3X-5)=9\cdot2{,}25=20{,}25\qquad \operatorname{Var}(5-2X)=(-2)^2\cdot2{,}25=9$$</div>
-              <div class="final">$7\qquad 20{,}25\qquad 9$</div>
+              <div class="math-block">$$C=3+1{,}2X\qquad E(C)=3+1{,}2\cdot6{,}5=10{,}80\ \text{€}$$</div>
+              <div class="math-block">$$\operatorname{Var}(C)=1{,}2^2\cdot4{,}8=6{,}912\qquad \sigma_C=2{,}63\ \text{€}$$</div>
+              <div class="final">$E(C)=10{,}80\ \text{€}\qquad \sigma=2{,}63\ \text{€}$</div>
             </div>
           </details></div>
         </div>
 
-        <h3 class="caso">Cas 2 · Canvis d'unitats i preus</h3>
-        <p class="caso-met">Un preu fix més un preu per unitat, o un canvi d'unitats, és sempre $aX+b$: identifica $a$ i $b$ a l'enunciat.</p>
-
         <div class="example-box">
-          <h3>Exemple 2 · El taxi <span class="tipo">En context</span></h3>
-          <p>Un taxi cobra $2{,}50$ € de baixada de bandera i $1{,}20$ € per km. Els km d'un trajecte són $X$, amb $E(X)=8$ i $\operatorname{Var}(X)=9$. Troba la mitjana i la desviació típica del preu.</p>
+          <h3>Exemple 2 · De Celsius a Fahrenheit <span class="nivel n2" title="Nivell 2">Nivell 2 ●●○</span></h3>
+          <p>La temperatura màxima de juliol en una ciutat segueix una $N(18;\ 2{,}5^2)$ en °C. Una web nord-americana la dona en °F: $F=1{,}8C+32$. a) Troba la distribució de $F$. b) Troba la probabilitat que un dia de juliol passi de $70$ °F.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
             <div class="apart-solution">
-              <p>El preu és $P=1{,}2X+2{,}5$:</p>
-              <div class="math-block">$$E(P)=1{,}2\cdot8+2{,}5=12{,}10\text{ €}\qquad \operatorname{Var}(P)=1{,}2^2\cdot9=12{,}96\qquad \sigma_P=3{,}60\text{ €}$$</div>
-              <div class="final">$E(P)=12{,}10\text{ €}\qquad \sigma_P=3{,}60\text{ €}$</div>
+              <div class="math-block">$$E(F)=1{,}8\cdot18+32=64{,}4\qquad \sigma_F=1{,}8\cdot2{,}5=4{,}5\qquad F\sim N(64{,}4;\ 4{,}5^2)$$</div>
+              <div class="math-block">$$P(F&gt;70)=0{,}107$$</div>
+              <p>Comprovació: $70$ °F són $21{,}1$ °C i $P(C&gt;21{,}1)$ dona el mateix.</p>
+              <div class="final">$0{,}107$</div>
             </div>
           </details></div>
         </div>
 
+        <h3 class="caso">Cas 2 · Benefici a partir d'una distribució coneguda</h3>
+        <p class="caso-met">Si les vendes segueixen una binomial o una Poisson, el benefici és una transformació: la seva mitjana i desviació surten de les de les vendes, i les probabilitats del benefici es passen a probabilitats de les vendes.</p>
+
         <div class="example-box">
-          <h3>Exemple 3 · De Celsius a Fahrenheit <span class="tipo">En context</span></h3>
-          <p>La temperatura màxima d'agost en una ciutat té mitjana $28$ °C i desviació típica $3$ °C. Troba la mitjana i la desviació típica en graus Fahrenheit, sabent que $F=1{,}8\,C+32$.</p>
+          <h3>Exemple 3 · Parada de xurros <span class="nivel n3" title="Nivell 3">Nivell 3 ●●●</span></h3>
+          <p>Una parada de xurros a la festa major ven racions a $2{,}50$ € i paga $60$ € per la nit. El nombre de racions venudes $X$ segueix una $Po(36)$. a) Escriu el benefici $G$ en funció de $X$ i troba'n la mitjana i la desviació típica. b) Troba la probabilitat de perdre diners una nit.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
             <div class="apart-solution">
-              <div class="math-block">$$E(F)=1{,}8\cdot28+32=82{,}4\qquad \sigma_F=1{,}8\cdot3=5{,}4$$</div>
-              <p>Sumar $32$ mou la mitjana però no canvia la desviació típica.</p>
-              <div class="final">$82{,}4\text{ °F}\qquad 5{,}4\text{ °F}$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <h3 class="caso">Cas 3 · Transformar una normal</h3>
-        <p class="caso-met">Si $X$ és normal, $aX+b$ també: calcula'n la mitjana i la variància i fes servir Ncd amb la distribució nova.</p>
-
-        <div class="example-box">
-          <h3>Exemple 4 · El cost d'una peça <span class="tipo">En context</span></h3>
-          <p>El temps de fabricació d'una peça és $X\sim N(12;\ 1{,}5^2)$ minuts i el seu cost és $C=0{,}8X+3$ euros. Troba la distribució de $C$ i $P(C&gt;14)$.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Mostra la resolució</span></summary>
-            <div class="apart-solution">
-              <div class="math-block">$$E(C)=0{,}8\cdot12+3=12{,}6\qquad \sigma_C=0{,}8\cdot1{,}5=1{,}2\qquad C\sim N(12{,}6;\ 1{,}2^2)$$</div>
-              <div class="math-block">$$P(C&gt;14)=0{,}122$$</div>
-              <div class="final">$C\sim N(12{,}6;\ 1{,}2^2)\qquad 0{,}122$</div>
+              <div class="math-block">$$G=2{,}5X-60\qquad E(G)=2{,}5\cdot36-60=30\ \text{€}\qquad \sigma_G=2{,}5\sqrt{36}=15\ \text{€}$$</div>
+              <p><b>b)</b> Perd si $2{,}5X&lt;60$, és a dir, si $X&lt;24$: $P(X\le23)=0{,}0141$.</p>
+              <div class="final">$E(G)=30\ \text{€}\qquad \sigma=15\ \text{€}\qquad 0{,}0141$</div>
             </div>
           </details></div>
         </div>

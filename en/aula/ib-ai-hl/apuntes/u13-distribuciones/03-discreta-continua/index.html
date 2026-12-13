@@ -59,10 +59,26 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
 .ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
 .ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
 .ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
+/* Problemes d'examen: plegats com a targetes */
+.prob-card { border: 1px solid var(--border-strong); border-left: 4px solid #d97706; border-radius: 8px; margin: 0.8rem 0; background: var(--bg); }
+.prob-card > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.85rem 1rem; }
+.prob-card > summary::-webkit-details-marker { display: none; }
+.prob-card > summary::after { content: "▸"; grid-column: 2; grid-row: 1; color: var(--text-faint); transition: transform 0.15s; }
+.prob-card[open] > summary::after { transform: rotate(90deg); }
+.prob-card > summary:hover { background: var(--bg-hover); }
+.prob-card .pc-t { font-weight: 600; }
+.prob-card .pc-d { grid-column: 1; font-size: 0.88rem; color: var(--text-soft); }
+.prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
+.prob-card[open] > summary { border-bottom: 1px solid var(--border); }
+.prob-card > .statement { padding: 0.4rem 1rem 1rem; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
+p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
-.apunt-section { scroll-margin-top: 4.5rem; }
 /* Per ampliar: llista d'enllaços amb el canal i la durada en gris. */
 .recursos { margin: 1.2rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
 .recursos h3 { font-size: 0.82rem; font-weight: 600; color: var(--text-soft); margin: 0 0 0.3rem; }
@@ -213,64 +229,54 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
 
         <p class="note">In Maths AI the continuous variable you work with is the normal (<a href="/en/aula/ib-ai-hl/apuntes/u13-distribuciones/07-normal/">section 7</a>), and its areas are found with the calculator, not by integrating.</p>
 
-        <h3 class="caso">Case 1 · Discrete or continuous?</h3>
-        <p class="caso-met">Ask yourself whether the values are <strong>counted</strong> (discrete) or <strong>measured</strong> (continuous).</p>
+        <div class="tip-box invest">
+          <h3>Investigate with the mini-app</h3>
+          <p>With the density mini-app above:</p>
+          <ol>
+            <li>Move $a$ and $b$ until they almost coincide. What happens to the area?</li>
+            <li>Compare $P(1\le X\le3)$ with $P(1&lt;X&lt;3)$. Does anything change?</li>
+          </ol>
+          <p>Conclusion: for a continuous variable a single value has probability $0$; only intervals have probability.</p>
+        </div>
+
+        <div class="tip-box">
+          <h3>Exam hints</h3>
+          <ul>
+            <li>In AI the only continuous distribution in the course is the normal and its areas are found with the CG50: the integral is there only to explain what the area is.</li>
+            <li>Before calculating, ask whether the variable is counted or measured: it decides whether $&lt;$ and $\le$ give the same result.</li>
+          </ul>
+        </div>
+
+        <p class="niveles">Each example shows its level, measured like IB questions: <b>level 1</b>, one step on the CG50 (1–2 marks); <b>level 2</b>, choosing the model, an inverse or a conditional probability (3–4 marks); <b>level 3</b>, chained models, an unknown parameter or a decision (5 marks or more, Paper 2 style).</p>
+
+        <h3 class="caso">Case 1 · Counted or measured?</h3>
+        <p class="caso-met">Discrete if it is counted (even with many values); continuous if it is measured to any precision we like.</p>
 
         <div class="example-box">
-          <h3>Example 1 <span class="tipo">Direct</span></h3>
-          <p>Classify each variable: a) the messages you receive in an hour; b) the time it takes you to get to school; c) the number of sixes in $10$ rolls of a die; d) the mass of an apple; e) the number of siblings a student has.</p>
+          <h3>Example 1 · In a shoe shop <span class="nivel n1" title="Level 1">Level 1 ●○○</span></h3>
+          <p>Say whether each variable is discrete or continuous: a) the number of pairs sold in a day; b) the time a customer spends in the shop; c) a customer's shoe size; d) the length of their foot.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Show the solution</span></summary>
             <div class="apart-solution">
-              <p>Counted: a), c) and e) are discrete. Measured: b) and d) are continuous (a time or a mass can take any value in an interval, even if we round it afterwards).</p>
-              <div class="final">Discrete: a, c, e · Continuous: b, d</div>
+              <p>a) Discrete. b) Continuous. c) Discrete: it only takes particular sizes ($38$, $38.5$, $39$…), even if not whole numbers. d) Continuous.</p>
+              <div class="final">a and c discrete · b and d continuous</div>
             </div>
           </details></div>
         </div>
 
-        <h3 class="caso">Case 2 · Probabilities as areas</h3>
-        <p class="caso-met">For a continuous variable, a probability is an area under the density. If the density is a rectangle or a triangle, the area can be found with geometry.</p>
+        <h3 class="caso">Case 2 · $&lt;$ or $\le$</h3>
+        <p class="caso-met">For a discrete variable, "fewer than $5$" means "at most $4$"; for a continuous one it makes no difference.</p>
 
         <div class="example-box">
-          <h3>Example 2 · Waiting for the bus <span class="tipo">In context</span></h3>
-          <p>A bus comes every $12$ minutes and you arrive at the stop without checking the timetable. Your waiting time $X$ (in minutes) has constant density $f(x)=\tfrac1{12}$ between $0$ and $12$. a) Find $P(X&lt;4)$. b) Find $P(3&lt;X&lt;5)$. c) Find $P(X=6)$.</p>
+          <h3>Example 2 · Two variables, the same sentence <span class="nivel n2" title="Level 2">Level 2 ●●○</span></h3>
+          <p>In a bakery, the number of faulty loaves in a batch of $40$ is $D\sim B(40,\ 0.05)$ and the mass of a loaf is $W\sim N(250,\ 8^2)$ g. Find $P(D&lt;3)$, $P(D\le3)$, $P(W&lt;245)$ and $P(W\le245)$ and explain why some change and others do not.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Show the solution</span></summary>
             <div class="apart-solution">
-              <p>The areas are rectangles of height $\tfrac1{12}$:</p>
-              <div class="math-block">$$P(X&lt;4)=4\cdot\tfrac1{12}=\tfrac13\qquad P(3&lt;X&lt;5)=2\cdot\tfrac1{12}=\tfrac16\qquad P(X=6)=0$$</div>
-              <p>The last one is $0$ because a single point has no width: waiting exactly $6.000\ldots$ minutes cannot be hit.</p>
-              <div class="final">$\tfrac13\qquad \tfrac16\qquad 0$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <div class="example-box">
-          <h3>Example 3 · A triangular density <span class="tipo">Direct</span></h3>
-          <p>$f(x)=\tfrac{x}{8}$ for $0\le x\le4$. Check that the total area is $1$ and find $P(X\le2)$.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Show the solution</span></summary>
-            <div class="apart-solution">
-              <p>The graph is a triangle with base $4$ and height $f(4)=\tfrac12$. Up to $x=2$ it is another triangle, with base $2$ and height $f(2)=\tfrac14$:</p>
-              <div class="math-block">$$\tfrac12\cdot4\cdot\tfrac12=1\qquad P(X\le2)=\tfrac12\cdot2\cdot\tfrac14=0.25$$</div>
-              <p>Check it in the mini-app above with $a=0$ and $b=2$.</p>
-              <div class="final">$P(X\le2)=0.25$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <h3 class="caso">Case 3 · $&lt;$ or $\le$</h3>
-        <p class="caso-met">For a discrete variable, rewrite the inequality with $\le$ before calculating: with integer values, $X&lt;a$ is $X\le a-1$. For a continuous one it makes no difference.</p>
-
-        <div class="example-box">
-          <h3>Example 4 <span class="tipo">Direct</span></h3>
-          <p>$X\sim B(20,\ 0.1)$ (section 5). Find $P(X&lt;3)$ and $P(X\le3)$, and explain the difference.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Show the solution</span></summary>
-            <div class="apart-solution">
-              <div class="math-block">$$P(X&lt;3)=P(X\le2)=0.677\qquad P(X\le3)=0.867$$</div>
-              <p>The difference is exactly $P(X=3)=0.190$: for a discrete variable the end point counts. If $X$ were normal, both would be the same.</p>
-              <div class="final">$0.677\qquad 0.867$</div>
+              <div class="math-block">$$P(D&lt;3)=P(D\le2)=0.677\qquad P(D\le3)=0.862$$</div>
+              <div class="math-block">$$P(W&lt;245)=P(W\le245)=0.266$$</div>
+              <p>$D$ is discrete and the value $3$ has its own probability; $W$ is continuous and $P(W=245)=0$.</p>
+              <div class="final">$0.677\qquad 0.862\qquad 0.266$</div>
             </div>
           </details></div>
         </div>

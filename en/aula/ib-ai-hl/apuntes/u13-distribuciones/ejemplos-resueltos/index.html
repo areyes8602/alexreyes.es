@@ -59,10 +59,26 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
 .ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
 .ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
 .ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
+/* Problemes d'examen: plegats com a targetes */
+.prob-card { border: 1px solid var(--border-strong); border-left: 4px solid #d97706; border-radius: 8px; margin: 0.8rem 0; background: var(--bg); }
+.prob-card > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.85rem 1rem; }
+.prob-card > summary::-webkit-details-marker { display: none; }
+.prob-card > summary::after { content: "▸"; grid-column: 2; grid-row: 1; color: var(--text-faint); transition: transform 0.15s; }
+.prob-card[open] > summary::after { transform: rotate(90deg); }
+.prob-card > summary:hover { background: var(--bg-hover); }
+.prob-card .pc-t { font-weight: 600; }
+.prob-card .pc-d { grid-column: 1; font-size: 0.88rem; color: var(--text-soft); }
+.prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
+.prob-card[open] > summary { border-bottom: 1px solid var(--border); }
+.prob-card > .statement { padding: 0.4rem 1rem 1rem; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
+p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
-.apunt-section { scroll-margin-top: 4.5rem; }
 /* Per ampliar: llista d'enllaços amb el canal i la durada en gris. */
 .recursos { margin: 1.2rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
 .recursos h3 { font-size: 0.82rem; font-weight: 600; color: var(--text-soft); margin: 0 0 0.3rem; }
@@ -196,22 +212,22 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         <p class="note">One example for each part of the unit. Try to solve it before opening the solution. The exam problems and the class problems are in the <a href="/en/docencia/ib-ai/#u13-variables-aleatorias">unit materials</a>.</p>
 
         <div class="example-box">
-          <h3>Example 1 · A discrete distribution</h3>
-          <p>A variable $X$ takes the values $1$, $2$, $3$ and $4$ with $P(X=x)=k\,x$. a) Find $k$. b) Find $P(X\ge3)$, $E(X)$ and $\operatorname{Var}(X)$. c) Find the mean and the standard deviation of $Y=5X-2$.</p>
+          <h3>Example 1 · Raffle tickets <span class="nivel n1">Level 1 ●○○</span></h3>
+          <p>At the town festival raffle, the number of tickets $X$ a person buys takes the values $1$, $2$, $3$ and $4$ with $P(X=x)=k\,x$. a) Find $k$. b) Find the probability that someone buys at least $3$, and the mean and variance of $X$. c) Each ticket costs $5$ € and each buyer gets $2$ € off. Find the mean and standard deviation of what a person pays.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Show the solution</span></summary>
             <div class="apart-solution">
               <p><b>a)</b> $k(1+2+3+4)=1\Rightarrow k=0.1$.</p>
-              <p><b>b)</b> $P(X\ge3)=0.3+0.4=0.7$. $E(X)=3$, $E(X^2)=10$, $\operatorname{Var}(X)=10-3^2=1$.</p>
+              <p><b>b)</b> $P(X\ge3)=0.3+0.4=0.7$. With 1-VAR: $E(X)=3$ and $\operatorname{Var}(X)=\sigma_x^2=1$.</p>
               <p class="cg-l">CG50: List 1 = $1,2,3,4$; List 2 = $0.1,\,0.2,\,0.3,\,0.4$; 1-VAR with Freq List2 → $\bar x=3$, $\sigma_x=1$.</p>
-              <p><b>c)</b> $E(Y)=5\cdot3-2=13$, $\operatorname{Var}(Y)=5^2\cdot1=25$.</p>
+              <p><b>c)</b> They pay $Y=5X-2$: $E(Y)=5\cdot3-2=13$ € and $\sigma_Y=5\cdot1=5$ €.</p>
               <div class="final">$k=0.1\quad E(X)=3\quad \operatorname{Var}(X)=1\quad E(Y)=13\quad \sigma_Y=5$</div>
             </div>
           </details></div>
         </div>
 
         <div class="example-box">
-          <h3>Example 2 · Binomial: seeds</h3>
+          <h3>Example 2 · Binomial: seeds <span class="nivel n3">Level 3 ●●●</span></h3>
           <p>$85\,\%$ of the seeds of a brand germinate, independently. A packet holds $12$. a) What is the probability that exactly $10$ germinate? b) And at least $10$? c) $5$ packets are bought: what is the probability that in at least $4$ of them at least $10$ seeds germinate?</p>
           <div class="apart"><details>
             <summary><span class="stmt">Show the solution</span></summary>
@@ -226,7 +242,7 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         </div>
 
         <div class="example-box">
-          <h3>Example 3 · Poisson: phone calls</h3>
+          <h3>Example 3 · Poisson: phone calls <span class="nivel n2">Level 2 ●●○</span></h3>
           <p>A helpline receives on average $3$ calls every $10$ minutes, at random and independently. a) What is the probability of exactly $2$ calls in $10$ minutes? b) Of more than $5$ in $20$ minutes? c) Of $5$ minutes going by without any?</p>
           <div class="apart"><details>
             <summary><span class="stmt">Show the solution</span></summary>
@@ -240,7 +256,7 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         </div>
 
         <div class="example-box">
-          <h3>Example 4 · Normal: apples</h3>
+          <h3>Example 4 · Normal: apples <span class="nivel n2">Level 2 ●●○</span></h3>
           <p>The weight of the apples from an orchard is $X\sim N(150,\ 12^2)$, in grams. a) Find $P(140&lt;X&lt;165)$. b) The heaviest $10\,\%$ are sold as “extra”: from what weight? c) What is the probability that $4$ apples chosen at random weigh more than $620$ g in total?</p>
           <div class="apart"><details>
             <summary><span class="stmt">Show the solution</span></summary>
@@ -254,7 +270,7 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         </div>
 
         <div class="example-box">
-          <h3>Example 5 · Combination: the coffee machine</h3>
+          <h3>Example 5 · Combination: the coffee machine <span class="nivel n3">Level 3 ●●●</span></h3>
           <p>A machine pours $C\sim N(200,\ 6^2)$ ml of coffee into cups with capacity $K\sim N(210,\ 4^2)$ ml, independently. a) What is the probability that a cup overflows? b) A tray holds $4$ coffees: what is the probability that together they come to more than $820$ ml?</p>
           <div class="apart"><details>
             <summary><span class="stmt">Show the solution</span></summary>
@@ -267,7 +283,7 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         </div>
 
         <div class="example-box">
-          <h3>Example 6 · Sample means: the train</h3>
+          <h3>Example 6 · Sample means: the train <span class="nivel n2">Level 2 ●●○</span></h3>
           <p>A train's delay has mean $4$ min and standard deviation $3$ min. a) Find the probability that the mean over $40$ days is more than $4.5$ min, and explain why you can use the normal. b) A sample of $8$ days gives $3,\ 5,\ 2,\ 6,\ 4,\ 7,\ 3,\ 2$ minutes: find unbiased estimates of the mean and the variance.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Show the solution</span></summary>
@@ -282,7 +298,7 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         <p class="note">And five more long problems that mix several parts of the unit:</p>
 
         <div class="example-box">
-          <h3>Problem 1 · Light bulbs</h3>
+          <h3>Problem 1 · Light bulbs <span class="nivel n3">Level 3 ●●●</span></h3>
           <p>$4\,\%$ of the light bulbs made in a factory are faulty, independently. They are packed in boxes of $25$.</p>
           <p>a) Find the probability that a box contains at least $2$ faulty bulbs. b) A batch has $60$ boxes: find the expected number of boxes with at least $2$ faulty bulbs. c) Find the smallest number of bulbs that must be checked so that the probability of finding at least one faulty bulb is greater than $0.9$. d) State one assumption of the model and explain why it might not hold.</p>
           <div class="apart"><details>
@@ -299,7 +315,7 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         </div>
 
         <div class="example-box">
-          <h3>Problem 2 · A race: unknown $\mu$ and $\sigma$</h3>
+          <h3>Problem 2 · A race: unknown $\mu$ and $\sigma$ <span class="nivel n3">Level 3 ●●●</span></h3>
           <p>The finishing times in a race follow a normal distribution. $10\,\%$ take less than $42$ minutes and $15\,\%$ more than $58$.</p>
           <p>a) Find the mean and the standard deviation. b) Given that a runner takes more than $50$ minutes, find the probability that they take more than $55$. c) $3$ runners are chosen at random: find the probability that exactly one takes more than $58$ minutes.</p>
           <div class="apart"><details>
@@ -317,7 +333,7 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         </div>
 
         <div class="example-box">
-          <h3>Problem 3 · Errors on two servers</h3>
+          <h3>Problem 3 · Errors on two servers <span class="nivel n3">Level 3 ●●●</span></h3>
           <p>The errors on a website come from two independent servers: A produces on average $1.8$ errors a day and B $1.2$, following Poisson distributions.</p>
           <p>a) Find the probability that there are at most $2$ errors in total in a day. b) Find the probability that there are at least $25$ in a week. c) On one day there were $4$ errors in total: find the probability that $3$ of them came from server A. d) Over $50$ days the daily total number of errors had mean $3.1$ and variance $3.0$. Comment on whether the Poisson model is suitable.</p>
           <div class="apart"><details>
@@ -334,7 +350,7 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         </div>
 
         <div class="example-box">
-          <h3>Problem 4 · Packets of coffee</h3>
+          <h3>Problem 4 · Packets of coffee <span class="nivel n3">Level 3 ●●●</span></h3>
           <p>The coffee in a packet weighs $C\sim N(250,\ 4^2)$ g and the packaging $E\sim N(20,\ 1.5^2)$ g, independently.</p>
           <p>a) Find the probability that a packet weighs more than $275$ g in total. b) $12$ packets are put in a box that weighs $K\sim N(150,\ 10^2)$ g. Find the probability that the full box weighs more than $3420$ g. c) Two packets are chosen at random. Find the probability that the amounts of coffee in them differ by more than $5$ g.</p>
           <div class="apart"><details>
@@ -351,7 +367,7 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         </div>
 
         <div class="example-box">
-          <h3>Problem 5 · Service times</h3>
+          <h3>Problem 5 · Service times <span class="nivel n3">Level 3 ●●●</span></h3>
           <p>An office records the service time, in minutes, of $50$ customers: $\sum x=210$ and $\sum x^2=1150$. The distribution of the times is very skewed.</p>
           <p>a) Find unbiased estimates of the mean and the variance. b) Using them, find the probability that the mean time of the next $40$ customers is more than $4.5$ minutes. c) Find the probability that serving those $40$ customers takes less than $3$ hours. d) Explain why you can use the normal even though the times are not normal.</p>
           <div class="apart"><details>

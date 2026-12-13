@@ -59,10 +59,26 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
 .ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
 .ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
 .ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
+/* Problemes d'examen: plegats com a targetes */
+.prob-card { border: 1px solid var(--border-strong); border-left: 4px solid #d97706; border-radius: 8px; margin: 0.8rem 0; background: var(--bg); }
+.prob-card > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.85rem 1rem; }
+.prob-card > summary::-webkit-details-marker { display: none; }
+.prob-card > summary::after { content: "▸"; grid-column: 2; grid-row: 1; color: var(--text-faint); transition: transform 0.15s; }
+.prob-card[open] > summary::after { transform: rotate(90deg); }
+.prob-card > summary:hover { background: var(--bg-hover); }
+.prob-card .pc-t { font-weight: 600; }
+.prob-card .pc-d { grid-column: 1; font-size: 0.88rem; color: var(--text-soft); }
+.prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
+.prob-card[open] > summary { border-bottom: 1px solid var(--border); }
+.prob-card > .statement { padding: 0.4rem 1rem 1rem; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
+p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
-.apunt-section { scroll-margin-top: 4.5rem; }
 /* Per ampliar: llista d'enllaços amb el canal i la durada en gris. */
 .recursos { margin: 1.2rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
 .recursos h3 { font-size: 0.82rem; font-weight: 600; color: var(--text-soft); margin: 0 0 0.3rem; }
@@ -196,22 +212,22 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         <p class="note">Un ejemplo de cada parte de la unidad. Intenta resolverlo antes de abrir la resolución. Los problemas de examen y los de clase están en el <a href="/docencia/ib-ai/#u13-variables-aleatorias">material de la unidad</a>.</p>
 
         <div class="example-box">
-          <h3>Ejemplo 1 · Una distribución discreta</h3>
-          <p>Una variable $X$ toma los valores $1$, $2$, $3$ y $4$ con $P(X=x)=k\,x$. a) Halla $k$. b) Calcula $P(X\ge3)$, $E(X)$ y $\operatorname{Var}(X)$. c) Halla la media y la desviación típica de $Y=5X-2$.</p>
+          <h3>Ejemplo 1 · Papeletas de una tómbola <span class="nivel n1">Nivel 1 ●○○</span></h3>
+          <p>En la tómbola de las fiestas, el número de papeletas $X$ que compra una persona toma los valores $1$, $2$, $3$ y $4$ con $P(X=x)=k\,x$. a) Halla $k$. b) Halla la probabilidad de que alguien compre al menos $3$, y la media y la varianza de $X$. c) Cada papeleta cuesta $5$ € y a cada comprador se le descuentan $2$ €. Halla la media y la desviación típica de lo que paga una persona.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Ver la resolución</span></summary>
             <div class="apart-solution">
               <p><b>a)</b> $k(1+2+3+4)=1\Rightarrow k=0{,}1$.</p>
-              <p><b>b)</b> $P(X\ge3)=0{,}3+0{,}4=0{,}7$. $E(X)=3$, $E(X^2)=10$, $\operatorname{Var}(X)=10-3^2=1$.</p>
+              <p><b>b)</b> $P(X\ge3)=0{,}3+0{,}4=0{,}7$. Con 1-VAR: $E(X)=3$ y $\operatorname{Var}(X)=\sigma_x^2=1$.</p>
               <p class="cg-l">CG50: List 1 = $1,2,3,4$; List 2 = $0{,}1;\,0{,}2;\,0{,}3;\,0{,}4$; 1-VAR con Freq List2 → $\bar x=3$, $\sigma_x=1$.</p>
-              <p><b>c)</b> $E(Y)=5\cdot3-2=13$, $\operatorname{Var}(Y)=5^2\cdot1=25$.</p>
+              <p><b>c)</b> Paga $Y=5X-2$: $E(Y)=5\cdot3-2=13$ € y $\sigma_Y=5\cdot1=5$ €.</p>
               <div class="final">$k=0{,}1\quad E(X)=3\quad \operatorname{Var}(X)=1\quad E(Y)=13\quad \sigma_Y=5$</div>
             </div>
           </details></div>
         </div>
 
         <div class="example-box">
-          <h3>Ejemplo 2 · Binomial: semillas</h3>
+          <h3>Ejemplo 2 · Binomial: semillas <span class="nivel n3">Nivel 3 ●●●</span></h3>
           <p>El $85\,\%$ de las semillas de una marca germinan, de forma independiente. Un sobre trae $12$. a) ¿Probabilidad de que germinen exactamente $10$? b) ¿Y al menos $10$? c) Se compran $5$ sobres: ¿probabilidad de que en al menos $4$ germinen al menos $10$ semillas?</p>
           <div class="apart"><details>
             <summary><span class="stmt">Ver la resolución</span></summary>
@@ -226,7 +242,7 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         </div>
 
         <div class="example-box">
-          <h3>Ejemplo 3 · Poisson: llamadas</h3>
+          <h3>Ejemplo 3 · Poisson: llamadas <span class="nivel n2">Nivel 2 ●●○</span></h3>
           <p>A un teléfono de atención llegan de media $3$ llamadas cada $10$ minutos, al azar e independientes. a) ¿Probabilidad de exactamente $2$ llamadas en $10$ minutos? b) ¿De más de $5$ en $20$ minutos? c) ¿De pasar $5$ minutos sin ninguna?</p>
           <div class="apart"><details>
             <summary><span class="stmt">Ver la resolución</span></summary>
@@ -240,7 +256,7 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         </div>
 
         <div class="example-box">
-          <h3>Ejemplo 4 · Normal: manzanas</h3>
+          <h3>Ejemplo 4 · Normal: manzanas <span class="nivel n2">Nivel 2 ●●○</span></h3>
           <p>El peso de las manzanas de un huerto es $X\sim N(150,\ 12^2)$, en gramos. a) Halla $P(140&lt;X&lt;165)$. b) El $10\,\%$ más pesado se vende como «extra»: ¿a partir de qué peso? c) ¿Probabilidad de que $4$ manzanas al azar pesen en total más de $620$ g?</p>
           <div class="apart"><details>
             <summary><span class="stmt">Ver la resolución</span></summary>
@@ -254,7 +270,7 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         </div>
 
         <div class="example-box">
-          <h3>Ejemplo 5 · Combinación: la máquina de café</h3>
+          <h3>Ejemplo 5 · Combinación: la máquina de café <span class="nivel n3">Nivel 3 ●●●</span></h3>
           <p>Una máquina sirve $C\sim N(200,\ 6^2)$ ml de café en vasos de capacidad $K\sim N(210,\ 4^2)$ ml, independientes. a) ¿Probabilidad de que un vaso se desborde? b) En una bandeja hay $4$ cafés: ¿probabilidad de que sumen más de $820$ ml?</p>
           <div class="apart"><details>
             <summary><span class="stmt">Ver la resolución</span></summary>
@@ -267,7 +283,7 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         </div>
 
         <div class="example-box">
-          <h3>Ejemplo 6 · Medias de muestras: el tren</h3>
+          <h3>Ejemplo 6 · Medias de muestras: el tren <span class="nivel n2">Nivel 2 ●●○</span></h3>
           <p>El retraso de un tren tiene media $4$ min y desviación típica $3$ min. a) Halla la probabilidad de que la media de $40$ días supere los $4{,}5$ min y explica por qué puedes usar la normal. b) Una muestra de $8$ días da $3,\ 5,\ 2,\ 6,\ 4,\ 7,\ 3,\ 2$ minutos: halla estimaciones insesgadas de la media y la varianza.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Ver la resolución</span></summary>
@@ -282,7 +298,7 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         <p class="note">Y cinco problemas largos más, que mezclan varias partes de la unidad:</p>
 
         <div class="example-box">
-          <h3>Problema 1 · Bombillas</h3>
+          <h3>Problema 1 · Bombillas <span class="nivel n3">Nivel 3 ●●●</span></h3>
           <p>El $4\,\%$ de las bombillas de una fábrica salen defectuosas, de forma independiente. Se empaquetan en cajas de $25$.</p>
           <p>a) Halla la probabilidad de que una caja tenga al menos $2$ bombillas defectuosas. b) Un lote tiene $60$ cajas: halla el número esperado de cajas con al menos $2$ defectuosas. c) Halla el menor número de bombillas que hay que revisar para que la probabilidad de encontrar al menos una defectuosa sea mayor que $0{,}9$. d) Indica una suposición del modelo y explica por qué podría no cumplirse.</p>
           <div class="apart"><details>
@@ -299,7 +315,7 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         </div>
 
         <div class="example-box">
-          <h3>Problema 2 · Una carrera: $\mu$ y $\sigma$ desconocidas</h3>
+          <h3>Problema 2 · Una carrera: $\mu$ y $\sigma$ desconocidas <span class="nivel n3">Nivel 3 ●●●</span></h3>
           <p>Los tiempos de los participantes de una carrera siguen una normal. El $10\,\%$ tarda menos de $42$ minutos y el $15\,\%$, más de $58$.</p>
           <p>a) Halla la media y la desviación típica. b) Sabiendo que un corredor tarda más de $50$ minutos, halla la probabilidad de que tarde más de $55$. c) Se eligen $3$ participantes al azar: halla la probabilidad de que exactamente uno tarde más de $58$ minutos.</p>
           <div class="apart"><details>
@@ -317,7 +333,7 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         </div>
 
         <div class="example-box">
-          <h3>Problema 3 · Errores en dos servidores</h3>
+          <h3>Problema 3 · Errores en dos servidores <span class="nivel n3">Nivel 3 ●●●</span></h3>
           <p>Los errores de una web vienen de dos servidores independientes: el A da de media $1{,}8$ errores al día y el B, $1{,}2$, según distribuciones de Poisson.</p>
           <p>a) Halla la probabilidad de que en un día haya como mucho $2$ errores en total. b) Halla la probabilidad de que en una semana haya al menos $25$. c) Un día hubo $4$ errores en total: halla la probabilidad de que $3$ fueran del servidor A. d) En $50$ días el número total de errores diario tuvo media $3{,}1$ y varianza $3{,}0$. Comenta si el modelo de Poisson es adecuado.</p>
           <div class="apart"><details>
@@ -334,7 +350,7 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         </div>
 
         <div class="example-box">
-          <h3>Problema 4 · Paquetes de café</h3>
+          <h3>Problema 4 · Paquetes de café <span class="nivel n3">Nivel 3 ●●●</span></h3>
           <p>El café de un paquete pesa $C\sim N(250,\ 4^2)$ g y el envase, $E\sim N(20;\ 1{,}5^2)$ g, independientes.</p>
           <p>a) Halla la probabilidad de que un paquete pese en total más de $275$ g. b) Se meten $12$ paquetes en una caja que pesa $K\sim N(150,\ 10^2)$ g. Halla la probabilidad de que la caja llena pese más de $3420$ g. c) Se eligen dos paquetes al azar. Halla la probabilidad de que la cantidad de café de uno y otro difiera en más de $5$ g.</p>
           <div class="apart"><details>
@@ -351,7 +367,7 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         </div>
 
         <div class="example-box">
-          <h3>Problema 5 · Tiempos de atención</h3>
+          <h3>Problema 5 · Tiempos de atención <span class="nivel n3">Nivel 3 ●●●</span></h3>
           <p>En una oficina se anota el tiempo de atención, en minutos, de $50$ clientes: $\sum x=210$ y $\sum x^2=1150$. La distribución de los tiempos es muy asimétrica.</p>
           <p>a) Halla estimaciones insesgadas de la media y de la varianza. b) Usándolas, halla la probabilidad de que el tiempo medio de los próximos $40$ clientes supere los $4{,}5$ minutos. c) Halla la probabilidad de que atender a esos $40$ clientes lleve menos de $3$ horas. d) Explica por qué puedes usar la normal aunque los tiempos no lo sean.</p>
           <div class="apart"><details>

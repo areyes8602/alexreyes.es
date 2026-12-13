@@ -59,10 +59,26 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
 .ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
 .ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
 .ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
+/* Problemes d'examen: plegats com a targetes */
+.prob-card { border: 1px solid var(--border-strong); border-left: 4px solid #d97706; border-radius: 8px; margin: 0.8rem 0; background: var(--bg); }
+.prob-card > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.85rem 1rem; }
+.prob-card > summary::-webkit-details-marker { display: none; }
+.prob-card > summary::after { content: "▸"; grid-column: 2; grid-row: 1; color: var(--text-faint); transition: transform 0.15s; }
+.prob-card[open] > summary::after { transform: rotate(90deg); }
+.prob-card > summary:hover { background: var(--bg-hover); }
+.prob-card .pc-t { font-weight: 600; }
+.prob-card .pc-d { grid-column: 1; font-size: 0.88rem; color: var(--text-soft); }
+.prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
+.prob-card[open] > summary { border-bottom: 1px solid var(--border); }
+.prob-card > .statement { padding: 0.4rem 1rem 1rem; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
+p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
-.apunt-section { scroll-margin-top: 4.5rem; }
 /* Per ampliar: llista d'enllaços amb el canal i la durada en gris. */
 .recursos { margin: 1.2rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
 .recursos h3 { font-size: 0.82rem; font-weight: 600; color: var(--text-soft); margin: 0 0 0.3rem; }
@@ -196,22 +212,22 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         <p class="note">Un exemple de cada part de la unitat. Intenta resoldre'l abans d'obrir la resolució. Els problemes d'examen i els de classe són al <a href="/ca/docencia/ib-ai/#u13-variables-aleatorias">material de la unitat</a>.</p>
 
         <div class="example-box">
-          <h3>Exemple 1 · Una distribució discreta</h3>
-          <p>Una variable $X$ pren els valors $1$, $2$, $3$ i $4$ amb $P(X=x)=k\,x$. a) Troba $k$. b) Calcula $P(X\ge3)$, $E(X)$ i $\operatorname{Var}(X)$. c) Troba la mitjana i la desviació típica de $Y=5X-2$.</p>
+          <h3>Exemple 1 · Paperetes d'una tómbola <span class="nivel n1">Nivell 1 ●○○</span></h3>
+          <p>A la tómbola de la festa major, el nombre de paperetes $X$ que compra una persona pren els valors $1$, $2$, $3$ i $4$ amb $P(X=x)=k\,x$. a) Troba $k$. b) Troba la probabilitat que algú en compri almenys $3$, i la mitjana i la variància de $X$. c) Cada papereta costa $5$ € i a cada comprador se li descompten $2$ €. Troba la mitjana i la desviació típica del que paga una persona.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
             <div class="apart-solution">
               <p><b>a)</b> $k(1+2+3+4)=1\Rightarrow k=0{,}1$.</p>
-              <p><b>b)</b> $P(X\ge3)=0{,}3+0{,}4=0{,}7$. $E(X)=3$, $E(X^2)=10$, $\operatorname{Var}(X)=10-3^2=1$.</p>
+              <p><b>b)</b> $P(X\ge3)=0{,}3+0{,}4=0{,}7$. Amb 1-VAR: $E(X)=3$ i $\operatorname{Var}(X)=\sigma_x^2=1$.</p>
               <p class="cg-l">CG50: List 1 = $1,2,3,4$; List 2 = $0{,}1;\,0{,}2;\,0{,}3;\,0{,}4$; 1-VAR amb Freq List2 → $\bar x=3$, $\sigma_x=1$.</p>
-              <p><b>c)</b> $E(Y)=5\cdot3-2=13$, $\operatorname{Var}(Y)=5^2\cdot1=25$.</p>
+              <p><b>c)</b> Paga $Y=5X-2$: $E(Y)=5\cdot3-2=13$ € i $\sigma_Y=5\cdot1=5$ €.</p>
               <div class="final">$k=0{,}1\quad E(X)=3\quad \operatorname{Var}(X)=1\quad E(Y)=13\quad \sigma_Y=5$</div>
             </div>
           </details></div>
         </div>
 
         <div class="example-box">
-          <h3>Exemple 2 · Binomial: llavors</h3>
+          <h3>Exemple 2 · Binomial: llavors <span class="nivel n3">Nivell 3 ●●●</span></h3>
           <p>El $85\,\%$ de les llavors d'una marca germinen, de manera independent. Un sobre en porta $12$. a) Probabilitat que en germinin exactament $10$? b) I almenys $10$? c) Es compren $5$ sobres: probabilitat que en almenys $4$ germinin almenys $10$ llavors?</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
@@ -226,7 +242,7 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         </div>
 
         <div class="example-box">
-          <h3>Exemple 3 · Poisson: trucades</h3>
+          <h3>Exemple 3 · Poisson: trucades <span class="nivel n2">Nivell 2 ●●○</span></h3>
           <p>A un telèfon d'atenció hi arriben de mitjana $3$ trucades cada $10$ minuts, a l'atzar i independents. a) Probabilitat d'exactament $2$ trucades en $10$ minuts? b) De més de $5$ en $20$ minuts? c) De passar $5$ minuts sense cap trucada?</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
@@ -240,7 +256,7 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         </div>
 
         <div class="example-box">
-          <h3>Exemple 4 · Normal: pomes</h3>
+          <h3>Exemple 4 · Normal: pomes <span class="nivel n2">Nivell 2 ●●○</span></h3>
           <p>El pes de les pomes d'un hort és $X\sim N(150,\ 12^2)$, en grams. a) Troba $P(140&lt;X&lt;165)$. b) El $10\,\%$ més pesant es ven com a «extra»: a partir de quin pes? c) Probabilitat que $4$ pomes a l'atzar pesin en total més de $620$ g?</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
@@ -254,7 +270,7 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         </div>
 
         <div class="example-box">
-          <h3>Exemple 5 · Combinació: la màquina de cafè</h3>
+          <h3>Exemple 5 · Combinació: la màquina de cafè <span class="nivel n3">Nivell 3 ●●●</span></h3>
           <p>Una màquina serveix $C\sim N(200,\ 6^2)$ ml de cafè en gots de capacitat $K\sim N(210,\ 4^2)$ ml, independents. a) Probabilitat que un got vessi? b) En una safata hi ha $4$ cafès: probabilitat que sumin més de $820$ ml?</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
@@ -267,7 +283,7 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         </div>
 
         <div class="example-box">
-          <h3>Exemple 6 · Mitjanes de mostres: el tren</h3>
+          <h3>Exemple 6 · Mitjanes de mostres: el tren <span class="nivel n2">Nivell 2 ●●○</span></h3>
           <p>El retard d'un tren té mitjana $4$ min i desviació típica $3$ min. a) Troba la probabilitat que la mitjana de $40$ dies superi els $4{,}5$ min i explica per què pots fer servir la normal. b) Una mostra de $8$ dies dona $3,\ 5,\ 2,\ 6,\ 4,\ 7,\ 3,\ 2$ minuts: troba estimacions no esbiaixades de la mitjana i la variància.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
@@ -282,7 +298,7 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         <p class="note">I cinc problemes llargs més, que barregen diverses parts de la unitat:</p>
 
         <div class="example-box">
-          <h3>Problema 1 · Bombetes</h3>
+          <h3>Problema 1 · Bombetes <span class="nivel n3">Nivell 3 ●●●</span></h3>
           <p>El $4\,\%$ de les bombetes d'una fàbrica surten defectuoses, de manera independent. S'empaqueten en caixes de $25$.</p>
           <p>a) Troba la probabilitat que una caixa tingui almenys $2$ bombetes defectuoses. b) Un lot té $60$ caixes: troba el nombre esperat de caixes amb almenys $2$ defectuoses. c) Troba el nombre mínim de bombetes que cal revisar perquè la probabilitat de trobar-ne almenys una de defectuosa sigui més gran que $0{,}9$. d) Indica una suposició del model i explica per què podria no complir-se.</p>
           <div class="apart"><details>
@@ -299,7 +315,7 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         </div>
 
         <div class="example-box">
-          <h3>Problema 2 · Una cursa: $\mu$ i $\sigma$ desconegudes</h3>
+          <h3>Problema 2 · Una cursa: $\mu$ i $\sigma$ desconegudes <span class="nivel n3">Nivell 3 ●●●</span></h3>
           <p>Els temps dels participants d'una cursa segueixen una normal. El $10\,\%$ triga menys de $42$ minuts i el $15\,\%$, més de $58$.</p>
           <p>a) Troba la mitjana i la desviació típica. b) Sabent que un corredor triga més de $50$ minuts, troba la probabilitat que trigui més de $55$. c) S'escullen $3$ participants a l'atzar: troba la probabilitat que exactament un trigui més de $58$ minuts.</p>
           <div class="apart"><details>
@@ -317,7 +333,7 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         </div>
 
         <div class="example-box">
-          <h3>Problema 3 · Errors en dos servidors</h3>
+          <h3>Problema 3 · Errors en dos servidors <span class="nivel n3">Nivell 3 ●●●</span></h3>
           <p>Els errors d'una web vénen de dos servidors independents: l'A dona de mitjana $1{,}8$ errors al dia i el B, $1{,}2$, segons distribucions de Poisson.</p>
           <p>a) Troba la probabilitat que en un dia hi hagi com a màxim $2$ errors en total. b) Troba la probabilitat que en una setmana n'hi hagi almenys $25$. c) Un dia hi va haver $4$ errors en total: troba la probabilitat que $3$ fossin del servidor A. d) En $50$ dies el nombre total d'errors diari va tenir mitjana $3{,}1$ i variància $3{,}0$. Comenta si el model de Poisson és adequat.</p>
           <div class="apart"><details>
@@ -334,7 +350,7 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         </div>
 
         <div class="example-box">
-          <h3>Problema 4 · Paquets de cafè</h3>
+          <h3>Problema 4 · Paquets de cafè <span class="nivel n3">Nivell 3 ●●●</span></h3>
           <p>El cafè d'un paquet pesa $C\sim N(250,\ 4^2)$ g i l'envàs, $E\sim N(20;\ 1{,}5^2)$ g, independents.</p>
           <p>a) Troba la probabilitat que un paquet pesi en total més de $275$ g. b) Es posen $12$ paquets en una caixa que pesa $K\sim N(150,\ 10^2)$ g. Troba la probabilitat que la caixa plena pesi més de $3420$ g. c) S'escullen dos paquets a l'atzar. Troba la probabilitat que la quantitat de cafè de l'un i l'altre difereixi en més de $5$ g.</p>
           <div class="apart"><details>
@@ -351,7 +367,7 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         </div>
 
         <div class="example-box">
-          <h3>Problema 5 · Temps d'atenció</h3>
+          <h3>Problema 5 · Temps d'atenció <span class="nivel n3">Nivell 3 ●●●</span></h3>
           <p>En una oficina s'anota el temps d'atenció, en minuts, de $50$ clients: $\sum x=210$ i $\sum x^2=1150$. La distribució dels temps és molt asimètrica.</p>
           <p>a) Troba estimacions no esbiaixades de la mitjana i de la variància. b) Fent-les servir, troba la probabilitat que el temps mitjà dels propers $40$ clients superi els $4{,}5$ minuts. c) Troba la probabilitat que atendre aquests $40$ clients porti menys de $3$ hores. d) Explica per què pots fer servir la normal encara que els temps no ho siguin.</p>
           <div class="apart"><details>

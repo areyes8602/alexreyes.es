@@ -59,10 +59,26 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
 .ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
 .ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
 .ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
+/* Problemes d'examen: plegats com a targetes */
+.prob-card { border: 1px solid var(--border-strong); border-left: 4px solid #d97706; border-radius: 8px; margin: 0.8rem 0; background: var(--bg); }
+.prob-card > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.85rem 1rem; }
+.prob-card > summary::-webkit-details-marker { display: none; }
+.prob-card > summary::after { content: "▸"; grid-column: 2; grid-row: 1; color: var(--text-faint); transition: transform 0.15s; }
+.prob-card[open] > summary::after { transform: rotate(90deg); }
+.prob-card > summary:hover { background: var(--bg-hover); }
+.prob-card .pc-t { font-weight: 600; }
+.prob-card .pc-d { grid-column: 1; font-size: 0.88rem; color: var(--text-soft); }
+.prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
+.prob-card[open] > summary { border-bottom: 1px solid var(--border); }
+.prob-card > .statement { padding: 0.4rem 1rem 1rem; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
+p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
-.apunt-section { scroll-margin-top: 4.5rem; }
 /* Per ampliar: llista d'enllaços amb el canal i la durada en gris. */
 .recursos { margin: 1.2rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
 .recursos h3 { font-size: 0.82rem; font-weight: 600; color: var(--text-soft); margin: 0 0 0.3rem; }
@@ -224,83 +240,89 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         <p>Enter your own table (leave the columns you don't use blank). The mini-app checks that it is a probability distribution, draws $P(X=x)$ and the staircase of $F(x)$, and works out the expectation and the variance.</p>
         <div class="mini-app" data-app="taula"></div>
 
-        <h3 class="caso">Case 1 · $E(X)$ and $\operatorname{Var}(X)$ from a table</h3>
-        <p class="caso-met">Multiply each value by its probability and add; for the variance, work out $E(X^2)$ first. On the CG50, use 1-VAR with the probabilities as frequencies.</p>
-
-        <div class="example-box">
-          <h3>Example 1 <span class="tipo">Direct</span></h3>
-          <p>$P(X=x)=0.1\,x$ for $x=1,2,3,4$ (example 3 in section 1). Find $E(X)$ and $\operatorname{Var}(X)$.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Show the solution</span></summary>
-            <div class="apart-solution">
-              <div class="math-block">$$E(X)=1\cdot0.1+2\cdot0.2+3\cdot0.3+4\cdot0.4=3$$</div>
-              <div class="math-block">$$E(X^2)=1\cdot0.1+4\cdot0.2+9\cdot0.3+16\cdot0.4=10\qquad \operatorname{Var}(X)=10-3^2=1$$</div>
-              <div class="final">$E(X)=3\qquad \operatorname{Var}(X)=1$</div>
-            </div>
-          </details></div>
+        <div class="tip-box invest">
+          <h3>Investigate with the mini-app</h3>
+          <p>With the table mini-app above, design your own fair game like the textbook CAS project.</p>
+          <ol>
+            <li>Enter the player's gain (prize minus what they pay) as the values, with their probabilities.</li>
+            <li>Change the price or a prize until $E(X)=0$: the game is fair.</li>
+            <li>Now make the organisers win $0.50$ € per game on average while keeping an attractive prize. What happens to the variance?</li>
+          </ol>
+          <p>Conclusion: $E(X)$ tells you what is won in the long run and the variance how much is at risk in each game.</p>
         </div>
 
+        <div class="tip-box">
+          <h3>Exam hints</h3>
+          <ul>
+            <li>$E(X)$ and $\sigma$ from a table come from 1-VAR on the CG50 (values in List 1 and probabilities in List 2): there is no need to work out $E(X^2)$ by hand.</li>
+            <li>In 1-VAR, check that $n=1$: otherwise the probabilities do not add up to $1$.</li>
+            <li>A game is fair if the player's expected gain is $0$. Remember to subtract the cost of playing.</li>
+            <li>$E(X)$ need not be a possible value of $X$: interpret it as the long-run average.</li>
+          </ul>
+        </div>
+
+        <p class="niveles">Each example shows its level, measured like IB questions: <b>level 1</b>, one step on the CG50 (1–2 marks); <b>level 2</b>, choosing the model, an inverse or a conditional probability (3–4 marks); <b>level 3</b>, chained models, an unknown parameter or a decision (5 marks or more, Paper 2 style).</p>
+
+        <h3 class="caso">Case 1 · Mean and standard deviation on the CG50</h3>
+        <p class="caso-met">Put the table into two lists and use 1-VAR. Interpret the mean in context.</p>
+
         <div class="example-box">
-          <h3>Example 2 · With negative values <span class="tipo">Direct</span></h3>
-          <div class="math-block">$$\begin{array}{c|cccc} x & -1 & 0 & 2 & 5 \\ \hline P(X=x) & 0.3 & 0.2 & 0.4 & 0.1 \end{array}$$</div>
-          <p>Find the mean, the variance and the standard deviation of $X$.</p>
+          <h3>Example 1 · Devices per student <span class="nivel n1" title="Level 1">Level 1 ●○○</span></h3>
+          <p>In a school, the number of screen devices carried by a randomly chosen student has this distribution: $0$ with probability $0.05$; $1$, $0.3$; $2$, $0.4$; $3$, $0.2$; $4$, $0.05$. Find the mean and standard deviation and interpret the mean for a school of $600$ students.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Show the solution</span></summary>
             <div class="apart-solution">
-              <div class="math-block">$$E(X)=-0.3+0+0.8+0.5=1$$</div>
-              <div class="math-block">$$E(X^2)=1\cdot0.3+0+4\cdot0.4+25\cdot0.1=4.4\qquad \operatorname{Var}(X)=4.4-1^2=3.4\qquad \sigma=\sqrt{3.4}=1.84$$</div>
-              <p class="cg-l">CG50: List 1 = $-1,0,2,5$; List 2 = $0.3,\,0.2,\,0.4,\,0.1$; 1-VAR with Freq List2 → $\bar x=1$, $\sigma_x=1.84$.</p>
-              <div class="final">$E(X)=1\qquad \operatorname{Var}(X)=3.4\qquad \sigma=1.84$</div>
+              <div class="math-block">$$E(X)=1.9\qquad \sigma=0.943$$</div>
+              <p>On average each student carries $1.9$ devices: there will be about $600\cdot1.9=1140$ devices in the school.</p>
+              <p class="cg-l">CG50: values in List 1, probabilities in List 2; 1-VAR with Freq List 2: $\bar x=1.9$ and $\sigma_x=0.943$.</p>
+              <div class="final">$E(X)=1.9\qquad \sigma=0.943$</div>
             </div>
           </details></div>
         </div>
 
         <h3 class="caso">Case 2 · Two unknowns: the sum and the expectation</h3>
-        <p class="caso-met">Set up a system with $\sum P=1$ and the value of $E(X)$ given in the question.</p>
+        <p class="caso-met">The probabilities add up to $1$ and $\sum xP(X=x)$ is the mean you are given: two equations for two unknowns.</p>
 
         <div class="example-box">
-          <h3>Example 3 <span class="tipo">Direct</span></h3>
-          <div class="math-block">$$\begin{array}{c|cccc} x & 0 & 1 & 2 & 3 \\ \hline P(X=x) & 0.1 & a & b & 0.2 \end{array}\qquad E(X)=1.6$$</div>
-          <p>Find $a$, $b$ and $\operatorname{Var}(X)$.</p>
+          <h3>Example 2 · Bike hire <span class="nivel n2" title="Level 2">Level 2 ●●○</span></h3>
+          <p>A shop hires out bikes by the hour. The number of hours $H$ of a hire takes the values $1$, $2$, $3$ and $4$ with probabilities $0.35$, $a$, $b$ and $0.1$. The mean is known to be $2.2$ hours. a) Find $a$ and $b$. b) Find the standard deviation of $H$.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Show the solution</span></summary>
             <div class="apart-solution">
-              <div class="math-block">$$0.1+a+b+0.2=1\ \Rightarrow\ a+b=0.7\qquad a+2b+0.6=1.6\ \Rightarrow\ a+2b=1$$</div>
-              <p>Subtracting gives $b=0.3$ and $a=0.4$. Then:</p>
-              <div class="math-block">$$E(X^2)=0.4+4\cdot0.3+9\cdot0.2=3.4\qquad \operatorname{Var}(X)=3.4-1.6^2=0.84$$</div>
-              <div class="final">$a=0.4\qquad b=0.3\qquad \operatorname{Var}(X)=0.84$</div>
+              <div class="math-block">$$\begin{cases}0.35+a+b+0.1=1\\ 0.35+2a+3b+0.4=2.2\end{cases}\ \Rightarrow\ a=0.2,\ b=0.35$$</div>
+              <div class="math-block">$$\sigma=1.03\ \text{h}$$</div>
+              <p class="cg-l">CG50: the system with <span class="cg">MENU</span> → <b>Equation</b> → SIMUL with $2$ unknowns; the standard deviation with 1-VAR.</p>
+              <div class="final">$a=0.2\qquad b=0.35\qquad \sigma=1.03$</div>
             </div>
           </details></div>
         </div>
 
-        <h3 class="caso">Case 3 · Games, gains and fair games</h3>
-        <p class="caso-met">Let $G$ be the <strong>net</strong> gain (what you receive minus what you pay), make its table and work out $E(G)$. If $E(G)=0$ the game is fair; the fair price is the one that makes $E(G)=0$.</p>
+        <h3 class="caso">Case 3 · Fair games and decisions</h3>
+        <p class="caso-met">Define the gain of the player (or the company), work out its expectation and decide with it: if it is $0$, fair; if it is negative for the player, the organisers win in the long run.</p>
 
         <div class="example-box">
-          <h3>Example 4 · A dice game <span class="tipo">In context</span></h3>
-          <p>It costs $2$ € to play. A die is rolled: a six pays $9$ €; a $4$ or a $5$ pays $2$ €; anything else pays nothing. a) Is the game fair? b) How much should it cost to play for the game to be fair?</p>
+          <h3>Example 3 · Roulette at the school fair <span class="nivel n3" title="Level 3">Level 3 ●●●</span></h3>
+          <p>For an end-of-year trip, a group sets up a wheel with $10$ equal sectors: $1$ pays $20$ €, $2$ pay $5$ €, $3$ pay $1$ € and $4$ pay nothing. a) Find the mean prize. b) What price would make the game fair? c) They decide to charge $4$ €. How much do they expect to make in $300$ games? d) Give a reason not to raise the price further.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Show the solution</span></summary>
             <div class="apart-solution">
-              <p><b>a)</b> Net gain $G$: with a six, $9-2=7$; with a $4$ or a $5$, $0$; otherwise $-2$.</p>
-              <div class="math-block">$$\begin{array}{c|ccc} g & -2 & 0 & 7 \\ \hline P(G=g) & \tfrac36 & \tfrac26 & \tfrac16 \end{array}\qquad E(G)=-\tfrac66+0+\tfrac76=\tfrac16=0.167\text{ €}$$</div>
-              <p>It is not fair: in the long run the player wins about $17$ cents per game.</p>
-              <p><b>b)</b> The average amount received is $9\cdot\tfrac16+2\cdot\tfrac26=\tfrac{13}{6}=2.17$ €. That is the fair price.</p>
-              <div class="final">$E(G)=0.167\text{ €}\qquad 2.17\text{ €}$</div>
+              <div class="math-block">$$\text{a)}\ E(P)=20\cdot0.1+5\cdot0.2+1\cdot0.3+0\cdot0.4=3.30\ \text{€}$$</div>
+              <p><b>b)</b> $3.30$ €: the player's expected gain would be $0$. <b>c)</b> The group makes $4-3.30=0.70$ € per game on average: $300\cdot0.70=210$ €.</p>
+              <p><b>d)</b> If the game is expensive, fewer people play and the total may be lower; besides, it is a school fair.</p>
+              <div class="final">$3.30\ \text{€}\qquad 210\ \text{€}$</div>
             </div>
           </details></div>
         </div>
 
         <div class="example-box">
-          <h3>Example 5 · An insurance company <span class="tipo">In context</span></h3>
-          <p>Phone insurance costs $150$ € a year. Each year, with probability $0.05$ the company pays for a $600$ € repair and with probability $0.02$ it pays for a new $1200$ € phone (never both). a) Find the expected profit per customer. b) What price would give an expected profit of zero?</p>
+          <h3>Example 4 · The price of an insurance policy <span class="nivel n3" title="Level 3">Level 3 ●●●</span></h3>
+          <p>A scooter insurer pays $600$ € if the scooter is stolen (probability $0.02$ per year) and $150$ € for a covered breakdown (probability $0.05$); otherwise it pays nothing. a) Find its expected payout per policy. b) Its fixed costs are $8$ € per policy and it wants to make $5$ € on average. What annual price should it charge? c) Why might it lose money in a given year even with the right price?</p>
           <div class="apart"><details>
             <summary><span class="stmt">Show the solution</span></summary>
             <div class="apart-solution">
-              <p><b>a)</b> The profit $B$ is $150$, $150-600=-450$ or $150-1200=-1050$:</p>
-              <div class="math-block">$$E(B)=150\cdot0.93-450\cdot0.05-1050\cdot0.02=96\text{ €}$$</div>
-              <p><b>b)</b> The company pays out $600\cdot0.05+1200\cdot0.02=54$ € on average: at a price of $54$ €, $E(B)=0$.</p>
-              <div class="final">$E(B)=96\text{ €}\qquad 54\text{ €}$</div>
+              <div class="math-block">$$\text{a)}\ E(P)=600\cdot0.02+150\cdot0.05=19.50\ \text{€}\qquad \text{b)}\ 19.50+8+5=32.50\ \text{€}$$</div>
+              <p><b>c)</b> $E$ is the long-run mean: in a year with more thefts than usual (or few policies) the total paid out can exceed what was collected.</p>
+              <div class="final">$19.50\ \text{€}\qquad 32.50\ \text{€}$</div>
             </div>
           </details></div>
         </div>

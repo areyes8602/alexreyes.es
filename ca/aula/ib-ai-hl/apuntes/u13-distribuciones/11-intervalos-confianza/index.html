@@ -59,10 +59,26 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
 .ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
 .ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
 .ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
+/* Problemes d'examen: plegats com a targetes */
+.prob-card { border: 1px solid var(--border-strong); border-left: 4px solid #d97706; border-radius: 8px; margin: 0.8rem 0; background: var(--bg); }
+.prob-card > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.85rem 1rem; }
+.prob-card > summary::-webkit-details-marker { display: none; }
+.prob-card > summary::after { content: "▸"; grid-column: 2; grid-row: 1; color: var(--text-faint); transition: transform 0.15s; }
+.prob-card[open] > summary::after { transform: rotate(90deg); }
+.prob-card > summary:hover { background: var(--bg-hover); }
+.prob-card .pc-t { font-weight: 600; }
+.prob-card .pc-d { grid-column: 1; font-size: 0.88rem; color: var(--text-soft); }
+.prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
+.prob-card[open] > summary { border-bottom: 1px solid var(--border); }
+.prob-card > .statement { padding: 0.4rem 1rem 1rem; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
+p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
-.apunt-section { scroll-margin-top: 4.5rem; }
 /* Per ampliar: llista d'enllaços amb el canal i la durada en gris. */
 .recursos { margin: 1.2rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
 .recursos h3 { font-size: 0.82rem; font-weight: 600; color: var(--text-soft); margin: 0 0 0.3rem; }
@@ -231,82 +247,89 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
 
         <div class="mini-app" data-app="intervals"></div>
 
+        <div class="tip-box invest">
+          <h3>Investiga amb la mini-app</h3>
+          <p>Amb la mini-app de dalt, cada línia és l'interval d'una mostra diferent de la mateixa població.</p>
+          <ol>
+            <li>Amb el $95\,\%$, demana mostres noves diverses vegades i compta les vermelles. Quantes de cada $20$, més o menys?</li>
+            <li>Passa al $99\,\%$ i al $90\,\%$. Què els passa a l'amplada i al nombre de vermelles?</li>
+            <li>Multiplica $n$ per $4$. Quant s'estrenyen els intervals?</li>
+          </ol>
+          <p>Conclusió: el nivell de confiança és la proporció d'intervals que, a la llarga, contenen $\mu$; més confiança o menys dades donen intervals més amples.</p>
+        </div>
+
+        <div class="tip-box">
+          <h3>Consells d'examen</h3>
+          <ul>
+            <li>Els intervals es calculen amb la CG50 (ZInterval o TInterval): escriu quin interval fas servir i les dades que hi entres.</li>
+            <li>$z$ si et donen la $\sigma$ de la població; $t$ si només tens la mostra.</li>
+            <li>Interpreta sempre en el context: «amb un $95\,\%$ de confiança, el temps mitjà és entre…». No diguis que $\mu$ té probabilitat $0{,}95$ de ser-hi dins.</li>
+            <li>Per decidir sobre un valor que algú afirma (una etiqueta, un anunci), mira si és dins de l'interval.</li>
+          </ul>
+        </div>
+
+        <p class="niveles">Cada exemple porta el seu nivell, mesurat com les preguntes de l'IB: <b>nivell 1</b>, un pas amb la CG50 (1–2 punts); <b>nivell 2</b>, triar el model, una inversa o una condicionada (3–4 punts); <b>nivell 3</b>, models encadenats, un paràmetre desconegut o una decisió (5 punts o més, tipus Prova 2).</p>
+
         <h3 class="caso">Cas 1 · Amb $\sigma$ coneguda</h3>
-        <p class="caso-met">Fes servir la $z$ del nivell demanat i $\sigma/\sqrt n$. Dona l'interval amb els dos extrems.</p>
+        <p class="caso-met">ZInterval amb C-Level, $\sigma$, $\bar x$ i $n$.</p>
 
         <div class="example-box">
-          <h3>Exemple 1 <span class="tipo">Directe</span></h3>
-          <p>Una població normal té $\sigma=5$. Una mostra de $25$ valors dona $\bar x=48{,}3$. Troba l'interval de confiança del $95\,\%$ per a $\mu$.</p>
+          <h3>Exemple 1 · Sacs de pinso <span class="nivel n1" title="Nivell 1">Nivell 1 ●○○</span></h3>
+          <p>Una màquina omple sacs de pinso amb una desviació típica coneguda de $0{,}4$ kg. Una mostra de $25$ sacs dona una mitjana de $7{,}85$ kg. Troba un interval de confiança del $95\,\%$ per a la mitjana de la màquina i interpreta'l.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
             <div class="apart-solution">
-              <div class="math-block">$$48{,}3\pm1{,}96\cdot\frac{5}{\sqrt{25}}=48{,}3\pm1{,}96\qquad [46{,}34;\ 50{,}26]$$</div>
-              <p class="cg-l">CG50: INTR → Z → 1-Sample, C-Level $0{,}95$, $\sigma=5$, $\bar x=48{,}3$, $n=25$.</p>
-              <div class="final">$[46{,}34;\ 50{,}26]$</div>
+              <div class="math-block">$$7{,}69\ \text{kg}&lt;\mu&lt;8{,}01\ \text{kg}$$</div>
+              <p>Amb un $95\,\%$ de confiança, la màquina omple de mitjana entre $7{,}69$ i $8{,}01$ kg.</p>
+              <p class="cg-l">CG50: INTR → Z → 1-Sample, C-Level $0{,}95$, $\sigma=0{,}4$, $\bar x=7{,}85$, $n=25$.</p>
+              <div class="final">$(7{,}69;\ 8{,}01)$</div>
             </div>
           </details></div>
         </div>
 
         <h3 class="caso">Cas 2 · Amb $\sigma$ desconeguda</h3>
-        <p class="caso-met">Si només tens la desviació de la mostra, és un interval $t$ amb $n-1$ graus de llibertat. Comprova que $s$ sigui la $s_{n-1}$; si et donen $s_n$, converteix-la.</p>
+        <p class="caso-met">TInterval amb les dades en una llista, o amb $\bar x$, $s_x$ i $n$. La població ha de ser normal (o la mostra gran).</p>
 
         <div class="example-box">
-          <h3>Exemple 2 · Temps d'estudi <span class="tipo">En context</span></h3>
-          <p>Es pregunta a $10$ alumnes quantes hores estudien a la setmana: $\bar x=12{,}4$ i $s_{n-1}=2{,}1$. Suposant que el temps és normal, troba els intervals de confiança del $95\,\%$ i del $99\,\%$ per a la mitjana, i compara'ls.</p>
+          <h3>Exemple 2 · Temps d'estudi <span class="nivel n2" title="Nivell 2">Nivell 2 ●●○</span></h3>
+          <p>Dotze alumnes d'IB anoten els minuts que estudien matemàtiques un dia: $42$, $55$, $38$, $61$, $47$, $50$, $44$, $58$, $36$, $49$, $53$, $45$. Suposant que el temps és normal, troba un interval de confiança del $95\,\%$ per al temps mitjà i interpreta'l. Per què es fa servir la $t$?</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
             <div class="apart-solution">
-              <p>Amb $9$ graus de llibertat, $t=2{,}262$ al $95\,\%$ i $t=3{,}250$ al $99\,\%$; $\dfrac{2{,}1}{\sqrt{10}}=0{,}664$.</p>
-              <div class="math-block">$$95\,\%:\ 12{,}4\pm1{,}50=[10{,}9;\ 13{,}9]\qquad 99\,\%:\ 12{,}4\pm2{,}16=[10{,}2;\ 14{,}6]$$</div>
-              <p>El del $99\,\%$ és més ample: per estar-ne més segurs cal abastar més.</p>
-              <p class="cg-l">CG50: INTR → t → 1-Sample, Data: Variable, C-Level $0{,}95$, $\bar x=12{,}4$, $s_x=2{,}1$, $n=10$.</p>
-              <div class="final">$[10{,}9;\ 13{,}9]\qquad [10{,}2;\ 14{,}6]$</div>
+              <div class="math-block">$$\bar x=48{,}2\qquad s_x=7{,}71\qquad 43{,}3&lt;\mu&lt;53{,}1\ \text{min}$$</div>
+              <p>Amb un $95\,\%$ de confiança, aquests alumnes estudien de mitjana entre $43$ i $53$ minuts. Es fa servir la $t$ perquè la $\sigma$ de la població no es coneix i s'estima amb la mostra.</p>
+              <p class="cg-l">CG50: dades a List 1; INTR → t → 1-Sample, Data: List, C-Level $0{,}95$.</p>
+              <div class="final">$(43{,}3;\ 53{,}1)\ \text{min}$</div>
             </div>
           </details></div>
         </div>
 
         <div class="example-box">
-          <h3>Exemple 3 · Menteix l'etiqueta? <span class="tipo">En context</span></h3>
-          <p>Una marca de beguda diu que cada llauna porta $32$ mg de cafeïna. S'analitzen $8$ llaunes:</p>
-          <div class="math-block">$$31{,}2\quad 29{,}8\quad 30{,}5\quad 32{,}1\quad 30{,}9\quad 29{,}4\quad 31{,}7\quad 30{,}3$$</div>
-          <p>Suposant normalitat, troba l'interval de confiança del $90\,\%$ per a la mitjana i digues si dona suport al que diu la marca.</p>
+          <h3>Exemple 3 · Compleix l'etiqueta? <span class="nivel n3" title="Nivell 3">Nivell 3 ●●●</span></h3>
+          <p>Unes bosses de fruita seca diuen «$250$ g». Una associació de consumidors pesa $15$ bosses: mitjana $247{,}1$ g i $s_{n-1}=4{,}2$ g. a) Troba un interval de confiança del $95\,\%$ per al pes mitjà. b) Hi ha motius per reclamar? c) Quina suposició cal?</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
             <div class="apart-solution">
-              <p>Amb les dades a List 1: $\bar x=30{,}74$ i $s_{n-1}=0{,}921$. Sense $\sigma$, interval $t$ amb $7$ graus de llibertat ($t=1{,}895$):</p>
-              <div class="math-block">$$30{,}74\pm1{,}895\cdot\frac{0{,}921}{\sqrt8}=30{,}74\pm0{,}62\qquad [30{,}12;\ 31{,}35]$$</div>
-              <p>$32$ mg queda fora de l'interval, per sobre: amb un $90\,\%$ de confiança, la mitjana real és més petita que la de l'etiqueta.</p>
-              <p class="cg-l">CG50: INTR → t → 1-Sample, Data: List, List1, C-Level $0{,}9$.</p>
-              <div class="final">$[30{,}12;\ 31{,}35]$</div>
+              <div class="math-block">$$\text{a)}\ 244{,}8\ \text{g}&lt;\mu&lt;249{,}4\ \text{g}$$</div>
+              <p><b>b)</b> Sí: $250$ queda fora de l'interval, per sobre. Amb un $95\,\%$ de confiança les bosses pesen de mitjana menys del que diuen. <b>c)</b> Que el pes de les bosses és normal, perquè la mostra és petita.</p>
+              <div class="final">$(244{,}8;\ 249{,}4)\ \text{g}$</div>
             </div>
           </details></div>
         </div>
 
-        <h3 class="caso">Cas 3 · Llegir un interval i triar $n$</h3>
-        <p class="caso-met">El centre de l'interval és $\bar x$ i la meitat de l'amplada és el marge. Perquè el marge no passi d'$E$, aïlla $n$ de $z\,\sigma/\sqrt n\le E$ i arrodoneix cap amunt.</p>
+        <h3 class="caso">Cas 3 · Planificar la mida de la mostra</h3>
+        <p class="caso-met">El marge amb $\sigma$ coneguda és $z\,\sigma/\sqrt n$: perquè no passi d'$E$, aïlla $n$ (la $z$ surt d'InvN Central) i arrodoneix cap amunt.</p>
 
         <div class="example-box">
-          <h3>Exemple 4 <span class="tipo">Directe</span></h3>
-          <p>Un interval de confiança per a $\mu$ és $[21{,}4;\ 24{,}6]$. Troba $\bar x$ i el marge d'error. Com seria el marge amb una mostra quatre vegades més gran?</p>
+          <h3>Exemple 4 · Una enquesta de despesa <span class="nivel n2" title="Nivell 2">Nivell 2 ●●○</span></h3>
+          <p>Un ajuntament vol estimar la despesa mitjana mensual dels joves en oci amb un marge d'error de com a màxim $2$ €. Per estudis anteriors, $\sigma=9$ €. A quants joves cal preguntar amb un $95\,\%$ de confiança? I amb un $99\,\%$? Comenta el resultat.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
             <div class="apart-solution">
-              <div class="math-block">$$\bar x=\frac{21{,}4+24{,}6}{2}=23\qquad \text{marge}=\frac{24{,}6-21{,}4}{2}=1{,}6$$</div>
-              <p>Amb $4n$, $\sqrt{4n}=2\sqrt n$: el marge es divideix entre $2$ i queda $0{,}8$ (si $s$ es manté semblant).</p>
-              <div class="final">$\bar x=23\qquad 1{,}6\qquad 0{,}8$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <div class="example-box">
-          <h3>Exemple 5 · Planificar una enquesta <span class="tipo">En context</span></h3>
-          <p>Es vol estimar la despesa mitjana setmanal dels alumnes en transport amb un error de com a màxim $3$ €. Per estudis anteriors, $\sigma=12$ €. Quants alumnes cal preguntar amb un $95\,\%$ de confiança? I amb un $99\,\%$?</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Mostra la resolució</span></summary>
-            <div class="apart-solution">
-              <div class="math-block">$$1{,}96\cdot\frac{12}{\sqrt n}\le3\ \Rightarrow\ n\ge(1{,}96\cdot4)^2=61{,}5\ \Rightarrow\ n=62$$</div>
-              <div class="math-block">$$2{,}576\cdot\frac{12}{\sqrt n}\le3\ \Rightarrow\ n\ge(2{,}576\cdot4)^2=106{,}2\ \Rightarrow\ n=107$$</div>
-              <div class="final">$n=62\qquad n=107$</div>
+              <div class="math-block">$$1{,}960\cdot\frac{9}{\sqrt n}\le2\ \Rightarrow\ n\ge77{,}8\ \Rightarrow\ n=78\qquad 2{,}576\cdot\frac{9}{\sqrt n}\le2\ \Rightarrow\ n\ge134{,}4\ \Rightarrow\ n=135$$</div>
+              <p>Passar del $95$ al $99\,\%$ gairebé duplica l'enquesta: més confiança amb el mateix marge costa moltes més dades.</p>
+              <p class="cg-l">CG50: la $z$ amb InvN, Tail Central, Area $0{,}95$, $\sigma=1$, $\mu=0$.</p>
+              <div class="final">$n=78\qquad n=135$</div>
             </div>
           </details></div>
         </div>

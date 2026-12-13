@@ -59,10 +59,26 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
 .ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
 .ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
 .ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
+/* Problemes d'examen: plegats com a targetes */
+.prob-card { border: 1px solid var(--border-strong); border-left: 4px solid #d97706; border-radius: 8px; margin: 0.8rem 0; background: var(--bg); }
+.prob-card > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.85rem 1rem; }
+.prob-card > summary::-webkit-details-marker { display: none; }
+.prob-card > summary::after { content: "▸"; grid-column: 2; grid-row: 1; color: var(--text-faint); transition: transform 0.15s; }
+.prob-card[open] > summary::after { transform: rotate(90deg); }
+.prob-card > summary:hover { background: var(--bg-hover); }
+.prob-card .pc-t { font-weight: 600; }
+.prob-card .pc-d { grid-column: 1; font-size: 0.88rem; color: var(--text-soft); }
+.prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
+.prob-card[open] > summary { border-bottom: 1px solid var(--border); }
+.prob-card > .statement { padding: 0.4rem 1rem 1rem; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
+p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
-.apunt-section { scroll-margin-top: 4.5rem; }
 /* Per ampliar: llista d'enllaços amb el canal i la durada en gris. */
 .recursos { margin: 1.2rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
 .recursos h3 { font-size: 0.82rem; font-weight: 600; color: var(--text-soft); margin: 0 0 0.3rem; }
@@ -228,91 +244,86 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         <p>Simulamos $4000$ veces $kX$ (gris) y $X_1+\dots+X_k$ (color), con $X\sim N(10,\ 2^2)$. Las dos están centradas en el mismo sitio, pero mira el ancho.</p>
         <div class="mini-app" data-app="suma"></div>
 
-        <h3 class="caso">Caso 1 · Sumas y restas de dos normales</h3>
-        <p class="caso-met">Calcula la media y la varianza de la combinación y escribe su normal. Para comparar dos variables, $P(X&gt;Y)=P(X-Y&gt;0)$.</p>
+        <div class="tip-box invest">
+          <h3>Investiga con la mini-app</h3>
+          <p>Con la mini-app de arriba, compara $kX$ con la suma de $k$ copias independientes de $X$:</p>
+          <ol>
+            <li>Con $k=2$ y luego $k=4$, ¿cuál de las dos es más ancha? ¿Tienen la misma media?</li>
+            <li>Calcula $\sqrt{k^2\cdot4}$ y $\sqrt{k\cdot4}$ y compáralos con lo que ves.</li>
+          </ol>
+          <p>Conclusión: sumar individuos distintos compensa unas desviaciones con otras; multiplicar uno solo no.</p>
+        </div>
+
+        <div class="tip-box">
+          <h3>Consejos de examen</h3>
+          <ul>
+            <li>Si el problema compara dos cantidades ($A&lt;B+3C$), pásalo todo a un lado y trabaja con una sola variable, $A-B-3C&lt;0$.</li>
+            <li>Las varianzas se suman también al restar, y se suman varianzas, nunca desviaciones típicas.</li>
+            <li>Varias personas u objetos son variables distintas: $M_1+M_2+M_3$, no $3M$. Escribe la suma término a término.</li>
+            <li>Si te piden una suposición, casi siempre es la independencia de las variables, dicha en el contexto.</li>
+          </ul>
+        </div>
+
+        <p class="niveles">Cada ejemplo lleva su nivel, medido como las preguntas del IB: <b>nivel 1</b>, un paso con la CG50 (1–2 puntos); <b>nivel 2</b>, elegir el modelo, una inversa o una condicionada (3–4 puntos); <b>nivel 3</b>, modelos encadenados, un parámetro desconocido o una decisión (5 puntos o más, tipo Prueba 2).</p>
+
+        <h3 class="caso">Caso 1 · Sumar varios individuos</h3>
+        <p class="caso-met">La suma de $n$ normales independientes es normal: suma las medias y las varianzas.</p>
 
         <div class="example-box">
-          <h3>Ejemplo 1 <span class="tipo">Directo</span></h3>
-          <p>$X\sim N(20,\ 3^2)$ e $Y\sim N(15,\ 4^2)$ son independientes. Halla la distribución de $X+Y$, $X-Y$ y $2X-3Y$, y $P(X&gt;Y)$.</p>
+          <h3>Ejemplo 1 · Una furgoneta de reparto <span class="nivel n2" title="Nivel 2">Nivel 2 ●●○</span></h3>
+          <p>Una furgoneta puede llevar como máximo $480$ kg de carga. Lleva $20$ cajas cuyo peso sigue una $N(23,\ 3^2)$ kg, de forma independiente. a) Halla la probabilidad de que la carga supere el máximo. b) Explica por qué no es lo mismo que calcular $20C$ con una sola caja.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Ver la resolución</span></summary>
             <div class="apart-solution">
-              <div class="math-block">$$X+Y\sim N(35,\ 9+16)=N(35,\ 5^2)\qquad X-Y\sim N(5,\ 5^2)$$</div>
-              <div class="math-block">$$2X-3Y\sim N(40-45,\ 4\cdot9+9\cdot16)=N(-5,\ 180)$$</div>
-              <div class="math-block">$$P(X&gt;Y)=P(X-Y&gt;0)=0{,}841$$</div>
-              <div class="final">$N(35,5^2)\quad N(5,5^2)\quad N(-5,180)\quad 0{,}841$</div>
+              <div class="math-block">$$T=C_1+\dots+C_{20}\qquad E(T)=460\qquad \operatorname{Var}(T)=20\cdot3^2=180\qquad T\sim N(460,\ 13{,}42^2)$$</div>
+              <div class="math-block">$$P(T&gt;480)=0{,}0680$$</div>
+              <p><b>b)</b> $20C$ supone que todas las cajas pesan lo mismo que una: tendría varianza $400\cdot9=3600$, mucho mayor. Con cajas distintas, las más pesadas se compensan con las ligeras.</p>
+              <div class="final">$0{,}0680$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Caso 2 · Comparar dos variables</h3>
+        <p class="caso-met">«$A$ es mayor que $B$» es $A-B&gt;0$: halla la media y la varianza de la diferencia y usa Ncd.</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 2 · Relevos <span class="nivel n3" title="Nivel 3">Nivel 3 ●●●</span></h3>
+          <p>En un relevo de natación, Bea nada su posta en un tiempo $N(12{,}4;\ 0{,}6^2)$ s y Carla en $N(12{,}9;\ 0{,}8^2)$ s, de forma independiente. a) Halla la probabilidad de que Carla sea más rápida que Bea. b) El entrenador pone primero a la más rápida de las dos en la última prueba. Comenta si esta información basta para elegir.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <div class="math-block">$$D=C-B\qquad E(D)=0{,}5\qquad \operatorname{Var}(D)=0{,}6^2+0{,}8^2=1\qquad P(D&lt;0)=0{,}309$$</div>
+              <p><b>b)</b> No: aunque Bea es mejor de media, Carla gana casi una de cada tres veces. Una sola carrera puede elegir a la peor.</p>
+              <div class="final">$0{,}309$</div>
             </div>
           </details></div>
         </div>
 
         <div class="example-box">
-          <h3>Ejemplo 2 · Dos corredores <span class="tipo">En contexto</span></h3>
-          <p>Los tiempos (en s) de dos corredores independientes son $X\sim N(15{,}3;\ 2{,}2^2)$ e $Y\sim N(14{,}6;\ 1{,}7^2)$. Halla la probabilidad de que gane el segundo.</p>
+          <h3>Ejemplo 3 · ¿Una grande o dos medianas? <span class="nivel n3" title="Nivel 3">Nivel 3 ●●●</span></h3>
+          <p>En una pizzería, una pizza grande pesa $L\sim N(620,\ 30^2)$ g y una mediana $M\sim N(330,\ 25^2)$ g. a) Halla la probabilidad de que dos medianas pesen más que una grande. b) Un alumno lo calcula como $2M-L$. Explica el error y si cambia mucho el resultado.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Ver la resolución</span></summary>
             <div class="apart-solution">
-              <p>Gana el segundo si tarda menos: $P(Y&lt;X)=P(X-Y&gt;0)$.</p>
-              <div class="math-block">$$D=X-Y\sim N(0{,}7;\ 2{,}2^2+1{,}7^2)=N(0{,}7;\ 2{,}78^2)\qquad P(D&gt;0)=0{,}599$$</div>
-              <div class="final">$0{,}599$</div>
+              <div class="math-block">$$D=M_1+M_2-L\qquad E(D)=40\qquad \operatorname{Var}(D)=25^2+25^2+30^2=2150\qquad P(D&gt;0)=0{,}806$$</div>
+              <p><b>b)</b> $2M$ sería una pizza mediana pesada dos veces: $\operatorname{Var}=4\cdot25^2+30^2=3400$ y $P=0{,}754$. Da menos porque exagera la dispersión.</p>
+              <div class="final">$0{,}806$</div>
             </div>
           </details></div>
         </div>
 
-        <h3 class="caso">Caso 2 · Sumar varios individuos</h3>
-        <p class="caso-met">Escribe la suma término a término, un término por individuo. $n$ individuos son $X_1+\dots+X_n$, con varianza $n\operatorname{Var}(X)$, no $nX$, que tendría $n^2\operatorname{Var}(X)$.</p>
+        <h3 class="caso">Caso 3 · Sumar Poisson</h3>
+        <p class="caso-met">Dos Poisson independientes suman una Poisson con la suma de medias, ya ajustadas al mismo intervalo. Una resta o un múltiplo no son Poisson.</p>
 
         <div class="example-box">
-          <h3>Ejemplo 3 · El ascensor <span class="tipo">En contexto</span></h3>
-          <p>Un ascensor admite $400$ kg. Los hombres pesan $H\sim N(82,\ 9^2)$ y las mujeres $M\sim N(64,\ 7^2)$. Suben dos hombres y tres mujeres, elegidos al azar. Halla la probabilidad de que se supere el límite.</p>
+          <h3>Ejemplo 4 · Dos líneas de atención <span class="nivel n2" title="Nivel 2">Nivel 2 ●●○</span></h3>
+          <p>Una empresa recibe llamadas por la línea de ventas, a $1{,}2$ cada $10$ minutos, y por la de soporte, a $0{,}5$ cada $10$ minutos, de forma independiente. a) Halla la probabilidad de recibir al menos $5$ llamadas en total en $20$ minutos. b) ¿Es de Poisson la diferencia entre las llamadas de ventas y las de soporte? Justifícalo.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Ver la resolución</span></summary>
             <div class="apart-solution">
-              <div class="math-block">$$A=H_1+H_2+M_1+M_2+M_3\qquad E(A)=2\cdot82+3\cdot64=356\text{ kg}$$</div>
-              <div class="math-block">$$\operatorname{Var}(A)=2\cdot9^2+3\cdot7^2=309=17{,}58^2\qquad P(A&gt;400)=0{,}00616$$</div>
-              <div class="final">$0{,}00616$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <div class="example-box">
-          <h3>Ejemplo 4 · Una fila de ladrillos <span class="tipo">En contexto</span></h3>
-          <p>Cada ladrillo mide $L\sim N(2{,}5;\ 0{,}1^2)$ dm. Se ponen $20$ en fila. a) Halla la probabilidad de que la fila mida más de $51$ dm. b) ¿Qué saldría si se usara $20L$ y por qué está mal?</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Ver la resolución</span></summary>
-            <div class="apart-solution">
-              <div class="math-block">$$\text{a)}\ \ S=L_1+\dots+L_{20}\sim N(50;\ 20\cdot0{,}1^2)=N(50;\ 0{,}447^2)\qquad P(S&gt;51)=0{,}0127$$</div>
-              <p><b>b)</b> $20L\sim N(50;\ 2^2)$ daría $P=0{,}309$. Pero $20L$ es un ladrillo multiplicado por $20$: supone que los $20$ se desvían igual. Con ladrillos distintos, unos se pasan y otros no llegan, y la suma varía mucho menos.</p>
-              <div class="final">$0{,}0127$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <div class="example-box">
-          <h3>Ejemplo 5 · Fruta en la báscula <span class="tipo">En contexto</span></h3>
-          <p>Las manzanas pesan $A\sim N(140,\ 6^2)$ g y las naranjas $N\sim N(200,\ 9^2)$ g. Halla la probabilidad de que $3$ manzanas pesen más que $2$ naranjas.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Ver la resolución</span></summary>
-            <div class="apart-solution">
-              <div class="math-block">$$D=A_1+A_2+A_3-N_1-N_2\qquad E(D)=420-400=20$$</div>
-              <div class="math-block">$$\operatorname{Var}(D)=3\cdot6^2+2\cdot9^2=270=16{,}43^2\qquad P(D&gt;0)=0{,}888$$</div>
-              <p>Las varianzas se suman aunque se resten las naranjas.</p>
-              <div class="final">$0{,}888$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <h3 class="caso">Caso 3 · Combinar Poisson</h3>
-        <p class="caso-met">Una suma de Poisson independientes es Poisson. Una resta no: tiene media $m_1-m_2$ pero varianza $m_1+m_2$, y una Poisson necesita media igual a la varianza.</p>
-
-        <div class="example-box">
-          <h3>Ejemplo 6 · Correos <span class="tipo">En contexto</span></h3>
-          <p>Recibes de media $6$ correos de trabajo y $4$ personales al día, de forma independiente. a) Halla la probabilidad de recibir más de $12$ en total. b) Halla la media y la varianza de la diferencia entre los de trabajo y los personales. ¿Es una Poisson?</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Ver la resolución</span></summary>
-            <div class="apart-solution">
-              <div class="math-block">$$\text{a)}\ \ T\sim Po(10)\qquad P(T&gt;12)=1-P(T\le12)=0{,}208$$</div>
-              <p><b>b)</b> $E(D)=6-4=2$ y $\operatorname{Var}(D)=6+4=10$. No es Poisson: la media y la varianza no coinciden (y además puede ser negativa).</p>
-              <div class="final">$0{,}208\qquad E(D)=2\qquad \operatorname{Var}(D)=10$</div>
+              <p><b>a)</b> En $20$ minutos, $V\sim Po(2{,}4)$ y $S\sim Po(1)$; el total $T\sim Po(3{,}4)$ y $P(T\ge5)=0{,}256$.</p>
+              <p><b>b)</b> No: puede ser negativa y su varianza ($3{,}4$) no coincide con su media ($1{,}4$).</p>
+              <div class="final">$0{,}256$</div>
             </div>
           </details></div>
         </div>

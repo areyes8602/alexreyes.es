@@ -1227,10 +1227,14 @@ function renderExamCard(col, ejs) {{
   // Una fila: la data, el títol amb les preguntes i els punts, i els enllaços (10/12/2026).
   return `<article class="exam-fila"><span class="exam-fila-d">${{escHtml(fmtFecha(col.fecha))}}</span><div class="exam-fila-c"><h3 class="exam-fila-t">${{escHtml(col.titulo||col.id)}}</h3><p class="exam-fila-m">${{col.grupo?`${{escHtml(col.grupo)}} &middot; `:''}}${{npreg}} ${{npreg===1?LABELS_JS.exam_question:LABELS_JS.exam_questions}} &middot; ${{ptos}} ${{LABELS_JS.exam_points}}</p></div><div class="exam-fila-a">${{idxBtn}}${{pdfBtn}}</div></article>`;
 }}
-function buildSectionCard(href, icon, label) {{
+// Els tres tipus d'apunts (te, ap, ms) porten el seu color i una línia que diu què són.
+const TIPUS_DESC = {{ te: 'desc_teoria', ap: 'desc_apunts', ms: 'desc_manuscrits' }};
+function buildSectionCard(href, icon, label, tipus) {{
   const ico = (window.Materia && Materia.icEmoji(icon)) || '';
-  if (href) return `<a href="${{href}}" class="chapter-section available" style="text-decoration:none">${{ico}}<span>${{label}}</span></a>`;
-  return `<div class="chapter-section empty">${{ico}}<span>${{label}}</span></div>`;
+  const cls = tipus ? ` cs-tipus cs-${{tipus}}` : '';
+  const txt = tipus ? `<span class="cs-t"><b>${{label}}</b><small>${{LABELS_JS[TIPUS_DESC[tipus]] || ''}}</small></span>` : `<span>${{label}}</span>`;
+  if (href) return `<a href="${{href}}" class="chapter-section available${{cls}}" style="text-decoration:none">${{ico}}${{txt}}</a>`;
+  return `<div class="chapter-section empty${{cls}}">${{ico}}${{txt}}</div>`;
 }}
 
 // Els apunts d'una unitat, de l'índex del banc d'apunts: un per apartat, en
@@ -1288,8 +1292,8 @@ function pintaUnitat(u) {{
   // apunts, apunts manuscrits, llista d'exercicis i exàmens. El que no hi és surt apagat.
   const nEx = exs.length + prev.length;
   const seccions = [
-    buildSectionCard(u.apunts, '📄', LABELS_JS.section_card_apunts),
-    buildSectionCard(u.manuscrits, '✍️', LABELS_JS.section_card_manuscrits),
+    buildSectionCard(u.apunts, '📄', LABELS_JS.section_card_apunts, 'ap'),
+    buildSectionCard(u.manuscrits, '✍️', LABELS_JS.section_card_manuscrits, 'ms'),
     buildSectionCard(u.fitxes, '📝', LABELS_JS.section_card_fitxes),
     nEx ? `<a href="#" class="chapter-section available" style="text-decoration:none" onclick="document.getElementById('arx-examens').scrollIntoView({{behavior:'smooth',block:'start'}});return false">${{(window.Materia && Materia.icEmoji('📋')) || ''}}<span>${{LABELS_JS.section_card_examens}}</span><span class="chapter-section-meta">${{nEx}}</span></a>` : buildSectionCard(null, '📋', LABELS_JS.section_card_examens),
     u.formulari ? buildSectionCard(u.formulari, '📐', LABELS_JS.section_card_formulari) : '',
@@ -1612,11 +1616,15 @@ function renderExamCard(col, ejs) {{
   // Una fila: la data, el títol amb les preguntes i els punts, i els enllaços (10/12/2026).
   return `<article class="exam-fila"><span class="exam-fila-d">${{escHtml(fmtFecha(col.fecha))}}</span><div class="exam-fila-c"><h3 class="exam-fila-t">${{escHtml(col.titulo||col.id)}}</h3><p class="exam-fila-m">${{col.grupo?`${{escHtml(col.grupo)}} &middot; `:''}}${{npreg}} ${{npreg===1?LABELS_JS.exam_question:LABELS_JS.exam_questions}} &middot; ${{ptos}} ${{LABELS_JS.exam_points}}</p></div><div class="exam-fila-a">${{idxBtn}}${{pdfBtn}}</div></article>`;
 }}
-function buildSectionCard(href, icon, label, meta) {{
+// Els tres tipus d'apunts (te, ap, ms) porten el seu color i una línia que diu què són.
+const TIPUS_DESC = {{ te: 'desc_teoria', ap: 'desc_apunts', ms: 'desc_manuscrits' }};
+function buildSectionCard(href, icon, label, meta, tipus) {{
   const metaHtml = meta ? `<span class="chapter-section-meta">${{escHtml(meta)}}</span>` : '';
   const ico = (window.Materia && Materia.icEmoji(icon)) || '';
-  if (href) return `<a href="${{escHtml(href)}}" class="chapter-section available" style="text-decoration:none">${{ico}}<span>${{escHtml(label)}}</span>${{metaHtml}}</a>`;
-  return `<div class="chapter-section empty">${{ico}}<span>${{escHtml(label)}}</span></div>`;
+  const cls = tipus ? ` cs-tipus cs-${{tipus}}` : '';
+  const txt = tipus ? `<span class="cs-t"><b>${{escHtml(label)}}</b><small>${{escHtml(LABELS_JS[TIPUS_DESC[tipus]] || '')}}</small></span>` : `<span>${{escHtml(label)}}</span>`;
+  if (href) return `<a href="${{escHtml(href)}}" class="chapter-section available${{cls}}" style="text-decoration:none">${{ico}}${{txt}}${{metaHtml}}</a>`;
+  return `<div class="chapter-section empty${{cls}}">${{ico}}${{txt}}</div>`;
 }}
 
 // ─── Dades: es carreguen un cop i l'arxiu es torna a pintar quan arriben ──
@@ -1715,14 +1723,12 @@ function pintaUnitat(u) {{
   // El material, igual i en el mateix ordre que a les altres matèries:
   // apunts, apunts manuscrits, llista d'exercicis i exàmens.
   const seccions = [
-    u.apuntes_fijos ? buildSectionCard(LP + u.apuntes_fijos, '📘', LABELS_JS.section_card_teoria, '') : '',
-    buildSectionCard(ap.some(a => !a.fix) ? `${{LP}}/aula/ib-ai-hl/apuntes/#${{u.id}}` : null, '📄', LABELS_JS.section_card_apunts, ''),
-    buildSectionCard(u.manuscritos ? LP + u.manuscritos : null, '✍️', LABELS_JS.section_card_manuscrits, ''),
+    u.apuntes_fijos ? buildSectionCard(LP + u.apuntes_fijos, '📘', LABELS_JS.section_card_teoria, '', 'te') : '',
+    buildSectionCard(ap.some(a => !a.fix) ? `${{LP}}/aula/ib-ai-hl/apuntes/#${{u.id}}` : null, '📄', LABELS_JS.section_card_apunts, '', 'ap'),
+    buildSectionCard(u.manuscritos ? LP + u.manuscritos : null, '✍️', LABELS_JS.section_card_manuscrits, '', 'ms'),
     buildSectionCard(fx[0] ? fx[0].url : null, '📝', LABELS_JS.section_card_fitxes, nFx ? `${{nFx}} ${{nFx === 1 ? LABELS_JS.meta_ejercicio : LABELS_JS.meta_ejercicios}}` : ''),
     nEx ? `<a href="#" class="chapter-section available" style="text-decoration:none" onclick="document.getElementById('arx-examens').scrollIntoView({{behavior:'smooth',block:'start'}});return false">${{(window.Materia && Materia.icEmoji('📋')) || ''}}<span>${{LABELS_JS.section_card_examens}}</span><span class="chapter-section-meta">${{nEx}}</span></a>` : buildSectionCard(null, '📋', LABELS_JS.section_card_examens, ''),
   ].join('');
-  // Si hi ha teoria, una línia diu què és cada mena d'apunts (l'Àlex, 13/12/2026).
-  const nota = u.apuntes_fijos ? `<p class="mt-mat-nota" style="font-size:.82rem;color:var(--text-faint);margin:.5rem 0 0"><b>${{escHtml(LABELS_JS.section_card_teoria)}}</b>: ${{escHtml(LABELS_JS.desc_teoria)}} · <b>${{escHtml(LABELS_JS.section_card_apunts)}}</b>: ${{escHtml(LABELS_JS.desc_apunts)}} · <b>${{escHtml(LABELS_JS.section_card_manuscrits)}}</b>: ${{escHtml(LABELS_JS.desc_manuscrits)}}</p>` : '';
   // Els apunts fixos de la unitat (els de l'Àlex, que no canvien d'un curs a
   // l'altre) van primer i sempre; a sota, les classes del curs. De moment només
   // són en castellà: l'enllaç va a l'arrel, i i18n-rutes.json el passa a /ca/ o
@@ -1742,7 +1748,7 @@ function pintaUnitat(u) {{
     ${{trim}}<p class="arx-desc">${{escHtml(u.intro)}}</p>
     ${{tagsBox}}
     <h3 class="arx-h3">${{LABELS_JS.arx_material_h}}</h3>
-    <div class="chapter-sections">${{seccions}}</div>${{nota}}
+    <div class="chapter-sections">${{seccions}}</div>
     <h3 class="arx-h3">${{LABELS_JS.arx_apunts_h}}${{ap.length ? ` <span class="arx-comp">${{ap.length}}</span>` : ''}}</h3>
     ${{apHtml}}
     <h3 class="arx-h3" id="arx-examens">${{LABELS_JS.exams_unit_title}}${{nEx ? ` <span class="arx-comp">${{nEx}}</span>` : ''}}</h3>

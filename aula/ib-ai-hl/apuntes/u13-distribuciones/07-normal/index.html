@@ -59,10 +59,26 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
 .ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
 .ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
 .ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
+/* Problemes d'examen: plegats com a targetes */
+.prob-card { border: 1px solid var(--border-strong); border-left: 4px solid #d97706; border-radius: 8px; margin: 0.8rem 0; background: var(--bg); }
+.prob-card > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.85rem 1rem; }
+.prob-card > summary::-webkit-details-marker { display: none; }
+.prob-card > summary::after { content: "▸"; grid-column: 2; grid-row: 1; color: var(--text-faint); transition: transform 0.15s; }
+.prob-card[open] > summary::after { transform: rotate(90deg); }
+.prob-card > summary:hover { background: var(--bg-hover); }
+.prob-card .pc-t { font-weight: 600; }
+.prob-card .pc-d { grid-column: 1; font-size: 0.88rem; color: var(--text-soft); }
+.prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
+.prob-card[open] > summary { border-bottom: 1px solid var(--border); }
+.prob-card > .statement { padding: 0.4rem 1rem 1rem; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
+p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
-.apunt-section { scroll-margin-top: 4.5rem; }
 /* Per ampliar: llista d'enllaços amb el canal i la durada en gris. */
 .recursos { margin: 1.2rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
 .recursos h3 { font-size: 0.82rem; font-weight: 600; color: var(--text-soft); margin: 0 0 0.3rem; }
@@ -206,7 +222,7 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
           <ul>
             <li>Media, mediana y moda coinciden en $\mu$.</li>
             <li>Regla $68$–$95$–$99{,}7$: entre $\mu\pm\sigma$ queda el $68\,\%$ de los valores; entre $\mu\pm2\sigma$, el $95\,\%$; entre $\mu\pm3\sigma$, el $99{,}7\,\%$.</li>
-            <li><strong>Tipificar:</strong> si $X\sim N(\mu,\sigma^2)$, entonces $Z=\dfrac{X-\mu}{\sigma}\sim N(0,1)$. El valor $z$ dice a cuántas desviaciones típicas está $x$ de la media. <span class="fb fb-no">No está en el cuadernillo</span></li>
+            <li><strong>Tipificar:</strong> si $X\sim N(\mu,\sigma^2)$, entonces $Z=\dfrac{X-\mu}{\sigma}\sim N(0,1)$. El valor $z$ dice a cuántas desviaciones típicas está $x$ de la media. <span class="fb fb-no">No se usa para calcular: la CG50 trabaja directamente con $\mu$ y $\sigma$</span></li>
           </ul>
         </div>
 
@@ -217,138 +233,143 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
             <li><span class="cg">F2</span> <b>Ncd</b>: $P(\text{Lower}&lt;X&lt;\text{Upper})$. Datos: Lower, Upper, $\sigma$, $\mu$. Ojo, la CG50 pide <strong>primero $\sigma$ y después $\mu$</strong>. Para «menor que», Lower $-1\text{E}99$; para «mayor que», Upper $1\text{E}99$ (la tecla <span class="cg">×10<sup>x</sup></span> escribe la E).</li>
             <li><span class="cg">F3</span> <b>InvN</b>, la normal inversa: sabes la probabilidad y buscas el valor. Datos: Tail, Area, $\sigma$, $\mu$. Con <b>Tail: Left</b> da el $k$ con $P(X&lt;k)=\text{Area}$; con <b>Right</b>, el de $P(X&gt;k)=\text{Area}$; con <b>Central</b>, los dos extremos que dejan dentro esa área.</li>
           </ul>
-          <p>Si te falta $\mu$ o $\sigma$, tipifica: InvN con $\sigma=1$ y $\mu=0$ da el $z$, y resuelves $z=\dfrac{k-\mu}{\sigma}$.</p>
+          <p>Solo si te falta $\mu$ o $\sigma$: InvN con $\sigma=1$ y $\mu=0$ da el $z$ del valor, y la ecuación $z=\dfrac{k-\mu}{\sigma}$ se resuelve con SolveN.</p>
         </div>
 
         <p>Escribe $\mu$, $\sigma$ y los extremos $a$ y $b$ (deja uno en blanco para «menor que» o «mayor que»). Debajo, la normal inversa. Los valores del eje son $\mu\pm\sigma$, $\mu\pm2\sigma$ y $\mu\pm3\sigma$: compruébalo con la regla $68$–$95$–$99{,}7$.</p>
         <div class="mini-app" data-app="normal"></div>
 
-        <h3 class="caso">Caso 1 · Probabilidades directas</h3>
-        <p class="caso-met">Haz un esbozo de la campana con la zona que buscas y usa Ncd. Un esbozo evita la mitad de los errores.</p>
+        <div class="tip-box invest">
+          <h3>Investiga con la mini-app</h3>
+          <p>Con la mini-app de arriba, mueve $\mu$ y $\sigma$ y fíjate en qué cambia de la curva.</p>
+          <ol>
+            <li>¿Qué parámetro mueve el eje de simetría? ¿Cuál hace la curva más alta y estrecha?</li>
+            <li>Calcula $P(\mu-\sigma&lt;X&lt;\mu+\sigma)$, $P(\mu-2\sigma&lt;X&lt;\mu+2\sigma)$ y $P(\mu-3\sigma&lt;X&lt;\mu+3\sigma)$ con dos normales distintas. ¿Qué observas?</li>
+            <li>Con la normal inversa, busca el $k$ que deja un $50\,\%$ a la izquierda. ¿Por qué tiene que ser $\mu$?</li>
+          </ol>
+          <p>Conclusión: el $68$, el $95$ y el $99{,}7\,\%$ salen igual con cualquier $\mu$ y $\sigma$; por eso un esbozo de la campana ya dice si una respuesta es razonable.</p>
+        </div>
+
+        <div class="tip-box">
+          <h3>Consejos de examen</h3>
+          <ul>
+            <li>Las probabilidades de la normal se calculan siempre con la calculadora (Ncd e InvN): la fórmula de la curva y la tipificación no se usan.</li>
+            <li>La CG50 pide la desviación típica, no la varianza: en $N(39,\ 6{,}1^2)$ se pone $\sigma=6{,}1$.</li>
+            <li>Haz un esbozo de la campana con la zona que buscas: evita confundir «mayor que» con «menor que» y comprueba si el resultado debe ser mayor o menor que $0{,}5$.</li>
+            <li>En la normal inversa, fíjate en qué cola es la probabilidad: «el $8\,\%$ más pesado» es Tail Right $0{,}08$ (o Left $0{,}92$).</li>
+            <li>Escribe la variable y su distribución, $L\sim N(39,\ 6{,}1^2)$, y el suceso: dan puntos de método.</li>
+          </ul>
+        </div>
+
+        <p class="niveles">Cada ejemplo lleva su nivel, medido como las preguntas del IB: <b>nivel 1</b>, un paso con la CG50 (1–2 puntos); <b>nivel 2</b>, elegir el modelo, una inversa o una condicionada (3–4 puntos); <b>nivel 3</b>, modelos encadenados, un parámetro desconocido o una decisión (5 puntos o más, tipo Prueba 2).</p>
+
+        <h3 class="caso">Caso 1 · Probabilidades con Ncd</h3>
+        <p class="caso-met">Escribe la distribución, dibuja la zona y usa Ncd. Para «menor que», Lower $-1\text{E}99$; para «mayor que», Upper $1\text{E}99$. En una continua da igual $&lt;$ que $\le$.</p>
 
         <div class="example-box">
-          <h3>Ejemplo 1 <span class="tipo">Directo</span></h3>
-          <p>$X\sim N(50,\ 6^2)$. Halla $P(X&lt;45)$, $P(44&lt;X&lt;56)$ y $P(X&gt;62)$.</p>
+          <h3>Ejemplo 1 · Manzanas de una cooperativa <span class="nivel n1" title="Nivel 1">Nivel 1 ●○○</span></h3>
+          <p>El peso de las manzanas de una cooperativa sigue una normal de media $185$ g y desviación típica $14$ g. a) Halla la probabilidad de que una manzana pese menos de $170$ g. b) Halla la probabilidad de que pese entre $180$ y $200$ g. c) En una caja de $120$ manzanas, ¿cuántas se espera que pesen menos de $170$ g?</p>
           <div class="apart"><details>
             <summary><span class="stmt">Ver la resolución</span></summary>
             <div class="apart-solution">
-              <div class="math-block">$$P(X&lt;45)=0{,}202\qquad P(44&lt;X&lt;56)=0{,}683\qquad P(X&gt;62)=0{,}0228$$</div>
-              <p>La segunda es $\mu\pm\sigma$ y la tercera, más allá de $\mu+2\sigma$: cuadran con la regla $68$–$95$–$99{,}7$ ($68\,\%$ y la mitad de $5\,\%$).</p>
-              <div class="final">$0{,}202\qquad 0{,}683\qquad 0{,}0228$</div>
+              <p>$M\sim N(185,\ 14^2)$.</p>
+              <div class="math-block">$$\text{a)}\ P(M&lt;170)=0{,}142\qquad \text{b)}\ P(180&lt;M&lt;200)=0{,}498$$</div>
+              <p><b>c)</b> $120\cdot0{,}142\approx17$ manzanas.</p>
+              <p class="cg-l">CG50: Ncd con Lower $-1\text{E}99$, Upper $170$, $\sigma=14$, $\mu=185$; después Lower $180$ y Upper $200$.</p>
+              <div class="final">$0{,}142\qquad 0{,}498\qquad \approx17$</div>
             </div>
           </details></div>
         </div>
 
         <div class="example-box">
-          <h3>Ejemplo 2 · Alturas <span class="tipo">En contexto</span></h3>
-          <p>La altura de los alumnos de un centro es $X\sim N(170,\ 8^2)$, en cm. a) ¿Qué proporción mide entre $160$ y $180$ cm? b) ¿Y más de $185$ cm? c) En un grupo de $30$, ¿cuántos alumnos se espera que midan más de $185$ cm?</p>
+          <h3>Ejemplo 2 · Condicionada y dependencia <span class="nivel n2" title="Nivel 2">Nivel 2 ●●○</span></h3>
+          <p>Con las manzanas del ejemplo anterior, una manzana «extra» pesa más de $200$ g. a) Sabiendo que una manzana pesa más de $190$ g, halla la probabilidad de que sea extra. b) ¿Son independientes los sucesos «pesa más de $200$ g» y «pesa más de $190$ g»?</p>
           <div class="apart"><details>
             <summary><span class="stmt">Ver la resolución</span></summary>
             <div class="apart-solution">
-              <div class="math-block">$$\text{a)}\ \ P(160&lt;X&lt;180)=0{,}789\qquad \text{b)}\ \ P(X&gt;185)=0{,}0304$$</div>
-              <p><b>c)</b> $30\cdot0{,}0304=0{,}912$: aproximadamente uno.</p>
-              <div class="final">$0{,}789\qquad 0{,}0304\qquad 0{,}912$</div>
+              <p><b>a)</b> Si pesa más de $200$, también pesa más de $190$:</p>
+              <div class="math-block">$$P(M&gt;200\mid M&gt;190)=\frac{P(M&gt;200)}{P(M&gt;190)}=\frac{0{,}142}{0{,}360}=0{,}394$$</div>
+              <p><b>b)</b> No: $P(M&gt;200)=0{,}142$ y, al saber que pesa más de $190$, pasa a $0{,}394$.</p>
+              <div class="final">$0{,}394$ · no son independientes</div>
             </div>
           </details></div>
         </div>
 
-        <h3 class="caso">Caso 2 · La normal inversa</h3>
-        <p class="caso-met">Sabes la probabilidad y buscas el valor: InvN con la cola adecuada. «El $5\,\%$ más alto» es Tail Right con Area $0{,}05$, o Tail Left con Area $0{,}95$. Para un intervalo centrado en $\mu$, Tail Central.</p>
+        <h3 class="caso">Caso 2 · Normal inversa: umbrales y garantías</h3>
+        <p class="caso-met">Si sabes la probabilidad y buscas el valor, es InvN. Cuidado con la cola: «el $5\,\%$ más alto» es Right $0{,}05$; «no más del $2\,\%$ por debajo» es Left $0{,}02$.</p>
 
         <div class="example-box">
-          <h3>Ejemplo 3 · El 5 % más alto <span class="tipo">En contexto</span></h3>
-          <p>Con las alturas $X\sim N(170,\ 8^2)$ del ejemplo anterior, halla la altura $k$ que solo supera el $5\,\%$ de los alumnos.</p>
+          <h3>Ejemplo 3 · Paquetes de cereales <span class="nivel n2" title="Nivel 2">Nivel 2 ●●○</span></h3>
+          <p>Una máquina llena paquetes de cereales con un peso que sigue una normal de media $510$ g y desviación típica $6$ g. En el paquete pone $500$ g. a) Halla el porcentaje de paquetes que pesan menos de lo que pone. b) En un día se llenan $2000$ paquetes: ¿cuántos se espera que pesen menos de $500$ g? c) Los paquetes del $5\,\%$ más pesado se vuelven a pesar. Halla a partir de qué peso.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Ver la resolución</span></summary>
             <div class="apart-solution">
-              <div class="math-block">$$P(X&gt;k)=0{,}05\ \Leftrightarrow\ P(X&lt;k)=0{,}95\ \Rightarrow\ k=183{,}2\text{ cm}$$</div>
-              <p class="cg-l">CG50: InvN, Tail Left, Area $0{,}95$, $\sigma=8$, $\mu=170$.</p>
-              <div class="final">$k=183{,}2\text{ cm}$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <div class="example-box">
-          <h3>Ejemplo 4 · Un intervalo simétrico <span class="tipo">Directo</span></h3>
-          <p>$X\sim N(40,\ 6^2)$. Halla $a$ tal que $P(40-a&lt;X&lt;40+a)=0{,}9$.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Ver la resolución</span></summary>
-            <div class="apart-solution">
-              <p>Fuera quedan $0{,}05$ por cada lado, así que $40+a$ deja $0{,}95$ a su izquierda: $z=1{,}645$.</p>
-              <div class="math-block">$$a=1{,}645\cdot6=9{,}87$$</div>
-              <p class="cg-l">CG50: InvN, Tail Central, Area $0{,}9$, $\sigma=6$, $\mu=40$ → $30{,}13$ y $49{,}87$.</p>
-              <div class="final">$a=9{,}87$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <h3 class="caso">Caso 3 · $\mu$ o $\sigma$ desconocidas</h3>
-        <p class="caso-met">InvN no sirve si falta un parámetro. Busca el $z$ en la normal estándar ($\sigma=1$, $\mu=0$) y plantea $z=\dfrac{x-\mu}{\sigma}$. Si faltan los dos, necesitas dos datos y un sistema.</p>
-
-        <div class="example-box">
-          <h3>Ejemplo 5 · Manzanas <span class="tipo">En contexto</span></h3>
-          <p>Unas manzanas pesan de media $145$ g y el $5\,\%$ pesa más de $170$ g. Halla la desviación típica.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Ver la resolución</span></summary>
-            <div class="apart-solution">
-              <p>$P(Z&lt;z)=0{,}95$ da $z=1{,}645$:</p>
-              <div class="math-block">$$1{,}645=\frac{170-145}{\sigma}\ \Rightarrow\ \sigma=\frac{25}{1{,}645}=15{,}2\text{ g}$$</div>
-              <div class="final">$\sigma=15{,}2\text{ g}$</div>
+              <p>$C\sim N(510,\ 6^2)$.</p>
+              <p><b>a)</b> $P(C&lt;500)=0{,}0478$, un $4{,}8\,\%$. <b>b)</b> $2000\cdot0{,}0478\approx96$ paquetes.</p>
+              <p><b>c)</b> Buscamos $k$ con $P(C&gt;k)=0{,}05$: $k=519{,}9$ g.</p>
+              <p class="cg-l">CG50: InvN con Tail Right, Area $0{,}05$, $\sigma=6$, $\mu=510$.</p>
+              <div class="final">$4{,}8\,\%\qquad \approx96\qquad 519{,}9\ \text{g}$</div>
             </div>
           </details></div>
         </div>
 
         <div class="example-box">
-          <h3>Ejemplo 6 · Llenar botellas <span class="tipo">En contexto</span></h3>
-          <p>Una máquina llena botellas con una desviación típica de $4$ ml. ¿Qué media hay que programar para que solo el $2\,\%$ de las botellas tenga menos de $500$ ml?</p>
+          <h3>Ejemplo 4 · Garantía de una batería <span class="nivel n2" title="Nivel 2">Nivel 2 ●●○</span></h3>
+          <p>La vida de las baterías de una bici eléctrica, en ciclos de carga, sigue una normal de media $1400$ y desviación típica $120$. El fabricante quiere dar una garantía de $g$ ciclos de forma que solo falle antes un $2\,\%$ de las baterías. Halla $g$ y explica por qué el fabricante redondearía hacia abajo.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Ver la resolución</span></summary>
             <div class="apart-solution">
-              <p>$P(Z&lt;z)=0{,}02$ da $z=-2{,}054$:</p>
-              <div class="math-block">$$-2{,}054=\frac{500-\mu}{4}\ \Rightarrow\ \mu=500+2{,}054\cdot4=508{,}2\text{ ml}$$</div>
-              <div class="final">$\mu=508{,}2\text{ ml}$</div>
+              <p>$V\sim N(1400,\ 120^2)$ y $P(V&lt;g)=0{,}02$: InvN con Tail Left da $g=1153{,}6$.</p>
+              <p>Con $1150$ ciclos fallan algo menos del $2\,\%$; con $1160$ ya fallarían más, y cada batería que falla en garantía le cuesta dinero.</p>
+              <div class="final">$g\approx1150$ ciclos</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Caso 3 · Una media o una desviación desconocida</h3>
+        <p class="caso-met">Si falta $\mu$ o $\sigma$, InvN con $\sigma=1$ y $\mu=0$ da a cuántas desviaciones típicas está el valor, y se plantea $k=\mu+z\sigma$. Es el único momento en que aparece la $z$.</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 5 · Ajustar la máquina de zumo <span class="nivel n3" title="Nivel 3">Nivel 3 ●●●</span></h3>
+          <p>Una máquina llena botellas de zumo con una desviación típica de $4$ ml. La etiqueta dice $330$ ml y la empresa quiere que solo un $1\,\%$ de las botellas tenga menos. a) Halla la media a la que hay que ajustar la máquina. b) Si se ajusta a esa media, halla cuántas de las $5000$ botellas de un turno se espera que tengan más de $345$ ml.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> $P(X&lt;330)=0{,}01$. InvN con Left $0{,}01$, $\sigma=1$, $\mu=0$: $z=-2{,}326$.</p>
+              <div class="math-block">$$330=\mu-2{,}326\cdot4\ \Rightarrow\ \mu=339{,}3\ \text{ml}$$</div>
+              <p><b>b)</b> $X\sim N(339{,}3;\ 4^2)$: $P(X&gt;345)=0{,}0773$, unas $5000\cdot0{,}0773\approx386$ botellas.</p>
+              <div class="final">$\mu=339{,}3\ \text{ml}\qquad \approx386$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Caso 4 · Normal dentro de una binomial y decisiones</h3>
+        <p class="caso-met">La normal da la probabilidad $p$ de un día, un objeto o un intento; una binomial cuenta cuántos de $n$ cumplen. Para decidir entre dos opciones, calcula la misma probabilidad con cada una.</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 6 · Llegar a clase a tiempo <span class="nivel n3" title="Nivel 3">Nivel 3 ●●●</span></h3>
+          <p>El trayecto en autobús de una alumna dura un tiempo normal de media $34$ minutos y desviación típica $5$. Si tarda como mucho $40$ minutos, llega a tiempo. a) Halla la probabilidad de que un día llegue a tiempo. b) Halla la probabilidad de que en una semana de $5$ días llegue a tiempo al menos $4$. c) Indica una suposición del apartado b) y si es realista.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> $T\sim N(34,\ 5^2)$: $p=P(T\le40)=0{,}885$.</p>
+              <p><b>b)</b> Días a tiempo: $D\sim B(5;\ 0{,}885)$ y $P(D\ge4)=0{,}896$.</p>
+              <p><b>c)</b> Que los tiempos de los cinco días son independientes. No del todo: una semana de obras o de lluvia retrasa varios días seguidos.</p>
+              <div class="final">$0{,}885\qquad 0{,}896$</div>
             </div>
           </details></div>
         </div>
 
         <div class="example-box">
-          <h3>Ejemplo 7 · Las dos desconocidas <span class="tipo">En contexto</span></h3>
-          <p>Unas piezas tienen una longitud normal. El $20\,\%$ mide menos de $9{,}8$ cm y el $5\,\%$, más de $10{,}6$ cm. Halla $\mu$ y $\sigma$.</p>
+          <h3>Ejemplo 7 · Elegir la ruta <span class="nivel n3" title="Nivel 3">Nivel 3 ●●●</span></h3>
+          <p>Una furgoneta de reparto puede ir por la autopista, con un tiempo normal de media $48$ min y desviación típica $4$ min, o por la ciudad, con media $42$ min y desviación típica $9$ min. a) Tiene que llegar en $55$ minutos como mucho. ¿Qué ruta le conviene? b) ¿Y si tiene $50$ minutos? c) Explica por qué cambia la respuesta.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Ver la resolución</span></summary>
             <div class="apart-solution">
-              <p>Tail Left, Area $0{,}2$ → $z=-0{,}8416$; Tail Right, Area $0{,}05$ → $z=1{,}6449$.</p>
-              <div class="math-block">$$\mu-0{,}8416\,\sigma=9{,}8\qquad \mu+1{,}6449\,\sigma=10{,}6$$</div>
-              <p>Restando, $2{,}4865\,\sigma=0{,}8$, así que $\sigma=0{,}322$ y $\mu=9{,}8+0{,}8416\cdot0{,}322=10{,}07$.</p>
-              <div class="final">$\mu=10{,}07\text{ cm}\qquad \sigma=0{,}322\text{ cm}$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <h3 class="caso">Caso 4 · Normal con binomial y condicionadas</h3>
-        <p class="caso-met">Si eliges varios elementos y cuentas cuántos cumplen algo, la probabilidad de uno sale de la normal y el recuento es una binomial. En una condicionada, dibuja las dos zonas: la intersección suele ser la más pequeña.</p>
-
-        <div class="example-box">
-          <h3>Ejemplo 8 · Aprobar el examen <span class="tipo">En contexto</span></h3>
-          <p>Las notas de un examen siguen $N(65,\ 12^2)$ y se aprueba con $50$ o más. Se eligen $10$ alumnos al azar. Halla la probabilidad de que aprueben todos y la de que aprueben al menos $9$.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Ver la resolución</span></summary>
-            <div class="apart-solution">
-              <p>Un alumno: $p=P(X\ge50)=0{,}894$. El número de aprobados es $Y\sim B(10;\ 0{,}894)$:</p>
-              <div class="math-block">$$P(Y=10)=0{,}894^{10}=0{,}327\qquad P(Y\ge9)=0{,}714$$</div>
-              <div class="final">$0{,}327\qquad 0{,}714$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <div class="example-box">
-          <h3>Ejemplo 9 · La batería <span class="tipo">En contexto</span></h3>
-          <p>La duración de la batería de un móvil es $N(20;\ 2{,}5^2)$ horas. Sabiendo que una batería ha durado más de $18$ horas, halla la probabilidad de que dure más de $22$.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Ver la resolución</span></summary>
-            <div class="apart-solution">
-              <div class="math-block">$$P(X&gt;22\mid X&gt;18)=\frac{P(X&gt;22)}{P(X&gt;18)}=\frac{0{,}212}{0{,}788}=0{,}269$$</div>
-              <div class="final">$0{,}269$</div>
+              <p>$A\sim N(48,\ 4^2)$ por autopista y $C\sim N(42,\ 9^2)$ por ciudad.</p>
+              <div class="math-block">$$\text{a)}\ P(A\le55)=0{,}960\quad P(C\le55)=0{,}926\qquad \text{b)}\ P(A\le50)=0{,}691\quad P(C\le50)=0{,}813$$</div>
+              <p><b>a)</b> Autopista. <b>b)</b> Ciudad. <b>c)</b> Con margen, conviene la ruta más regular (menor $\sigma$); con poco margen, la más rápida de media, aunque sea más variable.</p>
+              <div class="final">a autopista · b ciudad</div>
             </div>
           </details></div>
         </div>

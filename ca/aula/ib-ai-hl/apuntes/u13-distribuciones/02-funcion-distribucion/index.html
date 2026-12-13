@@ -59,10 +59,26 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
 .ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
 .ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
 .ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
+/* Problemes d'examen: plegats com a targetes */
+.prob-card { border: 1px solid var(--border-strong); border-left: 4px solid #d97706; border-radius: 8px; margin: 0.8rem 0; background: var(--bg); }
+.prob-card > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.85rem 1rem; }
+.prob-card > summary::-webkit-details-marker { display: none; }
+.prob-card > summary::after { content: "▸"; grid-column: 2; grid-row: 1; color: var(--text-faint); transition: transform 0.15s; }
+.prob-card[open] > summary::after { transform: rotate(90deg); }
+.prob-card > summary:hover { background: var(--bg-hover); }
+.prob-card .pc-t { font-weight: 600; }
+.prob-card .pc-d { grid-column: 1; font-size: 0.88rem; color: var(--text-soft); }
+.prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
+.prob-card[open] > summary { border-bottom: 1px solid var(--border); }
+.prob-card > .statement { padding: 0.4rem 1rem 1rem; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
+p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
-.apunt-section { scroll-margin-top: 4.5rem; }
 /* Per ampliar: llista d'enllaços amb el canal i la durada en gris. */
 .recursos { margin: 1.2rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
 .recursos h3 { font-size: 0.82rem; font-weight: 600; color: var(--text-soft); margin: 0 0 0.3rem; }
@@ -213,54 +229,43 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
           <p>A la pantalla de dades, posa <b>Data: Variable</b> (<span class="cg">F2</span>) per escriure els nombres a mà. Baixa fins a <b>Execute</b> i prem <span class="cg">EXE</span>.</p>
         </div>
 
-        <h3 class="caso">Cas 1 · De la taula a $F(x)$</h3>
-        <p class="caso-met">Acumula les probabilitats d'esquerra a dreta. Entre dos valors de $X$, $F$ no canvia.</p>
+        <div class="tip-box">
+          <h3>Consells d'examen</h3>
+          <ul>
+            <li>Les funcions «cd» de la CG50 (Bcd, Pcd, Ncd) són probabilitats acumulades: entendre-les és el que demana l'examen, no la funció $F$ en si.</li>
+            <li>En una discreta, $P(X=a)=F(a)-F(a-1)$ i $P(X&gt;a)=1-F(a)$.</li>
+          </ul>
+        </div>
+
+        <p class="niveles">Cada exemple porta el seu nivell, mesurat com les preguntes de l'IB: <b>nivell 1</b>, un pas amb la CG50 (1–2 punts); <b>nivell 2</b>, triar el model, una inversa o una condicionada (3–4 punts); <b>nivell 3</b>, models encadenats, un paràmetre desconegut o una decisió (5 punts o més, tipus Prova 2).</p>
+
+        <h3 class="caso">Cas 1 · Llegir una taula acumulada</h3>
+        <p class="caso-met">Cada probabilitat solta és un salt de l'escala: resta dos valors seguits de $F$.</p>
 
         <div class="example-box">
-          <h3>Exemple 1 · Dues monedes <span class="tipo">Directe</span></h3>
-          <p>Troba la funció de distribució del nombre de cares $X$ en llançar dues monedes (apartat 1) i calcula $F(1)$.</p>
+          <h3>Exemple 1 · Queixes en un hotel <span class="nivel n1" title="Nivell 1">Nivell 1 ●○○</span></h3>
+          <p>El nombre de queixes diàries $Q$ en un hotel té aquesta distribució acumulada: $F(0)=0{,}30$, $F(1)=0{,}62$, $F(2)=0{,}84$, $F(3)=0{,}95$, $F(4)=1$. a) Troba $P(Q=2)$. b) Troba la probabilitat de més de $2$ queixes. c) L'hotel revisa el servei si hi ha $3$ queixes o més en un dia. Quants dies d'un mes de $30$ espera revisar-lo?</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
             <div class="apart-solution">
-              <div class="math-block">$$F(x)=\begin{cases}0 & x&lt;0\\[2pt] \tfrac14 & 0\le x&lt;1\\[2pt] \tfrac34 & 1\le x&lt;2\\[2pt] 1 & x\ge 2\end{cases}$$</div>
-              <p>$F(1)=P(X\le1)=\tfrac14+\tfrac12=\tfrac34$.</p>
-              <div class="final">$F(1)=\tfrac34$</div>
+              <div class="math-block">$$\text{a)}\ P(Q=2)=0{,}84-0{,}62=0{,}22\qquad \text{b)}\ P(Q&gt;2)=1-0{,}84=0{,}16$$</div>
+              <p><b>c)</b> $P(Q\ge3)=0{,}16$, així que $30\cdot0{,}16=4{,}8$: uns $5$ dies al mes.</p>
+              <div class="final">$0{,}22\qquad 0{,}16\qquad \approx5$</div>
             </div>
           </details></div>
         </div>
 
-        <p>A la <a href="/ca/aula/ib-ai-hl/apuntes/u13-distribuciones/04-esperanza-varianza/">mini-app de l'apartat 4</a> pots veure l'escala de qualsevol taula que escriguis.</p>
-
-        <h3 class="caso">Cas 2 · De $F(x)$ a la taula</h3>
-        <p class="caso-met">$P(X=x)$ és el salt de l'escala a $x$: si els valors són $x_1&lt;x_2&lt;\dots$, aleshores $P(X=x_k)=F(x_k)-F(x_{k-1})$.</p>
-
         <div class="example-box">
-          <h3>Exemple 2 <span class="tipo">Directe</span></h3>
-          <p>$X$ pren els valors $1$, $2$, $3$ i $4$, i $F(1)=0{,}2$, $F(2)=0{,}5$, $F(3)=0{,}9$ i $F(4)=1$. Troba la distribució de $X$ i $P(X&gt;2)$.</p>
+          <h3>Exemple 2 · El que fa Bcd <span class="nivel n2" title="Nivell 2">Nivell 2 ●●○</span></h3>
+          <p>Un $20\,\%$ dels clients d'un gimnàs hi va més de $3$ dies per setmana. Es trien $12$ clients i $X$ és quants hi van més de $3$ dies. a) Escriu $P(3\le X\le6)$ amb la funció de distribució $F$. b) Calcula-ho amb la CG50 de dues maneres.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
             <div class="apart-solution">
-              <div class="math-block">$$P(X=1)=0{,}2\quad P(X=2)=0{,}5-0{,}2=0{,}3\quad P(X=3)=0{,}9-0{,}5=0{,}4\quad P(X=4)=1-0{,}9=0{,}1$$</div>
-              <div class="math-block">$$P(X&gt;2)=1-F(2)=1-0{,}5=0{,}5$$</div>
-              <div class="final">$0{,}2\quad 0{,}3\quad 0{,}4\quad 0{,}1\qquad P(X&gt;2)=0{,}5$</div>
-            </div>
-          </details></div>
-        </div>
-
-        <h3 class="caso">Cas 3 · Calcular probabilitats amb $F$</h3>
-        <p class="caso-met">$P(X\le a)=F(a)$, $P(X&gt;a)=1-F(a)$ i $P(a&lt;X\le b)=F(b)-F(a)$. Si els valors són enters, $P(X&lt;a)=F(a-1)$.</p>
-
-        <div class="example-box">
-          <h3>Exemple 3 · El més gran de dos daus <span class="tipo">En context</span></h3>
-          <p>Es llancen dos daus i $X$ és el més gran dels dos nombres. $X\le x$ vol dir que <strong>tots dos</strong> daus donen $x$ o menys, així que $F(x)=\left(\dfrac{x}{6}\right)^2$ per a $x=1,\dots,6$.</p>
-          <p>a) Troba $P(X=4)$. b) Troba $P(2&lt;X\le5)$. c) Troba la probabilitat que el més gran sigui almenys $3$.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Mostra la resolució</span></summary>
-            <div class="apart-solution">
-              <div class="math-block">$$\text{a)}\ \ P(X=4)=F(4)-F(3)=\frac{16}{36}-\frac{9}{36}=\frac{7}{36}=0{,}194$$</div>
-              <div class="math-block">$$\text{b)}\ \ P(2&lt;X\le5)=F(5)-F(2)=\frac{25-4}{36}=\frac{21}{36}=0{,}583$$</div>
-              <div class="math-block">$$\text{c)}\ \ P(X\ge3)=1-F(2)=1-\frac{4}{36}=\frac{32}{36}=0{,}889$$</div>
-              <div class="final">$0{,}194\qquad 0{,}583\qquad 0{,}889$</div>
+              <p>$X\sim B(12;\ 0{,}2)$.</p>
+              <div class="math-block">$$\text{a)}\ P(3\le X\le6)=F(6)-F(2)$$</div>
+              <div class="math-block">$$\text{b)}\ F(6)-F(2)=0{,}9961-0{,}5583=0{,}438$$</div>
+              <p class="cg-l">CG50: Bcd amb Lower $0$ i Upper $6$, i amb Lower $0$ i Upper $2$, i restar; o directament Bcd amb Lower $3$ i Upper $6$.</p>
+              <div class="final">$0{,}438$</div>
             </div>
           </details></div>
         </div>

@@ -187,12 +187,16 @@
   function materialAra(cfg, u, ambTota) {
     // Tres menes d'apunts (l'Àlex, 13/12/2026): la teoria de la unitat (fixa),
     // els apunts de classe d'aquest curs i els manuscrits d'aquestes classes.
-    // Si n'hi ha teoria, una línia diu què és cadascun.
-    const ll = [[u.teoria, 'teoria', 'mat_te'], [u.apunts, 'apunts', 'mat_ap'], [u.manuscrits, 'manuscrit', 'mat_ms'], [u.fitxes, 'fitxa', 'mat_ll']]
-      .filter(x => x[0]).map(([h, i, k]) => `<a href="${esc(h)}"${k === 'mat_ll' ? '' : ` title="${esc(T(k.replace('mat_', 'mat_d')))}"`}>${ic(i)}${esc(T(k))}</a>`);
-    const nota = u.teoria ? `<p class="mt-mat-nota">${[['mat_te', u.teoria], ['mat_ap', u.apunts], ['mat_ms', u.manuscrits]].filter(x => x[1]).map(([k]) => `<b>${esc(T(k))}</b>: ${esc(T(k.replace('mat_', 'mat_d')))}`).join(' · ')}</p>` : '';
-    if (ambTota && cfg.unitHref) ll.push(`<a href="${esc(cfg.unitHref(u.num))}" class="mt-mat-tot">${esc(T('mat_tot'))} →</a>`);
-    return ll.length ? `<div class="mt-mat"><span class="mt-mat-k">${esc(T('mat_u'))}</span>${ll.join('')}</div>${nota}` : '';
+    // Cadascun és una targeta amb el seu color i una línia que diu què és; la
+    // llista d'exercicis i «tota la unitat» van a sota, com a botons.
+    const tipus = [[u.teoria, 'teoria', 'mat_te', 'te'], [u.apunts, 'apunts', 'mat_ap', 'ap'], [u.manuscrits, 'manuscrit', 'mat_ms', 'ms']]
+      .filter(x => x[0]).map(([h, i, k, c]) => `<a class="mt-m mt-m-${c}" href="${esc(h)}">${ic(i)}<span class="mt-m-t"><b>${esc(T(k))}</b><small>${esc(T(k.replace('mat_', 'mat_d')))}</small></span></a>`);
+    const altres = u.fitxes ? [`<a href="${esc(u.fitxes)}">${ic('fitxa')}${esc(T('mat_ll'))}</a>`] : [];
+    if (ambTota && cfg.unitHref) altres.push(`<a href="${esc(cfg.unitHref(u.num))}" class="mt-mat-tot">${esc(T('mat_tot'))} →</a>`);
+    if (!tipus.length && !altres.length) return '';
+    return `<div class="mt-mat mt-mat-cap"><span class="mt-mat-k">${esc(T('mat_u'))}</span></div>`
+      + (tipus.length ? `<div class="mt-mat3">${tipus.join('')}</div>` : '')
+      + (altres.length ? `<div class="mt-mat">${altres.join('')}</div>` : '');
   }
   function blocDeures(cfg) {
     const de = deuresPendents(cfg)[0];
@@ -318,7 +322,7 @@
   };
   // El material de les unitats el pinten els hubs amb una emoji per tipus: aquí
   // es canvia per la icona de línia que li toca (l'Àlex, 10/12/2026: cap emoji).
-  if (!document.getElementById('mt-mat-nota-css')) document.head.insertAdjacentHTML('beforeend', '<style id="mt-mat-nota-css">.mt-mat-nota{font-size:.8rem;color:var(--text-faint);margin:.4rem 0 .9rem;line-height:1.5}.mt-mat-nota b{font-weight:600;color:var(--text-soft)}</style>');
+  // Les targetes del material: el CSS el posa aquest fitxer, per no canviar la versió de style.css a tot el web.
   const PER_EMOJI = { '📘': 'teoria', '📄': 'apunts', '✍️': 'manuscrit', '✍': 'manuscrit', '📝': 'fitxa', '📋': 'examens', '📐': 'formulari' };
   const icEmoji = e => PER_EMOJI[e] ? ic(PER_EMOJI[e]) : '';
   // El cercador de l'índex: un camp i dos botons, cap als dos bancs, amb el

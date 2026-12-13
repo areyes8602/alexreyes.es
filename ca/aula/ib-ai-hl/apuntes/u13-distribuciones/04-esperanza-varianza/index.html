@@ -59,10 +59,26 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
 .ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
 .ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
 .ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
+/* Problemes d'examen: plegats com a targetes */
+.prob-card { border: 1px solid var(--border-strong); border-left: 4px solid #d97706; border-radius: 8px; margin: 0.8rem 0; background: var(--bg); }
+.prob-card > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.85rem 1rem; }
+.prob-card > summary::-webkit-details-marker { display: none; }
+.prob-card > summary::after { content: "▸"; grid-column: 2; grid-row: 1; color: var(--text-faint); transition: transform 0.15s; }
+.prob-card[open] > summary::after { transform: rotate(90deg); }
+.prob-card > summary:hover { background: var(--bg-hover); }
+.prob-card .pc-t { font-weight: 600; }
+.prob-card .pc-d { grid-column: 1; font-size: 0.88rem; color: var(--text-soft); }
+.prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
+.prob-card[open] > summary { border-bottom: 1px solid var(--border); }
+.prob-card > .statement { padding: 0.4rem 1rem 1rem; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
+p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
-.apunt-section { scroll-margin-top: 4.5rem; }
 /* Per ampliar: llista d'enllaços amb el canal i la durada en gris. */
 .recursos { margin: 1.2rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
 .recursos h3 { font-size: 0.82rem; font-weight: 600; color: var(--text-soft); margin: 0 0 0.3rem; }
@@ -224,83 +240,89 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
         <p>Escriu la teva pròpia taula (deixa en blanc les columnes que no facis servir). La mini-app comprova que sigui una distribució de probabilitat, dibuixa $P(X=x)$ i l'escala de $F(x)$, i calcula l'esperança i la variància.</p>
         <div class="mini-app" data-app="taula"></div>
 
-        <h3 class="caso">Cas 1 · $E(X)$ i $\operatorname{Var}(X)$ d'una taula</h3>
-        <p class="caso-met">Multiplica cada valor per la seva probabilitat i suma; per a la variància, calcula abans $E(X^2)$. Amb la CG50, 1-VAR amb les probabilitats com a freqüències.</p>
-
-        <div class="example-box">
-          <h3>Exemple 1 <span class="tipo">Directe</span></h3>
-          <p>$P(X=x)=0{,}1\,x$ per a $x=1,2,3,4$ (l'exemple 3 de l'apartat 1). Troba $E(X)$ i $\operatorname{Var}(X)$.</p>
-          <div class="apart"><details>
-            <summary><span class="stmt">Mostra la resolució</span></summary>
-            <div class="apart-solution">
-              <div class="math-block">$$E(X)=1\cdot0{,}1+2\cdot0{,}2+3\cdot0{,}3+4\cdot0{,}4=3$$</div>
-              <div class="math-block">$$E(X^2)=1\cdot0{,}1+4\cdot0{,}2+9\cdot0{,}3+16\cdot0{,}4=10\qquad \operatorname{Var}(X)=10-3^2=1$$</div>
-              <div class="final">$E(X)=3\qquad \operatorname{Var}(X)=1$</div>
-            </div>
-          </details></div>
+        <div class="tip-box invest">
+          <h3>Investiga amb la mini-app</h3>
+          <p>Amb la mini-app de la taula de dalt, dissenya el teu propi joc de fira com el projecte CAS del llibre.</p>
+          <ol>
+            <li>Escriu com a valors el guany del jugador (premi menys el que paga) i les seves probabilitats.</li>
+            <li>Canvia el preu o un premi fins que $E(X)=0$: el joc és just.</li>
+            <li>Ara fes que l'organització guanyi de mitjana $0{,}50$ € per partida però amb algun premi atractiu. Què passa amb la variància?</li>
+          </ol>
+          <p>Conclusió: $E(X)$ diu el que es guanya a la llarga i la variància, quant es arrisca a cada partida.</p>
         </div>
 
+        <div class="tip-box">
+          <h3>Consells d'examen</h3>
+          <ul>
+            <li>$E(X)$ i $\sigma$ d'una taula es treuen amb 1-VAR de la CG50 (valors a List 1 i probabilitats a List 2): no cal calcular $E(X^2)$ a mà.</li>
+            <li>A 1-VAR, comprova que $n=1$: si no, les probabilitats no sumen $1$.</li>
+            <li>Un joc és just si el guany esperat del jugador és $0$. Compte amb restar el preu de la partida.</li>
+            <li>$E(X)$ no ha de ser un valor possible de $X$: interpreta'l com la mitjana a llarg termini.</li>
+          </ul>
+        </div>
+
+        <p class="niveles">Cada exemple porta el seu nivell, mesurat com les preguntes de l'IB: <b>nivell 1</b>, un pas amb la CG50 (1–2 punts); <b>nivell 2</b>, triar el model, una inversa o una condicionada (3–4 punts); <b>nivell 3</b>, models encadenats, un paràmetre desconegut o una decisió (5 punts o més, tipus Prova 2).</p>
+
+        <h3 class="caso">Cas 1 · Mitjana i desviació típica amb la CG50</h3>
+        <p class="caso-met">Passa la taula a dues llistes i fes servir 1-VAR. Interpreta la mitjana en el context.</p>
+
         <div class="example-box">
-          <h3>Exemple 2 · Amb valors negatius <span class="tipo">Directe</span></h3>
-          <div class="math-block">$$\begin{array}{c|cccc} x & -1 & 0 & 2 & 5 \\ \hline P(X=x) & 0{,}3 & 0{,}2 & 0{,}4 & 0{,}1 \end{array}$$</div>
-          <p>Troba la mitjana, la variància i la desviació típica de $X$.</p>
+          <h3>Exemple 1 · Dispositius per alumne <span class="nivel n1" title="Nivell 1">Nivell 1 ●○○</span></h3>
+          <p>En un institut, el nombre de dispositius amb pantalla que porta un alumne triat a l'atzar té aquesta distribució: $0$ amb probabilitat $0{,}05$; $1$, $0{,}3$; $2$, $0{,}4$; $3$, $0{,}2$; $4$, $0{,}05$. Troba la mitjana i la desviació típica i interpreta la mitjana per a un institut de $600$ alumnes.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
             <div class="apart-solution">
-              <div class="math-block">$$E(X)=-0{,}3+0+0{,}8+0{,}5=1$$</div>
-              <div class="math-block">$$E(X^2)=1\cdot0{,}3+0+4\cdot0{,}4+25\cdot0{,}1=4{,}4\qquad \operatorname{Var}(X)=4{,}4-1^2=3{,}4\qquad \sigma=\sqrt{3{,}4}=1{,}84$$</div>
-              <p class="cg-l">CG50: List 1 = $-1,0,2,5$; List 2 = $0{,}3;\,0{,}2;\,0{,}4;\,0{,}1$; 1-VAR amb Freq List2 → $\bar x=1$, $\sigma_x=1{,}84$.</p>
-              <div class="final">$E(X)=1\qquad \operatorname{Var}(X)=3{,}4\qquad \sigma=1{,}84$</div>
+              <div class="math-block">$$E(X)=1{,}9\qquad \sigma=0{,}943$$</div>
+              <p>De mitjana cada alumne porta $1{,}9$ dispositius: a l'institut n'hi haurà uns $600\cdot1{,}9=1140$.</p>
+              <p class="cg-l">CG50: valors a List 1, probabilitats a List 2; 1-VAR amb Freq List 2: $\bar x=1{,}9$ i $\sigma_x=0{,}943$.</p>
+              <div class="final">$E(X)=1{,}9\qquad \sigma=0{,}943$</div>
             </div>
           </details></div>
         </div>
 
         <h3 class="caso">Cas 2 · Dues incògnites: la suma i l'esperança</h3>
-        <p class="caso-met">Planteja un sistema amb $\sum P=1$ i amb el valor d'$E(X)$ que dona l'enunciat.</p>
+        <p class="caso-met">Les probabilitats sumen $1$ i $\sum xP(X=x)$ és la mitjana que et donen: dues equacions per a dues incògnites.</p>
 
         <div class="example-box">
-          <h3>Exemple 3 <span class="tipo">Directe</span></h3>
-          <div class="math-block">$$\begin{array}{c|cccc} x & 0 & 1 & 2 & 3 \\ \hline P(X=x) & 0{,}1 & a & b & 0{,}2 \end{array}\qquad E(X)=1{,}6$$</div>
-          <p>Troba $a$, $b$ i $\operatorname{Var}(X)$.</p>
+          <h3>Exemple 2 · Lloguer de bicis <span class="nivel n2" title="Nivell 2">Nivell 2 ●●○</span></h3>
+          <p>Una botiga lloga bicis per hores. El nombre d'hores $H$ d'un lloguer pren els valors $1$, $2$, $3$ i $4$ amb probabilitats $0{,}35$, $a$, $b$ i $0{,}1$. Se sap que la mitjana és $2{,}2$ hores. a) Troba $a$ i $b$. b) Troba la desviació típica de $H$.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
             <div class="apart-solution">
-              <div class="math-block">$$0{,}1+a+b+0{,}2=1\ \Rightarrow\ a+b=0{,}7\qquad a+2b+0{,}6=1{,}6\ \Rightarrow\ a+2b=1$$</div>
-              <p>Restant, $b=0{,}3$ i $a=0{,}4$. Després:</p>
-              <div class="math-block">$$E(X^2)=0{,}4+4\cdot0{,}3+9\cdot0{,}2=3{,}4\qquad \operatorname{Var}(X)=3{,}4-1{,}6^2=0{,}84$$</div>
-              <div class="final">$a=0{,}4\qquad b=0{,}3\qquad \operatorname{Var}(X)=0{,}84$</div>
+              <div class="math-block">$$\begin{cases}0{,}35+a+b+0{,}1=1\\ 0{,}35+2a+3b+0{,}4=2{,}2\end{cases}\ \Rightarrow\ a=0{,}2,\ b=0{,}35$$</div>
+              <div class="math-block">$$\sigma=1{,}03\ \text{h}$$</div>
+              <p class="cg-l">CG50: el sistema amb <span class="cg">MENU</span> → <b>Equació</b> → SIMUL amb $2$ incògnites; la desviació amb 1-VAR.</p>
+              <div class="final">$a=0{,}2\qquad b=0{,}35\qquad \sigma=1{,}03$</div>
             </div>
           </details></div>
         </div>
 
-        <h3 class="caso">Cas 3 · Jocs, guanys i joc just</h3>
-        <p class="caso-met">Defineix $G$ com el guany <strong>net</strong> (el que reps menys el que pagues), fes-ne la taula i calcula $E(G)$. Si $E(G)=0$ el joc és just; el preu just és el que fa $E(G)=0$.</p>
+        <h3 class="caso">Cas 3 · Jocs justos i decisions</h3>
+        <p class="caso-met">Defineix el guany de qui juga (o de l'empresa), calcula'n l'esperança i decideix amb ella: si és $0$, just; si és negativa per al jugador, l'organització guanya a la llarga.</p>
 
         <div class="example-box">
-          <h3>Exemple 4 · Un joc amb un dau <span class="tipo">En context</span></h3>
-          <p>Per jugar es paguen $2$ €. Es llança un dau: amb un sis et donen $9$ €; amb un $4$ o un $5$, $2$ €; amb la resta, res. a) És un joc just? b) Quant hauria de costar jugar perquè ho fos?</p>
+          <h3>Exemple 3 · Ruleta a la fira de l'institut <span class="nivel n3" title="Nivell 3">Nivell 3 ●●●</span></h3>
+          <p>Per a un viatge de final de curs, un grup munta una ruleta de $10$ sectors iguals: $1$ dona $20$ €, $2$ donen $5$ €, $3$ donen $1$ € i $4$ no donen res. a) Troba el premi mitjà. b) Quin preu faria el joc just? c) Decideixen cobrar $4$ €. Quant esperen guanyar en $300$ partides? d) Comenta una raó per no apujar més el preu.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
             <div class="apart-solution">
-              <p><b>a)</b> Guany net $G$: amb un sis, $9-2=7$; amb un $4$ o un $5$, $0$; si no, $-2$.</p>
-              <div class="math-block">$$\begin{array}{c|ccc} g & -2 & 0 & 7 \\ \hline P(G=g) & \tfrac36 & \tfrac26 & \tfrac16 \end{array}\qquad E(G)=-\tfrac66+0+\tfrac76=\tfrac16=0{,}167\text{ €}$$</div>
-              <p>No és just: a la llarga el jugador guanya uns $17$ cèntims per partida.</p>
-              <p><b>b)</b> El que es rep de mitjana és $9\cdot\tfrac16+2\cdot\tfrac26=\tfrac{13}{6}=2{,}17$ €. Aquest és el preu just.</p>
-              <div class="final">$E(G)=0{,}167\text{ €}\qquad 2{,}17\text{ €}$</div>
+              <div class="math-block">$$\text{a)}\ E(P)=20\cdot0{,}1+5\cdot0{,}2+1\cdot0{,}3+0\cdot0{,}4=3{,}30\ \text{€}$$</div>
+              <p><b>b)</b> $3{,}30$ €: el guany esperat del jugador seria $0$. <b>c)</b> El grup guanya de mitjana $4-3{,}30=0{,}70$ € per partida: $300\cdot0{,}70=210$ €.</p>
+              <p><b>d)</b> Si el joc és car, hi juga menys gent i es pot guanyar menys en total; a més, és una fira de l'institut.</p>
+              <div class="final">$3{,}30\ \text{€}\qquad 210\ \text{€}$</div>
             </div>
           </details></div>
         </div>
 
         <div class="example-box">
-          <h3>Exemple 5 · Una asseguradora <span class="tipo">En context</span></h3>
-          <p>Una assegurança de mòbil costa $150$ € l'any. Cada any, amb probabilitat $0{,}05$ l'asseguradora paga una reparació de $600$ € i amb probabilitat $0{,}02$ paga un mòbil nou de $1200$ € (mai totes dues coses). a) Troba el benefici esperat per client. b) Quin preu donaria benefici esperat zero?</p>
+          <h3>Exemple 4 · El preu d'una assegurança <span class="nivel n3" title="Nivell 3">Nivell 3 ●●●</span></h3>
+          <p>Una asseguradora de patinets paga $600$ € si el patinet es roba (probabilitat $0{,}02$ l'any) i $150$ € si hi ha una avaria coberta (probabilitat $0{,}05$); en la resta de casos no paga. a) Troba el que espera pagar per cada pòlissa. b) Les despeses fixes són $8$ € per pòlissa i vol guanyar $5$ € de mitjana. Quin preu anual ha de posar? c) Per què l'asseguradora pot perdre diners un any encara que el preu sigui correcte?</p>
           <div class="apart"><details>
             <summary><span class="stmt">Mostra la resolució</span></summary>
             <div class="apart-solution">
-              <p><b>a)</b> El benefici $B$ val $150$, $150-600=-450$ o $150-1200=-1050$:</p>
-              <div class="math-block">$$E(B)=150\cdot0{,}93-450\cdot0{,}05-1050\cdot0{,}02=96\text{ €}$$</div>
-              <p><b>b)</b> El que paga de mitjana l'asseguradora és $600\cdot0{,}05+1200\cdot0{,}02=54$ €: amb un preu de $54$ €, $E(B)=0$.</p>
-              <div class="final">$E(B)=96\text{ €}\qquad 54\text{ €}$</div>
+              <div class="math-block">$$\text{a)}\ E(P)=600\cdot0{,}02+150\cdot0{,}05=19{,}50\ \text{€}\qquad \text{b)}\ 19{,}50+8+5=32{,}50\ \text{€}$$</div>
+              <p><b>c)</b> $E$ és la mitjana a llarg termini: un any amb més robatoris del normal (o amb poques pòlisses) el total pagat pot superar el cobrat.</p>
+              <div class="final">$19{,}50\ \text{€}\qquad 32{,}50\ \text{€}$</div>
             </div>
           </details></div>
         </div>
