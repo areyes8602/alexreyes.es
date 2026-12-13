@@ -175,7 +175,7 @@ function escHtml(s){return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;',
         const info = subtemasInfo[e.code];
         const tituloRaw = (e.titulo && (e.titulo.es || e.titulo.es)) || info?.label?.es || e.code;
         const titulo = !e.titulo && tituloRaw.includes(' — ') ? tituloRaw.split(' — ')[1] : tituloRaw;
-        return { code: e.code, slug: e.slug, titulo, secciones: e.secciones || [] };
+        return { code: e.code, slug: e.slug, fijos: !!e.fijos, titulo, secciones: e.secciones || [] };
       });
 
     if (conceptosConApuntes.length === 0) {
@@ -190,7 +190,7 @@ function escHtml(s){return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;',
         ? `<span class="meta">${c.secciones.length} secciones · ${escHtml(c.secciones.join(' · '))}</span>`
         : '';
       return `<a href="/aula/ib-ai-hl/apuntes/${c.slug}/?from=${encodeURIComponent(u.id)}" class="tipo-apuntes">
-        <span class="num">${escHtml(c.code)}</span>
+        <span class="num">${escHtml(c.fijos ? 'Teoría' : c.code)}</span>
         <span class="ttl">${escHtml(c.titulo)}</span>
         <span style="font-family:var(--mono);font-size:0.72rem;color:var(--text-faint)">Apdo. ${i+1}/${total}</span>
         ${seccionesText}

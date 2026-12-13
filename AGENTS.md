@@ -116,6 +116,35 @@ ensuciarlo. Si vas a crear o modificar páginas, lee esto primero.
    footer del archivo nuevo quedan sincronizados al canónico.
 6. Sigue el **código de colores de los apuntes** (sección siguiente).
 
+## Apuntes fijos de una unidad (IB)
+
+Àlex (13/12/2026): además de las clases del curso (GoodNotes), cada unidad puede
+tener sus **apuntes fijos**: los suyos, que no cambian de un curso a otro y se ven
+siempre. El primero es `aula/ib-ai-hl/apuntes/u13-distribuciones/`, con mini-apps
+propias en `distribuciones.js` y enlaces «Para ampliar» a vídeos comprobados.
+
+- Una página por apartado, no todo seguido (Àlex, 13/12/2026): `index.html` es la
+  portada con el índice de apartados (`.dist-caps`) y cada apartado vive en su
+  carpeta (`01-variable-aleatoria/`, …, `resumen/`, `ejemplos-resueltos/`,
+  `examen/`) con navegación fija anterior · índice · siguiente al pie. Solo la
+  portada carga `apunts-ib-nav.js` (navegación entre apuntes de la unidad).
+- Los enlaces «Para ampliar» llevan icono según el tipo: `rec-video` (YouTube)
+  o `rec-web` (simulación o web).
+- `build_sitemap.py` recoge también `aula/*/apuntes/*/*/index.html`.
+- Están en castellano (raíz), catalán (`/ca/`) y inglés (`/en/`), con los mismos
+  slugs. Las mini-apps (`distribuciones.js`) traducen sus textos según
+  `<html lang>` y en inglés escriben los decimales con punto. El hub enlaza los
+  apuntes fijos con el prefijo de idioma, y la lista `TRAD` de
+  `/ca|en/aula/ib-ai-hl/apuntes/index.html` debe incluir todo slug traducido.
+
+- En `ib-unidades.json`, la unidad lleva `apuntes_fijos` (su URL) y el slug va el
+  primero en `apuntes_orden`. En `conceptos-apuntes.json`, la entrada lleva
+  `"fijos": true`.
+- El hub (`build_active_subjects.py`) los pone primero en «Apuntes de la unidad»,
+  con «Teoría» en la columna del código, y debajo «Clases de este curso». El
+  material «Apuntes» y el Inicio de la unidad llevan a ellos.
+- No llevan barra de PDF (`<!-- pdf-toolbar: off -->`): son interactivos.
+
 ## Código de colores de los apuntes
 
 Obligatorio en TODA página de apuntes (`/aula/*/apuntes/`, en es, ca y en),
