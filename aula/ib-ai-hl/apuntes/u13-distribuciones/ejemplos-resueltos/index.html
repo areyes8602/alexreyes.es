@@ -27,16 +27,6 @@
 .rec-video .rec-ic { color: #dc2626; }
 .rec-web .rec-ic { color: var(--ap-teoria); }
 .rec-meta { grid-column: 2; display: block; }
-/* Índex dels apunts fixos */
-.dist-caps { list-style: none; padding: 0; margin: 1rem 0 0; border-top: 1px solid var(--border); }
-.dist-caps li { border-bottom: 1px solid var(--border); }
-.dist-caps a { display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.75rem 0.2rem; color: var(--text); text-decoration: none; }
-.dist-caps a:hover { background: var(--bg-hover); }
-.dist-caps .t { font-weight: 600; }
-.dist-caps .d { grid-column: 1; color: var(--text-soft); font-size: 0.9rem; }
-.dist-caps .fl { grid-row: 1 / span 2; grid-column: 2; align-self: center; color: var(--text-faint); }
-.dist-pos { font-size: 0.85rem; color: var(--text-faint); margin: 0.3rem 0 0; }
-.dist-pos a { color: inherit; }
 /* Temari oficial, quadernet de fórmules i casos */
 .temario { font-size: 0.88rem; color: var(--text-soft); margin: -0.4rem 0 1.2rem; }
 .temario .tm { display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--ap-teoria); border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35rem; margin-right: 0.3rem; }
@@ -76,6 +66,8 @@ h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-
 .nivel.n2 { color: #92400e; background: #fef3c7; }
 .nivel.n3 { color: #991b1b; background: #fee2e2; }
 p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
+.fb-comp::before { content: "+"; color: var(--text-faint); }
+td.fb-comp { color: var(--text-faint); font-weight: 600; white-space: nowrap; }
 /* Índex de la pàgina: una llista en dues columnes, sense caixes. */
 .dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
 .dist-index li { break-inside: avoid; margin: 0.15rem 0; }
@@ -202,7 +194,7 @@ p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px
         <span class="tag tag-orange">Teoría de la unidad</span>
       </div>
       <h1 style="margin:0">Ejemplos resueltos</h1>
-      <p class="dist-pos">Apartado 13 de 14 · <a href="/aula/ib-ai-hl/apuntes/u13-distribuciones/">índice de los apuntes</a></p>
+      <p style="color:var(--text-soft);margin:0.5rem 0 0;font-size:0.95rem">Un ejemplo de cada parte y cinco problemas largos, con los datos para la CG50.</p>
     </div>
     <!-- pdf-toolbar: off -->
 
@@ -284,13 +276,12 @@ p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px
 
         <div class="example-box">
           <h3>Ejemplo 6 · Medias de muestras: el tren <span class="nivel n2">Nivel 2 ●●○</span></h3>
-          <p>El retraso de un tren tiene media $4$ min y desviación típica $3$ min. a) Halla la probabilidad de que la media de $40$ días supere los $4{,}5$ min y explica por qué puedes usar la normal. b) Una muestra de $8$ días da $3,\ 5,\ 2,\ 6,\ 4,\ 7,\ 3,\ 2$ minutos: halla estimaciones insesgadas de la media y la varianza.</p>
+          <p>El retraso de un tren tiene media $4$ min y desviación típica $3$ min. Halla la probabilidad de que la media de $40$ días supere los $4{,}5$ min y explica por qué puedes usar la normal.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Ver la resolución</span></summary>
             <div class="apart-solution">
-              <p><b>a)</b> No sabemos si el retraso es normal, pero $n=40\ge30$: por el teorema central del límite, $\bar X\approx N\!\left(4,\ \tfrac{3^2}{40}\right)=N(4;\ 0{,}474^2)$. Ncd: Lower $4{,}5$, $\sigma$ $0{,}474$, $\mu$ $4$ → $0{,}146$.</p>
-              <p><b>b)</b> Datos en List 1 y 1-VAR: $\bar x=4$, $s_x=1{,}852$, así que $s_{n-1}^2=1{,}852^2=3{,}43$.</p>
-              <div class="final">$0{,}146\qquad \bar x=4\qquad s_{n-1}^2=3{,}43$</div>
+              <p>No sabemos si el retraso es normal, pero $n=40>30$: por el teorema central del límite, $\bar X\approx N\!\left(4,\ \tfrac{3^2}{40}\right)=N(4;\ 0{,}474^2)$. Ncd: Lower $4{,}5$, $\sigma$ $0{,}474$, $\mu$ $4$ → $0{,}146$.</p>
+              <div class="final">$0{,}146$</div>
             </div>
           </details></div>
         </div>
@@ -316,6 +307,7 @@ p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px
 
         <div class="example-box">
           <h3>Problema 2 · Una carrera: $\mu$ y $\sigma$ desconocidas <span class="nivel n3">Nivel 3 ●●●</span></h3>
+          <p class="fb fb-comp">Complemento: hallar $\mu$ o $\sigma$ no es del temario de AI (es de Análisis, AA 4.12).</p>
           <p>Los tiempos de los participantes de una carrera siguen una normal. El $10\,\%$ tarda menos de $42$ minutos y el $15\,\%$, más de $58$.</p>
           <p>a) Halla la media y la desviación típica. b) Sabiendo que un corredor tarda más de $50$ minutos, halla la probabilidad de que tarde más de $55$. c) Se eligen $3$ participantes al azar: halla la probabilidad de que exactamente uno tarde más de $58$ minutos.</p>
           <div class="apart"><details>
@@ -368,17 +360,15 @@ p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px
 
         <div class="example-box">
           <h3>Problema 5 · Tiempos de atención <span class="nivel n3">Nivel 3 ●●●</span></h3>
-          <p>En una oficina se anota el tiempo de atención, en minutos, de $50$ clientes: $\sum x=210$ y $\sum x^2=1150$. La distribución de los tiempos es muy asimétrica.</p>
-          <p>a) Halla estimaciones insesgadas de la media y de la varianza. b) Usándolas, halla la probabilidad de que el tiempo medio de los próximos $40$ clientes supere los $4{,}5$ minutos. c) Halla la probabilidad de que atender a esos $40$ clientes lleve menos de $3$ horas. d) Explica por qué puedes usar la normal aunque los tiempos no lo sean.</p>
+          <p>En una oficina, el tiempo de atención de un cliente tiene media $4{,}2$ min y varianza $5{,}47$ min$^2$. La distribución de los tiempos es muy asimétrica.</p>
+          <p>a) Halla la probabilidad de que el tiempo medio de los próximos $40$ clientes supere los $4{,}5$ minutos. b) Halla la probabilidad de que atender a esos $40$ clientes lleve menos de $3$ horas. c) Explica por qué puedes usar la normal aunque los tiempos no lo sean.</p>
           <div class="apart"><details>
             <summary><span class="stmt">Ver la resolución</span></summary>
             <div class="apart-solution">
-              <p><b>a)</b> $\bar x=\dfrac{210}{50}=4{,}2$ min.</p>
-              <div class="math-block">$$s_{n-1}^2=\frac{\sum x^2-n\bar x^2}{n-1}=\frac{1150-50\cdot4{,}2^2}{49}=5{,}47$$</div>
-              <p><b>b)</b> $\bar X\approx N\!\left(4{,}2;\ \tfrac{5{,}47}{40}\right)=N(4{,}2;\ 0{,}370^2)$. Ncd: Lower $4{,}5$ → $0{,}209$.</p>
-              <p><b>c)</b> La suma: $S\approx N(40\cdot4{,}2;\ 40\cdot5{,}47)=N(168;\ 14{,}8^2)$. Tres horas son $180$ min. Ncd: Lower $-1\text{E}99$, Upper $180$ → $0{,}791$.</p>
-              <p><b>d)</b> Por el teorema central del límite: con $n=40\ge30$, la media y la suma de los tiempos son aproximadamente normales aunque cada tiempo no lo sea.</p>
-              <div class="final">$\bar x=4{,}2\quad s_{n-1}^2=5{,}47\qquad 0{,}209\qquad 0{,}791$</div>
+              <p><b>a)</b> $\bar X\approx N\!\left(4{,}2;\ \tfrac{5{,}47}{40}\right)=N(4{,}2;\ 0{,}370^2)$. Ncd: Lower $4{,}5$ → $0{,}209$.</p>
+              <p><b>b)</b> La suma: $S\approx N(40\cdot4{,}2;\ 40\cdot5{,}47)=N(168;\ 14{,}8^2)$. Tres horas son $180$ min. Ncd: Lower $-1\text{E}99$, Upper $180$ → $0{,}791$.</p>
+              <p><b>c)</b> Por el teorema central del límite: con $n=40>30$, la media y la suma de los tiempos son aproximadamente normales aunque cada tiempo no lo sea.</p>
+              <div class="final">$0{,}209\qquad 0{,}791$</div>
             </div>
           </details></div>
         </div>
