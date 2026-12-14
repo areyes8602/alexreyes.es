@@ -1059,8 +1059,9 @@ previa). Sustituye al «arxiu sobre gris» del 04/12:
 - **Una sola voz**: etiquetas en Inter, sin mayúsculas espaciadas ni monoespaciada;
   iconos de línea (`Materia.ic`), **ningún emoji**. El verde de texto y botones es
   `--accent-ink` (#047857), que contrasta sobre blanco.
-- **Idioma**: las materias en catalán (no IB) no tienen versión en castellano: el
-  selector marca CA en la raíz y ES sale apagado (`.lang-off`, `check_i18n.py` lo acepta).
+- **Idioma**: TODO va en los 3 idiomas, también las materias que se dan en catalán
+  (Àlex, 14/12/2026): castellano en la raíz, catalán en `/ca/` e inglés en `/en/`, con
+  los mismos slugs. Ya no hay páginas con el catalán en la raíz ni ES apagado.
 - **Móvil**: las secciones son pestañas arriba y el contenido se ve al entrar.
 
 Si modificas estilos visuales, edita `/assets/css/aula.css` (no inline). Los
