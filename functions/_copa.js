@@ -194,7 +194,9 @@ export function calcula(p, targetes, comodins, araMs) {
     inici: p.inici,
     fi: fi === null ? null : new Date(fi).toISOString(),
     minutsComodi: R.minutsComodi,
-    problemes: problemes.map(({ n, errors, resolt, valor, resolts }) => ({ n, errors, resolt, valor, resolts })),
+    // `bonus`: la bonificació que encara s'endurà el pròxim que l'encerti.
+    problemes: problemes.map(({ n, errors, resolt, valor, resolts }) =>
+      ({ n, errors, resolt, valor, resolts, bonus: R.bonificacions[resolts] || 0 })),
     classificacio,
     fets: fets.slice(-12).reverse(),
     detall,
@@ -220,9 +222,17 @@ async function carrega(db, id) {
   return { p, targetes, comodins };
 }
 
-// El que pot veure tothom: sense solucions ni respostes.
+// El que pot veure tothom: sense solucions ni respostes. Com fa el
+// BrainStorm a la Copa Kangourou, els comodins no es veuen fins que s'acaba
+// el temps de lliurar-los: si no, els altres equips sabrien on va cadascú.
 export function vistaPublica(p, calc, araMs) {
   const { detall, ...resta } = calc;
+  const amaga = calc.inici && araMs < Date.parse(calc.inici) + REGLES.minutsComodi * MINUT;
+  if (amaga) {
+    resta.comodinsAmagats = true;
+    resta.classificacio = calc.classificacio.map((e) => ({ ...e, comodi: null, comodiTriat: false, puntsComodi: 0 }));
+    resta.fets = calc.fets.map((f) => ({ ...f, doble: false }));
+  }
   return {
     partida: { id: p.id, nom: p.nom, problemes: p.problemes, equips: p.equips, durada: p.durada },
     ara: new Date(araMs).toISOString(),
@@ -426,7 +436,7 @@ export function fesCopa(zona) {
           const resposta = enter(body.resposta, 0, 9999);
           if (!equip || !problema || resposta === null) return json({ error: "dades" }, 400);
           let ts = ara;
-          if (Date.now() >= fi) {
+          if (Date.parse(ara) >= fi) {
             if (!body.aTemps) return json({ error: "fora_de_temps" }, 409);
             ts = new Date(fi - 1).toISOString();
           }
@@ -469,7 +479,9 @@ export function fesCopa(zona) {
           const corregeix = !!(body.corregeix && previ);
           const ts = corregeix ? previ.ts : ara;
           const limit = Date.parse(p.inici) + REGLES.minutsComodi * MINUT;
-          if (!corregeix && Date.now() > limit) return json({ error: "comodi_tard" }, 409);
+          // L'hora de la targeta és la que s'ha pres en arribar (`ara`), no
+          // la d'ara mateix: la feina de la base no ha de fer-la arribar tard.
+          if (!corregeix && Date.parse(ara) > limit) return json({ error: "comodi_tard" }, 409);
           if (previ && !corregeix) return json({ error: "comodi_ja_lliurat" }, 409);
           // Que l'equip no l'hagi encertat abans de l'hora del comodí.
           const encert = await db.prepare(
