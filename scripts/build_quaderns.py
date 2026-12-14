@@ -64,6 +64,9 @@ ZONES = [
         "cookie": "mates4eso_session",
         "hub": "/docencia/eso-4/",
         "grup": "4t ESO D",
+        # La taula del jurat de la Copa Cangur (functions/_copa.js); el
+        # marcador públic és /copa/.
+        "enllacos": [("/mates-4eso/copa/", "Copa Cangur")],
     },
     {
         "base": "/mates-1btl",
