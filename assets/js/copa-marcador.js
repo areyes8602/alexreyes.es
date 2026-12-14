@@ -96,7 +96,7 @@
   };
 
   function seccioEvolucio(c) {
-    const W = 1000, H = 420, M = { e: 48, d: 70, s: 16, i: 34 };
+    const W = 1000, H = 420, M = { e: 56, d: 110, s: 16, i: 38 };
     const equips = c.classificacio.slice().sort((a, b) => a.equip - b.equip);
     const inici = c.inici ? Date.parse(c.inici) : null;
     const ara = inici === null ? 0 : Math.max(0, (Math.min(Date.now() + desfase, Date.parse(c.fi)) - inici) / 60000);
@@ -117,9 +117,9 @@
     });
     // Que les etiquetes del final no es trepitgin.
     const etiq = linies.map((l) => ({ ...l, ly: l.y })).sort((a, b) => a.ly - b.ly);
-    for (let i = 1; i < etiq.length; i++) if (etiq[i].ly - etiq[i - 1].ly < 16) etiq[i].ly = etiq[i - 1].ly + 16;
+    for (let i = 1; i < etiq.length; i++) if (etiq[i].ly - etiq[i - 1].ly < 22) etiq[i].ly = etiq[i - 1].ly + 22;
     const grid = [];
-    for (let v = ymin; v <= ymax; v += tick) grid.push(`<line x1="${M.e}" x2="${W - M.d}" y1="${Y(v)}" y2="${Y(v)}" class="g"/><text x="${M.e - 8}" y="${Y(v) + 4}" class="ax" text-anchor="end">${v}</text>`);
+    for (let v = ymin; v <= ymax; v += tick) grid.push(`<line x1="${M.e}" x2="${W - M.d}" y1="${Y(v)}" y2="${Y(v)}" class="g"/><text x="${M.e - 8}" y="${Y(v) + 6}" class="ax" text-anchor="end">${v}</text>`);
     const tx = [];
     const tpas = xmax > 60 ? 15 : xmax > 30 ? 10 : 5;
     for (let m = 0; m <= xmax; m += tpas) tx.push(`<text x="${X(m)}" y="${H - 10}" class="ax" text-anchor="middle">${m}′</text>`);
@@ -130,7 +130,7 @@
         <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t.evolucio}">
           ${grid.join("")}${tx.join("")}
           ${linies.map((l) => `<path d="${l.d}" fill="none" stroke="${colorEquip(l.e.equip)}" stroke-width="2.5" stroke-linejoin="round"/>`).join("")}
-          ${etiq.map((l) => `<text x="${W - M.d + 8}" y="${l.ly + 4}" class="et">${l.e.equip} · ${l.e.punts}</text>`).join("")}
+          ${etiq.map((l) => `<text x="${W - M.d + 8}" y="${l.ly + 7}" class="et">${l.e.equip} · ${l.e.punts}</text>`).join("")}
           <line class="creu" x1="0" x2="0" y1="${M.s}" y2="${H - M.i}" style="display:none"/>
           <rect class="zona" x="${M.e}" y="${M.s}" width="${W - M.e - M.d}" height="${H - M.s - M.i}" fill="transparent"/>
         </svg>
@@ -149,11 +149,13 @@
     const svg = caixa.querySelector("svg"), zona = svg.querySelector(".zona"), creu = svg.querySelector(".creu");
     const tip = caixa.querySelector(".cm-tip");
     const xmax = +caixa.dataset.xmax;
-    const W = 1000, e0 = 48, e1 = W - 70;
+    const W = 1000, e0 = 56, e1 = W - 110;
     const puntsA = (e, m) => { let v = e.historia[0][1]; for (const h of e.historia) { if (h[0] <= m) v = h[1]; else break; } return v; };
     zona.addEventListener("pointermove", (ev) => {
-      const r = svg.getBoundingClientRect();
-      const x = (ev.clientX - r.left) * (W / r.width);
+      // Coordenades de l'SVG amb la seva matriu: el dibuix pot quedar centrat
+      // dins la caixa quan omple la pantalla.
+      const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+      const x = pt.matrixTransform(svg.getScreenCTM().inverse()).x;
       const m = Math.max(0, Math.min(xmax, ((x - e0) / (e1 - e0)) * xmax));
       creu.setAttribute("x1", x); creu.setAttribute("x2", x); creu.style.display = "";
       const files = c.classificacio.slice().sort((a, b) => a.equip - b.equip)
@@ -199,7 +201,7 @@
       <div class="cm-cos">
         <div>
           <h2>${t.classificacio}</h2>
-          <ol class="cm-llista">${c.classificacio.map((e) => `
+          <ol class="cm-llista" style="--n:${c.classificacio.length}">${c.classificacio.map((e) => `
             <li class="${abans[e.equip] !== undefined && abans[e.equip] !== e.punts ? "canvi" : ""}">
               <span class="pos">${e.posicio}</span>
               <span class="qui">${nomEquip(e)}${e.comodi ? ` <span class="cm-com">★ P${e.comodi}</span>` : ""}</span>
@@ -223,7 +225,7 @@
     const max = Math.max(...c.problemes.map((p) => p.valor), 1);
     return `<section class="cm-v cm-v-prob">
       <h2>${t.problemes}</h2>
-      <ul class="cm-barres">${c.problemes.map((p) => `
+      <ul class="cm-barres" style="--n:${c.problemes.length}">${c.problemes.map((p) => `
         <li class="${p.resolt ? "fix" : ""}">
           <span class="nom">P${p.n}</span>
           <span class="barra"><span style="width:${(100 * p.valor / max).toFixed(1)}%"></span></span>
@@ -247,7 +249,7 @@
     };
     return `<section class="cm-v cm-v-matriu">
       <h2>${t.matriu}</h2>
-      <div class="cm-graella"><table>
+      <div class="cm-graella" style="--n:${c.classificacio.length + 1}"><table>
         <thead><tr><th></th>${c.problemes.map((pr) => `<th>P${pr.n}</th>`).join("")}<th>${t.punts}</th></tr></thead>
         <tbody>${c.classificacio.slice().sort((a, b) => a.equip - b.equip).map((e) => `<tr>
           <th>${nomEquip(e)}</th>${c.problemes.map((pr) => cel(e, pr.n)).join("")}<td class="tot">${e.punts}</td></tr>`).join("")}
@@ -265,7 +267,7 @@
     r.equips.forEach((e, i) => files.push(`<li class="${i === 0 ? "nou" : ""} ${e.posicio === 1 ? "campio" : ""}">
       <span class="pos">${e.posicio}</span><span class="qui">${nomEquip(e)}${e.posicio === 1 ? ` <span class="cm-trofeu">🏆 ${t.campions}</span>` : ""}</span>
       <span class="det">${e.resolts} ✔ · ${e.errors} ✘</span><span class="pts">${e.punts}</span></li>`));
-    return `<section class="cm-v cm-v-final"><h2>${t.final}</h2><ol class="cm-llista cm-final">${files.join("")}</ol></section>`;
+    return `<section class="cm-v cm-v-final"><h2>${t.final}</h2><ol class="cm-llista cm-final" style="--n:${files.length}">${files.join("")}</ol></section>`;
   }
 
   function pinta() {
@@ -286,7 +288,7 @@
       </header>
       ${mode === "rotacio" && v !== "final" ? `<nav class="cm-modes"><span class="cm-punts">${ROTACIO.map((_, i) =>
         `<i class="${i === pas % ROTACIO.length ? "on" : ""}"></i>`).join("")}</span></nav>` : ""}
-      <div class="cm-pantalla">${cos}</div>
+      <div class="cm-pantalla${v === "tot" ? "" : " cm-omple"}">${cos}</div>
       ${c.comodinsAmagats ? `<p class="cm-avis">${t.comodinsAmagats}</p>` : ""}
       <p class="cm-regles">${textRegles(c.regles)}</p>
       <p class="cm-peu"><button type="button" id="cm-pantalla">${t.pantalla}</button> <span id="cm-xarxa"></span></p>`;
