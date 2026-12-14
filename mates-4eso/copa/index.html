@@ -579,7 +579,9 @@ ${[...E.targetes.map(t => ({ ...t, k: "t" })), ...E.penalitzacions.map(x => ({ .
 // una pàgina per equip, 24 targetes (3 × 8); la primera és la del comodí,
 // ombrejada. Cada targeta porta l'equip, la categoria (o el nom de la
 // partida), la casella del problema i la de la resposta amb tres marques
-// per a les quatre xifres.
+// per a les quatre xifres. Les files fan 31 mm (8 files = 248 mm) i no
+// l'alçada exacta de l'A4: si el navegador hi posa capçaleres, els seus
+// marges o paper carta, la pàgina de l'equip hi continua cabent sencera.
 function targetesPdf() {
   const p = E.partida, R = E.calc.regles;
   const etiqueta = (e) => esc(p.categories ? p.categories.noms[p.categories.equip[e - 1]] : p.nom);
@@ -596,8 +598,8 @@ function targetesPdf() {
   }
   const html = `<!DOCTYPE html><html lang="ca"><head><meta charset="utf-8"><title>${esc(p.nom)} · Targetes</title><style>
 @page{size:A4;margin:8mm}body{margin:0;font-family:Georgia,"Times New Roman",serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.pg{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:repeat(8,1fr);height:281mm;break-after:page}
-.t{border:1px dashed #888;padding:2.5mm 3.5mm;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:31mm;break-after:page;break-inside:avoid}.pg:last-child{break-after:auto}
+.t{border:1px dashed #888;padding:2.5mm 3.5mm;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;break-inside:avoid;overflow:hidden}
 .cap{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #000;padding-bottom:1mm}
 .cap .n{font-size:14pt;font-weight:bold}.cap .c{font-size:7pt;font-style:italic}
 .fila{display:flex;align-items:center;gap:2mm;font-size:9.5pt}.fila .l{width:16mm}
