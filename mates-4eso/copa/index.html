@@ -122,6 +122,7 @@ const ERRORS = {
   ja_comencada: "La partida ja ha començat.",
   comodi_tard: "Han passat els 15 minuts: ja no es pot lliurar el comodí.",
   comodi_ja_lliurat: "Aquest equip ja ha lliurat el comodí.",
+  sense_comodi: "Aquesta partida no té comodí (és a les regles).",
   comodi_ja_resolt: "Aquest equip ja ha encertat aquest problema: el comodí no hi pot anar.",
   solucions: "Les solucions han de ser nombres naturals de fins a 4 xifres.",
   dades: "Falta alguna dada o no és vàlida.",
@@ -147,6 +148,76 @@ function mmss(ms) {
 const hora = (iso) => new Date(iso).toLocaleTimeString("ca-ES", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
 const nomEquip = (e, noms) => (noms && noms[e - 1]) ? `Equip ${e} · ${esc(noms[e - 1])}` : `Equip ${e}`;
 
+// ── Les regles de la partida (per defecte, les de la SCM) ────────────
+const REGLES_SCM = { valorInicial: 20, perMinut: 1, aturaMinut: 0, perError: 2, puntsInicials: 200,
+  bonificacions: [15, 10, 5], superbonificacions: [], penalitzacio: 10, negatius: false,
+  comodi: true, minutsComodi: 15, comodiPerDefecte: 1, amagaComodins: true };
+const llistaTxt = (l) => (l || []).join(", ");
+const llistaNum = (t) => String(t || "").split(/[\s,;]+/).filter(Boolean).map(Number).filter(Number.isInteger);
+
+function formRegles(r) {
+  r = { ...REGLES_SCM, ...(r || {}) };
+  const num = (k, nom, ajuda = "") => `<label class="camp">${nom}<input name="r_${k}" type="number" min="0" value="${r[k]}" style="width:7rem">${ajuda ? `<small class="ajuda" style="margin:0">${ajuda}</small>` : ""}</label>`;
+  const chk = (k, nom) => `<label style="display:flex;gap:.4rem;align-items:center;font-size:.88rem"><input type="checkbox" name="r_${k}" ${r[k] ? "checked" : ""}> ${nom}</label>`;
+  return `<details class="plega"><summary>Regles (per defecte, les de la SCM)</summary>
+    <div class="fila" style="margin-top:.8rem">
+      ${num("valorInicial", "Valor inicial del problema")} ${num("perMinut", "+ per minut")}
+      ${num("aturaMinut", "Deixa de pujar al minut", "0 = mai")} ${num("perError", "+ per error d'un equip")}
+      ${num("puntsInicials", "Punts inicials de l'equip")} ${num("penalitzacio", "Resta per error")}
+    </div>
+    <div class="fila" style="margin-top:.8rem">
+      <label class="camp" style="flex:1 1 14rem">Bonificacions (1r, 2n, 3r…)<input name="r_bonificacions" value="${llistaTxt(r.bonificacions)}"></label>
+      <label class="camp" style="flex:1 1 14rem">Superbonificacions (els primers que ho resolen tot)<input name="r_superbonificacions" value="${llistaTxt(r.superbonificacions)}" placeholder="p. ex. 100, 60, 40"></label>
+    </div>
+    <div class="fila" style="margin-top:.8rem">
+      ${chk("comodi", "Hi ha comodí")} ${num("minutsComodi", "Minuts per lliurar-lo")}
+      ${num("comodiPerDefecte", "Problema per defecte", "0 = cap")} ${chk("amagaComodins", "Amaga els comodins fins llavors")}
+      ${chk("negatius", "Els punts poden ser negatius")}
+    </div>
+    <button type="button" class="btn btn-suau" data-regles-scm style="margin-top:.8rem">Torna a les de la SCM</button>
+  </details>`;
+}
+
+function llegeixRegles(fm) {
+  const v = (k) => fm.elements["r_" + k];
+  if (!v("valorInicial")) return undefined;
+  return {
+    valorInicial: +v("valorInicial").value, perMinut: +v("perMinut").value, aturaMinut: +v("aturaMinut").value,
+    perError: +v("perError").value, puntsInicials: +v("puntsInicials").value, penalitzacio: +v("penalitzacio").value,
+    bonificacions: llistaNum(v("bonificacions").value), superbonificacions: llistaNum(v("superbonificacions").value),
+    comodi: v("comodi").checked, minutsComodi: +v("minutsComodi").value, comodiPerDefecte: +v("comodiPerDefecte").value,
+    amagaComodins: v("amagaComodins").checked, negatius: v("negatius").checked,
+    valorsInicials: fm._valorsInicials || (E && E.partida && E.partida.reglesPropies ? E.partida.reglesPropies.valorsInicials : []),
+  };
+}
+
+function connectaRegles(fm) {
+  const b = fm.querySelector("[data-regles-scm]");
+  if (b) b.onclick = () => {
+    for (const [k, val] of Object.entries(REGLES_SCM)) {
+      const x = fm.elements["r_" + k]; if (!x) continue;
+      if (x.type === "checkbox") x.checked = val; else x.value = Array.isArray(val) ? llistaTxt(val) : val;
+    }
+  };
+}
+
+// Importar problemes i equips d'un text, en el format dels fitxers del
+// BrainStorm: «número;títol;resposta;valor inicial» per als problemes i
+// «número;nom;centre» per als equips. També val una resposta per línia.
+function importa(text) {
+  const problemes = [], equips = [];
+  for (const linia of String(text).split(/\r?\n/)) {
+    const c = linia.split(";").map((x) => x.trim());
+    if (!linia.trim()) continue;
+    if (c.length >= 4) problemes.push({ n: +c[0], resposta: +c[2], valor: c[3] === "" ? null : +c[3] });
+    else if (c.length === 3) equips.push({ n: +c[0], nom: c[1] });
+    else if (c.length === 2) problemes.push({ n: +c[0], resposta: +c[1], valor: null });
+    else if (/^\d+$/.test(c[0])) problemes.push({ n: problemes.length + 1, resposta: +c[0], valor: null });
+  }
+  problemes.sort((a, b) => a.n - b.n); equips.sort((a, b) => a.n - b.n);
+  return { problemes, equips };
+}
+
 // ── Llista de partides i partida nova ────────────────────────────────
 async function llista() {
   const { partides } = await api(null, "GET");
@@ -169,8 +240,35 @@ async function llista() {
         <textarea name="solucions" rows="2" placeholder="625 25 29 …"></textarea></label>
       <label class="camp" style="margin-top:.8rem">Noms dels equips (opcional, un per línia; només noms d'equip, cap nom d'alumne)
         <textarea name="noms" rows="3"></textarea></label>
+      <details class="plega"><summary>Importa problemes i equips d'un text (format BrainStorm)</summary>
+        <p class="ajuda">Una línia per problema, <code>número;títol;resposta;valor inicial</code> (el valor es pot deixar buit), o <code>número;resposta</code>.
+          Una línia per equip, <code>número;nom;centre</code>. Pots enganxar-ho o triar un fitxer .txt.</p>
+        <textarea id="imp-text" rows="5" style="width:100%" placeholder="1;Fulls DIN;625;20&#10;2;Període;25;"></textarea>
+        <p style="margin-top:.5rem"><input type="file" id="imp-fitxer" accept=".txt,text/plain">
+          <button type="button" class="btn btn-suau" id="imp-aplica">Omple el formulari</button> <span id="imp-msg" class="ajuda"></span></p>
+      </details>
+      ${formRegles()}
       <p style="margin-top:1rem"><button class="btn">Crea la partida</button> <span id="err" class="ko"></span></p>
     </form>`;
+  const fn = document.getElementById("nova");
+  connectaRegles(fn);
+  document.getElementById("imp-fitxer").onchange = async (ev) => {
+    const f = ev.target.files[0]; if (f) document.getElementById("imp-text").value = await f.text();
+  };
+  document.getElementById("imp-aplica").onclick = () => {
+    const { problemes, equips } = importa(document.getElementById("imp-text").value);
+    if (problemes.length) {
+      fn.elements.problemes.value = problemes.length;
+      fn.elements.solucions.value = problemes.map(x => x.resposta).join(" ");
+      fn._valorsInicials = problemes.some(x => x.valor !== null) ? problemes.map(x => x.valor) : [];
+    }
+    if (equips.length) {
+      fn.elements.equips.value = equips.length;
+      fn.elements.noms.value = equips.map(x => x.nom).join("\n");
+    }
+    document.getElementById("imp-msg").textContent = `${problemes.length} problemes i ${equips.length} equips llegits.` +
+      (fn._valorsInicials && fn._valorsInicials.length ? " Amb valors inicials propis." : "");
+  };
   document.getElementById("nova").onsubmit = async (ev) => {
     ev.preventDefault();
     const f = new FormData(ev.target);
@@ -180,6 +278,7 @@ async function llista() {
         accio: "crea", nom: f.get("nom"), problemes: +f.get("problemes"), equips: +f.get("equips"),
         durada: +f.get("durada"), solucions: sol.map(Number),
         noms: String(f.get("noms")).split("\n").map(s => s.trim()),
+        regles: llegeixRegles(ev.target),
       });
       location.search = "?p=" + id;
     } catch (e) { document.getElementById("err").textContent = e.message; }
@@ -213,6 +312,7 @@ function pinta() {
         <div class="ajuda" id="rellotge-sub" style="margin:0"></div>
       </div>
     </div>
+    <p class="ajuda">Varios jurats a la vegada: obre aquesta mateixa adreça en un altre mòbil o ordinador amb el teu usuari; les targetes de tots van a la mateixa partida i aquesta pàgina s'actualitza sola.</p>
     <p class="ajuda">Marcador públic (per projectar): <a class="public" href="${esc(public_)}" target="_blank" rel="noopener">${esc(public_)}</a></p>
     ${faltenSol ? `<p class="ko" style="font-weight:600">Falten ${faltenSol} solucions: les targetes d'aquests problemes compten com a errades. Posa-les a «Configuració».</p>` : ""}
     <div class="accions" style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem">
@@ -228,7 +328,7 @@ function pinta() {
     <div class="pantalla-pub">
       <b>Pantalla del marcador</b>
       <span class="vistes">${[["rotacio", "Rotació (cada 10 s)"], ["classificacio", "Classificació"],
-        ["problemes", "Valor dels problemes"], ["matriu", "Matriu equips × problemes"], ["tot", "Tot alhora"]].map(([v, nom]) =>
+        ["problemes", "Valor dels problemes"], ["matriu", "Matriu equips × problemes"], ["evolucio", "Evolució dels punts"], ["tot", "Tot alhora"]].map(([v, nom]) =>
         `<button type="button" data-vista="${v}" aria-pressed="${(p.vista || "rotacio") === v && p.revelats === null}">${nom}</button>`).join("")}</span>
       ${c.estat === "preparada" ? "" : `<div class="revela">
         <b>Revelació final</b> <span class="ajuda">la classificació surt de l'últim al primer, un equip cada cop que premis</span>
@@ -320,7 +420,8 @@ function pinta() {
           <label class="camp">P${i + 1}<input name="s${i}" type="number" min="0" max="9999" value="${p.solucions[i] ?? ""}"></label>`).join("")}</div>
         <label class="camp" style="margin-top:.8rem">Noms dels equips (un per línia; només noms d'equip)
           <textarea name="noms" rows="3">${esc((p.noms || []).join("\n"))}</textarea></label>
-        <p class="ajuda">Si canvies una solució amb la partida en marxa, totes les targetes es tornen a corregir.</p>
+        ${formRegles(E.partida.reglesPropies)}
+        <p class="ajuda">Si canvies una solució o una regla amb la partida en marxa, tot es torna a calcular.</p>
         <p style="margin-top:.8rem"><button class="btn btn-suau">Desa</button> <span id="config-msg" class="ajuda"></span>
           <button type="button" class="btn btn-perill" id="esborra" style="float:right">Esborra la partida</button></p>
       </form>
@@ -398,6 +499,28 @@ function rellotge() {
 setInterval(rellotge, 500);
 
 async function refresca() { await carrega(); pinta(); }
+
+// Amb més d'un jurat, la pàgina es posa al dia sola cada 4 segons, però mai
+// mentre s'està escrivint una targeta o tocant la configuració: es perdria.
+function ocupat() {
+  const a = document.activeElement;
+  if (a && ["INPUT", "TEXTAREA", "SELECT"].includes(a.tagName)) return true;
+  for (const id of ["targeta", "comodi", "penal"]) {
+    const f = document.getElementById(id);
+    if (f && [...f.querySelectorAll("input")].some(x => x.name !== "punts" && x.value !== "" && !(id === "targeta" && x.name === "equip" && +x.value === equipTriat))) return true;
+  }
+  return !!document.querySelector("details.plega[open] #config, #config:focus-within");
+}
+setInterval(async () => {
+  if (!ID || !E || document.hidden || ocupat()) return;
+  try {
+    const abans = JSON.stringify([E.targetes, E.penalitzacions, E.comodins, E.partida]);
+    const nou = await api(null, "GET", "?p=" + encodeURIComponent(ID));
+    if (JSON.stringify([nou.targetes, nou.penalitzacions, nou.comodins, nou.partida]) !== abans) {
+      E = nou; desfase = Date.parse(nou.ara) - Date.now(); pinta();
+    }
+  } catch (e) { /* ja tornarà a provar */ }
+}, 4000);
 
 function connecta() {
   const $ = (id) => document.getElementById(id);
@@ -507,6 +630,7 @@ function connecta() {
     refresca();
   });
 
+  connectaRegles($("config"));
   $("config").onsubmit = async (ev) => {
     ev.preventDefault();
     const fm = ev.target, p = E.partida;
@@ -516,7 +640,7 @@ function connecta() {
     try {
       await post({ accio: "configura", p: ID, nom: fm.elements.nom.value, durada: +fm.elements.durada.value,
         problemes: n, equips: fm.elements.equips ? +fm.elements.equips.value : p.equips, solucions: sol,
-        noms: fm.elements.noms.value.split("\n").map(s => s.trim()) });
+        noms: fm.elements.noms.value.split("\n").map(s => s.trim()), regles: llegeixRegles(fm) });
       await refresca();
       document.getElementById("config-msg").textContent = "Desat.";
     } catch (e) { document.getElementById("config-msg").textContent = e.message; }
