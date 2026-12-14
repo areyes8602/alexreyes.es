@@ -1,0 +1,101 @@
+/* diapositivas.css — vista de presentación de los apuntes (assets/js/diapositivas.js).
+   Las cajas de color siguen saliendo de apunts.css: aquí solo el marco de la
+   diapositiva, el visor y el selector Texto | Diapositivas. */
+
+/* ── Selector y descarga ───────────────────────────────────────────── */
+.vista-apunts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin: 0 0 1rem; }
+.vista-sel { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 8px; overflow: hidden; }
+.vista-sel button {
+  font: 500 0.85rem/1 var(--sans, Inter, system-ui, sans-serif); padding: 0.55rem 0.95rem;
+  background: var(--bg); color: var(--text-soft); border: 0; cursor: pointer;
+}
+.vista-sel button + button { border-left: 1px solid var(--border-strong); }
+.vista-sel button[aria-pressed="true"] { background: var(--ap-teoria-bg); color: var(--ap-teoria-txt); font-weight: 600; }
+.vista-sel button:focus-visible { outline: 2px solid var(--ap-teoria); outline-offset: -2px; }
+.vista-apunts .diapos-baixa { margin: 0; }
+.vista-apunts .pdf-toolbar { margin: 0; display: contents; }
+/* En vista de diapositivas, la barra de PDF del texto no toca. */
+.vista-diapos main [data-pdf-toolbar] { display: none; }
+
+/* ── Visor ─────────────────────────────────────────────────────────── */
+.diapos-visor { outline: none; margin: 0 0 2rem; }
+.diapos-escena {
+  position: relative; width: 100%; overflow: hidden; border: 1px solid var(--border-strong);
+  border-radius: 10px; background: var(--bg); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+.diapos-marc { position: absolute; top: 0; left: 0; width: 1280px; height: 720px; transform-origin: 0 0; }
+.diapos-ctrl { display: flex; align-items: center; justify-content: center; gap: 0.8rem; margin-top: 0.7rem; }
+.diapos-ctrl button {
+  min-width: 2.5rem; height: 2.5rem; border-radius: 8px; border: 1px solid var(--border-strong);
+  background: var(--bg); color: var(--text); font-size: 1.05rem; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.diapos-ctrl button:hover:not(:disabled) { background: var(--bg-hover); }
+.diapos-ctrl button:disabled { opacity: 0.35; cursor: default; }
+.diapos-ctrl .d-pc { margin-left: 0.8rem; }
+.d-num { font: 500 0.9rem var(--sans, Inter, system-ui, sans-serif); color: var(--text-soft); min-width: 5.5rem; text-align: center; font-variant-numeric: tabular-nums; }
+
+/* Pantalla completa: la diapositiva ocupa la pantalla y los mandos quedan abajo. */
+.diapos-visor:fullscreen { background: var(--bg); display: flex; flex-direction: column; padding: 1rem; margin: 0; }
+.diapos-visor:fullscreen .diapos-escena { flex: 1; border: 0; box-shadow: none; border-radius: 0; height: auto; }
+.diapos-visor:fullscreen .diapos-marc { left: 50%; top: 50%; translate: -50% -50%; transform-origin: center; }
+
+/* ── La diapositiva (1280 × 720) ───────────────────────────────────── */
+.diapo {
+  width: 1280px; height: 720px; box-sizing: border-box; padding: 34px 60px 22px;
+  display: flex; flex-direction: column; background: var(--bg); color: var(--text);
+  text-align: left; hyphens: manual;
+}
+.diapo[hidden] { display: none; }
+.diapo-cap {
+  flex: none; font: 600 15px/1.3 var(--sans, Inter, system-ui, sans-serif); color: var(--text-faint);
+  padding-bottom: 10px; margin-bottom: 18px; border-bottom: 1px solid var(--border);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.diapo-cos { flex: 1; min-height: 0; overflow: hidden; position: relative; }
+.diapo-cos.desborda { overflow: auto; }
+.diapo-z { display: flow-root; text-align: left; }
+.diapo-z > :first-child { margin-top: 0; }
+.diapo-z > :last-child { margin-bottom: 0; }
+.diapo-peu {
+  flex: none; display: flex; justify-content: space-between; gap: 2rem; padding-top: 10px; margin-top: 12px;
+  font: 500 13px/1 var(--sans, Inter, system-ui, sans-serif); color: var(--text-faint);
+  border-top: 1px solid var(--border);
+}
+.diapo-peu span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Dentro de la diapositiva, el texto no se justifica ni se parte con guiones. */
+.diapo-z p, .diapo-z li { text-align: left; hyphens: manual; }
+.diapo-z section.apunt-section { margin: 0; padding: 0; border: 0; }
+.diapo-z section.apunt-section > h2 { margin-top: 0; }
+
+/* Continuación de una caja partida. */
+.diapo-cont::after { content: " (" attr(data-cont) ")"; font-weight: 400; opacity: 0.7; }
+
+/* Portada */
+.diapo-portada .diapo-cap, .diapo-portada .diapo-peu span:last-child { visibility: hidden; }
+.diapo-portada .diapo-cos { display: flex; align-items: center; }
+.diapo-portada .diapo-z { width: 100%; }
+.diapo-portada .exam-header { padding: 0; margin: 0; border: 0; }
+.diapo-portada h1 { font-size: 2.6rem; line-height: 1.15; margin: 0.8rem 0 0.6rem; }
+.diapo-portada .exam-header p { font-size: 1.15rem; color: var(--text-soft); max-width: 46rem; }
+.diapo-url { margin-top: 2.2rem; font: 500 0.9rem var(--mono, monospace); color: var(--text-faint); }
+
+/* Mini-app en el PDF: imagen fija con nota. */
+.diapo-app-nota { font-size: 0.8rem; color: var(--text-faint); margin-top: 0.3rem; font-style: italic; }
+
+/* ── Medida (fuera de la pantalla) ─────────────────────────────────── */
+.diapos-mesura { position: fixed; left: -20000px; top: 0; width: 1280px; visibility: hidden; pointer-events: none; }
+
+/* ── Modo PDF (?diapos=pdf) ────────────────────────────────────────── */
+html.diapos-pdf body > *:not(.diapos-tira):not(.diapos-mesura) { display: none !important; }
+html.diapos-pdf { --font: Helvetica, Arial, sans-serif; --sans: Helvetica, Arial, sans-serif; }
+html.diapos-pdf, html.diapos-pdf body { margin: 0; padding: 0; background: #fff; }
+html.diapos-pdf .diapo { page-break-after: always; break-after: page; overflow: hidden; }
+html.diapos-pdf .diapo:last-child { page-break-after: auto; break-after: auto; }
+html.diapos-pdf details > summary { display: none; }
+html.diapos-pdf * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+@media print {
+  html:not(.diapos-pdf) .vista-apunts, html:not(.diapos-pdf) .diapos-visor { display: none !important; }
+  html:not(.diapos-pdf) main article.question-block { display: block !important; }
+}

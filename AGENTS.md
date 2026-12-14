@@ -163,6 +163,31 @@ propias en `distribuciones.js` y enlaces «Para ampliar» a vídeos comprobados.
   de la ficha tipo Prueba 2 de la unidad; nunca preguntas oficiales del IB.
 - No llevan barra de PDF (`<!-- pdf-toolbar: off -->`): son interactivos.
 
+## Vista de diapositivas de los apuntes
+
+Àlex (14/12/2026): los apuntes (Teoría de la unidad y Apuntes de clase) se pueden ver
+también como presentación incrustada y bajar en PDF. Prototipo en IB U13 (teoría
+`u13-distribuciones/` y clases `TANS-4-15-*`, es/ca/en).
+
+- **El HTML no cambia**: `assets/js/diapositivas.js` corta el `<article class="question-block">`
+  en diapositivas 16:9 (1280×720) al vuelo y carga solo su CSS (`assets/css/diapositivas.css`).
+  Las cajas de color salen de `apunts.css` como en el texto.
+- Reglas de corte: cada caja va entera si cabe; si no, se parte por sus hijos y la parte
+  siguiente repite el título con «(cont.)». Los títulos (`h2`, `h3.caso`, `.caso-met`,
+  `.exercise-head`, `.exercise-intro`) se pegan a lo que sigue; el enunciado de un apartado,
+  a su `.apart`; un `<p>` justo antes de una `.mini-app`, a la mini-app. Cada `section` empieza
+  diapositiva. Lo que no cabe ni partido se reduce.
+- En la web: selector «Texto | Diapositivas» (recordado en `localStorage`, `#diapo-N` en la
+  URL), flechas y teclado, pantalla completa. Las soluciones siguen plegadas; al abrir una, la
+  diapositiva se reduce para que quepa. Las mini-apps son las de la página: se mueven a la
+  diapositiva y siguen funcionando.
+- PDF: `?diapos=pdf` monta todas con las soluciones abiertas y las mini-apps como imagen fija
+  con nota. Se engancha con `python3 scripts/add_diapos.py <carpeta>` (raíz; aplica también
+  `/ca/` y `/en/`; `--off` lo quita) y se genera con `node scripts/build_diapos.js`
+  (`--check`, `--force`, manifest `assets/data/diapos-manifest.json`). Nombre:
+  `<carpeta>-diapositivas.pdf` / `-diapositives.pdf` / `-slides.pdf`, junto al HTML.
+- `build_pdfs.js` ignora el bloque `<!-- diapos:start -->…<!-- diapos:end -->` al calcular el hash.
+
 ## Código de colores de los apuntes
 
 Obligatorio en TODA página de apuntes (`/aula/*/apuntes/`, en es, ca y en),
