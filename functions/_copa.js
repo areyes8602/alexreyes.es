@@ -27,7 +27,7 @@
 // d'equip). Viu a la mateixa base D1 que la resta de zones (TUTORIA_DB), en
 // taules pròpies que es creen soles la primera vegada.
 
-import { json, unauthorized } from "./_sessio.js";
+import { json, unauthorized, privateHeaders } from "./_sessio.js";
 
 // Les regles per defecte són les de la SCM. Cada partida les pot canviar
 // (columna `regles`, només les claus que canvien): així la mateixa eina serveix
@@ -130,6 +130,19 @@ export async function asseguraEsquema(db) {
       motiu TEXT,
       ts TEXT NOT NULL,
       anulada INTEGER NOT NULL DEFAULT 0)`),
+    // Els PDF de la prova (un per categoria, si n'hi ha): només a la zona
+    // privada. Van a trossos perquè una fila de D1 no passa de 2 MB.
+    db.prepare(`CREATE TABLE IF NOT EXISTS copa_fitxers (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      partida TEXT NOT NULL,
+      nom TEXT NOT NULL,
+      mida INTEGER NOT NULL,
+      creat TEXT NOT NULL)`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS copa_fitxer_trossos (
+      fitxer INTEGER NOT NULL,
+      n INTEGER NOT NULL,
+      dades BLOB NOT NULL,
+      PRIMARY KEY (fitxer, n))`),
   ]);
   // Columnes posteriors a la primera versió de la taula. D1 no té ADD COLUMN
   // IF NOT EXISTS: si ja hi són, l'ALTER falla i es deixa estar.
@@ -389,7 +402,7 @@ export function vistaPublica(p, calc, araMs) {
       classificacio: [], problemes: [], fets: [],
     };
   }
-  const amaga = calc.regles.comodi && calc.regles.amagaComodins && calc.inici &&
+  const amaga = calc.regles.comodi && calc.regles.amagaComodins && calc.inici && calc.estat === "en_joc" &&
     araMs < Date.parse(calc.inici) + calc.regles.minutsComodi * MINUT;
   if (amaga) {
     resta.comodinsAmagats = true;
@@ -423,6 +436,8 @@ export async function estatPublic(db, id, araMs) {
 // ── L'API privada de cada zona ────────────────────────────────────────
 
 const ID_VALID = /^[a-z0-9]{6,16}$/;
+const MAX_PDF = 20 * 1024 * 1024;   // 20 MB per PDF
+const TROS = 900 * 1024;            // trossos de menys d'1 MB
 
 function nouId() {
   const a = new Uint8Array(6);
@@ -492,6 +507,8 @@ export function fesCopa(zona) {
       targetes: d.targetes.map((t) => ({ ...t, ...(calc.detall[t.id] || { estat: t.anulada ? "anulada" : "fora" }) })),
       comodins: d.comodins,
       penalitzacions: d.penalitzacions.map((x) => ({ ...x, efecte: (calc.detallPen[x.id] || {}).punts ?? 0 })),
+      fitxers: (await db.prepare(`SELECT id, nom, mida, creat FROM copa_fitxers WHERE partida = ? ORDER BY id`)
+        .bind(id).all()).results,
       calc: { ...calc, detall: undefined, detallPen: undefined },
     };
   }
@@ -513,7 +530,21 @@ export function fesCopa(zona) {
     const db = env.TUTORIA_DB;
     try {
       await asseguraEsquema(db);
-      const id = new URL(request.url).searchParams.get("p");
+      const url = new URL(request.url);
+      const id = url.searchParams.get("p");
+      const fitxer = enter(url.searchParams.get("fitxer"), 1, Number.MAX_SAFE_INTEGER);
+      if (id && fitxer) {
+        if (!(await deLaZona(db, id))) return json({ error: "not_found" }, 404);
+        const f = await db.prepare(`SELECT id, nom, mida FROM copa_fitxers WHERE id = ? AND partida = ?`).bind(fitxer, id).first();
+        if (!f) return json({ error: "not_found" }, 404);
+        const { results } = await db.prepare(`SELECT dades FROM copa_fitxer_trossos WHERE fitxer = ? ORDER BY n`).bind(f.id).all();
+        const parts = results.map((x) => new Uint8Array(x.dades));
+        const tot = new Uint8Array(parts.reduce((a, b) => a + b.length, 0));
+        let o = 0; for (const x of parts) { tot.set(x, o); o += x.length; }
+        const nomFitxer = (f.nom || "prova").replace(/[^\w.\- ]+/g, "_") + ".pdf";
+        return new Response(tot, { headers: privateHeaders({ "Content-Type": "application/pdf",
+          "Content-Disposition": `inline; filename="${nomFitxer}"` }) });
+      }
       if (!id) {
         const { results } = await db.prepare(
           `SELECT id, nom, problemes, equips, durada, inici, fi, creada FROM copa_partides
@@ -531,10 +562,35 @@ export function fesCopa(zona) {
     const { request, env } = context;
     if (!(await requireSession(request, env))) return unauthorized();
     if (!env.TUTORIA_DB) return json({ error: "no_db" }, 503);
-    let body;
-    try { body = await request.json(); } catch (e) { return json({ error: "bad_json" }, 400); }
     const db = env.TUTORIA_DB;
     const ara = new Date().toISOString();
+    // Pujar el PDF d'una prova: el cos és el PDF mateix.
+    if ((request.headers.get("content-type") || "").startsWith("application/pdf")) {
+      try {
+        await asseguraEsquema(db);
+        const url = new URL(request.url);
+        const p = await deLaZona(db, url.searchParams.get("p"));
+        if (!p) return json({ error: "not_found" }, 404);
+        const buf = new Uint8Array(await request.arrayBuffer());
+        if (!buf.length || buf.length > MAX_PDF) return json({ error: "mida" }, 413);
+        if (String.fromCharCode(...buf.slice(0, 5)) !== "%PDF-") return json({ error: "no_pdf" }, 400);
+        const nom = (url.searchParams.get("nom") || "Prova").toString().trim().slice(0, 60) || "Prova";
+        const r = await db.prepare(`INSERT INTO copa_fitxers (partida, nom, mida, creat) VALUES (?, ?, ?, ?)`)
+          .bind(p.id, nom, buf.length, ara).run();
+        const fid = r.meta && r.meta.last_row_id;
+        const trossos = [];
+        for (let i = 0, n = 0; i < buf.length; i += TROS, n++) {
+          trossos.push(db.prepare(`INSERT INTO copa_fitxer_trossos (fitxer, n, dades) VALUES (?, ?, ?)`)
+            .bind(fid, n, buf.slice(i, i + TROS)));
+        }
+        await db.batch(trossos);
+        return json({ ok: true, id: fid });
+      } catch (e) {
+        return json({ error: "db", detall: String(e && e.message || e) }, 500);
+      }
+    }
+    let body;
+    try { body = await request.json(); } catch (e) { return json({ error: "bad_json" }, 400); }
 
     try {
       await asseguraEsquema(db);
@@ -664,8 +720,52 @@ export function fesCopa(zona) {
           return json({ ok: true, revelats: n });
         }
 
+        case "esborra_fitxer": {
+          const fid = enter(body.fitxer, 1, Number.MAX_SAFE_INTEGER);
+          const f = fid && await db.prepare(`SELECT id FROM copa_fitxers WHERE id = ? AND partida = ?`).bind(fid, p.id).first();
+          if (!f) return json({ error: "not_found" }, 404);
+          await db.batch([
+            db.prepare(`DELETE FROM copa_fitxer_trossos WHERE fitxer = ?`).bind(f.id),
+            db.prepare(`DELETE FROM copa_fitxers WHERE id = ?`).bind(f.id),
+          ]);
+          return json({ ok: true });
+        }
+
+        // Desfer l'última targeta entrada (la que encara compta): per a un
+        // error de tecleig amb presses.
+        case "desfes": {
+          const t = await db.prepare(
+            `SELECT id, equip, problema, resposta FROM copa_targetes WHERE partida = ? AND anulada = 0
+              ORDER BY id DESC LIMIT 1`).bind(p.id).first();
+          if (!t) return json({ error: "cap" }, 409);
+          await db.prepare(`UPDATE copa_targetes SET anulada = 1 WHERE id = ?`).bind(t.id).run();
+          return json({ ok: true, targeta: t });
+        }
+
+        // Una partida nova igual que aquesta (prova, solucions, categories,
+        // regles, noms i PDF), sense targetes: per tornar a fer servir una prova.
+        case "duplica": {
+          const id = nouId();
+          const nom = ((body.nom ?? "").toString().trim() || p.nom + " (còpia)").slice(0, 80);
+          await db.prepare(
+            `INSERT INTO copa_partides (id, materia, nom, problemes, equips, noms, solucions, durada, creada, regles, categories)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+            .bind(id, materia, nom, p.problemes, p.equips, p.noms, p.solucions, p.durada, ara, p.regles || null,
+              p.categories || null).run();
+          const { results: fs } = await db.prepare(`SELECT id, nom, mida FROM copa_fitxers WHERE partida = ? ORDER BY id`).bind(p.id).all();
+          for (const f of fs) {
+            const r = await db.prepare(`INSERT INTO copa_fitxers (partida, nom, mida, creat) VALUES (?, ?, ?, ?)`)
+              .bind(id, f.nom, f.mida, ara).run();
+            await db.prepare(`INSERT INTO copa_fitxer_trossos (fitxer, n, dades) SELECT ?, n, dades FROM copa_fitxer_trossos WHERE fitxer = ?`)
+              .bind(r.meta.last_row_id, f.id).run();
+          }
+          return json({ ok: true, id });
+        }
+
         case "esborra": {
           await db.batch([
+            db.prepare(`DELETE FROM copa_fitxer_trossos WHERE fitxer IN (SELECT id FROM copa_fitxers WHERE partida = ?)`).bind(p.id),
+            db.prepare(`DELETE FROM copa_fitxers WHERE partida = ?`).bind(p.id),
             db.prepare(`DELETE FROM copa_targetes WHERE partida = ?`).bind(p.id),
             db.prepare(`DELETE FROM copa_comodins WHERE partida = ?`).bind(p.id),
             db.prepare(`DELETE FROM copa_penalitzacions WHERE partida = ?`).bind(p.id),

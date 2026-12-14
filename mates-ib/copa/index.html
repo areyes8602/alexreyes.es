@@ -63,6 +63,10 @@
     border:1px solid var(--border); background:var(--bg); color:var(--text); border-radius:8px; }
   .equips-rapids button[aria-pressed="true"] { background:#0f766e; border-color:#0f766e; color:#fff; }
   .resultat { margin-top:.8rem; font-size:1.15rem; font-weight:700; min-height:1.6em; }
+  .resultat.gran { font-size:1.9rem; line-height:1.25; padding:.5rem .8rem; border-radius:10px; }
+  .resultat.gran.ok { background:#ecfdf5; } .resultat.gran.ko { background:#fef2f2; } .resultat.gran.av { background:#fffbeb; }
+  .resultat .det { display:block; font-size:.95rem; font-weight:600; opacity:.85; margin-top:.15rem; }
+  .fitxers li { display:flex; gap:.6rem; align-items:center; padding:.3rem 0; border-bottom:1px solid var(--border); }
   .resultat.ok { color:#047857; } .resultat.ko { color:#dc2626; } .resultat.av { color:#b45309; }
   .pantalla-pub { margin-top:1rem; padding:.9rem 1.1rem; border:1px solid var(--border); border-radius:var(--radius);
     background:var(--bg-subtle); }
@@ -402,6 +406,9 @@ function pinta() {
         <button type="button" class="btn btn-suau" data-minuts="1">+1 min</button>
         <button type="button" class="btn btn-suau" data-minuts="5">+5 min</button></span>` : ""}
       <button type="button" class="btn btn-suau" id="informe">Informe (PDF)</button>
+      <button type="button" class="btn btn-suau" id="targetes-pdf">Targetes de resposta (PDF)</button>
+      <button type="button" class="btn btn-suau" id="csv">Resultats (CSV)</button>
+      <button type="button" class="btn btn-suau" id="duplica">Duplica la partida</button>
       ${c.estat !== "preparada" ? '<button class="btn btn-perill" id="reinicia">Reinicia (esborra les targetes)</button>' : ""}
     </div>
 
@@ -431,6 +438,7 @@ function pinta() {
         <label class="camp">Problema<input name="problema" type="number" min="1" max="${p.problemes}" required inputmode="numeric"></label>
         <label class="camp">Resposta<input class="resp" name="resposta" type="number" min="0" max="9999" required inputmode="numeric"></label>
         <button class="btn">Registra ⏎</button>
+        <button type="button" class="btn btn-suau" id="desfes" title="Anul·la l'última targeta entrada">↶ Desfés l'última</button>
       </div>
       <div class="resultat" id="resultat"></div>
     </form>
@@ -486,6 +494,20 @@ function pinta() {
         <td><button type="button" class="btn-suau" style="font-size:.78rem;padding:.15rem .5rem;border-radius:6px;cursor:pointer"
           data-anula="${t.id}" data-estat="${t.anulada ? 1 : 0}">${t.anulada ? "recupera" : "anul·la"}</button></td>
       </tr>`).join("") || '<tr><td colspan="7" class="ajuda">Encara cap.</td></tr>'}</tbody></table>
+
+    <h2>PDF de la prova</h2>
+    <p class="ajuda">Es queda aquí, a la zona privada (mai al marcador públic). Amb categories, puja'n un per categoria.</p>
+    <ul class="fitxers" style="list-style:none;padding:0;margin:.3rem 0">${(E.fitxers || []).map(f => `<li>
+      <a href="${API}?p=${encodeURIComponent(ID)}&fitxer=${f.id}" target="_blank" rel="noopener"><b>${esc(f.nom)}</b></a>
+      <span class="ajuda" style="margin:0">${(f.mida / 1048576).toFixed(1)} MB</span>
+      <button type="button" class="btn-suau" style="font-size:.78rem;padding:.15rem .5rem;border-radius:6px;cursor:pointer;margin-left:auto" data-esborra-fitxer="${f.id}">esborra</button></li>`).join("") ||
+      '<li class="ajuda">Encara cap.</li>'}</ul>
+    <form id="puja" class="fila" style="align-items:flex-end">
+      <label class="camp">Nom${p.categories ? `<select name="nom">${p.categories.noms.map(n => `<option>${esc(n)}</option>`).join("")}</select>`
+        : `<input name="nom" value="Prova" style="width:12rem">`}</label>
+      <label class="camp">Fitxer PDF<input type="file" name="fitxer" accept="application/pdf,.pdf" required></label>
+      <button class="btn btn-suau">Puja</button> <span id="puja-msg" class="ajuda"></span>
+    </form>
 
     <details class="plega" ${c.estat === "preparada" ? "open" : ""}>
       <summary>Configuració i solucions</summary>
@@ -551,6 +573,58 @@ ${[...E.targetes.map(t => ({ ...t, k: "t" })), ...E.penalitzacions.map(x => ({ .
   const w = window.open("", "_blank");
   if (!w) { alert("El navegador ha bloquejat la finestra de l'informe: permet les finestres emergents."); return; }
   w.document.write(html); w.document.close();
+}
+
+// Les targetes de resposta per retallar, amb el disseny de les de la Copa:
+// una pàgina per equip, 24 targetes (3 × 8); la primera és la del comodí,
+// ombrejada. Cada targeta porta l'equip, la categoria (o el nom de la
+// partida), la casella del problema i la de la resposta amb tres marques
+// per a les quatre xifres.
+function targetesPdf() {
+  const p = E.partida, R = E.calc.regles;
+  const etiqueta = (e) => esc(p.categories ? p.categories.noms[p.categories.equip[e - 1]] : p.nom);
+  let pags = "";
+  for (let e = 1; e <= p.equips; e++) {
+    pags += '<div class="pg">';
+    pags += R.comodi ? `<div class="t com"><div class="cap"><span class="n">Equip ${e}</span><span class="cw">COMODÍ</span></div>
+      <div class="fila"><span class="l">Problema</span><span class="b"></span><span class="nt">Dobla els punts<br>i la penalització</span></div>
+      <div class="reg">Només els primers ${R.minutsComodi} minuts. Fa efecte des que l'entregueu: poseu-lo en un problema que encara no tingueu bé.</div></div>` : "";
+    for (let k = R.comodi ? 1 : 0; k < 24; k++) pags += `<div class="t"><div class="cap"><span class="n">Equip ${e}</span><span class="c">${etiqueta(e)}</span></div>
+      <div class="fila"><span class="l">Problema</span><span class="b"></span></div>
+      <div class="fila"><span class="l">Resposta</span><span class="b r"></span></div></div>`;
+    pags += "</div>";
+  }
+  const html = `<!DOCTYPE html><html lang="ca"><head><meta charset="utf-8"><title>${esc(p.nom)} · Targetes</title><style>
+@page{size:A4;margin:8mm}body{margin:0;font-family:Georgia,"Times New Roman",serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:repeat(8,1fr);height:281mm;break-after:page}
+.t{border:1px dashed #888;padding:2.5mm 3.5mm;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box}
+.cap{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #000;padding-bottom:1mm}
+.cap .n{font-size:14pt;font-weight:bold}.cap .c{font-size:7pt;font-style:italic}
+.fila{display:flex;align-items:center;gap:2mm;font-size:9.5pt}.fila .l{width:16mm}
+.b{height:8mm;border:1.3px solid #000;display:inline-block;width:12mm}
+.b.r{width:30mm;box-sizing:border-box;background:linear-gradient(#000,#000) 25% 100%/1px 1.8mm no-repeat,linear-gradient(#000,#000) 50% 100%/1px 1.8mm no-repeat,linear-gradient(#000,#000) 75% 100%/1px 1.8mm no-repeat}
+.com{border:2px solid #000;background:#eee}.com .b{background:#fff}.cw{font-size:11pt;font-weight:bold;letter-spacing:.08em}
+.nt{font-size:7pt;font-style:italic;line-height:1.15}.reg{font-size:6.6pt;line-height:1.2;font-style:italic}
+</style></head><body>${pags}<script>window.onload = () => setTimeout(() => window.print(), 300);<\/script></body></html>`;
+  const w = window.open("", "_blank");
+  if (!w) { alert("El navegador ha bloquejat la finestra: permet les finestres emergents."); return; }
+  w.document.write(html); w.document.close();
+}
+
+// Els resultats en CSV (per a un full de càlcul): la classificació i, per a
+// cada problema, els punts i els errors de cada equip.
+function csv() {
+  const p = E.partida, c = E.calc;
+  const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const cap = ["Posició", "Equip", "Nom", ...(p.categories ? ["Categoria"] : []), "Punts", "Resolts", "Errors", "Comodí", "Punts al comodí",
+    ...c.problemes.flatMap(x => [`P${x.n} punts`, `P${x.n} errors`])];
+  const files = c.classificacio.map(e => [e.posicio, e.equip, e.nom || "", ...(p.categories ? [e.categoria] : []), e.punts, e.resolts, e.errors,
+    e.comodi ? "P" + e.comodi : "", e.puntsComodi, ...c.problemes.flatMap(x => [e.cel[x.n].ok ? e.cel[x.n].punts : "", e.cel[x.n].errors])]);
+  const text = "\ufeff" + [cap, ...files].map(f => f.map(q).join(";")).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
+  a.download = (p.nom || "copa").replace(/[^\w\- ]+/g, "_") + ".csv";
+  document.body.appendChild(a); a.click(); a.remove();
 }
 
 // Quin lloc es destaparà ara, i de quin equip és (només ho veu el jurat).
@@ -627,6 +701,37 @@ function connecta() {
     try { await post({ accio: "minuts", p: ID, minuts: +b.dataset.minuts }); refresca(); } catch (e) { alert(e.message); }
   });
   $("informe").onclick = () => informe();
+  $("targetes-pdf").onclick = () => targetesPdf();
+  $("csv").onclick = () => csv();
+  $("duplica").onclick = async () => {
+    const nom = prompt("Nom de la partida nova (mateixa prova, solucions, categories, regles i PDF; sense targetes):", E.partida.nom);
+    if (nom === null) return;
+    try { const { id } = await post({ accio: "duplica", p: ID, nom }); location.search = "?p=" + id; } catch (e) { alert(e.message); }
+  };
+  if ($("desfes")) $("desfes").onclick = async () => {
+    try {
+      const { targeta: t } = await post({ accio: "desfes", p: ID });
+      await refresca();
+      const r = $("resultat"); r.className = "resultat gran av";
+      r.innerHTML = esc(`↶ Anul·lada: Equip ${t.equip} · P${t.problema} · ${t.resposta}`) + `<span class="det">Es pot recuperar a la llista de targetes.</span>`;
+    } catch (e) { alert(e.codi === "cap" ? "No hi ha cap targeta per desfer." : e.message); }
+  };
+  $("puja").onsubmit = async (ev) => {
+    ev.preventDefault();
+    const fp = ev.target, f = fp.elements.fitxer.files[0], msg = $("puja-msg");
+    if (!f) return;
+    if (f.size > 20 * 1048576) { msg.textContent = "Massa gran (màxim 20 MB)."; return; }
+    msg.textContent = "Pujant…";
+    const r = await fetch(`${API}?p=${encodeURIComponent(ID)}&nom=${encodeURIComponent(fp.elements.nom.value)}`,
+      { method: "POST", headers: { "content-type": "application/pdf" }, body: f });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) { msg.textContent = d.error === "no_pdf" ? "No és un PDF." : d.error === "mida" ? "Massa gran (màxim 20 MB)." : "Error: " + (d.error || r.status); return; }
+    refresca();
+  };
+  cos.querySelectorAll("[data-esborra-fitxer]").forEach(b => b.onclick = async () => {
+    if (!confirm("Esborrar aquest PDF?")) return;
+    await post({ accio: "esborra_fitxer", p: ID, fitxer: +b.dataset.esborraFitxer }); refresca();
+  });
   const fp = $("penal");
   if (fp) fp.onsubmit = async (ev) => {
     ev.preventDefault();
@@ -681,10 +786,14 @@ function connecta() {
         equipTriat = null;
         pinta();
         const r = $("resultat");
-        if (t.estat === "correcta") { r.className = "resultat ok"; r.textContent = `✔ Equip ${t.equip} · P${t.problema} correcta · +${t.punts}${t.doble ? " (comodí ×2)" : ""}`; }
-        else if (t.estat === "errada") { r.className = "resultat ko"; r.textContent = `✘ Equip ${t.equip} · P${t.problema} errada (${t.resposta}) · ${t.punts}${t.doble ? " (comodí ×2)" : ""}`; }
-        else { r.className = "resultat av"; r.textContent = `Equip ${t.equip} ja havia resolt el P${t.problema}: no compta.`; }
-        if (d.sensesolucio) r.textContent += " · ATENCIÓ: aquest problema no té solució posada";
+        // Confirmació gran: equip, problema i resposta tal com s'han entrat,
+        // per veure d'una ullada un error de tecleig.
+        const cat = E.partida.categories ? " · " + E.partida.categories.noms[E.partida.categories.equip[t.equip - 1]] : "";
+        const cap = `Equip ${t.equip}${cat} · P${t.problema} · ${t.resposta} → `;
+        if (t.estat === "correcta") { r.className = "resultat gran ok"; r.innerHTML = esc(cap + `✔ correcta`) + `<span class="det">+${t.punts}${t.doble ? " (comodí ×2)" : ""}</span>`; }
+        else if (t.estat === "errada") { r.className = "resultat gran ko"; r.innerHTML = esc(cap + `✘ errada`) + `<span class="det">${t.punts}${t.doble ? " (comodí ×2)" : ""}</span>`; }
+        else { r.className = "resultat gran av"; r.innerHTML = esc(cap + "no compta") + `<span class="det">L'equip ja havia resolt aquest problema.</span>`; }
+        if (d.sensesolucio) r.innerHTML += `<span class="det">ATENCIÓ: aquest problema no té solució posada</span>`;
       } catch (e) { res.className = "resultat ko"; res.textContent = e.message; }
     };
   }
