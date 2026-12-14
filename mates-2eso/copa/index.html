@@ -86,6 +86,13 @@
   .doble { color:#b45309; font-weight:700; }
   .solucions { display:grid; grid-template-columns:repeat(auto-fill, minmax(6.5rem, 1fr)); gap:.5rem; }
   .solucions input { width:100%; text-align:center; }
+  .cats-sol { border-collapse:collapse; margin:.4rem 0; }
+  .cats-sol th, .cats-sol td { padding:.2rem .25rem; font-size:.85rem; }
+  .cats-sol input { width:4.6rem; text-align:center; }
+  .cats-eq { display:flex; flex-wrap:wrap; gap:.4rem .9rem; margin:.4rem 0; }
+  .cats-eq label { font-size:.88rem; }
+  .cat-xip { display:inline-block; font-size:.72rem; font-weight:700; padding:.05rem .45rem; border-radius:999px;
+    background:var(--bg-subtle); border:1px solid var(--border); color:var(--text-soft); margin-left:.3rem; }
   details.plega { border:1px solid var(--border); border-radius:var(--radius); padding:.8rem 1rem; margin-top:1.4rem; }
   details.plega > summary { cursor:pointer; font-weight:600; }
   .llista-p a { display:flex; justify-content:space-between; gap:1rem; padding:.6rem .2rem;
@@ -221,6 +228,74 @@ function importa(text) {
 }
 
 // ── Llista de partides i partida nova ────────────────────────────────
+// ── Categories (l'Àlex, 14/12/2026) ──────────────────────────────────
+// Opcionals. Cada equip en té una i cada categoria té les seves solucions,
+// amb el mateix nombre de problemes: així s'entrenen alhora cursos diferents,
+// cadascun amb la seva prova. El valor dels problemes va per categoria.
+const nomsCats = (txt) => String(txt || "").split(/[,;\n]+/).map(x => x.trim()).filter(Boolean).slice(0, 8);
+
+function blocCategories(cats) {
+  return `<details class="plega" ${cats ? "open" : ""}><summary>Categories (opcional)</summary>
+    <p class="ajuda">Per fer competir categories diferents, cadascuna amb la seva prova i el mateix nombre de problemes
+      (p. ex. «1ESO, 2ESO, 3ESO, 4ESO» o «Junior, Cadet»). Cada targeta es corregeix amb les solucions de la categoria del seu equip
+      i el valor de cada problema compta només amb els equips de la seva categoria. Deixa-ho buit per a una sola prova.</p>
+    <label class="camp">Categories, separades per comes<input name="cats" value="${esc(cats ? cats.noms.join(", ") : "")}" placeholder="1ESO, 2ESO, 3ESO, 4ESO"></label>
+    <div class="cats-detall"></div></details>`;
+}
+
+// Torna a pintar les solucions per categoria i la categoria de cada equip,
+// conservant el que ja s'hi havia escrit.
+function connectaCategories(fm, problemes, equips, inicial) {
+  const cap = fm.querySelector(".cats-detall");
+  let dades = inicial ? JSON.parse(JSON.stringify(inicial)) : null;
+  const llegeix = () => {
+    const noms = nomsCats(fm.elements.cats.value);
+    if (noms.length < 2) return null;
+    const n = problemes(), q = equips();
+    const vells = dades ? dades.noms : [];
+    const solucions = noms.map((nom, c) => Array.from({ length: n }, (_, i) => {
+      const x = fm.elements[`cs${c}_${i}`];
+      if (x) return x.value === "" ? null : +x.value;
+      const vc = vells.indexOf(nom);
+      return vc >= 0 && dades.solucions[vc] ? (dades.solucions[vc][i] ?? null) : null;
+    }));
+    const equip = Array.from({ length: q }, (_, e) => {
+      const x = fm.elements[`ce${e}`];
+      if (x) return Math.min(+x.value, noms.length - 1);
+      const vc = dades ? noms.indexOf(vells[dades.equip[e]]) : -1;
+      return vc >= 0 ? vc : 0;
+    });
+    return { noms, equip, solucions };
+  };
+  const pinta = () => {
+    const d = llegeix();
+    fm.querySelectorAll(".sol-unica").forEach(x => { x.style.display = d ? "none" : ""; });
+    if (!d) { cap.innerHTML = ""; dades = null; return; }
+    // Si han canviat els noms, es recol·loquen pels noms abans de pintar.
+    const n = problemes();
+    cap.innerHTML = `<p class="camp" style="margin:.8rem 0 .2rem">Solucions de cada categoria</p>
+      <div style="overflow-x:auto"><table class="cats-sol"><tr><th></th>${Array.from({ length: n }, (_, i) => `<th>P${i + 1}</th>`).join("")}</tr>
+      ${d.noms.map((nom, c) => `<tr><th style="text-align:left">${esc(nom)}</th>${Array.from({ length: n }, (_, i) =>
+        `<td><input type="number" min="0" max="9999" name="cs${c}_${i}" value="${d.solucions[c][i] ?? ""}"></td>`).join("")}</tr>`).join("")}</table></div>
+      <p class="camp" style="margin:.8rem 0 .2rem">Categoria de cada equip</p>
+      <div class="cats-eq">${d.equip.map((ci, e) => `<label>Equip ${e + 1}
+        <select name="ce${e}">${d.noms.map((nom, c) => `<option value="${c}" ${c === ci ? "selected" : ""}>${esc(nom)}</option>`).join("")}</select></label>`).join("")}</div>`;
+    dades = d;
+  };
+  // En canviar els noms de les categories, els camps vells ja no valen: es
+  // desen abans i es tornen a pintar pel nom.
+  fm.elements.cats.addEventListener("change", () => { dades = llegeixPerNom(); cap.innerHTML = ""; pinta(); });
+  const llegeixPerNom = () => {
+    if (!dades) return null;
+    const vell = { noms: dades.noms, equip: dades.equip.map((_, e) => fm.elements[`ce${e}`] ? +fm.elements[`ce${e}`].value : dades.equip[e]),
+      solucions: dades.noms.map((_, c) => dades.solucions[c].map((v, i) => { const x = fm.elements[`cs${c}_${i}`]; return x ? (x.value === "" ? null : +x.value) : v; })) };
+    return vell;
+  };
+  ["problemes", "equips"].forEach(k => fm.elements[k] && fm.elements[k].addEventListener("change", () => { dades = llegeixPerNom(); cap.innerHTML = ""; pinta(); }));
+  pinta();
+  return () => llegeix();
+}
+
 async function llista() {
   const { partides } = await api(null, "GET");
   cos.innerHTML = `
@@ -238,7 +313,7 @@ async function llista() {
         <label class="camp">Equips<input name="equips" type="number" min="1" max="20" value="6" style="width:6rem"></label>
         <label class="camp">Durada (min)<input name="durada" type="number" min="1" max="300" value="50" style="width:7rem"></label>
       </div>
-      <label class="camp" style="margin-top:.8rem">Solucions, en ordre (separades per espais, comes o salts de línia)
+      <label class="camp sol-unica" style="margin-top:.8rem">Solucions, en ordre (separades per espais, comes o salts de línia)
         <textarea name="solucions" rows="2" placeholder="625 25 29 …"></textarea></label>
       <label class="camp" style="margin-top:.8rem">Noms dels equips (opcional, un per línia; només noms d'equip, cap nom d'alumne)
         <textarea name="noms" rows="3"></textarea></label>
@@ -249,11 +324,13 @@ async function llista() {
         <p style="margin-top:.5rem"><input type="file" id="imp-fitxer" accept=".txt,text/plain">
           <button type="button" class="btn btn-suau" id="imp-aplica">Omple el formulari</button> <span id="imp-msg" class="ajuda"></span></p>
       </details>
+      ${blocCategories(null)}
       ${formRegles()}
       <p style="margin-top:1rem"><button class="btn">Crea la partida</button> <span id="err" class="ko"></span></p>
     </form>`;
   const fn = document.getElementById("nova");
   connectaRegles(fn);
+  const catsNova = connectaCategories(fn, () => +fn.elements.problemes.value || 1, () => +fn.elements.equips.value || 1, null);
   document.getElementById("imp-fitxer").onchange = async (ev) => {
     const f = ev.target.files[0]; if (f) document.getElementById("imp-text").value = await f.text();
   };
@@ -280,7 +357,7 @@ async function llista() {
         accio: "crea", nom: f.get("nom"), problemes: +f.get("problemes"), equips: +f.get("equips"),
         durada: +f.get("durada"), solucions: sol.map(Number),
         noms: String(f.get("noms")).split("\n").map(s => s.trim()),
-        regles: llegeixRegles(ev.target),
+        regles: llegeixRegles(ev.target), categories: catsNova(),
       });
       location.search = "?p=" + id;
     } catch (e) { document.getElementById("err").textContent = e.message; }
@@ -300,7 +377,8 @@ async function carrega() {
 function pinta() {
   const p = E.partida, c = E.calc;
   const public_ = location.origin + "/copa/?p=" + p.id;
-  const faltenSol = p.solucions.filter(s => s === null || s === undefined).length;
+  const faltenSol = (p.categories ? p.categories.solucions.flat() : p.solucions).filter(s => s === null || s === undefined).length;
+  const catEq = (e) => p.categories ? `<span class="cat-xip">${esc(p.categories.noms[p.categories.equip[e - 1]])}</span>` : "";
   cos.innerHTML = `
     <div class="cap">
       <div>
@@ -387,20 +465,21 @@ function pinta() {
     <h2>Classificació</h2>
     <table class="t"><thead><tr><th>#</th><th>Equip</th><th>Punts</th><th>Resolts</th><th>Errors</th><th>Comodí</th></tr></thead>
       <tbody>${c.classificacio.map(e => `<tr>
-        <td>${e.posicio}</td><td>${nomEquip(e.equip, p.noms)}</td><td class="n"><b>${e.punts}</b></td>
+        <td>${e.posicio}</td><td>${nomEquip(e.equip, p.noms)}${catEq(e.equip)}</td><td class="n"><b>${e.punts}</b></td>
         <td class="n">${e.resolts}</td><td class="n">${e.errors}</td>
         <td>${e.comodi ? "P" + e.comodi + (e.comodiTriat ? "" : " (per defecte)") +
           ` <button type="button" class="btn-suau" style="font-size:.75rem;padding:.1rem .4rem;border-radius:6px;cursor:pointer" data-corregeix="${e.equip}">corregeix</button>` : "—"}</td>
       </tr>`).join("")}</tbody></table>
 
     <h2>Valor dels problemes ara</h2>
-    <table class="t"><thead><tr>${c.problemes.map(pr => `<th class="n">P${pr.n}</th>`).join("")}</tr></thead>
-      <tbody><tr>${c.problemes.map(pr => `<td class="n">${pr.valor}${pr.resolt ? " ✓" : ""}</td>`).join("")}</tr></tbody></table>
+    <table class="t"><thead><tr>${c.categories ? "<th></th>" : ""}${c.problemes.map(pr => `<th class="n">P${pr.n}</th>`).join("")}</tr></thead>
+      <tbody>${(c.categories || [{ nom: null, problemes: c.problemes }]).map(k => `<tr>${k.nom !== null ? `<th>${esc(k.nom)}</th>` : ""}${
+        k.problemes.map(pr => `<td class="n">${pr.valor}${pr.resolt ? " ✓" : ""}</td>`).join("")}</tr>`).join("")}</tbody></table>
 
     <h2>Targetes (${E.targetes.length})</h2>
     <table class="t"><thead><tr><th>Hora</th><th>Equip</th><th>Problema</th><th>Resposta</th><th>Resultat</th><th class="n">Punts</th><th></th></tr></thead>
       <tbody>${E.targetes.slice().reverse().map(t => `<tr class="${t.anulada ? "anulada" : ""}">
-        <td>${hora(t.ts)}</td><td>${t.equip}</td><td>P${t.problema}</td><td class="n">${t.resposta}</td>
+        <td>${hora(t.ts)}</td><td>${t.equip}${catEq(t.equip)}</td><td>P${t.problema}</td><td class="n">${t.resposta}</td>
         <td>${t.anulada ? "anul·lada" : t.estat === "correcta" ? '<span class="ok">✔ correcta</span>'
           : t.estat === "errada" ? '<span class="ko">✘ errada</span>' : "ja resolt: no compta"}${t.doble ? ' <span class="doble">×2</span>' : ""}</td>
         <td class="n">${t.anulada ? "" : (t.punts > 0 ? "+" : "") + (t.punts ?? "")}</td>
@@ -417,11 +496,12 @@ function pinta() {
           ${p.inici ? "" : `<label class="camp">Problemes<input name="problemes" type="number" min="1" max="40" value="${p.problemes}" style="width:6rem"></label>
           <label class="camp">Equips<input name="equips" type="number" min="1" max="20" value="${p.equips}" style="width:6rem"></label>`}
         </div>
-        <p class="camp" style="margin:.9rem 0 .3rem">Solucions</p>
-        <div class="solucions">${Array.from({ length: p.problemes }, (_, i) => `
+        <p class="camp sol-unica" style="margin:.9rem 0 .3rem">Solucions</p>
+        <div class="solucions sol-unica">${Array.from({ length: p.problemes }, (_, i) => `
           <label class="camp">P${i + 1}<input name="s${i}" type="number" min="0" max="9999" value="${p.solucions[i] ?? ""}"></label>`).join("")}</div>
         <label class="camp" style="margin-top:.8rem">Noms dels equips (un per línia; només noms d'equip)
           <textarea name="noms" rows="3">${esc((p.noms || []).join("\n"))}</textarea></label>
+        ${blocCategories(p.categories)}
         ${formRegles(E.partida.reglesPropies)}
         <p class="ajuda">Si canvies una solució o una regla amb la partida en marxa, tot es torna a calcular.</p>
         <p style="margin-top:.8rem"><button class="btn btn-suau">Desa</button> <span id="config-msg" class="ajuda"></span>
@@ -449,7 +529,7 @@ function informe() {
 <p class="sub">Copa Cangur · ${p.inici ? new Date(p.inici).toLocaleString("ca-ES") : "no començada"} · ${p.problemes} problemes · ${p.equips} equips · ${p.durada} min</p>
 <h2>Classificació</h2>
 <table><tr><th>#</th><th>Equip</th><th>Punts</th><th>Resolts</th><th>Errors</th><th>Comodí</th><th>Punts al comodí</th><th>Penalitzacions</th></tr>
-${c.classificacio.map(e => `<tr><td>${e.posicio}</td><td class="e">${noms(e.equip)}</td><td><b>${e.punts}</b></td><td>${e.resolts}</td><td>${e.errors}</td>
+${c.classificacio.map(e => `<tr><td>${e.posicio}</td><td class="e">${noms(e.equip)}${e.categoria ? " · " + esc(e.categoria) : ""}</td><td><b>${e.punts}</b></td><td>${e.resolts}</td><td>${e.errors}</td>
 <td>${e.comodi ? "P" + e.comodi + (e.comodiTriat ? "" : " (per defecte)") : "—"}</td><td>${e.puntsComodi}</td><td>${e.penalitzacions || 0}</td></tr>`).join("")}</table>
 <h2>Equips × problemes</h2>
 <table><tr><th></th>${c.problemes.map(x => `<th>P${x.n}</th>`).join("")}</tr>
@@ -458,7 +538,7 @@ ${c.classificacio.slice().sort((a, b) => a.equip - b.equip).map(e => `<tr><td cl
   return `<td class="${cl}">${k.ok ? "✔ " + k.punts : ""}${k.errors ? " ✘" + k.errors : ""}</td>`; }).join("")}</tr>`).join("")}</table>
 <h2>Problemes</h2>
 <table><tr><th>Problema</th><th>Solució</th><th>Valor final</th><th>Resolts</th><th>Errors abans de resoldre'l</th></tr>
-${c.problemes.map(x => `<tr><td>P${x.n}</td><td>${p.solucions[x.n - 1] ?? "—"}</td><td>${x.valor}</td><td>${x.resolts}</td><td>${x.errors}</td></tr>`).join("")}</table>
+${(c.categories || [{ nom: null, problemes: c.problemes }]).map((k, ci) => k.problemes.map(x => `<tr><td>${k.nom !== null ? esc(k.nom) + " · " : ""}P${x.n}</td><td>${(p.categories ? p.categories.solucions[ci] : p.solucions)[x.n - 1] ?? "—"}</td><td>${x.valor}</td><td>${x.resolts}</td><td>${x.errors}</td></tr>`).join("")).join("")}</table>
 <h2>Targetes i penalitzacions</h2>
 <table><tr><th>Hora</th><th>Equip</th><th>Problema</th><th>Resposta</th><th>Resultat</th><th>Punts</th></tr>
 ${[...E.targetes.map(t => ({ ...t, k: "t" })), ...E.penalitzacions.map(x => ({ ...x, k: "p" }))]
@@ -633,6 +713,9 @@ function connecta() {
   });
 
   connectaRegles($("config"));
+  const fmc = $("config");
+  const catsConfig = connectaCategories(fmc, () => fmc.elements.problemes ? +fmc.elements.problemes.value : E.partida.problemes,
+    () => fmc.elements.equips ? +fmc.elements.equips.value : E.partida.equips, E.partida.categories);
   $("config").onsubmit = async (ev) => {
     ev.preventDefault();
     const fm = ev.target, p = E.partida;
@@ -642,7 +725,7 @@ function connecta() {
     try {
       await post({ accio: "configura", p: ID, nom: fm.elements.nom.value, durada: +fm.elements.durada.value,
         problemes: n, equips: fm.elements.equips ? +fm.elements.equips.value : p.equips, solucions: sol,
-        noms: fm.elements.noms.value.split("\n").map(s => s.trim()), regles: llegeixRegles(fm) });
+        noms: fm.elements.noms.value.split("\n").map(s => s.trim()), regles: llegeixRegles(fm), categories: catsConfig() });
       await refresca();
       document.getElementById("config-msg").textContent = "Desat.";
     } catch (e) { document.getElementById("config-msg").textContent = e.message; }

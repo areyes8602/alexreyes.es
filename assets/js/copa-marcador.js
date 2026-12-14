@@ -174,7 +174,8 @@
   const API = "/copa/api/estat" + (params.get("p") ? "?p=" + encodeURIComponent(params.get("p")) : "");
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const nomEquip = (e) => `${t.equip} ${e.equip}` + (e.nom ? ` <small>${esc(e.nom)}</small>` : "");
+  const nomEquip = (e) => `${t.equip} ${e.equip}` + (e.nom ? ` <small>${esc(e.nom)}</small>` : "") +
+    (e.categoria ? ` <span class="cm-cat">${esc(e.categoria)}</span>` : "");
 
   // El selector d'idioma conserva la partida (?p=) i la pantalla (?v=).
   const enllacosIdioma = () => document.querySelectorAll(".lang-sw a").forEach((a) => {
@@ -227,6 +228,19 @@
   }
 
   function seccioProblemes(c) {
+    // Amb categories: una fila per categoria i una columna per problema, cada
+    // casella amb el valor que té ara (es congela quan algú de la categoria l'encerta).
+    if (c.categories) {
+      const maxC = Math.max(...c.categories.flatMap((k) => k.problemes.map((p) => p.valor)), 1);
+      return `<section class="cm-v cm-v-prob">
+      <h2>${t.problemes}</h2>
+      <div class="cm-graella cm-prob-cats" style="--n:${c.categories.length + 1}"><table>
+        <thead><tr><th></th>${c.problemes.map((p) => `<th>P${p.n}</th>`).join("")}</tr></thead>
+        <tbody>${c.categories.map((k) => `<tr><th><span class="cm-cat">${esc(k.nom)}</span></th>${k.problemes.map((p) =>
+          `<td class="cel ${p.resolt ? "fix" : "obert"}" style="--f:${(p.valor / maxC).toFixed(2)}">${p.valor}${p.resolt ? " 🔒" : ""}</td>`).join("")}</tr>`).join("")}</tbody>
+      </table></div>
+    </section>`;
+    }
     const max = Math.max(...c.problemes.map((p) => p.valor), 1);
     return `<section class="cm-v cm-v-prob">
       <h2>${t.problemes}</h2>
@@ -256,7 +270,7 @@
       <h2>${t.matriu}</h2>
       <div class="cm-graella" style="--n:${c.classificacio.length + 1}"><table>
         <thead><tr><th></th>${c.problemes.map((pr) => `<th>P${pr.n}</th>`).join("")}<th>${t.punts}</th></tr></thead>
-        <tbody>${c.classificacio.slice().sort((a, b) => a.equip - b.equip).map((e) => `<tr>
+        <tbody>${c.classificacio.slice().sort((a, b) => (a.categoria || "").localeCompare(b.categoria || "") || a.equip - b.equip).map((e) => `<tr>
           <th>${nomEquip(e)}</th>${c.problemes.map((pr) => cel(e, pr.n)).join("")}<td class="tot">${e.punts}</td></tr>`).join("")}
         </tbody>
       </table></div>
