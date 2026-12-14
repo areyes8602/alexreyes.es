@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ca" data-versions="es=/aula/ccss-1btl/apuntes/funcions-elementals-1/01-concepte-de-funcio/ ca=/ca/aula/ccss-1btl/apuntes/funcions-elementals-1/01-concepte-de-funcio/ en=/en/aula/ccss-1btl/apuntes/funcions-elementals-1/01-concepte-de-funcio/">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1. Concepte de funció · Funcions elementals I · Mat. Aplicades CCSS 1r BTL</title>
+<meta name="description" content="Teoria de Funcions elementals I (1r BTL CCSS): què és una funció, la prova de la recta vertical, imatges i antiimatges.">
+<meta name="robots" content="index, follow">
+<script>(function(){var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);else document.documentElement.setAttribute('data-theme','light');})();</script>
+<script src="/assets/js/lang-persist.js?v=202612102213"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous"></noscript>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="/style.css?v=202612102213">
+<link rel="stylesheet" href="/assets/css/aula.css?v=202612102213">
+<link rel="stylesheet" href="/assets/css/examenes.css?v=202612102213">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+/* Per ampliar: cada recurs amb la seva icona (vídeo o web interactiva). */
+.recursos ul { list-style: none; padding-left: 0; }
+.recursos li { display: grid; grid-template-columns: 1.6rem 1fr; column-gap: 0.4rem; align-items: start; margin: 0.45rem 0; }
+.recursos li a { font-weight: 500; }
+.rec-ic { width: 1.25rem; height: 1.25rem; margin-top: 0.1rem; color: var(--text-faint); grid-row: span 2; }
+.rec-video .rec-ic { color: #dc2626; }
+.rec-web .rec-ic { color: var(--ap-teoria); }
+.rec-meta { grid-column: 2; display: block; }
+/* Temari oficial, quadernet de fórmules i casos */
+.temario { font-size: 0.88rem; color: var(--text-soft); margin: -0.4rem 0 1.2rem; }
+.temario .tm { display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--ap-teoria); border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35rem; margin-right: 0.3rem; }
+.fb { font-size: 0.8rem; margin: -0.2rem 0 0.7rem; color: var(--text-soft); }
+.fb::before { display: inline-block; width: 1.1em; font-weight: 700; }
+.fb-si::before { content: "✓"; color: #15803d; }
+.fb-no::before { content: "!"; color: #b45309; }
+span.fb { display: inline; margin: 0 0 0 0.3rem; }
+td.fb-si, td.fb-no { font-weight: 600; white-space: nowrap; }
+td.fb-si { color: #15803d; } td.fb-no { color: #b45309; }
+h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+.caso-met { color: var(--text-soft); margin: 0.3rem 0 0.8rem; }
+.example-box h3 .tipo { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); margin-left: 0.4rem; }
+.formules-clau td:first-child { white-space: nowrap; }
+.ficha-prob .statement { margin-top: 0.6rem; }
+/* Mini-app d'intervals */
+.ch-mu { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-int { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-int.fora { stroke: #dc2626; }
+.ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
+.ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
+.ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
+/* Problemes d'examen: plegats com a targetes */
+.prob-card { border: 1px solid var(--border-strong); border-left: 4px solid #d97706; border-radius: 8px; margin: 0.8rem 0; background: var(--bg); }
+.prob-card > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.85rem 1rem; }
+.prob-card > summary::-webkit-details-marker { display: none; }
+.prob-card > summary::after { content: "▸"; grid-column: 2; grid-row: 1; color: var(--text-faint); transition: transform 0.15s; }
+.prob-card[open] > summary::after { transform: rotate(90deg); }
+.prob-card > summary:hover { background: var(--bg-hover); }
+.prob-card .pc-t { font-weight: 600; }
+.prob-card .pc-d { grid-column: 1; font-size: 0.88rem; color: var(--text-soft); }
+.prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
+.prob-card[open] > summary { border-bottom: 1px solid var(--border); }
+.prob-card > .statement { padding: 0.4rem 1rem 1rem; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
+p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
+.fb-comp::before { content: "+"; color: var(--text-faint); }
+td.fb-comp { color: var(--text-faint); font-weight: 600; white-space: nowrap; }
+/* Índex de la pàgina: una llista en dues columnes, sense caixes. */
+.dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
+.dist-index li { break-inside: avoid; margin: 0.15rem 0; }
+/* Per ampliar: llista d'enllaços amb el canal i la durada en gris. */
+.recursos { margin: 1.2rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
+.recursos h3 { font-size: 0.82rem; font-weight: 600; color: var(--text-soft); margin: 0 0 0.3rem; }
+.recursos ul { margin: 0; padding-left: 1.1rem; font-size: 0.92rem; }
+.recursos li { margin: 0.25rem 0; }
+.rec-meta { color: var(--text-faint); font-size: 0.84rem; }
+/* Mini-apps: un sol requadre neutre amb els controls, el gràfic i el resultat. */
+.mini-app { border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem 1rem 0.8rem; margin: 1rem 0 1.2rem; }
+.ma-ctls { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; align-items: center; margin-bottom: 0.4rem; font-size: 0.9rem; }
+.ma-ctl { display: flex; align-items: center; gap: 0.5rem; }
+.ma-ctl input[type=range] { width: 9rem; accent-color: var(--ap-teoria); }
+.ma-ctl input[type=text], .ma-ctl select, .ma-taula input { font: inherit; font-size: 0.9rem; padding: 0.2rem 0.4rem; border: 1px solid var(--border-strong); border-radius: 5px; background: var(--bg); color: var(--text); }
+.ma-lab { color: var(--text-soft); white-space: nowrap; }
+.ma-ctl { min-width: 0; max-width: 100%; }
+.ma-ctl select { min-width: 0; max-width: 100%; }
+.ma-lab b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ma-inv { margin-top: 0.3rem; }
+.ma-btn { padding: 0.25rem 0.8rem; font-size: 0.85rem; min-height: 0; height: auto; }
+.ma-svg { display: block; width: 100%; height: auto; max-height: 300px; }
+.ma-out { font-size: 0.9rem; color: var(--text-soft); line-height: 1.6; font-variant-numeric: tabular-nums; }
+.ma-out b { color: var(--ap-teoria-txt); }
+.ma-mal { color: var(--ap-compte-txt); }
+.ma-bien { color: var(--ap-exercici-txt); }
+.ma-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.5rem 1.5rem; }
+.ma-dos figure { margin: 0; }
+.ma-dos figcaption { font-size: 0.82rem; color: var(--text-faint); text-align: center; }
+.ma-taula { border-collapse: collapse; margin: 0 0 0.6rem; font-size: 0.9rem; display: block; max-width: 100%; overflow-x: auto; }
+.ma-taula th { text-align: left; padding: 0.2rem 0.6rem 0.2rem 0; color: var(--text-soft); font-weight: 500; white-space: nowrap; }
+.ma-taula td { padding: 0.15rem 0.2rem; }
+.ma-taula input { width: 3.6rem; text-align: center; }
+.ma-llegenda { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 2px; vertical-align: -1px; }
+.ma-ll-gris { background: var(--border-strong); }
+.ma-ll-on { background: var(--ap-teoria); opacity: 0.6; }
+/* SVG: colors del tema (gris neutre; índigo per al que es calcula). */
+.ch-eix { stroke: var(--text-faint); stroke-width: 1; }
+.ch-guia { stroke: var(--border); stroke-width: 1; }
+.ch-txt { fill: var(--text-faint); font-size: 11px; font-family: var(--font); }
+.ch-txt-on { fill: var(--ap-teoria-txt); }
+.ch-barra { fill: var(--border-strong); }
+.ch-barra.on { fill: var(--ap-teoria); }
+.ch-barra-clara { opacity: 0.8; }
+.ch-transp { opacity: 0.55; }
+.ch-corba { fill: none; stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-gris { stroke: var(--text-faint); stroke-dasharray: 4 3; }
+.ch-area { fill: var(--ap-teoria); opacity: 0.25; }
+.ch-mitjana { stroke: var(--ap-teoria); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-esgla { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-punt { fill: var(--ap-teoria); }
+.ch-punt-obert { fill: var(--bg); stroke: var(--ap-teoria); stroke-width: 1.5; }
+/* Taula de resum */
+.dist-taula-wrap { overflow-x: auto; }
+/* Una línia amb els passos de la CG50 dins d'una resolució */
+.cg-l { font-size: 0.9rem; color: var(--text-soft); }
+/* Una tecla de la CG50 */
+.cg { display: inline-block; font-family: var(--mono); font-size: 0.78em; padding: 0.05em 0.4em; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 4px; background: var(--bg); color: var(--text); white-space: nowrap; }
+.dist-taula { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.dist-taula th, .dist-taula td { padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+.dist-taula th { font-size: 0.82rem; color: var(--text-soft); font-weight: 600; }
+</style>
+<style>
+/* Gràfiques completes (SVG propi): colors com a les classes de l'Àlex. */
+.fe-fig { margin: 1rem auto 1.2rem; text-align: center; }
+.fe-fig svg { max-width: 100%; height: auto; }
+.fe-fig figcaption { font-size: 0.85rem; color: var(--text-soft); margin-top: 0.35rem; }
+.fe-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.4rem 1.2rem; align-items: start; }
+.g-q { stroke: var(--border); stroke-width: 0.7; }
+.g-eix { stroke: var(--text-soft); stroke-width: 1.3; }
+.g-fl { fill: var(--text-soft); }
+.g-t { fill: var(--text-faint); font-size: 10px; font-family: var(--font, Inter, sans-serif); }
+.g-ti { font-style: italic; fill: var(--text-soft); font-size: 11px; }
+.g-tp { fill: var(--text); font-size: 10.5px; font-weight: 500; }
+.g-c { fill: none; stroke-width: 2.4; stroke-linejoin: round; }
+.g-rosa { stroke: #db2777; } .g-blau { stroke: #2563eb; } .g-verd { stroke: #16a34a; } .g-gris { stroke: var(--text-faint); stroke-dasharray: 5 4; stroke-width: 1.6; }
+.g-p { fill: #16a34a; } .g-po { fill: var(--bg, #fff); stroke: #16a34a; stroke-width: 1.8; }
+.g-asim { stroke: var(--text-faint); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.g-guia { stroke: #16a34a; stroke-width: 1.2; stroke-dasharray: 3 3; }
+.g-zona { stroke-width: 6; stroke-linecap: butt; opacity: 0.35; } .g-zona.g-pos { stroke: #16a34a; } .g-zona.g-neg { stroke: #dc2626; }
+/* Recta de signes i semirectes (el mètode de l'Àlex): numerador a dalt, denominador a sota en rosa. */
+.rs-l { stroke: currentColor; stroke-width: 1.5; } .rs-fl { fill: currentColor; }
+.rs-v { stroke: #db2777; stroke-dasharray: 4 3; }
+.rs-t { fill: currentColor; font-size: 13px; font-family: var(--font, Inter, sans-serif); }
+.rs-nom { fill: currentColor; font-size: 13px; font-style: italic; font-family: var(--font, Inter, sans-serif); }
+.rs-sg { fill: #16a34a; font-size: 20px; font-weight: 700; font-family: var(--font, Inter, sans-serif); }
+.rs-sg.rs-d { fill: #db2777; }
+.sr { stroke-width: 2.5; } .sr-verd { stroke: #16a34a; fill: #16a34a; } .sr-blau { stroke: #2563eb; fill: #2563eb; }
+.sr-f { stroke: none; } .sr-c { stroke-width: 2; } .sr-obert { fill: var(--bg, #fff); }
+.sr-t-verd { fill: #16a34a; font-style: italic; font-size: 12px; } .sr-t-blau { fill: #2563eb; font-style: italic; font-size: 12px; }
+/* Mini-apps d'aquesta unitat */
+.fe-punt { fill: var(--ap-teoria); } .fe-punt-v { fill: #16a34a; }
+.fe-asim { stroke: var(--text-faint); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.fe-vert { stroke: #dc2626; stroke-width: 1.5; stroke-dasharray: 5 3; }
+.fe-seg { stroke: var(--ap-teoria); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.fe-tri { stroke: #16a34a; stroke-width: 2; }
+.fe-rect { stroke: var(--ap-teoria); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.fe-eix-sim { stroke: var(--text-faint); stroke-width: 1; stroke-dasharray: 3 4; }
+.fe-c2 { stroke: #16a34a; }
+.fe-dash { stroke-dasharray: 6 5; opacity: 0.6; }
+.fe-fantasma { stroke: var(--text-faint); stroke-width: 1.3; stroke-dasharray: 4 4; }
+.fe-recta { max-height: 170px; }
+.fe-recta-l { stroke: currentColor; stroke-width: 1.5; } .fe-recta-v { stroke: #db2777; stroke-dasharray: 4 3; }
+.fe-recta-on { stroke: var(--ap-teoria); stroke-width: 6; opacity: 0.45; }
+.fe-recta-nom { font-style: italic; font-size: 12px; }
+.fe-signe { fill: #16a34a; font-size: 20px; font-weight: 700; } .fe-signe-d { fill: #db2777; }
+.fe-taula tr.on td { color: var(--ap-teoria-txt); font-weight: 600; }
+.fe-taula td, .fe-taula th { padding: 0.15rem 0.6rem 0.15rem 0; font-variant-numeric: tabular-nums; }
+/* Taules de la teoria */
+.fe-t { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 0.6rem 0; }
+.fe-t th, .fe-t td { padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+.fe-t th { font-size: 0.82rem; color: var(--text-soft); font-weight: 600; }
+.fe-t-wrap { overflow-x: auto; }
+.fe-t td svg { width: 120px; max-width: none; }
+@media (max-width: 640px) { .fe-t-res { min-width: 620px; } }
+/* El que és de Funcions elementals II: es veu, però apagat */
+.fe2 { display: inline-block; font: 600 0.68rem/1 var(--font-mono, monospace); padding: 0.18rem 0.4rem; border-radius: 4px; border: 1px solid var(--border-strong); color: var(--text-soft); vertical-align: 0.15em; margin-left: 0.25rem; }
+.fe2-fila td { color: var(--text-soft); }
+.fe-tv { border-collapse: collapse; margin: 0.6rem auto; font-size: 0.92rem; display: block; width: max-content; max-width: 100%; overflow-x: auto; }
+.fe-tv th, .fe-tv td { border: 1px solid var(--border-strong); padding: 0.3rem 0.7rem; text-align: center; font-variant-numeric: tabular-nums; }
+.fe-tv th { color: var(--text-soft); font-weight: 600; }
+/* Criteris del decret, plegats sota l'etiqueta */
+details.crit { font-size: 0.85rem; color: var(--text-soft); margin: -0.8rem 0 1.2rem; }
+details.crit summary { cursor: pointer; color: var(--text-faint); }
+details.crit ul { margin: 0.4rem 0 0.3rem; padding-left: 1.1rem; }
+.crit-font { font-size: 0.8rem; color: var(--text-faint); }
+.rec-int { font-size: 0.88rem; color: var(--text-soft); margin: 0 0 0.3rem; }
+.apart > details > summary .stmt { flex: 1; overflow-x: auto; overflow-y: hidden; padding-bottom: 0.6em; margin-bottom: -0.6em; }
+.apart-solution > :first-child { margin-top: 0.2rem; }
+</style>
+<link rel="stylesheet" href="/assets/css/apunts.css?v=202612101907">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexreyes.es/ca/aula/ccss-1btl/apuntes/funcions-elementals-1/01-concepte-de-funcio/">
+<meta property="og:title" content="1. Concepte de funció · Funcions elementals I · Mat. Aplicades CCSS 1r BTL">
+<meta property="og:description" content="Teoria de Funcions elementals I (1r BTL CCSS): què és una funció, la prova de la recta vertical, imatges i antiimatges.">
+<meta property="og:image" content="https://alexreyes.es/og-image.jpg">
+<meta property="og:site_name" content="alexreyes.es">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="1. Concepte de funció · Funcions elementals I · Mat. Aplicades CCSS 1r BTL">
+<meta name="twitter:description" content="Teoria de Funcions elementals I (1r BTL CCSS): què és una funció, la prova de la recta vertical, imatges i antiimatges.">
+<meta name="twitter:image" content="https://alexreyes.es/og-image.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inici","item":"https://alexreyes.es/ca/"},{"@type":"ListItem","position":2,"name":"Docència","item":"https://alexreyes.es/ca/docencia/"},{"@type":"ListItem","position":3,"name":"Mat. Aplicades CCSS 1r BTL","item":"https://alexreyes.es/ca/docencia/ccss-1btl/"},{"@type":"ListItem","position":4,"name":"Funcions elementals I","item":"https://alexreyes.es/ca/aula/ccss-1btl/apuntes/funcions-elementals-1/"},{"@type":"ListItem","position":5,"name":"Concepte de funció","item":"https://alexreyes.es/ca/aula/ccss-1btl/apuntes/funcions-elementals-1/01-concepte-de-funcio/"}]},{"@type":"LearningResource","name":"Concepte de funció","url":"https://alexreyes.es/ca/aula/ccss-1btl/apuntes/funcions-elementals-1/01-concepte-de-funcio/","inLanguage":"ca","learningResourceType":"Apuntes","isAccessibleForFree":true,"author":{"@type":"Person","name":"Àlex Reyes","url":"https://alexreyes.es/cv/"},"publisher":{"@type":"Person","name":"Àlex Reyes"},"description":"Teoria de Funcions elementals I (1r BTL CCSS): què és una funció, la prova de la recta vertical, imatges i antiimatges."}]}</script>
+<link rel="canonical" href="https://alexreyes.es/ca/aula/ccss-1btl/apuntes/funcions-elementals-1/01-concepte-de-funcio/">
+<link rel="alternate" hreflang="es" href="https://alexreyes.es/aula/ccss-1btl/apuntes/funcions-elementals-1/01-concepte-de-funcio/">
+<link rel="alternate" hreflang="ca" href="https://alexreyes.es/ca/aula/ccss-1btl/apuntes/funcions-elementals-1/01-concepte-de-funcio/">
+<link rel="alternate" hreflang="en" href="https://alexreyes.es/en/aula/ccss-1btl/apuntes/funcions-elementals-1/01-concepte-de-funcio/">
+<link rel="alternate" hreflang="x-default" href="https://alexreyes.es/aula/ccss-1btl/apuntes/funcions-elementals-1/01-concepte-de-funcio/">
+</head>
+<body>
+<a class="skip-link" href="#main">Salta al contingut</a>
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-brand">alexreyes.es</a>
+    <div class="nav-links">
+      <a href="/ca/docencia/" class="nav-active">Docència</a>
+      <a href="/ca/doctorado/">Doctorat</a>
+      <a href="/ca/notas/">Notes</a>
+      <a href="/ca/cv/">CV</a>
+      <a href="/ca/contacto/">Contacte</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-sw"><a href="/aula/ccss-1btl/apuntes/funcions-elementals-1/01-concepte-de-funcio/">ES</a><span class="lang-sep">&middot;</span><a href="/ca/aula/ccss-1btl/apuntes/funcions-elementals-1/01-concepte-de-funcio/" class="lang-active">CA</a><span class="lang-sep">&middot;</span><a href="/en/aula/ccss-1btl/apuntes/funcions-elementals-1/01-concepte-de-funcio/">EN</a></div>
+      <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="container" style="padding-top:1.5rem;padding-bottom:5rem">
+
+    <div class="breadcrumb">
+      <a href="/ca/">Inici</a><span class="sep">/</span><a href="/ca/docencia/">Docència</a><span class="sep">/</span><a href="/ca/docencia/ccss-1btl/">Mat. Aplicades CCSS 1r BTL</a><span class="sep">/</span><a id="bc-apunts" href="/ca/docencia/ccss-1btl/#u04">Funcions</a><span class="sep">/</span><a href="/ca/aula/ccss-1btl/apuntes/funcions-elementals-1/">Funcions elementals I</a><span class="sep">/</span><span class="current">Concepte de funció</span>
+    </div>
+
+    <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
+      <div class="apunt-meta-row">
+        <span class="section-label">1r BTL CCSS · U04 · Funcions elementals I</span>
+        <span class="tag tag-orange">CA 5.2 · CA 7.2 · Teoria de la unitat</span>
+      </div>
+      <h1 style="margin:0">1. Concepte de funció</h1>
+      <p style="color:var(--text-soft);margin:0.5rem 0 0;font-size:0.95rem">Què és una funció, les variables i com es reconeix; imatges i antiimatges.</p>
+    </div>
+    <!-- pdf-toolbar: off -->
+
+    <article class="question-block" style="border:none;padding:0;background:none">
+
+      <section class="apunt-section">
+<p class="temario"><span class="tm" title="Criteri d'avaluació 5.2">CA 5.2</span><span class="tm" title="Criteri d'avaluació 7.2">CA 7.2</span> Què és una funció, les variables, quan una relació és una funció, imatges i antiimatges.</p>
+<details class="crit"><summary>Els criteris d'avaluació, tal com els diu el decret</summary><ul><li><b>5.2</b> Traduir entre diferents representacions d'un mateix concepte matemàtic per extreure'n informació d'un i aplicar-la a l'altre.</li><li><b>7.2</b> Usar la terminologia, la simbologia i el rigor matemàtic en la comunicació i la representació de les matemàtiques.</li></ul><p class="crit-font">Decret 171/2022 (Catalunya), Matemàtiques aplicades a les ciències socials I.</p></details>
+<div class="def-box">
+<h3>Definició</h3>
+<p>Una <strong>funció</strong> és una relació entre dues magnituds. Les magnituds es representen amb variables: una <strong>independent</strong> ($x$) i una <strong>dependent</strong> ($y$). Perquè sigui una funció, <strong>cada valor de la variable independent ha d'estar relacionat com a màxim amb un únic valor</strong> de la variable dependent.</p>
+<div class="math-block">$$y=f(x)$$</div>
+<p>La $x$ és la que triem o la que passa primer (el temps, el preu, la quantitat produïda); la $y$ és la que en depèn (la distància, la recaptació, el cost).</p>
+</div>
+<div class="def-box">
+<h3>Imatge i antiimatge</h3>
+<p>Si $f(a)=b$, diem que $b$ és la <strong>imatge</strong> de $a$ i que $a$ és una <strong>antiimatge</strong> de $b$.</p>
+<ul><li>Per trobar una <strong>imatge</strong>, substituïm: $f(a)$ és un càlcul.</li>
+<li>Per trobar les <strong>antiimatges</strong> de $b$, resolem l'equació $f(x)=b$: pot tenir una solució, unes quantes o cap.</li></ul>
+</div>
+<div class="tip-box">
+<h3>La clau de la definició</h3>
+<p><strong>Com a molt</strong> una $y$: una $x$ pot no tenir imatge (si no és del domini, apartat 3), però mai dues. En canvi, una $y$ sí que pot tenir diverses antiimatges: a $f(x)=x^2$, el $4$ és la imatge del $2$ i del $-2$.</p>
+<p>A la gràfica es veu amb la <strong>prova de la recta vertical</strong>: és una funció si cap recta vertical talla la gràfica més d'un cop.</p>
+</div>
+<p>Tria una relació i mou la recta vertical $x$. Compta quantes vegades talla la gràfica.</p>
+<div class="mini-app" data-app="funcio"></div>
+<div class="tip-box invest">
+<h3>Investiga amb la mini-app</h3>
+<p>Amb la mini-app de dalt:</p><ol><li>Amb $y=x^2-2$, troba una vertical que la talli dos cops. Es pot?</li><li>Amb la paràbola ajaguda $x=y^2$, què passa a $x=4$? I a $x=-1$?</li><li>La circumferència és una funció? I si en dibuixem només la meitat de dalt?</li></ol><p>Conclusió: és una funció quan cada $x$ té com a molt una $y$. La meitat de dalt de la circumferència, $y=\sqrt{9-x^2}$, sí que ho és.</p>
+</div>
+<p class="niveles">Cada exemple porta el seu nivell: <b>nivell 1</b>, aplicar directament la definició o el mètode; <b>nivell 2</b>, combinar dos passos o passar d'un enunciat a l'expressió; <b>nivell 3</b>, un problema de context amb diverses passes, un paràmetre desconegut o una decisió. Les resolucions estan plegades: intenta-ho abans de mirar.</p>
+<h3 class="caso">Cas 1 · És una funció?</h3>
+<p class="caso-met">Per a cada valor de la variable independent, mira quants valors de la dependent hi ha. Si algun en té dos o més, no és una funció. A la gràfica, la prova de la recta vertical.</p>
+<div class="example-box">
+<h3>Exemple 1 · Quatre relacions <span class="tipo">context matemàtic</span> <span class="nivel n1" title="Nivell 1">Nivell 1 ●○○</span></h3>
+<p>Digues si cada relació és una funció de $x$:</p>
+<ul><li><span class="letter">a)</span> Els parells $(1,2),\ (2,3),\ (3,2),\ (4,5)$.</li>
+<li><span class="letter">b)</span> Els parells $(1,2),\ (2,3),\ (1,5)$.</li>
+<li><span class="letter">c)</span> $y=x^2+1$.</li>
+<li><span class="letter">d)</span> $y^2=x$.</li></ul>
+<div class="apart"><details>
+<summary><span class="stmt">Veure la resolució</span></summary>
+<div class="apart-solution">
+<p><b>a)</b> Sí. Cada $x$ té una sola $y$. Que el $2$ surti dues vegades com a $y$ no importa.</p>
+<p><b>b)</b> No: el $1$ té dues imatges, el $2$ i el $5$.</p>
+<p><b>c)</b> Sí: per a cada $x$, el càlcul $x^2+1$ dona un sol nombre.</p>
+<p><b>d)</b> No: per a $x=4$, $y^2=4$ dona $y=2$ i $y=-2$. És la paràbola ajaguda de la mini-app.</p>
+<div class="final">a) sí · b) no · c) sí · d) no</div>
+</div>
+</details></div>
+</div>
+<div class="example-box">
+<h3>Exemple 2 · Relacions del dia a dia <span class="tipo">context de ciències socials</span> <span class="nivel n2" title="Nivell 2">Nivell 2 ●●○</span></h3>
+<p>Digues si és una funció i, quan ho sigui, quina és la variable independent i quina la dependent.</p>
+<ul><li><span class="letter">a)</span> El preu d'una entrada i la recaptació d'una sessió de cinema amb $180$ espectadors.</li>
+<li><span class="letter">b)</span> L'edat dels alumnes d'un institut i la seva alçada.</li>
+<li><span class="letter">c)</span> L'any i la població d'un municipi l'1 de gener.</li>
+<li><span class="letter">d)</span> La base imposable d'una factura i l'IVA del $21\,\%$.</li></ul>
+<div class="apart"><details>
+<summary><span class="stmt">Veure la resolució</span></summary>
+<div class="apart-solution">
+<p><b>a)</b> Sí. Independent: el preu $p$; dependent: la recaptació $R(p)=180p$.</p>
+<p><b>b)</b> No: hi ha molts alumnes de $16$ anys amb alçades diferents. Una edat té moltes alçades.</p>
+<p><b>c)</b> Sí. Independent: l'any; dependent: la població. Cada any té un sol cens.</p>
+<p><b>d)</b> Sí. Independent: la base $x$; dependent: l'IVA, $f(x)=0{,}21x$.</p>
+<div class="final">a) sí · b) no · c) sí · d) sí</div>
+</div>
+</details></div>
+</div>
+<h3 class="caso">Cas 2 · Imatges i antiimatges</h3>
+<p class="caso-met">La imatge es calcula substituint. L'antiimatge és una equació: iguala $f(x)$ al valor i resol.</p>
+<div class="example-box">
+<h3>Exemple 3 · Imatges i antiimatges d'una paràbola <span class="tipo">context matemàtic</span> <span class="nivel n1" title="Nivell 1">Nivell 1 ●○○</span></h3>
+<p>Donada $f(x)=x^2-4x+3$:</p>
+<ul><li><span class="letter">a)</span> Calcula $f(0)$, $f(-2)$ i $f\!\left(\tfrac{1}{2}\right)$.</li>
+<li><span class="letter">b)</span> Troba les antiimatges de $3$, de $-1$ i de $-2$.</li></ul>
+<div class="apart"><details>
+<summary><span class="stmt">Veure la resolució</span></summary>
+<div class="apart-solution">
+<p><b>a)</b></p>
+<div class="math-block">$$f(0)=3\qquad f(-2)=4+8+3=15\qquad f\!\left(\tfrac12\right)=\tfrac14-2+3=\tfrac54$$</div>
+<p><b>b)</b> Antiimatges de $3$: $x^2-4x+3=3\Rightarrow x^2-4x=0\Rightarrow x(x-4)=0\Rightarrow x=0,\ x=4$.</p>
+<p>Antiimatges de $-1$: $x^2-4x+4=0\Rightarrow (x-2)^2=0\Rightarrow x=2$ (una sola).</p>
+<p>Antiimatges de $-2$: $x^2-4x+5=0$, $\Delta=16-20&lt;0$: <strong>cap</strong>. El $-2$ no és imatge de cap $x$.</p>
+<div class="final">$f(0)=3,\ f(-2)=15,\ f(\tfrac12)=\tfrac54$ · antiimatges: $\{0,4\}$, $\{2\}$, cap</div>
+</div>
+</details></div>
+</div>
+<div class="example-box">
+<h3>Exemple 4 · La tarifa d'un taxi <span class="tipo">context de ciències socials</span> <span class="nivel n2" title="Nivell 2">Nivell 2 ●●○</span></h3>
+<p>Un taxi cobra $2{,}50$ € per baixar bandera i $1{,}20$ € per quilòmetre: $C(x)=2{,}5+1{,}2x$, amb $x$ en km.</p>
+<ul><li><span class="letter">a)</span> Quant costa un trajecte de $8$ km?</li>
+<li><span class="letter">b)</span> Si un trajecte ha costat $17{,}50$ €, quants quilòmetres s'han fet?</li>
+<li><span class="letter">c)</span> Quina pregunta és una imatge i quina una antiimatge?</li></ul>
+<div class="apart"><details>
+<summary><span class="stmt">Veure la resolució</span></summary>
+<div class="apart-solution">
+<p><b>a)</b> $C(8)=2{,}5+1{,}2\cdot8=12{,}10$ €.</p>
+<p><b>b)</b> $2{,}5+1{,}2x=17{,}5\Rightarrow 1{,}2x=15\Rightarrow x=12{,}5$ km.</p>
+<p><b>c)</b> a) és la imatge de $8$; b) és l'antiimatge de $17{,}5$.</p>
+<div class="final">$12{,}10$ € · $12{,}5$ km</div>
+</div>
+</details></div>
+</div>
+<div class="example-box">
+<h3>Exemple 5 · El benefici d'un taller <span class="tipo">context de ciències socials</span> <span class="nivel n3" title="Nivell 3">Nivell 3 ●●●</span></h3>
+<p>El benefici d'un taller de mobles, en milers d'euros, quan fabrica $q$ centenars de cadires a l'any és $B(q)=-q^2+40q-300$.</p>
+<ul><li><span class="letter">a)</span> Quin benefici té si en fabrica $1\,000$? I si en fabrica $2\,000$?</li>
+<li><span class="letter">b)</span> Quantes cadires ha de fabricar per no guanyar ni perdre res?</li>
+<li><span class="letter">c)</span> Hi ha cap producció amb un benefici de $100\,000$ €? I de $150\,000$ €? Què et diu això?</li></ul>
+<div class="apart"><details>
+<summary><span class="stmt">Veure la resolució</span></summary>
+<div class="apart-solution">
+<p><b>a)</b> $1\,000$ cadires són $q=10$: $B(10)=-100+400-300=0$. $2\,000$ són $q=20$: $B(20)=-400+800-300=100$, és a dir, $100\,000$ €.</p>
+<p><b>b)</b> $B(q)=0$: $q^2-40q+300=0\Rightarrow q=\dfrac{40\pm\sqrt{1600-1200}}{2}=\dfrac{40\pm20}{2}$, $q=10$ o $q=30$: $1\,000$ o $3\,000$ cadires.</p>
+<p><b>c)</b> $B(q)=100$: $q^2-40q+400=0\Rightarrow(q-20)^2=0$, només $q=20$. $B(q)=150$: $q^2-40q+450=0$, $\Delta=1600-1800&lt;0$, cap. El benefici no arriba mai als $150\,000$ €: el màxim és $100\,000$ €, amb $2\,000$ cadires. Ho tornarem a veure amb el vèrtex de la paràbola (apartat 7).</p>
+<div class="final">a) $0$ € i $100\,000$ € · b) $1\,000$ o $3\,000$ cadires · c) $100\,000$ € només amb $q=20$; $150\,000$ € mai</div>
+</div>
+</details></div>
+</div>
+<div class="warn-box">
+<h3>Compte</h3>
+<p>$f(2)$ i «l'antiimatge de $2$» són preguntes diferents. $f(2)$ és el que val la funció quan $x=2$; l'antiimatge de $2$ és la $x$ que fa que la funció valgui $2$.</p>
+</div>
+<div class="recursos">
+<h3>Per consolidar, reforçar o ampliar</h3>
+<ul>
+<li class="rec-video"><svg class="rec-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg><a href="https://www.youtube.com/watch?v=HAeSkQH1C-I" target="_blank" rel="noopener">¿Qué es una función?</a><span class="rec-meta">Matemáticas profe Alex · en castellà</span></li>
+<li class="rec-web"><svg class="rec-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 20h6M12 16v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10.5 8.2l4 2.3-4 2.3z" fill="currentColor"/></svg><a href="https://www.geogebra.org/graphing" target="_blank" rel="noopener">Calculadora gràfica de GeoGebra</a><span class="rec-meta">escriu una relació i mira si passa la prova de la recta vertical</span></li>
+</ul>
+</div>
+
+      </section>
+
+      <nav class="exam-nav" id="apunt-nav" aria-label="Navegació dels apunts" style="margin-top:2.5rem">
+        <span class="disabled prev">&larr; Apartat anterior</span>
+        <a class="index" href="/ca/aula/ccss-1btl/apuntes/funcions-elementals-1/">Índex</a>
+        <a class="next" href="/ca/aula/ccss-1btl/apuntes/funcions-elementals-1/02-representacions/" title="2. Representacions d'una funció">2. Representacions d'una funció &rarr;</a>
+      </nav>
+
+    </article>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <span><strong>Àlex Reyes</strong> &middot; Matemàtiques, docència i doctorat</span>
+      <span>Barcelona &middot; &copy; 2026 Àlex Reyes &middot; <a href="/assets/NOTICES.txt" style="color:inherit">Llicències</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){document.querySelector("nav").classList.toggle("open");}
+function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('theme',n);}
+</script>
+<script defer src="/assets/js/search.js?v=202612102213"></script>
+<script defer src="/aula/ccss-1btl/apuntes/funcions-elementals-1/funcions.js?v=202612140500"></script>
+</body>
+</html>
