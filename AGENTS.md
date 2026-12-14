@@ -166,8 +166,11 @@ propias en `distribuciones.js` y enlaces «Para ampliar» a vídeos comprobados.
 ## Vista de diapositivas de los apuntes
 
 Àlex (14/12/2026): los apuntes (Teoría de la unidad y Apuntes de clase) se pueden ver
-también como presentación incrustada y bajar en PDF. Prototipo en IB U13 (teoría
-`u13-distribuciones/` y clases `TANS-4-15-*`, es/ca/en).
+también como presentación incrustada y bajar en PDF (solo PDF 16:9: Àlex lo eligió,
+14/12/2026, nada de .pptx). En TODAS las páginas de apuntes de `/aula/*/apuntes/`, es/ca/en.
+Una página de apuntes nueva (también las de la automatización de GoodNotes) se engancha con
+`add_diapos.py` + `build_diapos.js` al publicarla. Se saltan las portadas de unidad, los
+listados (manuscritos en PDF, índices de tarjetas) y las páginas sin cajas de apuntes.
 
 - **El HTML no cambia**: `assets/js/diapositivas.js` corta el `<article class="question-block">`
   en diapositivas 16:9 (1280×720) al vuelo y carga solo su CSS (`assets/css/diapositivas.css`).
@@ -183,9 +186,11 @@ también como presentación incrustada y bajar en PDF. Prototipo en IB U13 (teor
   diapositiva y siguen funcionando.
 - PDF: `?diapos=pdf` monta todas con las soluciones abiertas y las mini-apps como imagen fija
   con nota. Se engancha con `python3 scripts/add_diapos.py <carpeta>` (raíz; aplica también
-  `/ca/` y `/en/`; `--off` lo quita) y se genera con `node scripts/build_diapos.js`
+  `/ca/` y `/en/`; `--off` lo quita; vale `python3 scripts/add_diapos.py $(ls -d aula/*/apuntes)`) y se genera con `node scripts/build_diapos.js`
   (`--check`, `--force`, manifest `assets/data/diapos-manifest.json`). Nombre:
-  `<carpeta>-diapositivas.pdf` / `-diapositives.pdf` / `-slides.pdf`, junto al HTML.
+  `<carpeta>-diapositivas.pdf` / `-diapositives.pdf` / `-slides.pdf` junto al HTML (o
+  `<fichero>-diapositivas.pdf` si la página no es un `index.html`). Un `h2` suelto, una
+  `section` o una `.seccion-aula` empiezan diapositiva.
 - `build_pdfs.js` ignora el bloque `<!-- diapos:start -->…<!-- diapos:end -->` al calcular el hash.
 
 ## Código de colores de los apuntes

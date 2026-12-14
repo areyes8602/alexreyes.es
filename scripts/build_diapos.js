@@ -42,7 +42,7 @@ function walk(dir, out = []) {
     if (e.name === 'node_modules' || e.name.startsWith('.')) continue;
     const p = path.join(dir, e.name);
     if (e.isDirectory()) walk(p, out);
-    else if (e.name === 'index.html') out.push(p);
+    else if (e.name.endsWith('.html')) out.push(p);
   }
   return out;
 }
@@ -86,13 +86,18 @@ async function imprimeix(ctx, base, j) {
   // El PDF usa la letra del sistema (como build_pdfs.js): Inter no hace falta.
   await page.route('**/fonts.googleapis.com/**', r => r.fulfill({ status: 200, contentType: 'text/css', body: '' }));
   await page.goto(base + j.url + '?diapos=pdf', { waitUntil: 'load', timeout: 60000 });
-  await page.waitForSelector('html[data-diapos]', { timeout: 30000 });
+  await page.waitForSelector('html[data-diapos]', { timeout: 180000 });
   const n = await page.evaluate(() => +document.documentElement.getAttribute('data-diapos'));
   const err = await page.evaluate(() => document.querySelectorAll('.katex-error').length);
   const bytes = await page.pdf({ width: '1280px', height: '720px', printBackground: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } });
   fs.writeFileSync(j.pdf, bytes);
   await page.close();
   return { n, err };
+}
+
+function desa(man) {
+  const ord = Object.fromEntries(Object.keys(man).sort().map(k => [k, man[k]]));
+  fs.writeFileSync(MANIFEST, JSON.stringify(ord, null, 1) + '\n');
 }
 
 (async () => {
@@ -118,13 +123,13 @@ async function imprimeix(ctx, base, j) {
       try {
         const r = await imprimeix(ctx, base, j);
         man[j.rel] = j.hash;
+        desa(man);  // a cada página: si se corta a medias, no se repite lo hecho
         console.log(`  ${path.relative(REPO, j.pdf)}  ${r.n} diapositivas${r.err ? `  ⚠ ${r.err} .katex-error` : ''}`);
       } catch (e) { mal++; console.error(`  ✗ ${j.rel}: ${e.message.split('\n')[0]}`); }
     }
   }
   await Promise.all(Array.from({ length: CONCURRENCY }, obrer));
   await browser.close(); server.close();
-  const ord = Object.fromEntries(Object.keys(man).sort().map(k => [k, man[k]]));
-  fs.writeFileSync(MANIFEST, JSON.stringify(ord, null, 1) + '\n');
+  desa(man);
   if (mal) process.exit(1);
 })();

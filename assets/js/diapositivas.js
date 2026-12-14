@@ -62,8 +62,8 @@
   }
   // Lo que no se parte nunca (si no cabe, se reduce).
   function atomico(el) {
-    return el.matches('.mini-app,figure,svg,img,table,.math-block,.katex-display,.final,.ex-final,p,li,summary,pre,.cg-l') ||
-      el.children.length < 2;
+    return esCap(el) || el.matches('.mini-app,figure,svg,img,table,.math-block,.katex-display,.final,.ex-final,p,li,summary,pre,.cg-l,.katex') ||
+      el.children.length === 0 || ![].some.call(el.children, function (n) { return /^(DIV|P|UL|OL|DETAILS|SECTION|TABLE|FIGURE|H[1-6])$/.test(n.tagName); });
   }
   var CAJA = '.def-box,.prop-box,.proof-box,.tip-box,.warn-box,.example-box,.exercise,.recursos,.prob-card,.fix-note';
 
@@ -99,7 +99,16 @@
   }
 
   function clon(el, profund) {
-    var c = el.cloneNode(profund);
+    var c;
+    if (MODE_PDF && !profund && el.tagName === 'DETAILS') {
+      // En el PDF un <details> partido es un <div>: si no, el trozo sin <summary>
+      // sale con el «Details» del navegador.
+      c = document.createElement('div');
+      c.className = (el.className + ' diapo-details').trim();
+      c._orig = el;
+      return c;
+    }
+    c = el.cloneNode(profund);
     c._orig = el;
     if (profund) c.querySelectorAll('[id]').forEach(function (n) { n.removeAttribute('id'); });
     c.removeAttribute('id');
@@ -139,25 +148,33 @@
     }
     function baixa(cami, fills, sec) {
       grups(fills).forEach(function (g) {
-        if (caben(cami, g)) { out.push({ cami: cami, els: g, seccio: sec }); return; }
+        // Un título con una frase corta debajo también viaja con lo que sigue.
+        var nomesCap = esCap(g[0]) && g.every(function (e) { return esCap(e) || (e.tagName === 'P' && e.textContent.length < 220); });
+        if (caben(cami, g)) { out.push({ cami: cami, els: g, seccio: sec, cap: nomesCap }); return; }
         // Un título o una frase pegados a una pieza que no se parte (una mini-app):
         // juntos, aunque haya que reducirlos.
         if (g.length > 1 && atomico(g[g.length - 1])) { out.push({ cami: cami, els: g, seccio: sec, gran: true }); return; }
         // No cabe: se parte el grupo elemento a elemento.
         g.forEach(function (el, i) {
-          var parteix = !atomico(el) && el.children.length > 1 && (el.matches(CAJA) || el.matches('div,section,ul,ol,details,article'));
+          // Un envoltorio con un solo hijo (div.apunt-section > .exercise) también se abre.
+          var parteix = !atomico(el) && (el.matches(CAJA) || el.matches('div,section,ul,ol,details,article'));
           if (!parteix) { out.push({ cami: cami, els: [el], seccio: sec, cap: esCap(el) }); return; }
           baixa(cami.concat([el]), [].slice.call(el.children).filter(veus), sec);
         });
       });
     }
     [].slice.call(article.children).filter(veus).forEach(function (el) {
-      if (el.matches('section')) {
+      if (el.matches('section,.apunt-section,.seccion-aula')) {
         var h2 = el.querySelector(':scope > h2');
         var sec = h2 ? h2.textContent.trim() : seccio;
         var fills = [].slice.call(el.children).filter(veus);
         out.push({ nova: true });
         baixa([], fills, sec);
+      } else if (el.tagName === 'H2') {
+        // Un h2 suelto (apuntes sin <section>) también abre diapositiva y da nombre a lo que sigue.
+        seccio = el.textContent.trim();
+        out.push({ nova: true });
+        baixa([], [el], seccio);
       } else {
         baixa([], [el], seccio);
       }
@@ -270,7 +287,13 @@
   // ─── PDF ───────────────────────────────────────────────────────────────
   if (MODE_PDF) {
     var preparaPdf = function () {
-      article.querySelectorAll('details').forEach(function (dt) { dt.open = true; });
+      article.querySelectorAll('details').forEach(function (dt) {
+        dt.open = true;
+        // El ▶ que solo dice «Ver la solución» no aporta nada en papel; el que lleva el
+        // enunciado del apartado (letra o fórmula) se queda.
+        var sm = dt.querySelector(':scope > summary');
+        if (sm && !sm.querySelector('.letter') && /^\s*(ver|veure|see|mostra|show)\b/i.test(sm.textContent)) sm.classList.add('diapo-amaga');
+      });
       document.documentElement.setAttribute('data-theme', 'light');
       document.documentElement.classList.add('diapos-pdf');
       var pg = document.createElement('style');

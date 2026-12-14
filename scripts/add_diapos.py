@@ -6,7 +6,7 @@ Pone, antes de </body>, el script de la vista de presentación:
     <!-- diapos:start --><script defer src="/assets/js/diapositivas.js?v=…"
         data-pdf="/…/<slug>-diapositivas.pdf"></script><!-- diapos:end -->
 
-El PDF se llama como la carpeta de la página, con el sufijo en su idioma
+El PDF se llama como la carpeta de la página (o como el fichero, si no es un index.html), con el sufijo en su idioma
 (-diapositivas, -diapositives, -slides), y lo genera scripts/build_diapos.js.
 Idempotente: si la página ya lo lleva, lo reescribe.
 
@@ -31,6 +31,13 @@ def es_portada(f: Path, html: str) -> bool:
     # subcarpetas de apartados con su index.html (p. ej. u13-distribuciones/).
     if 'class="question-block' not in html:
         return True
+    # Listados (manuscritos de clase en PDF, fichas) y páginas sin cajas de apuntes.
+    if 'class="exam-list' in html or "manuscrit" in f.parent.name:
+        return True
+    if not re.search(r'class="[^"]*\b(def-box|prop-box|tip-box|warn-box|example-box|exercise|apunt-section|seccion-aula)\b', html):
+        return True
+    if f.name != "index.html":
+        return False
     return any((d / "index.html").exists() for d in f.parent.iterdir() if d.is_dir())
 
 
@@ -39,7 +46,7 @@ def pagines(arg: str):
     if p.is_file():
         yield p
         return
-    for f in sorted(p.rglob("index.html")):
+    for f in sorted(p.rglob("*.html")):
         yield f
 
 
@@ -64,7 +71,8 @@ def aplica(f: Path, off: bool, v: str) -> bool:
         lang = (re.search(r'<html[^>]*\blang="([a-z]{2})', nou) or [None, "es"])[1]
         lang = lang if lang in SUFIX else "es"
         url = "/" + str(f.parent.relative_to(REPO)).replace("\\", "/") + "/"
-        pdf = f"{url}{f.parent.name}-{SUFIX[lang]}.pdf"
+        nom = f.parent.name if f.name == "index.html" else f.stem
+        pdf = f"{url}{nom}-{SUFIX[lang]}.pdf"
         tag = (f'<!-- diapos:start --><script defer src="/assets/js/diapositivas.js?v={v}" '
                f'data-pdf="{pdf}"></script><!-- diapos:end -->')
         assert nou.count("</body>") == 1, f
