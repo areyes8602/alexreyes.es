@@ -609,7 +609,11 @@ SUBJ_1BTL = {
                            "es":"Concepto de función, dominio y recorrido.",
                            "en":"The idea of a function, domain and range."},
                  "apunts":"/aula/ccss-1btl/apuntes/2627-u-funcions/",
-                 "manuscrits":"/aula/ccss-1btl/manuscrits/2627-u-funcions/"},
+                 "manuscrits":"/aula/ccss-1btl/manuscrits/2627-u-funcions/",
+                 # La teoria de la unitat (els apunts fixos de l'Àlex, que no
+                 # canvien d'un curs a l'altre): de moment, Funcions elementals I.
+                 "teoria":"/aula/ccss-1btl/apuntes/funcions-elementals-1/",
+                 "teoria_titol":"Funcions elementals I"},
     ],
     # Cursos anteriores. Se sirven en /docencia/<code>/<slug>/ y se listan en el
     # selector de curso de la página viva. Su temario ya no cambia.
@@ -1178,7 +1182,7 @@ const MONTHS = {months_js};
 const LANG = {json.dumps(lang)};
 // Els dos bancs, ja filtrats per aquesta matèria (llegeixen el filtre de l'adreça).
 const BANCS = {json.dumps({'apunts': f"{lang_prefix(lang)}/docencia/apuntes/#materia={s['materia_filter']}", 'ex': f"{lang_prefix(lang)}/docencia/ejercicios/#materia={s['materia_filter']}"})};
-const LABELS_JS = {json.dumps({k: L[k] for k in ['exam_questions','exam_question','exam_points','exam_btn_pdf','exam_btn_html','no_exams_unit','exams_unit_title','globals_empty','globals_load_error','section_card_apunts','section_card_fitxes','section_card_solucions','section_card_formulari','section_card_manuscrits','unit_meta_book','unit_meta_dates','unit_meta_trim','examens_count_one','examens_count_many','trimestre_tag','summary_exams_label','summary_fitxes_label','summary_apunts_label','summary_yes','summary_no','arx_g_units','arx_g_eval','arx_back','arx_apunts_h','arx_material_h','arx_now','arx_globals_sub','arx_no_apunts','arx_n_apunts','globals_h2','globals_help','units_h2_regular','section_card_examens','arx_exams_sub','exams_this_year','exams_prev','exams_prev_course','exams_all_help','exams_h2','cerca_g','cerca_apunts','cerca_apunts_s','cerca_ex','cerca_ex_s']}, ensure_ascii=False)};
+const LABELS_JS = {json.dumps({k: L[k] for k in ['exam_questions','exam_question','exam_points','exam_btn_pdf','exam_btn_html','no_exams_unit','exams_unit_title','globals_empty','globals_load_error','section_card_apunts','section_card_fitxes','section_card_solucions','section_card_formulari','section_card_manuscrits','section_card_teoria','arx_fixos','arx_classes','unit_meta_book','unit_meta_dates','unit_meta_trim','examens_count_one','examens_count_many','trimestre_tag','summary_exams_label','summary_fitxes_label','summary_apunts_label','summary_yes','summary_no','arx_g_units','arx_g_eval','arx_back','arx_apunts_h','arx_material_h','arx_now','arx_globals_sub','arx_no_apunts','arx_n_apunts','globals_h2','globals_help','units_h2_regular','section_card_examens','arx_exams_sub','exams_this_year','exams_prev','exams_prev_course','exams_all_help','exams_h2','cerca_g','cerca_apunts','cerca_apunts_s','cerca_ex','cerca_ex_s']}, ensure_ascii=False)};
 
 function unitNumOf(colId) {{ const m=(colId||'').match(/-u(\\d{{1,2}})\\b/); return m ? m[1].padStart(2,'0') : null; }}
 function isGlobal(colId) {{ if(!colId) return false; if(unitNumOf(colId)) return false; return /-g\\d+\\b|-final\\b|-rec\\b|-simulacre\\b/.test(colId); }}
@@ -1292,6 +1296,7 @@ function pintaUnitat(u) {{
   // apunts, apunts manuscrits, llista d'exercicis i exàmens. El que no hi és surt apagat.
   const nEx = exs.length + prev.length;
   const seccions = [
+    u.teoria ? buildSectionCard(u.teoria, '📘', LABELS_JS.section_card_teoria, 'te') : '',
     buildSectionCard(u.apunts, '📄', LABELS_JS.section_card_apunts, 'ap'),
     buildSectionCard(u.manuscrits, '✍️', LABELS_JS.section_card_manuscrits, 'ms'),
     buildSectionCard(u.fitxes, '📝', LABELS_JS.section_card_fitxes),
@@ -1313,6 +1318,10 @@ function pintaUnitat(u) {{
       return `<li><a href="${{escHtml(a.url)}}"><span class="arx-num">${{escHtml(a.num||'')}}</span><span class="arx-tt">${{escHtml(m ? m[1] : a.titol)}}</span><span class="arx-dt">${{escHtml(dt)}}</span><span class="arx-fl">→</span></a></li>`;
     }}).join('')}}</ol>`;
   }} else apHtml = `<p class="arx-buit">${{LABELS_JS.arx_no_apunts}}</p>`;
+  // La teoria de la unitat va primer i sempre; a sota, les classes del curs
+  // (com a l'IB).
+  if (u.teoria) apHtml = `<ol class="arx-llista"><li><a href="${{escHtml(u.teoria)}}"><span class="arx-num">${{escHtml(LABELS_JS.arx_fixos)}}</span><span class="arx-tt">${{escHtml(u.teoria_titol || '')}}</span><span class="arx-fl">→</span></a></li></ol>`
+    + (ap && ap.length ? `<p class="arx-sub">${{LABELS_JS.arx_classes}}</p>` + apHtml : '');
   // Primer els d'aquest curs; després els d'aquesta unitat en cursos anteriors.
   const exHtml = EST.examsOk === null ? '' : ((exs.length || !prev.length)
     ? (exs.length ? `<div class="exam-list">${{exs.map(({{col,ejs}}) => renderExamCard(col, ejs)).join('')}}</div>` : `<p class="arx-buit">${{LABELS_JS.no_exams_unit}}</p>`)
@@ -1924,6 +1933,7 @@ def escriu_unitats_docencia():
         out[s["code"]] = [
             {"num": u["num"], "title": u["title"], "apunts": u.get("apunts"),
              "manuscrits": u.get("manuscrits"), "fitxes": u.get("fitxes"),
+             "teoria": u.get("teoria"),
              "desc": u.get("desc_l", {}), "trimestre": u.get("trimestre"),
              "de": total_unitats(s)}
             for u in s["units"]
