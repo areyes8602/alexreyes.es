@@ -29,16 +29,61 @@
 
 import { json, unauthorized } from "./_sessio.js";
 
+// Les regles per defecte són les de la SCM. Cada partida les pot canviar
+// (columna `regles`, només les claus que canvien): així la mateixa eina serveix
+// per a altres competicions, com fa el BrainStorm amb els seus reglaments.
 export const REGLES = {
   valorInicial: 20,
+  valorsInicials: [],          // valor inicial propi d'un problema (buit = valorInicial)
   perMinut: 1,
+  aturaMinut: 0,               // minut en què deixa de pujar el valor (0 = mai)
   perError: 2,
   puntsInicials: 200,
   bonificacions: [15, 10, 5],
+  superbonificacions: [],      // als primers equips que ho resolen tot
   penalitzacio: 10,
+  negatius: false,             // si els punts poden baixar de 0
+  comodi: true,
   minutsComodi: 15,
-  comodiPerDefecte: 1,
+  comodiPerDefecte: 1,         // 0 = no se n'assigna cap
+  amagaComodins: true,         // no es veuen al marcador fins als minutsComodi
 };
+
+const ENTER = (v, min, max, def) => {
+  const n = Number(v);
+  return Number.isInteger(n) && n >= min && n <= max ? n : def;
+};
+const LLISTA = (v, max) => Array.isArray(v)
+  ? v.slice(0, 40).map((x) => ENTER(x, 0, max, null)).filter((x) => x !== null) : null;
+
+// Les regles d'una partida: les per defecte amb el que ella canvia, net.
+export function reglesDe(p) {
+  let r = {};
+  try { r = JSON.parse(p.regles || "{}") || {}; } catch (e) { r = {}; }
+  return netejaRegles(r);
+}
+
+export function netejaRegles(r) {
+  const D = REGLES;
+  const vi = Array.isArray(r.valorsInicials) ? r.valorsInicials.slice(0, 40).map((x) =>
+    x === null || x === "" || x === undefined ? null : ENTER(x, 0, 9999, null)) : D.valorsInicials;
+  return {
+    valorInicial: ENTER(r.valorInicial, 0, 9999, D.valorInicial),
+    valorsInicials: vi,
+    perMinut: ENTER(r.perMinut, 0, 100, D.perMinut),
+    aturaMinut: ENTER(r.aturaMinut, 0, 300, D.aturaMinut),
+    perError: ENTER(r.perError, 0, 100, D.perError),
+    puntsInicials: ENTER(r.puntsInicials, 0, 99999, D.puntsInicials),
+    bonificacions: LLISTA(r.bonificacions, 9999) ?? D.bonificacions,
+    superbonificacions: LLISTA(r.superbonificacions, 9999) ?? D.superbonificacions,
+    penalitzacio: ENTER(r.penalitzacio, 0, 9999, D.penalitzacio),
+    negatius: typeof r.negatius === "boolean" ? r.negatius : D.negatius,
+    comodi: typeof r.comodi === "boolean" ? r.comodi : D.comodi,
+    minutsComodi: ENTER(r.minutsComodi, 0, 300, D.minutsComodi),
+    comodiPerDefecte: ENTER(r.comodiPerDefecte, 0, 40, D.comodiPerDefecte),
+    amagaComodins: typeof r.amagaComodins === "boolean" ? r.amagaComodins : D.amagaComodins,
+  };
+}
 
 const MINUT = 60000;
 
@@ -57,7 +102,8 @@ export async function asseguraEsquema(db) {
       fi TEXT,
       creada TEXT NOT NULL,
       vista TEXT DEFAULT 'rotacio',
-      revelats INTEGER)`),
+      revelats INTEGER,
+      regles TEXT)`),
     db.prepare(`CREATE TABLE IF NOT EXISTS copa_targetes (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       partida TEXT NOT NULL,
@@ -90,6 +136,7 @@ export async function asseguraEsquema(db) {
     for (const sql of [
       `ALTER TABLE copa_partides ADD COLUMN vista TEXT DEFAULT 'rotacio'`,
       `ALTER TABLE copa_partides ADD COLUMN revelats INTEGER`,
+      `ALTER TABLE copa_partides ADD COLUMN regles TEXT`,
     ]) { try { await db.prepare(sql).run(); } catch (e) { /* ja hi és */ } }
     esquemaAlDia = true;
   }
@@ -97,7 +144,7 @@ export async function asseguraEsquema(db) {
 let esquemaAlDia = false;
 
 // Les pantalles del marcador públic, que tria l'Àlex des de la taula del jurat.
-export const VISTES = ["rotacio", "classificacio", "problemes", "matriu", "tot"];
+export const VISTES = ["rotacio", "classificacio", "problemes", "matriu", "evolucio", "tot"];
 
 // ── El càlcul ─────────────────────────────────────────────────────────
 // Es refà sempre de zero a partir de les targetes, en l'ordre en què es van
@@ -111,7 +158,10 @@ function fiDeLaPartida(p) {
 }
 
 export function calcula(p, targetes, comodins, araMs, penalitzacions = []) {
-  const R = REGLES;
+  const R = reglesDe(p);
+  const terra = (x) => (R.negatius ? x : Math.max(0, x));
+  const valorBase = (n) => R.valorsInicials[n - 1] ?? R.valorInicial;
+  const minutsQueCompten = (m) => (R.aturaMinut > 0 ? Math.min(m, R.aturaMinut) : m);
   const inici = p.inici ? Date.parse(p.inici) : null;
   const fi = fiDeLaPartida(p);
   const ara = araMs;
@@ -119,10 +169,10 @@ export function calcula(p, targetes, comodins, araMs, penalitzacions = []) {
 
   // Comodí de cada equip: el que ha triat o, passats els 15 minuts, l'1.
   const comodi = {};
-  for (const c of comodins) {
+  for (const c of (R.comodi ? comodins : [])) {
     comodi[c.equip] = { problema: c.problema, ts: Math.max(Date.parse(c.ts), inici ?? 0), triat: true };
   }
-  if (inici !== null) {
+  if (inici !== null && R.comodi && R.comodiPerDefecte > 0 && R.comodiPerDefecte <= p.problemes) {
     const limit = inici + R.minutsComodi * MINUT;
     for (let e = 1; e <= p.equips; e++) {
       if (!comodi[e] && ara >= limit) {
@@ -141,6 +191,7 @@ export function calcula(p, targetes, comodins, araMs, penalitzacions = []) {
     for (let n = 1; n <= p.problemes; n++) cel[n] = { ok: false, punts: 0, errors: 0 };
     equips.push({
       equip: e, nom: noms[e - 1] || "", punts: R.puntsInicials, resolts: 0, errors: 0,
+      historia: [[0, R.puntsInicials]],
       puntsComodi: 0, comodi: comodi[e] ? comodi[e].problema : null,
       comodiTriat: comodi[e] ? comodi[e].triat : false, cel,
     });
@@ -155,6 +206,12 @@ export function calcula(p, targetes, comodins, araMs, penalitzacions = []) {
   const fets = [];
   const detall = {};
   const detallPen = {};
+  let superbonusDonats = 0;
+  // L'evolució dels punts de cada equip: [minut, punts] després de cada fet.
+  const apunta = (eq, ts) => {
+    const m = inici === null ? 0 : Math.max(0, (Date.parse(ts) - inici) / MINUT);
+    eq.historia.push([Math.round(m * 100) / 100, eq.punts]);
+  };
   for (const t of ordenades) {
     if (t.penalitzacio) {
       // Una penalització (o un ajust) del jurat: punts amb signe, sense
@@ -162,10 +219,11 @@ export function calcula(p, targetes, comodins, araMs, penalitzacions = []) {
       const eq = equips[t.equip - 1];
       if (!eq) continue;
       const abans = eq.punts;
-      eq.punts = Math.max(0, eq.punts + t.punts);
+      eq.punts = terra(eq.punts + t.punts);
       eq.penalitzacions = (eq.penalitzacions || 0) + (eq.punts - abans);
       detallPen[t.id] = { punts: eq.punts - abans };
       fets.push({ id: "p" + t.id, ts: t.ts, equip: t.equip, penalitzacio: true, motiu: t.motiu || "", punts: eq.punts - abans });
+      apunta(eq, t.ts);
       continue;
     }
     const eq = equips[t.equip - 1];
@@ -182,7 +240,7 @@ export function calcula(p, targetes, comodins, araMs, penalitzacions = []) {
     if (t.correcta) {
       if (!pr.resolt) {
         const minuts = inici === null ? 0 : Math.max(0, Math.floor((ts - inici) / MINUT));
-        pr.valor = R.valorInicial + R.perMinut * minuts + R.perError * pr.errors;
+        pr.valor = valorBase(pr.n) + R.perMinut * minutsQueCompten(minuts) + R.perError * pr.errors;
         pr.resolt = true;
       }
       const bonus = R.bonificacions[pr.resolts] || 0;
@@ -190,13 +248,18 @@ export function calcula(p, targetes, comodins, araMs, penalitzacions = []) {
       punts = (pr.valor + bonus) * f;
       eq.punts += punts;
       eq.resolts++;
+      // Superbonificació: als primers equips que resolen tots els problemes.
+      if (eq.resolts === p.problemes && R.superbonificacions.length) {
+        const sb = R.superbonificacions[superbonusDonats++] || 0;
+        if (sb) { punts += sb; eq.punts += sb; eq.superbonus = sb; }
+      }
       cel.ok = true;
       cel.punts += punts;
       cel.ordre = pr.resolts;
     } else {
       if (!pr.resolt) pr.errors++;
       const abans = eq.punts;
-      eq.punts = Math.max(0, eq.punts - R.penalitzacio * f);
+      eq.punts = terra(eq.punts - R.penalitzacio * f);
       punts = eq.punts - abans;
       eq.errors++;
       cel.errors++;
@@ -205,6 +268,7 @@ export function calcula(p, targetes, comodins, araMs, penalitzacions = []) {
     if (doble) eq.puntsComodi += punts;
     detall[t.id] = { estat: t.correcta ? "correcta" : "errada", punts, doble };
     fets.push({ id: t.id, ts: t.ts, equip: t.equip, problema: t.problema, ok: !!t.correcta, punts, doble });
+    apunta(eq, t.ts);
   }
 
   // El valor que té ara cada problema que encara no ha resolt ningú.
@@ -212,7 +276,7 @@ export function calcula(p, targetes, comodins, araMs, penalitzacions = []) {
   for (const pr of problemes) {
     if (!pr.resolt) {
       const minuts = rellotge === null ? 0 : Math.max(0, Math.floor((rellotge - inici) / MINUT));
-      pr.valor = R.valorInicial + R.perMinut * minuts + R.perError * pr.errors;
+      pr.valor = valorBase(pr.n) + R.perMinut * minutsQueCompten(minuts) + R.perError * pr.errors;
     }
   }
 
@@ -232,6 +296,7 @@ export function calcula(p, targetes, comodins, araMs, penalitzacions = []) {
     inici: p.inici,
     fi: fi === null ? null : new Date(fi).toISOString(),
     minutsComodi: R.minutsComodi,
+    regles: R,
     // `bonus`: la bonificació que encara s'endurà el pròxim que l'encerti.
     problemes: problemes.map(({ n, errors, resolt, valor, resolts }) =>
       ({ n, errors, resolt, valor, resolts, bonus: R.bonificacions[resolts] || 0 })),
@@ -285,7 +350,8 @@ export function vistaPublica(p, calc, araMs) {
       classificacio: [], problemes: [], fets: [],
     };
   }
-  const amaga = calc.inici && araMs < Date.parse(calc.inici) + REGLES.minutsComodi * MINUT;
+  const amaga = calc.regles.comodi && calc.regles.amagaComodins && calc.inici &&
+    araMs < Date.parse(calc.inici) + calc.regles.minutsComodi * MINUT;
   if (amaga) {
     resta.comodinsAmagats = true;
     resta.classificacio = calc.classificacio.map((e) => ({ ...e, comodi: null, comodiTriat: false, puntsComodi: 0 }));
@@ -362,7 +428,7 @@ export function fesCopa(zona) {
     const ara = Date.now();
     const calc = calcula(d.p, d.targetes, d.comodins, ara, d.penalitzacions);
     return {
-      partida: { ...d.p, solucions: llegeixSolucions(d.p), noms: llegeixNoms(d.p) },
+      partida: { ...d.p, solucions: llegeixSolucions(d.p), noms: llegeixNoms(d.p), reglesPropies: reglesDe(d.p) },
       ara: new Date(ara).toISOString(),
       targetes: d.targetes.map((t) => ({ ...t, ...(calc.detall[t.id] || { estat: t.anulada ? "anulada" : "fora" }) })),
       comodins: d.comodins,
@@ -422,11 +488,12 @@ export function fesCopa(zona) {
         const solucions = netejaSolucions(body.solucions || [], problemes);
         if (!solucions) return json({ error: "solucions" }, 400);
         const id = nouId();
+        const regles = JSON.stringify(netejaRegles(body.regles || {}));
         await db.prepare(
-          `INSERT INTO copa_partides (id, materia, nom, problemes, equips, noms, solucions, durada, creada)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+          `INSERT INTO copa_partides (id, materia, nom, problemes, equips, noms, solucions, durada, creada, regles)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
           .bind(id, materia, nom, problemes, equips, JSON.stringify(netejaNoms(body.noms, equips)),
-            JSON.stringify(solucions), durada, ara).run();
+            JSON.stringify(solucions), durada, ara, regles).run();
         return json({ ok: true, id });
       }
 
@@ -445,10 +512,11 @@ export function fesCopa(zona) {
           const solucions = body.solucions ? netejaSolucions(body.solucions, problemes) : llegeixSolucions(p);
           if (!solucions) return json({ error: "solucions" }, 400);
           const noms = body.noms ? netejaNoms(body.noms, equips) : llegeixNoms(p);
+          const regles = body.regles ? JSON.stringify(netejaRegles(body.regles)) : (p.regles || null);
           await db.prepare(
-            `UPDATE copa_partides SET nom = ?, problemes = ?, equips = ?, durada = ?, solucions = ?, noms = ?
+            `UPDATE copa_partides SET nom = ?, problemes = ?, equips = ?, durada = ?, solucions = ?, noms = ?, regles = ?
               WHERE id = ?`)
-            .bind(nom, problemes, equips, durada, JSON.stringify(solucions), JSON.stringify(noms), p.id).run();
+            .bind(nom, problemes, equips, durada, JSON.stringify(solucions), JSON.stringify(noms), regles, p.id).run();
           await recorregeix(db, p.id, solucions);
           return json({ ok: true });
         }
@@ -592,7 +660,9 @@ export function fesCopa(zona) {
           if (!problema) return json({ error: "dades" }, 400);
           const corregeix = !!(body.corregeix && previ);
           const ts = corregeix ? previ.ts : ara;
-          const limit = Date.parse(p.inici) + REGLES.minutsComodi * MINUT;
+          const R = reglesDe(p);
+          if (!R.comodi) return json({ error: "sense_comodi" }, 409);
+          const limit = Date.parse(p.inici) + R.minutsComodi * MINUT;
           // L'hora de la targeta és la que s'ha pres en arribar (`ara`), no
           // la d'ara mateix: la feina de la base no ha de fer-la arribar tard.
           if (!corregeix && Date.parse(ara) > limit) return json({ error: "comodi_tard" }, 409);

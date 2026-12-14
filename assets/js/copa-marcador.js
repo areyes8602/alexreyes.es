@@ -24,6 +24,7 @@
       llegenda: "★ comodín · ✔ resuelto (puntos) · ✘ respuestas erróneas",
       final: "Clasificación final", campions: "¡Campeones!", lloc: "puesto",
       penalitzacio: "penalización", ajust: "ajuste de puntos",
+      evolucio: "Evolución de los puntos", minut: "minuto", superbonus: "superbonificación",
       pantalla: "Pantalla completa", senseConnexio: "Sin conexión: reintentando…",
       regles: "Cada problema vale 20 puntos al principio, +1 por minuto y +2 por cada error hasta que alguien lo resuelve. Bonificación de +15, +10 y +5 a los tres primeros. Cada error resta 10. El comodín dobla puntos y errores.",
     },
@@ -40,6 +41,7 @@
       llegenda: "★ comodí · ✔ resolt (punts) · ✘ respostes errònies",
       final: "Classificació final", campions: "Campions!", lloc: "lloc",
       penalitzacio: "penalització", ajust: "ajust de punts",
+      evolucio: "Evolució dels punts", minut: "minut", superbonus: "superbonificació",
       pantalla: "Pantalla completa", senseConnexio: "Sense connexió: es torna a provar…",
       regles: "Cada problema val 20 punts a l'inici, +1 per minut i +2 per cada error fins que algú el resol. Bonificació de +15, +10 i +5 als tres primers. Cada error resta 10. El comodí dobla punts i errors.",
     },
@@ -56,12 +58,116 @@
       llegenda: "★ joker · ✔ solved (points) · ✘ wrong answers",
       final: "Final standings", campions: "Champions!", lloc: "place",
       penalitzacio: "penalty", ajust: "points adjustment",
+      evolucio: "Points over time", minut: "minute", superbonus: "super bonus",
       pantalla: "Full screen", senseConnexio: "Offline: retrying…",
       regles: "Each problem starts at 20 points, +1 per minute and +2 per wrong answer until someone solves it. Bonus of +15, +10 and +5 for the first three. Each wrong answer costs 10. The joker doubles points and penalties.",
     },
   }[LANG] || {};
 
   const ROTACIO = ["classificacio", "problemes", "matriu"];
+
+  // Les regles en paraules, a partir de les de la partida.
+  function textRegles(r) {
+    if (!r) return t.regles;
+    const b = (l) => l.map((x) => "+" + x).join(", ");
+    const propis = (r) => (r.valorsInicials || []).some((x) => x !== null && x !== undefined);
+    const L = {
+      es: () => `Cada problema vale ${r.valorInicial} puntos al principio${propis(r) ? " (o el suyo propio)" : ""}${r.perMinut ? `, +${r.perMinut} por minuto${r.aturaMinut ? ` (hasta el minuto ${r.aturaMinut})` : ""}` : ""}${r.perError ? ` y +${r.perError} por cada error` : ""} hasta que alguien lo resuelve. ` +
+        `${r.bonificacions.length ? `Bonificación de ${b(r.bonificacions)} a los primeros que lo resuelven. ` : ""}Cada error resta ${r.penalitzacio}.` +
+        `${r.comodi ? " El comodín dobla puntos y errores." : ""}${r.superbonificacions.length ? ` Superbonificación de ${b(r.superbonificacions)} a los primeros equipos que lo resuelven todo.` : ""}`,
+      ca: () => `Cada problema val ${r.valorInicial} punts a l'inici${propis(r) ? " (o el seu propi)" : ""}${r.perMinut ? `, +${r.perMinut} per minut${r.aturaMinut ? ` (fins al minut ${r.aturaMinut})` : ""}` : ""}${r.perError ? ` i +${r.perError} per cada error` : ""} fins que algú el resol. ` +
+        `${r.bonificacions.length ? `Bonificació de ${b(r.bonificacions)} als primers que el resolen. ` : ""}Cada error resta ${r.penalitzacio}.` +
+        `${r.comodi ? " El comodí dobla punts i errors." : ""}${r.superbonificacions.length ? ` Superbonificació de ${b(r.superbonificacions)} als primers equips que ho resolen tot.` : ""}`,
+      en: () => `Each problem starts at ${r.valorInicial} points${propis(r) ? " (or its own value)" : ""}${r.perMinut ? `, +${r.perMinut} per minute${r.aturaMinut ? ` (until minute ${r.aturaMinut})` : ""}` : ""}${r.perError ? ` and +${r.perError} per wrong answer` : ""} until someone solves it. ` +
+        `${r.bonificacions.length ? `Bonus of ${b(r.bonificacions)} for the first teams to solve it. ` : ""}Each wrong answer costs ${r.penalitzacio}.` +
+        `${r.comodi ? " The joker doubles points and penalties." : ""}${r.superbonificacions.length ? ` Super bonus of ${b(r.superbonificacions)} for the first teams to solve everything.` : ""}`,
+    };
+    return (L[LANG] || L.es)();
+  }
+
+  // L'evolució dels punts: una línia esglaonada per equip. Els colors són
+  // els vuit de la paleta categòrica validada (per número d'equip, mai per
+  // posició); a partir del novè, gris. Cada línia porta el número al final.
+  const COLORS = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"];
+  const COLORS_FOSC = ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23", "#9887ef", "#eb6263"];
+  const colorEquip = (n) => {
+    const fosc = document.documentElement.getAttribute("data-theme") === "dark";
+    return n <= 8 ? (fosc ? COLORS_FOSC : COLORS)[n - 1] : (fosc ? "#6b6b6b" : "#a3a3a3");
+  };
+
+  function seccioEvolucio(c) {
+    const W = 1000, H = 420, M = { e: 56, d: 110, s: 16, i: 38 };
+    const equips = c.classificacio.slice().sort((a, b) => a.equip - b.equip);
+    const inici = c.inici ? Date.parse(c.inici) : null;
+    const ara = inici === null ? 0 : Math.max(0, (Math.min(Date.now() + desfase, Date.parse(c.fi)) - inici) / 60000);
+    const xmax = Math.max(c.partida.durada, ara, 1);
+    const tots = equips.flatMap((e) => e.historia.map((h) => h[1]));
+    let ymin = Math.min(...tots), ymax = Math.max(...tots);
+    if (ymax - ymin < 20) { ymax += 10; ymin -= 10; }
+    const pas = Math.pow(10, Math.floor(Math.log10((ymax - ymin) / 4)));
+    const tick = [1, 2, 5, 10].map((k) => k * pas).find((k) => (ymax - ymin) / k <= 6) || pas * 10;
+    ymin = Math.floor(ymin / tick) * tick; ymax = Math.ceil(ymax / tick) * tick;
+    const X = (m) => M.e + (W - M.e - M.d) * (m / xmax);
+    const Y = (v) => M.s + (H - M.s - M.i) * (1 - (v - ymin) / (ymax - ymin));
+    const linies = equips.map((e) => {
+      const pts = e.historia.concat([[ara, e.punts]]);
+      let d = `M${X(pts[0][0]).toFixed(1)},${Y(pts[0][1]).toFixed(1)}`;
+      for (let i = 1; i < pts.length; i++) d += `H${X(pts[i][0]).toFixed(1)}V${Y(pts[i][1]).toFixed(1)}`;
+      return { e, d, y: Y(e.punts) };
+    });
+    // Que les etiquetes del final no es trepitgin.
+    const etiq = linies.map((l) => ({ ...l, ly: l.y })).sort((a, b) => a.ly - b.ly);
+    for (let i = 1; i < etiq.length; i++) if (etiq[i].ly - etiq[i - 1].ly < 22) etiq[i].ly = etiq[i - 1].ly + 22;
+    const grid = [];
+    for (let v = ymin; v <= ymax; v += tick) grid.push(`<line x1="${M.e}" x2="${W - M.d}" y1="${Y(v)}" y2="${Y(v)}" class="g"/><text x="${M.e - 8}" y="${Y(v) + 6}" class="ax" text-anchor="end">${v}</text>`);
+    const tx = [];
+    const tpas = xmax > 60 ? 15 : xmax > 30 ? 10 : 5;
+    for (let m = 0; m <= xmax; m += tpas) tx.push(`<text x="${X(m)}" y="${H - 10}" class="ax" text-anchor="middle">${m}′</text>`);
+    return `<section class="cm-v cm-v-evol">
+      <h2>${t.evolucio}</h2>
+      <div class="cm-llegenda-ev">${equips.map((e) => `<span><i style="background:${colorEquip(e.equip)}"></i>${t.equip} ${e.equip}</span>`).join("")}</div>
+      <div class="cm-evol" data-xmax="${xmax}">
+        <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t.evolucio}">
+          ${grid.join("")}${tx.join("")}
+          ${linies.map((l) => `<path d="${l.d}" fill="none" stroke="${colorEquip(l.e.equip)}" stroke-width="2.5" stroke-linejoin="round"/>`).join("")}
+          ${etiq.map((l) => `<text x="${W - M.d + 8}" y="${l.ly + 7}" class="et">${l.e.equip} · ${l.e.punts}</text>`).join("")}
+          <line class="creu" x1="0" x2="0" y1="${M.s}" y2="${H - M.i}" style="display:none"/>
+          <rect class="zona" x="${M.e}" y="${M.s}" width="${W - M.e - M.d}" height="${H - M.s - M.i}" fill="transparent"/>
+        </svg>
+        <div class="cm-tip" hidden></div>
+      </div>
+      <table class="cm-taula-ev"><caption>${t.evolucio}</caption><thead><tr><th>${t.equip}</th><th>${t.punts}</th></tr></thead>
+        <tbody>${equips.map((e) => `<tr><td>${e.equip}</td><td>${e.punts}</td></tr>`).join("")}</tbody></table>
+    </section>`;
+  }
+
+  // El cursor sobre la gràfica: una línia vertical i els punts de cada equip
+  // en aquell minut.
+  function connectaEvolucio(c) {
+    const caixa = arrel.querySelector(".cm-evol");
+    if (!caixa) return;
+    const svg = caixa.querySelector("svg"), zona = svg.querySelector(".zona"), creu = svg.querySelector(".creu");
+    const tip = caixa.querySelector(".cm-tip");
+    const xmax = +caixa.dataset.xmax;
+    const W = 1000, e0 = 56, e1 = W - 110;
+    const puntsA = (e, m) => { let v = e.historia[0][1]; for (const h of e.historia) { if (h[0] <= m) v = h[1]; else break; } return v; };
+    zona.addEventListener("pointermove", (ev) => {
+      // Coordenades de l'SVG amb la seva matriu: el dibuix pot quedar centrat
+      // dins la caixa quan omple la pantalla.
+      const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+      const x = pt.matrixTransform(svg.getScreenCTM().inverse()).x;
+      const m = Math.max(0, Math.min(xmax, ((x - e0) / (e1 - e0)) * xmax));
+      creu.setAttribute("x1", x); creu.setAttribute("x2", x); creu.style.display = "";
+      const files = c.classificacio.slice().sort((a, b) => a.equip - b.equip)
+        .map((e) => ({ e, v: puntsA(e, m) })).sort((a, b) => b.v - a.v);
+      tip.innerHTML = `<b>${t.minut} ${Math.floor(m)}</b>` + files.map(({ e, v }) =>
+        `<div><i style="background:${colorEquip(e.equip)}"></i>${t.equip} ${e.equip}<span>${v}</span></div>`).join("");
+      tip.hidden = false;
+      const px = ev.clientX - caixa.getBoundingClientRect().left;
+      tip.style.left = (px > caixa.clientWidth / 2 ? px - tip.offsetWidth - 14 : px + 14) + "px";
+    });
+    zona.addEventListener("pointerleave", () => { tip.hidden = true; creu.style.display = "none"; });
+  }
   const SEGONS = 10;
   const arrel = document.getElementById("marcador");
   const params = new URLSearchParams(location.search);
@@ -75,9 +181,10 @@
     a.href = a.getAttribute("href").split("?")[0] + location.search; });
   enllacosIdioma();
 
-  let E = null, abans = {}, desfase = 0;
+  let E = null, abans = {}, desfase = 0, darrerPintat = 0;
+  const c_rev = (d) => !!d.revelacio;
   // La pantalla que mana el jurat; ?v= només serveix per provar-ho.
-  const forcat = ["rotacio", "tot", ...ROTACIO].includes(params.get("v")) ? params.get("v") : null;
+  const forcat = ["rotacio", "tot", "evolucio", ...ROTACIO].includes(params.get("v")) ? params.get("v") : null;
   let mode = forcat || "rotacio";
   let pas = 0;               // quina pantalla de la rotació es veu
   let proximCanvi = Date.now() + SEGONS * 1000;
@@ -90,14 +197,19 @@
   }
 
   function seccioClassificacio(c) {
+    // Barra horitzontal amb els punts de cada equip; els tres primers llocs
+    // (amb els empats) van d'or, plata i bronze.
+    const maxPts = Math.max(...c.classificacio.map((e) => e.punts), 1);
+    const medalla = (pos) => ["", "or", "plata", "bronze"][pos] || "";
     return `<section class="cm-v cm-v-class">
       <div class="cm-cos">
         <div>
           <h2>${t.classificacio}</h2>
-          <ol class="cm-llista">${c.classificacio.map((e) => `
-            <li class="${abans[e.equip] !== undefined && abans[e.equip] !== e.punts ? "canvi" : ""}">
+          <ol class="cm-llista" style="--n:${c.classificacio.length}">${c.classificacio.map((e) => `
+            <li class="${abans[e.equip] !== undefined && abans[e.equip] !== e.punts ? "canvi" : ""} ${medalla(e.posicio)}">
               <span class="pos">${e.posicio}</span>
               <span class="qui">${nomEquip(e)}${e.comodi ? ` <span class="cm-com">★ P${e.comodi}</span>` : ""}</span>
+              <span class="barra" aria-hidden="true"><span style="width:${(100 * Math.max(e.punts, 0) / maxPts).toFixed(1)}%"></span></span>
               <span class="det">${e.resolts} ✔ · ${e.errors} ✘</span>
               <span class="pts">${e.punts}</span>
             </li>`).join("")}</ol>
@@ -118,7 +230,7 @@
     const max = Math.max(...c.problemes.map((p) => p.valor), 1);
     return `<section class="cm-v cm-v-prob">
       <h2>${t.problemes}</h2>
-      <ul class="cm-barres">${c.problemes.map((p) => `
+      <ul class="cm-barres" style="--n:${c.problemes.length}">${c.problemes.map((p) => `
         <li class="${p.resolt ? "fix" : ""}">
           <span class="nom">P${p.n}</span>
           <span class="barra"><span style="width:${(100 * p.valor / max).toFixed(1)}%"></span></span>
@@ -142,7 +254,7 @@
     };
     return `<section class="cm-v cm-v-matriu">
       <h2>${t.matriu}</h2>
-      <div class="cm-graella"><table>
+      <div class="cm-graella" style="--n:${c.classificacio.length + 1}"><table>
         <thead><tr><th></th>${c.problemes.map((pr) => `<th>P${pr.n}</th>`).join("")}<th>${t.punts}</th></tr></thead>
         <tbody>${c.classificacio.slice().sort((a, b) => a.equip - b.equip).map((e) => `<tr>
           <th>${nomEquip(e)}</th>${c.problemes.map((pr) => cel(e, pr.n)).join("")}<td class="tot">${e.punts}</td></tr>`).join("")}
@@ -160,7 +272,7 @@
     r.equips.forEach((e, i) => files.push(`<li class="${i === 0 ? "nou" : ""} ${e.posicio === 1 ? "campio" : ""}">
       <span class="pos">${e.posicio}</span><span class="qui">${nomEquip(e)}${e.posicio === 1 ? ` <span class="cm-trofeu">🏆 ${t.campions}</span>` : ""}</span>
       <span class="det">${e.resolts} ✔ · ${e.errors} ✘</span><span class="pts">${e.punts}</span></li>`));
-    return `<section class="cm-v cm-v-final"><h2>${t.final}</h2><ol class="cm-llista cm-final">${files.join("")}</ol></section>`;
+    return `<section class="cm-v cm-v-final"><h2>${t.final}</h2><ol class="cm-llista cm-final" style="--n:${files.length}">${files.join("")}</ol></section>`;
   }
 
   function pinta() {
@@ -168,8 +280,8 @@
     if (!forcat) mode = c.vista || "rotacio";
     const v = c.revelacio ? "final" : vista();
     const cos = v === "final" ? seccioFinal(c) : v === "tot"
-      ? seccioClassificacio(c) + seccioProblemes(c) + seccioMatriu(c)
-      : { classificacio: seccioClassificacio, problemes: seccioProblemes, matriu: seccioMatriu }[v](c);
+      ? seccioClassificacio(c) + seccioProblemes(c) + seccioMatriu(c) + seccioEvolucio(c)
+      : { classificacio: seccioClassificacio, problemes: seccioProblemes, matriu: seccioMatriu, evolucio: seccioEvolucio }[v](c);
     arrel.innerHTML = `
       <header class="cm-cap">
         <div>
@@ -181,11 +293,12 @@
       </header>
       ${mode === "rotacio" && v !== "final" ? `<nav class="cm-modes"><span class="cm-punts">${ROTACIO.map((_, i) =>
         `<i class="${i === pas % ROTACIO.length ? "on" : ""}"></i>`).join("")}</span></nav>` : ""}
-      <div class="cm-pantalla">${cos}</div>
+      <div class="cm-pantalla${v === "tot" ? "" : " cm-omple"}">${cos}</div>
       ${c.comodinsAmagats ? `<p class="cm-avis">${t.comodinsAmagats}</p>` : ""}
-      <p class="cm-regles">${t.regles}</p>
+      <p class="cm-regles">${textRegles(c.regles)}</p>
       <p class="cm-peu"><button type="button" id="cm-pantalla">${t.pantalla}</button> <span id="cm-xarxa"></span></p>`;
     abans = Object.fromEntries(c.classificacio.map((e) => [e.equip, e.punts]));
+    if (v === "evolucio" || v === "tot") connectaEvolucio(c);
     document.getElementById("cm-pantalla").onclick = () => {
       if (document.fullscreenElement) document.exitFullscreen();
       else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
@@ -218,7 +331,9 @@
       if (E && d.vista !== E.vista) { pas = 0; proximCanvi = Date.now() + SEGONS * 1000; }
       const igual = E && clau(E) === clau(d);
       E = d;
-      if (!igual) pinta();
+      // La gràfica d'evolució s'allarga amb el temps encara que no passi res.
+      const evol = !c_rev(d) && (mode === "evolucio" || mode === "tot");
+      if (!igual || (evol && Date.now() - darrerPintat > 15000)) { pinta(); darrerPintat = Date.now(); }
       const x = document.getElementById("cm-xarxa"); if (x) x.textContent = "";
     } catch (e) {
       const x = document.getElementById("cm-xarxa"); if (x) x.textContent = t.senseConnexio;
