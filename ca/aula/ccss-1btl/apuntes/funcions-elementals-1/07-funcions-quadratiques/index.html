@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ca" data-versions="es=/aula/ccss-1btl/apuntes/funcions-elementals-1/07-funcions-quadratiques/ ca=/ca/aula/ccss-1btl/apuntes/funcions-elementals-1/07-funcions-quadratiques/ en=/en/aula/ccss-1btl/apuntes/funcions-elementals-1/07-funcions-quadratiques/">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7. Funcions quadràtiques · Funcions elementals I · Mat. Aplicades CCSS 1r BTL</title>
+<meta name="description" content="Teoria de Funcions elementals I (1r BTL CCSS): la paràbola, el vèrtex, les propietats i problemes de màxims i mínims.">
+<meta name="robots" content="index, follow">
+<script>(function(){var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);else document.documentElement.setAttribute('data-theme','light');})();</script>
+<script src="/assets/js/lang-persist.js?v=202612102213"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous"></noscript>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="/style.css?v=202612102213">
+<link rel="stylesheet" href="/assets/css/aula.css?v=202612102213">
+<link rel="stylesheet" href="/assets/css/examenes.css?v=202612102213">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+/* Per ampliar: cada recurs amb la seva icona (vídeo o web interactiva). */
+.recursos ul { list-style: none; padding-left: 0; }
+.recursos li { display: grid; grid-template-columns: 1.6rem 1fr; column-gap: 0.4rem; align-items: start; margin: 0.45rem 0; }
+.recursos li a { font-weight: 500; }
+.rec-ic { width: 1.25rem; height: 1.25rem; margin-top: 0.1rem; color: var(--text-faint); grid-row: span 2; }
+.rec-video .rec-ic { color: #dc2626; }
+.rec-web .rec-ic { color: var(--ap-teoria); }
+.rec-meta { grid-column: 2; display: block; }
+/* Temari oficial, quadernet de fórmules i casos */
+.temario { font-size: 0.88rem; color: var(--text-soft); margin: -0.4rem 0 1.2rem; }
+.temario .tm { display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--ap-teoria); border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35rem; margin-right: 0.3rem; }
+.fb { font-size: 0.8rem; margin: -0.2rem 0 0.7rem; color: var(--text-soft); }
+.fb::before { display: inline-block; width: 1.1em; font-weight: 700; }
+.fb-si::before { content: "✓"; color: #15803d; }
+.fb-no::before { content: "!"; color: #b45309; }
+span.fb { display: inline; margin: 0 0 0 0.3rem; }
+td.fb-si, td.fb-no { font-weight: 600; white-space: nowrap; }
+td.fb-si { color: #15803d; } td.fb-no { color: #b45309; }
+h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+.caso-met { color: var(--text-soft); margin: 0.3rem 0 0.8rem; }
+.example-box h3 .tipo { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); margin-left: 0.4rem; }
+.formules-clau td:first-child { white-space: nowrap; }
+.ficha-prob .statement { margin-top: 0.6rem; }
+/* Mini-app d'intervals */
+.ch-mu { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-int { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-int.fora { stroke: #dc2626; }
+.ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
+.ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
+.ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
+/* Problemes d'examen: plegats com a targetes */
+.prob-card { border: 1px solid var(--border-strong); border-left: 4px solid #d97706; border-radius: 8px; margin: 0.8rem 0; background: var(--bg); }
+.prob-card > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.85rem 1rem; }
+.prob-card > summary::-webkit-details-marker { display: none; }
+.prob-card > summary::after { content: "▸"; grid-column: 2; grid-row: 1; color: var(--text-faint); transition: transform 0.15s; }
+.prob-card[open] > summary::after { transform: rotate(90deg); }
+.prob-card > summary:hover { background: var(--bg-hover); }
+.prob-card .pc-t { font-weight: 600; }
+.prob-card .pc-d { grid-column: 1; font-size: 0.88rem; color: var(--text-soft); }
+.prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
+.prob-card[open] > summary { border-bottom: 1px solid var(--border); }
+.prob-card > .statement { padding: 0.4rem 1rem 1rem; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
+p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
+.fb-comp::before { content: "+"; color: var(--text-faint); }
+td.fb-comp { color: var(--text-faint); font-weight: 600; white-space: nowrap; }
+/* Índex de la pàgina: una llista en dues columnes, sense caixes. */
+.dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
+.dist-index li { break-inside: avoid; margin: 0.15rem 0; }
+/* Per ampliar: llista d'enllaços amb el canal i la durada en gris. */
+.recursos { margin: 1.2rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
+.recursos h3 { font-size: 0.82rem; font-weight: 600; color: var(--text-soft); margin: 0 0 0.3rem; }
+.recursos ul { margin: 0; padding-left: 1.1rem; font-size: 0.92rem; }
+.recursos li { margin: 0.25rem 0; }
+.rec-meta { color: var(--text-faint); font-size: 0.84rem; }
+/* Mini-apps: un sol requadre neutre amb els controls, el gràfic i el resultat. */
+.mini-app { border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem 1rem 0.8rem; margin: 1rem 0 1.2rem; }
+.ma-ctls { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; align-items: center; margin-bottom: 0.4rem; font-size: 0.9rem; }
+.ma-ctl { display: flex; align-items: center; gap: 0.5rem; }
+.ma-ctl input[type=range] { width: 9rem; accent-color: var(--ap-teoria); }
+.ma-ctl input[type=text], .ma-ctl select, .ma-taula input { font: inherit; font-size: 0.9rem; padding: 0.2rem 0.4rem; border: 1px solid var(--border-strong); border-radius: 5px; background: var(--bg); color: var(--text); }
+.ma-lab { color: var(--text-soft); white-space: nowrap; }
+.ma-ctl { min-width: 0; max-width: 100%; }
+.ma-ctl select { min-width: 0; max-width: 100%; }
+.ma-lab b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ma-inv { margin-top: 0.3rem; }
+.ma-btn { padding: 0.25rem 0.8rem; font-size: 0.85rem; min-height: 0; height: auto; }
+.ma-svg { display: block; width: 100%; height: auto; max-height: 300px; }
+.ma-out { font-size: 0.9rem; color: var(--text-soft); line-height: 1.6; font-variant-numeric: tabular-nums; }
+.ma-out b { color: var(--ap-teoria-txt); }
+.ma-mal { color: var(--ap-compte-txt); }
+.ma-bien { color: var(--ap-exercici-txt); }
+.ma-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.5rem 1.5rem; }
+.ma-dos figure { margin: 0; }
+.ma-dos figcaption { font-size: 0.82rem; color: var(--text-faint); text-align: center; }
+.ma-taula { border-collapse: collapse; margin: 0 0 0.6rem; font-size: 0.9rem; display: block; max-width: 100%; overflow-x: auto; }
+.ma-taula th { text-align: left; padding: 0.2rem 0.6rem 0.2rem 0; color: var(--text-soft); font-weight: 500; white-space: nowrap; }
+.ma-taula td { padding: 0.15rem 0.2rem; }
+.ma-taula input { width: 3.6rem; text-align: center; }
+.ma-llegenda { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 2px; vertical-align: -1px; }
+.ma-ll-gris { background: var(--border-strong); }
+.ma-ll-on { background: var(--ap-teoria); opacity: 0.6; }
+/* SVG: colors del tema (gris neutre; índigo per al que es calcula). */
+.ch-eix { stroke: var(--text-faint); stroke-width: 1; }
+.ch-guia { stroke: var(--border); stroke-width: 1; }
+.ch-txt { fill: var(--text-faint); font-size: 11px; font-family: var(--font); }
+.ch-txt-on { fill: var(--ap-teoria-txt); }
+.ch-barra { fill: var(--border-strong); }
+.ch-barra.on { fill: var(--ap-teoria); }
+.ch-barra-clara { opacity: 0.8; }
+.ch-transp { opacity: 0.55; }
+.ch-corba { fill: none; stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-gris { stroke: var(--text-faint); stroke-dasharray: 4 3; }
+.ch-area { fill: var(--ap-teoria); opacity: 0.25; }
+.ch-mitjana { stroke: var(--ap-teoria); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-esgla { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-punt { fill: var(--ap-teoria); }
+.ch-punt-obert { fill: var(--bg); stroke: var(--ap-teoria); stroke-width: 1.5; }
+/* Taula de resum */
+.dist-taula-wrap { overflow-x: auto; }
+/* Una línia amb els passos de la CG50 dins d'una resolució */
+.cg-l { font-size: 0.9rem; color: var(--text-soft); }
+/* Una tecla de la CG50 */
+.cg { display: inline-block; font-family: var(--mono); font-size: 0.78em; padding: 0.05em 0.4em; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 4px; background: var(--bg); color: var(--text); white-space: nowrap; }
+.dist-taula { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.dist-taula th, .dist-taula td { padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+.dist-taula th { font-size: 0.82rem; color: var(--text-soft); font-weight: 600; }
+</style>
+<style>
+/* Gràfiques completes (SVG propi): colors com a les classes de l'Àlex. */
+.fe-fig { margin: 1rem auto 1.2rem; text-align: center; }
+.fe-fig svg { max-width: 100%; height: auto; }
+.fe-fig figcaption { font-size: 0.85rem; color: var(--text-soft); margin-top: 0.35rem; }
+.fe-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.4rem 1.2rem; align-items: start; }
+.g-q { stroke: var(--border); stroke-width: 0.7; }
+.g-eix { stroke: var(--text-soft); stroke-width: 1.3; }
+.g-fl { fill: var(--text-soft); }
+.g-t { fill: var(--text-faint); font-size: 10px; font-family: var(--font, Inter, sans-serif); }
+.g-ti { font-style: italic; fill: var(--text-soft); font-size: 11px; }
+.g-tp { fill: var(--text); font-size: 10.5px; font-weight: 500; }
+.g-c { fill: none; stroke-width: 2.4; stroke-linejoin: round; }
+.g-rosa { stroke: #db2777; } .g-blau { stroke: #2563eb; } .g-verd { stroke: #16a34a; } .g-gris { stroke: var(--text-faint); stroke-dasharray: 5 4; stroke-width: 1.6; }
+.g-p { fill: #16a34a; } .g-po { fill: var(--bg, #fff); stroke: #16a34a; stroke-width: 1.8; }
+.g-asim { stroke: var(--text-faint); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.g-guia { stroke: #16a34a; stroke-width: 1.2; stroke-dasharray: 3 3; }
+.g-zona { stroke-width: 6; stroke-linecap: butt; opacity: 0.35; } .g-zona.g-pos { stroke: #16a34a; } .g-zona.g-neg { stroke: #dc2626; }
+/* Recta de signes i semirectes (el mètode de l'Àlex): numerador a dalt, denominador a sota en rosa. */
+.rs-l { stroke: currentColor; stroke-width: 1.5; } .rs-fl { fill: currentColor; }
+.rs-v { stroke: #db2777; stroke-dasharray: 4 3; }
+.rs-t { fill: currentColor; font-size: 13px; font-family: var(--font, Inter, sans-serif); }
+.rs-nom { fill: currentColor; font-size: 13px; font-style: italic; font-family: var(--font, Inter, sans-serif); }
+.rs-sg { fill: #16a34a; font-size: 20px; font-weight: 700; font-family: var(--font, Inter, sans-serif); }
+.rs-sg.rs-d { fill: #db2777; }
+.sr { stroke-width: 2.5; } .sr-verd { stroke: #16a34a; fill: #16a34a; } .sr-blau { stroke: #2563eb; fill: #2563eb; }
+.sr-f { stroke: none; } .sr-c { stroke-width: 2; } .sr-obert { fill: var(--bg, #fff); }
+.sr-t-verd { fill: #16a34a; font-style: italic; font-size: 12px; } .sr-t-blau { fill: #2563eb; font-style: italic; font-size: 12px; }
+/* Mini-apps d'aquesta unitat */
+.fe-punt { fill: var(--ap-teoria); } .fe-punt-v { fill: #16a34a; }
+.fe-asim { stroke: var(--text-faint); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.fe-vert { stroke: #dc2626; stroke-width: 1.5; stroke-dasharray: 5 3; }
+.fe-seg { stroke: var(--ap-teoria); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.fe-tri { stroke: #16a34a; stroke-width: 2; }
+.fe-rect { stroke: var(--ap-teoria); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.fe-eix-sim { stroke: var(--text-faint); stroke-width: 1; stroke-dasharray: 3 4; }
+.fe-c2 { stroke: #16a34a; }
+.fe-dash { stroke-dasharray: 6 5; opacity: 0.6; }
+.fe-fantasma { stroke: var(--text-faint); stroke-width: 1.3; stroke-dasharray: 4 4; }
+.fe-recta { max-height: 170px; }
+.fe-recta-l { stroke: currentColor; stroke-width: 1.5; } .fe-recta-v { stroke: #db2777; stroke-dasharray: 4 3; }
+.fe-recta-on { stroke: var(--ap-teoria); stroke-width: 6; opacity: 0.45; }
+.fe-recta-nom { font-style: italic; font-size: 12px; }
+.fe-signe { fill: #16a34a; font-size: 20px; font-weight: 700; } .fe-signe-d { fill: #db2777; }
+.fe-taula tr.on td { color: var(--ap-teoria-txt); font-weight: 600; }
+.fe-taula td, .fe-taula th { padding: 0.15rem 0.6rem 0.15rem 0; font-variant-numeric: tabular-nums; }
+/* Taules de la teoria */
+.fe-t { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 0.6rem 0; }
+.fe-t th, .fe-t td { padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+.fe-t th { font-size: 0.82rem; color: var(--text-soft); font-weight: 600; }
+.fe-t-wrap { overflow-x: auto; }
+.fe-t td svg { width: 120px; max-width: none; }
+@media (max-width: 640px) { .fe-t-res { min-width: 620px; } }
+/* El que és de Funcions elementals II: es veu, però apagat */
+.fe2 { display: inline-block; font: 600 0.68rem/1 var(--font-mono, monospace); padding: 0.18rem 0.4rem; border-radius: 4px; border: 1px solid var(--border-strong); color: var(--text-soft); vertical-align: 0.15em; margin-left: 0.25rem; }
+.fe2-fila td { color: var(--text-soft); }
+.fe-tv { border-collapse: collapse; margin: 0.6rem auto; font-size: 0.92rem; display: block; width: max-content; max-width: 100%; overflow-x: auto; }
+.fe-tv th, .fe-tv td { border: 1px solid var(--border-strong); padding: 0.3rem 0.7rem; text-align: center; font-variant-numeric: tabular-nums; }
+.fe-tv th { color: var(--text-soft); font-weight: 600; }
+/* Criteris del decret, plegats sota l'etiqueta */
+details.crit { font-size: 0.85rem; color: var(--text-soft); margin: -0.8rem 0 1.2rem; }
+details.crit summary { cursor: pointer; color: var(--text-faint); }
+details.crit ul { margin: 0.4rem 0 0.3rem; padding-left: 1.1rem; }
+.crit-font { font-size: 0.8rem; color: var(--text-faint); }
+.rec-int { font-size: 0.88rem; color: var(--text-soft); margin: 0 0 0.3rem; }
+.apart > details > summary .stmt { flex: 1; overflow-x: auto; overflow-y: hidden; padding-bottom: 0.6em; margin-bottom: -0.6em; }
+.apart-solution > :first-child { margin-top: 0.2rem; }
+</style>
+<link rel="stylesheet" href="/assets/css/apunts.css?v=202612101907">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexreyes.es/ca/aula/ccss-1btl/apuntes/funcions-elementals-1/07-funcions-quadratiques/">
+<meta property="og:title" content="7. Funcions quadràtiques · Funcions elementals I · Mat. Aplicades CCSS 1r BTL">
+<meta property="og:description" content="Teoria de Funcions elementals I (1r BTL CCSS): la paràbola, el vèrtex, les propietats i problemes de màxims i mínims.">
+<meta property="og:image" content="https://alexreyes.es/og-image.jpg">
+<meta property="og:site_name" content="alexreyes.es">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="7. Funcions quadràtiques · Funcions elementals I · Mat. Aplicades CCSS 1r BTL">
+<meta name="twitter:description" content="Teoria de Funcions elementals I (1r BTL CCSS): la paràbola, el vèrtex, les propietats i problemes de màxims i mínims.">
+<meta name="twitter:image" content="https://alexreyes.es/og-image.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inici","item":"https://alexreyes.es/ca/"},{"@type":"ListItem","position":2,"name":"Docència","item":"https://alexreyes.es/ca/docencia/"},{"@type":"ListItem","position":3,"name":"Mat. Aplicades CCSS 1r BTL","item":"https://alexreyes.es/ca/docencia/ccss-1btl/"},{"@type":"ListItem","position":4,"name":"Funcions elementals I","item":"https://alexreyes.es/ca/aula/ccss-1btl/apuntes/funcions-elementals-1/"},{"@type":"ListItem","position":5,"name":"Funcions quadràtiques","item":"https://alexreyes.es/ca/aula/ccss-1btl/apuntes/funcions-elementals-1/07-funcions-quadratiques/"}]},{"@type":"LearningResource","name":"Funcions quadràtiques","url":"https://alexreyes.es/ca/aula/ccss-1btl/apuntes/funcions-elementals-1/07-funcions-quadratiques/","inLanguage":"ca","learningResourceType":"Apuntes","isAccessibleForFree":true,"author":{"@type":"Person","name":"Àlex Reyes","url":"https://alexreyes.es/cv/"},"publisher":{"@type":"Person","name":"Àlex Reyes"},"description":"Teoria de Funcions elementals I (1r BTL CCSS): la paràbola, el vèrtex, les propietats i problemes de màxims i mínims."}]}</script>
+<link rel="canonical" href="https://alexreyes.es/ca/aula/ccss-1btl/apuntes/funcions-elementals-1/07-funcions-quadratiques/">
+<link rel="alternate" hreflang="es" href="https://alexreyes.es/aula/ccss-1btl/apuntes/funcions-elementals-1/07-funcions-quadratiques/">
+<link rel="alternate" hreflang="ca" href="https://alexreyes.es/ca/aula/ccss-1btl/apuntes/funcions-elementals-1/07-funcions-quadratiques/">
+<link rel="alternate" hreflang="en" href="https://alexreyes.es/en/aula/ccss-1btl/apuntes/funcions-elementals-1/07-funcions-quadratiques/">
+<link rel="alternate" hreflang="x-default" href="https://alexreyes.es/aula/ccss-1btl/apuntes/funcions-elementals-1/07-funcions-quadratiques/">
+</head>
+<body>
+<a class="skip-link" href="#main">Salta al contingut</a>
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-brand">alexreyes.es</a>
+    <div class="nav-links">
+      <a href="/ca/docencia/" class="nav-active">Docència</a>
+      <a href="/ca/doctorado/">Doctorat</a>
+      <a href="/ca/notas/">Notes</a>
+      <a href="/ca/cv/">CV</a>
+      <a href="/ca/contacto/">Contacte</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-sw"><a href="/aula/ccss-1btl/apuntes/funcions-elementals-1/07-funcions-quadratiques/">ES</a><span class="lang-sep">&middot;</span><a href="/ca/aula/ccss-1btl/apuntes/funcions-elementals-1/07-funcions-quadratiques/" class="lang-active">CA</a><span class="lang-sep">&middot;</span><a href="/en/aula/ccss-1btl/apuntes/funcions-elementals-1/07-funcions-quadratiques/">EN</a></div>
+      <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="container" style="padding-top:1.5rem;padding-bottom:5rem">
+
+    <div class="breadcrumb">
+      <a href="/ca/">Inici</a><span class="sep">/</span><a href="/ca/docencia/">Docència</a><span class="sep">/</span><a href="/ca/docencia/ccss-1btl/">Mat. Aplicades CCSS 1r BTL</a><span class="sep">/</span><a id="bc-apunts" href="/ca/docencia/ccss-1btl/#u04">Funcions</a><span class="sep">/</span><a href="/ca/aula/ccss-1btl/apuntes/funcions-elementals-1/">Funcions elementals I</a><span class="sep">/</span><span class="current">Funcions quadràtiques</span>
+    </div>
+
+    <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
+      <div class="apunt-meta-row">
+        <span class="section-label">1r BTL CCSS · U04 · Funcions elementals I</span>
+        <span class="tag tag-orange">CA 1.2 · CA 1.3 · CA 5.2 · Teoria de la unitat</span>
+      </div>
+      <h1 style="margin:0">7. Funcions quadràtiques</h1>
+      <p style="color:var(--text-soft);margin:0.5rem 0 0;font-size:0.95rem">$f(x)=ax^2+bx+c$: la paràbola, el vèrtex, les propietats i els problemes de màxims i mínims.</p>
+    </div>
+    <!-- pdf-toolbar: off -->
+
+    <article class="question-block" style="border:none;padding:0;background:none">
+
+      <section class="apunt-section">
+<p class="temario"><span class="tm" title="Criteri d'avaluació 1.2">CA 1.2</span><span class="tm" title="Criteri d'avaluació 1.3">CA 1.3</span><span class="tm" title="Criteri d'avaluació 5.2">CA 5.2</span> La funció quadràtica: la paràbola, el vèrtex, les propietats, com trobar-ne l'expressió i problemes de màxims i mínims.</p>
+<details class="crit"><summary>Els criteris d'avaluació, tal com els diu el decret</summary><ul><li><b>1.2</b> Utilitzar eines i estratègies que permetin resoldre problemes o fer propostes creatives a les situacions que hagin estat modelitzades.</li><li><b>1.3</b> Obtenir solucions i fer propostes creatives a les situacions plantejades en contextos diversos, tant de la vida quotidiana com del seu àmbit acadèmic.</li><li><b>5.2</b> Traduir entre diferents representacions d'un mateix concepte matemàtic per extreure'n informació d'un i aplicar-la a l'altre.</li></ul><p class="crit-font">Decret 171/2022 (Catalunya), Matemàtiques aplicades a les ciències socials I.</p></details>
+<div class="def-box">
+<h3>Funcions quadràtiques</h3>
+<p>Una <strong>funció quadràtica</strong> té $f(x)=ax^2+bx+c$ com a expressió algebraica ($a\ne0$). La representació gràfica és una <strong>paràbola</strong>.</p>
+<div class="math-block">$$f(x)=ax^2+bx+c\qquad a\ne0$$</div>
+<ul><li>$a&gt;0$: <strong>contenta</strong>, convexa (oberta cap amunt).</li>
+<li>$a&lt;0$: <strong>trista</strong>, còncava (oberta cap avall).</li></ul>
+<p>Com més gran és $|a|$, més tancada és la paràbola. La $c$ és on talla l'eix $y$.</p>
+</div>
+<div class="fe-dos"><figure class="fe-fig"><svg class="fe-graf" viewBox="0 0 240 273" width="240" role="img" aria-label="Gràfica" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl9" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" class="g-fl"/></marker></defs><clipPath id="cl9"><rect x="22.0" y="22.0" width="196.0" height="229.0"/></clipPath><line x1="22.0" y1="251.0" x2="22.0" y2="22.0" class="g-q"/><line x1="54.7" y1="251.0" x2="54.7" y2="22.0" class="g-q"/><line x1="87.3" y1="251.0" x2="87.3" y2="22.0" class="g-q"/><line x1="120.0" y1="251.0" x2="120.0" y2="22.0" class="g-q"/><line x1="152.7" y1="251.0" x2="152.7" y2="22.0" class="g-q"/><line x1="185.3" y1="251.0" x2="185.3" y2="22.0" class="g-q"/><line x1="218.0" y1="251.0" x2="218.0" y2="22.0" class="g-q"/><line x1="22.0" y1="251.0" x2="218.0" y2="251.0" class="g-q"/><line x1="22.0" y1="218.3" x2="218.0" y2="218.3" class="g-q"/><line x1="22.0" y1="185.6" x2="218.0" y2="185.6" class="g-q"/><line x1="22.0" y1="152.9" x2="218.0" y2="152.9" class="g-q"/><line x1="22.0" y1="120.1" x2="218.0" y2="120.1" class="g-q"/><line x1="22.0" y1="87.4" x2="218.0" y2="87.4" class="g-q"/><line x1="22.0" y1="54.7" x2="218.0" y2="54.7" class="g-q"/><line x1="22.0" y1="22.0" x2="218.0" y2="22.0" class="g-q"/><line x1="22.0" y1="185.6" x2="224.0" y2="185.6" class="g-eix" marker-end="url(#fl9)"/><line x1="54.7" y1="251.0" x2="54.7" y2="16.0" class="g-eix" marker-end="url(#fl9)"/><text x="222.0" y="179.6" class="g-t g-ti" text-anchor="end">x</text><text x="60.7" y="30.0" class="g-t g-ti">y</text><text x="22.0" y="198.6" class="g-t" text-anchor="middle">−1</text><text x="87.3" y="198.6" class="g-t" text-anchor="middle">1</text><text x="120.0" y="198.6" class="g-t" text-anchor="middle">2</text><text x="152.7" y="198.6" class="g-t" text-anchor="middle">3</text><text x="185.3" y="198.6" class="g-t" text-anchor="middle">4</text><text x="50.7" y="255.0" class="g-t" text-anchor="end">−2</text><text x="50.7" y="222.3" class="g-t" text-anchor="end">−1</text><text x="50.7" y="156.9" class="g-t" text-anchor="end">1</text><text x="50.7" y="124.1" class="g-t" text-anchor="end">2</text><text x="50.7" y="91.4" class="g-t" text-anchor="end">3</text><text x="50.7" y="58.7" class="g-t" text-anchor="end">4</text><path d="M22.0,-76.1L22.3,-74.2L22.7,-72.2L23.0,-70.3L23.3,-68.3L23.6,-66.4L24.0,-64.5L24.3,-62.6L24.6,-60.6L24.9,-58.7L25.3,-56.8L25.6,-54.9L25.9,-53.1L26.2,-51.2L26.6,-49.3L26.9,-47.4L27.2,-45.6L27.6,-43.7L27.9,-41.9L28.2,-40.0L28.5,-38.2L28.9,-36.4L29.2,-34.5L29.5,-32.7L29.8,-30.9L30.2,-29.1L30.5,-27.3L30.8,-25.5L31.1,-23.7L31.5,-22.0L31.8,-20.2L32.1,-18.4L32.5,-16.7L32.8,-14.9L33.1,-13.2L33.4,-11.5L33.8,-9.7L34.1,-8.0L34.4,-6.3L34.7,-4.6L35.1,-2.9L35.4,-1.2L35.7,0.5L36.0,2.2L36.4,3.9L36.7,5.6L37.0,7.2L37.4,8.9L37.7,10.5L38.0,12.2L38.3,13.8L38.7,15.5L39.0,17.1L39.3,18.7L39.6,20.3L40.0,21.9L40.3,23.5L40.6,25.1L40.9,26.7L41.3,28.3L41.6,29.9L41.9,31.4L42.3,33.0L42.6,34.5L42.9,36.1L43.2,37.6L43.6,39.2L43.9,40.7L44.2,42.2L44.5,43.7L44.9,45.2L45.2,46.7L45.5,48.2L45.8,49.7L46.2,51.2L46.5,52.7L46.8,54.1L47.2,55.6L47.5,57.1L47.8,58.5L48.1,59.9L48.5,61.4L48.8,62.8L49.1,64.2L49.4,65.7L49.8,67.1L50.1,68.5L50.4,69.9L50.7,71.3L51.1,72.6L51.4,74.0L51.7,75.4L52.1,76.8L52.4,78.1L52.7,79.5L53.0,80.8L53.4,82.1L53.7,83.5L54.0,84.8L54.3,86.1L54.7,87.4L55.0,88.7L55.3,90.0L55.6,91.3L56.0,92.6L56.3,93.9L56.6,95.2L57.0,96.4L57.3,97.7L57.6,98.9L57.9,100.2L58.3,101.4L58.6,102.7L58.9,103.9L59.2,105.1L59.6,106.3L59.9,107.5L60.2,108.7L60.5,109.9L60.9,111.1L61.2,112.3L61.5,113.5L61.9,114.6L62.2,115.8L62.5,116.9L62.8,118.1L63.2,119.2L63.5,120.4L63.8,121.5L64.1,122.6L64.5,123.7L64.8,124.9L65.1,126.0L65.4,127.0L65.8,128.1L66.1,129.2L66.4,130.3L66.8,131.4L67.1,132.4L67.4,133.5L67.7,134.5L68.1,135.6L68.4,136.6L68.7,137.6L69.0,138.7L69.4,139.7L69.7,140.7L70.0,141.7L70.3,142.7L70.7,143.7L71.0,144.7L71.3,145.7L71.7,146.6L72.0,147.6L72.3,148.6L72.6,149.5L73.0,150.4L73.3,151.4L73.6,152.3L73.9,153.2L74.3,154.2L74.6,155.1L74.9,156.0L75.2,156.9L75.6,157.8L75.9,158.7L76.2,159.5L76.6,160.4L76.9,161.3L77.2,162.1L77.5,163.0L77.9,163.8L78.2,164.7L78.5,165.5L78.8,166.3L79.2,167.2L79.5,168.0L79.8,168.8L80.1,169.6L80.5,170.4L80.8,171.2L81.1,172.0L81.5,172.7L81.8,173.5L82.1,174.3L82.4,175.0L82.8,175.8L83.1,176.5L83.4,177.2L83.7,178.0L84.1,178.7L84.4,179.4L84.7,180.1L85.0,180.8L85.4,181.5L85.7,182.2L86.0,182.9L86.4,183.6L86.7,184.2L87.0,184.9L87.3,185.6L87.7,186.2L88.0,186.9L88.3,187.5L88.6,188.1L89.0,188.8L89.3,189.4L89.6,190.0L89.9,190.6L90.3,191.2L90.6,191.8L90.9,192.4L91.3,193.0L91.6,193.5L91.9,194.1L92.2,194.6L92.6,195.2L92.9,195.7L93.2,196.3L93.5,196.8L93.9,197.3L94.2,197.9L94.5,198.4L94.8,198.9L95.2,199.4L95.5,199.9L95.8,200.4L96.2,200.9L96.5,201.3L96.8,201.8L97.1,202.3L97.5,202.7L97.8,203.2L98.1,203.6L98.4,204.0L98.8,204.5L99.1,204.9L99.4,205.3L99.7,205.7L100.1,206.1L100.4,206.5L100.7,206.9L101.1,207.3L101.4,207.7L101.7,208.0L102.0,208.4L102.4,208.7L102.7,209.1L103.0,209.4L103.3,209.8L103.7,210.1L104.0,210.4L104.3,210.7L104.6,211.1L105.0,211.4L105.3,211.7L105.6,212.0L106.0,212.2L106.3,212.5L106.6,212.8L106.9,213.1L107.3,213.3L107.6,213.6L107.9,213.8L108.2,214.0L108.6,214.3L108.9,214.5L109.2,214.7L109.5,214.9L109.9,215.1L110.2,215.3L110.5,215.5L110.9,215.7L111.2,215.9L111.5,216.1L111.8,216.2L112.2,216.4L112.5,216.6L112.8,216.7L113.1,216.8L113.5,217.0L113.8,217.1L114.1,217.2L114.4,217.3L114.8,217.4L115.1,217.5L115.4,217.6L115.8,217.7L116.1,217.8L116.4,217.9L116.7,218.0L117.1,218.0L117.4,218.1L117.7,218.1L118.0,218.2L118.4,218.2L118.7,218.2L119.0,218.3L119.3,218.3L119.7,218.3L120.0,218.3L120.3,218.3L120.7,218.3L121.0,218.3L121.3,218.2L121.6,218.2L122.0,218.2L122.3,218.1L122.6,218.1L122.9,218.0L123.3,218.0L123.6,217.9L123.9,217.8L124.2,217.7L124.6,217.6L124.9,217.5L125.2,217.4L125.6,217.3L125.9,217.2L126.2,217.1L126.5,217.0L126.9,216.8L127.2,216.7L127.5,216.6L127.8,216.4L128.2,216.2L128.5,216.1L128.8,215.9L129.1,215.7L129.5,215.5L129.8,215.3L130.1,215.1L130.5,214.9L130.8,214.7L131.1,214.5L131.4,214.3L131.8,214.0L132.1,213.8L132.4,213.6L132.7,213.3L133.1,213.1L133.4,212.8L133.7,212.5L134.0,212.2L134.4,212.0L134.7,211.7L135.0,211.4L135.4,211.1L135.7,210.7L136.0,210.4L136.3,210.1L136.7,209.8L137.0,209.4L137.3,209.1L137.6,208.7L138.0,208.4L138.3,208.0L138.6,207.7L138.9,207.3L139.3,206.9L139.6,206.5L139.9,206.1L140.3,205.7L140.6,205.3L140.9,204.9L141.2,204.5L141.6,204.0L141.9,203.6L142.2,203.2L142.5,202.7L142.9,202.3L143.2,201.8L143.5,201.3L143.8,200.9L144.2,200.4L144.5,199.9L144.8,199.4L145.2,198.9L145.5,198.4L145.8,197.9L146.1,197.3L146.5,196.8L146.8,196.3L147.1,195.7L147.4,195.2L147.8,194.6L148.1,194.1L148.4,193.5L148.7,193.0L149.1,192.4L149.4,191.8L149.7,191.2L150.1,190.6L150.4,190.0L150.7,189.4L151.0,188.8L151.4,188.1L151.7,187.5L152.0,186.9L152.3,186.2L152.7,185.6L153.0,184.9L153.3,184.2L153.6,183.6L154.0,182.9L154.3,182.2L154.6,181.5L155.0,180.8L155.3,180.1L155.6,179.4L155.9,178.7L156.3,178.0L156.6,177.2L156.9,176.5L157.2,175.8L157.6,175.0L157.9,174.3L158.2,173.5L158.5,172.7L158.9,172.0L159.2,171.2L159.5,170.4L159.9,169.6L160.2,168.8L160.5,168.0L160.8,167.2L161.2,166.3L161.5,165.5L161.8,164.7L162.1,163.8L162.5,163.0L162.8,162.1L163.1,161.3L163.4,160.4L163.8,159.5L164.1,158.7L164.4,157.8L164.8,156.9L165.1,156.0L165.4,155.1L165.7,154.2L166.1,153.2L166.4,152.3L166.7,151.4L167.0,150.4L167.4,149.5L167.7,148.6L168.0,147.6L168.3,146.6L168.7,145.7L169.0,144.7L169.3,143.7L169.7,142.7L170.0,141.7L170.3,140.7L170.6,139.7L171.0,138.7L171.3,137.6L171.6,136.6L171.9,135.6L172.3,134.5L172.6,133.5L172.9,132.4L173.2,131.4L173.6,130.3L173.9,129.2L174.2,128.1L174.6,127.0L174.9,126.0L175.2,124.9L175.5,123.7L175.9,122.6L176.2,121.5L176.5,120.4L176.8,119.2L177.2,118.1L177.5,116.9L177.8,115.8L178.1,114.6L178.5,113.5L178.8,112.3L179.1,111.1L179.5,109.9L179.8,108.7L180.1,107.5L180.4,106.3L180.8,105.1L181.1,103.9L181.4,102.7L181.7,101.4L182.1,100.2L182.4,98.9L182.7,97.7L183.0,96.4L183.4,95.2L183.7,93.9L184.0,92.6L184.4,91.3L184.7,90.0L185.0,88.7L185.3,87.4L185.7,86.1L186.0,84.8L186.3,83.5L186.6,82.1L187.0,80.8L187.3,79.5L187.6,78.1L187.9,76.8L188.3,75.4L188.6,74.0L188.9,72.6L189.3,71.3L189.6,69.9L189.9,68.5L190.2,67.1L190.6,65.7L190.9,64.2L191.2,62.8L191.5,61.4L191.9,59.9L192.2,58.5L192.5,57.1L192.8,55.6L193.2,54.1L193.5,52.7L193.8,51.2L194.2,49.7L194.5,48.2L194.8,46.7L195.1,45.2L195.5,43.7L195.8,42.2L196.1,40.7L196.4,39.2L196.8,37.6L197.1,36.1L197.4,34.5L197.7,33.0L198.1,31.4L198.4,29.9L198.7,28.3L199.1,26.7L199.4,25.1L199.7,23.5L200.0,21.9L200.4,20.3L200.7,18.7L201.0,17.1L201.3,15.5L201.7,13.8L202.0,12.2L202.3,10.5L202.6,8.9L203.0,7.2L203.3,5.6L203.6,3.9L204.0,2.2L204.3,0.5L204.6,-1.2L204.9,-2.9L205.3,-4.6L205.6,-6.3L205.9,-8.0L206.2,-9.7L206.6,-11.5L206.9,-13.2L207.2,-14.9L207.5,-16.7L207.9,-18.4L208.2,-20.2L208.5,-22.0L208.9,-23.7L209.2,-25.5L209.5,-27.3L209.8,-29.1L210.2,-30.9L210.5,-32.7L210.8,-34.5L211.1,-36.4L211.5,-38.2L211.8,-40.0L212.1,-41.9L212.4,-43.7L212.8,-45.6L213.1,-47.4L213.4,-49.3L213.8,-51.2L214.1,-53.1L214.4,-54.9L214.7,-56.8L215.1,-58.7L215.4,-60.6L215.7,-62.6L216.0,-64.5L216.4,-66.4L216.7,-68.3L217.0,-70.3L217.3,-72.2L217.7,-74.2L218.0,-76.1" class="g-c g-rosa" clip-path="url(#cl9)"/><circle cx="120.0" cy="218.3" r="3.8" class="g-p"/><text x="126.0" y="230.3" class="g-t g-tp" text-anchor="start">V(2, −1)</text></svg><figcaption>$a&gt;0$: contenta, el vèrtex és un mínim</figcaption></figure>
+<figure class="fe-fig"><svg class="fe-graf" viewBox="0 0 240 273" width="240" role="img" aria-label="Gràfica" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl10" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" class="g-fl"/></marker></defs><clipPath id="cl10"><rect x="22.0" y="22.0" width="196.0" height="229.0"/></clipPath><line x1="22.0" y1="251.0" x2="22.0" y2="22.0" class="g-q"/><line x1="54.7" y1="251.0" x2="54.7" y2="22.0" class="g-q"/><line x1="87.3" y1="251.0" x2="87.3" y2="22.0" class="g-q"/><line x1="120.0" y1="251.0" x2="120.0" y2="22.0" class="g-q"/><line x1="152.7" y1="251.0" x2="152.7" y2="22.0" class="g-q"/><line x1="185.3" y1="251.0" x2="185.3" y2="22.0" class="g-q"/><line x1="218.0" y1="251.0" x2="218.0" y2="22.0" class="g-q"/><line x1="22.0" y1="251.0" x2="218.0" y2="251.0" class="g-q"/><line x1="22.0" y1="218.3" x2="218.0" y2="218.3" class="g-q"/><line x1="22.0" y1="185.6" x2="218.0" y2="185.6" class="g-q"/><line x1="22.0" y1="152.9" x2="218.0" y2="152.9" class="g-q"/><line x1="22.0" y1="120.1" x2="218.0" y2="120.1" class="g-q"/><line x1="22.0" y1="87.4" x2="218.0" y2="87.4" class="g-q"/><line x1="22.0" y1="54.7" x2="218.0" y2="54.7" class="g-q"/><line x1="22.0" y1="22.0" x2="218.0" y2="22.0" class="g-q"/><line x1="22.0" y1="185.6" x2="224.0" y2="185.6" class="g-eix" marker-end="url(#fl10)"/><line x1="87.3" y1="251.0" x2="87.3" y2="16.0" class="g-eix" marker-end="url(#fl10)"/><text x="222.0" y="179.6" class="g-t g-ti" text-anchor="end">x</text><text x="93.3" y="30.0" class="g-t g-ti">y</text><text x="22.0" y="198.6" class="g-t" text-anchor="middle">−2</text><text x="54.7" y="198.6" class="g-t" text-anchor="middle">−1</text><text x="120.0" y="198.6" class="g-t" text-anchor="middle">1</text><text x="152.7" y="198.6" class="g-t" text-anchor="middle">2</text><text x="185.3" y="198.6" class="g-t" text-anchor="middle">3</text><text x="83.3" y="255.0" class="g-t" text-anchor="end">−2</text><text x="83.3" y="222.3" class="g-t" text-anchor="end">−1</text><text x="83.3" y="156.9" class="g-t" text-anchor="end">1</text><text x="83.3" y="124.1" class="g-t" text-anchor="end">2</text><text x="83.3" y="91.4" class="g-t" text-anchor="end">3</text><text x="83.3" y="58.7" class="g-t" text-anchor="end">4</text><path d="M22.0,349.1L22.3,347.2L22.7,345.2L23.0,343.3L23.3,341.3L23.6,339.4L24.0,337.5L24.3,335.6L24.6,333.6L24.9,331.7L25.3,329.8L25.6,327.9L25.9,326.1L26.2,324.2L26.6,322.3L26.9,320.4L27.2,318.6L27.6,316.7L27.9,314.9L28.2,313.0L28.5,311.2L28.9,309.4L29.2,307.5L29.5,305.7L29.8,303.9L30.2,302.1L30.5,300.3L30.8,298.5L31.1,296.7L31.5,295.0L31.8,293.2L32.1,291.4L32.5,289.7L32.8,287.9L33.1,286.2L33.4,284.5L33.8,282.7L34.1,281.0L34.4,279.3L34.7,277.6L35.1,275.9L35.4,274.2L35.7,272.5L36.0,270.8L36.4,269.1L36.7,267.4L37.0,265.8L37.4,264.1L37.7,262.5L38.0,260.8L38.3,259.2L38.7,257.5L39.0,255.9L39.3,254.3L39.6,252.7L40.0,251.1L40.3,249.5L40.6,247.9L40.9,246.3L41.3,244.7L41.6,243.1L41.9,241.6L42.3,240.0L42.6,238.5L42.9,236.9L43.2,235.4L43.6,233.8L43.9,232.3L44.2,230.8L44.5,229.3L44.9,227.8L45.2,226.3L45.5,224.8L45.8,223.3L46.2,221.8L46.5,220.3L46.8,218.9L47.2,217.4L47.5,215.9L47.8,214.5L48.1,213.1L48.5,211.6L48.8,210.2L49.1,208.8L49.4,207.3L49.8,205.9L50.1,204.5L50.4,203.1L50.7,201.7L51.1,200.4L51.4,199.0L51.7,197.6L52.1,196.2L52.4,194.9L52.7,193.5L53.0,192.2L53.4,190.9L53.7,189.5L54.0,188.2L54.3,186.9L54.7,185.6L55.0,184.3L55.3,183.0L55.6,181.7L56.0,180.4L56.3,179.1L56.6,177.8L57.0,176.6L57.3,175.3L57.6,174.1L57.9,172.8L58.3,171.6L58.6,170.3L58.9,169.1L59.2,167.9L59.6,166.7L59.9,165.5L60.2,164.3L60.5,163.1L60.9,161.9L61.2,160.7L61.5,159.5L61.9,158.4L62.2,157.2L62.5,156.1L62.8,154.9L63.2,153.8L63.5,152.6L63.8,151.5L64.1,150.4L64.5,149.3L64.8,148.1L65.1,147.0L65.4,146.0L65.8,144.9L66.1,143.8L66.4,142.7L66.8,141.6L67.1,140.6L67.4,139.5L67.7,138.5L68.1,137.4L68.4,136.4L68.7,135.4L69.0,134.3L69.4,133.3L69.7,132.3L70.0,131.3L70.3,130.3L70.7,129.3L71.0,128.3L71.3,127.3L71.7,126.4L72.0,125.4L72.3,124.4L72.6,123.5L73.0,122.6L73.3,121.6L73.6,120.7L73.9,119.8L74.3,118.8L74.6,117.9L74.9,117.0L75.2,116.1L75.6,115.2L75.9,114.3L76.2,113.5L76.6,112.6L76.9,111.7L77.2,110.9L77.5,110.0L77.9,109.2L78.2,108.3L78.5,107.5L78.8,106.7L79.2,105.8L79.5,105.0L79.8,104.2L80.1,103.4L80.5,102.6L80.8,101.8L81.1,101.0L81.5,100.3L81.8,99.5L82.1,98.7L82.4,98.0L82.8,97.2L83.1,96.5L83.4,95.8L83.7,95.0L84.1,94.3L84.4,93.6L84.7,92.9L85.0,92.2L85.4,91.5L85.7,90.8L86.0,90.1L86.4,89.4L86.7,88.8L87.0,88.1L87.3,87.4L87.7,86.8L88.0,86.1L88.3,85.5L88.6,84.9L89.0,84.2L89.3,83.6L89.6,83.0L89.9,82.4L90.3,81.8L90.6,81.2L90.9,80.6L91.3,80.0L91.6,79.5L91.9,78.9L92.2,78.4L92.6,77.8L92.9,77.3L93.2,76.7L93.5,76.2L93.9,75.7L94.2,75.1L94.5,74.6L94.8,74.1L95.2,73.6L95.5,73.1L95.8,72.6L96.2,72.1L96.5,71.7L96.8,71.2L97.1,70.7L97.5,70.3L97.8,69.8L98.1,69.4L98.4,69.0L98.8,68.5L99.1,68.1L99.4,67.7L99.7,67.3L100.1,66.9L100.4,66.5L100.7,66.1L101.1,65.7L101.4,65.3L101.7,65.0L102.0,64.6L102.4,64.3L102.7,63.9L103.0,63.6L103.3,63.2L103.7,62.9L104.0,62.6L104.3,62.3L104.6,61.9L105.0,61.6L105.3,61.3L105.6,61.0L106.0,60.8L106.3,60.5L106.6,60.2L106.9,59.9L107.3,59.7L107.6,59.4L107.9,59.2L108.2,59.0L108.6,58.7L108.9,58.5L109.2,58.3L109.5,58.1L109.9,57.9L110.2,57.7L110.5,57.5L110.9,57.3L111.2,57.1L111.5,56.9L111.8,56.8L112.2,56.6L112.5,56.4L112.8,56.3L113.1,56.2L113.5,56.0L113.8,55.9L114.1,55.8L114.4,55.7L114.8,55.6L115.1,55.5L115.4,55.4L115.8,55.3L116.1,55.2L116.4,55.1L116.7,55.0L117.1,55.0L117.4,54.9L117.7,54.9L118.0,54.8L118.4,54.8L118.7,54.8L119.0,54.7L119.3,54.7L119.7,54.7L120.0,54.7L120.3,54.7L120.7,54.7L121.0,54.7L121.3,54.8L121.6,54.8L122.0,54.8L122.3,54.9L122.6,54.9L122.9,55.0L123.3,55.0L123.6,55.1L123.9,55.2L124.2,55.3L124.6,55.4L124.9,55.5L125.2,55.6L125.6,55.7L125.9,55.8L126.2,55.9L126.5,56.0L126.9,56.2L127.2,56.3L127.5,56.4L127.8,56.6L128.2,56.8L128.5,56.9L128.8,57.1L129.1,57.3L129.5,57.5L129.8,57.7L130.1,57.9L130.5,58.1L130.8,58.3L131.1,58.5L131.4,58.7L131.8,59.0L132.1,59.2L132.4,59.4L132.7,59.7L133.1,59.9L133.4,60.2L133.7,60.5L134.0,60.8L134.4,61.0L134.7,61.3L135.0,61.6L135.4,61.9L135.7,62.3L136.0,62.6L136.3,62.9L136.7,63.2L137.0,63.6L137.3,63.9L137.6,64.3L138.0,64.6L138.3,65.0L138.6,65.3L138.9,65.7L139.3,66.1L139.6,66.5L139.9,66.9L140.3,67.3L140.6,67.7L140.9,68.1L141.2,68.5L141.6,69.0L141.9,69.4L142.2,69.8L142.5,70.3L142.9,70.7L143.2,71.2L143.5,71.7L143.8,72.1L144.2,72.6L144.5,73.1L144.8,73.6L145.2,74.1L145.5,74.6L145.8,75.1L146.1,75.7L146.5,76.2L146.8,76.7L147.1,77.3L147.4,77.8L147.8,78.4L148.1,78.9L148.4,79.5L148.7,80.0L149.1,80.6L149.4,81.2L149.7,81.8L150.1,82.4L150.4,83.0L150.7,83.6L151.0,84.2L151.4,84.9L151.7,85.5L152.0,86.1L152.3,86.8L152.7,87.4L153.0,88.1L153.3,88.8L153.6,89.4L154.0,90.1L154.3,90.8L154.6,91.5L155.0,92.2L155.3,92.9L155.6,93.6L155.9,94.3L156.3,95.0L156.6,95.8L156.9,96.5L157.2,97.2L157.6,98.0L157.9,98.7L158.2,99.5L158.5,100.3L158.9,101.0L159.2,101.8L159.5,102.6L159.9,103.4L160.2,104.2L160.5,105.0L160.8,105.8L161.2,106.7L161.5,107.5L161.8,108.3L162.1,109.2L162.5,110.0L162.8,110.9L163.1,111.7L163.4,112.6L163.8,113.5L164.1,114.3L164.4,115.2L164.8,116.1L165.1,117.0L165.4,117.9L165.7,118.8L166.1,119.8L166.4,120.7L166.7,121.6L167.0,122.6L167.4,123.5L167.7,124.4L168.0,125.4L168.3,126.4L168.7,127.3L169.0,128.3L169.3,129.3L169.7,130.3L170.0,131.3L170.3,132.3L170.6,133.3L171.0,134.3L171.3,135.4L171.6,136.4L171.9,137.4L172.3,138.5L172.6,139.5L172.9,140.6L173.2,141.6L173.6,142.7L173.9,143.8L174.2,144.9L174.6,146.0L174.9,147.0L175.2,148.1L175.5,149.3L175.9,150.4L176.2,151.5L176.5,152.6L176.8,153.8L177.2,154.9L177.5,156.1L177.8,157.2L178.1,158.4L178.5,159.5L178.8,160.7L179.1,161.9L179.5,163.1L179.8,164.3L180.1,165.5L180.4,166.7L180.8,167.9L181.1,169.1L181.4,170.3L181.7,171.6L182.1,172.8L182.4,174.1L182.7,175.3L183.0,176.6L183.4,177.8L183.7,179.1L184.0,180.4L184.4,181.7L184.7,183.0L185.0,184.3L185.3,185.6L185.7,186.9L186.0,188.2L186.3,189.5L186.6,190.9L187.0,192.2L187.3,193.5L187.6,194.9L187.9,196.2L188.3,197.6L188.6,199.0L188.9,200.4L189.3,201.7L189.6,203.1L189.9,204.5L190.2,205.9L190.6,207.3L190.9,208.8L191.2,210.2L191.5,211.6L191.9,213.1L192.2,214.5L192.5,215.9L192.8,217.4L193.2,218.9L193.5,220.3L193.8,221.8L194.2,223.3L194.5,224.8L194.8,226.3L195.1,227.8L195.5,229.3L195.8,230.8L196.1,232.3L196.4,233.8L196.8,235.4L197.1,236.9L197.4,238.5L197.7,240.0L198.1,241.6L198.4,243.1L198.7,244.7L199.1,246.3L199.4,247.9L199.7,249.5L200.0,251.1L200.4,252.7L200.7,254.3L201.0,255.9L201.3,257.5L201.7,259.2L202.0,260.8L202.3,262.5L202.6,264.1L203.0,265.8L203.3,267.4L203.6,269.1L204.0,270.8L204.3,272.5L204.6,274.2L204.9,275.9L205.3,277.6L205.6,279.3L205.9,281.0L206.2,282.7L206.6,284.5L206.9,286.2L207.2,287.9L207.5,289.7L207.9,291.4L208.2,293.2L208.5,295.0L208.9,296.7L209.2,298.5L209.5,300.3L209.8,302.1L210.2,303.9L210.5,305.7L210.8,307.5L211.1,309.4L211.5,311.2L211.8,313.0L212.1,314.9L212.4,316.7L212.8,318.6L213.1,320.4L213.4,322.3L213.8,324.2L214.1,326.1L214.4,327.9L214.7,329.8L215.1,331.7L215.4,333.6L215.7,335.6L216.0,337.5L216.4,339.4L216.7,341.3L217.0,343.3L217.3,345.2L217.7,347.2L218.0,349.1" class="g-c g-blau" clip-path="url(#cl10)"/><circle cx="120.0" cy="54.7" r="3.8" class="g-p"/><text x="126.0" y="50.7" class="g-t g-tp" text-anchor="start">V(1, 4)</text></svg><figcaption>$a&lt;0$: trista, el vèrtex és un màxim</figcaption></figure>
+</div><div class="prop-box">
+<h3>Propietats</h3>
+<ul><li><strong>Domini:</strong> $\mathbb{R}$.</li>
+<li><strong>Vèrtex:</strong> $V(V_x,V_y)$ és l'extrem: és un <strong>màxim</strong> si $a&lt;0$ i un <strong>mínim</strong> si $a&gt;0$. La recta vertical $x=V_x$ és l'eix de simetria.</li></ul>
+<div class="math-block">$$V_x=\frac{-b}{2a}\qquad V_y=f(V_x)$$</div>
+<ul><li><strong>Recorregut:</strong> $(-\infty,\,V_y]$ si $a&lt;0$; $[V_y,\,+\infty)$ si $a&gt;0$.</li>
+<li><strong>Monotonia:</strong> si $a&lt;0$, creix a $(-\infty,V_x)$ i decreix a $(V_x,+\infty)$; si $a&gt;0$, decreix a $(-\infty,V_x)$ i creix a $(V_x,+\infty)$.</li>
+<li><strong>Punts de tall:</strong> amb l'eix $x$, l'equació de segon grau $ax^2+bx+c=0$, que en pot tenir dos, un (el vèrtex toca l'eix) o cap, segons el discriminant $\Delta=b^2-4ac$; amb l'eix $y$, el punt $(0,c)$.</li></ul>
+</div>
+<div class="tip-box">
+<h3>Com es representa</h3>
+<ol><li>Orientació: el signe de $a$.</li>
+<li>Vèrtex: $V_x=\dfrac{-b}{2a}$ i $V_y=f(V_x)$.</li>
+<li>Talls: $(0,c)$ i les solucions de $ax^2+bx+c=0$.</li>
+<li>Un o dos punts més, i el seu simètric respecte de l'eix $x=V_x$.</li>
+<li>Uneix-ho amb una corba suau, sense punxa al vèrtex.</li></ol>
+</div>
+<div class="tip-box">
+<h3>Recorda</h3>
+<p>Tres punts no alineats determinen una paràbola.</p>
+</div>
+<p>Mou $a$, $b$ i $c$: la mini-app marca el vèrtex, l'eix de simetria i els talls, i escriu-ne les propietats.</p>
+<div class="mini-app" data-app="quadratica"></div>
+<div class="tip-box invest">
+<h3>Investiga amb la mini-app</h3>
+<p>Amb la mini-app de dalt:</p><ol><li>Canvia només el signe de $a$. Què passa amb el vèrtex: és màxim o mínim?</li><li>Mou només $c$. Què li passa a la paràbola? I al nombre de talls amb l'eix $x$?</li><li>Busca uns valors amb $\Delta=0$. On és el vèrtex?</li></ol><p>Conclusió: $a$ decideix l'orientació i l'obertura, $c$ desplaça la paràbola amunt i avall, i el signe de $\Delta$ diu quantes vegades talla l'eix $x$.</p>
+</div>
+<p class="niveles">Cada exemple porta el seu nivell: <b>nivell 1</b>, aplicar directament la definició o el mètode; <b>nivell 2</b>, combinar dos passos o passar d'un enunciat a l'expressió; <b>nivell 3</b>, un problema de context amb diverses passes, un paràmetre desconegut o una decisió. Les resolucions estan plegades: intenta-ho abans de mirar.</p>
+<h3 class="caso">Cas 1 · Representar i estudiar una paràbola</h3>
+<p class="caso-met">Els passos de dalt: orientació, vèrtex, talls i, si cal, algun punt més. Amb això surten totes les propietats.</p>
+<div class="example-box">
+<h3>Exemple 1 · Una paràbola contenta <span class="tipo">context matemàtic</span> <span class="nivel n1" title="Nivell 1">Nivell 1 ●○○</span></h3>
+<p>Representa $f(x)=x^2-4x+3$ i escriu-ne les propietats.</p>
+<div class="apart"><details>
+<summary><span class="stmt">Veure la resolució</span></summary>
+<div class="apart-solution">
+<p>$a=1&gt;0$: contenta. $V_x=\dfrac{4}{2}=2$, $V_y=f(2)=4-8+3=-1$: $V(2,-1)$, mínim. Talls: $(0,3)$; $x^2-4x+3=0\Rightarrow x=1,\ x=3$. El simètric de $(0,3)$ és $(4,3)$.</p><figure class="fe-fig"><svg class="fe-graf" viewBox="0 0 280 359" width="280" role="img" aria-label="Gràfica" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl11" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" class="g-fl"/></marker></defs><clipPath id="cl11"><rect x="22.0" y="22.0" width="236.0" height="315.0"/></clipPath><line x1="22.0" y1="337.0" x2="22.0" y2="22.0" class="g-q"/><line x1="61.3" y1="337.0" x2="61.3" y2="22.0" class="g-q"/><line x1="100.7" y1="337.0" x2="100.7" y2="22.0" class="g-q"/><line x1="140.0" y1="337.0" x2="140.0" y2="22.0" class="g-q"/><line x1="179.3" y1="337.0" x2="179.3" y2="22.0" class="g-q"/><line x1="218.7" y1="337.0" x2="218.7" y2="22.0" class="g-q"/><line x1="258.0" y1="337.0" x2="258.0" y2="22.0" class="g-q"/><line x1="22.0" y1="337.0" x2="258.0" y2="337.0" class="g-q"/><line x1="22.0" y1="297.6" x2="258.0" y2="297.6" class="g-q"/><line x1="22.0" y1="258.2" x2="258.0" y2="258.2" class="g-q"/><line x1="22.0" y1="218.9" x2="258.0" y2="218.9" class="g-q"/><line x1="22.0" y1="179.5" x2="258.0" y2="179.5" class="g-q"/><line x1="22.0" y1="140.1" x2="258.0" y2="140.1" class="g-q"/><line x1="22.0" y1="100.8" x2="258.0" y2="100.8" class="g-q"/><line x1="22.0" y1="61.4" x2="258.0" y2="61.4" class="g-q"/><line x1="22.0" y1="22.0" x2="258.0" y2="22.0" class="g-q"/><line x1="22.0" y1="258.2" x2="264.0" y2="258.2" class="g-eix" marker-end="url(#fl11)"/><line x1="61.3" y1="337.0" x2="61.3" y2="16.0" class="g-eix" marker-end="url(#fl11)"/><text x="262.0" y="252.2" class="g-t g-ti" text-anchor="end">x</text><text x="67.3" y="30.0" class="g-t g-ti">y</text><text x="22.0" y="271.2" class="g-t" text-anchor="middle">−1</text><text x="100.7" y="271.2" class="g-t" text-anchor="middle">1</text><text x="140.0" y="271.2" class="g-t" text-anchor="middle">2</text><text x="179.3" y="271.2" class="g-t" text-anchor="middle">3</text><text x="218.7" y="271.2" class="g-t" text-anchor="middle">4</text><text x="57.3" y="341.0" class="g-t" text-anchor="end">−2</text><text x="57.3" y="301.6" class="g-t" text-anchor="end">−1</text><text x="57.3" y="222.9" class="g-t" text-anchor="end">1</text><text x="57.3" y="183.5" class="g-t" text-anchor="end">2</text><text x="57.3" y="144.1" class="g-t" text-anchor="end">3</text><text x="57.3" y="104.8" class="g-t" text-anchor="end">4</text><text x="57.3" y="65.4" class="g-t" text-anchor="end">5</text><line x1="140.0" y1="337.0" x2="140.0" y2="22.0" class="g-guia"/><path d="M22.0,-56.8L22.4,-54.4L22.8,-52.0L23.2,-49.7L23.6,-47.4L24.0,-45.0L24.4,-42.7L24.8,-40.4L25.1,-38.1L25.5,-35.8L25.9,-33.5L26.3,-31.2L26.7,-29.0L27.1,-26.7L27.5,-24.4L27.9,-22.2L28.3,-20.0L28.7,-17.7L29.1,-15.5L29.5,-13.3L29.9,-11.1L30.3,-8.9L30.7,-6.7L31.0,-4.5L31.4,-2.3L31.8,-0.1L32.2,2.0L32.6,4.2L33.0,6.3L33.4,8.5L33.8,10.6L34.2,12.7L34.6,14.8L35.0,16.9L35.4,19.0L35.8,21.1L36.2,23.2L36.6,25.3L36.9,27.3L37.3,29.4L37.7,31.4L38.1,33.5L38.5,35.5L38.9,37.6L39.3,39.6L39.7,41.6L40.1,43.6L40.5,45.6L40.9,47.6L41.3,49.6L41.7,51.5L42.1,53.5L42.5,55.5L42.8,57.4L43.2,59.3L43.6,61.3L44.0,63.2L44.4,65.1L44.8,67.0L45.2,68.9L45.6,70.8L46.0,72.7L46.4,74.6L46.8,76.5L47.2,78.3L47.6,80.2L48.0,82.0L48.4,83.9L48.7,85.7L49.1,87.5L49.5,89.3L49.9,91.1L50.3,92.9L50.7,94.7L51.1,96.5L51.5,98.3L51.9,100.1L52.3,101.8L52.7,103.6L53.1,105.3L53.5,107.1L53.9,108.8L54.3,110.5L54.6,112.2L55.0,113.9L55.4,115.6L55.8,117.3L56.2,119.0L56.6,120.7L57.0,122.3L57.4,124.0L57.8,125.6L58.2,127.3L58.6,128.9L59.0,130.5L59.4,132.2L59.8,133.8L60.2,135.4L60.5,137.0L60.9,138.5L61.3,140.1L61.7,141.7L62.1,143.3L62.5,144.8L62.9,146.4L63.3,147.9L63.7,149.4L64.1,151.0L64.5,152.5L64.9,154.0L65.3,155.5L65.7,157.0L66.1,158.5L66.4,159.9L66.8,161.4L67.2,162.9L67.6,164.3L68.0,165.8L68.4,167.2L68.8,168.6L69.2,170.0L69.6,171.5L70.0,172.9L70.4,174.3L70.8,175.7L71.2,177.0L71.6,178.4L72.0,179.8L72.3,181.1L72.7,182.5L73.1,183.8L73.5,185.2L73.9,186.5L74.3,187.8L74.7,189.1L75.1,190.4L75.5,191.7L75.9,193.0L76.3,194.3L76.7,195.6L77.1,196.8L77.5,198.1L77.9,199.3L78.2,200.6L78.6,201.8L79.0,203.0L79.4,204.2L79.8,205.5L80.2,206.7L80.6,207.8L81.0,209.0L81.4,210.2L81.8,211.4L82.2,212.5L82.6,213.7L83.0,214.8L83.4,216.0L83.8,217.1L84.1,218.2L84.5,219.3L84.9,220.4L85.3,221.5L85.7,222.6L86.1,223.7L86.5,224.8L86.9,225.9L87.3,226.9L87.7,228.0L88.1,229.0L88.5,230.1L88.9,231.1L89.3,232.1L89.7,233.1L90.0,234.1L90.4,235.1L90.8,236.1L91.2,237.1L91.6,238.1L92.0,239.0L92.4,240.0L92.8,240.9L93.2,241.9L93.6,242.8L94.0,243.7L94.4,244.6L94.8,245.6L95.2,246.5L95.6,247.3L95.9,248.2L96.3,249.1L96.7,250.0L97.1,250.8L97.5,251.7L97.9,252.5L98.3,253.4L98.7,254.2L99.1,255.0L99.5,255.9L99.9,256.7L100.3,257.5L100.7,258.2L101.1,259.0L101.5,259.8L101.8,260.6L102.2,261.3L102.6,262.1L103.0,262.8L103.4,263.6L103.8,264.3L104.2,265.0L104.6,265.7L105.0,266.4L105.4,267.1L105.8,267.8L106.2,268.5L106.6,269.2L107.0,269.8L107.4,270.5L107.7,271.1L108.1,271.8L108.5,272.4L108.9,273.1L109.3,273.7L109.7,274.3L110.1,274.9L110.5,275.5L110.9,276.1L111.3,276.6L111.7,277.2L112.1,277.8L112.5,278.3L112.9,278.9L113.3,279.4L113.6,279.9L114.0,280.5L114.4,281.0L114.8,281.5L115.2,282.0L115.6,282.5L116.0,283.0L116.4,283.4L116.8,283.9L117.2,284.4L117.6,284.8L118.0,285.3L118.4,285.7L118.8,286.1L119.2,286.6L119.5,287.0L119.9,287.4L120.3,287.8L120.7,288.2L121.1,288.6L121.5,288.9L121.9,289.3L122.3,289.7L122.7,290.0L123.1,290.3L123.5,290.7L123.9,291.0L124.3,291.3L124.7,291.6L125.1,291.9L125.4,292.2L125.8,292.5L126.2,292.8L126.6,293.1L127.0,293.3L127.4,293.6L127.8,293.8L128.2,294.1L128.6,294.3L129.0,294.5L129.4,294.8L129.8,295.0L130.2,295.2L130.6,295.4L131.0,295.5L131.3,295.7L131.7,295.9L132.1,296.1L132.5,296.2L132.9,296.3L133.3,296.5L133.7,296.6L134.1,296.7L134.5,296.9L134.9,297.0L135.3,297.1L135.7,297.1L136.1,297.2L136.5,297.3L136.9,297.4L137.2,297.4L137.6,297.5L138.0,297.5L138.4,297.6L138.8,297.6L139.2,297.6L139.6,297.6L140.0,297.6L140.4,297.6L140.8,297.6L141.2,297.6L141.6,297.6L142.0,297.5L142.4,297.5L142.8,297.4L143.1,297.4L143.5,297.3L143.9,297.2L144.3,297.1L144.7,297.1L145.1,297.0L145.5,296.9L145.9,296.7L146.3,296.6L146.7,296.5L147.1,296.3L147.5,296.2L147.9,296.1L148.3,295.9L148.7,295.7L149.0,295.5L149.4,295.4L149.8,295.2L150.2,295.0L150.6,294.8L151.0,294.5L151.4,294.3L151.8,294.1L152.2,293.8L152.6,293.6L153.0,293.3L153.4,293.1L153.8,292.8L154.2,292.5L154.6,292.2L154.9,291.9L155.3,291.6L155.7,291.3L156.1,291.0L156.5,290.7L156.9,290.3L157.3,290.0L157.7,289.7L158.1,289.3L158.5,288.9L158.9,288.6L159.3,288.2L159.7,287.8L160.1,287.4L160.5,287.0L160.8,286.6L161.2,286.1L161.6,285.7L162.0,285.3L162.4,284.8L162.8,284.4L163.2,283.9L163.6,283.4L164.0,283.0L164.4,282.5L164.8,282.0L165.2,281.5L165.6,281.0L166.0,280.5L166.4,279.9L166.7,279.4L167.1,278.9L167.5,278.3L167.9,277.8L168.3,277.2L168.7,276.6L169.1,276.1L169.5,275.5L169.9,274.9L170.3,274.3L170.7,273.7L171.1,273.1L171.5,272.4L171.9,271.8L172.3,271.1L172.6,270.5L173.0,269.8L173.4,269.2L173.8,268.5L174.2,267.8L174.6,267.1L175.0,266.4L175.4,265.7L175.8,265.0L176.2,264.3L176.6,263.6L177.0,262.8L177.4,262.1L177.8,261.3L178.2,260.6L178.5,259.8L178.9,259.0L179.3,258.2L179.7,257.5L180.1,256.7L180.5,255.9L180.9,255.0L181.3,254.2L181.7,253.4L182.1,252.5L182.5,251.7L182.9,250.8L183.3,250.0L183.7,249.1L184.1,248.2L184.4,247.3L184.8,246.5L185.2,245.6L185.6,244.6L186.0,243.7L186.4,242.8L186.8,241.9L187.2,240.9L187.6,240.0L188.0,239.0L188.4,238.1L188.8,237.1L189.2,236.1L189.6,235.1L190.0,234.1L190.3,233.1L190.7,232.1L191.1,231.1L191.5,230.1L191.9,229.0L192.3,228.0L192.7,226.9L193.1,225.9L193.5,224.8L193.9,223.7L194.3,222.6L194.7,221.5L195.1,220.4L195.5,219.3L195.9,218.2L196.2,217.1L196.6,216.0L197.0,214.8L197.4,213.7L197.8,212.5L198.2,211.4L198.6,210.2L199.0,209.0L199.4,207.8L199.8,206.7L200.2,205.5L200.6,204.2L201.0,203.0L201.4,201.8L201.8,200.6L202.1,199.3L202.5,198.1L202.9,196.8L203.3,195.6L203.7,194.3L204.1,193.0L204.5,191.7L204.9,190.4L205.3,189.1L205.7,187.8L206.1,186.5L206.5,185.2L206.9,183.8L207.3,182.5L207.7,181.1L208.0,179.8L208.4,178.4L208.8,177.0L209.2,175.7L209.6,174.3L210.0,172.9L210.4,171.5L210.8,170.0L211.2,168.6L211.6,167.2L212.0,165.8L212.4,164.3L212.8,162.9L213.2,161.4L213.6,159.9L213.9,158.5L214.3,157.0L214.7,155.5L215.1,154.0L215.5,152.5L215.9,151.0L216.3,149.4L216.7,147.9L217.1,146.4L217.5,144.8L217.9,143.3L218.3,141.7L218.7,140.1L219.1,138.5L219.5,137.0L219.8,135.4L220.2,133.8L220.6,132.2L221.0,130.5L221.4,128.9L221.8,127.3L222.2,125.6L222.6,124.0L223.0,122.3L223.4,120.7L223.8,119.0L224.2,117.3L224.6,115.6L225.0,113.9L225.4,112.2L225.7,110.5L226.1,108.8L226.5,107.1L226.9,105.3L227.3,103.6L227.7,101.8L228.1,100.1L228.5,98.3L228.9,96.5L229.3,94.7L229.7,92.9L230.1,91.1L230.5,89.3L230.9,87.5L231.3,85.7L231.6,83.9L232.0,82.0L232.4,80.2L232.8,78.3L233.2,76.5L233.6,74.6L234.0,72.7L234.4,70.8L234.8,68.9L235.2,67.0L235.6,65.1L236.0,63.2L236.4,61.3L236.8,59.3L237.2,57.4L237.5,55.5L237.9,53.5L238.3,51.5L238.7,49.6L239.1,47.6L239.5,45.6L239.9,43.6L240.3,41.6L240.7,39.6L241.1,37.6L241.5,35.5L241.9,33.5L242.3,31.5L242.7,29.4L243.1,27.3L243.4,25.3L243.8,23.2L244.2,21.1L244.6,19.0L245.0,16.9L245.4,14.8L245.8,12.7L246.2,10.6L246.6,8.5L247.0,6.3L247.4,4.2L247.8,2.0L248.2,-0.1L248.6,-2.3L249.0,-4.5L249.3,-6.7L249.7,-8.9L250.1,-11.1L250.5,-13.3L250.9,-15.5L251.3,-17.7L251.7,-20.0L252.1,-22.2L252.5,-24.4L252.9,-26.7L253.3,-29.0L253.7,-31.2L254.1,-33.5L254.5,-35.8L254.9,-38.1L255.2,-40.4L255.6,-42.7L256.0,-45.0L256.4,-47.4L256.8,-49.7L257.2,-52.0L257.6,-54.4L258.0,-56.8" class="g-c g-rosa" clip-path="url(#cl11)"/><circle cx="140.0" cy="297.6" r="3.8" class="g-p"/><text x="146.0" y="309.6" class="g-t g-tp" text-anchor="start">V(2, −1)</text><circle cx="100.7" cy="258.2" r="3.8" class="g-p"/><text x="94.7" y="251.2" class="g-t g-tp" text-anchor="end">(1, 0)</text><circle cx="179.3" cy="258.2" r="3.8" class="g-p"/><text x="185.3" y="251.2" class="g-t g-tp" text-anchor="start">(3, 0)</text><circle cx="61.3" cy="140.1" r="3.8" class="g-p"/><text x="67.3" y="136.1" class="g-t g-tp" text-anchor="start">(0, 3)</text><circle cx="218.7" cy="140.1" r="3.8" class="g-p"/><text x="224.7" y="136.1" class="g-t g-tp" text-anchor="start">(4, 3)</text></svg></figure>
+<p>Domini $\mathbb{R}$; recorregut $[-1,+\infty)$; decreix a $(-\infty,2)$ i creix a $(2,+\infty)$; positiva a $(-\infty,1)\cup(3,+\infty)$ i negativa a $(1,3)$.</p>
+<div class="final">$V(2,-1)$ mínim · $\operatorname{Rec}=[-1,+\infty)$</div>
+</div>
+</details></div>
+</div>
+<div class="example-box">
+<h3>Exemple 2 · Una paràbola trista <span class="tipo">context matemàtic</span> <span class="nivel n1" title="Nivell 1">Nivell 1 ●○○</span></h3>
+<p>Representa $f(x)=-x^2+2x+3$ i escriu-ne les propietats.</p>
+<div class="apart"><details>
+<summary><span class="stmt">Veure la resolució</span></summary>
+<div class="apart-solution">
+<p>$a=-1&lt;0$: trista. $V_x=\dfrac{-2}{-2}=1$, $V_y=-1+2+3=4$: $V(1,4)$, màxim. Talls: $(0,3)$; $-x^2+2x+3=0\Rightarrow x^2-2x-3=0\Rightarrow x=-1,\ x=3$.</p><figure class="fe-fig"><svg class="fe-graf" viewBox="0 0 260 296" width="260" role="img" aria-label="Gràfica" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl12" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" class="g-fl"/></marker></defs><clipPath id="cl12"><rect x="22.0" y="22.0" width="216.0" height="252.0"/></clipPath><line x1="22.0" y1="274.0" x2="22.0" y2="22.0" class="g-q"/><line x1="58.0" y1="274.0" x2="58.0" y2="22.0" class="g-q"/><line x1="94.0" y1="274.0" x2="94.0" y2="22.0" class="g-q"/><line x1="130.0" y1="274.0" x2="130.0" y2="22.0" class="g-q"/><line x1="166.0" y1="274.0" x2="166.0" y2="22.0" class="g-q"/><line x1="202.0" y1="274.0" x2="202.0" y2="22.0" class="g-q"/><line x1="238.0" y1="274.0" x2="238.0" y2="22.0" class="g-q"/><line x1="22.0" y1="274.0" x2="238.0" y2="274.0" class="g-q"/><line x1="22.0" y1="238.0" x2="238.0" y2="238.0" class="g-q"/><line x1="22.0" y1="202.0" x2="238.0" y2="202.0" class="g-q"/><line x1="22.0" y1="166.0" x2="238.0" y2="166.0" class="g-q"/><line x1="22.0" y1="130.0" x2="238.0" y2="130.0" class="g-q"/><line x1="22.0" y1="94.0" x2="238.0" y2="94.0" class="g-q"/><line x1="22.0" y1="58.0" x2="238.0" y2="58.0" class="g-q"/><line x1="22.0" y1="22.0" x2="238.0" y2="22.0" class="g-q"/><line x1="22.0" y1="202.0" x2="244.0" y2="202.0" class="g-eix" marker-end="url(#fl12)"/><line x1="94.0" y1="274.0" x2="94.0" y2="16.0" class="g-eix" marker-end="url(#fl12)"/><text x="242.0" y="196.0" class="g-t g-ti" text-anchor="end">x</text><text x="100.0" y="30.0" class="g-t g-ti">y</text><text x="22.0" y="215.0" class="g-t" text-anchor="middle">−2</text><text x="58.0" y="215.0" class="g-t" text-anchor="middle">−1</text><text x="130.0" y="215.0" class="g-t" text-anchor="middle">1</text><text x="166.0" y="215.0" class="g-t" text-anchor="middle">2</text><text x="202.0" y="215.0" class="g-t" text-anchor="middle">3</text><text x="90.0" y="278.0" class="g-t" text-anchor="end">−2</text><text x="90.0" y="242.0" class="g-t" text-anchor="end">−1</text><text x="90.0" y="170.0" class="g-t" text-anchor="end">1</text><text x="90.0" y="134.0" class="g-t" text-anchor="end">2</text><text x="90.0" y="98.0" class="g-t" text-anchor="end">3</text><text x="90.0" y="62.0" class="g-t" text-anchor="end">4</text><line x1="130.0" y1="274.0" x2="130.0" y2="22.0" class="g-guia"/><path d="M22.0,382.0L22.4,379.8L22.7,377.7L23.1,375.6L23.4,373.4L23.8,371.3L24.2,369.2L24.5,367.1L24.9,365.0L25.2,362.9L25.6,360.8L26.0,358.7L26.3,356.6L26.7,354.5L27.0,352.5L27.4,350.4L27.8,348.4L28.1,346.3L28.5,344.3L28.8,342.3L29.2,340.2L29.6,338.2L29.9,336.2L30.3,334.2L30.6,332.2L31.0,330.2L31.4,328.3L31.7,326.3L32.1,324.3L32.4,322.4L32.8,320.4L33.2,318.5L33.5,316.6L33.9,314.6L34.2,312.7L34.6,310.8L35.0,308.9L35.3,307.0L35.7,305.1L36.0,303.2L36.4,301.4L36.8,299.5L37.1,297.6L37.5,295.8L37.8,293.9L38.2,292.1L38.6,290.3L38.9,288.4L39.3,286.6L39.6,284.8L40.0,283.0L40.4,281.2L40.7,279.4L41.1,277.6L41.4,275.9L41.8,274.1L42.2,272.3L42.5,270.6L42.9,268.8L43.2,267.1L43.6,265.4L44.0,263.6L44.3,261.9L44.7,260.2L45.0,258.5L45.4,256.8L45.8,255.1L46.1,253.4L46.5,251.8L46.8,250.1L47.2,248.4L47.6,246.8L47.9,245.1L48.3,243.5L48.6,241.9L49.0,240.2L49.4,238.6L49.7,237.0L50.1,235.4L50.4,233.8L50.8,232.2L51.2,230.7L51.5,229.1L51.9,227.5L52.2,226.0L52.6,224.4L53.0,222.9L53.3,221.3L53.7,219.8L54.0,218.3L54.4,216.8L54.8,215.3L55.1,213.8L55.5,212.3L55.8,210.8L56.2,209.3L56.6,207.8L56.9,206.4L57.3,204.9L57.6,203.4L58.0,202.0L58.4,200.6L58.7,199.1L59.1,197.7L59.4,196.3L59.8,194.9L60.2,193.5L60.5,192.1L60.9,190.7L61.2,189.3L61.6,188.0L62.0,186.6L62.3,185.2L62.7,183.9L63.0,182.5L63.4,181.2L63.8,179.9L64.1,178.6L64.5,177.2L64.8,175.9L65.2,174.6L65.6,173.3L65.9,172.1L66.3,170.8L66.6,169.5L67.0,168.2L67.4,167.0L67.7,165.7L68.1,164.5L68.4,163.3L68.8,162.0L69.2,160.8L69.5,159.6L69.9,158.4L70.2,157.2L70.6,156.0L71.0,154.8L71.3,153.6L71.7,152.5L72.0,151.3L72.4,150.2L72.8,149.0L73.1,147.9L73.5,146.7L73.8,145.6L74.2,144.5L74.6,143.4L74.9,142.3L75.3,141.2L75.6,140.1L76.0,139.0L76.4,137.9L76.7,136.9L77.1,135.8L77.4,134.7L77.8,133.7L78.2,132.6L78.5,131.6L78.9,130.6L79.2,129.6L79.6,128.6L80.0,127.6L80.3,126.6L80.7,125.6L81.0,124.6L81.4,123.6L81.8,122.6L82.1,121.7L82.5,120.7L82.8,119.8L83.2,118.8L83.6,117.9L83.9,117.0L84.3,116.1L84.6,115.2L85.0,114.2L85.4,113.4L85.7,112.5L86.1,111.6L86.4,110.7L86.8,109.8L87.2,109.0L87.5,108.1L87.9,107.3L88.2,106.4L88.6,105.6L89.0,104.8L89.3,104.0L89.7,103.2L90.0,102.4L90.4,101.6L90.8,100.8L91.1,100.0L91.5,99.2L91.8,98.4L92.2,97.7L92.6,96.9L92.9,96.2L93.3,95.5L93.6,94.7L94.0,94.0L94.4,93.3L94.7,92.6L95.1,91.9L95.4,91.2L95.8,90.5L96.2,89.8L96.5,89.1L96.9,88.5L97.2,87.8L97.6,87.2L98.0,86.5L98.3,85.9L98.7,85.2L99.0,84.6L99.4,84.0L99.8,83.4L100.1,82.8L100.5,82.2L100.8,81.6L101.2,81.0L101.6,80.5L101.9,79.9L102.3,79.3L102.6,78.8L103.0,78.2L103.4,77.7L103.7,77.2L104.1,76.7L104.4,76.1L104.8,75.6L105.2,75.1L105.5,74.6L105.9,74.2L106.2,73.7L106.6,73.2L107.0,72.7L107.3,72.3L107.7,71.8L108.0,71.4L108.4,71.0L108.8,70.5L109.1,70.1L109.5,69.7L109.8,69.3L110.2,68.9L110.6,68.5L110.9,68.1L111.3,67.7L111.6,67.4L112.0,67.0L112.4,66.6L112.7,66.3L113.1,66.0L113.4,65.6L113.8,65.3L114.2,65.0L114.5,64.7L114.9,64.4L115.2,64.1L115.6,63.8L116.0,63.5L116.3,63.2L116.7,62.9L117.0,62.7L117.4,62.4L117.8,62.2L118.1,61.9L118.5,61.7L118.8,61.5L119.2,61.2L119.6,61.0L119.9,60.8L120.3,60.6L120.6,60.4L121.0,60.2L121.4,60.1L121.7,59.9L122.1,59.7L122.4,59.6L122.8,59.4L123.2,59.3L123.5,59.2L123.9,59.0L124.2,58.9L124.6,58.8L125.0,58.7L125.3,58.6L125.7,58.5L126.0,58.4L126.4,58.4L126.8,58.3L127.1,58.2L127.5,58.2L127.8,58.1L128.2,58.1L128.6,58.1L128.9,58.0L129.3,58.0L129.6,58.0L130.0,58.0L130.4,58.0L130.7,58.0L131.1,58.0L131.4,58.1L131.8,58.1L132.2,58.1L132.5,58.2L132.9,58.2L133.2,58.3L133.6,58.4L134.0,58.4L134.3,58.5L134.7,58.6L135.0,58.7L135.4,58.8L135.8,58.9L136.1,59.0L136.5,59.2L136.8,59.3L137.2,59.4L137.6,59.6L137.9,59.7L138.3,59.9L138.6,60.1L139.0,60.2L139.4,60.4L139.7,60.6L140.1,60.8L140.4,61.0L140.8,61.2L141.2,61.5L141.5,61.7L141.9,61.9L142.2,62.2L142.6,62.4L143.0,62.7L143.3,62.9L143.7,63.2L144.0,63.5L144.4,63.8L144.8,64.1L145.1,64.4L145.5,64.7L145.8,65.0L146.2,65.3L146.6,65.6L146.9,66.0L147.3,66.3L147.6,66.6L148.0,67.0L148.4,67.4L148.7,67.7L149.1,68.1L149.4,68.5L149.8,68.9L150.2,69.3L150.5,69.7L150.9,70.1L151.2,70.5L151.6,71.0L152.0,71.4L152.3,71.8L152.7,72.3L153.0,72.7L153.4,73.2L153.8,73.7L154.1,74.2L154.5,74.6L154.8,75.1L155.2,75.6L155.6,76.1L155.9,76.7L156.3,77.2L156.6,77.7L157.0,78.2L157.4,78.8L157.7,79.3L158.1,79.9L158.4,80.5L158.8,81.0L159.2,81.6L159.5,82.2L159.9,82.8L160.2,83.4L160.6,84.0L161.0,84.6L161.3,85.2L161.7,85.9L162.0,86.5L162.4,87.2L162.8,87.8L163.1,88.5L163.5,89.1L163.8,89.8L164.2,90.5L164.6,91.2L164.9,91.9L165.3,92.6L165.6,93.3L166.0,94.0L166.4,94.7L166.7,95.5L167.1,96.2L167.4,96.9L167.8,97.7L168.2,98.4L168.5,99.2L168.9,100.0L169.2,100.8L169.6,101.6L170.0,102.4L170.3,103.2L170.7,104.0L171.0,104.8L171.4,105.6L171.8,106.4L172.1,107.3L172.5,108.1L172.8,109.0L173.2,109.8L173.6,110.7L173.9,111.6L174.3,112.5L174.6,113.4L175.0,114.2L175.4,115.2L175.7,116.1L176.1,117.0L176.4,117.9L176.8,118.8L177.2,119.8L177.5,120.7L177.9,121.7L178.2,122.6L178.6,123.6L179.0,124.6L179.3,125.6L179.7,126.6L180.0,127.6L180.4,128.6L180.8,129.6L181.1,130.6L181.5,131.6L181.8,132.6L182.2,133.7L182.6,134.7L182.9,135.8L183.3,136.9L183.6,137.9L184.0,139.0L184.4,140.1L184.7,141.2L185.1,142.3L185.4,143.4L185.8,144.5L186.2,145.6L186.5,146.7L186.9,147.9L187.2,149.0L187.6,150.2L188.0,151.3L188.3,152.5L188.7,153.6L189.0,154.8L189.4,156.0L189.8,157.2L190.1,158.4L190.5,159.6L190.8,160.8L191.2,162.0L191.6,163.3L191.9,164.5L192.3,165.7L192.6,167.0L193.0,168.2L193.4,169.5L193.7,170.8L194.1,172.1L194.4,173.3L194.8,174.6L195.2,175.9L195.5,177.2L195.9,178.6L196.2,179.9L196.6,181.2L197.0,182.5L197.3,183.9L197.7,185.2L198.0,186.6L198.4,188.0L198.8,189.3L199.1,190.7L199.5,192.1L199.8,193.5L200.2,194.9L200.6,196.3L200.9,197.7L201.3,199.1L201.6,200.6L202.0,202.0L202.4,203.4L202.7,204.9L203.1,206.4L203.4,207.8L203.8,209.3L204.2,210.8L204.5,212.3L204.9,213.8L205.2,215.3L205.6,216.8L206.0,218.3L206.3,219.8L206.7,221.3L207.0,222.9L207.4,224.4L207.8,226.0L208.1,227.5L208.5,229.1L208.8,230.7L209.2,232.2L209.6,233.8L209.9,235.4L210.3,237.0L210.6,238.6L211.0,240.2L211.4,241.9L211.7,243.5L212.1,245.1L212.4,246.8L212.8,248.4L213.2,250.1L213.5,251.8L213.9,253.4L214.2,255.1L214.6,256.8L215.0,258.5L215.3,260.2L215.7,261.9L216.0,263.6L216.4,265.4L216.8,267.1L217.1,268.8L217.5,270.6L217.8,272.3L218.2,274.1L218.6,275.9L218.9,277.6L219.3,279.4L219.6,281.2L220.0,283.0L220.4,284.8L220.7,286.6L221.1,288.4L221.4,290.3L221.8,292.1L222.2,293.9L222.5,295.8L222.9,297.6L223.2,299.5L223.6,301.4L224.0,303.2L224.3,305.1L224.7,307.0L225.0,308.9L225.4,310.8L225.8,312.7L226.1,314.6L226.5,316.6L226.8,318.5L227.2,320.4L227.6,322.4L227.9,324.3L228.3,326.3L228.6,328.3L229.0,330.2L229.4,332.2L229.7,334.2L230.1,336.2L230.4,338.2L230.8,340.2L231.2,342.3L231.5,344.3L231.9,346.3L232.2,348.4L232.6,350.4L233.0,352.5L233.3,354.5L233.7,356.6L234.0,358.7L234.4,360.8L234.8,362.9L235.1,365.0L235.5,367.1L235.8,369.2L236.2,371.3L236.6,373.4L236.9,375.6L237.3,377.7L237.6,379.8L238.0,382.0" class="g-c g-rosa" clip-path="url(#cl12)"/><circle cx="130.0" cy="58.0" r="3.8" class="g-p"/><text x="136.0" y="54.0" class="g-t g-tp" text-anchor="start">V(1, 4)</text><circle cx="58.0" cy="202.0" r="3.8" class="g-p"/><text x="52.0" y="195.0" class="g-t g-tp" text-anchor="end">(−1, 0)</text><circle cx="202.0" cy="202.0" r="3.8" class="g-p"/><text x="208.0" y="195.0" class="g-t g-tp" text-anchor="start">(3, 0)</text><circle cx="94.0" cy="94.0" r="3.8" class="g-p"/><text x="88.0" y="90.0" class="g-t g-tp" text-anchor="end">(0, 3)</text><circle cx="166.0" cy="94.0" r="3.8" class="g-p"/></svg></figure>
+<p>Recorregut $(-\infty,4]$; creix a $(-\infty,1)$ i decreix a $(1,+\infty)$; positiva a $(-1,3)$.</p>
+<div class="final">$V(1,4)$ màxim · $\operatorname{Rec}=(-\infty,4]$</div>
+</div>
+</details></div>
+</div>
+<div class="example-box">
+<h3>Exemple 3 · Una paràbola que no talla l'eix <span class="tipo">context matemàtic</span> <span class="nivel n2" title="Nivell 2">Nivell 2 ●●○</span></h3>
+<p>Estudia $f(x)=x^2+2x+2$. On és positiva?</p>
+<div class="apart"><details>
+<summary><span class="stmt">Veure la resolució</span></summary>
+<div class="apart-solution">
+<p>$V_x=\dfrac{-2}{2}=-1$, $V_y=1-2+2=1$: $V(-1,1)$, mínim. $\Delta=4-8=-4&lt;0$: no talla l'eix $x$. Talla l'eix $y$ a $(0,2)$.</p>
+<p>Contenta i amb el mínim per sobre de l'eix: és positiva a tot $\mathbb{R}$, i $\operatorname{Rec}f=[1,+\infty)$.</p>
+<div class="final">sempre positiva · $\operatorname{Rec}=[1,+\infty)$</div>
+</div>
+</details></div>
+</div>
+<h3 class="caso">Cas 2 · Trobar l'expressió d'una paràbola</h3>
+<p class="caso-met">Cada dada és una equació per a $a$, $b$ i $c$: un punt $(x_0,y_0)$ dona $ax_0^2+bx_0+c=y_0$; el tall amb l'eix $y$ dona $c$; el vèrtex dona $V_x=\dfrac{-b}{2a}$. Si coneixes els dos talls amb l'eix $x$, $f(x)=a(x-x_1)(x-x_2)$.</p>
+<div class="example-box">
+<h3>Exemple 4 · Per tres punts <span class="tipo">context matemàtic</span> <span class="nivel n2" title="Nivell 2">Nivell 2 ●●○</span></h3>
+<p>Troba la paràbola que passa pels punts $(0,3)$, $(1,5)$ i $(-2,5)$.</p>
+<div class="apart"><details>
+<summary><span class="stmt">Veure la resolució</span></summary>
+<div class="apart-solution">
+<p>Substituïm cada punt a $f(x)=ax^2+bx+c$:</p>
+<div class="math-block">$$\begin{cases}c=3\\a+b+c=5\\4a-2b+c=5\end{cases}\;\Longrightarrow\;\begin{cases}a+b=2\\4a-2b=2\end{cases}$$</div>
+<p>Multipliquem la primera per $2$ i sumem: $6a=6\Rightarrow a=1$, i $b=1$.</p>
+<div class="final">$f(x)=x^2+x+3$</div>
+</div>
+</details></div>
+</div>
+<div class="example-box">
+<h3>Exemple 5 · Amb el vèrtex i un punt <span class="tipo">context matemàtic</span> <span class="nivel n2" title="Nivell 2">Nivell 2 ●●○</span></h3>
+<p>Troba la paràbola que té el vèrtex a $(2,-3)$ i passa pel punt $(0,1)$.</p>
+<div class="apart"><details>
+<summary><span class="stmt">Veure la resolució</span></summary>
+<div class="apart-solution">
+<p>El punt $(0,1)$ dona $c=1$. El vèrtex dona dues equacions:</p>
+<div class="math-block">$$V_x=2=\frac{-b}{2a}\;\Rightarrow\;b=-4a\qquad f(2)=-3\;\Rightarrow\;4a+2b+1=-3$$</div>
+<p>Substituint, $4a-8a=-4\Rightarrow a=1$ i $b=-4$.</p>
+<div class="final">$f(x)=x^2-4x+1$</div>
+</div>
+</details></div>
+</div>
+<div class="example-box">
+<h3>Exemple 6 · Amb els talls amb els eixos <span class="tipo">context matemàtic</span> <span class="nivel n2" title="Nivell 2">Nivell 2 ●●○</span></h3>
+<p>Troba la paràbola que talla l'eix $x$ a $x=-1$ i $x=4$ i l'eix $y$ a $(0,-8)$.</p>
+<div class="apart"><details>
+<summary><span class="stmt">Veure la resolució</span></summary>
+<div class="apart-solution">
+<p>Si les arrels són $-1$ i $4$, $f(x)=a(x+1)(x-4)$. Amb $(0,-8)$: $a\cdot1\cdot(-4)=-8\Rightarrow a=2$.</p>
+<div class="math-block">$$f(x)=2(x+1)(x-4)=2x^2-6x-8$$</div>
+<div class="final">$f(x)=2x^2-6x-8$</div>
+</div>
+</details></div>
+</div>
+<h3 class="caso">Cas 3 · Màxims i mínims en un context</h3>
+<p class="caso-met">Escriu la magnitud que es vol fer màxima (o mínima) com a funció quadràtica d'una sola variable. El vèrtex dona on s'assoleix ($V_x$) i quant val ($V_y$). Comprova que $V_x$ té sentit en el context.</p>
+<div class="example-box">
+<h3>Exemple 7 · El preu del menú <span class="tipo">context de ciències socials</span> <span class="nivel n2" title="Nivell 2">Nivell 2 ●●○</span></h3>
+<p>El benefici diari d'un restaurant, en euros, segons el preu $x$ del menú (en €) és $B(x)=-2x^2+120x-1\,000$.</p>
+<ul><li><span class="letter">a)</span> Quin preu dona el benefici màxim? Quant és?</li>
+<li><span class="letter">b)</span> Entre quins preus té guanys?</li></ul>
+<div class="apart"><details>
+<summary><span class="stmt">Veure la resolució</span></summary>
+<div class="apart-solution">
+<p><b>a)</b> $a=-2&lt;0$: el vèrtex és un màxim. $V_x=\dfrac{-120}{-4}=30$ € i $B(30)=-1\,800+3\,600-1\,000=800$ €.</p>
+<p><b>b)</b> $-2x^2+120x-1\,000=0\Rightarrow x^2-60x+500=0\Rightarrow x=10,\ x=50$. Trista: positiva entre les arrels, de $10$ a $50$ €.</p><figure class="fe-fig"><svg class="fe-graf" viewBox="0 0 360 420" width="360" role="img" aria-label="Gràfica" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl13" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" class="g-fl"/></marker></defs><clipPath id="cl13"><rect x="22.0" y="22.0" width="316.0" height="376.0"/></clipPath><line x1="31.9" y1="398.0" x2="31.9" y2="22.0" class="g-q"/><line x1="56.6" y1="398.0" x2="56.6" y2="22.0" class="g-q"/><line x1="81.2" y1="398.0" x2="81.2" y2="22.0" class="g-q"/><line x1="105.9" y1="398.0" x2="105.9" y2="22.0" class="g-q"/><line x1="130.6" y1="398.0" x2="130.6" y2="22.0" class="g-q"/><line x1="155.3" y1="398.0" x2="155.3" y2="22.0" class="g-q"/><line x1="180.0" y1="398.0" x2="180.0" y2="22.0" class="g-q"/><line x1="204.7" y1="398.0" x2="204.7" y2="22.0" class="g-q"/><line x1="229.4" y1="398.0" x2="229.4" y2="22.0" class="g-q"/><line x1="254.1" y1="398.0" x2="254.1" y2="22.0" class="g-q"/><line x1="278.8" y1="398.0" x2="278.8" y2="22.0" class="g-q"/><line x1="303.4" y1="398.0" x2="303.4" y2="22.0" class="g-q"/><line x1="328.1" y1="398.0" x2="328.1" y2="22.0" class="g-q"/><line x1="22.0" y1="398.0" x2="338.0" y2="398.0" class="g-q"/><line x1="22.0" y1="380.1" x2="338.0" y2="380.1" class="g-q"/><line x1="22.0" y1="362.2" x2="338.0" y2="362.2" class="g-q"/><line x1="22.0" y1="344.3" x2="338.0" y2="344.3" class="g-q"/><line x1="22.0" y1="326.4" x2="338.0" y2="326.4" class="g-q"/><line x1="22.0" y1="308.5" x2="338.0" y2="308.5" class="g-q"/><line x1="22.0" y1="290.6" x2="338.0" y2="290.6" class="g-q"/><line x1="22.0" y1="272.7" x2="338.0" y2="272.7" class="g-q"/><line x1="22.0" y1="254.8" x2="338.0" y2="254.8" class="g-q"/><line x1="22.0" y1="236.9" x2="338.0" y2="236.9" class="g-q"/><line x1="22.0" y1="219.0" x2="338.0" y2="219.0" class="g-q"/><line x1="22.0" y1="201.0" x2="338.0" y2="201.0" class="g-q"/><line x1="22.0" y1="183.1" x2="338.0" y2="183.1" class="g-q"/><line x1="22.0" y1="165.2" x2="338.0" y2="165.2" class="g-q"/><line x1="22.0" y1="147.3" x2="338.0" y2="147.3" class="g-q"/><line x1="22.0" y1="129.4" x2="338.0" y2="129.4" class="g-q"/><line x1="22.0" y1="111.5" x2="338.0" y2="111.5" class="g-q"/><line x1="22.0" y1="93.6" x2="338.0" y2="93.6" class="g-q"/><line x1="22.0" y1="75.7" x2="338.0" y2="75.7" class="g-q"/><line x1="22.0" y1="57.8" x2="338.0" y2="57.8" class="g-q"/><line x1="22.0" y1="39.9" x2="338.0" y2="39.9" class="g-q"/><line x1="22.0" y1="22.0" x2="338.0" y2="22.0" class="g-q"/><line x1="22.0" y1="201.0" x2="344.0" y2="201.0" class="g-eix" marker-end="url(#fl13)"/><line x1="31.9" y1="398.0" x2="31.9" y2="16.0" class="g-eix" marker-end="url(#fl13)"/><text x="342.0" y="195.0" class="g-t g-ti" text-anchor="end">x (€)</text><text x="37.9" y="30.0" class="g-t g-ti">B (€)</text><text x="81.2" y="214.0" class="g-t" text-anchor="middle">10</text><text x="130.6" y="214.0" class="g-t" text-anchor="middle">20</text><text x="180.0" y="214.0" class="g-t" text-anchor="middle">30</text><text x="229.4" y="214.0" class="g-t" text-anchor="middle">40</text><text x="278.8" y="214.0" class="g-t" text-anchor="middle">50</text><text x="27.9" y="384.1" class="g-t" text-anchor="end">−1000</text><text x="27.9" y="294.6" class="g-t" text-anchor="end">−500</text><text x="27.9" y="115.5" class="g-t" text-anchor="end">500</text><path d="M31.9,380.1L32.4,378.0L32.9,375.8L33.4,373.7L33.9,371.6L34.3,369.4L34.8,367.3L35.3,365.2L35.8,363.1L36.3,361.0L36.8,359.0L37.3,356.9L37.8,354.8L38.3,352.8L38.8,350.7L39.3,348.7L39.8,346.6L40.3,344.6L40.8,342.6L41.3,340.6L41.8,338.6L42.2,336.6L42.7,334.6L43.2,332.6L43.7,330.6L44.2,328.6L44.7,326.7L45.2,324.7L45.7,322.7L46.2,320.8L46.7,318.9L47.2,316.9L47.7,315.0L48.2,313.1L48.7,311.2L49.2,309.3L49.6,307.4L50.1,305.5L50.6,303.6L51.1,301.7L51.6,299.9L52.1,298.0L52.6,296.2L53.1,294.3L53.6,292.5L54.1,290.7L54.6,288.8L55.1,287.0L55.6,285.2L56.1,283.4L56.6,281.6L57.1,279.8L57.6,278.1L58.0,276.3L58.5,274.5L59.0,272.8L59.5,271.0L60.0,269.3L60.5,267.5L61.0,265.8L61.5,264.1L62.0,262.4L62.5,260.6L63.0,258.9L63.5,257.3L64.0,255.6L64.5,253.9L65.0,252.2L65.5,250.6L65.9,248.9L66.4,247.2L66.9,245.6L67.4,244.0L67.9,242.3L68.4,240.7L68.9,239.1L69.4,237.5L69.9,235.9L70.4,234.3L70.9,232.7L71.4,231.1L71.9,229.6L72.4,228.0L72.9,226.4L73.3,224.9L73.8,223.3L74.3,221.8L74.8,220.3L75.3,218.8L75.8,217.2L76.3,215.7L76.8,214.2L77.3,212.7L77.8,211.2L78.3,209.8L78.8,208.3L79.3,206.8L79.8,205.4L80.3,203.9L80.8,202.5L81.2,201.0L81.7,199.6L82.2,198.2L82.7,196.8L83.2,195.4L83.7,194.0L84.2,192.6L84.7,191.2L85.2,189.8L85.7,188.4L86.2,187.1L86.7,185.7L87.2,184.4L87.7,183.0L88.2,181.7L88.7,180.4L89.1,179.0L89.6,177.7L90.1,176.4L90.6,175.1L91.1,173.8L91.6,172.5L92.1,171.3L92.6,170.0L93.1,168.7L93.6,167.5L94.1,166.2L94.6,165.0L95.1,163.7L95.6,162.5L96.1,161.3L96.6,160.1L97.0,158.9L97.5,157.7L98.0,156.5L98.5,155.3L99.0,154.1L99.5,153.0L100.0,151.8L100.5,150.6L101.0,149.5L101.5,148.3L102.0,147.2L102.5,146.1L103.0,145.0L103.5,143.8L104.0,142.7L104.5,141.6L105.0,140.5L105.4,139.5L105.9,138.4L106.4,137.3L106.9,136.2L107.4,135.2L107.9,134.1L108.4,133.1L108.9,132.1L109.4,131.0L109.9,130.0L110.4,129.0L110.9,128.0L111.4,127.0L111.9,126.0L112.4,125.0L112.8,124.0L113.3,123.1L113.8,122.1L114.3,121.2L114.8,120.2L115.3,119.3L115.8,118.3L116.3,117.4L116.8,116.5L117.3,115.6L117.8,114.7L118.3,113.8L118.8,112.9L119.3,112.0L119.8,111.1L120.3,110.2L120.8,109.4L121.2,108.5L121.7,107.7L122.2,106.8L122.7,106.0L123.2,105.2L123.7,104.3L124.2,103.5L124.7,102.7L125.2,101.9L125.7,101.1L126.2,100.4L126.7,99.6L127.2,98.8L127.7,98.0L128.2,97.3L128.7,96.5L129.1,95.8L129.6,95.1L130.1,94.3L130.6,93.6L131.1,92.9L131.6,92.2L132.1,91.5L132.6,90.8L133.1,90.1L133.6,89.5L134.1,88.8L134.6,88.1L135.1,87.5L135.6,86.8L136.1,86.2L136.6,85.5L137.0,84.9L137.5,84.3L138.0,83.7L138.5,83.1L139.0,82.5L139.5,81.9L140.0,81.3L140.5,80.7L141.0,80.2L141.5,79.6L142.0,79.0L142.5,78.5L143.0,78.0L143.5,77.4L144.0,76.9L144.4,76.4L144.9,75.9L145.4,75.4L145.9,74.9L146.4,74.4L146.9,73.9L147.4,73.4L147.9,72.9L148.4,72.5L148.9,72.0L149.4,71.6L149.9,71.1L150.4,70.7L150.9,70.3L151.4,69.9L151.9,69.4L152.3,69.0L152.8,68.6L153.3,68.3L153.8,67.9L154.3,67.5L154.8,67.1L155.3,66.8L155.8,66.4L156.3,66.1L156.8,65.7L157.3,65.4L157.8,65.1L158.3,64.7L158.8,64.4L159.3,64.1L159.8,63.8L160.2,63.5L160.7,63.3L161.2,63.0L161.7,62.7L162.2,62.5L162.7,62.2L163.2,61.9L163.7,61.7L164.2,61.5L164.7,61.3L165.2,61.0L165.7,60.8L166.2,60.6L166.7,60.4L167.2,60.2L167.7,60.0L168.2,59.9L168.6,59.7L169.1,59.5L169.6,59.4L170.1,59.2L170.6,59.1L171.1,59.0L171.6,58.8L172.1,58.7L172.6,58.6L173.1,58.5L173.6,58.4L174.1,58.3L174.6,58.2L175.1,58.2L175.6,58.1L176.0,58.0L176.5,58.0L177.0,57.9L177.5,57.9L178.0,57.9L178.5,57.8L179.0,57.8L179.5,57.8L180.0,57.8L180.5,57.8L181.0,57.8L181.5,57.8L182.0,57.9L182.5,57.9L183.0,57.9L183.5,58.0L183.9,58.0L184.4,58.1L184.9,58.2L185.4,58.2L185.9,58.3L186.4,58.4L186.9,58.5L187.4,58.6L187.9,58.7L188.4,58.8L188.9,59.0L189.4,59.1L189.9,59.2L190.4,59.4L190.9,59.5L191.4,59.7L191.8,59.9L192.3,60.0L192.8,60.2L193.3,60.4L193.8,60.6L194.3,60.8L194.8,61.0L195.3,61.3L195.8,61.5L196.3,61.7L196.8,61.9L197.3,62.2L197.8,62.5L198.3,62.7L198.8,63.0L199.3,63.3L199.8,63.5L200.2,63.8L200.7,64.1L201.2,64.4L201.7,64.7L202.2,65.1L202.7,65.4L203.2,65.7L203.7,66.1L204.2,66.4L204.7,66.8L205.2,67.1L205.7,67.5L206.2,67.9L206.7,68.3L207.2,68.6L207.7,69.0L208.1,69.4L208.6,69.9L209.1,70.3L209.6,70.7L210.1,71.1L210.6,71.6L211.1,72.0L211.6,72.5L212.1,72.9L212.6,73.4L213.1,73.9L213.6,74.4L214.1,74.9L214.6,75.4L215.1,75.9L215.6,76.4L216.0,76.9L216.5,77.4L217.0,78.0L217.5,78.5L218.0,79.0L218.5,79.6L219.0,80.2L219.5,80.7L220.0,81.3L220.5,81.9L221.0,82.5L221.5,83.1L222.0,83.7L222.5,84.3L223.0,84.9L223.4,85.5L223.9,86.2L224.4,86.8L224.9,87.5L225.4,88.1L225.9,88.8L226.4,89.5L226.9,90.1L227.4,90.8L227.9,91.5L228.4,92.2L228.9,92.9L229.4,93.6L229.9,94.3L230.4,95.1L230.9,95.8L231.3,96.5L231.8,97.3L232.3,98.0L232.8,98.8L233.3,99.6L233.8,100.4L234.3,101.1L234.8,101.9L235.3,102.7L235.8,103.5L236.3,104.3L236.8,105.2L237.3,106.0L237.8,106.8L238.3,107.7L238.8,108.5L239.2,109.4L239.7,110.2L240.2,111.1L240.7,112.0L241.2,112.9L241.7,113.8L242.2,114.7L242.7,115.6L243.2,116.5L243.7,117.4L244.2,118.3L244.7,119.3L245.2,120.2L245.7,121.2L246.2,122.1L246.7,123.1L247.2,124.0L247.6,125.0L248.1,126.0L248.6,127.0L249.1,128.0L249.6,129.0L250.1,130.0L250.6,131.0L251.1,132.1L251.6,133.1L252.1,134.1L252.6,135.2L253.1,136.2L253.6,137.3L254.1,138.4L254.6,139.5L255.1,140.5L255.5,141.6L256.0,142.7L256.5,143.8L257.0,145.0L257.5,146.1L258.0,147.2L258.5,148.3L259.0,149.5L259.5,150.6L260.0,151.8L260.5,153.0L261.0,154.1L261.5,155.3L262.0,156.5L262.5,157.7L262.9,158.9L263.4,160.1L263.9,161.3L264.4,162.5L264.9,163.7L265.4,165.0L265.9,166.2L266.4,167.5L266.9,168.7L267.4,170.0L267.9,171.3L268.4,172.5L268.9,173.8L269.4,175.1L269.9,176.4L270.4,177.7L270.9,179.0L271.3,180.4L271.8,181.7L272.3,183.0L272.8,184.4L273.3,185.7L273.8,187.1L274.3,188.4L274.8,189.8L275.3,191.2L275.8,192.6L276.3,194.0L276.8,195.4L277.3,196.8L277.8,198.2L278.3,199.6L278.8,201.0L279.2,202.5L279.7,203.9L280.2,205.4L280.7,206.8L281.2,208.3L281.7,209.8L282.2,211.2L282.7,212.7L283.2,214.2L283.7,215.7L284.2,217.2L284.7,218.8L285.2,220.3L285.7,221.8L286.2,223.3L286.7,224.9L287.1,226.4L287.6,228.0L288.1,229.6L288.6,231.1L289.1,232.7L289.6,234.3L290.1,235.9L290.6,237.5L291.1,239.1L291.6,240.7L292.1,242.3L292.6,244.0L293.1,245.6L293.6,247.2L294.1,248.9L294.6,250.6L295.0,252.2L295.5,253.9L296.0,255.6L296.5,257.3L297.0,258.9L297.5,260.6L298.0,262.4L298.5,264.1L299.0,265.8L299.5,267.5L300.0,269.3L300.5,271.0L301.0,272.8L301.5,274.5L302.0,276.3L302.4,278.1L302.9,279.8L303.4,281.6L303.9,283.4L304.4,285.2L304.9,287.0L305.4,288.8L305.9,290.7L306.4,292.5L306.9,294.3L307.4,296.2L307.9,298.0L308.4,299.9L308.9,301.7L309.4,303.6L309.9,305.5L310.3,307.4L310.8,309.3L311.3,311.2L311.8,313.1L312.3,315.0L312.8,316.9L313.3,318.9L313.8,320.8L314.3,322.7L314.8,324.7L315.3,326.7L315.8,328.6L316.3,330.6L316.8,332.6L317.3,334.6L317.8,336.6L318.2,338.6L318.7,340.6L319.2,342.6L319.7,344.6L320.2,346.6L320.7,348.7L321.2,350.7L321.7,352.8L322.2,354.8L322.7,356.9L323.2,359.0L323.7,361.0L324.2,363.1L324.7,365.2L325.2,367.3L325.7,369.4L326.2,371.6L326.6,373.7L327.1,375.8L327.6,378.0L328.1,380.1" class="g-c g-rosa" clip-path="url(#cl13)"/><circle cx="180.0" cy="57.8" r="3.8" class="g-p"/><text x="186.0" y="53.8" class="g-t g-tp" text-anchor="start">màx. (30, 800)</text><circle cx="81.2" cy="201.0" r="3.8" class="g-p"/><text x="77.2" y="193.0" class="g-t g-tp" text-anchor="end">(10, 0)</text><circle cx="278.8" cy="201.0" r="3.8" class="g-p"/><text x="282.8" y="193.0" class="g-t g-tp" text-anchor="start">(50, 0)</text></svg></figure>
+
+<div class="final">$30$ € · $800$ € al dia · guanys entre $10$ i $50$ €</div>
+</div>
+</details></div>
+</div>
+<div class="example-box">
+<h3>Exemple 8 · La quota del gimnàs <span class="tipo">context de ciències socials</span> <span class="nivel n3" title="Nivell 3">Nivell 3 ●●●</span></h3>
+<p>Un gimnàs té $400$ socis que paguen $40$ € al mes. Un estudi diu que per cada euro que pugi la quota perdrà $5$ socis. Quina quota li dona més ingressos? Quants socis tindrà?</p>
+<div class="apart"><details>
+<summary><span class="stmt">Veure la resolució</span></summary>
+<div class="apart-solution">
+<p>Sigui $x$ l'augment de la quota en euros. La quota és $40+x$ i els socis, $400-5x$:</p>
+<div class="math-block">$$I(x)=(40+x)(400-5x)=-5x^2+200x+16\,000$$</div>
+<p>$V_x=\dfrac{-200}{-10}=20$: una quota de $60$ €, amb $400-100=300$ socis i $I(20)=60\cdot300=18\,000$ €. Té sentit: $0\le x\le80$.</p>
+<div class="final">quota de $60$ € · $300$ socis · $18\,000$ € al mes</div>
+</div>
+</details></div>
+</div>
+<div class="example-box">
+<h3>Exemple 9 · La tanca vora el riu <span class="tipo">context matemàtic</span> <span class="nivel n3" title="Nivell 3">Nivell 3 ●●●</span></h3>
+<p>Amb $100$ m de tanca es vol fer un recinte rectangular al costat d'un riu, que fa de quart costat i no s'ha de tancar. Quines dimensions fan l'àrea més gran?</p>
+<div class="apart"><details>
+<summary><span class="stmt">Veure la resolució</span></summary>
+<div class="apart-solution">
+<p>Sigui $x$ cada costat perpendicular al riu. El costat paral·lel fa $100-2x$:</p>
+<div class="math-block">$$A(x)=x(100-2x)=-2x^2+100x\qquad V_x=\frac{-100}{-4}=25$$</div>
+<p>Els costats perpendiculars fan $25$ m i el paral·lel, $50$ m. L'àrea és $A(25)=1\,250$ m².</p>
+<div class="final">$25\times50$ m · $1\,250$ m²</div>
+</div>
+</details></div>
+</div>
+<div class="warn-box">
+<h3>Compte</h3>
+<p>$V_x=\dfrac{-b}{2a}$, amb el signe menys: a $f(x)=x^2-4x+3$, $b=-4$ i $V_x=\dfrac{4}{2}=2$, no $-2$. I la paràbola es dibuixa arrodonida al vèrtex, mai en punxa.</p>
+</div>
+<div class="recursos">
+<h3>Per consolidar, reforçar o ampliar</h3>
+<ul>
+<li class="rec-video"><svg class="rec-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg><a href="https://www.youtube.com/watch?v=3243DpHuqrM" target="_blank" rel="noopener">Funciones cuadráticas. Parábolas: explicación y ejemplo</a><span class="rec-meta">Bego Profe · en castellà</span></li>
+<li class="rec-video"><svg class="rec-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg><a href="https://www.youtube.com/watch?v=DCNHK6UwUao" target="_blank" rel="noopener">Cálculo del vértice y de los puntos de corte con los ejes</a><span class="rec-meta">Pirados por las mates · en castellà</span></li>
+<li class="rec-web"><svg class="rec-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 20h6M12 16v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10.5 8.2l4 2.3-4 2.3z" fill="currentColor"/></svg><a href="https://www.geogebra.org/m/bt6vsgfj" target="_blank" rel="noopener">Funció quadràtica</a><span class="rec-meta">activitat de GeoGebra en català (A. Beltrán)</span></li>
+<li class="rec-web"><svg class="rec-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 20h6M12 16v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10.5 8.2l4 2.3-4 2.3z" fill="currentColor"/></svg><a href="https://www.geogebra.org/m/warnu5gr" target="_blank" rel="noopener">Estudi de la funció quadràtica</a><span class="rec-meta">activitat de GeoGebra en català (À. Buch)</span></li>
+<li class="rec-web"><svg class="rec-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 20h6M12 16v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10.5 8.2l4 2.3-4 2.3z" fill="currentColor"/></svg><a href="https://www.geogebra.org/graphing" target="_blank" rel="noopener">Calculadora gràfica de GeoGebra</a><span class="rec-meta">escriu $f(x)=ax^2+bx+c$ i crea lliscadors per a $a$, $b$ i $c$, com a classe</span></li>
+</ul>
+</div>
+
+      </section>
+
+      <nav class="exam-nav" id="apunt-nav" aria-label="Navegació dels apunts" style="margin-top:2.5rem">
+        <a class="prev" href="/ca/aula/ccss-1btl/apuntes/funcions-elementals-1/06-interpolacio-lineal/" title="6. Interpolació lineal">&larr; 6. Interpolació lineal</a>
+        <a class="index" href="/ca/aula/ccss-1btl/apuntes/funcions-elementals-1/">Índex</a>
+        <a class="next" href="/ca/aula/ccss-1btl/apuntes/funcions-elementals-1/08-proporcionalitat-inversa/" title="8. Proporcionalitat inversa">8. Proporcionalitat inversa &rarr;</a>
+      </nav>
+
+    </article>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <span><strong>Àlex Reyes</strong> &middot; Matemàtiques, docència i doctorat</span>
+      <span>Barcelona &middot; &copy; 2026 Àlex Reyes &middot; <a href="/assets/NOTICES.txt" style="color:inherit">Llicències</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){document.querySelector("nav").classList.toggle("open");}
+function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('theme',n);}
+</script>
+<script defer src="/assets/js/search.js?v=202612102213"></script>
+<script defer src="/aula/ccss-1btl/apuntes/funcions-elementals-1/funcions.js?v=202612140500"></script>
+</body>
+</html>
