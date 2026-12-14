@@ -55,7 +55,9 @@ export async function asseguraEsquema(db) {
       durada INTEGER NOT NULL,
       inici TEXT,
       fi TEXT,
-      creada TEXT NOT NULL)`),
+      creada TEXT NOT NULL,
+      vista TEXT DEFAULT 'rotacio',
+      revelats INTEGER)`),
     db.prepare(`CREATE TABLE IF NOT EXISTS copa_targetes (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       partida TEXT NOT NULL,
@@ -73,7 +75,20 @@ export async function asseguraEsquema(db) {
       ts TEXT NOT NULL,
       PRIMARY KEY (partida, equip))`),
   ]);
+  // Columnes posteriors a la primera versió de la taula. D1 no té ADD COLUMN
+  // IF NOT EXISTS: si ja hi són, l'ALTER falla i es deixa estar.
+  if (!esquemaAlDia) {
+    for (const sql of [
+      `ALTER TABLE copa_partides ADD COLUMN vista TEXT DEFAULT 'rotacio'`,
+      `ALTER TABLE copa_partides ADD COLUMN revelats INTEGER`,
+    ]) { try { await db.prepare(sql).run(); } catch (e) { /* ja hi és */ } }
+    esquemaAlDia = true;
+  }
 }
+let esquemaAlDia = false;
+
+// Les pantalles del marcador públic, que tria l'Àlex des de la taula del jurat.
+export const VISTES = ["rotacio", "classificacio", "problemes", "matriu", "tot"];
 
 // ── El càlcul ─────────────────────────────────────────────────────────
 // Es refà sempre de zero a partir de les targetes, en l'ordre en què es van
@@ -227,6 +242,23 @@ async function carrega(db, id) {
 // el temps de lliurar-los: si no, els altres equips sabrien on va cadascú.
 export function vistaPublica(p, calc, araMs) {
   const { detall, ...resta } = calc;
+  resta.vista = VISTES.includes(p.vista) ? p.vista : "rotacio";
+  // La revelació final (l'Àlex, 14/12/2026): la classificació surt de pitjor a
+  // millor, un equip cada cop que ell ho diu. Mentre dura, el marcador només
+  // rep els equips ja revelats: ni la matriu ni les últimes respostes, que
+  // deixarien endevinar qui guanya.
+  if (p.revelats !== null && p.revelats !== undefined) {
+    const total = calc.classificacio.length;
+    const n = Math.max(0, Math.min(total, p.revelats));
+    const revelats = calc.classificacio.slice(total - n);
+    return {
+      partida: { id: p.id, nom: p.nom, problemes: p.problemes, equips: p.equips, durada: p.durada },
+      ara: new Date(araMs).toISOString(),
+      estat: calc.estat, inici: calc.inici, fi: calc.fi, vista: "final",
+      revelacio: { revelats: n, total, equips: revelats },
+      classificacio: [], problemes: [], fets: [],
+    };
+  }
   const amaga = calc.inici && araMs < Date.parse(calc.inici) + REGLES.minutsComodi * MINUT;
   if (amaga) {
     resta.comodinsAmagats = true;
@@ -412,9 +444,32 @@ export function fesCopa(zona) {
           await db.batch([
             db.prepare(`DELETE FROM copa_targetes WHERE partida = ?`).bind(p.id),
             db.prepare(`DELETE FROM copa_comodins WHERE partida = ?`).bind(p.id),
-            db.prepare(`UPDATE copa_partides SET inici = NULL, fi = NULL WHERE id = ?`).bind(p.id),
+            db.prepare(`UPDATE copa_partides SET inici = NULL, fi = NULL, revelats = NULL WHERE id = ?`).bind(p.id),
           ]);
           return json({ ok: true });
+        }
+
+        // Quina pantalla es veu al marcador públic.
+        case "vista": {
+          if (!VISTES.includes(body.vista)) return json({ error: "dades" }, 400);
+          await db.prepare(`UPDATE copa_partides SET vista = ? WHERE id = ?`).bind(body.vista, p.id).run();
+          return json({ ok: true });
+        }
+
+        // La revelació final, de pitjor a millor: «inicia» amaga la
+        // classificació, «seguent» destapa un equip més, «tot» els destapa
+        // tots i «surt» torna al marcador normal.
+        case "revela": {
+          if (!p.inici) return json({ error: "no_comencada" }, 409);
+          const actual = p.revelats ?? null;
+          let n;
+          if (body.pas === "inicia") n = 0;
+          else if (body.pas === "seguent") n = Math.min(p.equips, (actual ?? 0) + 1);
+          else if (body.pas === "tot") n = p.equips;
+          else if (body.pas === "surt") n = null;
+          else return json({ error: "dades" }, 400);
+          await db.prepare(`UPDATE copa_partides SET revelats = ? WHERE id = ?`).bind(n, p.id).run();
+          return json({ ok: true, revelats: n });
         }
 
         case "esborra": {

@@ -64,6 +64,13 @@
   .equips-rapids button[aria-pressed="true"] { background:#0f766e; border-color:#0f766e; color:#fff; }
   .resultat { margin-top:.8rem; font-size:1.15rem; font-weight:700; min-height:1.6em; }
   .resultat.ok { color:#047857; } .resultat.ko { color:#dc2626; } .resultat.av { color:#b45309; }
+  .pantalla-pub { margin-top:1rem; padding:.9rem 1.1rem; border:1px solid var(--border); border-radius:var(--radius);
+    background:var(--bg-subtle); }
+  .pantalla-pub .vistes { display:inline-flex; gap:.35rem; flex-wrap:wrap; margin-left:.6rem; }
+  .pantalla-pub .vistes button { font:inherit; font-size:.82rem; padding:.3rem .7rem; border:1px solid var(--border);
+    background:var(--bg); color:var(--text-soft); border-radius:999px; cursor:pointer; }
+  .pantalla-pub .vistes button[aria-pressed="true"] { background:#0f766e; border-color:#0f766e; color:#fff; }
+  .pantalla-pub .revela { margin-top:.8rem; padding-top:.8rem; border-top:1px solid var(--border); }
   .comodi { margin-top:1rem; padding:.9rem 1.1rem; border:1px dashed #b45309; border-radius:var(--radius); }
   .comodi .fila input { width:5.5rem; font-size:1.1rem; text-align:center; }
 
@@ -211,6 +218,23 @@ function pinta() {
       ${c.estat !== "preparada" ? '<button class="btn btn-perill" id="reinicia">Reinicia (esborra les targetes)</button>' : ""}
     </div>
 
+    <div class="pantalla-pub">
+      <b>Pantalla del marcador</b>
+      <span class="vistes">${[["rotacio", "Rotació (cada 10 s)"], ["classificacio", "Classificació"],
+        ["problemes", "Valor dels problemes"], ["matriu", "Matriu equips × problemes"], ["tot", "Tot alhora"]].map(([v, nom]) =>
+        `<button type="button" data-vista="${v}" aria-pressed="${(p.vista || "rotacio") === v && p.revelats === null}">${nom}</button>`).join("")}</span>
+      ${c.estat === "preparada" ? "" : `<div class="revela">
+        <b>Revelació final</b> <span class="ajuda">la classificació surt de l'últim al primer, un equip cada cop que premis</span>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem;align-items:center">
+        ${p.revelats === null || p.revelats === undefined
+          ? '<button type="button" class="btn" data-revela="inicia">Comença la revelació</button>'
+          : `${p.revelats < p.equips ? `<button type="button" class="btn" data-revela="seguent">Revela el ${seguentLloc(c, p.revelats)} ▶</button>
+             <button type="button" class="btn btn-suau" data-revela="tot">Revela'ls tots</button>` : '<span class="ok" style="font-weight:700">Tots revelats.</span>'}
+             <button type="button" class="btn btn-suau" data-revela="surt">Torna al marcador normal</button>
+             <span class="ajuda">Revelats: ${p.revelats} de ${p.equips}</span>`}
+        </div></div>`}
+    </div>
+
     ${c.estat === "preparada" ? "" : `
     <form class="entrada" id="targeta" autocomplete="off">
       <div class="equips-rapids" id="rapids">${Array.from({ length: p.equips }, (_, i) =>
@@ -282,6 +306,13 @@ function pinta() {
   rellotge();
 }
 
+// Quin lloc es destaparà ara, i de quin equip és (només ho veu el jurat).
+function seguentLloc(c, revelats) {
+  const e = c.classificacio[c.classificacio.length - 1 - revelats];
+  const ord = (n) => ({ 1: "1r", 2: "2n", 3: "3r", 4: "4t" }[n] || n + "è");
+  return e ? `${ord(e.posicio)} lloc (equip ${e.equip}, ${e.punts} punts)` : "següent";
+}
+
 function rellotge() {
   const el = document.getElementById("rellotge");
   if (!el || !E) return;
@@ -322,6 +353,19 @@ function connecta() {
     if (!confirm("Esborra la partida sencera?")) return;
     await post({ accio: "esborra", p: ID }); location.search = "";
   };
+
+  cos.querySelectorAll("[data-vista]").forEach(b => b.onclick = async () => {
+    try {
+      if (E.partida.revelats !== null && E.partida.revelats !== undefined) await post({ accio: "revela", p: ID, pas: "surt" });
+      await post({ accio: "vista", p: ID, vista: b.dataset.vista }); refresca();
+    } catch (e) { alert(e.message); }
+  });
+  cos.querySelectorAll("[data-revela]").forEach(b => b.onclick = async () => {
+    if (b.dataset.revela === "inicia" && E.calc.estat === "en_joc" &&
+        !confirm("La partida encara no s'ha acabat. Comences la revelació igualment?")) return;
+    try { await post({ accio: "revela", p: ID, pas: b.dataset.revela }); refresca(); }
+    catch (e) { alert(e.message); }
+  });
 
   const f = $("targeta");
   if (f) {

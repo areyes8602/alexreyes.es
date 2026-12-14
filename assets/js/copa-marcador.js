@@ -4,7 +4,8 @@
 // projectar-lo a classe. Com el GameViewer del BrainStorm, va canviant sol
 // cada 10 segons entre tres pantalles (l'Àlex, 14/12/2026): la classificació,
 // el valor de cada problema i la matriu d'encerts i errors de tots els equips.
-// També es pot fixar una pantalla, o veure-les totes alhora. Els textos surten
+// La pantalla la tria l'Àlex des de la taula del jurat (rotació, una de fixa o
+// totes alhora), i també la revelació final, de pitjor a millor. Els textos surten
 // de l'idioma de <html lang>. No rep mai ni les solucions ni les respostes.
 (function () {
   "use strict";
@@ -21,6 +22,7 @@
       perResoldre: "sin resolver", bonus: "de bonificación para el siguiente",
       comodinsAmagats: "Los comodines se verán cuando acaben los 15 minutos para entregarlos.",
       llegenda: "★ comodín · ✔ resuelto (puntos) · ✘ respuestas erróneas",
+      final: "Clasificación final", campions: "¡Campeones!", lloc: "puesto",
       pantalla: "Pantalla completa", senseConnexio: "Sin conexión: reintentando…",
       regles: "Cada problema vale 20 puntos al principio, +1 por minuto y +2 por cada error hasta que alguien lo resuelve. Bonificación de +15, +10 y +5 a los tres primeros. Cada error resta 10. El comodín dobla puntos y errores.",
     },
@@ -35,6 +37,7 @@
       perResoldre: "per resoldre", bonus: "de bonificació per al següent",
       comodinsAmagats: "Els comodins es veuran quan s'acabin els 15 minuts per lliurar-los.",
       llegenda: "★ comodí · ✔ resolt (punts) · ✘ respostes errònies",
+      final: "Classificació final", campions: "Campions!", lloc: "lloc",
       pantalla: "Pantalla completa", senseConnexio: "Sense connexió: es torna a provar…",
       regles: "Cada problema val 20 punts a l'inici, +1 per minut i +2 per cada error fins que algú el resol. Bonificació de +15, +10 i +5 als tres primers. Cada error resta 10. El comodí dobla punts i errors.",
     },
@@ -49,6 +52,7 @@
       perResoldre: "unsolved", bonus: "bonus for the next team",
       comodinsAmagats: "Jokers will be shown once the 15 minutes to hand them in are over.",
       llegenda: "★ joker · ✔ solved (points) · ✘ wrong answers",
+      final: "Final standings", campions: "Champions!", lloc: "place",
       pantalla: "Full screen", senseConnexio: "Offline: retrying…",
       regles: "Each problem starts at 20 points, +1 per minute and +2 per wrong answer until someone solves it. Bonus of +15, +10 and +5 for the first three. Each wrong answer costs 10. The joker doubles points and penalties.",
     },
@@ -69,7 +73,9 @@
   enllacosIdioma();
 
   let E = null, abans = {}, desfase = 0;
-  let mode = ["rotacio", "tot", ...ROTACIO].includes(params.get("v")) ? params.get("v") : "rotacio";
+  // La pantalla que mana el jurat; ?v= només serveix per provar-ho.
+  const forcat = ["rotacio", "tot", ...ROTACIO].includes(params.get("v")) ? params.get("v") : null;
+  let mode = forcat || "rotacio";
   let pas = 0;               // quina pantalla de la rotació es veu
   let proximCanvi = Date.now() + SEGONS * 1000;
 
@@ -141,11 +147,22 @@
     </section>`;
   }
 
+  function seccioFinal(c) {
+    const r = c.revelacio;
+    const amagats = r.total - r.revelats;
+    const files = [];
+    for (let i = 0; i < amagats; i++) files.push(`<li class="amagat"><span class="pos">?</span><span class="qui">· · ·</span><span class="pts">?</span></li>`);
+    r.equips.forEach((e, i) => files.push(`<li class="${i === 0 ? "nou" : ""} ${e.posicio === 1 ? "campio" : ""}">
+      <span class="pos">${e.posicio}</span><span class="qui">${nomEquip(e)}${e.posicio === 1 ? ` <span class="cm-trofeu">🏆 ${t.campions}</span>` : ""}</span>
+      <span class="det">${e.resolts} ✔ · ${e.errors} ✘</span><span class="pts">${e.punts}</span></li>`));
+    return `<section class="cm-v cm-v-final"><h2>${t.final}</h2><ol class="cm-llista cm-final">${files.join("")}</ol></section>`;
+  }
+
   function pinta() {
-    const c = E, p = E.partida, v = vista();
-    const botons = ["rotacio", ...ROTACIO, "tot"].map((m) =>
-      `<button type="button" data-m="${m}" aria-pressed="${m === mode}">${t[m]}</button>`).join("");
-    const cos = v === "tot"
+    const c = E, p = E.partida;
+    if (!forcat) mode = c.vista || "rotacio";
+    const v = c.revelacio ? "final" : vista();
+    const cos = v === "final" ? seccioFinal(c) : v === "tot"
       ? seccioClassificacio(c) + seccioProblemes(c) + seccioMatriu(c)
       : { classificacio: seccioClassificacio, problemes: seccioProblemes, matriu: seccioMatriu }[v](c);
     arrel.innerHTML = `
@@ -157,9 +174,8 @@
         </div>
         <div class="cm-temps"><div id="cm-rellotge" class="cm-rellotge">--:--</div><div id="cm-sub" class="cm-sub"></div></div>
       </header>
-      <nav class="cm-modes">${botons}
-        ${mode === "rotacio" ? `<span class="cm-punts">${ROTACIO.map((_, i) =>
-          `<i class="${i === pas % ROTACIO.length ? "on" : ""}"></i>`).join("")}</span>` : ""}</nav>
+      ${mode === "rotacio" && v !== "final" ? `<nav class="cm-modes"><span class="cm-punts">${ROTACIO.map((_, i) =>
+        `<i class="${i === pas % ROTACIO.length ? "on" : ""}"></i>`).join("")}</span></nav>` : ""}
       <div class="cm-pantalla">${cos}</div>
       ${c.comodinsAmagats ? `<p class="cm-avis">${t.comodinsAmagats}</p>` : ""}
       <p class="cm-regles">${t.regles}</p>
@@ -169,17 +185,11 @@
       if (document.fullscreenElement) document.exitFullscreen();
       else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
     };
-    arrel.querySelectorAll(".cm-modes button").forEach((b) => b.onclick = () => {
-      mode = b.dataset.m; pas = 0; proximCanvi = Date.now() + SEGONS * 1000;
-      const u = new URL(location.href); u.searchParams.set("v", mode); history.replaceState(null, "", u);
-      enllacosIdioma();
-      pinta();
-    });
     rellotge();
   }
 
   function rellotge() {
-    if (E && mode === "rotacio" && Date.now() >= proximCanvi) {
+    if (E && mode === "rotacio" && !E.revelacio && Date.now() >= proximCanvi) {
       pas++; proximCanvi = Date.now() + SEGONS * 1000; pinta(); return;
     }
     const el = document.getElementById("cm-rellotge");
@@ -199,7 +209,8 @@
       if (!r.ok) throw new Error(r.status);
       const d = await r.json();
       desfase = Date.parse(d.ara) - Date.now();
-      const clau = (x) => JSON.stringify([x.estat, x.classificacio, x.problemes, x.fets, x.comodinsAmagats]);
+      const clau = (x) => JSON.stringify([x.estat, x.classificacio, x.problemes, x.fets, x.comodinsAmagats, x.vista, x.revelacio]);
+      if (E && d.vista !== E.vista) { pas = 0; proximCanvi = Date.now() + SEGONS * 1000; }
       const igual = E && clau(E) === clau(d);
       E = d;
       if (!igual) pinta();
