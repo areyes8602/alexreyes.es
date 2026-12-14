@@ -495,7 +495,10 @@ SUBJ_3ESO = {
                            "es":"Ecuaciones de primer y segundo grado y sistemas de ecuaciones de primer grado.",
                            "en":"Linear and quadratic equations and systems of linear equations."},
                  "apunts":"/aula/eso-3/apuntes/2627-u-equacions/",
-                 "manuscrits":"/aula/eso-3/manuscrits/2627-u-equacions/"},
+                 "manuscrits":"/aula/eso-3/manuscrits/2627-u-equacions/",
+                 # La teoria de la unitat (els apunts fixos de l'Àlex).
+                 "teoria":"/aula/eso-3/apuntes/equacions-i-sistemes/",
+                 "teoria_titol":"Equacions i sistemes"},
     ],
     "archived_years": [],
 }
