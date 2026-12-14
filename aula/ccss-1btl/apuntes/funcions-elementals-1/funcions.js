@@ -4,19 +4,23 @@
  * construeixen els controls i la gràfica (SVG propi, sense biblioteques). Els
  * colors surten de les variables de apunts.css i style.css, així el mode fosc
  * funciona sol. Els nombres es mostren amb coma decimal, com als apunts.
- * Els textos són en català: quan hi hagi la versió anglesa, es traduiran aquí
- * segons <html lang>, com a distribuciones.js de l'IB.
+ * Els textos són en català o en anglès segons <html lang>, com a
+ * distribuciones.js de l'IB; en anglès, els decimals van amb punt.
  */
 (function () {
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
+  var EN = (document.documentElement.lang || '').slice(0, 2) === 'en';
+  var LOC = EN ? 'en-US' : 'ca-ES';
+  // El text en l'idioma de la pàgina: T('català', 'English').
+  function T(ca, en) { return EN ? en : ca; }
 
   // ─── Utilitats ───────────────────────────────────────────────────────────
   function fmt(x, d) {
     if (!isFinite(x)) return x > 0 ? '+∞' : '−∞';
     var r = Math.round(x * Math.pow(10, d === undefined ? 2 : d)) / Math.pow(10, d === undefined ? 2 : d);
     if (Object.is(r, -0)) r = 0;
-    var s = String(r).replace('.', ',');
+    var s = EN ? String(r) : String(r).replace('.', ',');
     return s.replace('-', '−');
   }
   function el(tag, attrs, html) {
@@ -110,11 +114,11 @@
     var c = el('div', { 'class': 'ma-ctls' }); box.appendChild(c);
     var REL = [
       { n: 'y = x² − 2', f: function (x) { return x * x - 2; }, talls: function () { return 1; } },
-      { n: 'x = y² (paràbola ajaguda)', cami: function () { var p = []; for (var t = -3; t <= 3.001; t += 0.05) p.push([t * t, t]); return p; }, talls: function (x) { return x > 0 ? 2 : (x === 0 ? 1 : 0); } },
-      { n: 'x² + y² = 9 (circumferència)', cami: function () { var p = []; for (var t = 0; t <= 6.3; t += 0.05) p.push([3 * Math.cos(t), 3 * Math.sin(t)]); return p; }, talls: function (x) { return Math.abs(x) < 3 ? 2 : (Math.abs(x) === 3 ? 1 : 0); } },
+      { n: T('x = y² (paràbola ajaguda)', 'x = y² (sideways parabola)'), cami: function () { var p = []; for (var t = -3; t <= 3.001; t += 0.05) p.push([t * t, t]); return p; }, talls: function (x) { return x > 0 ? 2 : (x === 0 ? 1 : 0); } },
+      { n: T('x² + y² = 9 (circumferència)', 'x² + y² = 9 (circle)'), cami: function () { var p = []; for (var t = 0; t <= 6.3; t += 0.05) p.push([3 * Math.cos(t), 3 * Math.sin(t)]); return p; }, talls: function (x) { return Math.abs(x) < 3 ? 2 : (Math.abs(x) === 3 ? 1 : 0); } },
       { n: 'y = x³ − 3x', f: function (x) { return x * x * x - 3 * x; }, talls: function () { return 1; } }
     ];
-    var s = seleccio(c, 'Relació:', REL.map(function (r) { return r.n; }), dibuixa);
+    var s = seleccio(c, T('Relació:', 'Relation:'), REL.map(function (r) { return r.n; }), dibuixa);
     var x0 = lliscador(c, 'x', -4, 4, 0.5, 1, dibuixa);
     var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'ma-svg'); box.appendChild(svg);
     var out = el('p', { 'class': 'ma-out', 'aria-live': 'polite' }); box.appendChild(out);
@@ -128,9 +132,9 @@
       else if (r.n.indexOf('circ') >= 0) { if (n) { var y = Math.sqrt(9 - x * x); P.punt(x, y); P.punt(x, -y); } }
       else if (n) { P.punt(x, Math.sqrt(x)); P.punt(x, -Math.sqrt(x)); }
       var es = !(r.n.indexOf('x = y²') === 0 || r.n.indexOf('circ') >= 0);
-      out.innerHTML = 'La recta vertical x = ' + fmt(x) + ' talla la gràfica en <b>' + n + '</b> punt' + (n === 1 ? '' : 's') + '. ' +
-        (n === 2 ? '<span class="ma-mal">Aquesta x té dues y: la relació no és una funció.</span>' :
-          (es ? '<span class="ma-bien">Totes les verticals la tallen com a molt un cop: és una funció.</span>' : 'Mou x: busca una vertical que la talli dos cops.'));
+      out.innerHTML = T('La recta vertical x = ', 'The vertical line x = ') + fmt(x) + T(' talla la gràfica en <b>', ' cuts the graph at <b>') + n + '</b> ' + T('punt', 'point') + (n === 1 ? '' : 's') + '. ' +
+        (n === 2 ? '<span class="ma-mal">' + T('Aquesta x té dues y: la relació no és una funció.', 'This x has two values of y: the relation is not a function.') + '</span>' :
+          (es ? '<span class="ma-bien">' + T('Totes les verticals la tallen com a molt un cop: és una funció.', 'Every vertical line cuts it at most once: it is a function.') + '</span>' : T('Mou x: busca una vertical que la talli dos cops.', 'Move x: look for a vertical line that cuts it twice.')));
     }
     dibuixa();
   }
@@ -138,25 +142,25 @@
   // ─── 2. El concert: les quatre representacions alhora ────────────────────
   function appConcert(box) {
     var c = el('div', { 'class': 'ma-ctls' }); box.appendChild(c);
-    var x0 = lliscador(c, 'augment del preu x (€)', -120, 1000, 10, 100, dibuixa);
+    var x0 = lliscador(c, T('augment del preu x (€)', 'price increase x (€)'), -120, 1000, 10, 100, dibuixa);
     var dos = el('div', { 'class': 'ma-dos' }); box.appendChild(dos);
     var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'ma-svg');
-    var fg = el('figure'); fg.appendChild(svg); fg.appendChild(el('figcaption', {}, 'Gràfica: ingressos (milions d\'€) segons l\'augment x'));
+    var fg = el('figure'); fg.appendChild(svg); fg.appendChild(el('figcaption', {}, T('Gràfica: ingressos (milions d\'€) segons l\'augment x', 'Graph: revenue (millions of €) against the increase x')));
     var tb = el('div'); dos.appendChild(fg); dos.appendChild(tb);
     var out = el('p', { 'class': 'ma-out', 'aria-live': 'polite' }); box.appendChild(out);
     var I = function (x) { return (120 + x) * (10000 - 10 * x); };
-    function eur(v) { return Math.round(v).toLocaleString('ca-ES') + ' €'; }
+    function eur(v) { return EN ? '€' + Math.round(v).toLocaleString(LOC) : Math.round(v).toLocaleString(LOC) + ' €'; }
     function dibuixa() {
       var x = x0.v;
       var P = Pla(svg, { x0: -200, x1: 1100, y0: -0.5, y1: 3.5, tx: 100, ty: 0.5, lx: 200, ly: 1 });
       P.corba(function (t) { return I(t) / 1e6; }, 'ch-corba', -120, 1000);
-      P.punt(440, I(440) / 1e6, 'màxim', false, 'fe-punt-v');
+      P.punt(440, I(440) / 1e6, T('màxim', 'maximum'), false, 'fe-punt-v');
       P.punt(x, I(x) / 1e6, '', false);
       var files = [0, 100, -100, x];
-      tb.innerHTML = '<table class="ma-taula fe-taula"><tr><th>x (€)</th><th>preu</th><th>entrades</th><th>ingressos</th></tr>' +
-        files.map(function (t, i) { return '<tr' + (i === 3 ? ' class="on"' : '') + '><td>' + fmt(t, 0) + '</td><td>' + eur(120 + t) + '</td><td>' + Math.round(10000 - 10 * t).toLocaleString('ca-ES') + '</td><td>' + eur(I(t)) + '</td></tr>'; }).join('') + '</table>';
-      out.innerHTML = 'Expressió: I(' + fmt(x, 0) + ') = (120 + ' + fmt(x, 0) + ')·(10 000 − 10·' + fmt(x, 0) + ') = <b>' + eur(I(x)) + '</b>. ' +
-        'Enunciat: si l\'entrada val ' + eur(120 + x) + ', hi van ' + Math.round(10000 - 10 * x).toLocaleString('ca-ES') + ' persones.';
+      tb.innerHTML = '<table class="ma-taula fe-taula"><tr><th>x (€)</th><th>' + T('preu', 'price') + '</th><th>' + T('entrades', 'tickets') + '</th><th>' + T('ingressos', 'revenue') + '</th></tr>' +
+        files.map(function (t, i) { return '<tr' + (i === 3 ? ' class="on"' : '') + '><td>' + fmt(t, 0) + '</td><td>' + eur(120 + t) + '</td><td>' + Math.round(10000 - 10 * t).toLocaleString(LOC) + '</td><td>' + eur(I(t)) + '</td></tr>'; }).join('') + '</table>';
+      out.innerHTML = T('Expressió: I(', 'Expression: I(') + fmt(x, 0) + ') = (120 + ' + fmt(x, 0) + ')·(10 000 − 10·' + fmt(x, 0) + ') = <b>' + eur(I(x)) + '</b>. ' +
+        T('Enunciat: si l\'entrada val ', 'In words: if a ticket costs ') + eur(120 + x) + T(', hi van ', ', ') + Math.round(10000 - 10 * x).toLocaleString(LOC) + T(' persones.', ' people come.');
     }
     dibuixa();
   }
@@ -165,7 +169,7 @@
   // Signe del numerador a dalt de la recta, signe del denominador a sota.
   function appSignes(box) {
     var c = el('div', { 'class': 'ma-ctls' }); box.appendChild(c);
-    var tipus = seleccio(c, 'Funció:', ['√((x − a)/(x − b))', 'log((x − a)/(x − b))', '(x − a)/(x − b)'], dibuixa);
+    var tipus = seleccio(c, T('Funció:', 'Function:'), ['√((x − a)/(x − b))', 'log((x − a)/(x − b))', '(x − a)/(x − b)'], dibuixa);
     var a = lliscador(c, 'a', -5, 5, 1, -1, dibuixa);
     var b = lliscador(c, 'b', -5, 5, 1, 3, dibuixa);
     var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'ma-svg fe-recta'); box.appendChild(svg);
@@ -210,13 +214,13 @@
       }
       var u = tr.join(' ∪ ').replace(/\(\-∞/g, '(−∞');
       if (A === B) {
-        out.innerHTML = 'Si a = b, la fracció val 1 a tot arreu menys a x = ' + fmt(A, 0) + ', on el denominador s\'anul·la. ' +
-          (t === 2 ? 'Signe: positiva a ℝ \\ {' + fmt(A, 0) + '}.' : 'Domini: <b>ℝ \\ {' + fmt(A, 0) + '}</b>.') + ' No es pot simplificar per fer dominis.';
+        out.innerHTML = T('Si a = b, la fracció val 1 a tot arreu menys a x = ', 'If a = b, the fraction equals 1 everywhere except at x = ') + fmt(A, 0) + T(', on el denominador s\'anul·la. ', ', where the denominator is zero. ') +
+          (t === 2 ? T('Signe: positiva a ℝ \\ {', 'Sign: positive on ℝ \\ {') + fmt(A, 0) + '}.' : T('Domini: <b>ℝ \\ {', 'Domain: <b>ℝ \\ {') + fmt(A, 0) + '}</b>.') + T(' No es pot simplificar per fer dominis.', ' You cannot simplify to find a domain.');
         return;
       }
-      if (t === 0) out.innerHTML = 'L\'arrel demana la fracció ≥ 0: on els dos signes coincideixen, i el zero del numerador hi entra (x = ' + fmt(A, 0) + '), el del denominador no (x = ' + fmt(B, 0) + '). Domini: <b>' + u + '</b>.';
-      else if (t === 1) out.innerHTML = 'El logaritme demana la fracció > 0: on els dos signes coincideixen, sense cap dels dos zeros. Domini: <b>' + u + '</b>.';
-      else out.innerHTML = 'La fracció és positiva a <b>' + u + '</b> i negativa a la resta, menys x = ' + fmt(A, 0) + ' (val 0) i x = ' + fmt(B, 0) + ' (no existeix).';
+      if (t === 0) out.innerHTML = T('L\'arrel demana la fracció ≥ 0: on els dos signes coincideixen, i el zero del numerador hi entra (x = ', 'The root needs the fraction ≥ 0: where both signs match, and the zero of the numerator is included (x = ') + fmt(A, 0) + T('), el del denominador no (x = ', '), the zero of the denominator is not (x = ') + fmt(B, 0) + T('). Domini: <b>', '). Domain: <b>') + u + '</b>.';
+      else if (t === 1) out.innerHTML = T('El logaritme demana la fracció > 0: on els dos signes coincideixen, sense cap dels dos zeros. Domini: <b>', 'The logarithm needs the fraction > 0: where both signs match, without either zero. Domain: <b>') + u + '</b>.';
+      else out.innerHTML = T('La fracció és positiva a <b>', 'The fraction is positive on <b>') + u + T('</b> i negativa a la resta, menys x = ', '</b> and negative elsewhere, except x = ') + fmt(A, 0) + T(' (val 0) i x = ', ' (it is 0) and x = ') + fmt(B, 0) + T(' (no existeix).', ' (it does not exist).');
     }
     dibuixa();
   }
@@ -226,13 +230,13 @@
     var c = el('div', { 'class': 'ma-ctls' }); box.appendChild(c);
     var F = [
       { n: 'f(x) = −x³ + 3x + 2', f: function (x) { return -x * x * x + 3 * x + 2; }, d: function (x) { return -3 * x * x + 3; }, r: [-3, 3, -4, 6],
-        marques: [[-1, 0, 'mín. (−1, 0)'], [1, 4, 'màx. (1, 4)'], [2, 0, '(2, 0)'], [0, 2, '(0, 2)']] },
+        marques: [[-1, 0, T('mín. (−1, 0)', 'min. (−1, 0)')], [1, 4, T('màx. (1, 4)', 'max. (1, 4)')], [2, 0, '(2, 0)'], [0, 2, '(0, 2)']] },
       { n: 'B(t) = −t² + 12t − 20, t ∈ [0, 12]', f: function (x) { return x < 0 || x > 12 ? NaN : -x * x + 12 * x - 20; }, d: function (x) { return -2 * x + 12; }, r: [-1, 13, -22, 20], tx: 1, ty: 2, ly: 4,
-        marques: [[6, 16, 'màx. (6, 16)'], [2, 0, '(2, 0)'], [10, 0, '(10, 0)'], [0, -20, '(0, −20)'], [12, -20, '(12, −20)']] },
+        marques: [[6, 16, T('màx. (6, 16)', 'max. (6, 16)')], [2, 0, '(2, 0)'], [10, 0, '(10, 0)'], [0, -20, '(0, −20)'], [12, -20, '(12, −20)']] },
       { n: 'g(x) = (x − 1)/(x + 2)', f: function (x) { return (x - 1) / (x + 2); }, d: function (x) { return 3 / ((x + 2) * (x + 2)); }, r: [-7, 5, -5, 6], asim: [-2, 1],
         marques: [[1, 0, '(1, 0)'], [0, -0.5, '(0, −0,5)']] }
     ];
-    var s = seleccio(c, 'Funció:', F.map(function (q) { return q.n; }), function () { var q = F[+s.value]; x0.set(q.r[0] + 1); dibuixa(); });
+    var s = seleccio(c, T('Funció:', 'Function:'), F.map(function (q) { return q.n; }), function () { var q = F[+s.value]; x0.set(q.r[0] + 1); dibuixa(); });
     var x0 = lliscador(c, 'x', -3, 13, 0.1, 0.5, dibuixa);
     var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'ma-svg'); box.appendChild(svg);
     var out = el('p', { 'class': 'ma-out', 'aria-live': 'polite' }); box.appendChild(out);
@@ -243,13 +247,13 @@
       P.corba(q.f);
       q.marques.forEach(function (m) { P.punt(m[0], m[1], m[2], false, 'fe-punt-v'); });
       var y = q.f(x);
-      if (!isFinite(y)) { out.innerHTML = 'x = ' + fmt(x) + ' no és del domini: no hi ha cap punt de la gràfica a sobre.'; return; }
+      if (!isFinite(y)) { out.innerHTML = 'x = ' + fmt(x) + T(' no és del domini: no hi ha cap punt de la gràfica a sobre.', ' is not in the domain: there is no point of the graph above it.'); return; }
       P.punt(x, y, '', false);
       P.segment(x, 0, x, y, 'fe-seg');
       var dv = q.d(x);
-      out.innerHTML = 'f(' + fmt(x) + ') = <b>' + fmt(y) + '</b> · signe: ' +
-        (Math.abs(y) < 0.05 ? '<b>zero</b> (punt de tall amb l\'eix x)' : (y > 0 ? '<b>positiva</b> (la gràfica és per sobre de l\'eix x)' : '<b>negativa</b> (per sota de l\'eix x)')) +
-        ' · aquí la funció ' + (Math.abs(dv) < 0.1 ? '<b>canvia de tendència</b> (extrem relatiu)' : (dv > 0 ? '<b>creix</b>' : '<b>decreix</b>')) + '.';
+      out.innerHTML = 'f(' + fmt(x) + ') = <b>' + fmt(y) + '</b> · ' + T('signe: ', 'sign: ') +
+        (Math.abs(y) < 0.05 ? T('<b>zero</b> (punt de tall amb l\'eix x)', '<b>zero</b> (x-intercept)') : (y > 0 ? T('<b>positiva</b> (la gràfica és per sobre de l\'eix x)', '<b>positive</b> (the graph is above the x-axis)') : T('<b>negativa</b> (per sota de l\'eix x)', '<b>negative</b> (below the x-axis)'))) +
+        T(' · aquí la funció ', ' · here the function ') + (Math.abs(dv) < 0.1 ? T('<b>canvia de tendència</b> (extrem relatiu)', '<b>changes direction</b> (local extremum)') : (dv > 0 ? T('<b>creix</b>', '<b>increases</b>') : T('<b>decreix</b>', '<b>decreases</b>'))) + '.';
     }
     dibuixa();
   }
@@ -260,7 +264,7 @@
     var m = lliscador(c, 'm', -4, 4, 0.5, 2, dibuixa);
     var n = lliscador(c, 'n', -5, 5, 0.5, -3, dibuixa);
     var pw = el('label', { 'class': 'ma-ctl' }); var chk = el('input', { type: 'checkbox' });
-    pw.appendChild(chk); pw.appendChild(el('span', { 'class': 'ma-lab' }, 'paral·lela pel punt P(2, 1)')); c.appendChild(pw);
+    pw.appendChild(chk); pw.appendChild(el('span', { 'class': 'ma-lab' }, T('paral·lela pel punt P(2, 1)', 'parallel line through P(2, 1)'))); c.appendChild(pw);
     chk.addEventListener('change', dibuixa);
     var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'ma-svg'); box.appendChild(svg);
     var out = el('p', { 'class': 'ma-out', 'aria-live': 'polite' }); box.appendChild(out);
@@ -274,15 +278,15 @@
       P.text(P.sx(1) + 5, P.sy(N + M / 2) + 4, 'm = ' + fmt(M), 'ch-txt ch-txt-on', 'start');
       P.punt(0, N, '(0, ' + fmt(N) + ')', false, 'fe-punt-v');
       if (M !== 0) P.punt(-N / M, 0, '(' + fmt(-N / M) + ', 0)', false, 'fe-punt-v');
-      var tipus = M === 0 ? 'constant' : (N === 0 ? 'lineal (passa per l\'origen)' : 'afí');
-      var txt = 'y = ' + (M === 0 ? fmt(N) : fmt(M) + 'x ' + (N >= 0 ? '+ ' + fmt(N) : '− ' + fmt(-N))) + ': funció <b>' + tipus + '</b>. ';
-      txt += M > 0 ? 'Creixent: per cada unitat que avança x, y puja ' + fmt(M) + '. ' : (M < 0 ? 'Decreixent: per cada unitat que avança x, y baixa ' + fmt(-M) + '. ' : 'Constant: y no canvia. ');
-      txt += M !== 0 ? 'Talla l\'eix x a x = −n/m = ' + fmt(-N / M) + ' i l\'eix y a (0, ' + fmt(N) + '). Recorregut ℝ.' : 'Només talla l\'eix y. Recorregut {' + fmt(N) + '}.';
+      var tipus = M === 0 ? T('constant', 'constant') : (N === 0 ? T('lineal (passa per l\'origen)', 'of direct proportionality (through the origin)') : T('afí', 'linear'));
+      var txt = 'y = ' + (M === 0 ? fmt(N) : fmt(M) + 'x ' + (N >= 0 ? '+ ' + fmt(N) : '− ' + fmt(-N))) + T(': funció <b>', ': <b>') + tipus + T('</b>. ', '</b> function. ');
+      txt += M > 0 ? T('Creixent: per cada unitat que avança x, y puja ', 'Increasing: for each unit x moves on, y goes up ') + fmt(M) + '. ' : (M < 0 ? T('Decreixent: per cada unitat que avança x, y baixa ', 'Decreasing: for each unit x moves on, y goes down ') + fmt(-M) + '. ' : T('Constant: y no canvia. ', 'Constant: y does not change. '));
+      txt += M !== 0 ? T('Talla l\'eix x a x = −n/m = ', 'It cuts the x-axis at x = −n/m = ') + fmt(-N / M) + T(' i l\'eix y a (0, ', ' and the y-axis at (0, ') + fmt(N) + T('). Recorregut ℝ.', '). Range ℝ.') : T('Només talla l\'eix y. Recorregut {', 'It only cuts the y-axis. Range {') + fmt(N) + '}.';
       if (chk.checked) {
         P.corba(function (x) { return M * (x - 2) + 1; }, 'ch-corba fe-c2');
         P.punt(2, 1, 'P', false);
         var n2 = 1 - 2 * M;
-        txt += '<br>Paral·lela pel P(2, 1): mateix pendent, y = ' + fmt(M) + 'x + n, i 1 = ' + fmt(M) + '·2 + n ⇒ n = ' + fmt(n2) + '.';
+        txt += T('<br>Paral·lela pel P(2, 1): mateix pendent, y = ', '<br>Parallel through P(2, 1): same gradient, y = ') + fmt(M) + 'x + n, i 1 = ' + fmt(M) + '·2 + n ⇒ n = ' + fmt(n2) + '.';
       }
       out.innerHTML = txt;
     }
@@ -299,13 +303,13 @@
       i.addEventListener('input', dibuixa); camps[p[0]] = i;
     });
     var c2 = el('div', { 'class': 'ma-ctls' }); box.appendChild(c2);
-    var xq = lliscador(c2, 'x on vols estimar', 0, 12, 0.5, 4, dibuixa);
+    var xq = lliscador(c2, T('x on vols estimar', 'x to estimate'), 0, 12, 0.5, 4, dibuixa);
     var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'ma-svg'); box.appendChild(svg);
     var out = el('p', { 'class': 'ma-out', 'aria-live': 'polite' }); box.appendChild(out);
     function v(k) { return parseFloat(String(camps[k].value).replace(',', '.')); }
     function dibuixa() {
       var x1 = v('x1'), y1 = v('y1'), x2 = v('x2'), y2 = v('y2'), x = xq.v;
-      if (![x1, y1, x2, y2].every(isFinite) || x1 === x2) { out.innerHTML = 'Escriu dos punts amb x diferents.'; return; }
+      if (![x1, y1, x2, y2].every(isFinite) || x1 === x2) { out.innerHTML = T('Escriu dos punts amb x diferents.', 'Type two points with different x.'); return; }
       var M = (y2 - y1) / (x2 - x1), N = y1 - M * x1, f = function (t) { return M * t + N; };
       var ys = [y1, y2, f(0), f(12)], lo = Math.min.apply(null, ys), hi = Math.max.apply(null, ys), mg = (hi - lo) * 0.15 || 1;
       var P = Pla(svg, { x0: -0.5, x1: 12.5, y0: Math.min(0, lo - mg), y1: hi + mg, tx: 1, ty: Math.pow(10, Math.floor(Math.log10((hi - lo + 2 * mg) / 4))) });
@@ -315,8 +319,8 @@
       P.punt(x2, y2, '(' + fmt(x2) + ', ' + fmt(y2) + ')', false, 'fe-punt-v');
       P.punt(x, f(x), '', false);
       var dins = x >= Math.min(x1, x2) && x <= Math.max(x1, x2);
-      out.innerHTML = 'Recta: m = ' + fmt(M, 3) + ', n = ' + fmt(N, 3) + '. Estimació a x = ' + fmt(x) + ': <b>' + fmt(f(x), 2) + '</b>. ' +
-        (dins ? '<span class="ma-bien">Interpolació: x és entre les dues dades.</span>' : '<span class="ma-mal">Extrapolació: x és fora del rang de les dades; la predicció és poc fiable.</span>');
+      out.innerHTML = T('Recta: m = ', 'Line: m = ') + fmt(M, 3) + ', n = ' + fmt(N, 3) + T('. Estimació a x = ', '. Estimate at x = ') + fmt(x) + ': <b>' + fmt(f(x), 2) + '</b>. ' +
+        (dins ? '<span class="ma-bien">' + T('Interpolació: x és entre les dues dades.', 'Interpolation: x is between the two data points.') + '</span>' : '<span class="ma-mal">' + T('Extrapolació: x és fora del rang de les dades; la predicció és poc fiable.', 'Extrapolation: x is outside the range of the data; the prediction is not very reliable.') + '</span>');
     }
     dibuixa();
   }
@@ -338,14 +342,14 @@
       P.punt(vx, vy, 'V(' + fmt(vx) + ', ' + fmt(vy) + ')', false, 'fe-punt-v');
       P.punt(0, C, '', false, 'fe-punt-v');
       var talls = '';
-      if (D > 1e-9) { var r1 = (-B - Math.sqrt(D)) / (2 * A), r2 = (-B + Math.sqrt(D)) / (2 * A); P.punt(r1, 0); P.punt(r2, 0); talls = 'talla l\'eix x en x = ' + fmt(Math.min(r1, r2)) + ' i x = ' + fmt(Math.max(r1, r2)); }
-      else if (Math.abs(D) <= 1e-9) { P.punt(vx, 0); talls = 'toca l\'eix x només al vèrtex'; }
-      else talls = 'no talla l\'eix x';
-      out.innerHTML = (A > 0 ? 'a &gt; 0: <b>contenta</b> (convexa), el vèrtex és un <b>mínim</b>. ' : 'a &lt; 0: <b>trista</b> (còncava), el vèrtex és un <b>màxim</b>. ') +
+      if (D > 1e-9) { var r1 = (-B - Math.sqrt(D)) / (2 * A), r2 = (-B + Math.sqrt(D)) / (2 * A); P.punt(r1, 0); P.punt(r2, 0); talls = T('talla l\'eix x en x = ', 'it cuts the x-axis at x = ') + fmt(Math.min(r1, r2)) + T(' i x = ', ' and x = ') + fmt(Math.max(r1, r2)); }
+      else if (Math.abs(D) <= 1e-9) { P.punt(vx, 0); talls = T('toca l\'eix x només al vèrtex', 'it touches the x-axis only at the vertex'); }
+      else talls = T('no talla l\'eix x', 'it does not cut the x-axis');
+      out.innerHTML = (A > 0 ? T('a &gt; 0: <b>contenta</b> (convexa), el vèrtex és un <b>mínim</b>. ', 'a &gt; 0: opens <b>upwards</b> (convex), the vertex is a <b>minimum</b>. ') : T('a &lt; 0: <b>trista</b> (còncava), el vèrtex és un <b>màxim</b>. ', 'a &lt; 0: opens <b>downwards</b> (concave), the vertex is a <b>maximum</b>. ')) +
         'V<sub>x</sub> = −b/(2a) = ' + fmt(vx) + ', V<sub>y</sub> = f(V<sub>x</sub>) = ' + fmt(vy) + '. ' +
-        'Δ = b² − 4ac = ' + fmt(D) + ': ' + talls + '; l\'eix y, a (0, ' + fmt(C) + '). ' +
-        'Recorregut ' + (A > 0 ? '[' + fmt(vy) + ', +∞)' : '(−∞, ' + fmt(vy) + ']') + '; ' +
-        (A > 0 ? 'decreix a (−∞, ' + fmt(vx) + ') i creix a (' + fmt(vx) + ', +∞).' : 'creix a (−∞, ' + fmt(vx) + ') i decreix a (' + fmt(vx) + ', +∞).');
+        'Δ = b² − 4ac = ' + fmt(D) + ': ' + talls + T('; l\'eix y, a (0, ', '; the y-axis, at (0, ') + fmt(C) + '). ' +
+        T('Recorregut ', 'Range ') + (A > 0 ? '[' + fmt(vy) + ', +∞)' : '(−∞, ' + fmt(vy) + ']') + '; ' +
+        (A > 0 ? T('decreix a (−∞, ', 'decreases on (−∞, ') + fmt(vx) + T(') i creix a (', ') and increases on (') + fmt(vx) + ', +∞).' : T('creix a (−∞, ', 'increases on (−∞, ') + fmt(vx) + T(') i decreix a (', ') and decreases on (') + fmt(vx) + ', +∞).');
     }
     dibuixa();
   }
@@ -361,13 +365,13 @@
       var K = k.v, x = x0.v;
       var P = Pla(svg, { x0: -6, x1: 6, y0: -6, y1: 6 });
       P.corba(function (t) { return K / t; });
-      if (x === 0) { out.innerHTML = 'x = 0 no és del domini: no es pot dividir per 0. La gràfica s\'hi acosta sense tocar-lo (asímptota vertical x = 0).'; return; }
+      if (x === 0) { out.innerHTML = T('x = 0 no és del domini: no es pot dividir per 0. La gràfica s\'hi acosta sense tocar-lo (asímptota vertical x = 0).', 'x = 0 is not in the domain: you cannot divide by 0. The graph gets close to it without touching it (vertical asymptote x = 0).'); return; }
       var y = K / x;
       P.segment(0, y, x, y, 'fe-rect'); P.segment(x, 0, x, y, 'fe-rect');
       P.punt(x, y, '(' + fmt(x) + ', ' + fmt(y) + ')', false);
-      out.innerHTML = 'x · y = ' + fmt(x) + ' · ' + fmt(y) + ' = <b>' + fmt(x * y) + '</b>: el producte és sempre k (l\'àrea del rectangle). ' +
-        (K > 0 ? 'k &gt; 0: branques al 1r i 3r quadrant, decreixent a cada branca.' : 'k &lt; 0: branques al 2n i 4t quadrant, creixent a cada branca.') +
-        ' Si dobles x, y es fa la meitat.';
+      out.innerHTML = 'x · y = ' + fmt(x) + ' · ' + fmt(y) + ' = <b>' + fmt(x * y) + '</b>' + T(': el producte és sempre k (l\'àrea del rectangle). ', ': the product is always k (the area of the rectangle). ') +
+        (K > 0 ? T('k &gt; 0: branques al 1r i 3r quadrant, decreixent a cada branca.', 'k &gt; 0: branches in the 1st and 3rd quadrants, decreasing on each branch.') : T('k &lt; 0: branques al 2n i 4t quadrant, creixent a cada branca.', 'k &lt; 0: branches in the 2nd and 4th quadrants, increasing on each branch.')) +
+        T(' Si dobles x, y es fa la meitat.', ' If you double x, y is halved.');
     }
     dibuixa();
   }
@@ -389,11 +393,11 @@
       P.corba(f);
       if (B !== 0) { var xt = A - K / B; P.punt(xt, 0, '(' + fmt(xt) + ', 0)', false, 'fe-punt-v', f(0) > 0); }
       if (A !== 0) P.punt(0, f(0), '(0, ' + fmt(f(0)) + ')', false, 'fe-punt-v');
-      var num = (B === 0 ? '' : fmt(B, 0) + 'x') + (B === 0 ? fmt(K - A * B, 0) : sg(K - A * B)), den = 'x' + (A === 0 ? '' : sg(-A));
+      var num = (B === 0 ? '' : (B === 1 ? '' : B === -1 ? '−' : fmt(B, 0)) + 'x') + (B === 0 ? fmt(K - A * B, 0) : sg(K - A * B)), den = 'x' + (A === 0 ? '' : sg(-A));
       out.innerHTML = 'y = ' + fmt(K, 0) + '/(' + den + ')' + (B ? sg(B) : '') + ' = <b>(' + num + ')/(' + den + ')</b>. ' +
-        'És la de y = ' + fmt(K, 0) + '/x (en gris) desplaçada ' + Math.abs(A) + ' ' + (A >= 0 ? 'a la dreta' : 'a l\'esquerra') + ' i ' + Math.abs(B) + ' ' + (B >= 0 ? 'amunt' : 'avall') + '. ' +
-        'Asímptotes x = ' + fmt(A, 0) + ' i y = ' + fmt(B, 0) + '; Dom = ℝ \\ {' + fmt(A, 0) + '}, Rec = ℝ \\ {' + fmt(B, 0) + '}; ' + (K > 0 ? 'decreixent' : 'creixent') + ' a cada branca.' +
-        (B === 0 ? ' Amb b = 0 no talla l\'eix x.' : '');
+        T('És la de y = ', 'It is y = ') + fmt(K, 0) + T('/x (en gris) desplaçada ', '/x (in grey) shifted ') + Math.abs(A) + ' ' + (A >= 0 ? T('a la dreta', 'to the right') : T('a l\'esquerra', 'to the left')) + T(' i ', ' and ') + Math.abs(B) + ' ' + (B >= 0 ? T('amunt', 'up') : T('avall', 'down')) + '. ' +
+        T('Asímptotes x = ', 'Asymptotes x = ') + fmt(A, 0) + T(' i y = ', ' and y = ') + fmt(B, 0) + '; Dom = ℝ \\ {' + fmt(A, 0) + '}, ' + T('Rec', 'Range') + ' = ℝ \\ {' + fmt(B, 0) + '}; ' + (K > 0 ? T('decreixent', 'decreasing') : T('creixent', 'increasing')) + T(' a cada branca.', ' on each branch.') +
+        (B === 0 ? T(' Amb b = 0 no talla l\'eix x.', ' With b = 0 it does not cut the x-axis.') : '');
     }
     dibuixa();
   }
@@ -403,7 +407,7 @@
   function inicia() {
     document.querySelectorAll('.mini-app[data-app]').forEach(function (box) {
       var f = APPS[box.getAttribute('data-app')];
-      try { if (f) f(box); } catch (e) { box.textContent = 'No s\'ha pogut carregar la mini-app.'; }
+      try { if (f) f(box); } catch (e) { box.textContent = T('No s\'ha pogut carregar la mini-app.', 'The mini-app could not be loaded.'); }
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', inicia); else inicia();
