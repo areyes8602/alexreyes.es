@@ -26,9 +26,12 @@ SUFIX = {"es": "diapositivas", "ca": "diapositives", "en": "slides"}
 BLOC = re.compile(r"\n?<!-- diapos:start -->.*?<!-- diapos:end -->", re.S)
 
 
-def es_portada(html: str) -> bool:
-    # Las portadas de unidad listan apartados y no tienen <article class="question-block">.
-    return 'class="question-block' not in html
+def es_portada(f: Path, html: str) -> bool:
+    # Portada de unidad: no hay <article class="question-block"> o la carpeta tiene
+    # subcarpetas de apartados con su index.html (p. ej. u13-distribuciones/).
+    if 'class="question-block' not in html:
+        return True
+    return any((d / "index.html").exists() for d in f.parent.iterdir() if d.is_dir())
 
 
 def pagines(arg: str):
@@ -53,7 +56,10 @@ def aplica(f: Path, off: bool, v: str) -> bool:
     html = f.read_text(encoding="utf-8")
     nou = BLOC.sub("", html)
     if not off:
-        if es_portada(nou):
+        if es_portada(f, nou):
+            if nou != html:
+                f.write_text(nou, encoding="utf-8")
+                return True
             return False
         lang = (re.search(r'<html[^>]*\blang="([a-z]{2})', nou) or [None, "es"])[1]
         lang = lang if lang in SUFIX else "es"
