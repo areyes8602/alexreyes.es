@@ -495,16 +495,16 @@ function pinta() {
           data-anula="${t.id}" data-estat="${t.anulada ? 1 : 0}">${t.anulada ? "recupera" : "anul·la"}</button></td>
       </tr>`).join("") || '<tr><td colspan="7" class="ajuda">Encara cap.</td></tr>'}</tbody></table>
 
-    <h2>PDF de la prova</h2>
-    <p class="ajuda">Es queda aquí, a la zona privada (mai al marcador públic). Amb categories, puja'n un per categoria.</p>
-    <ul class="fitxers" style="list-style:none;padding:0;margin:.3rem 0">${(E.fitxers || []).map(f => `<li>
+    <h2>PDFs de la prova</h2>
+    <p class="ajuda">Els enunciats (per a l'alumnat) i les solucions (per al jurat). Es queden aquí, a la zona privada (mai al marcador públic). Amb categories, puja'n un de cada per categoria.</p>
+    <ul class="fitxers" style="list-style:none;padding:0;margin:.3rem 0">${(E.fitxers || []).slice().sort((x, y) => x.nom.localeCompare(y.nom, "ca")).map(f => `<li>
       <a href="${API}?p=${encodeURIComponent(ID)}&fitxer=${f.id}" target="_blank" rel="noopener"><b>${esc(f.nom)}</b></a>
       <span class="ajuda" style="margin:0">${(f.mida / 1048576).toFixed(1)} MB</span>
       <button type="button" class="btn-suau" style="font-size:.78rem;padding:.15rem .5rem;border-radius:6px;cursor:pointer;margin-left:auto" data-esborra-fitxer="${f.id}">esborra</button></li>`).join("") ||
       '<li class="ajuda">Encara cap.</li>'}</ul>
     <form id="puja" class="fila" style="align-items:flex-end">
-      <label class="camp">Nom${p.categories ? `<select name="nom">${p.categories.noms.map(n => `<option>${esc(n)}</option>`).join("")}</select>`
-        : `<input name="nom" value="Prova" style="width:12rem">`}</label>
+      <label class="camp">Document<select name="tipus"><option>Enunciats</option><option>Solucions</option></select></label>
+      ${p.categories ? `<label class="camp">Categoria<select name="cat">${p.categories.noms.map(n => `<option>${esc(n)}</option>`).join("")}</select></label>` : ""}
       <label class="camp">Fitxer PDF<input type="file" name="fitxer" accept="application/pdf,.pdf" required></label>
       <button class="btn btn-suau">Puja</button> <span id="puja-msg" class="ajuda"></span>
     </form>
@@ -722,7 +722,9 @@ function connecta() {
     if (!f) return;
     if (f.size > 20 * 1048576) { msg.textContent = "Massa gran (màxim 20 MB)."; return; }
     msg.textContent = "Pujant…";
-    const r = await fetch(`${API}?p=${encodeURIComponent(ID)}&nom=${encodeURIComponent(fp.elements.nom.value)}`,
+    // El nom diu què és: «Enunciats» o «Solucions», amb la categoria al davant si n'hi ha.
+    const nom = (fp.elements.cat ? fp.elements.cat.value + " · " : "") + fp.elements.tipus.value;
+    const r = await fetch(`${API}?p=${encodeURIComponent(ID)}&nom=${encodeURIComponent(nom)}`,
       { method: "POST", headers: { "content-type": "application/pdf" }, body: f });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) { msg.textContent = d.error === "no_pdf" ? "No és un PDF." : d.error === "mida" ? "Massa gran (màxim 20 MB)." : "Error: " + (d.error || r.status); return; }
