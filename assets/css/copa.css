@@ -180,3 +180,30 @@
   .cm-pantalla:not(.cm-omple) .cm-barres li { grid-template-columns:2.6em minmax(0,1fr) 4em minmax(0,13em); gap:.6em; }
   .cm-v-evol > .cm-taula-ev { flex:0 0 auto !important; }
 }
+
+/* Classificació amb barres: or, plata i bronze per als tres primers llocs. */
+/* Les files comparteixen columnes (subgrid) perquè totes les barres comencin igual. */
+.cm-v-class .cm-llista { display:grid; grid-template-columns:2.6rem minmax(7em,max-content) minmax(4rem,1fr) auto 5rem; column-gap:.8rem; }
+.cm-v-class .cm-llista li { grid-column:1 / -1; grid-template-columns:subgrid; }
+.cm-v-class .cm-llista li:first-child { background:none; }
+.cm-v-class .barra { height:.9em; background:var(--bg-subtle); border-radius:999px; overflow:hidden; }
+.cm-v-class .barra span { display:block; height:100%; border-radius:999px; background:#94a3b8; transition:width .6s; }
+.cm-v-class li.or .barra span { background:linear-gradient(90deg,#f5d76e,#d4a017); }
+.cm-v-class li.plata .barra span { background:linear-gradient(90deg,#e2e4e8,#9ea3ab); }
+.cm-v-class li.bronze .barra span { background:linear-gradient(90deg,#e8b384,#b8733a); }
+.cm-v-class li.or .pos { color:#b8860b; }
+.cm-v-class li.plata .pos { color:#8a8f98; }
+.cm-v-class li.bronze .pos { color:#a0612b; }
+.cm-v-class .cm-llista li.or { background:rgba(212,160,23,.10); border-radius:8px; }
+[data-theme="dark"] .cm-v-class li.or .pos { color:#f5d76e; }
+[data-theme="dark"] .cm-v-class li.plata .pos { color:#cbd0d8; }
+[data-theme="dark"] .cm-v-class li.bronze .pos { color:#e8b384; }
+@media (max-width:640px) { .cm-v-class .cm-llista { grid-template-columns:2rem minmax(0,1fr) 0 auto 4rem; }
+  .cm-v-class .barra { display:none; } }
+@media (min-width:900px) and (min-height:500px) {
+  .cm-v-class .cm-llista { display:grid; grid-auto-rows:1fr; column-gap:.7em;
+    grid-template-columns:1.6em minmax(5em,max-content) minmax(30%,1fr) auto 3.6em;
+    font-size:min(calc(32cqh / var(--n,6)), 3.3cqw, 4rem); }
+  .cm-v-class .cm-llista li { font-size:inherit; }
+  .cm-v-class .cm-llista .det { font-size:.6em; }
+}

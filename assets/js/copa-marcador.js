@@ -197,14 +197,19 @@
   }
 
   function seccioClassificacio(c) {
+    // Barra horitzontal amb els punts de cada equip; els tres primers llocs
+    // (amb els empats) van d'or, plata i bronze.
+    const maxPts = Math.max(...c.classificacio.map((e) => e.punts), 1);
+    const medalla = (pos) => ["", "or", "plata", "bronze"][pos] || "";
     return `<section class="cm-v cm-v-class">
       <div class="cm-cos">
         <div>
           <h2>${t.classificacio}</h2>
           <ol class="cm-llista" style="--n:${c.classificacio.length}">${c.classificacio.map((e) => `
-            <li class="${abans[e.equip] !== undefined && abans[e.equip] !== e.punts ? "canvi" : ""}">
+            <li class="${abans[e.equip] !== undefined && abans[e.equip] !== e.punts ? "canvi" : ""} ${medalla(e.posicio)}">
               <span class="pos">${e.posicio}</span>
               <span class="qui">${nomEquip(e)}${e.comodi ? ` <span class="cm-com">★ P${e.comodi}</span>` : ""}</span>
+              <span class="barra" aria-hidden="true"><span style="width:${(100 * Math.max(e.punts, 0) / maxPts).toFixed(1)}%"></span></span>
               <span class="det">${e.resolts} ✔ · ${e.errors} ✘</span>
               <span class="pts">${e.punts}</span>
             </li>`).join("")}</ol>
