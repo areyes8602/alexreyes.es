@@ -103,6 +103,8 @@ def esc(s):
 
 def pagina(z, plantilla, v):
     enllacos = [(href, text) for href, text in z.get("enllacos", [])]
+    # La Copa Cangur es pot fer des de qualsevol matèria (l'Àlex, 14/12/2026).
+    enllacos.append((f'{z["base"]}/copa/', "Copa Cangur"))
     enllacos.append((z["hub"], "Pàgina de la matèria"))
     enllacos.append((f'{z["base"]}/api/logout', "Tancar sessió"))
     html_enllacos = "\n        ".join(f'<a href="{esc(h)}">{esc(t)}</a>' for h, t in enllacos)
@@ -178,6 +180,13 @@ import {{ clearCookie }} from "../_auth.js";
 
 export const onRequest = fesLogout({{ clearCookie }}, {json.dumps(z["hub"])});
 """,
+        "api/copa.js": CAP + f"""// {base}/api/copa — la taula del jurat de la Copa Cangur (functions/_copa.js).
+// Aquí sí que hi ha les solucions: només amb la sessió de la zona.
+import {{ fesCopa }} from "../../_copa.js";
+import {{ requireSession }} from "../_auth.js";
+
+export const {{ onRequestGet, onRequestPost }} = fesCopa({{ materia: {json.dumps(nom)}, requireSession }});
+""",
         "api/quadern.js": CAP + f"""// {base}/api/quadern — el quadern d'avaluació (functions/_quadern.js).
 import {{ fesQuadern }} from "../../_quadern.js";
 import {{ requireSession }} from "../_auth.js";
@@ -192,12 +201,19 @@ export const {{ onRequestGet, onRequestPost }} = fesQuadern({{
 
 def main():
     plantilla = PLANTILLA.read_text(encoding="utf-8")
+    copa_plantilla = (ARREL / "scripts" / "copa_plantilla.html").read_text(encoding="utf-8")
     v = versio_css()
     for z in ZONES:
         nom = z["base"].strip("/")
         dest = ARREL / nom / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(pagina(z, plantilla, v), encoding="utf-8")
+        # La taula del jurat de la Copa Cangur: la mateixa pàgina a totes les
+        # zones, amb el nom de la matèria a la capçalera.
+        copa = ARREL / nom / "copa" / "index.html"
+        copa.parent.mkdir(parents=True, exist_ok=True)
+        assert "__MATERIA__" in copa_plantilla
+        copa.write_text(copa_plantilla.replace("__MATERIA__", esc(z["titol"])), encoding="utf-8")
         for rel, contingut in funcions(z).items():
             f = ARREL / "functions" / nom / rel
             f.parent.mkdir(parents=True, exist_ok=True)

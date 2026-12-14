@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Copa Cangur · Taula del jurat · Privat</title>
+<!-- Generat per scripts/build_quaderns.py a partir de scripts/copa_plantilla.html:
+     no s'edita aquí.
+     La taula del jurat de la Copa Cangur: aquí s'entren les targetes dels
+     equips i les solucions. Està dins de la zona privada (el porter de
+     functions/mates-4eso/_middleware.js no la serveix sense sessió). L'API és
+     la de la zona (<zona>/api/copa), que es dedueix de l'adreça: la mateixa
+     pàgina serveix per a qualsevol zona que la copiï. -->
+<script>(function(){var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);else document.documentElement.setAttribute('data-theme','light');})();</script>
+<link rel="stylesheet" href="/style.css?v=202612102213">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+  body { background:#f1f2f4; }
+  [data-theme="dark"] body { background:#0a0a0a; }
+  .full { margin-top:1.5rem; background:var(--bg); border:1px solid var(--border);
+    border-radius:var(--radius); padding:1.6rem 2rem;
+    box-shadow:0 1px 3px rgba(16,24,40,.06), 0 1px 2px rgba(16,24,40,.04); }
+  [data-theme="dark"] .full { background:#121212; }
+  @media (max-width:760px) { .full { padding:1.1rem 1rem; } }
+  .barra-zona { display:flex; justify-content:space-between; align-items:center; gap:1rem;
+    flex-wrap:wrap; padding-bottom:.8rem; border-bottom:1px solid var(--border); font-size:.88rem; }
+  .barra-zona .on { font-weight:600; }
+  .barra-zona .enllacos { display:flex; gap:1.1rem; flex-wrap:wrap; }
+  h1 { font-size:1.4rem; margin:0 0 .3rem; }
+  h2 { font-size:1.05rem; margin:1.6rem 0 .6rem; }
+  .btn { padding:.55rem 1.1rem; border:0; border-radius:var(--radius-sm); cursor:pointer;
+    background:#0f766e; color:#fff; font:inherit; font-size:.9rem; font-weight:600; }
+  .btn:hover { background:#0b5d56; } .btn[disabled] { opacity:.5; cursor:default; }
+  .btn-suau { background:var(--bg-subtle); color:var(--text); border:1px solid var(--border); }
+  .btn-suau:hover { background:var(--bg-subtle); border-color:var(--text-faint); }
+  .btn-perill { background:none; color:#dc2626; border:1px solid rgba(220,38,38,.4); }
+  .btn-perill:hover { background:rgba(220,38,38,.08); }
+  input, select, textarea { padding:.45rem .6rem; border:1px solid var(--border); border-radius:var(--radius-sm);
+    background:var(--bg); color:var(--text); font:inherit; font-size:.95rem; }
+  label.camp { display:flex; flex-direction:column; gap:.25rem; font-size:.8rem; font-weight:600;
+    color:var(--text-soft); }
+  .fila { display:flex; gap:.8rem; flex-wrap:wrap; align-items:flex-end; }
+  .ajuda { margin:.4rem 0 0; font-size:.85rem; color:var(--text-faint); }
+  .cap { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap; }
+  .cap .accions { display:flex; gap:.5rem; flex-wrap:wrap; }
+  .rellotge { font-family:var(--mono); font-size:2rem; font-weight:700; font-variant-numeric:tabular-nums; }
+  .xip { display:inline-block; font-size:.78rem; font-weight:600; padding:.15rem .55rem; border-radius:999px;
+    background:var(--bg-subtle); border:1px solid var(--border); color:var(--text-soft); }
+  .xip.joc { background:#ecfdf5; border-color:#a7f3d0; color:#047857; }
+  .xip.fi { background:#fef2f2; border-color:#fecaca; color:#b91c1c; }
+
+  /* La targeta: tres caselles grans i Enter. El focus torna a «Equip». */
+  .entrada { margin-top:1.2rem; padding:1.1rem 1.2rem; border:2px solid #0f766e; border-radius:var(--radius);
+    background:rgba(15,118,110,.04); }
+  .entrada .fila input { font-size:1.6rem; font-weight:700; width:7rem; text-align:center;
+    font-variant-numeric:tabular-nums; padding:.4rem .3rem; }
+  .entrada .fila input.resp { width:9rem; }
+  .entrada .btn { font-size:1.05rem; padding:.85rem 1.4rem; }
+  .equips-rapids { display:flex; gap:.35rem; flex-wrap:wrap; margin:.2rem 0 .7rem; }
+  .equips-rapids button { min-width:2.6rem; padding:.4rem .6rem; font:inherit; font-weight:700; cursor:pointer;
+    border:1px solid var(--border); background:var(--bg); color:var(--text); border-radius:8px; }
+  .equips-rapids button[aria-pressed="true"] { background:#0f766e; border-color:#0f766e; color:#fff; }
+  .resultat { margin-top:.8rem; font-size:1.15rem; font-weight:700; min-height:1.6em; }
+  .resultat.ok { color:#047857; } .resultat.ko { color:#dc2626; } .resultat.av { color:#b45309; }
+  .pantalla-pub { margin-top:1rem; padding:.9rem 1.1rem; border:1px solid var(--border); border-radius:var(--radius);
+    background:var(--bg-subtle); }
+  .pantalla-pub .vistes { display:inline-flex; gap:.35rem; flex-wrap:wrap; margin-left:.6rem; }
+  .pantalla-pub .vistes button { font:inherit; font-size:.82rem; padding:.3rem .7rem; border:1px solid var(--border);
+    background:var(--bg); color:var(--text-soft); border-radius:999px; cursor:pointer; }
+  .pantalla-pub .vistes button[aria-pressed="true"] { background:#0f766e; border-color:#0f766e; color:#fff; }
+  .pantalla-pub .revela { margin-top:.8rem; padding-top:.8rem; border-top:1px solid var(--border); }
+  .comodi { margin-top:1rem; padding:.9rem 1.1rem; border:1px dashed #b45309; border-radius:var(--radius); }
+  .comodi .fila input { width:5.5rem; font-size:1.1rem; text-align:center; }
+
+  table.t { border-collapse:collapse; width:100%; font-size:.92rem; }
+  table.t th, table.t td { padding:.4rem .55rem; border-bottom:1px solid var(--border); text-align:left; }
+  table.t th { font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--text-faint); }
+  table.t td.n { text-align:right; font-variant-numeric:tabular-nums; font-family:var(--mono); }
+  table.t tr.anulada td { text-decoration:line-through; color:var(--text-faint); }
+  .ok { color:#047857; } .ko { color:#dc2626; }
+  .doble { color:#b45309; font-weight:700; }
+  .solucions { display:grid; grid-template-columns:repeat(auto-fill, minmax(6.5rem, 1fr)); gap:.5rem; }
+  .solucions input { width:100%; text-align:center; }
+  details.plega { border:1px solid var(--border); border-radius:var(--radius); padding:.8rem 1rem; margin-top:1.4rem; }
+  details.plega > summary { cursor:pointer; font-weight:600; }
+  .llista-p a { display:flex; justify-content:space-between; gap:1rem; padding:.6rem .2rem;
+    border-bottom:1px solid var(--border); color:inherit; text-decoration:none; }
+  .llista-p a:hover { background:var(--bg-subtle); }
+  .public { font-family:var(--mono); font-size:.85rem; word-break:break-all; }
+</style>
+</head>
+<body>
+<main>
+  <div class="container" style="padding-top:2.5rem;padding-bottom:3rem">
+    <div class="barra-zona">
+      <span class="on">Copa Cangur · Taula del jurat · IB Mathematics: AI · Promoció 2025-2027</span>
+      <span class="enllacos"><a id="tornar-zona" href="../">Quadern de la matèria</a>
+        <a href="?">Totes les partides</a></span>
+    </div>
+    <div id="cos" class="full"><p style="color:var(--text-faint)">Carregant&hellip;</p></div>
+  </div>
+</main>
+
+<script>
+const BASE = location.pathname.replace(/\/copa\/?.*$/, "");
+const API = BASE + "/api/copa";
+const cos = document.getElementById("cos");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
+  ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const params = new URLSearchParams(location.search);
+const ID = params.get("p");
+
+// Missatges d'error de l'API, en paraules.
+const ERRORS = {
+  fora_de_temps: "La partida ja s'ha acabat.",
+  no_comencada: "La partida encara no ha començat.",
+  ja_comencada: "La partida ja ha començat.",
+  comodi_tard: "Han passat els 15 minuts: ja no es pot lliurar el comodí.",
+  comodi_ja_lliurat: "Aquest equip ja ha lliurat el comodí.",
+  comodi_ja_resolt: "Aquest equip ja ha encertat aquest problema: el comodí no hi pot anar.",
+  solucions: "Les solucions han de ser nombres naturals de fins a 4 xifres.",
+  dades: "Falta alguna dada o no és vàlida.",
+  no_db: "La base de dades no està connectada (TUTORIA_DB).",
+  unauthorized: "La sessió ha caducat: torna a entrar.",
+};
+
+async function api(cos, metode = "GET", qs = "") {
+  const r = await fetch(API + qs, metode === "GET" ? {} : {
+    method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(cos),
+  });
+  const d = await r.json().catch(() => ({ error: "resposta" }));
+  if (!r.ok) { const e = new Error(ERRORS[d.error] || ("Error: " + (d.error || r.status))); e.codi = d.error; throw e; }
+  return d;
+}
+const post = (cos) => api(cos, "POST");
+
+function mmss(ms) {
+  ms = Math.max(0, ms);
+  const s = Math.floor(ms / 1000);
+  return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+}
+const hora = (iso) => new Date(iso).toLocaleTimeString("ca-ES", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+const nomEquip = (e, noms) => (noms && noms[e - 1]) ? `Equip ${e} · ${esc(noms[e - 1])}` : `Equip ${e}`;
+
+// ── Llista de partides i partida nova ────────────────────────────────
+async function llista() {
+  const { partides } = await api(null, "GET");
+  cos.innerHTML = `
+    <h1>Copa Cangur</h1>
+    <p class="ajuda">Una partida per sessió. Les solucions es queden aquí; el marcador públic només ensenya punts, encerts i errors.</p>
+    <div class="llista-p">${partides.length ? partides.map(p => `
+      <a href="?p=${esc(p.id)}"><span><b>${esc(p.nom)}</b> · ${p.problemes} problemes · ${p.equips} equips · ${p.durada} min</span>
+        <span class="ajuda" style="margin:0">${p.inici ? "Començada " + new Date(p.inici).toLocaleString("ca-ES") : "Preparada"}</span></a>`).join("")
+      : '<p class="ajuda">Encara no n\'hi ha cap.</p>'}</div>
+    <h2>Partida nova</h2>
+    <form id="nova">
+      <div class="fila">
+        <label class="camp" style="flex:1 1 18rem">Nom<input name="nom" value="Copa Cangur" required></label>
+        <label class="camp">Problemes<input name="problemes" type="number" min="1" max="40" value="10" style="width:6rem"></label>
+        <label class="camp">Equips<input name="equips" type="number" min="1" max="20" value="6" style="width:6rem"></label>
+        <label class="camp">Durada (min)<input name="durada" type="number" min="1" max="300" value="50" style="width:7rem"></label>
+      </div>
+      <label class="camp" style="margin-top:.8rem">Solucions, en ordre (separades per espais, comes o salts de línia)
+        <textarea name="solucions" rows="2" placeholder="625 25 29 …"></textarea></label>
+      <label class="camp" style="margin-top:.8rem">Noms dels equips (opcional, un per línia; només noms d'equip, cap nom d'alumne)
+        <textarea name="noms" rows="3"></textarea></label>
+      <p style="margin-top:1rem"><button class="btn">Crea la partida</button> <span id="err" class="ko"></span></p>
+    </form>`;
+  document.getElementById("nova").onsubmit = async (ev) => {
+    ev.preventDefault();
+    const f = new FormData(ev.target);
+    const sol = String(f.get("solucions")).split(/[\s,;]+/).filter(Boolean);
+    try {
+      const { id } = await post({
+        accio: "crea", nom: f.get("nom"), problemes: +f.get("problemes"), equips: +f.get("equips"),
+        durada: +f.get("durada"), solucions: sol.map(Number),
+        noms: String(f.get("noms")).split("\n").map(s => s.trim()),
+      });
+      location.search = "?p=" + id;
+    } catch (e) { document.getElementById("err").textContent = e.message; }
+  };
+}
+
+// ── Una partida ──────────────────────────────────────────────────────
+let E = null;          // l'últim estat que ha tornat l'API
+let desfase = 0;       // rellotge del servidor − rellotge d'aquí
+let equipTriat = null;
+
+async function carrega() {
+  E = await api(null, "GET", "?p=" + encodeURIComponent(ID));
+  desfase = Date.parse(E.ara) - Date.now();
+}
+
+function pinta() {
+  const p = E.partida, c = E.calc;
+  const public_ = location.origin + "/copa/?p=" + p.id;
+  const faltenSol = p.solucions.filter(s => s === null || s === undefined).length;
+  cos.innerHTML = `
+    <div class="cap">
+      <div>
+        <h1>${esc(p.nom)}</h1>
+        <span class="xip ${c.estat === "en_joc" ? "joc" : c.estat === "acabada" ? "fi" : ""}">${
+          { preparada: "Preparada", en_joc: "En joc", acabada: "Acabada" }[c.estat]}</span>
+        <span class="ajuda">${p.problemes} problemes · ${p.equips} equips · ${p.durada} min</span>
+      </div>
+      <div style="text-align:right">
+        <div class="rellotge" id="rellotge">--:--</div>
+        <div class="ajuda" id="rellotge-sub" style="margin:0"></div>
+      </div>
+    </div>
+    <p class="ajuda">Marcador públic (per projectar): <a class="public" href="${esc(public_)}" target="_blank" rel="noopener">${esc(public_)}</a></p>
+    ${faltenSol ? `<p class="ko" style="font-weight:600">Falten ${faltenSol} solucions: les targetes d'aquests problemes compten com a errades. Posa-les a «Configuració».</p>` : ""}
+    <div class="accions" style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem">
+      ${c.estat === "preparada" ? '<button class="btn" id="comenca">Comença la partida</button>' : ""}
+      ${c.estat === "en_joc" ? '<button class="btn btn-suau" id="acaba">Acaba ara</button>' : ""}
+      ${c.estat !== "preparada" ? '<button class="btn btn-perill" id="reinicia">Reinicia (esborra les targetes)</button>' : ""}
+    </div>
+
+    <div class="pantalla-pub">
+      <b>Pantalla del marcador</b>
+      <span class="vistes">${[["rotacio", "Rotació (cada 10 s)"], ["classificacio", "Classificació"],
+        ["problemes", "Valor dels problemes"], ["matriu", "Matriu equips × problemes"], ["tot", "Tot alhora"]].map(([v, nom]) =>
+        `<button type="button" data-vista="${v}" aria-pressed="${(p.vista || "rotacio") === v && p.revelats === null}">${nom}</button>`).join("")}</span>
+      ${c.estat === "preparada" ? "" : `<div class="revela">
+        <b>Revelació final</b> <span class="ajuda">la classificació surt de l'últim al primer, un equip cada cop que premis</span>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem;align-items:center">
+        ${p.revelats === null || p.revelats === undefined
+          ? '<button type="button" class="btn" data-revela="inicia">Comença la revelació</button>'
+          : `${p.revelats < p.equips ? `<button type="button" class="btn" data-revela="seguent">Revela el ${seguentLloc(c, p.revelats)} ▶</button>
+             <button type="button" class="btn btn-suau" data-revela="tot">Revela'ls tots</button>` : '<span class="ok" style="font-weight:700">Tots revelats.</span>'}
+             <button type="button" class="btn btn-suau" data-revela="surt">Torna al marcador normal</button>
+             <span class="ajuda">Revelats: ${p.revelats} de ${p.equips}</span>`}
+        </div></div>`}
+    </div>
+
+    ${c.estat === "preparada" ? "" : `
+    <form class="entrada" id="targeta" autocomplete="off">
+      <div class="equips-rapids" id="rapids">${Array.from({ length: p.equips }, (_, i) =>
+        `<button type="button" data-e="${i + 1}" aria-pressed="${equipTriat === i + 1}">${i + 1}</button>`).join("")}</div>
+      <div class="fila">
+        <label class="camp">Equip<input name="equip" type="number" min="1" max="${p.equips}" required inputmode="numeric"></label>
+        <label class="camp">Problema<input name="problema" type="number" min="1" max="${p.problemes}" required inputmode="numeric"></label>
+        <label class="camp">Resposta<input class="resp" name="resposta" type="number" min="0" max="9999" required inputmode="numeric"></label>
+        <button class="btn">Registra ⏎</button>
+      </div>
+      <div class="resultat" id="resultat"></div>
+    </form>
+
+    <form class="comodi" id="comodi" autocomplete="off">
+      <b>Targeta de comodí</b> <span class="ajuda" id="comodi-temps"></span>
+      <div class="fila" style="margin-top:.5rem">
+        <label class="camp">Equip<input name="equip" type="number" min="1" max="${p.equips}" required></label>
+        <label class="camp">Problema<input name="problema" type="number" min="1" max="${p.problemes}" required></label>
+        <button class="btn btn-suau">Registra el comodí</button>
+        <span id="comodi-msg" class="ajuda"></span>
+      </div>
+      <p class="ajuda">Fa efecte des que s'entra: dobla els punts i les penalitzacions de les targetes que vinguin després. Si un equip no en lliura cap, als 15 minuts se li posa el problema 1.</p>
+    </form>`}
+
+    <h2>Classificació</h2>
+    <table class="t"><thead><tr><th>#</th><th>Equip</th><th>Punts</th><th>Resolts</th><th>Errors</th><th>Comodí</th></tr></thead>
+      <tbody>${c.classificacio.map(e => `<tr>
+        <td>${e.posicio}</td><td>${nomEquip(e.equip, p.noms)}</td><td class="n"><b>${e.punts}</b></td>
+        <td class="n">${e.resolts}</td><td class="n">${e.errors}</td>
+        <td>${e.comodi ? "P" + e.comodi + (e.comodiTriat ? "" : " (per defecte)") +
+          ` <button type="button" class="btn-suau" style="font-size:.75rem;padding:.1rem .4rem;border-radius:6px;cursor:pointer" data-corregeix="${e.equip}">corregeix</button>` : "—"}</td>
+      </tr>`).join("")}</tbody></table>
+
+    <h2>Valor dels problemes ara</h2>
+    <table class="t"><thead><tr>${c.problemes.map(pr => `<th class="n">P${pr.n}</th>`).join("")}</tr></thead>
+      <tbody><tr>${c.problemes.map(pr => `<td class="n">${pr.valor}${pr.resolt ? " ✓" : ""}</td>`).join("")}</tr></tbody></table>
+
+    <h2>Targetes (${E.targetes.length})</h2>
+    <table class="t"><thead><tr><th>Hora</th><th>Equip</th><th>Problema</th><th>Resposta</th><th>Resultat</th><th class="n">Punts</th><th></th></tr></thead>
+      <tbody>${E.targetes.slice().reverse().map(t => `<tr class="${t.anulada ? "anulada" : ""}">
+        <td>${hora(t.ts)}</td><td>${t.equip}</td><td>P${t.problema}</td><td class="n">${t.resposta}</td>
+        <td>${t.anulada ? "anul·lada" : t.estat === "correcta" ? '<span class="ok">✔ correcta</span>'
+          : t.estat === "errada" ? '<span class="ko">✘ errada</span>' : "ja resolt: no compta"}${t.doble ? ' <span class="doble">×2</span>' : ""}</td>
+        <td class="n">${t.anulada ? "" : (t.punts > 0 ? "+" : "") + (t.punts ?? "")}</td>
+        <td><button type="button" class="btn-suau" style="font-size:.78rem;padding:.15rem .5rem;border-radius:6px;cursor:pointer"
+          data-anula="${t.id}" data-estat="${t.anulada ? 1 : 0}">${t.anulada ? "recupera" : "anul·la"}</button></td>
+      </tr>`).join("") || '<tr><td colspan="7" class="ajuda">Encara cap.</td></tr>'}</tbody></table>
+
+    <details class="plega" ${c.estat === "preparada" ? "open" : ""}>
+      <summary>Configuració i solucions</summary>
+      <form id="config" style="margin-top:.8rem">
+        <div class="fila">
+          <label class="camp" style="flex:1 1 18rem">Nom<input name="nom" value="${esc(p.nom)}"></label>
+          <label class="camp">Durada (min)<input name="durada" type="number" min="1" max="300" value="${p.durada}" style="width:7rem"></label>
+          ${p.inici ? "" : `<label class="camp">Problemes<input name="problemes" type="number" min="1" max="40" value="${p.problemes}" style="width:6rem"></label>
+          <label class="camp">Equips<input name="equips" type="number" min="1" max="20" value="${p.equips}" style="width:6rem"></label>`}
+        </div>
+        <p class="camp" style="margin:.9rem 0 .3rem">Solucions</p>
+        <div class="solucions">${Array.from({ length: p.problemes }, (_, i) => `
+          <label class="camp">P${i + 1}<input name="s${i}" type="number" min="0" max="9999" value="${p.solucions[i] ?? ""}"></label>`).join("")}</div>
+        <label class="camp" style="margin-top:.8rem">Noms dels equips (un per línia; només noms d'equip)
+          <textarea name="noms" rows="3">${esc((p.noms || []).join("\n"))}</textarea></label>
+        <p class="ajuda">Si canvies una solució amb la partida en marxa, totes les targetes es tornen a corregir.</p>
+        <p style="margin-top:.8rem"><button class="btn btn-suau">Desa</button> <span id="config-msg" class="ajuda"></span>
+          <button type="button" class="btn btn-perill" id="esborra" style="float:right">Esborra la partida</button></p>
+      </form>
+    </details>`;
+  connecta();
+  rellotge();
+}
+
+// Quin lloc es destaparà ara, i de quin equip és (només ho veu el jurat).
+function seguentLloc(c, revelats) {
+  const e = c.classificacio[c.classificacio.length - 1 - revelats];
+  return e ? `${e.posicio}r lloc (equip ${e.equip}, ${e.punts} punts)` : "següent";
+}
+
+function rellotge() {
+  const el = document.getElementById("rellotge");
+  if (!el || !E) return;
+  const c = E.calc, ara = Date.now() + desfase;
+  const sub = document.getElementById("rellotge-sub");
+  if (c.estat === "preparada") { el.textContent = mmss(E.partida.durada * 60000); sub.textContent = "per començar"; }
+  else {
+    const queda = Date.parse(c.fi) - ara;
+    el.textContent = mmss(queda);
+    sub.textContent = queda > 0 ? "queden" : "temps acabat";
+    if (queda <= 0 && c.estat === "en_joc") { c.estat = "acabada"; refresca(); }
+  }
+  const ct = document.getElementById("comodi-temps");
+  if (ct && E.calc.inici) {
+    const q = Date.parse(E.calc.inici) + E.calc.minutsComodi * 60000 - ara;
+    ct.textContent = q > 0 ? `· es pot lliurar ${mmss(q)} més` : "· temps de lliurar-lo acabat";
+  }
+}
+setInterval(rellotge, 500);
+
+async function refresca() { await carrega(); pinta(); }
+
+function connecta() {
+  const $ = (id) => document.getElementById(id);
+  $("comenca") && ($("comenca").onclick = async () => {
+    if (!confirm("Comença la partida? El rellotge comença a comptar ara.")) return;
+    await post({ accio: "comenca", p: ID }); refresca();
+  });
+  $("acaba") && ($("acaba").onclick = async () => {
+    if (!confirm("Acaba la partida ara?")) return;
+    await post({ accio: "acaba", p: ID }); refresca();
+  });
+  $("reinicia") && ($("reinicia").onclick = async () => {
+    if (!confirm("Esborra totes les targetes i els comodins i torna la partida a «Preparada»?")) return;
+    await post({ accio: "reinicia", p: ID }); refresca();
+  });
+  $("esborra").onclick = async () => {
+    if (!confirm("Esborra la partida sencera?")) return;
+    await post({ accio: "esborra", p: ID }); location.search = "";
+  };
+
+  cos.querySelectorAll("[data-vista]").forEach(b => b.onclick = async () => {
+    try {
+      if (E.partida.revelats !== null && E.partida.revelats !== undefined) await post({ accio: "revela", p: ID, pas: "surt" });
+      await post({ accio: "vista", p: ID, vista: b.dataset.vista }); refresca();
+    } catch (e) { alert(e.message); }
+  });
+  cos.querySelectorAll("[data-revela]").forEach(b => b.onclick = async () => {
+    if (b.dataset.revela === "inicia" && E.calc.estat === "en_joc" &&
+        !confirm("La partida encara no s'ha acabat. Comences la revelació igualment?")) return;
+    try { await post({ accio: "revela", p: ID, pas: b.dataset.revela }); refresca(); }
+    catch (e) { alert(e.message); }
+  });
+
+  const f = $("targeta");
+  if (f) {
+    const eq = f.elements.equip;
+    if (equipTriat) eq.value = equipTriat;
+    $("rapids").onclick = (ev) => {
+      const b = ev.target.closest("button[data-e]"); if (!b) return;
+      equipTriat = +b.dataset.e; eq.value = equipTriat;
+      $("rapids").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+      f.elements.problema.focus();
+    };
+    (equipTriat ? f.elements.problema : eq).focus();
+    f.onsubmit = async (ev) => {
+      ev.preventDefault();
+      const dades = { accio: "targeta", p: ID, equip: +eq.value, problema: +f.elements.problema.value,
+        resposta: +f.elements.resposta.value };
+      const res = $("resultat");
+      try {
+        let d;
+        try { d = await post(dades); }
+        catch (e) {
+          if (e.codi !== "fora_de_temps") throw e;
+          if (!confirm("El temps s'ha acabat. Aquesta targeta es va lliurar a temps?")) return;
+          d = await post({ ...dades, aTemps: true });
+        }
+        E = d; desfase = Date.parse(d.ara) - Date.now();
+        const t = d.targeta;
+        equipTriat = null;
+        pinta();
+        const r = $("resultat");
+        if (t.estat === "correcta") { r.className = "resultat ok"; r.textContent = `✔ Equip ${t.equip} · P${t.problema} correcta · +${t.punts}${t.doble ? " (comodí ×2)" : ""}`; }
+        else if (t.estat === "errada") { r.className = "resultat ko"; r.textContent = `✘ Equip ${t.equip} · P${t.problema} errada (${t.resposta}) · ${t.punts}${t.doble ? " (comodí ×2)" : ""}`; }
+        else { r.className = "resultat av"; r.textContent = `Equip ${t.equip} ja havia resolt el P${t.problema}: no compta.`; }
+        if (d.sensesolucio) r.textContent += " · ATENCIÓ: aquest problema no té solució posada";
+      } catch (e) { res.className = "resultat ko"; res.textContent = e.message; }
+    };
+  }
+
+  const fc = $("comodi");
+  if (fc) fc.onsubmit = async (ev) => {
+    ev.preventDefault();
+    try {
+      await post({ accio: "comodi", p: ID, equip: +fc.elements.equip.value, problema: +fc.elements.problema.value });
+      await refresca();
+      $("comodi-msg").textContent = "Comodí registrat.";
+    } catch (e) { $("comodi-msg").textContent = e.message; $("comodi-msg").className = "ko"; }
+  };
+
+  cos.querySelectorAll("[data-corregeix]").forEach(b => b.onclick = async () => {
+    const equip = +b.dataset.corregeix;
+    const v = prompt(`Equip ${equip}: a quin problema anava la targeta del comodí? (conserva l'hora en què es va entrar; buit = treure'l)`);
+    if (v === null) return;
+    try { await post({ accio: "comodi", p: ID, equip, problema: v.trim() === "" ? null : +v, corregeix: true }); refresca(); }
+    catch (e) { alert(e.message); }
+  });
+
+  cos.querySelectorAll("[data-anula]").forEach(b => b.onclick = async () => {
+    await post({ accio: "anula", p: ID, id: +b.dataset.anula, anulada: b.dataset.estat !== "1" });
+    refresca();
+  });
+
+  $("config").onsubmit = async (ev) => {
+    ev.preventDefault();
+    const fm = ev.target, p = E.partida;
+    const n = fm.elements.problemes ? +fm.elements.problemes.value : p.problemes;
+    const sol = Array.from({ length: n }, (_, i) => {
+      const x = fm.elements["s" + i]; return x && x.value !== "" ? +x.value : null; });
+    try {
+      await post({ accio: "configura", p: ID, nom: fm.elements.nom.value, durada: +fm.elements.durada.value,
+        problemes: n, equips: fm.elements.equips ? +fm.elements.equips.value : p.equips, solucions: sol,
+        noms: fm.elements.noms.value.split("\n").map(s => s.trim()) });
+      await refresca();
+      document.getElementById("config-msg").textContent = "Desat.";
+    } catch (e) { document.getElementById("config-msg").textContent = e.message; }
+  };
+}
+
+(async () => {
+  try { if (ID) await refresca(); else await llista(); }
+  catch (e) { cos.innerHTML = `<p class="ko">${esc(e.message)}</p>`; }
+})();
+</script>
+</body>
+</html>
