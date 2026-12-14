@@ -60,7 +60,8 @@ const sha = s => crypto.createHash('sha256').update(s).digest('hex').slice(0, 16
 function normalizedHtml(html) {
   return html
     .replace(/\?v=[0-9A-Za-z]+/g, '')
-    .replace(/<!-- pdf-toolbar:start -->[\s\S]*?<!-- pdf-toolbar:end -->/g, '');
+    .replace(/<!-- pdf-toolbar:start -->[\s\S]*?<!-- pdf-toolbar:end -->/g, '')
+    .replace(/\n?<!-- diapos:start -->[\s\S]*?<!-- diapos:end -->/g, '');  // vista de diapositivas
 }
 function cssHash() {
   return sha(['style.css', 'assets/css/aula.css', 'assets/css/examenes.css']
