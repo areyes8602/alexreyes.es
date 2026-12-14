@@ -24,7 +24,7 @@
       llegenda: "★ comodín · ✔ resuelto (puntos) · ✘ respuestas erróneas",
       final: "Clasificación final", campions: "¡Campeones!", lloc: "puesto",
       penalitzacio: "penalización", ajust: "ajuste de puntos",
-      evolucio: "Evolución de los puntos", minut: "minuto", superbonus: "superbonificación",
+      evolucio: "Evolución de los puntos", avis5: "¡Quedan 5 minutos!", avisFi: "¡Tiempo!", minut: "minuto", superbonus: "superbonificación",
       pantalla: "Pantalla completa", senseConnexio: "Sin conexión: reintentando…",
       regles: "Cada problema vale 20 puntos al principio, +1 por minuto y +2 por cada error hasta que alguien lo resuelve. Bonificación de +15, +10 y +5 a los tres primeros. Cada error resta 10. El comodín dobla puntos y errores.",
     },
@@ -41,7 +41,7 @@
       llegenda: "★ comodí · ✔ resolt (punts) · ✘ respostes errònies",
       final: "Classificació final", campions: "Campions!", lloc: "lloc",
       penalitzacio: "penalització", ajust: "ajust de punts",
-      evolucio: "Evolució dels punts", minut: "minut", superbonus: "superbonificació",
+      evolucio: "Evolució dels punts", avis5: "Queden 5 minuts!", avisFi: "Temps!", minut: "minut", superbonus: "superbonificació",
       pantalla: "Pantalla completa", senseConnexio: "Sense connexió: es torna a provar…",
       regles: "Cada problema val 20 punts a l'inici, +1 per minut i +2 per cada error fins que algú el resol. Bonificació de +15, +10 i +5 als tres primers. Cada error resta 10. El comodí dobla punts i errors.",
     },
@@ -58,7 +58,7 @@
       llegenda: "★ joker · ✔ solved (points) · ✘ wrong answers",
       final: "Final standings", campions: "Champions!", lloc: "place",
       penalitzacio: "penalty", ajust: "points adjustment",
-      evolucio: "Points over time", minut: "minute", superbonus: "super bonus",
+      evolucio: "Points over time", avis5: "5 minutes left!", avisFi: "Time's up!", minut: "minute", superbonus: "super bonus",
       pantalla: "Full screen", senseConnexio: "Offline: retrying…",
       regles: "Each problem starts at 20 points, +1 per minute and +2 per wrong answer until someone solves it. Bonus of +15, +10 and +5 for the first three. Each wrong answer costs 10. The joker doubles points and penalties.",
     },
@@ -332,7 +332,55 @@
     el.textContent = mmss(queda);
     sub.textContent = queda > 0 ? t.queden : t.acabat;
     el.classList.toggle("poc", queda > 0 && queda < 5 * 60000);
+    // Els avisos: quan queden 5 minuts i quan s'acaba el temps (només si
+    // s'ha vist passar aquí, no en obrir una partida ja acabada).
+    const id = E.partida.id;
+    if (E.estat !== "preparada" && !E.revelacio) {
+      if (darrerQueda !== null && darrerId === id) {
+        if (darrerQueda > 5 * 60000 && queda <= 5 * 60000 && queda > 0) avisa(t.avis5, false);
+        if (darrerQueda > 0 && queda <= 0) avisa(t.avisFi, true);
+      }
+      darrerQueda = queda; darrerId = id;
+    }
   }
+
+  let darrerQueda = null, darrerId = null, audio = null;
+  // El so necessita que algú hagi tocat la pàgina abans (el navegador ho
+  // exigeix): n'hi ha prou amb el botó de pantalla completa o un clic.
+  document.addEventListener("pointerdown", () => {
+    try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch (e) { /* sense so */ }
+  });
+  function xiulet(llarg) {
+    if (!audio) return;
+    const ara = audio.currentTime;
+    for (let i = 0; i < (llarg ? 3 : 2); i++) {
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.frequency.value = llarg ? 660 : 880; o.connect(g); g.connect(audio.destination);
+      const t0 = ara + i * 0.45;
+      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.4, t0 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + (llarg ? 0.4 : 0.25));
+      o.start(t0); o.stop(t0 + 0.45);
+    }
+  }
+  function avisa(text, fi) {
+    let b = document.getElementById("cm-avis-gran");
+    if (!b) { b = document.createElement("div"); b.id = "cm-avis-gran"; b.setAttribute("role", "alert"); document.body.appendChild(b); }
+    b.textContent = text; b.className = fi ? "fi" : "";
+    b.hidden = false; clearTimeout(b._t);
+    b._t = setTimeout(() => { b.hidden = true; }, fi ? 10000 : 7000);
+    xiulet(fi);
+  }
+
+  // Si es publica una versió nova del marcador, la pantalla del projector es
+  // recarga sola (cada 2 minuts mira quina versió del codi demana la pàgina).
+  const versio = ((document.currentScript && document.currentScript.src) || "").split("v=")[1] || "";
+  if (versio) setInterval(async () => {
+    try {
+      const r = await fetch(location.pathname, { cache: "no-store" });
+      const m = (await r.text()).match(/copa-marcador\.js\?v=(\w+)/);
+      if (m && m[1] !== versio && !(E && E.revelacio)) location.reload();
+    } catch (e) { /* sense xarxa: ja ho tornarà a provar */ }
+  }, 120000);
 
   async function llegeix() {
     try {
@@ -341,7 +389,7 @@
       if (!r.ok) throw new Error(r.status);
       const d = await r.json();
       desfase = Date.parse(d.ara) - Date.now();
-      const clau = (x) => JSON.stringify([x.estat, x.classificacio, x.problemes, x.fets, x.comodinsAmagats, x.vista, x.revelacio]);
+      const clau = (x) => JSON.stringify([x.estat, x.classificacio, x.problemes, x.fets, x.comodinsAmagats, x.vista, x.revelacio, x.categories]);
       if (E && d.vista !== E.vista) { pas = 0; proximCanvi = Date.now() + SEGONS * 1000; }
       const igual = E && clau(E) === clau(d);
       E = d;
