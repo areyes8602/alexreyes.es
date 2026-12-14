@@ -23,6 +23,7 @@
       comodinsAmagats: "Los comodines se verán cuando acaben los 15 minutos para entregarlos.",
       llegenda: "★ comodín · ✔ resuelto (puntos) · ✘ respuestas erróneas",
       final: "Clasificación final", campions: "¡Campeones!", lloc: "puesto",
+      penalitzacio: "penalización", ajust: "ajuste de puntos",
       pantalla: "Pantalla completa", senseConnexio: "Sin conexión: reintentando…",
       regles: "Cada problema vale 20 puntos al principio, +1 por minuto y +2 por cada error hasta que alguien lo resuelve. Bonificación de +15, +10 y +5 a los tres primeros. Cada error resta 10. El comodín dobla puntos y errores.",
     },
@@ -38,6 +39,7 @@
       comodinsAmagats: "Els comodins es veuran quan s'acabin els 15 minuts per lliurar-los.",
       llegenda: "★ comodí · ✔ resolt (punts) · ✘ respostes errònies",
       final: "Classificació final", campions: "Campions!", lloc: "lloc",
+      penalitzacio: "penalització", ajust: "ajust de punts",
       pantalla: "Pantalla completa", senseConnexio: "Sense connexió: es torna a provar…",
       regles: "Cada problema val 20 punts a l'inici, +1 per minut i +2 per cada error fins que algú el resol. Bonificació de +15, +10 i +5 als tres primers. Cada error resta 10. El comodí dobla punts i errors.",
     },
@@ -53,6 +55,7 @@
       comodinsAmagats: "Jokers will be shown once the 15 minutes to hand them in are over.",
       llegenda: "★ joker · ✔ solved (points) · ✘ wrong answers",
       final: "Final standings", campions: "Champions!", lloc: "place",
+      penalitzacio: "penalty", ajust: "points adjustment",
       pantalla: "Full screen", senseConnexio: "Offline: retrying…",
       regles: "Each problem starts at 20 points, +1 per minute and +2 per wrong answer until someone solves it. Bonus of +15, +10 and +5 for the first three. Each wrong answer costs 10. The joker doubles points and penalties.",
     },
@@ -101,8 +104,10 @@
         </div>
         <div class="cm-ultims">
           <h2>${t.ultims}</h2>
-          <ul>${c.fets.slice(0, 10).map((f) => `<li class="${f.ok ? "ok" : "ko"}">
-            <span><b>${t.equip} ${f.equip}</b> ${f.ok ? t.encerta : t.falla} P${f.problema}</span>
+          <ul>${c.fets.slice(0, 10).map((f) => `<li class="${(f.penalitzacio ? f.punts >= 0 : f.ok) ? "ok" : "ko"}">
+            <span><b>${t.equip} ${f.equip}</b> ${f.penalitzacio
+              ? (f.punts >= 0 ? t.ajust : t.penalitzacio) + (f.motiu ? ` · ${esc(f.motiu)}` : "")
+              : `${f.ok ? t.encerta : t.falla} P${f.problema}`}</span>
             <span class="pts">${f.punts > 0 ? "+" : ""}${f.punts}${f.doble ? " ★" : ""}</span></li>`).join("") || "<li>—</li>"}</ul>
         </div>
       </div>

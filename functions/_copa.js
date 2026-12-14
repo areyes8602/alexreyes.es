@@ -74,6 +74,15 @@ export async function asseguraEsquema(db) {
       problema INTEGER NOT NULL,
       ts TEXT NOT NULL,
       PRIMARY KEY (partida, equip))`),
+    // Penalitzacions (o ajustos) que posa el jurat: comportament, soroll…
+    db.prepare(`CREATE TABLE IF NOT EXISTS copa_penalitzacions (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      partida TEXT NOT NULL,
+      equip INTEGER NOT NULL,
+      punts INTEGER NOT NULL,
+      motiu TEXT,
+      ts TEXT NOT NULL,
+      anulada INTEGER NOT NULL DEFAULT 0)`),
   ]);
   // Columnes posteriors a la primera versió de la taula. D1 no té ADD COLUMN
   // IF NOT EXISTS: si ja hi són, l'ALTER falla i es deixa estar.
@@ -101,7 +110,7 @@ function fiDeLaPartida(p) {
   return p.fi ? Math.min(Date.parse(p.fi), previst) : previst;
 }
 
-export function calcula(p, targetes, comodins, araMs) {
+export function calcula(p, targetes, comodins, araMs, penalitzacions = []) {
   const R = REGLES;
   const inici = p.inici ? Date.parse(p.inici) : null;
   const fi = fiDeLaPartida(p);
@@ -137,14 +146,28 @@ export function calcula(p, targetes, comodins, araMs) {
     });
   }
 
-  const ordenades = targetes
-    .filter((t) => !t.anulada)
-    .slice()
-    .sort((a, b) => (Date.parse(a.ts) - Date.parse(b.ts)) || (a.id - b.id));
+  // Targetes i penalitzacions del jurat, totes en l'ordre en què es van entrar.
+  const ordenades = [
+    ...targetes.filter((t) => !t.anulada),
+    ...penalitzacions.filter((x) => !x.anulada).map((x) => ({ ...x, penalitzacio: true })),
+  ].sort((a, b) => (Date.parse(a.ts) - Date.parse(b.ts)) || (a.penalitzacio ? 1 : 0) - (b.penalitzacio ? 1 : 0) || (a.id - b.id));
 
   const fets = [];
   const detall = {};
+  const detallPen = {};
   for (const t of ordenades) {
+    if (t.penalitzacio) {
+      // Una penalització (o un ajust) del jurat: punts amb signe, sense
+      // comodí, i tampoc no es baixa de 0.
+      const eq = equips[t.equip - 1];
+      if (!eq) continue;
+      const abans = eq.punts;
+      eq.punts = Math.max(0, eq.punts + t.punts);
+      eq.penalitzacions = (eq.penalitzacions || 0) + (eq.punts - abans);
+      detallPen[t.id] = { punts: eq.punts - abans };
+      fets.push({ id: "p" + t.id, ts: t.ts, equip: t.equip, penalitzacio: true, motiu: t.motiu || "", punts: eq.punts - abans });
+      continue;
+    }
     const eq = equips[t.equip - 1];
     const pr = problemes[t.problema - 1];
     if (!eq || !pr) continue;
@@ -215,6 +238,7 @@ export function calcula(p, targetes, comodins, araMs) {
     classificacio,
     fets: fets.slice(-12).reverse(),
     detall,
+    detallPen,
   };
 }
 
@@ -234,14 +258,16 @@ async function carrega(db, id) {
       WHERE partida = ? ORDER BY ts, id`).bind(id).all();
   const { results: comodins } = await db.prepare(
     `SELECT equip, problema, ts FROM copa_comodins WHERE partida = ?`).bind(id).all();
-  return { p, targetes, comodins };
+  const { results: penalitzacions } = await db.prepare(
+    `SELECT id, equip, punts, motiu, ts, anulada FROM copa_penalitzacions WHERE partida = ? ORDER BY ts, id`).bind(id).all();
+  return { p, targetes, comodins, penalitzacions };
 }
 
 // El que pot veure tothom: sense solucions ni respostes. Com fa el
 // BrainStorm a la Copa Kangourou, els comodins no es veuen fins que s'acaba
 // el temps de lliurar-los: si no, els altres equips sabrien on va cadascú.
 export function vistaPublica(p, calc, araMs) {
-  const { detall, ...resta } = calc;
+  const { detall, detallPen, ...resta } = calc;
   resta.vista = VISTES.includes(p.vista) ? p.vista : "rotacio";
   // La revelació final (l'Àlex, 14/12/2026): la classificació surt de pitjor a
   // millor, un equip cada cop que ell ho diu. Mentre dura, el marcador només
@@ -285,7 +311,7 @@ export async function estatPublic(db, id, araMs) {
   }
   if (!fila) return null;
   const d = await carrega(db, fila.id);
-  const calc = calcula(d.p, d.targetes, d.comodins, araMs);
+  const calc = calcula(d.p, d.targetes, d.comodins, araMs, d.penalitzacions);
   return vistaPublica(d.p, calc, araMs);
 }
 
@@ -334,13 +360,14 @@ export function fesCopa(zona) {
   async function estatPrivat(db, id) {
     const d = await carrega(db, id);
     const ara = Date.now();
-    const calc = calcula(d.p, d.targetes, d.comodins, ara);
+    const calc = calcula(d.p, d.targetes, d.comodins, ara, d.penalitzacions);
     return {
       partida: { ...d.p, solucions: llegeixSolucions(d.p), noms: llegeixNoms(d.p) },
       ara: new Date(ara).toISOString(),
       targetes: d.targetes.map((t) => ({ ...t, ...(calc.detall[t.id] || { estat: t.anulada ? "anulada" : "fora" }) })),
       comodins: d.comodins,
-      calc: { ...calc, detall: undefined },
+      penalitzacions: d.penalitzacions.map((x) => ({ ...x, efecte: (calc.detallPen[x.id] || {}).punts ?? 0 })),
+      calc: { ...calc, detall: undefined, detallPen: undefined },
     };
   }
 
@@ -444,8 +471,39 @@ export function fesCopa(zona) {
           await db.batch([
             db.prepare(`DELETE FROM copa_targetes WHERE partida = ?`).bind(p.id),
             db.prepare(`DELETE FROM copa_comodins WHERE partida = ?`).bind(p.id),
+            db.prepare(`DELETE FROM copa_penalitzacions WHERE partida = ?`).bind(p.id),
             db.prepare(`UPDATE copa_partides SET inici = NULL, fi = NULL, revelats = NULL WHERE id = ?`).bind(p.id),
           ]);
+          return json({ ok: true });
+        }
+
+        // Afegir (o treure) minuts a una partida en marxa.
+        case "minuts": {
+          const n = enter(body.minuts, -120, 120);
+          if (!n) return json({ error: "dades" }, 400);
+          const durada = Math.max(1, Math.min(300, p.durada + n));
+          await db.prepare(`UPDATE copa_partides SET durada = ? WHERE id = ?`).bind(durada, p.id).run();
+          return json({ ok: true, durada });
+        }
+
+        // Una penalització (punts negatius) o un ajust (positius) a un equip.
+        case "penalitza": {
+          if (!p.inici) return json({ error: "no_comencada" }, 409);
+          const equip = enter(body.equip, 1, p.equips);
+          const punts = enter(body.punts, -500, 500);
+          if (!equip || !punts) return json({ error: "dades" }, 400);
+          const motiu = (body.motiu ?? "").toString().trim().slice(0, 80);
+          await db.prepare(
+            `INSERT INTO copa_penalitzacions (partida, equip, punts, motiu, ts) VALUES (?, ?, ?, ?, ?)`)
+            .bind(p.id, equip, punts, motiu, ara).run();
+          return json({ ok: true });
+        }
+
+        case "anula_penalitzacio": {
+          const id = enter(body.id, 1, Number.MAX_SAFE_INTEGER);
+          if (!id) return json({ error: "dades" }, 400);
+          await db.prepare(`UPDATE copa_penalitzacions SET anulada = ? WHERE id = ? AND partida = ?`)
+            .bind(body.anulada === false ? 0 : 1, id, p.id).run();
           return json({ ok: true });
         }
 
@@ -476,6 +534,7 @@ export function fesCopa(zona) {
           await db.batch([
             db.prepare(`DELETE FROM copa_targetes WHERE partida = ?`).bind(p.id),
             db.prepare(`DELETE FROM copa_comodins WHERE partida = ?`).bind(p.id),
+            db.prepare(`DELETE FROM copa_penalitzacions WHERE partida = ?`).bind(p.id),
             db.prepare(`DELETE FROM copa_partides WHERE id = ?`).bind(p.id),
           ]);
           return json({ ok: true });

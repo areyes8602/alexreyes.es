@@ -71,6 +71,9 @@
     background:var(--bg); color:var(--text-soft); border-radius:999px; cursor:pointer; }
   .pantalla-pub .vistes button[aria-pressed="true"] { background:#0f766e; border-color:#0f766e; color:#fff; }
   .pantalla-pub .revela { margin-top:.8rem; padding-top:.8rem; border-top:1px solid var(--border); }
+  .penal { margin-top:1rem; padding:.9rem 1.1rem; border:1px dashed #dc2626; border-radius:var(--radius); }
+  .minuts { display:inline-flex; gap:.3rem; align-items:center; margin-left:.4rem; font-size:.85rem; color:var(--text-soft); }
+  .minuts .btn { padding:.4rem .7rem; font-size:.82rem; }
   .comodi { margin-top:1rem; padding:.9rem 1.1rem; border:1px dashed #b45309; border-radius:var(--radius); }
   .comodi .fila input { width:5.5rem; font-size:1.1rem; text-align:center; }
 
@@ -215,6 +218,10 @@ function pinta() {
     <div class="accions" style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem">
       ${c.estat === "preparada" ? '<button class="btn" id="comenca">Comença la partida</button>' : ""}
       ${c.estat === "en_joc" ? '<button class="btn btn-suau" id="acaba">Acaba ara</button>' : ""}
+      ${c.estat !== "preparada" ? `<span class="minuts">Temps: <button type="button" class="btn btn-suau" data-minuts="-1">−1 min</button>
+        <button type="button" class="btn btn-suau" data-minuts="1">+1 min</button>
+        <button type="button" class="btn btn-suau" data-minuts="5">+5 min</button></span>` : ""}
+      <button type="button" class="btn btn-suau" id="informe">Informe (PDF)</button>
       ${c.estat !== "preparada" ? '<button class="btn btn-perill" id="reinicia">Reinicia (esborra les targetes)</button>' : ""}
     </div>
 
@@ -257,6 +264,22 @@ function pinta() {
         <span id="comodi-msg" class="ajuda"></span>
       </div>
       <p class="ajuda">Fa efecte des que s'entra: dobla els punts i les penalitzacions de les targetes que vinguin després. Si un equip no en lliura cap, als 15 minuts se li posa el problema 1.</p>
+    </form>`}
+
+    ${c.estat === "preparada" ? "" : `
+    <form class="penal" id="penal" autocomplete="off">
+      <b>Penalització o ajust</b>
+      <div class="fila" style="margin-top:.5rem">
+        <label class="camp">Equip<input name="equip" type="number" min="1" max="${p.equips}" required></label>
+        <label class="camp">Punts (− resta, + suma)<input name="punts" type="number" min="-500" max="500" value="-10" required style="width:8rem"></label>
+        <label class="camp" style="flex:1 1 14rem">Motiu (opcional, surt al marcador)<input name="motiu" maxlength="80" placeholder="Soroll, copiar…"></label>
+        <button class="btn btn-suau">Aplica</button>
+        <span id="penal-msg" class="ajuda"></span>
+      </div>
+      ${E.penalitzacions.length ? `<table class="t" style="margin-top:.7rem"><tbody>${E.penalitzacions.slice().reverse().map(x => `
+        <tr class="${x.anulada ? "anulada" : ""}"><td>${hora(x.ts)}</td><td>Equip ${x.equip}</td><td class="n">${x.punts > 0 ? "+" : ""}${x.punts}</td>
+        <td>${esc(x.motiu)}</td><td><button type="button" class="btn-suau" style="font-size:.78rem;padding:.15rem .5rem;border-radius:6px;cursor:pointer"
+          data-anula-pen="${x.id}" data-estat="${x.anulada ? 1 : 0}">${x.anulada ? "recupera" : "anul·la"}</button></td></tr>`).join("")}</tbody></table>` : ""}
     </form>`}
 
     <h2>Classificació</h2>
@@ -306,10 +329,52 @@ function pinta() {
   rellotge();
 }
 
+// L'informe final: una pàgina per imprimir o desar en PDF amb la
+// classificació, la matriu, el valor dels problemes i totes les targetes.
+function informe() {
+  const p = E.partida, c = E.calc;
+  const noms = (e) => nomEquip(e, p.noms);
+  const html = `<!DOCTYPE html><html lang="ca"><head><meta charset="utf-8"><title>${esc(p.nom)} · Informe</title>
+<style>
+ body{font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;color:#111;margin:1.5cm;font-size:11pt}
+ h1{font-size:18pt;margin:0} h2{font-size:12.5pt;margin:1.2em 0 .4em;border-bottom:1px solid #ccc;padding-bottom:.2em}
+ table{border-collapse:collapse;width:100%;font-size:9.5pt} th,td{border:1px solid #ccc;padding:3px 5px;text-align:center}
+ th{background:#f3f3f3} td.e{text-align:left} .ok{background:#d1fae5} .ko{background:#fee2e2} .com{outline:2px solid #d97706;outline-offset:-2px}
+ .sub{color:#555;margin:.2em 0 0} @page{size:A4;margin:1.2cm} h2{break-after:avoid} tr{break-inside:avoid}
+</style></head><body>
+<h1>${esc(p.nom)}</h1>
+<p class="sub">Copa Cangur · ${p.inici ? new Date(p.inici).toLocaleString("ca-ES") : "no començada"} · ${p.problemes} problemes · ${p.equips} equips · ${p.durada} min</p>
+<h2>Classificació</h2>
+<table><tr><th>#</th><th>Equip</th><th>Punts</th><th>Resolts</th><th>Errors</th><th>Comodí</th><th>Punts al comodí</th><th>Penalitzacions</th></tr>
+${c.classificacio.map(e => `<tr><td>${e.posicio}</td><td class="e">${noms(e.equip)}</td><td><b>${e.punts}</b></td><td>${e.resolts}</td><td>${e.errors}</td>
+<td>${e.comodi ? "P" + e.comodi + (e.comodiTriat ? "" : " (per defecte)") : "—"}</td><td>${e.puntsComodi}</td><td>${e.penalitzacions || 0}</td></tr>`).join("")}</table>
+<h2>Equips × problemes</h2>
+<table><tr><th></th>${c.problemes.map(x => `<th>P${x.n}</th>`).join("")}</tr>
+${c.classificacio.slice().sort((a, b) => a.equip - b.equip).map(e => `<tr><td class="e">Equip ${e.equip}</td>${c.problemes.map(x => {
+  const k = e.cel[x.n]; const cl = [k.ok ? "ok" : k.errors ? "ko" : "", e.comodi === x.n ? "com" : ""].join(" ");
+  return `<td class="${cl}">${k.ok ? "✔ " + k.punts : ""}${k.errors ? " ✘" + k.errors : ""}</td>`; }).join("")}</tr>`).join("")}</table>
+<h2>Problemes</h2>
+<table><tr><th>Problema</th><th>Solució</th><th>Valor final</th><th>Resolts</th><th>Errors abans de resoldre'l</th></tr>
+${c.problemes.map(x => `<tr><td>P${x.n}</td><td>${p.solucions[x.n - 1] ?? "—"}</td><td>${x.valor}</td><td>${x.resolts}</td><td>${x.errors}</td></tr>`).join("")}</table>
+<h2>Targetes i penalitzacions</h2>
+<table><tr><th>Hora</th><th>Equip</th><th>Problema</th><th>Resposta</th><th>Resultat</th><th>Punts</th></tr>
+${[...E.targetes.map(t => ({ ...t, k: "t" })), ...E.penalitzacions.map(x => ({ ...x, k: "p" }))]
+  .sort((a, b) => Date.parse(a.ts) - Date.parse(b.ts)).map(t => t.k === "p"
+  ? `<tr${t.anulada ? ' style="text-decoration:line-through;color:#999"' : ""}><td>${hora(t.ts)}</td><td>${t.equip}</td><td colspan="3" class="e">Penalització/ajust${t.motiu ? ": " + esc(t.motiu) : ""}</td><td>${t.anulada ? "" : t.efecte}</td></tr>`
+  : `<tr${t.anulada ? ' style="text-decoration:line-through;color:#999"' : ""}><td>${hora(t.ts)}</td><td>${t.equip}</td><td>P${t.problema}</td><td>${t.resposta}</td>
+     <td>${t.anulada ? "anul·lada" : t.estat === "correcta" ? "correcta" : t.estat === "errada" ? "errada" : "ja resolt"}${t.doble ? " ×2" : ""}</td><td>${t.anulada ? "" : t.punts ?? ""}</td></tr>`).join("")}</table>
+<script>window.onload = () => setTimeout(() => window.print(), 300);<\/script>
+</body></html>`;
+  const w = window.open("", "_blank");
+  if (!w) { alert("El navegador ha bloquejat la finestra de l'informe: permet les finestres emergents."); return; }
+  w.document.write(html); w.document.close();
+}
+
 // Quin lloc es destaparà ara, i de quin equip és (només ho veu el jurat).
 function seguentLloc(c, revelats) {
   const e = c.classificacio[c.classificacio.length - 1 - revelats];
-  return e ? `${e.posicio}r lloc (equip ${e.equip}, ${e.punts} punts)` : "següent";
+  const ord = (n) => ({ 1: "1r", 2: "2n", 3: "3r", 4: "4t" }[n] || n + "è");
+  return e ? `${ord(e.posicio)} lloc (equip ${e.equip}, ${e.punts} punts)` : "següent";
 }
 
 function rellotge() {
@@ -353,6 +418,22 @@ function connecta() {
     await post({ accio: "esborra", p: ID }); location.search = "";
   };
 
+  cos.querySelectorAll("[data-minuts]").forEach(b => b.onclick = async () => {
+    try { await post({ accio: "minuts", p: ID, minuts: +b.dataset.minuts }); refresca(); } catch (e) { alert(e.message); }
+  });
+  $("informe").onclick = () => informe();
+  const fp = $("penal");
+  if (fp) fp.onsubmit = async (ev) => {
+    ev.preventDefault();
+    try {
+      await post({ accio: "penalitza", p: ID, equip: +fp.elements.equip.value, punts: +fp.elements.punts.value, motiu: fp.elements.motiu.value });
+      await refresca(); $("penal-msg").textContent = "Aplicat.";
+    } catch (e) { $("penal-msg").textContent = e.message; }
+  };
+  cos.querySelectorAll("[data-anula-pen]").forEach(b => b.onclick = async () => {
+    await post({ accio: "anula_penalitzacio", p: ID, id: +b.dataset.anulaPen, anulada: b.dataset.estat !== "1" });
+    refresca();
+  });
   cos.querySelectorAll("[data-vista]").forEach(b => b.onclick = async () => {
     try {
       if (E.partida.revelats !== null && E.partida.revelats !== undefined) await post({ accio: "revela", p: ID, pas: "surt" });
