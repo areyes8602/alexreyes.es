@@ -130,7 +130,7 @@ export async function asseguraEsquema(db) {
       motiu TEXT,
       ts TEXT NOT NULL,
       anulada INTEGER NOT NULL DEFAULT 0)`),
-    // Els PDF de la prova (un per categoria, si n'hi ha): només a la zona
+    // Els PDF de la prova (enunciats i solucions, per categoria si n'hi ha): només a la zona
     // privada. Van a trossos perquè una fila de D1 no passa de 2 MB.
     db.prepare(`CREATE TABLE IF NOT EXISTS copa_fitxers (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
