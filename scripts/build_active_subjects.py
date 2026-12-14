@@ -546,7 +546,10 @@ SUBJ_4ESO = {
                            "en":"Operations, division and Ruffini's rule, the remainder theorem, factorisation and algebraic fractions."},
                  "apunts":"/aula/eso-4/apuntes/2627-u-polinomis/",
                  "fitxes":"/aula/eso-4/ejercicios/2627-u-polinomis/",
-                 "manuscrits":"/aula/eso-4/manuscrits/2627-u-polinomis/"},
+                 "manuscrits":"/aula/eso-4/manuscrits/2627-u-polinomis/",
+                 # La teoria de la unitat (els apunts fixos de l'Àlex).
+                 "teoria":"/aula/eso-4/apuntes/polinomis/",
+                 "teoria_titol":"Polinomis"},
     ],
     "archived_years": [],
 }
