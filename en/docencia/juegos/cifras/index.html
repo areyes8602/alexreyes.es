@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612132215">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612160045">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612161200">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/cifras/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/cifras/">
@@ -32,7 +32,7 @@
 <meta name="twitter:title" content="Numbers — Àlex Reyes">
 <meta name="twitter:description" content="With six numbers and the four operations, reach the target number or get as close as you can before time runs out.">
 <meta name="twitter:image" content="https://alexreyes.es/og-image.jpg">
-<script defer src="/assets/js/diana.js?v=202612160045"></script>
+<script defer src="/assets/js/diana.js?v=202612161200"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://alexreyes.es/en/"},{"@type":"ListItem","position":2,"name":"Teaching","item":"https://alexreyes.es/en/docencia/"},{"@type":"ListItem","position":3,"name":"Games and curiosities","item":"https://alexreyes.es/en/docencia/juegos/"},{"@type":"ListItem","position":4,"name":"Numbers","item":"https://alexreyes.es/en/docencia/juegos/cifras/"}]}</script>
 </head>
 <body>
@@ -74,90 +74,71 @@
 
     <div class="page-header dn-cap">
       <span class="section-label">Games and curiosities</span>
-      <h1 style="margin:0.3rem 0 0.8rem">Numbers</h1>
-      <p style="font-size:1rem;color:var(--text-soft)">Pick six numbers, draw a three-digit target and, adding, subtracting, multiplying and dividing, reach it or get as close as you can before time runs out. At the end you will see the best solution.</p>
+      <h1 style="margin:0.3rem 0 0.5rem">Numbers</h1>
+      <p class="dn-intro">A target number comes out, you pick the numbers by category and, with the four operations, try to reach it before time runs out.</p>
     </div>
 
-    <div id="diana" class="dn" data-fase="tria">
+    <div id="diana" class="dn" data-fase="inici">
       <div class="dn-eines">
         <div class="dn-nivell" role="group" aria-label="Level"><button type="button" data-nivell="normal">Normal</button><button type="button" data-nivell="dificil">Hard</button></div>
-        <label class="dn-camp">Time per round <select id="dn-durada"></select></label>
-        <label class="dn-camp"><input type="checkbox" id="dn-so"> Sound</label>
+        <label class="dn-camp"><span class="dn-lab">Time per round</span> <select id="dn-durada" aria-label="Time per round"></select></label>
+        <label class="dn-camp dn-camp-so"><input type="checkbox" id="dn-so"> Sound</label>
         <span class="dn-espai"></span>
-        <button type="button" class="btn btn-secondary" id="dn-pantalla">Full screen</button>
-        <button type="button" class="btn btn-tonal" id="dn-nova">New game</button>
+        <button type="button" class="btn btn-secondary dn-nomes-gran" id="dn-pantalla">Full screen</button>
+        <button type="button" class="btn btn-secondary" id="dn-nova">New game</button>
       </div>
 
       <div class="dn-escena">
         <div class="dn-obj-bloc">
           <span class="dn-et">Target</span>
           <span class="dn-obj" id="dn-obj" aria-live="polite">?</span>
+          <button type="button" class="btn dn-primari" id="dn-treu">Draw the target</button>
         </div>
         <div class="dn-temps">
           <span class="dn-et">Time</span>
-          <span class="dn-seg" id="dn-seg">60</span>
+          <span class="dn-seg" id="dn-seg">45</span>
           <span class="dn-barra"><span class="dn-barra-in" id="dn-barra-in"></span></span>
         </div>
       </div>
 
-      <section class="dn-tria">
-        <h2 id="dn-pick">Pick six numbers</h2>
-        <div class="dn-nums" id="dn-tria-nums"></div>
-        <p class="dn-nota">Each time you tap a category, a random number from it comes out. <span id="dn-falten"></span></p>
-        <div class="dn-cats">
-          <button type="button" class="dn-cat" data-cat="0"><span>Low</span><small>1, 2, 3</small></button>
-          <button type="button" class="dn-cat" data-cat="1"><span>Middle</span><small>4, 5, 6</small></button>
-          <button type="button" class="dn-cat" data-cat="2"><span>High</span><small>7, 8, 9, 10</small></button>
-          <button type="button" class="dn-cat" data-cat="3"><span>Big</span><small>25, 50, 75, 100</small></button>
-          <button type="button" class="dn-cat" data-cat="4"><span>Very big</span><small>150, 200, 250, 500</small></button>
-        </div>
-        <div class="dn-accions">
-          <button type="button" class="btn btn-secondary" id="dn-azar">Fill at random</button>
-          <button type="button" class="btn btn-secondary" id="dn-borrar">Clear</button>
-          <button type="button" class="btn dn-primari" id="dn-lanzar">Draw the target</button>
-        </div>
-      </section>
+      <div class="dn-tria">
+        <p class="dn-tria-txt" id="dn-tria-txt" role="status"></p>
+        <div class="dn-cats"><button type="button" class="dn-cat" data-cat="0"><span>Low</span><small>1, 2, 3</small></button><button type="button" class="dn-cat" data-cat="1"><span>Middle</span><small>4, 5, 6</small></button><button type="button" class="dn-cat" data-cat="2"><span>High</span><small>7, 8, 9, 10</small></button><button type="button" class="dn-cat" data-cat="3"><span>Big</span><small>25, 50, 75, 100</small></button><button type="button" class="dn-cat" data-cat="4"><span>Very big</span><small>150, 200, 250, 500</small></button></div>
+      </div>
 
-      <section class="dn-joc">
-        <div class="dn-tauler">
-          <div>
-            <h2>Your numbers</h2>
-            <div class="dn-fitxes" id="dn-fitxes"></div>
-            <div class="dn-ops" role="group" aria-label="Operations"><button type="button" class="dn-op" data-op="+" aria-label="+">+</button><button type="button" class="dn-op" data-op="−" aria-label="−">−</button><button type="button" class="dn-op" data-op="×" aria-label="×">×</button><button type="button" class="dn-op" data-op="÷" aria-label="÷">÷</button></div>
-            <p class="dn-avis" id="dn-avis" role="status"></p>
-            <div class="dn-accions">
-              <button type="button" class="btn btn-secondary" id="dn-desfes">Undo</button>
-              <button type="button" class="btn btn-secondary" id="dn-reinicia">Start over</button>
-              <button type="button" class="btn btn-secondary" id="dn-pausa">Pause</button>
-              <button type="button" class="btn btn-secondary" id="dn-pista">Can it be reached exactly?</button>
-              <button type="button" class="btn dn-primari" id="dn-acaba">Show the solution</button>
-            </div>
-            <p class="dn-pista-txt" id="dn-pista-txt" role="status"></p>
-          </div>
-          <div class="dn-costat">
-            <p class="dn-et">Your best number</p>
-            <p class="dn-millor" id="dn-millor">—</p>
-            <p class="dn-et">Your operations</p>
-            <ol class="dn-llista" id="dn-passos"></ol>
-          </div>
+      <div class="dn-fitxes" id="dn-fitxes"></div>
+
+      <div class="dn-joc">
+        <div class="dn-sgs" role="group"><button type="button" class="dn-sg" data-sg="+" aria-label="+">+</button><button type="button" class="dn-sg" data-sg="−" aria-label="−">−</button><button type="button" class="dn-sg" data-sg="×" aria-label="×">×</button><button type="button" class="dn-sg" data-sg="÷" aria-label="÷">÷</button></div>
+        <ol class="dn-files" id="dn-files"></ol>
+        <p class="dn-avis" id="dn-avis" role="status"></p>
+        <p class="dn-millor-l"><span class="dn-et">Your best number</span> <span class="dn-millor" id="dn-millor">—</span></p>
+        <div class="dn-accions">
+          <button type="button" class="btn btn-secondary" id="dn-desfes">Undo</button>
+          <button type="button" class="btn btn-secondary" id="dn-pista">Is it possible?</button>
+          <button type="button" class="btn btn-secondary" id="dn-pausa">Pause</button>
+          <button type="button" class="btn dn-primari" id="dn-acaba">Show the solution</button>
         </div>
-        <div class="dn-sol" id="dn-sol" hidden></div>
-      </section>
+        <p class="dn-pista-txt" id="dn-pista-txt" role="status"></p>
+      </div>
+
+      <div class="dn-sol" id="dn-sol" hidden></div>
     </div>
 
-    <section class="dn-regles">
-      <h2>Rules</h2>
+    <details class="dn-regles">
+      <summary>Rules</summary>
       <ul>
-        <li>Each number can be used at most once, and you don't have to use them all.</li>
-        <li>Only addition, subtraction, multiplication and division, and only with whole numbers: no negatives and no fractions (division must be exact).</li>
-        <li>Every result can be used again as one more number.</li>
-        <li>Hard level: seven numbers, one more category (150, 200, 250 and 500) and a four-digit target, from 1000 to 9999.</li>
-        <li>Whoever reaches the target wins or, if nobody does, whoever gets closest.</li>
+        <li>First the target comes out. Then you pick the numbers by tapping the categories: each tap draws one at random. When they are all out, the clock starts.</li>
+        <li>Each number can be used only once. The result of each operation becomes one more number.</li>
+        <li>Whole numbers only: no negatives and no fractions (division must be exact).</li>
+        <li>Reaching the target is a hit. If you also use every number, it's perfect.</li>
+        <li>If nobody reaches it, whoever gets closest wins.</li>
+        <li>Hard level: seven numbers, one more category (150, 200, 250 and 500) and a target from 1000 to 9999.</li>
         <li>In class: the projector shows the numbers and the time, everyone tries on paper and, at the end, the results are compared with the best solution.</li>
       </ul>
       <h3>How to play on screen</h3>
-      <p>Drag one number onto another and pick the operation from the menu that appears, with the result already worked out. You can also tap a number, an operation and another number. Both are replaced by the result, and “Undo” removes the last operation. It works with a mouse, on a phone and on a touch screen or interactive whiteboard.</p>
-    </section>
+      <p>Each operation goes on a row: drag or tap a number, a sign and another number. When the row is full the result appears, becomes one more number, and a new row opens. Tap a box to empty it; “Undo” removes the last operation.</p>
+    </details>
 
   </div>
 </main>

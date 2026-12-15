@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612132215">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612160045">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612161200">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/cifras/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/cifras/">
@@ -32,7 +32,7 @@
 <meta name="twitter:title" content="Xifres — Àlex Reyes">
 <meta name="twitter:description" content="Amb sis nombres i les quatre operacions, arriba al nombre objectiu o acosta-t'hi tant com puguis abans que s'acabi el temps.">
 <meta name="twitter:image" content="https://alexreyes.es/og-image.jpg">
-<script defer src="/assets/js/diana.js?v=202612160045"></script>
+<script defer src="/assets/js/diana.js?v=202612161200"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inici","item":"https://alexreyes.es/ca/"},{"@type":"ListItem","position":2,"name":"Docència","item":"https://alexreyes.es/ca/docencia/"},{"@type":"ListItem","position":3,"name":"Jocs i curiositats","item":"https://alexreyes.es/ca/docencia/juegos/"},{"@type":"ListItem","position":4,"name":"Xifres","item":"https://alexreyes.es/ca/docencia/juegos/cifras/"}]}</script>
 </head>
 <body>
@@ -74,90 +74,71 @@
 
     <div class="page-header dn-cap">
       <span class="section-label">Jocs i curiositats</span>
-      <h1 style="margin:0.3rem 0 0.8rem">Xifres</h1>
-      <p style="font-size:1rem;color:var(--text-soft)">Tria sis nombres, treu un objectiu de tres xifres i, amb sumes, restes, multiplicacions i divisions, arriba-hi o queda't tan a prop com puguis abans que s'acabi el temps. Al final veuràs la millor solució.</p>
+      <h1 style="margin:0.3rem 0 0.5rem">Xifres</h1>
+      <p class="dn-intro">Surt un nombre objectiu, tries els nombres per categories i, amb les quatre operacions, intentes arribar-hi abans que s'acabi el temps.</p>
     </div>
 
-    <div id="diana" class="dn" data-fase="tria">
+    <div id="diana" class="dn" data-fase="inici">
       <div class="dn-eines">
         <div class="dn-nivell" role="group" aria-label="Nivell"><button type="button" data-nivell="normal">Normal</button><button type="button" data-nivell="dificil">Difícil</button></div>
-        <label class="dn-camp">Temps per ronda <select id="dn-durada"></select></label>
-        <label class="dn-camp"><input type="checkbox" id="dn-so"> So</label>
+        <label class="dn-camp"><span class="dn-lab">Temps per ronda</span> <select id="dn-durada" aria-label="Temps per ronda"></select></label>
+        <label class="dn-camp dn-camp-so"><input type="checkbox" id="dn-so"> So</label>
         <span class="dn-espai"></span>
-        <button type="button" class="btn btn-secondary" id="dn-pantalla">Pantalla completa</button>
-        <button type="button" class="btn btn-tonal" id="dn-nova">Partida nova</button>
+        <button type="button" class="btn btn-secondary dn-nomes-gran" id="dn-pantalla">Pantalla completa</button>
+        <button type="button" class="btn btn-secondary" id="dn-nova">Partida nova</button>
       </div>
 
       <div class="dn-escena">
         <div class="dn-obj-bloc">
           <span class="dn-et">Objectiu</span>
           <span class="dn-obj" id="dn-obj" aria-live="polite">?</span>
+          <button type="button" class="btn dn-primari" id="dn-treu">Treu l'objectiu</button>
         </div>
         <div class="dn-temps">
           <span class="dn-et">Temps</span>
-          <span class="dn-seg" id="dn-seg">60</span>
+          <span class="dn-seg" id="dn-seg">45</span>
           <span class="dn-barra"><span class="dn-barra-in" id="dn-barra-in"></span></span>
         </div>
       </div>
 
-      <section class="dn-tria">
-        <h2 id="dn-pick">Tria sis nombres</h2>
-        <div class="dn-nums" id="dn-tria-nums"></div>
-        <p class="dn-nota">Cada cop que toques una categoria en surt un nombre a l'atzar. <span id="dn-falten"></span></p>
-        <div class="dn-cats">
-          <button type="button" class="dn-cat" data-cat="0"><span>Baixos</span><small>1, 2, 3</small></button>
-          <button type="button" class="dn-cat" data-cat="1"><span>Mitjans</span><small>4, 5, 6</small></button>
-          <button type="button" class="dn-cat" data-cat="2"><span>Alts</span><small>7, 8, 9, 10</small></button>
-          <button type="button" class="dn-cat" data-cat="3"><span>Grans</span><small>25, 50, 75, 100</small></button>
-          <button type="button" class="dn-cat" data-cat="4"><span>Molt grans</span><small>150, 200, 250, 500</small></button>
-        </div>
-        <div class="dn-accions">
-          <button type="button" class="btn btn-secondary" id="dn-azar">Completa a l'atzar</button>
-          <button type="button" class="btn btn-secondary" id="dn-borrar">Buida</button>
-          <button type="button" class="btn dn-primari" id="dn-lanzar">Treu l'objectiu</button>
-        </div>
-      </section>
+      <div class="dn-tria">
+        <p class="dn-tria-txt" id="dn-tria-txt" role="status"></p>
+        <div class="dn-cats"><button type="button" class="dn-cat" data-cat="0"><span>Baixos</span><small>1, 2, 3</small></button><button type="button" class="dn-cat" data-cat="1"><span>Mitjans</span><small>4, 5, 6</small></button><button type="button" class="dn-cat" data-cat="2"><span>Alts</span><small>7, 8, 9, 10</small></button><button type="button" class="dn-cat" data-cat="3"><span>Grans</span><small>25, 50, 75, 100</small></button><button type="button" class="dn-cat" data-cat="4"><span>Molt grans</span><small>150, 200, 250, 500</small></button></div>
+      </div>
 
-      <section class="dn-joc">
-        <div class="dn-tauler">
-          <div>
-            <h2>Els teus nombres</h2>
-            <div class="dn-fitxes" id="dn-fitxes"></div>
-            <div class="dn-ops" role="group" aria-label="Operacions"><button type="button" class="dn-op" data-op="+" aria-label="+">+</button><button type="button" class="dn-op" data-op="−" aria-label="−">−</button><button type="button" class="dn-op" data-op="×" aria-label="×">×</button><button type="button" class="dn-op" data-op="÷" aria-label="÷">÷</button></div>
-            <p class="dn-avis" id="dn-avis" role="status"></p>
-            <div class="dn-accions">
-              <button type="button" class="btn btn-secondary" id="dn-desfes">Desfés</button>
-              <button type="button" class="btn btn-secondary" id="dn-reinicia">Torna a començar</button>
-              <button type="button" class="btn btn-secondary" id="dn-pausa">Pausa</button>
-              <button type="button" class="btn btn-secondary" id="dn-pista">S'hi pot arribar exactament?</button>
-              <button type="button" class="btn dn-primari" id="dn-acaba">Mostra la solució</button>
-            </div>
-            <p class="dn-pista-txt" id="dn-pista-txt" role="status"></p>
-          </div>
-          <div class="dn-costat">
-            <p class="dn-et">El teu millor nombre</p>
-            <p class="dn-millor" id="dn-millor">—</p>
-            <p class="dn-et">Les teves operacions</p>
-            <ol class="dn-llista" id="dn-passos"></ol>
-          </div>
+      <div class="dn-fitxes" id="dn-fitxes"></div>
+
+      <div class="dn-joc">
+        <div class="dn-sgs" role="group"><button type="button" class="dn-sg" data-sg="+" aria-label="+">+</button><button type="button" class="dn-sg" data-sg="−" aria-label="−">−</button><button type="button" class="dn-sg" data-sg="×" aria-label="×">×</button><button type="button" class="dn-sg" data-sg="÷" aria-label="÷">÷</button></div>
+        <ol class="dn-files" id="dn-files"></ol>
+        <p class="dn-avis" id="dn-avis" role="status"></p>
+        <p class="dn-millor-l"><span class="dn-et">El teu millor nombre</span> <span class="dn-millor" id="dn-millor">—</span></p>
+        <div class="dn-accions">
+          <button type="button" class="btn btn-secondary" id="dn-desfes">Desfés</button>
+          <button type="button" class="btn btn-secondary" id="dn-pista">S'hi pot arribar?</button>
+          <button type="button" class="btn btn-secondary" id="dn-pausa">Pausa</button>
+          <button type="button" class="btn dn-primari" id="dn-acaba">Mostra la solució</button>
         </div>
-        <div class="dn-sol" id="dn-sol" hidden></div>
-      </section>
+        <p class="dn-pista-txt" id="dn-pista-txt" role="status"></p>
+      </div>
+
+      <div class="dn-sol" id="dn-sol" hidden></div>
     </div>
 
-    <section class="dn-regles">
-      <h2>Regles</h2>
+    <details class="dn-regles">
+      <summary>Regles</summary>
       <ul>
-        <li>Cada nombre es fa servir com a molt un cop, i no cal fer-los servir tots.</li>
-        <li>Només sumes, restes, multiplicacions i divisions, i només amb nombres naturals: res de negatius ni de fraccions (la divisió ha de ser exacta).</li>
-        <li>Cada resultat es pot tornar a fer servir com un nombre més.</li>
-        <li>Nivell difícil: set nombres, una categoria més (150, 200, 250 i 500) i un objectiu de quatre xifres, del 1000 al 9999.</li>
-        <li>Guanya qui arriba a l'objectiu o, si no hi arriba ningú, qui s'hi queda més a prop.</li>
+        <li>Primer surt l'objectiu. Després tries els nombres tocant les categories: cada toc en treu un a l'atzar. Quan hi són tots, comença el temps.</li>
+        <li>Cada nombre es fa servir un sol cop. El resultat de cada operació passa a ser un nombre més.</li>
+        <li>Només nombres naturals: res de negatius ni de fraccions (la divisió ha de ser exacta).</li>
+        <li>Arribar a l'objectiu és una diana. Si a més fas servir tots els nombres, és perfecte.</li>
+        <li>Si no hi arriba ningú, guanya qui s'hi queda més a prop.</li>
+        <li>Nivell difícil: set nombres, una categoria més (150, 200, 250 i 500) i un objectiu del 1000 al 9999.</li>
         <li>A classe: el projector ensenya els nombres i el temps, cadascú ho prova al seu paper i, en acabar, es comparen els resultats amb la millor solució.</li>
       </ul>
       <h3>Com es juga a la pantalla</h3>
-      <p>Arrossega un nombre damunt d'un altre i tria l'operació al menú que surt, amb el resultat ja fet. També pots tocar un nombre, una operació i un altre nombre. Tots dos es canvien pel resultat i «Desfés» treu l'última operació. Funciona amb ratolí, al mòbil i en una pantalla tàctil o pissarra digital.</p>
-    </section>
+      <p>Cada operació va en una fila: arrossega o toca un nombre, un signe i un altre nombre. En completar-la surt el resultat, que queda com un nombre més, i s'obre una altra fila. Toca una casella per buidar-la; «Desfés» treu l'última operació.</p>
+    </details>
 
   </div>
 </main>

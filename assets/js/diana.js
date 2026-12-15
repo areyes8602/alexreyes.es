@@ -1,67 +1,72 @@
-// ─── LA DIANA: joc de xifres del racó «Jocs i curiositats» (/docencia/juegos/diana/).
-// Es trien sis nombres de quatre categories segons la mida, surt a l'atzar un
-// objectiu de tres xifres i, amb les quatre operacions i abans que s'acabi el
-// temps, s'hi ha d'arribar o quedar-s'hi tan a prop com es pugui. En acabar, el
-// solucionador ensenya la millor solució (la més curta, si n'hi ha d'exacta).
-// Regles: cada nombre es fa servir com a molt un cop, només naturals (res de
-// negatius ni de fraccions: la divisió ha de ser exacta) i no cal fer-los servir
-// tots. L'idioma surt de <html lang>.
+// ─── CIFRAS: el joc de xifres del racó «Jocs i curiositats» (/docencia/juegos/cifras/).
+// L'ordre (l'Àlex, 16/12/2026): primer surt l'objectiu; després es trien els
+// nombres tocant només la categoria; quan hi ha tots, arrenca el temps. Es
+// resol escrivint operacions en files, «nombre signe nombre = resultat», com al
+// paper: arrossegant (o tocant) els nombres i els signes a les caselles de la
+// fila. Cada nombre es fa servir un sol cop; només naturals (res de negatius ni
+// de fraccions); s'hi pot arribar sense fer-los servir tots, però si s'hi arriba
+// fent-los servir tots és «perfecte». En acabar, el solucionador ensenya la
+// millor solució i, si n'hi ha, la perfecta. L'idioma surt de <html lang>.
 (function () {
   'use strict';
   const L = typeof document !== 'undefined' ? (document.documentElement.lang || 'es').slice(0, 2) : 'es';
+  const NOMBRE = { es: ['', '', '', '', '', '', 'seis', 'siete'], ca: ['', '', '', '', '', '', 'sis', 'set'], en: ['', '', '', '', '', '', 'six', 'seven'] };
   const TT = {
     es: {
-      pick: n => `Elige ${['', '', '', '', '', '', 'seis', 'siete'][n]} números`, faltan: n => n === 1 ? 'Falta 1 número' : `Faltan ${n} números`,
-      azar: 'Completar al azar', borrar: 'Vaciar', lanzar: 'Sacar el objetivo',
-      objetivo: 'Objetivo', tiempo: 'Tiempo', seg: 's', pausa: 'Pausa', sigue: 'Seguir',
-      acabar: 'Ver la solución', nueva: 'Nueva partida', deshacer: 'Deshacer', reiniciar: 'Volver a empezar',
-      tuyo: 'Tu mejor número', ninguno: '—', a: d => d === 0 ? '¡exacto!' : `a ${d}`,
-      sol: 'La mejor solución', solExacta: 'Se puede llegar exactamente:', solCerca: d => `No se puede llegar exactamente. Lo más cerca posible, a ${d}:`,
-      yaEsta: 'El objetivo ya está entre los números.', fin: '¡Tiempo!', ganaste: '¡Diana! Has llegado al objetivo.',
-      igual: 'Has llegado tan cerca como se podía.', neg: 'Solo números naturales: el resultado no puede ser negativo ni cero.',
-      div: 'La división tiene que ser exacta.', pasos: 'Tus operaciones', sinPasos: 'Arrastra un número encima de otro, o toca un número, una operación y otro número.',
-      buscando: 'Buscando la mejor solución…', siEs: 'Sí: se puede llegar exactamente.', noEs: d => `No se puede llegar exactamente: lo más cerca posible queda a ${d}.`, menu: 'Elige la operación', cancela: 'Cancelar', pantalla: 'Pantalla completa', sonido: 'Sonido',
-      durada: 'Tiempo por ronda', objetivoOculto: '¿?',
+      treu: 'Sacar el objetivo', tria: n => `Elige ${NOMBRE.es[n]} números tocando las categorías`,
+      falten: n => n === 1 ? 'Falta 1' : `Faltan ${n}`,
+      seg: 's', pausa: 'Pausa', sigue: 'Seguir',
+      a: d => d === 0 ? '¡exacto!' : `a ${d}`,
+      sol: 'La mejor solución', perfecta: 'Solución perfecta, con todos los números',
+      noPerfecta: 'No hay ninguna solución exacta que use todos los números.',
+      solExacta: 'Se puede llegar exactamente:', solCerca: d => `No se puede llegar exactamente. Lo más cerca posible, a ${d}:`,
+      yaEsta: 'El objetivo ya está entre los números.', fin: '¡Tiempo!',
+      exacte: '¡Diana! Has llegado al objetivo. ¿Y usando todos los números?',
+      perfecte: '¡Perfecto! Has llegado al objetivo usando todos los números.',
+      neg: 'Solo números naturales: pon el mayor delante para restar.',
+      div: 'La división tiene que ser exacta.',
+      buscando: 'Buscando la mejor solución…',
+      siEs: 'Sí: se puede llegar exactamente.', noEs: d => `No exactamente: como mucho, a ${d}.`,
     },
     ca: {
-      pick: n => `Tria ${['', '', '', '', '', '', 'sis', 'set'][n]} nombres`, faltan: n => n === 1 ? 'Falta 1 nombre' : `Falten ${n} nombres`,
-      azar: "Completa a l'atzar", borrar: 'Buida', lanzar: "Treu l'objectiu",
-      objetivo: 'Objectiu', tiempo: 'Temps', seg: 's', pausa: 'Pausa', sigue: 'Continua',
-      acabar: 'Mostra la solució', nueva: 'Partida nova', deshacer: 'Desfés', reiniciar: 'Torna a començar',
-      tuyo: 'El teu millor nombre', ninguno: '—', a: d => d === 0 ? 'exacte!' : `a ${d}`,
-      sol: 'La millor solució', solExacta: "S'hi pot arribar exactament:", solCerca: d => `No s'hi pot arribar exactament. El més a prop possible, a ${d}:`,
-      yaEsta: "L'objectiu ja és entre els nombres.", fin: 'Temps!', ganaste: "Diana! Has arribat a l'objectiu.",
-      igual: "Hi has arribat tan a prop com es podia.", neg: 'Només nombres naturals: el resultat no pot ser negatiu ni zero.',
-      div: 'La divisió ha de ser exacta.', pasos: 'Les teves operacions', sinPasos: "Arrossega un nombre damunt d'un altre, o toca un nombre, una operació i un altre nombre.",
-      buscando: 'Buscant la millor solució…', siEs: "Sí: s'hi pot arribar exactament.", noEs: d => `No s'hi pot arribar exactament: el més a prop possible queda a ${d}.`, menu: "Tria l'operació", cancela: 'Cancel·la', pantalla: 'Pantalla completa', sonido: 'So',
-      durada: 'Temps per ronda', objetivoOculto: '?',
+      treu: "Treu l'objectiu", tria: n => `Tria ${NOMBRE.ca[n]} nombres tocant les categories`,
+      falten: n => n === 1 ? 'En falta 1' : `En falten ${n}`,
+      seg: 's', pausa: 'Pausa', sigue: 'Continua',
+      a: d => d === 0 ? 'exacte!' : `a ${d}`,
+      sol: 'La millor solució', perfecta: 'Solució perfecta, amb tots els nombres',
+      noPerfecta: 'No hi ha cap solució exacta que faci servir tots els nombres.',
+      solExacta: "S'hi pot arribar exactament:", solCerca: d => `No s'hi pot arribar exactament. El més a prop possible, a ${d}:`,
+      yaEsta: "L'objectiu ja és entre els nombres.", fin: 'Temps!',
+      exacte: "Diana! Has arribat a l'objectiu. I fent servir tots els nombres?",
+      perfecte: "Perfecte! Has arribat a l'objectiu fent servir tots els nombres.",
+      neg: 'Només nombres naturals: posa el més gran davant per restar.',
+      div: 'La divisió ha de ser exacta.',
+      buscando: 'Buscant la millor solució…',
+      siEs: "Sí: s'hi pot arribar exactament.", noEs: d => `No exactament: com a molt, a ${d}.`,
     },
     en: {
-      pick: n => `Pick ${['', '', '', '', '', '', 'six', 'seven'][n]} numbers`, faltan: n => n === 1 ? '1 number left' : `${n} numbers left`,
-      azar: 'Fill at random', borrar: 'Clear', lanzar: 'Draw the target',
-      objetivo: 'Target', tiempo: 'Time', seg: 's', pausa: 'Pause', sigue: 'Resume',
-      acabar: 'Show the solution', nueva: 'New game', deshacer: 'Undo', reiniciar: 'Start over',
-      tuyo: 'Your best number', ninguno: '—', a: d => d === 0 ? 'exact!' : `${d} away`,
-      sol: 'The best solution', solExacta: 'It can be reached exactly:', solCerca: d => `It can't be reached exactly. The closest possible, ${d} away:`,
-      yaEsta: 'The target is already one of the numbers.', fin: "Time's up!", ganaste: 'On target! You reached it.',
-      igual: 'You got as close as possible.', neg: 'Whole numbers only: the result cannot be negative or zero.',
-      div: 'The division must be exact.', pasos: 'Your operations', sinPasos: 'Drag one number onto another, or tap a number, an operation and another number.',
-      buscando: 'Looking for the best solution…', siEs: 'Yes: it can be reached exactly.', noEs: d => `It can't be reached exactly: the closest possible is ${d} away.`, menu: 'Choose the operation', cancela: 'Cancel', pantalla: 'Full screen', sonido: 'Sound',
-      durada: 'Time per round', objetivoOculto: '?',
+      treu: 'Draw the target', tria: n => `Pick ${NOMBRE.en[n]} numbers by tapping the categories`,
+      falten: n => `${n} left`,
+      seg: 's', pausa: 'Pause', sigue: 'Resume',
+      a: d => d === 0 ? 'exact!' : `${d} away`,
+      sol: 'The best solution', perfecta: 'Perfect solution, using every number',
+      noPerfecta: 'There is no exact solution that uses every number.',
+      solExacta: 'It can be reached exactly:', solCerca: d => `It can't be reached exactly. The closest possible, ${d} away:`,
+      yaEsta: 'The target is already one of the numbers.', fin: "Time's up!",
+      exacte: 'On target! Can you do it using every number?',
+      perfecte: 'Perfect! You reached the target using every number.',
+      neg: 'Whole numbers only: put the bigger number first to subtract.',
+      div: 'The division must be exact.',
+      buscando: 'Looking for the best solution…',
+      siEs: 'Yes: it can be reached exactly.', noEs: d => `Not exactly: ${d} away at best.`,
     },
   };
   const TX = TT[L] || TT.es;
 
-  // Les quatre categories, de petita a gran (l'Àlex, 15/12/2026). Cada clic
-  // en treu un a l'atzar.
-  const CATS = [
-    [1, 2, 3],
-    [4, 5, 6],
-    [7, 8, 9, 10],
-    [25, 50, 75, 100],
-  ];
-  // Els dos nivells (l'Àlex, 15/12/2026). El difícil afegeix una cinquena
-  // categoria, un setè nombre i un objectiu de quatre xifres.
+  // Les categories, de petita a gran (l'Àlex, 15/12/2026). Cada toc en treu un a l'atzar.
+  const CATS = [[1, 2, 3], [4, 5, 6], [7, 8, 9, 10], [25, 50, 75, 100]];
+  // Els dos nivells. El difícil afegeix una cinquena categoria, un setè
+  // nombre i un objectiu de quatre xifres.
   const NIVELLS = {
     normal: { cats: CATS, n: 6, min: 100, max: 999, durada: 45 },
     dificil: { cats: CATS.concat([[150, 200, 250, 500]]), n: 7, min: 1000, max: 9999, durada: 90 },
@@ -69,25 +74,27 @@
   const OPS = { '+': (a, b) => a + b, '−': (a, b) => a - b, '×': (a, b) => a * b, '÷': (a, b) => a / b };
   const DURADES = [30, 45, 60, 90, 120, 180];
 
-  // ─── El solucionador: cerca exhaustiva sobre els sis nombres. Cada pas treu
-  // dos nombres i hi posa el resultat, de manera que tots els estats amb els
-  // mateixos nombres (ordenats) són equivalents i es visiten un sol cop. Torna
-  // la distància mínima a l'objectiu i, d'entre les solucions amb aquella
-  // distància, la que té menys passos i, a igualtat, nombres pel camí més
-  // petits. Primer es busca sense passar de SOSTRE als passos intermedis (una
-  // solució que es pugui fer a mà, sense 150 × 100 = 15000) i només si així no
-  // s'hi arriba exactament es busca sense límit, per si hi ha res millor.
+  // ─── El solucionador: cerca exhaustiva. Cada pas treu dos nombres i hi posa
+  // el resultat, així que dos estats amb els mateixos nombres (ordenats) són
+  // equivalents i es visiten un sol cop. Torna la distància mínima i, d'entre
+  // les solucions que hi arriben, la de menys passos i, a igualtat, nombres pel
+  // camí més petits. Primer sense passar de SOSTRE als passos intermedis (que
+  // es pugui fer a mà) i, si així no s'hi arriba, sense límit.
   const SOSTRE = 2000;
   function resol(nums, objectiu) {
-    const a = cerca(nums, objectiu, Math.max(SOSTRE, 2 * objectiu));
-    if (a.d === 0) return a;
-    const b = cerca(nums, objectiu, Infinity);
-    return b.d < a.d ? b : a;
+    const s = Math.max(SOSTRE, 2 * objectiu);
+    let a = cerca(nums, objectiu, s);
+    if (a.d !== 0) { const b = cerca(nums, objectiu, Infinity); if (b.d < a.d) a = b; }
+    // La perfecta: exacta i amb tots els nombres.
+    a.perfecta = a.d !== 0 ? null
+      : a.passos.length === nums.length - 1 ? a.passos
+      : (perfecta(nums, objectiu, s) || perfecta(nums, objectiu, Infinity));
+    return a;
   }
   function cerca(nums, objectiu, sostre) {
     let millor = { d: Infinity, passos: null, valor: null, max: Infinity };
-    const maxDe = passos => passos.reduce((m, p) => Math.max(m, p[3]), 0);
     const vist = new Set();
+    const maxDe = passos => passos.reduce((m, p) => Math.max(m, p[3]), 0);
     const mira = (v, passos) => {
       const d = Math.abs(v - objectiu);
       if (d > millor.d) return;
@@ -120,8 +127,32 @@
     })(nums.slice(), []);
     return millor;
   }
-  // Per a les proves des de la consola o node.
-  if (typeof module !== 'undefined') { module.exports = { resol, CATS, NIVELLS }; return; }
+  // Una solució exacta que fa servir tots els nombres, o null.
+  function perfecta(nums, objectiu, sostre) {
+    const vist = new Set();
+    let trobada = null;
+    (function rec(vals, passos) {
+      if (trobada) return;
+      if (vals.length === 1) { if (vals[0] === objectiu) trobada = passos; return; }
+      const clau = vals.slice().sort((x, y) => x - y).join(',');
+      if (vist.has(clau)) return;
+      vist.add(clau);
+      for (let i = 0; i < vals.length && !trobada; i++) for (let j = i + 1; j < vals.length && !trobada; j++) {
+        const a = Math.max(vals[i], vals[j]), b = Math.min(vals[i], vals[j]);
+        const resta = vals.filter((_, k) => k !== i && k !== j);
+        const prova = (op, r) => {
+          if (trobada || r > sostre) return;
+          resta.push(r); rec(resta, passos.concat([[a, op, b, r]])); resta.pop();
+        };
+        prova('+', a + b);
+        if (a > b) prova('−', a - b);
+        prova('×', a * b);
+        if (a % b === 0) prova('÷', a / b);
+      }
+    })(nums.slice(), []);
+    return trobada;
+  }
+  if (typeof module !== 'undefined') { module.exports = { resol, perfecta, CATS, NIVELLS }; return; }
   window.Diana = { resol };
 
   const arrel = document.getElementById('diana');
@@ -129,9 +160,10 @@
   const $ = s => arrel.querySelector(s);
   const atzar = arr => arr[Math.floor(Math.random() * arr.length)];
 
+  // fase: inici → roda → tria → joc → fi
   const E = {
-    fase: 'tria', nivell: 'normal', nums: [], objectiu: null, durada: 45, queda: 0, rellotge: null, pausa: false,
-    fitxes: [], passos: [], sel: null, op: null, millor: null, solucio: null, so: true,
+    fase: 'inici', nivell: 'normal', nums: [], objectiu: null, durada: 45, queda: 0, rellotge: null, roda: null, pausa: false,
+    fitxes: [], files: [], millor: null, solucio: null, so: true, avis: '', avisOk: false, pista: '',
   };
   try {
     const nv = localStorage.getItem('diana-nivell'); if (NIVELLS[nv]) E.nivell = nv;
@@ -141,22 +173,22 @@
   } catch (e) {}
   const NV = () => NIVELLS[E.nivell];
 
-  // ─── El solucionador va en un Worker: amb set nombres pot trigar un segon i
-  // el rellotge no s'ha d'aturar. Si no n'hi ha, es fa aquí mateix.
+  // ─── El solucionador va en un Worker (amb set nombres pot trigar un parell
+  // de segons i el rellotge no s'ha d'aturar). Si no n'hi ha, aquí mateix.
   let worker = null, torn = 0;
   try {
-    const codi = `const SOSTRE = ${SOSTRE};\n${cerca.toString()}\n${resol.toString()}\n` +
+    const codi = `const SOSTRE = ${SOSTRE};\n${cerca.toString()}\n${perfecta.toString()}\n${resol.toString()}\n` +
       'onmessage = e => postMessage({ torn: e.data.torn, s: resol(e.data.nums, e.data.obj) });';
     worker = new Worker(URL.createObjectURL(new Blob([codi], { type: 'text/javascript' })));
-    worker.onmessage = e => { if (e.data.torn === torn) { E.solucio = e.data.s; pintaSolucio(); } };
+    worker.onmessage = e => { if (e.data.torn === torn) { E.solucio = e.data.s; if (E.pista) pista(); else pinta(); } };
   } catch (e) { worker = null; }
   function demanaSolucio() {
     E.solucio = null; torn++;
     if (worker) worker.postMessage({ torn, nums: E.nums.slice(), obj: E.objectiu });
-    else setTimeout(() => { E.solucio = resol(E.nums, E.objectiu); pintaSolucio(); }, 0);
+    else setTimeout(() => { E.solucio = resol(E.nums, E.objectiu); pinta(); }, 0);
   }
 
-  // ─── So: un toc curt els últims cinc segons i un altre de més llarg en acabar.
+  // ─── So: un toc curt els últims cinc segons i un de llarg en acabar.
   let ctx = null;
   function to(freq, ms) {
     if (!E.so) return;
@@ -170,52 +202,70 @@
     } catch (e) {}
   }
 
+  const filaActiva = () => E.files[E.files.length - 1];
+  const fet = f => f.r != null;
+  const avis = (t, ok) => { E.avis = t || ''; E.avisOk = !!ok; };
+
+  // ─── Pintar.
   function pinta() {
     arrel.dataset.fase = E.fase;
-    // Els sis nombres triats.
-    const caselles = [];
-    for (let i = 0; i < NV().n; i++) caselles.push(`<span class="dn-n${E.nums[i] == null ? ' buit' : ''}">${E.nums[i] ?? ''}</span>`);
-    $('#dn-tria-nums').innerHTML = caselles.join('');
-    const falten = NV().n - E.nums.length;
-    $('#dn-pick').textContent = TX.pick(NV().n);
     arrel.dataset.nivell = E.nivell;
-    arrel.querySelectorAll('[data-nivell]').forEach(b => { b.classList.toggle('on', b.dataset.nivell === E.nivell); b.disabled = E.fase === 'joc' || E.fase === 'roda'; b.setAttribute('aria-pressed', b.dataset.nivell === E.nivell); });
-    $('#dn-falten').textContent = falten ? TX.faltan(falten) : '';
-    arrel.querySelectorAll('[data-cat]').forEach(b => { b.disabled = falten === 0; b.hidden = +b.dataset.cat >= NV().cats.length; });
-    $('#dn-azar').disabled = falten === 0;
-    $('#dn-borrar').disabled = E.nums.length === 0;
-    $('#dn-lanzar').disabled = falten !== 0;
-    // L'objectiu.
-    $('#dn-obj').textContent = E.objectiu == null ? TX.objetivoOculto : E.objectiu;
-    pintaTemps();
-    if (E.fase === 'tria') return;
-    // Les fitxes de joc.
-    $('#dn-fitxes').innerHTML = E.fitxes.map((f, i) => f.usada ? '' :
-      `<button type="button" class="dn-f${f.nou ? ' nou' : ''}${E.sel === i ? ' on' : ''}" data-f="${i}"${E.fase !== 'joc' ? ' disabled' : ''}>${f.v}</button>`).join('');
-    arrel.querySelectorAll('[data-op]').forEach(b => {
-      b.classList.toggle('on', E.op === b.dataset.op);
-      b.disabled = E.fase !== 'joc' || E.sel == null;
+    arrel.querySelectorAll('[data-nivell]').forEach(b => {
+      const on = b.dataset.nivell === E.nivell;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+      b.disabled = E.fase === 'joc' || E.fase === 'roda';
     });
-    $('#dn-desfes').disabled = E.fase !== 'joc' || !E.passos.length;
-    $('#dn-reinicia').disabled = E.fase !== 'joc' || !E.passos.length;
-    $('#dn-passos').innerHTML = E.passos.length
-      ? E.passos.map(p => `<li>${p[0]} ${p[1]} ${p[2]} = <strong>${p[3]}</strong></li>`).join('')
-      : `<li class="dn-buit">${TX.sinPasos}</li>`;
-    $('#dn-millor').innerHTML = E.millor == null ? TX.ninguno
-      : `<strong>${E.millor}</strong> <span>(${TX.a(Math.abs(E.millor - E.objectiu))})</span>`;
+    $('#dn-obj').textContent = E.objectiu == null ? '?' : E.objectiu;
+    $('#dn-treu').hidden = E.fase !== 'inici';
+    pintaTemps();
+    // La tria: les caselles dels nombres i les categories.
+    const n = NV().n, falten = n - E.nums.length;
+    $('#dn-tria-txt').textContent = E.fase === 'tria' ? (falten ? `${TX.tria(n)} · ${TX.falten(falten)}` : '') : '';
+    arrel.querySelectorAll('[data-cat]').forEach(b => {
+      b.hidden = +b.dataset.cat >= NV().cats.length;
+      b.disabled = E.fase !== 'tria' || falten === 0;
+    });
+    // Els nombres: a la tria, els triats; al joc, els que queden lliures.
+    if (E.fase === 'joc' || E.fase === 'fi') {
+      $('#dn-fitxes').innerHTML = E.fitxes.map((f, i) => f.usada || f.fila ? '' :
+        `<button type="button" class="dn-f${f.nou ? ' nou' : ''}" data-f="${i}"${E.fase !== 'joc' ? ' disabled' : ''}>${f.v}</button>`).join('');
+    } else {
+      const cs = [];
+      for (let i = 0; i < n; i++) cs.push(`<span class="dn-f${E.nums[i] == null ? ' buit' : ''}">${E.nums[i] ?? ''}</span>`);
+      $('#dn-fitxes').innerHTML = cs.join('');
+    }
+    arrel.querySelectorAll('.dn-sg').forEach(b => { b.disabled = E.fase !== 'joc'; });
+    pintaFiles();
+    $('#dn-millor').innerHTML = E.millor == null ? '—'
+      : `<strong>${E.millor}</strong> <span>${TX.a(Math.abs(E.millor - E.objectiu))}</span>`;
+    $('#dn-avis').textContent = E.avis;
+    $('#dn-avis').classList.toggle('ok', E.avisOk);
+    $('#dn-pista-txt').textContent = E.pista;
+    $('#dn-desfes').disabled = E.fase !== 'joc' || !E.files.some(f => fet(f) || f.a != null || f.b != null || f.op);
     $('#dn-pausa').textContent = E.pausa ? TX.sigue : TX.pausa;
-    $('#dn-pista').disabled = E.fase !== 'joc';
-    if (E.fase !== 'joc') { $('#dn-pista-txt').textContent = ''; tancaMenu(); }
     $('#dn-pausa').disabled = E.fase !== 'joc';
-    $('#dn-acaba').hidden = E.fase !== 'joc';
+    $('#dn-pista').disabled = E.fase !== 'joc';
+    $('#dn-acaba').disabled = E.fase !== 'joc';
     pintaSolucio();
   }
 
   function pintaTemps() {
-    const total = E.durada, q = E.fase === 'tria' ? total : E.queda;
+    const total = E.durada, q = E.fase === 'joc' || E.fase === 'fi' ? E.queda : total;
     $('#dn-seg').textContent = q;
     $('#dn-barra-in').style.transform = `scaleX(${Math.max(0, q / total)})`;
     arrel.classList.toggle('dn-urgent', E.fase === 'joc' && q <= 10);
+  }
+
+  // Les files de càlcul: les fetes, com al paper; l'activa, amb caselles.
+  function pintaFiles() {
+    const ul = $('#dn-files');
+    if (E.fase !== 'joc' && E.fase !== 'fi') { ul.innerHTML = ''; return; }
+    ul.innerHTML = E.files.map(f => {
+      if (fet(f)) return `<li class="dn-fila feta">${E.fitxes[f.a].v} ${f.op} ${E.fitxes[f.b].v} = <strong>${f.r}</strong></li>`;
+      if (E.fase !== 'joc') return '';
+      const cas = (tipus, val) => `<button type="button" class="dn-cas${val == null ? ' buida' : ''}${tipus === 'op' ? ' dn-cas-op' : ''}" data-cas="${tipus}">${val ?? ''}</button>`;
+      return `<li class="dn-fila activa">${cas('a', f.a != null ? E.fitxes[f.a].v : null)}${cas('op', f.op)}${cas('b', f.b != null ? E.fitxes[f.b].v : null)}<span class="dn-igual">=</span><span class="dn-res">?</span></li>`;
+    }).join('');
   }
 
   function pintaSolucio() {
@@ -223,68 +273,49 @@
     if (E.fase !== 'fi') { caixa.hidden = true; return; }
     caixa.hidden = false;
     const s = E.solucio;
-    if (!s) { caixa.innerHTML = `<h2>${TX.sol}</h2><p>${TX.buscando}</p>`; return; }
-    let cap = '';
-    const dUsuari = E.millor == null ? Infinity : Math.abs(E.millor - E.objectiu);
-    if (dUsuari === 0) cap = `<p class="dn-ok">${TX.ganaste}</p>`;
-    else if (dUsuari === s.d) cap = `<p class="dn-ok">${TX.igual}</p>`;
+    if (!s) { caixa.innerHTML = `<p>${TX.buscando}</p>`; return; }
+    const llista = ps => `<ol class="dn-llista">${ps.map(p => `<li>${p[0]} ${p[1]} ${p[2]} = <strong>${p[3]}</strong></li>`).join('')}</ol>`;
     const intro = !s.passos.length ? TX.yaEsta : s.d === 0 ? TX.solExacta : TX.solCerca(s.d);
-    caixa.innerHTML = `<h2>${TX.sol}</h2>${cap}<p>${intro}</p>
-      <ol class="dn-llista">${s.passos.map(p => `<li>${p[0]} ${p[1]} ${p[2]} = <strong>${p[3]}</strong></li>`).join('')}</ol>
-      <p class="dn-final"><strong>${s.valor}</strong>${s.d ? ` <span>(${TX.a(s.d)})</span>` : ''}</p>`;
+    let html = `<div class="dn-sol-bloc"><h2>${TX.sol}</h2><p>${intro}</p>${llista(s.passos)}</div>`;
+    if (s.d === 0 && s.perfecta && s.perfecta !== s.passos) html += `<div class="dn-sol-bloc"><h2>${TX.perfecta}</h2>${llista(s.perfecta)}</div>`;
+    else if (s.d === 0 && !s.perfecta) html += `<div class="dn-sol-bloc"><p class="dn-gris">${TX.noPerfecta}</p></div>`;
+    caixa.innerHTML = html;
   }
 
-  // ─── La fase de tria.
-  arrel.addEventListener('click', ev => {
-    const b = ev.target.closest('button');
-    if (!b || b.disabled) return;
-    if (b.dataset.cat != null && E.nums.length < NV().n) { E.nums.push(atzar(NV().cats[+b.dataset.cat])); pinta(); }
-    else if (b.dataset.nivell) canviaNivell(b.dataset.nivell);
-    else if (b.id === 'dn-azar') { while (E.nums.length < NV().n) E.nums.push(atzar(atzar(NV().cats))); pinta(); }
-    else if (b.id === 'dn-borrar') { E.nums = []; pinta(); }
-    else if (b.id === 'dn-lanzar') comença();
-    else if (b.dataset.f != null) triaFitxa(+b.dataset.f);
-    else if (b.dataset.op) { E.op = b.dataset.op; pinta(); }
-    else if (b.id === 'dn-desfes') desfes();
-    else if (b.id === 'dn-reinicia') { while (E.passos.length) desfes(true); pinta(); }
-    else if (b.id === 'dn-pausa') { E.pausa = !E.pausa; pinta(); }
-    else if (b.id === 'dn-acaba') acaba();
-    else if (b.id === 'dn-pista') pista();
-    else if (b.dataset.menu != null) { const [i, j, op] = b.dataset.menu.split('|'); tancaMenu(); aplica(+i, +j, op); }
-    else if (b.id === 'dn-menu-no') tancaMenu();
-    else if (b.id === 'dn-nova') nova();
-    else if (b.id === 'dn-pantalla') pantalla();
-  });
-  $('#dn-durada').addEventListener('change', ev => {
-    E.durada = +ev.target.value;
-    try { localStorage.setItem('diana-durada-' + E.nivell, E.durada); } catch (e) {}
-    pinta();
-  });
-  $('#dn-so').addEventListener('change', ev => {
-    E.so = ev.target.checked;
-    try { localStorage.setItem('diana-so', E.so ? '1' : '0'); } catch (e) {}
-  });
-
-  function comença() {
-    // L'objectiu «roda» uns instants abans de quedar-se quiet.
-    E.fase = 'roda'; arrel.dataset.fase = 'roda';
+  // ─── Les fases.
+  function treu() {
+    E.fase = 'roda'; pinta();
     const { min, max } = NV(), aObj = () => min + Math.floor(Math.random() * (max - min + 1));
     const fi = aObj();
     let n = 0;
-    const roda = E.roda = setInterval(() => {
+    E.roda = setInterval(() => {
       $('#dn-obj').textContent = aObj();
       if (++n >= 14) {
-        clearInterval(roda); E.roda = null;
-        E.objectiu = fi;
-        E.fitxes = E.nums.map(v => ({ v, usada: false }));
-        E.passos = []; E.sel = null; E.op = null; E.pausa = false;
-        E.millor = millorDe();
-        demanaSolucio();
-        E.queda = E.durada; E.fase = 'joc';
-        pinta();
-        E.rellotge = setInterval(tic, 1000);
+        clearInterval(E.roda); E.roda = null;
+        E.objectiu = fi; E.fase = 'tria'; pinta();
       }
     }, 60);
+  }
+
+  let espera = null;
+  function triaCat(c) {
+    if (E.fase !== 'tria' || E.nums.length >= NV().n) return;
+    E.nums.push(atzar(NV().cats[c]));
+    pinta();
+    if (E.nums.length === NV().n) espera = setTimeout(comença, 600);
+  }
+
+  function comença() {
+    espera = null;
+    if (E.fase !== 'tria') return;
+    E.fitxes = E.nums.map(v => ({ v }));
+    E.files = [{ a: null, op: null, b: null, r: null }];
+    E.pausa = false; avis(''); E.pista = '';
+    E.millor = millorDe();
+    demanaSolucio();
+    E.queda = E.durada; E.fase = 'joc';
+    pinta();
+    E.rellotge = setInterval(tic, 1000);
   }
 
   function tic() {
@@ -297,9 +328,19 @@
 
   function acaba(perTemps) {
     clearInterval(E.rellotge);
-    if (perTemps) to(523, 700);
-    E.fase = 'fi'; E.sel = null; E.op = null; E.pausa = false;
-    if (perTemps) avis(TX.fin);
+    if (perTemps) { to(523, 700); avis(TX.fin); }
+    // El que hi hagi a la fila a mig fer torna als nombres.
+    const f = filaActiva();
+    if (f && !fet(f)) { buidaFila(f); E.files.pop(); }
+    E.fase = 'fi'; E.pausa = false;
+    pinta();
+  }
+
+  function nova() {
+    clearInterval(E.rellotge); clearInterval(E.roda); clearTimeout(espera); E.roda = null;
+    Object.assign(E, { fase: 'inici', nums: [], objectiu: null, fitxes: [], files: [], millor: null, solucio: null, pausa: false, pista: '' });
+    avis('');
+    torn++;
     pinta();
   }
 
@@ -315,73 +356,114 @@
     nova();
   }
 
-  function nova() {
-    clearInterval(E.rellotge); clearInterval(E.roda); E.roda = null;
-    Object.assign(E, { fase: 'tria', nums: [], objectiu: null, fitxes: [], passos: [], sel: null, op: null, millor: null, solucio: null, pausa: false }); torn++;
-    $('#dn-avis').textContent = '';
+  // ─── Les files. Una fitxa a la fila activa té `fila: true` i surt dels lliures.
+  function posaNombre(i, lloc) {
+    const f = filaActiva();
+    if (E.fase !== 'joc' || !f || fet(f)) return;
+    const fx = E.fitxes[i];
+    if (!fx || fx.usada || fx.fila) return;
+    lloc = lloc || (f.a == null ? 'a' : f.b == null ? 'b' : null);
+    if (!lloc || lloc === 'op') return;
+    if (f[lloc] != null) E.fitxes[f[lloc]].fila = false;
+    f[lloc] = i; fx.fila = true;
+    avis('');
+    comprova();
+  }
+  function posaSigne(op) {
+    const f = filaActiva();
+    if (E.fase !== 'joc' || !f || fet(f)) return;
+    f.op = op; avis('');
+    comprova();
+  }
+  function treuDeCasella(tipus) {
+    const f = filaActiva();
+    if (!f || fet(f)) return;
+    if (tipus === 'op') f.op = null;
+    else if (f[tipus] != null) { E.fitxes[f[tipus]].fila = false; f[tipus] = null; }
+    avis(''); pinta();
+  }
+  function buidaFila(f) {
+    ['a', 'b'].forEach(k => { if (f[k] != null) E.fitxes[f[k]].fila = false; f[k] = null; });
+    f.op = null;
+  }
+  // Quan la fila és plena: si l'operació val, es fa i se n'obre una altra.
+  function comprova() {
+    const f = filaActiva();
+    if (f.a == null || f.b == null || !f.op) return pinta();
+    const a = E.fitxes[f.a].v, b = E.fitxes[f.b].v, r = OPS[f.op](a, b);
+    if (f.op === '−' && r <= 0) { avis(TX.neg); return pinta(); }
+    if (f.op === '÷' && !Number.isInteger(r)) { avis(TX.div); return pinta(); }
+    E.fitxes[f.a].fila = E.fitxes[f.b].fila = false;
+    E.fitxes[f.a].usada = E.fitxes[f.b].usada = true;
+    E.fitxes.forEach(x => { x.nou = false; });
+    E.fitxes.push({ v: r, nou: true });
+    f.r = r;
+    E.millor = millorDe();
+    const lliures = E.fitxes.filter(x => !x.usada).length;
+    if (r === E.objectiu && lliures === 1) { avis(TX.perfecte, true); return acaba(); }
+    if (r === E.objectiu) avis(TX.exacte, true);
+    if (lliures > 1) E.files.push({ a: null, op: null, b: null, r: null });
     pinta();
   }
-
-  // ─── El tauler: nombre, operació, nombre.
-  function triaFitxa(i) {
-    if (E.fase !== 'joc') return;
-    if (E.sel == null || E.op == null) { E.sel = E.sel === i ? null : i; E.op = null; pinta(); return; }
-    if (i === E.sel) { E.sel = null; E.op = null; pinta(); return; }
-    aplica(E.sel, i, E.op);
-  }
-
-  // Fa l'operació entre dues fitxes (en aquest ordre) i hi posa el resultat.
-  function aplica(i, j, op) {
-    const a = E.fitxes[i].v, b = E.fitxes[j].v;
-    const r = OPS[op](a, b);
-    if (op === '−' && r <= 0) return avis(TX.neg);
-    if (op === '÷' && !Number.isInteger(r)) return avis(TX.div);
-    E.fitxes[i].usada = true; E.fitxes[j].usada = true;
-    E.fitxes.forEach(f => { f.nou = false; });
-    E.fitxes.push({ v: r, usada: false, nou: true, de: [i, j] });
-    E.passos.push([a, op, b, r]);
-    E.sel = null; E.op = null;
-    $('#dn-avis').textContent = '';
-    E.millor = millorDe();
+  function desfes() {
+    const f = filaActiva();
+    if (f && !fet(f) && (f.a != null || f.b != null || f.op)) { buidaFila(f); avis(''); return pinta(); }
+    // La darrera fila feta: se'n treu el resultat i tornen els dos nombres.
+    if (f && !fet(f)) E.files.pop();
+    const g = filaActiva();
+    if (!g) { E.files = [{ a: null, op: null, b: null, r: null }]; return pinta(); }
+    E.fitxes.pop();
+    E.fitxes[g.a].usada = E.fitxes[g.b].usada = false;
+    g.r = null; buidaFila(g);
+    E.millor = millorDe(); avis('');
     pinta();
-    if (r === E.objectiu) acaba();
   }
-
-  function desfes(callat) {
-    const f = E.fitxes.pop();
-    if (!f || !f.de) { if (f) E.fitxes.push(f); return; }
-    f.de.forEach(k => { E.fitxes[k].usada = false; });
-    E.passos.pop();
-    E.sel = null; E.op = null;
-    E.millor = millorDe();
-    if (!callat) pinta();
-  }
-
   // El millor nombre que s'ha tingut a la mà (també els de partida).
   function millorDe() {
     let m = null;
     E.fitxes.forEach(f => { if (m == null || Math.abs(f.v - E.objectiu) < Math.abs(m - E.objectiu)) m = f.v; });
     return m;
   }
-
-  function avis(t) { $('#dn-avis').textContent = t; }
-
-  // Si es pot arribar exactament, sense dir com.
   function pista() {
-    if (!E.solucio) { avis(TX.buscando); setTimeout(() => { if (E.fase === 'joc') pista(); }, 400); return; }
-    $('#dn-avis').textContent = '';
-    $('#dn-pista-txt').textContent = E.solucio.d === 0 ? TX.siEs : TX.noEs(E.solucio.d);
+    E.pista = !E.solucio ? TX.buscando : E.solucio.d === 0 ? TX.siEs : TX.noEs(E.solucio.d);
+    pinta();
   }
 
-  // ─── Arrossegar: una fitxa damunt d'una altra obre el menú amb les quatre
-  // operacions, ja fetes, i s'hi tria la bona. Amb punter (ratolí, dit o
-  // llapis): serveix igual a l'ordinador, a la tauleta i a la pissarra digital.
-  // Al menú, la resta i la divisió van en l'ordre que dona un natural.
+  // ─── Clics i tocs.
+  arrel.addEventListener('click', ev => {
+    const b = ev.target.closest('button');
+    if (!b || b.disabled) return;
+    if (b.dataset.cat != null) triaCat(+b.dataset.cat);
+    else if (b.dataset.nivell) canviaNivell(b.dataset.nivell);
+    else if (b.dataset.f != null) posaNombre(+b.dataset.f);
+    else if (b.dataset.sg) posaSigne(b.dataset.sg);
+    else if (b.dataset.cas) treuDeCasella(b.dataset.cas);
+    else if (b.id === 'dn-treu') treu();
+    else if (b.id === 'dn-desfes') desfes();
+    else if (b.id === 'dn-pausa') { E.pausa = !E.pausa; pinta(); }
+    else if (b.id === 'dn-pista') pista();
+    else if (b.id === 'dn-acaba') acaba();
+    else if (b.id === 'dn-nova') nova();
+    else if (b.id === 'dn-pantalla') pantalla();
+  });
+  $('#dn-durada').addEventListener('change', ev => {
+    E.durada = +ev.target.value;
+    try { localStorage.setItem('diana-durada-' + E.nivell, E.durada); } catch (e) {}
+    pinta();
+  });
+  $('#dn-so').addEventListener('change', ev => {
+    E.so = ev.target.checked;
+    try { localStorage.setItem('diana-so', E.so ? '1' : '0'); } catch (e) {}
+  });
+
+  // ─── Arrossegar: un nombre o un signe fins a una casella de la fila (o a
+  // qualsevol lloc de la fila: va a la primera casella buida). Amb punter, així
+  // serveix amb ratolí, al mòbil i a la pissarra digital.
   let ar = null;
   arrel.addEventListener('pointerdown', ev => {
-    const f = ev.target.closest('.dn-f');
-    if (!f || f.disabled || E.fase !== 'joc' || ev.button) return;
-    ar = { i: +f.dataset.f, el: f, x: ev.clientX, y: ev.clientY, fantasma: null };
+    const el = ev.target.closest('.dn-f[data-f], .dn-sg');
+    if (!el || el.disabled || E.fase !== 'joc' || ev.button) return;
+    ar = { el, x: ev.clientX, y: ev.clientY, fantasma: null };
   });
   window.addEventListener('pointermove', ev => {
     if (!ar) return;
@@ -391,66 +473,45 @@
       ar.fantasma.classList.add('dn-fantasma');
       document.body.appendChild(ar.fantasma);
       ar.el.classList.add('dn-arrossegada');
-      tancaMenu();
     }
     ev.preventDefault();
     ar.fantasma.style.transform = `translate(${ev.clientX}px, ${ev.clientY}px) translate(-50%, -50%)`;
-    const sota = dessota(ev);
-    arrel.querySelectorAll('.dn-f.dn-diana').forEach(x => x !== sota && x.classList.remove('dn-diana'));
-    if (sota) sota.classList.add('dn-diana');
+    arrel.querySelectorAll('.dn-sobre').forEach(x => x.classList.remove('dn-sobre'));
+    const d = desti(ev);
+    if (d) d.classList.add('dn-sobre');
   }, { passive: false });
   window.addEventListener('pointerup', ev => {
     if (!ar) return;
     const a = ar; ar = null;
     if (!a.fantasma) return;
     a.fantasma.remove(); a.el.classList.remove('dn-arrossegada');
-    arrel.querySelectorAll('.dn-diana').forEach(x => x.classList.remove('dn-diana'));
-    // El clic que ve després d'arrossegar no compta com a tria.
+    arrel.querySelectorAll('.dn-sobre').forEach(x => x.classList.remove('dn-sobre'));
+    // El clic que ve després d'arrossegar no compta com a toc.
     const atura = e => { e.stopPropagation(); e.preventDefault(); };
     arrel.addEventListener('click', atura, { capture: true, once: true });
     setTimeout(() => arrel.removeEventListener('click', atura, { capture: true }), 0);
-    const sota = dessota(ev);
-    if (sota) obreMenu(a.i, +sota.dataset.f, sota);
+    const d = desti(ev);
+    if (!d) return;
+    const cas = d.dataset.cas;
+    if (a.el.dataset.sg) posaSigne(a.el.dataset.sg);
+    else posaNombre(+a.el.dataset.f, cas && cas !== 'op' ? cas : null);
   });
   window.addEventListener('pointercancel', () => {
     if (ar && ar.fantasma) { ar.fantasma.remove(); ar.el.classList.remove('dn-arrossegada'); }
     ar = null;
   });
-  function dessota(ev) {
+  function desti(ev) {
     const el = document.elementFromPoint(ev.clientX, ev.clientY);
-    const f = el && el.closest('.dn-f');
-    return f && !f.disabled && !f.classList.contains('dn-arrossegada') && !f.classList.contains('dn-fantasma') ? f : null;
+    if (!el) return null;
+    return el.closest('.dn-cas') || el.closest('.dn-fila.activa');
   }
-  function obreMenu(i, j, el) {
-    if (i === j) return;
-    tancaMenu();
-    const a = E.fitxes[i].v, b = E.fitxes[j].v;
-    const [g, p, ig, ip] = a >= b ? [a, b, i, j] : [b, a, j, i];
-    const opcions = [[i, '+', j, a + b], [i, '×', j, a * b]];
-    if (g > p) opcions.splice(1, 0, [ig, '−', ip, g - p]);
-    if (g % p === 0 && p > 1) opcions.push([ig, '÷', ip, g / p]);
-    const m = document.createElement('div');
-    m.className = 'dn-menu'; m.id = 'dn-menu'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', TX.menu);
-    m.innerHTML = opcions.map(([x, op, y, rr]) =>
-      `<button type="button" data-menu="${x}|${y}|${op}">${E.fitxes[x].v} ${op} ${E.fitxes[y].v} = <strong>${rr}</strong></button>`).join('') +
-      `<button type="button" id="dn-menu-no" class="dn-menu-no">${TX.cancela}</button>`;
-    el.closest('.dn-tauler > div').appendChild(m);
-    const caixa = el.getBoundingClientRect(), pare = m.parentElement.getBoundingClientRect();
-    m.style.left = Math.max(0, caixa.left - pare.left) + 'px';
-    m.style.top = (caixa.bottom - pare.top + 8) + 'px';
-    m.querySelector('button').focus();
-  }
-  function tancaMenu() { const m = document.getElementById('dn-menu'); if (m) m.remove(); }
-  document.addEventListener('keydown', ev => { if (ev.key === 'Escape') tancaMenu(); });
 
   function pantalla() {
-    const el = document.documentElement;
     if (document.fullscreenElement) document.exitFullscreen();
-    else if (el.requestFullscreen) el.requestFullscreen();
+    else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
   }
   document.addEventListener('fullscreenchange', () => document.body.classList.toggle('dn-pantalla', !!document.fullscreenElement));
 
-  // Les durades al desplegable.
   $('#dn-durada').innerHTML = DURADES.map(d => `<option value="${d}"${d === E.durada ? ' selected' : ''}>${d} ${TX.seg}</option>`).join('');
   $('#dn-so').checked = E.so;
   pinta();
