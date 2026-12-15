@@ -234,3 +234,72 @@
 #cm-avis-gran.fi { background:#b91c1c; inset:0; height:max-content; top:50%; transform:translateY(-50%); }
 #cm-avis-gran[hidden] { display:none; }
 @keyframes cm-avis { 50% { opacity:.55; } }
+
+/* Un color per categoria (fins a 8). */
+.cm-cat.k1 { background:#fef3c7; color:#92400e; border-color:#fcd34d; }
+.cm-cat.k2 { background:#dcfce7; color:#166534; border-color:#86efac; }
+.cm-cat.k3 { background:#fce7f3; color:#9d174d; border-color:#f9a8d4; }
+.cm-cat.k4 { background:#e0f2fe; color:#075985; border-color:#7dd3fc; }
+.cm-cat.k5 { background:#ffedd5; color:#9a3412; border-color:#fdba74; }
+.cm-cat.k6 { background:#f3e8ff; color:#6b21a8; border-color:#d8b4fe; }
+.cm-cat.k7 { background:#f1f5f9; color:#334155; border-color:#cbd5e1; }
+[data-theme="dark"] .cm-cat.k1 { background:rgba(245,158,11,.18); color:#fcd34d; border-color:rgba(245,158,11,.4); }
+[data-theme="dark"] .cm-cat.k2 { background:rgba(34,197,94,.18); color:#86efac; border-color:rgba(34,197,94,.4); }
+[data-theme="dark"] .cm-cat.k3 { background:rgba(236,72,153,.18); color:#f9a8d4; border-color:rgba(236,72,153,.4); }
+
+/* La matriu: equip, categoria i punts junts a l'esquerra; a cada casella, els
+   punts grans i els errors petits a sota. Amb noms, els problemes en vertical. */
+.cm-matriu col.c-eq { width:16%; }
+.cm-matriu col.c-cat { width:7%; }
+.cm-matriu col.c-pts { width:7%; }
+.cm-matriu thead th.eq, .cm-matriu tbody th.eq { text-align:left; }
+.cm-matriu td.cat { text-align:left; padding-left:0; }
+.cm-matriu td.cat .cm-cat { margin-left:0; font-size:.75em; }
+.cm-matriu td.tot { font-size:1.15em; text-align:right; padding-right:.6em; border-right:3px solid var(--border); }
+.cm-matriu td.cel { line-height:1.05; }
+.cm-matriu td.cel b { display:block; }
+.cm-matriu td.cel small { display:block; font-size:.68em; font-weight:600; }
+.cm-graella th.vert { vertical-align:bottom; height:7.5em; padding:.2em 0; }
+.cm-graella th.vert span { writing-mode:vertical-rl; transform:rotate(180deg); display:inline-block; max-height:7.3em;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:left; line-height:1.1; }
+.cm-barres.amb-noms li { grid-template-columns:minmax(4em,11em) minmax(0,1fr) 5.5rem minmax(10rem,22rem); }
+.cm-barres.amb-noms .nom { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:.85em; }
+
+/* La revelació final: el «Campions!» va sota el nom, mai retallat. */
+.cm-final .qui { white-space:normal !important; overflow:visible !important; line-height:1.15; }
+.cm-final .nom-eq { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.cm-final .cm-trofeu { display:block; margin:.15em 0 0; font-size:.6em; white-space:nowrap; }
+
+/* El mode ocult. */
+.cm-ocult { margin:.4rem 0 .8rem; padding:.5em .9em; border-radius:10px; background:#1e293b; color:#f8fafc;
+  font-weight:700; font-size:clamp(1rem,2.2vw,1.5rem); }
+
+@media (min-width:900px) and (min-height:500px) {
+  .cm-matriu table { font-size:min(calc(30cqh / var(--n,7)), calc(85cqw / (var(--p,10) * 2.2 + 12)), 2.4rem); }
+  .cm-graella.cm-matriu thead th:first-child { width:auto; }
+  .cm-matriu th.vert { height:min(7.5em, 22cqh); }
+  .cm-matriu th.vert span { max-height:min(7.3em, 21cqh); }
+  .cm-barres.amb-noms li { grid-template-columns:minmax(4em,9em) minmax(0,1fr) 4.5em minmax(8em,20em); }
+  .cm-pantalla:not(.cm-omple) .cm-barres.amb-noms li { grid-template-columns:minmax(3em,7em) minmax(0,1fr) 4em minmax(0,13em); }
+  .cm-ocult { font-size:clamp(1rem,2.4vh,1.8rem); margin:0 0 .8vh; padding:.4em .9em; }
+}
+/* Ajustos: la revelació amb pocs equips no estira les files, i a «tot alhora»
+   la capçalera vertical de la matriu és més baixa perquè hi càpiguen tots els equips. */
+.cm-prob-cats td.fix { box-shadow:inset 0 -3px 0 var(--border-strong); }
+@media (min-width:900px) and (min-height:500px) {
+  .cm-final { justify-content:flex-start; }
+  .cm-final li { flex:0 0 auto; padding:.3em .6em; }
+  .cm-pantalla:not(.cm-omple) .cm-matriu table { font-size:min(calc(24cqh / var(--n,7)), calc(85cqw / (var(--p,10) * 2.2 + 12)), 2rem); }
+  .cm-pantalla:not(.cm-omple) .cm-matriu th.vert { height:min(6em,15cqh); }
+  .cm-pantalla:not(.cm-omple) .cm-matriu th.vert span { max-height:min(5.8em,14cqh); }
+  .cm-pantalla:not(.cm-omple) .cm-prob-cats th.vert { height:min(6em,22cqh); }
+  .cm-pantalla:not(.cm-omple) .cm-prob-cats th.vert span { max-height:min(5.8em,21cqh); }
+}
+@media (min-width:900px) and (min-height:500px) {
+  .cm-omple .cm-matriu table { font-size:min(calc(26cqh / var(--n,7)), calc(85cqw / (var(--p,10) * 2.2 + 12)), 2.4rem); }
+  .cm-omple .cm-matriu th.vert { height:min(7.5em, 18cqh); }
+  .cm-omple .cm-matriu th.vert span { max-height:min(7.3em, 17cqh); }
+  .cm-pantalla:not(.cm-omple) .cm-matriu table { font-size:min(calc(21cqh / var(--n,7)), calc(85cqw / (var(--p,10) * 2.2 + 12)), 2rem); }
+  .cm-pantalla:not(.cm-omple) .cm-matriu th.vert { height:min(6em,13cqh); }
+  .cm-pantalla:not(.cm-omple) .cm-matriu th.vert span { max-height:min(5.8em,12cqh); }
+}

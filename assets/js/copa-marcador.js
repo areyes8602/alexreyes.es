@@ -22,7 +22,8 @@
       perResoldre: "sin resolver", bonus: "de bonificación para el siguiente",
       comodinsAmagats: "Los comodines se verán cuando acaben los 15 minutos para entregarlos.",
       llegenda: "★ comodín · ✔ resuelto (puntos) · ✘ respuestas erróneas",
-      final: "Clasificación final", campions: "¡Campeones!", lloc: "puesto",
+      final: "Clasificación final", campions: "¡Campeones!", lloc: "puesto", categoria: "Cat.",
+      ocult: "Marcador oculto desde el minuto {m}: lo que pase a partir de ahora se verá al final.",
       penalitzacio: "penalización", ajust: "ajuste de puntos",
       evolucio: "Evolución de los puntos", avis5: "¡Quedan 5 minutos!", avisFi: "¡Tiempo!", minut: "minuto", superbonus: "superbonificación",
       pantalla: "Pantalla completa", senseConnexio: "Sin conexión: reintentando…",
@@ -39,7 +40,8 @@
       perResoldre: "per resoldre", bonus: "de bonificació per al següent",
       comodinsAmagats: "Els comodins es veuran quan s'acabin els 15 minuts per lliurar-los.",
       llegenda: "★ comodí · ✔ resolt (punts) · ✘ respostes errònies",
-      final: "Classificació final", campions: "Campions!", lloc: "lloc",
+      final: "Classificació final", campions: "Campions!", lloc: "lloc", categoria: "Cat.",
+      ocult: "Marcador ocult des del minut {m}: el que passi a partir d'ara es veurà al final.",
       penalitzacio: "penalització", ajust: "ajust de punts",
       evolucio: "Evolució dels punts", avis5: "Queden 5 minuts!", avisFi: "Temps!", minut: "minut", superbonus: "superbonificació",
       pantalla: "Pantalla completa", senseConnexio: "Sense connexió: es torna a provar…",
@@ -56,7 +58,8 @@
       perResoldre: "unsolved", bonus: "bonus for the next team",
       comodinsAmagats: "Jokers will be shown once the 15 minutes to hand them in are over.",
       llegenda: "★ joker · ✔ solved (points) · ✘ wrong answers",
-      final: "Final standings", campions: "Champions!", lloc: "place",
+      final: "Final standings", campions: "Champions!", lloc: "place", categoria: "Cat.",
+      ocult: "Scoreboard hidden since minute {m}: what happens from now on will be shown at the end.",
       penalitzacio: "penalty", ajust: "points adjustment",
       evolucio: "Points over time", avis5: "5 minutes left!", avisFi: "Time's up!", minut: "minute", superbonus: "super bonus",
       pantalla: "Full screen", senseConnexio: "Offline: retrying…",
@@ -174,8 +177,18 @@
   const API = "/copa/api/estat" + (params.get("p") ? "?p=" + encodeURIComponent(params.get("p")) : "");
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const nomEquip = (e) => `${t.equip} ${e.equip}` + (e.nom ? ` <small>${esc(e.nom)}</small>` : "") +
-    (e.categoria ? ` <span class="cm-cat">${esc(e.categoria)}</span>` : "");
+  // Cada categoria té el seu color, perquè es vegi d'una ullada de quina és cada equip.
+  const xipCat = (nom) => {
+    const i = E && E.categories ? E.categories.findIndex((k) => k.nom === nom) : -1;
+    return `<span class="cm-cat k${Math.max(i, 0) % 8}">${esc(nom)}</span>`;
+  };
+  const nomEquip = (e, senseCat) => `${t.equip} ${e.equip}` + (e.nom ? ` <small>${esc(e.nom)}</small>` : "") +
+    (e.categoria && !senseCat ? ` ${xipCat(e.categoria)}` : "");
+  // El nom del problema, si en té (si no, «P1», «P2»…).
+  const nomP = (n) => esc(((E && E.partida.nomsProblemes) || [])[n - 1] || "P" + n);
+  const ambNoms = () => ((E && E.partida.nomsProblemes) || []).some(Boolean);
+  // La capçalera d'una columna de problema: amb nom, en vertical.
+  const capP = (n) => ambNoms() ? `<th class="vert" title="${nomP(n)}"><span>${nomP(n)}</span></th>` : `<th>P${n}</th>`;
 
   // El selector d'idioma conserva la partida (?p=) i la pantalla (?v=).
   const enllacosIdioma = () => document.querySelectorAll(".lang-sw a").forEach((a) => {
@@ -209,7 +222,7 @@
           <ol class="cm-llista" style="--n:${c.classificacio.length}">${c.classificacio.map((e) => `
             <li class="${abans[e.equip] !== undefined && abans[e.equip] !== e.punts ? "canvi" : ""} ${medalla(e.posicio)}">
               <span class="pos">${e.posicio}</span>
-              <span class="qui">${nomEquip(e)}${e.comodi ? ` <span class="cm-com">★ P${e.comodi}</span>` : ""}</span>
+              <span class="qui">${nomEquip(e)}${e.comodi ? ` <span class="cm-com">★ ${nomP(e.comodi)}</span>` : ""}</span>
               <span class="barra" aria-hidden="true"><span style="width:${(100 * Math.max(e.punts, 0) / maxPts).toFixed(1)}%"></span></span>
               <span class="det">${e.resolts} ✔ · ${e.errors} ✘</span>
               <span class="pts">${e.punts}</span>
@@ -220,7 +233,7 @@
           <ul>${c.fets.slice(0, 10).map((f) => `<li class="${(f.penalitzacio ? f.punts >= 0 : f.ok) ? "ok" : "ko"}">
             <span><b>${t.equip} ${f.equip}</b> ${f.penalitzacio
               ? (f.punts >= 0 ? t.ajust : t.penalitzacio) + (f.motiu ? ` · ${esc(f.motiu)}` : "")
-              : `${f.ok ? t.encerta : t.falla} P${f.problema}`}</span>
+              : `${f.ok ? t.encerta : t.falla} ${nomP(f.problema)}`}</span>
             <span class="pts">${f.punts > 0 ? "+" : ""}${f.punts}${f.doble ? " ★" : ""}</span></li>`).join("") || "<li>—</li>"}</ul>
         </div>
       </div>
@@ -235,18 +248,18 @@
       return `<section class="cm-v cm-v-prob">
       <h2>${t.problemes}</h2>
       <div class="cm-graella cm-prob-cats" style="--n:${c.categories.length + 1}"><table>
-        <thead><tr><th></th>${c.problemes.map((p) => `<th>P${p.n}</th>`).join("")}</tr></thead>
-        <tbody>${c.categories.map((k) => `<tr><th><span class="cm-cat">${esc(k.nom)}</span></th>${k.problemes.map((p) =>
-          `<td class="cel ${p.resolt ? "fix" : "obert"}" style="--f:${(p.valor / maxC).toFixed(2)}">${p.valor}${p.resolt ? " 🔒" : ""}</td>`).join("")}</tr>`).join("")}</tbody>
+        <thead><tr><th></th>${c.problemes.map((p) => capP(p.n)).join("")}</tr></thead>
+        <tbody>${c.categories.map((k) => `<tr><th>${xipCat(k.nom)}</th>${k.problemes.map((p) =>
+          `<td class="cel ${p.resolt ? "fix" : "obert"}" style="--f:${(p.valor / maxC).toFixed(2)}" title="${p.resolt ? "🔒" : ""}">${p.valor}</td>`).join("")}</tr>`).join("")}</tbody>
       </table></div>
     </section>`;
     }
     const max = Math.max(...c.problemes.map((p) => p.valor), 1);
     return `<section class="cm-v cm-v-prob">
       <h2>${t.problemes}</h2>
-      <ul class="cm-barres" style="--n:${c.problemes.length}">${c.problemes.map((p) => `
+      <ul class="cm-barres${ambNoms() ? " amb-noms" : ""}" style="--n:${c.problemes.length}">${c.problemes.map((p) => `
         <li class="${p.resolt ? "fix" : ""}">
-          <span class="nom">P${p.n}</span>
+          <span class="nom">${nomP(p.n)}</span>
           <span class="barra"><span style="width:${(100 * p.valor / max).toFixed(1)}%"></span></span>
           <span class="val">${p.valor}${p.resolt ? " 🔒" : ""}</span>
           <span class="info">${p.resolt
@@ -262,16 +275,18 @@
       const k = ["cel"];
       if (x.ok) k.push("ok"); else if (x.errors) k.push("ko");
       if (com) k.push("com");
-      const dins = x.ok ? `✔ ${x.punts > 0 ? "+" : ""}${x.punts}` + (x.errors ? ` <small>✘${x.errors}</small>` : "")
-        : x.errors ? `✘${x.errors}` : "";
+      // Els punts, grans; els errors, petits a sota: així hi caben sempre.
+      const dins = x.ok ? `<b>${x.punts > 0 ? "+" : ""}${x.punts}</b>` + (x.errors ? `<small>✘${x.errors}</small>` : "")
+        : x.errors ? `<b>✘${x.errors}</b>` : "";
       return `<td class="${k.join(" ")}">${com ? '<span class="estrella">★</span>' : ""}${dins}</td>`;
     };
     return `<section class="cm-v cm-v-matriu">
       <h2>${t.matriu}</h2>
-      <div class="cm-graella" style="--n:${c.classificacio.length + 1}"><table>
-        <thead><tr><th></th>${c.problemes.map((pr) => `<th>P${pr.n}</th>`).join("")}<th>${t.punts}</th></tr></thead>
+      <div class="cm-graella cm-matriu${c.categories ? " amb-cat" : ""}${ambNoms() ? " amb-noms" : ""}" style="--n:${c.classificacio.length + 1};--p:${c.problemes.length}"><table>
+        <colgroup><col class="c-eq">${c.categories ? '<col class="c-cat">' : ""}<col class="c-pts">${c.problemes.map(() => "<col>").join("")}</colgroup>
+        <thead><tr><th class="eq">${t.equip}</th>${c.categories ? `<th>${t.categoria}</th>` : ""}<th>${t.punts}</th>${c.problemes.map((pr) => capP(pr.n)).join("")}</tr></thead>
         <tbody>${c.classificacio.slice().sort((a, b) => (a.categoria || "").localeCompare(b.categoria || "") || a.equip - b.equip).map((e) => `<tr>
-          <th>${nomEquip(e)}</th>${c.problemes.map((pr) => cel(e, pr.n)).join("")}<td class="tot">${e.punts}</td></tr>`).join("")}
+          <th class="eq">${nomEquip(e, true)}</th>${c.categories ? `<td class="cat">${xipCat(e.categoria)}</td>` : ""}<td class="tot">${e.punts}</td>${c.problemes.map((pr) => cel(e, pr.n)).join("")}</tr>`).join("")}
         </tbody>
       </table></div>
       <p class="cm-llegenda">${t.llegenda}</p>
@@ -284,9 +299,9 @@
     const files = [];
     for (let i = 0; i < amagats; i++) files.push(`<li class="amagat"><span class="pos">?</span><span class="qui">· · ·</span><span class="pts">?</span></li>`);
     r.equips.forEach((e, i) => files.push(`<li class="${i === 0 ? "nou" : ""} ${e.posicio === 1 ? "campio" : ""}">
-      <span class="pos">${e.posicio}</span><span class="qui">${nomEquip(e)}${e.posicio === 1 ? ` <span class="cm-trofeu">🏆 ${t.campions}</span>` : ""}</span>
+      <span class="pos">${e.posicio}</span><span class="qui"><span class="nom-eq">${nomEquip(e)}</span>${e.posicio === 1 ? `<span class="cm-trofeu">🏆 ${t.campions}</span>` : ""}</span>
       <span class="det">${e.resolts} ✔ · ${e.errors} ✘</span><span class="pts">${e.punts}</span></li>`));
-    return `<section class="cm-v cm-v-final"><h2>${t.final}</h2><ol class="cm-llista cm-final" style="--n:${files.length}">${files.join("")}</ol></section>`;
+    return `<section class="cm-v cm-v-final"><h2>${t.final}</h2><ol class="cm-llista cm-final" style="--n:${Math.max(files.length, 5)}">${files.join("")}</ol></section>`;
   }
 
   function pinta() {
@@ -307,6 +322,7 @@
       </header>
       ${mode === "rotacio" && v !== "final" ? `<nav class="cm-modes"><span class="cm-punts">${ROTACIO.map((_, i) =>
         `<i class="${i === pas % ROTACIO.length ? "on" : ""}"></i>`).join("")}</span></nav>` : ""}
+      ${c.ocult && !c.revelacio ? `<p class="cm-ocult">🤫 ${t.ocult.replace("{m}", c.ocult.minut)}</p>` : ""}
       <div class="cm-pantalla${v === "tot" ? "" : " cm-omple"}">${cos}</div>
       ${c.comodinsAmagats ? `<p class="cm-avis">${t.comodinsAmagats}</p>` : ""}
       <p class="cm-regles">${textRegles(c.regles)}</p>
@@ -389,7 +405,7 @@
       if (!r.ok) throw new Error(r.status);
       const d = await r.json();
       desfase = Date.parse(d.ara) - Date.now();
-      const clau = (x) => JSON.stringify([x.estat, x.classificacio, x.problemes, x.fets, x.comodinsAmagats, x.vista, x.revelacio, x.categories]);
+      const clau = (x) => JSON.stringify([x.estat, x.classificacio, x.problemes, x.fets, x.comodinsAmagats, x.vista, x.revelacio, x.categories, x.ocult, x.partida.nomsProblemes]);
       if (E && d.vista !== E.vista) { pas = 0; proximCanvi = Date.now() + SEGONS * 1000; }
       const igual = E && clau(E) === clau(d);
       E = d;
