@@ -61,6 +61,9 @@
   .equips-rapids { display:flex; gap:.35rem; flex-wrap:wrap; margin:.2rem 0 .7rem; }
   .equips-rapids button { min-width:2.6rem; padding:.4rem .6rem; font:inherit; font-weight:700; cursor:pointer;
     border:1px solid var(--border); background:var(--bg); color:var(--text); border-radius:8px; }
+  .equips-rapids button small { display:block; font-size:.62rem; font-weight:600; opacity:.8; line-height:1; }
+  .cat-sel { font:inherit; font-size:.8rem; padding:.1rem .3rem; border-radius:6px; margin-left:.4rem; }
+  .ocult-on { background:#1e293b !important; border-color:#1e293b !important; color:#fff !important; }
   .equips-rapids button[aria-pressed="true"] { background:#0f766e; border-color:#0f766e; color:#fff; }
   .resultat { margin-top:.8rem; font-size:1.15rem; font-weight:700; min-height:1.6em; }
   .resultat.gran { font-size:1.9rem; line-height:1.25; padding:.5rem .8rem; border-radius:10px; }
@@ -222,7 +225,7 @@ function importa(text) {
   for (const linia of String(text).split(/\r?\n/)) {
     const c = linia.split(";").map((x) => x.trim());
     if (!linia.trim()) continue;
-    if (c.length >= 4) problemes.push({ n: +c[0], resposta: +c[2], valor: c[3] === "" ? null : +c[3] });
+    if (c.length >= 4) problemes.push({ n: +c[0], titol: c[1], resposta: +c[2], valor: c[3] === "" ? null : +c[3] });
     else if (c.length === 3) equips.push({ n: +c[0], nom: c[1] });
     else if (c.length === 2) problemes.push({ n: +c[0], resposta: +c[1], valor: null });
     else if (/^\d+$/.test(c[0])) problemes.push({ n: problemes.length + 1, resposta: +c[0], valor: null });
@@ -321,6 +324,8 @@ async function llista() {
         <textarea name="solucions" rows="2" placeholder="625 25 29 …"></textarea></label>
       <label class="camp" style="margin-top:.8rem">Noms dels equips (opcional, un per línia; només noms d'equip, cap nom d'alumne)
         <textarea name="noms" rows="3"></textarea></label>
+      <label class="camp" style="margin-top:.8rem">Noms dels problemes (opcional, un per línia; al marcador surten en lloc de P1, P2…)
+        <textarea name="nomsProblemes" rows="3" placeholder="Fulls DIN&#10;Període&#10;…"></textarea></label>
       <details class="plega"><summary>Importa problemes i equips d'un text (format BrainStorm)</summary>
         <p class="ajuda">Una línia per problema, <code>número;títol;resposta;valor inicial</code> (el valor es pot deixar buit), o <code>número;resposta</code>.
           Una línia per equip, <code>número;nom;centre</code>. Pots enganxar-ho o triar un fitxer .txt.</p>
@@ -343,6 +348,7 @@ async function llista() {
     if (problemes.length) {
       fn.elements.problemes.value = problemes.length;
       fn.elements.solucions.value = problemes.map(x => x.resposta).join(" ");
+      if (problemes.some(x => x.titol)) fn.elements.nomsProblemes.value = problemes.map(x => x.titol || "").join("\n");
       fn._valorsInicials = problemes.some(x => x.valor !== null) ? problemes.map(x => x.valor) : [];
     }
     if (equips.length) {
@@ -362,6 +368,7 @@ async function llista() {
         durada: +f.get("durada"), solucions: sol.map(Number),
         noms: String(f.get("noms")).split("\n").map(s => s.trim()),
         regles: llegeixRegles(ev.target), categories: catsNova(),
+        nomsProblemes: String(f.get("nomsProblemes") || "").split("\n").map(s => s.trim()),
       });
       location.search = "?p=" + id;
     } catch (e) { document.getElementById("err").textContent = e.message; }
@@ -418,6 +425,11 @@ function pinta() {
         ["problemes", "Valor dels problemes"], ["matriu", "Matriu equips × problemes"], ["evolucio", "Evolució dels punts"], ["tot", "Tot alhora"]].map(([v, nom]) =>
         `<button type="button" data-vista="${v}" aria-pressed="${(p.vista || "rotacio") === v && p.revelats === null}">${nom}</button>`).join("")}</span>
       ${c.estat === "preparada" ? "" : `<div class="revela">
+        <b>Mode ocult</b> <span class="ajuda">per donar suspens als últims minuts: el marcador públic es queda com està ara i el jurat ho continua veient tot</span>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0 .9rem;align-items:center">
+        ${p.ocult ? `<button type="button" class="btn ocult-on" data-ocult="0">🤫 Ocult des de les ${hora(p.ocult)} · Torna'l a mostrar</button>`
+          : '<button type="button" class="btn btn-suau" data-ocult="1">🤫 Amaga el marcador</button>'}
+        </div>
         <b>Revelació final</b> <span class="ajuda">la classificació surt de l'últim al primer, un equip cada cop que premis</span>
         <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem;align-items:center">
         ${p.revelats === null || p.revelats === undefined
@@ -432,7 +444,7 @@ function pinta() {
     ${c.estat === "preparada" ? "" : `
     <form class="entrada" id="targeta" autocomplete="off">
       <div class="equips-rapids" id="rapids">${Array.from({ length: p.equips }, (_, i) =>
-        `<button type="button" data-e="${i + 1}" aria-pressed="${equipTriat === i + 1}">${i + 1}</button>`).join("")}</div>
+        `<button type="button" data-e="${i + 1}" aria-pressed="${equipTriat === i + 1}">${i + 1}${p.categories ? `<small>${esc(p.categories.noms[p.categories.equip[i]])}</small>` : ""}</button>`).join("")}</div>
       <div class="fila">
         <label class="camp">Equip<input name="equip" type="number" min="1" max="${p.equips}" required inputmode="numeric"></label>
         <label class="camp">Problema<input name="problema" type="number" min="1" max="${p.problemes}" required inputmode="numeric"></label>
@@ -473,7 +485,8 @@ function pinta() {
     <h2>Classificació</h2>
     <table class="t"><thead><tr><th>#</th><th>Equip</th><th>Punts</th><th>Resolts</th><th>Errors</th><th>Comodí</th></tr></thead>
       <tbody>${c.classificacio.map(e => `<tr>
-        <td>${e.posicio}</td><td>${nomEquip(e.equip, p.noms)}${catEq(e.equip)}</td><td class="n"><b>${e.punts}</b></td>
+        <td>${e.posicio}</td><td>${nomEquip(e.equip, p.noms)}${p.categories ? `<select class="cat-sel" data-cat-equip="${e.equip}" title="Categoria de l'equip (es pot canviar durant la prova)">${
+          p.categories.noms.map((nom, k) => `<option value="${k}" ${k === p.categories.equip[e.equip - 1] ? "selected" : ""}>${esc(nom)}</option>`).join("")}</select>` : ""}</td><td class="n"><b>${e.punts}</b></td>
         <td class="n">${e.resolts}</td><td class="n">${e.errors}</td>
         <td>${e.comodi ? "P" + e.comodi + (e.comodiTriat ? "" : " (per defecte)") +
           ` <button type="button" class="btn-suau" style="font-size:.75rem;padding:.1rem .4rem;border-radius:6px;cursor:pointer" data-corregeix="${e.equip}">corregeix</button>` : "—"}</td>
@@ -523,6 +536,8 @@ function pinta() {
           <label class="camp">P${i + 1}<input name="s${i}" type="number" min="0" max="9999" value="${p.solucions[i] ?? ""}"></label>`).join("")}</div>
         <label class="camp" style="margin-top:.8rem">Noms dels equips (un per línia; només noms d'equip)
           <textarea name="noms" rows="3">${esc((p.noms || []).join("\n"))}</textarea></label>
+        <label class="camp" style="margin-top:.8rem">Noms dels problemes (opcional, un per línia; al marcador surten en lloc de P1, P2…, en vertical a la matriu)
+          <textarea name="nomsProblemes" rows="3">${esc((p.nomsProblemes || []).join("\n"))}</textarea></label>
         ${blocCategories(p.categories)}
         ${formRegles(E.partida.reglesPropies)}
         <p class="ajuda">Si canvies una solució o una regla amb la partida en marxa, tot es torna a calcular.</p>
@@ -752,6 +767,17 @@ function connecta() {
       await post({ accio: "vista", p: ID, vista: b.dataset.vista }); refresca();
     } catch (e) { alert(e.message); }
   });
+  cos.querySelectorAll("[data-ocult]").forEach(b => b.onclick = async () => {
+    try { await post({ accio: "oculta", p: ID, ocult: b.dataset.ocult === "1" }); refresca(); }
+    catch (e) { alert(e.message); }
+  });
+  cos.querySelectorAll("[data-cat-equip]").forEach(s => s.onchange = async () => {
+    const nom = E.partida.categories.noms[+s.value];
+    if (E.targetes.some(t => t.equip === +s.dataset.catEquip) &&
+        !confirm(`Passar l'equip ${s.dataset.catEquip} a ${nom}? Les seves targetes es tornaran a corregir amb les solucions de ${nom}.`)) { pinta(); return; }
+    try { await post({ accio: "categoria_equip", p: ID, equip: +s.dataset.catEquip, categoria: +s.value }); refresca(); }
+    catch (e) { alert(e.message); }
+  });
   cos.querySelectorAll("[data-revela]").forEach(b => b.onclick = async () => {
     if (b.dataset.revela === "inicia" && E.calc.estat === "en_joc" &&
         !confirm("La partida encara no s'ha acabat. Comences la revelació igualment?")) return;
@@ -836,7 +862,8 @@ function connecta() {
     try {
       await post({ accio: "configura", p: ID, nom: fm.elements.nom.value, durada: +fm.elements.durada.value,
         problemes: n, equips: fm.elements.equips ? +fm.elements.equips.value : p.equips, solucions: sol,
-        noms: fm.elements.noms.value.split("\n").map(s => s.trim()), regles: llegeixRegles(fm), categories: catsConfig() });
+        noms: fm.elements.noms.value.split("\n").map(s => s.trim()), regles: llegeixRegles(fm), categories: catsConfig(),
+        nomsProblemes: fm.elements.nomsProblemes.value.split("\n").map(s => s.trim()) });
       await refresca();
       document.getElementById("config-msg").textContent = "Desat.";
     } catch (e) { document.getElementById("config-msg").textContent = e.message; }

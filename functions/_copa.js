@@ -104,7 +104,9 @@ export async function asseguraEsquema(db) {
       vista TEXT DEFAULT 'rotacio',
       revelats INTEGER,
       regles TEXT,
-      categories TEXT)`),
+      categories TEXT,
+      noms_problemes TEXT,
+      ocult TEXT)`),
     db.prepare(`CREATE TABLE IF NOT EXISTS copa_targetes (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       partida TEXT NOT NULL,
@@ -152,6 +154,8 @@ export async function asseguraEsquema(db) {
       `ALTER TABLE copa_partides ADD COLUMN revelats INTEGER`,
       `ALTER TABLE copa_partides ADD COLUMN regles TEXT`,
       `ALTER TABLE copa_partides ADD COLUMN categories TEXT`,
+      `ALTER TABLE copa_partides ADD COLUMN noms_problemes TEXT`,
+      `ALTER TABLE copa_partides ADD COLUMN ocult TEXT`,
     ]) { try { await db.prepare(sql).run(); } catch (e) { /* ja hi és */ } }
     esquemaAlDia = true;
   }
@@ -363,6 +367,12 @@ function llegeixNoms(p) {
   try { const v = JSON.parse(p.noms || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; }
 }
 
+// El nom de cada problema (opcional, l'Àlex 15/12/2026): si no en té, «P1», «P2»…
+function llegeixNomsProblemes(p) {
+  try { const v = JSON.parse(p.noms_problemes || "[]"); return Array.isArray(v) ? v.map((x) => (x ?? "").toString()) : []; }
+  catch (e) { return []; }
+}
+
 function llegeixSolucions(p) {
   try { const v = JSON.parse(p.solucions || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; }
 }
@@ -395,7 +405,7 @@ export function vistaPublica(p, calc, araMs) {
     const n = Math.max(0, Math.min(total, p.revelats));
     const revelats = calc.classificacio.slice(total - n);
     return {
-      partida: { id: p.id, nom: p.nom, problemes: p.problemes, equips: p.equips, durada: p.durada },
+      partida: { id: p.id, nom: p.nom, problemes: p.problemes, equips: p.equips, durada: p.durada, nomsProblemes: llegeixNomsProblemes(p) },
       ara: new Date(araMs).toISOString(),
       estat: calc.estat, inici: calc.inici, fi: calc.fi, vista: "final",
       revelacio: { revelats: n, total, equips: revelats },
@@ -410,7 +420,7 @@ export function vistaPublica(p, calc, araMs) {
     resta.fets = calc.fets.map((f) => ({ ...f, doble: false }));
   }
   return {
-    partida: { id: p.id, nom: p.nom, problemes: p.problemes, equips: p.equips, durada: p.durada },
+    partida: { id: p.id, nom: p.nom, problemes: p.problemes, equips: p.equips, durada: p.durada, nomsProblemes: llegeixNomsProblemes(p) },
     ara: new Date(araMs).toISOString(),
     ...resta,
   };
@@ -430,6 +440,19 @@ export async function estatPublic(db, id, araMs) {
   if (!fila) return null;
   const d = await carrega(db, fila.id);
   const calc = calcula(d.p, d.targetes, d.comodins, araMs, d.penalitzacions);
+  // El mode ocult (l'Àlex, 15/12/2026): per donar suspens als últims minuts,
+  // el marcador públic es queda com estava en amagar-lo. Només hi compta el
+  // que s'havia entrat fins llavors; el rellotge segueix. La revelació final
+  // ja surt de la classificació de veritat.
+  const ocultMs = d.p.ocult ? Date.parse(d.p.ocult) : NaN;
+  if (Number.isFinite(ocultMs) && (d.p.revelats === null || d.p.revelats === undefined)) {
+    const fins = (x) => Date.parse(x.ts) <= ocultMs;
+    const congelat = calcula(d.p, d.targetes.filter(fins), d.comodins.filter(fins), Math.min(araMs, ocultMs),
+      d.penalitzacions.filter(fins));
+    const v = vistaPublica(d.p, { ...congelat, estat: calc.estat, inici: calc.inici, fi: calc.fi }, araMs);
+    v.ocult = { minut: calc.inici ? Math.max(0, Math.floor((ocultMs - Date.parse(calc.inici)) / MINUT)) : 0 };
+    return v;
+  }
   return vistaPublica(d.p, calc, araMs);
 }
 
@@ -483,6 +506,11 @@ function netejaCategories(c, problemes, equips) {
   return JSON.stringify({ noms, equip, solucions });
 }
 
+function netejaNomsProblemes(llista, problemes) {
+  if (!Array.isArray(llista)) return "[]";
+  return JSON.stringify(Array.from({ length: problemes }, (_, i) => (llista[i] ?? "").toString().trim().slice(0, 40)));
+}
+
 function netejaNoms(llista, equips) {
   if (!Array.isArray(llista)) return [];
   return llista.slice(0, equips).map((n) => (n ?? "").toString().trim().slice(0, 40));
@@ -502,7 +530,7 @@ export function fesCopa(zona) {
     const calc = calcula(d.p, d.targetes, d.comodins, ara, d.penalitzacions);
     return {
       partida: { ...d.p, solucions: llegeixSolucions(d.p), noms: llegeixNoms(d.p), reglesPropies: reglesDe(d.p),
-        categories: llegeixCategories(d.p) },
+        categories: llegeixCategories(d.p), nomsProblemes: llegeixNomsProblemes(d.p) },
       ara: new Date(ara).toISOString(),
       targetes: d.targetes.map((t) => ({ ...t, ...(calc.detall[t.id] || { estat: t.anulada ? "anulada" : "fora" }) })),
       comodins: d.comodins,
@@ -608,10 +636,10 @@ export function fesCopa(zona) {
         const id = nouId();
         const regles = JSON.stringify(netejaRegles(body.regles || {}));
         await db.prepare(
-          `INSERT INTO copa_partides (id, materia, nom, problemes, equips, noms, solucions, durada, creada, regles, categories)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+          `INSERT INTO copa_partides (id, materia, nom, problemes, equips, noms, solucions, durada, creada, regles, categories, noms_problemes)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
           .bind(id, materia, nom, problemes, equips, JSON.stringify(netejaNoms(body.noms, equips)),
-            JSON.stringify(solucions), durada, ara, regles, categories).run();
+            JSON.stringify(solucions), durada, ara, regles, categories, netejaNomsProblemes(body.nomsProblemes, problemes)).run();
         return json({ ok: true, id });
       }
 
@@ -634,11 +662,12 @@ export function fesCopa(zona) {
           const categories = body.categories !== undefined
             ? netejaCategories(body.categories, problemes, equips) : (p.categories || null);
           if (categories === undefined) return json({ error: "solucions" }, 400);
+          const nomsProblemes = body.nomsProblemes ? netejaNomsProblemes(body.nomsProblemes, problemes) : (p.noms_problemes || null);
           await db.prepare(
             `UPDATE copa_partides SET nom = ?, problemes = ?, equips = ?, durada = ?, solucions = ?, noms = ?, regles = ?,
-              categories = ? WHERE id = ?`)
+              categories = ?, noms_problemes = ? WHERE id = ?`)
             .bind(nom, problemes, equips, durada, JSON.stringify(solucions), JSON.stringify(noms), regles,
-              categories, p.id).run();
+              categories, nomsProblemes, p.id).run();
           await recorregeix(db, { ...p, equips, solucions: JSON.stringify(solucions), categories });
           return json({ ok: true });
         }
@@ -662,7 +691,7 @@ export function fesCopa(zona) {
             db.prepare(`DELETE FROM copa_targetes WHERE partida = ?`).bind(p.id),
             db.prepare(`DELETE FROM copa_comodins WHERE partida = ?`).bind(p.id),
             db.prepare(`DELETE FROM copa_penalitzacions WHERE partida = ?`).bind(p.id),
-            db.prepare(`UPDATE copa_partides SET inici = NULL, fi = NULL, revelats = NULL WHERE id = ?`).bind(p.id),
+            db.prepare(`UPDATE copa_partides SET inici = NULL, fi = NULL, revelats = NULL, ocult = NULL WHERE id = ?`).bind(p.id),
           ]);
           return json({ ok: true });
         }
@@ -716,8 +745,32 @@ export function fesCopa(zona) {
           else if (body.pas === "tot") n = p.equips;
           else if (body.pas === "surt") n = null;
           else return json({ error: "dades" }, 400);
-          await db.prepare(`UPDATE copa_partides SET revelats = ? WHERE id = ?`).bind(n, p.id).run();
+          // En començar la revelació s'acaba el mode ocult: el que surti després ja és la veritat.
+          await db.prepare(`UPDATE copa_partides SET revelats = ?${body.pas === "inicia" ? ", ocult = NULL" : ""} WHERE id = ?`)
+            .bind(n, p.id).run();
           return json({ ok: true, revelats: n });
+        }
+
+        // El mode ocult: el marcador públic es congela en aquest moment.
+        case "oculta": {
+          if (!p.inici) return json({ error: "no_comencada" }, 409);
+          await db.prepare(`UPDATE copa_partides SET ocult = ? WHERE id = ?`).bind(body.ocult ? (p.ocult || ara) : null, p.id).run();
+          return json({ ok: true });
+        }
+
+        // Canviar la categoria d'un equip, també amb la partida en marxa: les
+        // seves targetes es tornen a corregir amb les solucions de la nova.
+        case "categoria_equip": {
+          const cats = llegeixCategories(p);
+          const equip = enter(body.equip, 1, p.equips);
+          const c = cats && enter(body.categoria, 0, cats.noms.length - 1);
+          if (!cats || !equip || c === null) return json({ error: "dades" }, 400);
+          const crua = JSON.parse(p.categories);
+          crua.equip = cats.equip; crua.equip[equip - 1] = c;
+          const categories = JSON.stringify(crua);
+          await db.prepare(`UPDATE copa_partides SET categories = ? WHERE id = ?`).bind(categories, p.id).run();
+          await recorregeix(db, { ...p, categories });
+          return json({ ok: true });
         }
 
         case "esborra_fitxer": {
@@ -748,10 +801,10 @@ export function fesCopa(zona) {
           const id = nouId();
           const nom = ((body.nom ?? "").toString().trim() || p.nom + " (còpia)").slice(0, 80);
           await db.prepare(
-            `INSERT INTO copa_partides (id, materia, nom, problemes, equips, noms, solucions, durada, creada, regles, categories)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+            `INSERT INTO copa_partides (id, materia, nom, problemes, equips, noms, solucions, durada, creada, regles, categories, noms_problemes)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
             .bind(id, materia, nom, p.problemes, p.equips, p.noms, p.solucions, p.durada, ara, p.regles || null,
-              p.categories || null).run();
+              p.categories || null, p.noms_problemes || null).run();
           const { results: fs } = await db.prepare(`SELECT id, nom, mida FROM copa_fitxers WHERE partida = ? ORDER BY id`).bind(p.id).all();
           for (const f of fs) {
             const r = await db.prepare(`INSERT INTO copa_fitxers (partida, nom, mida, creat) VALUES (?, ?, ?, ?)`)
