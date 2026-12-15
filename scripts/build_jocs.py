@@ -19,7 +19,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 PREFIX = {"es": "", "ca": "/ca", "en": "/en"}
 BASE = "https://alexreyes.es"
-V = "202612161300"
+V = "202612161400"
 
 T = {
     "es": {
@@ -360,6 +360,365 @@ def konigsberg(lang):
     return pagina(lang, "/docencia/juegos/konigsberg/", x["kb"], x["kb_desc"], migues(lang), cos,
                   extra_head=f'<script defer src="/assets/js/konigsberg.js?v={V}"></script>\n')
 
+# ─── La tercera tanda (l'Àlex, 16/12/2026, «hazlos todos»): Hanoi, Collatz,
+# l'aniversari, Buffon, el joc del caos i el Nim.
+Y = {
+    "es": {
+        "hanoi": "Las torres de Hanói", "hanoi_sub": "recursión y potencias de 2",
+        "hanoi_desc": "Pasa la torre de discos a la última varilla moviendo uno cada vez y sin poner nunca uno grande sobre uno pequeño. ¿Lo haces en el mínimo de movimientos?",
+        "hanoi_p": "Pasa toda la torre a la varilla de la derecha. Solo se mueve un disco cada vez, el de arriba, y nunca puede quedar sobre uno más pequeño.",
+        "discos": "Discos", "mov": "Movimientos", "minim": "Mínimo", "resol": "Ver la solución", "nova": "Empezar de nuevo",
+        "hanoi_per": "La idea", "hanoi_per_l": [
+            "Para mover n discos: mueve los n − 1 de arriba a la varilla del medio, mueve el grande a la derecha y vuelve a poner los n − 1 encima. Es una receta recursiva.",
+            "Si M(n) son los movimientos mínimos, M(n) = 2·M(n − 1) + 1 y M(1) = 1, así que M(n) = 2ⁿ − 1: 7 con 3 discos, 15 con 4, 255 con 8.",
+            "Cuenta la leyenda que unos monjes mueven 64 discos de oro. A un movimiento por segundo, 2⁶⁴ − 1 segundos son unos 585 000 millones de años.",
+            "Truco: el disco más pequeño se mueve uno sí y uno no, siempre en el mismo sentido.",
+        ],
+        "collatz": "La conjetura de Collatz", "collatz_sub": "3n + 1",
+        "collatz_desc": "Si un número es par, divídelo entre 2; si es impar, multiplícalo por 3 y súmale 1. ¿Siempre se llega a 1? Mira la trayectoria de cualquier número y los récords.",
+        "collatz_p": "Elige un número. Si es par, divídelo entre 2; si es impar, multiplícalo por 3 y súmale 1. Repite. La conjetura dice que siempre se acaba en 1, pero nadie lo ha demostrado.",
+        "numero": "Número", "mira": "Ver", "atzar": "Al azar", "passos": "Tiempo de vuelo (pasos)", "altura": "Altura máxima", "log": "Escala logarítmica",
+        "fins": "Todos los números hasta", "nuvol": "Tiempo de vuelo de cada número",
+        "collatz_per": "Para saber más", "collatz_per_l": [
+            "Lothar Collatz la propuso en 1937. Se ha comprobado con ordenador hasta números de más de veinte cifras, pero sigue sin demostrarse.",
+            "El 27 tarda 111 pasos y sube hasta 9232 antes de bajar: por eso se habla de trayectorias de «granizo».",
+            "En los puntos rojos, cada número que tarda más que todos los anteriores: los récords de tiempo de vuelo.",
+        ],
+        "collatz_notes": "En esta web hay notas sobre Collatz: ",
+        "aniv": "La paradoja del cumpleaños", "aniv_sub": "probabilidad que engaña",
+        "aniv_desc": "¿Cuántas personas hacen falta para que sea más probable que no que dos cumplan años el mismo día? Muchas menos de las que parece: 23.",
+        "aniv_p": "En un grupo de n personas, ¿qué probabilidad hay de que dos cumplan años el mismo día? Con 23 ya pasa del 50 %, y con 50, del 97 %.",
+        "persones": "Personas", "prob": "Probabilidad", "fes": "Hacer un grupo", "simula": "Simular",
+        "classe": "Nuestra clase", "aniv_per": "Por qué son tan pocas", "aniv_per_l": [
+            "Es más fácil calcular lo contrario: que todos cumplan en días distintos. El segundo tiene 364 de 365 días libres, el tercero 363… P(ninguna coincidencia) = 365·364·…·(365 − n + 1) / 365ⁿ.",
+            "Lo que cuenta no son las personas sino las parejas: con 23 personas hay 23·22/2 = 253 parejas, y cada una puede coincidir.",
+            "Se supone que todos los días son igual de probables y se olvida el 29 de febrero. En la realidad, los nacimientos no se reparten igual y la probabilidad aún es algo mayor.",
+            "En clase: apuntad los cumpleaños de todos y comprobad si coincide alguno; con 25 o 30 alumnos es más probable que sí.",
+        ],
+        "buffon": "La aguja de Buffon", "buffon_sub": "π con agujas",
+        "buffon_desc": "Tira agujas sobre un suelo de rayas paralelas: la proporción de las que tocan una raya permite estimar π.",
+        "buffon_p": "Se tiran agujas al azar sobre un suelo con rayas paralelas. La probabilidad de que una aguja toque una raya depende de π, así que contándolas se puede estimar π.",
+        "llarg": "Largo de la aguja (l/d)", "tira": "Tirar", "pluja": "Lluvia de agujas", "buida": "Vaciar",
+        "agulles": "Agujas", "toquen": "Tocan una raya", "estimacio": "Estimación de π", "pteo": "Probabilidad teórica 2l/(πd)",
+        "buffon_per": "De dónde sale", "buffon_per_l": [
+            "Georges-Louis Leclerc, conde de Buffon, planteó el problema en 1733: agujas de largo l sobre rayas separadas d, con l ≤ d.",
+            "La aguja toca una raya según la distancia de su centro a la raya más cercana y su ángulo. Integrando se obtiene P = 2l/(πd).",
+            "Despejando, π ≈ 2l·N / (d·C), con N agujas tiradas y C que tocan. Converge despacio: el error baja como 1/√N.",
+            "En rojo, las agujas que tocan una raya; en verde, las que no.",
+        ],
+        "caos": "El juego del caos", "caos_sub": "fractales al azar",
+        "caos_desc": "Elige un vértice al azar, avanza la mitad del camino hacia él y marca el punto. Repítelo miles de veces y aparece el triángulo de Sierpinski.",
+        "caos_p": "Desde un punto cualquiera, elige un vértice al azar y avanza una fracción r del camino hacia él. Marca el punto y repite. Con un triángulo y r = 1/2, el azar dibuja un fractal.",
+        "costats": "Vértices", "r": "Fracción r", "norep": "No repetir el mismo vértice", "pas": "Un paso", "corre": "Dibujar sin parar", "punts": "Puntos",
+        "caos_per": "Qué pasa", "caos_per_l": [
+            "Con un triángulo y r = 1/2 sale el triángulo de Sierpinski: cada triángulo tiene tres copias de sí mismo a la mitad de tamaño.",
+            "Con un cuadrado y r = 1/2 se llena todo el cuadrado, sin dibujo. Pero si no se puede repetir el mismo vértice dos veces seguidas, aparece otro fractal.",
+            "Con el pentágono, r ≈ 0,618 (el número áureo menos 1), y con el hexágono, r ≈ 2/3, salen copos de polígonos.",
+            "Puedes tocar el lienzo para elegir el punto de partida. Los primeros puntos no se dibujan: da igual dónde empieces.",
+        ],
+        "nim": "El Nim", "nim_sub": "la estrategia ganadora en binario",
+        "nim_desc": "Por turnos, quita tantas fichas como quieras de un solo montón; quien se lleva la última gana. Juega contra el ordenador y descubre su secreto: la suma nim.",
+        "nim_p": "Por turnos, cada jugador quita tantas fichas como quiera de un solo montón. Quien se lleva la última ficha gana. Toca una ficha para llevarte esa y las de su derecha.",
+        "rival": "Rival", "facil": "Ordenador fácil", "dificil_o": "Ordenador experto", "huma": "Dos personas",
+        "comenca": "Empieza", "tu": "Tú", "ordi": "Ordenador", "inici": "Montones",
+        "inicis": [("1357", "1, 3, 5, 7"), ("345", "3, 4, 5"), ("atzar", "al azar")], "veure": "Ver la suma nim",
+        "nim_per": "El secreto", "nim_per_l": [
+            "Escribe cada montón en binario y suma las columnas sin llevar: cada columna da 1 si tiene un número impar de unos. Es la suma nim (el XOR).",
+            "Si la suma nim es 0, cualquier jugada la deja distinta de 0. Si no es 0, siempre hay una jugada que la deja en 0.",
+            "Por eso gana quien consigue dejar siempre la suma nim en 0: al final deja 0 fichas. El ordenador experto juega así.",
+            "Con 1, 3, 5 y 7 la suma nim es 0: si empiezas tú contra el experto, pierdes. Prueba a empezar después.",
+        ],
+    },
+    "ca": {
+        "hanoi": "Les torres de Hanoi", "hanoi_sub": "recursió i potències de 2",
+        "hanoi_desc": "Passa la torre de discos a l'última vareta movent-ne un cada cop i sense posar-ne mai un de gran sobre un de petit. Ho fas en el mínim de moviments?",
+        "hanoi_p": "Passa tota la torre a la vareta de la dreta. Només es mou un disc cada cop, el de dalt, i mai no pot quedar sobre un de més petit.",
+        "discos": "Discos", "mov": "Moviments", "minim": "Mínim", "resol": "Mostra la solució", "nova": "Torna a començar",
+        "hanoi_per": "La idea", "hanoi_per_l": [
+            "Per moure n discos: mou els n − 1 de dalt a la vareta del mig, mou el gran a la dreta i torna a posar els n − 1 a sobre. És una recepta recursiva.",
+            "Si M(n) són els moviments mínims, M(n) = 2·M(n − 1) + 1 i M(1) = 1, així que M(n) = 2ⁿ − 1: 7 amb 3 discos, 15 amb 4, 255 amb 8.",
+            "Diu la llegenda que uns monjos mouen 64 discos d'or. A un moviment per segon, 2⁶⁴ − 1 segons són uns 585.000 milions d'anys.",
+            "Truc: el disc més petit es mou un cop sí i un cop no, sempre en el mateix sentit.",
+        ],
+        "collatz": "La conjectura de Collatz", "collatz_sub": "3n + 1",
+        "collatz_desc": "Si un nombre és parell, divideix-lo entre 2; si és senar, multiplica'l per 3 i suma-hi 1. S'arriba sempre a 1? Mira la trajectòria de qualsevol nombre i els rècords.",
+        "collatz_p": "Tria un nombre. Si és parell, divideix-lo entre 2; si és senar, multiplica'l per 3 i suma-hi 1. Repeteix. La conjectura diu que sempre s'acaba a 1, però ningú no ho ha demostrat.",
+        "numero": "Nombre", "mira": "Mira", "atzar": "A l'atzar", "passos": "Temps de vol (passos)", "altura": "Altura màxima", "log": "Escala logarítmica",
+        "fins": "Tots els nombres fins a", "nuvol": "Temps de vol de cada nombre",
+        "collatz_per": "Per saber-ne més", "collatz_per_l": [
+            "Lothar Collatz la va proposar el 1937. S'ha comprovat amb ordinador fins a nombres de més de vint xifres, però encara no s'ha demostrat.",
+            "El 27 triga 111 passos i puja fins a 9232 abans de baixar: per això es parla de trajectòries de «calamarsa».",
+            "Als punts vermells, cada nombre que triga més que tots els anteriors: els rècords de temps de vol.",
+        ],
+        "collatz_notes": "En aquesta web hi ha notes sobre Collatz: ",
+        "aniv": "La paradoxa de l'aniversari", "aniv_sub": "probabilitat que enganya",
+        "aniv_desc": "Quantes persones calen perquè sigui més probable que sí que no que dues facin anys el mateix dia? Moltes menys de les que sembla: 23.",
+        "aniv_p": "En un grup de n persones, quina probabilitat hi ha que dues facin anys el mateix dia? Amb 23 ja passa del 50 %, i amb 50, del 97 %.",
+        "persones": "Persones", "prob": "Probabilitat", "fes": "Fes un grup", "simula": "Simula",
+        "classe": "La nostra classe", "aniv_per": "Per què en són tan poques", "aniv_per_l": [
+            "És més fàcil calcular el contrari: que tothom faci anys en dies diferents. El segon té 364 de 365 dies lliures, el tercer 363… P(cap coincidència) = 365·364·…·(365 − n + 1) / 365ⁿ.",
+            "El que compta no són les persones sinó les parelles: amb 23 persones hi ha 23·22/2 = 253 parelles, i cadascuna pot coincidir.",
+            "Se suposa que tots els dies són igual de probables i s'oblida el 29 de febrer. A la realitat, els naixements no es reparteixen igual i la probabilitat encara és una mica més gran.",
+            "A classe: apunteu els aniversaris de tothom i mireu si en coincideix algun; amb 25 o 30 alumnes és més probable que sí.",
+        ],
+        "buffon": "L'agulla de Buffon", "buffon_sub": "π amb agulles",
+        "buffon_desc": "Llança agulles sobre un terra de ratlles paral·leles: la proporció de les que toquen una ratlla permet estimar π.",
+        "buffon_p": "Es llancen agulles a l'atzar sobre un terra amb ratlles paral·leles. La probabilitat que una agulla toqui una ratlla depèn de π, així que comptant-les es pot estimar π.",
+        "llarg": "Llargada de l'agulla (l/d)", "tira": "Llança", "pluja": "Pluja d'agulles", "buida": "Buida",
+        "agulles": "Agulles", "toquen": "Toquen una ratlla", "estimacio": "Estimació de π", "pteo": "Probabilitat teòrica 2l/(πd)",
+        "buffon_per": "D'on surt", "buffon_per_l": [
+            "Georges-Louis Leclerc, comte de Buffon, va plantejar el problema el 1733: agulles de llargada l sobre ratlles separades d, amb l ≤ d.",
+            "L'agulla toca una ratlla segons la distància del seu centre a la ratlla més propera i el seu angle. Integrant s'obté P = 2l/(πd).",
+            "Aïllant, π ≈ 2l·N / (d·C), amb N agulles llançades i C que toquen. Convergeix a poc a poc: l'error baixa com 1/√N.",
+            "En vermell, les agulles que toquen una ratlla; en verd, les que no.",
+        ],
+        "caos": "El joc del caos", "caos_sub": "fractals a l'atzar",
+        "caos_desc": "Tria un vèrtex a l'atzar, avança la meitat del camí cap a ell i marca el punt. Repeteix-ho milers de vegades i apareix el triangle de Sierpinski.",
+        "caos_p": "Des d'un punt qualsevol, tria un vèrtex a l'atzar i avança una fracció r del camí cap a ell. Marca el punt i repeteix. Amb un triangle i r = 1/2, l'atzar dibuixa un fractal.",
+        "costats": "Vèrtexs", "r": "Fracció r", "norep": "No repetir el mateix vèrtex", "pas": "Un pas", "corre": "Dibuixa sense parar", "punts": "Punts",
+        "caos_per": "Què passa", "caos_per_l": [
+            "Amb un triangle i r = 1/2 surt el triangle de Sierpinski: cada triangle té tres còpies de si mateix a la meitat de mida.",
+            "Amb un quadrat i r = 1/2 s'omple tot el quadrat, sense dibuix. Però si no es pot repetir el mateix vèrtex dos cops seguits, apareix un altre fractal.",
+            "Amb el pentàgon, r ≈ 0,618 (el nombre auri menys 1), i amb l'hexàgon, r ≈ 2/3, surten flocs de polígons.",
+            "Pots tocar el llenç per triar el punt de partida. Els primers punts no es dibuixen: tant és on comencis.",
+        ],
+        "nim": "El Nim", "nim_sub": "l'estratègia guanyadora en binari",
+        "nim_desc": "Per torns, treu tantes fitxes com vulguis d'un sol munt; qui s'emporta l'última guanya. Juga contra l'ordinador i descobreix el seu secret: la suma nim.",
+        "nim_p": "Per torns, cada jugador treu tantes fitxes com vulgui d'un sol munt. Qui s'emporta l'última fitxa guanya. Toca una fitxa per emportar-te aquesta i les de la dreta.",
+        "rival": "Rival", "facil": "Ordinador fàcil", "dificil_o": "Ordinador expert", "huma": "Dues persones",
+        "comenca": "Comença", "tu": "Tu", "ordi": "Ordinador", "inici": "Munts",
+        "inicis": [("1357", "1, 3, 5, 7"), ("345", "3, 4, 5"), ("atzar", "a l'atzar")], "veure": "Mostra la suma nim",
+        "nim_per": "El secret", "nim_per_l": [
+            "Escriu cada munt en binari i suma les columnes sense portar-ne: cada columna dona 1 si té un nombre senar d'uns. És la suma nim (el XOR).",
+            "Si la suma nim és 0, qualsevol jugada la deixa diferent de 0. Si no és 0, sempre hi ha una jugada que la deixa a 0.",
+            "Per això guanya qui aconsegueix deixar sempre la suma nim a 0: al final deixa 0 fitxes. L'ordinador expert juga així.",
+            "Amb 1, 3, 5 i 7 la suma nim és 0: si comences tu contra l'expert, perds. Prova de començar després.",
+        ],
+    },
+    "en": {
+        "hanoi": "The towers of Hanoi", "hanoi_sub": "recursion and powers of 2",
+        "hanoi_desc": "Move the tower of discs to the last rod one disc at a time, never putting a big disc on a smaller one. Can you do it in the minimum number of moves?",
+        "hanoi_p": "Move the whole tower to the right-hand rod. Only one disc moves at a time, the top one, and it can never sit on a smaller disc.",
+        "discos": "Discs", "mov": "Moves", "minim": "Minimum", "resol": "Show the solution", "nova": "Start again",
+        "hanoi_per": "The idea", "hanoi_per_l": [
+            "To move n discs: move the top n − 1 to the middle rod, move the big one to the right and put the n − 1 back on top. It is a recursive recipe.",
+            "If M(n) is the minimum number of moves, M(n) = 2·M(n − 1) + 1 and M(1) = 1, so M(n) = 2ⁿ − 1: 7 with 3 discs, 15 with 4, 255 with 8.",
+            "Legend says some monks are moving 64 golden discs. At one move per second, 2⁶⁴ − 1 seconds is about 585 billion years.",
+            "Tip: the smallest disc moves every other turn, always in the same direction.",
+        ],
+        "collatz": "The Collatz conjecture", "collatz_sub": "3n + 1",
+        "collatz_desc": "If a number is even, halve it; if it is odd, multiply by 3 and add 1. Do you always reach 1? See the path of any number and the records.",
+        "collatz_p": "Pick a number. If it is even, halve it; if it is odd, multiply it by 3 and add 1. Repeat. The conjecture says you always end at 1, but nobody has proved it.",
+        "numero": "Number", "mira": "Show", "atzar": "Random", "passos": "Flight time (steps)", "altura": "Highest point", "log": "Log scale",
+        "fins": "All numbers up to", "nuvol": "Flight time of each number",
+        "collatz_per": "To find out more", "collatz_per_l": [
+            "Lothar Collatz proposed it in 1937. It has been checked by computer for numbers with more than twenty digits, but it is still unproven.",
+            "27 takes 111 steps and climbs to 9232 before coming down: that is why people talk about “hailstone” sequences.",
+            "The red dots are the numbers that take longer than every number before them: the flight-time records.",
+        ],
+        "collatz_notes": "This site has notes on Collatz: ",
+        "aniv": "The birthday paradox", "aniv_sub": "probability that fools you",
+        "aniv_desc": "How many people do you need for it to be more likely than not that two share a birthday? Far fewer than it seems: 23.",
+        "aniv_p": "In a group of n people, what is the probability that two share a birthday? With 23 it is already over 50 %, and with 50, over 97 %.",
+        "persones": "People", "prob": "Probability", "fes": "Make a group", "simula": "Simulate",
+        "classe": "Our class", "aniv_per": "Why so few", "aniv_per_l": [
+            "It is easier to work out the opposite: that everyone has a different birthday. The second person has 364 of 365 free days, the third 363… P(no match) = 365·364·…·(365 − n + 1) / 365ⁿ.",
+            "What counts is not people but pairs: with 23 people there are 23·22/2 = 253 pairs, and any of them could match.",
+            "We assume every day is equally likely and ignore 29 February. In reality births are not spread evenly, and the probability is a little higher still.",
+            "In class: write down everyone's birthday and check for a match; with 25 or 30 students it is more likely than not.",
+        ],
+        "buffon": "Buffon's needle", "buffon_sub": "π with needles",
+        "buffon_desc": "Drop needles on a floor of parallel lines: the share of needles that touch a line lets you estimate π.",
+        "buffon_p": "Needles are dropped at random on a floor with parallel lines. The probability that a needle touches a line depends on π, so counting them gives an estimate of π.",
+        "llarg": "Needle length (l/d)", "tira": "Drop", "pluja": "Needle rain", "buida": "Clear",
+        "agulles": "Needles", "toquen": "Touch a line", "estimacio": "Estimate of π", "pteo": "Theoretical probability 2l/(πd)",
+        "buffon_per": "Where it comes from", "buffon_per_l": [
+            "Georges-Louis Leclerc, Count of Buffon, posed the problem in 1733: needles of length l on lines a distance d apart, with l ≤ d.",
+            "Whether a needle touches a line depends on the distance from its centre to the nearest line and on its angle. Integrating gives P = 2l/(πd).",
+            "Rearranging, π ≈ 2l·N / (d·C), with N needles dropped and C touching. It converges slowly: the error shrinks like 1/√N.",
+            "Red needles touch a line; green ones do not.",
+        ],
+        "caos": "The chaos game", "caos_sub": "random fractals",
+        "caos_desc": "Pick a vertex at random, move halfway towards it and mark the point. Repeat thousands of times and the Sierpinski triangle appears.",
+        "caos_p": "From any point, pick a vertex at random and move a fraction r of the way towards it. Mark the point and repeat. With a triangle and r = 1/2, chance draws a fractal.",
+        "costats": "Vertices", "r": "Fraction r", "norep": "Never repeat the same vertex", "pas": "One step", "corre": "Draw non-stop", "punts": "Points",
+        "caos_per": "What happens", "caos_per_l": [
+            "With a triangle and r = 1/2 you get the Sierpinski triangle: each triangle contains three half-size copies of itself.",
+            "With a square and r = 1/2 the whole square fills up with no pattern. But if the same vertex cannot be chosen twice in a row, another fractal appears.",
+            "With the pentagon, r ≈ 0.618 (the golden ratio minus 1), and with the hexagon, r ≈ 2/3, you get polygon snowflakes.",
+            "You can tap the canvas to choose the starting point. The first few points are not drawn: it does not matter where you start.",
+        ],
+        "nim": "Nim", "nim_sub": "the winning strategy in binary",
+        "nim_desc": "Take turns removing as many counters as you like from a single heap; whoever takes the last one wins. Play the computer and discover its secret: the nim sum.",
+        "nim_p": "Players take turns removing as many counters as they like from a single heap. Whoever takes the last counter wins. Tap a counter to take it and everything to its right.",
+        "rival": "Opponent", "facil": "Easy computer", "dificil_o": "Expert computer", "huma": "Two people",
+        "comenca": "First move", "tu": "You", "ordi": "Computer", "inici": "Heaps",
+        "inicis": [("1357", "1, 3, 5, 7"), ("345", "3, 4, 5"), ("atzar", "random")], "veure": "Show the nim sum",
+        "nim_per": "The secret", "nim_per_l": [
+            "Write each heap in binary and add the columns without carrying: each column gives 1 if it has an odd number of ones. That is the nim sum (XOR).",
+            "If the nim sum is 0, every move makes it non-zero. If it is not 0, there is always a move that makes it 0.",
+            "So whoever can always leave a nim sum of 0 wins: in the end they leave 0 counters. The expert computer plays like that.",
+            "With 1, 3, 5 and 7 the nim sum is 0: if you move first against the expert, you lose. Try letting it start.",
+        ],
+    },
+}
+
+
+def seg(ident, items, aria):
+    return f'<div class="dn-nivell" role="group" aria-label="{aria}">' + "".join(f'<button type="button" {ident}="{v}">{t}</button>' for v, t in items) + '</div>'
+
+
+def hanoi(lang):
+    y = Y[lang]
+    cos = capcalera(lang, y["hanoi"], y["hanoi_p"]) + f"""
+    <div id="hanoi" class="jc-app hn">
+      <div class="dn-eines">
+        <span class="dn-camp">{y["discos"]}</span>
+        {seg("data-n", [(n, n) for n in range(3, 9)], y["discos"])}
+        <span class="dn-espai"></span>
+        <button type="button" class="btn btn-secondary" id="hn-nova">{y["nova"]}</button>
+        <button type="button" class="btn btn-secondary" id="hn-resol">{y["resol"]}</button>
+      </div>
+      <p class="hn-msg" id="hn-msg" role="status"></p>
+      <div class="hn-torres" id="hn-torres"></div>
+      <dl class="gl-dades"><div><dt>{y["mov"]}</dt><dd id="hn-mov">0</dd></div><div><dt>{y["minim"]} (2ⁿ − 1)</dt><dd id="hn-min">15</dd></div></dl>
+    </div>
+""" + plec(y["hanoi_per"], y["hanoi_per_l"])
+    return pagina(lang, "/docencia/juegos/hanoi/", y["hanoi"], y["hanoi_desc"], migues(lang), cos,
+                  extra_head=f'<script defer src="/assets/js/hanoi.js?v={V}"></script>\n')
+
+
+def collatz(lang):
+    y = Y[lang]; p = PREFIX[lang]
+    notes = {"es": ("El anillo de Collatz", "Fibonacci y Collatz"), "ca": ("L'anell de Collatz", "Fibonacci i Collatz"), "en": ("The Collatz ring", "Fibonacci and Collatz")}[lang]
+    llista = y["collatz_per_l"] + [y["collatz_notes"] + f'<a href="{p}/notas/anillo-de-collatz/">{notes[0]}</a> · <a href="{p}/notas/fibonacci-collatz/">{notes[1]}</a>.']
+    cos = capcalera(lang, y["collatz"], y["collatz_p"]) + f"""
+    <div id="collatz" class="jc-app cz">
+      <div class="dn-eines">
+        <label class="dn-camp">{y["numero"]} <input type="text" inputmode="numeric" id="cz-n" value="27" class="cz-input"></label>
+        <button type="button" class="btn dn-primari" id="cz-mira">{y["mira"]}</button>
+        <button type="button" class="btn btn-secondary" id="cz-ant" aria-label="n − 1">−1</button>
+        <button type="button" class="btn btn-secondary" id="cz-seg" aria-label="n + 1">+1</button>
+        <button type="button" class="btn btn-secondary" id="cz-atzar">{y["atzar"]}</button>
+        <label class="dn-camp"><input type="checkbox" id="cz-log"> {y["log"]}</label>
+      </div>
+      <p class="kb-msg" id="cz-msg" role="status"></p>
+      <dl class="gl-dades"><div><dt>{y["passos"]}</dt><dd id="cz-passos">—</dd></div><div><dt>{y["altura"]}</dt><dd id="cz-max">—</dd></div></dl>
+      <canvas class="cz-graf" id="cz-traj"></canvas>
+      <div class="cz-seq" id="cz-seq"></div>
+      <section class="cz-tots">
+        <div class="dn-eines">
+          <h2>{y["nuvol"]}</h2>
+          <label class="dn-camp">{y["fins"]} <select id="cz-fins"><option value="100">100</option><option value="1000" selected>1000</option><option value="10000">10 000</option><option value="100000">100 000</option></select></label>
+        </div>
+        <div class="cz-tots-in">
+          <canvas class="cz-graf" id="cz-nuvol"></canvas>
+          <table class="mh-taula cz-recs" id="cz-recs"></table>
+        </div>
+      </section>
+    </div>
+""" + plec(y["collatz_per"], llista)
+    return pagina(lang, "/docencia/juegos/collatz/", y["collatz"], y["collatz_desc"], migues(lang), cos,
+                  extra_head=f'<script defer src="/assets/js/collatz.js?v={V}"></script>\n')
+
+
+def aniversari(lang):
+    y = Y[lang]
+    sims = "".join(f'<button type="button" class="btn btn-secondary" data-sim="{n}">{y["simula"]} {n}</button>' for n in (100, 1000))
+    cos = capcalera(lang, y["aniv"], y["aniv_p"]) + f"""
+    <div id="aniversari" class="jc-app an">
+      <div class="dn-eines">
+        <label class="dn-camp">{y["persones"]} <input type="range" id="an-n" min="2" max="80" value="23"> <b id="an-n-val">23</b></label>
+        <span class="dn-camp">{y["classe"]}:</span>
+        {seg("data-posa", [(n, n) for n in (10, 23, 25, 30, 50)], y["classe"])}
+      </div>
+      <dl class="gl-dades"><div><dt>{y["prob"]}</dt><dd id="an-p">—</dd></div></dl>
+      <canvas class="cz-graf an-corba" id="an-corba"></canvas>
+      <div class="dn-accions">
+        <button type="button" class="btn dn-primari" id="an-fes">{y["fes"]}</button>
+        {sims}
+      </div>
+      <p class="an-msg" id="an-grup-msg" role="status"></p>
+      <div class="an-cal" id="an-cal"></div>
+      <p class="an-sim" id="an-sim"></p>
+    </div>
+""" + plec(y["aniv_per"], y["aniv_per_l"])
+    return pagina(lang, "/docencia/juegos/cumpleanos/", y["aniv"], y["aniv_desc"], migues(lang), cos,
+                  extra_head=f'<script defer src="/assets/js/aniversari.js?v={V}"></script>\n')
+
+
+def buffon(lang):
+    y = Y[lang]
+    tires = "".join(f'<button type="button" class="btn {"dn-primari" if n == 1 else "btn-secondary"}" data-n="{n}">{y["tira"]} {n}</button>' for n in (1, 10, 100, 1000))
+    cos = capcalera(lang, y["buffon"], y["buffon_p"]) + f"""
+    <div id="buffon" class="jc-app bf">
+      <div class="dn-eines">
+        <label class="dn-camp">{y["llarg"]} <input type="range" id="bf-r" min="0.2" max="1" step="0.05" value="1"> <b id="bf-r-val">1,00</b></label>
+      </div>
+      <canvas class="bf-canvas" id="bf-canvas"></canvas>
+      <div class="dn-accions">{tires}
+        <button type="button" class="btn btn-secondary" id="bf-pluja">{y["pluja"]}</button>
+        <button type="button" class="btn btn-secondary" id="bf-zero">{y["buida"]}</button>
+      </div>
+      <dl class="gl-dades">
+        <div><dt>{y["agulles"]}</dt><dd id="bf-N">0</dd></div>
+        <div><dt>{y["toquen"]}</dt><dd id="bf-C">0</dd></div>
+        <div><dt>{y["estimacio"]}</dt><dd><span id="bf-pi">—</span> <span id="bf-err"></span></dd></div>
+        <div><dt>{y["pteo"]}</dt><dd id="bf-p">—</dd></div>
+      </dl>
+    </div>
+""" + plec(y["buffon_per"], y["buffon_per_l"])
+    return pagina(lang, "/docencia/juegos/buffon/", y["buffon"], y["buffon_desc"], migues(lang), cos,
+                  extra_head=f'<script defer src="/assets/js/buffon.js?v={V}"></script>\n')
+
+
+def caos(lang):
+    y = Y[lang]
+    cos = capcalera(lang, y["caos"], y["caos_p"]) + f"""
+    <div id="caos" class="jc-app cs">
+      <div class="dn-eines">
+        <span class="dn-camp">{y["costats"]}</span>
+        {seg("data-k", [(k, k) for k in (3, 4, 5, 6)], y["costats"])}
+        <label class="dn-camp">{y["r"]} <input type="range" id="cs-r" min="0.3" max="0.75" step="0.001" value="0.5"> <b id="cs-r-val">0,50</b></label>
+        <label class="dn-camp"><input type="checkbox" id="cs-norep"> {y["norep"]}</label>
+      </div>
+      <div class="cs-llenc"><canvas class="cs-canvas" id="cs-canvas"></canvas><svg class="cs-capa" id="cs-capa"></svg></div>
+      <div class="dn-accions">
+        <button type="button" class="btn dn-primari" id="cs-pas">{y["pas"]}</button>
+        <button type="button" class="btn btn-secondary" data-molts="100">+100</button>
+        <button type="button" class="btn btn-secondary" data-molts="10000">+10 000</button>
+        <button type="button" class="btn btn-secondary" id="cs-corre">{y["corre"]}</button>
+        <button type="button" class="btn btn-secondary" id="cs-zero">{X[lang]["zero"]}</button>
+      </div>
+      <dl class="gl-dades"><div><dt>{y["punts"]}</dt><dd id="cs-n">0</dd></div></dl>
+    </div>
+""" + plec(y["caos_per"], y["caos_per_l"])
+    return pagina(lang, "/docencia/juegos/caos/", y["caos"], y["caos_desc"], migues(lang), cos,
+                  extra_head=f'<script defer src="/assets/js/caos.js?v={V}"></script>\n')
+
+
+def nim(lang):
+    y = Y[lang]
+    opts = "".join(f'<option value="{k}">{t}</option>' for k, t in y["inicis"])
+    cos = capcalera(lang, y["nim"], y["nim_p"]) + f"""
+    <div id="nim" class="jc-app nm">
+      <div class="dn-eines">
+        {seg("data-rival", [("facil", y["facil"]), ("dificil", y["dificil_o"]), ("huma", y["huma"])], y["rival"])}
+        <span class="dn-camp">{y["comenca"]}</span>
+        {seg("data-comenca", [(0, y["tu"]), (1, y["ordi"])], y["comenca"])}
+        <label class="dn-camp">{y["inici"]} <select id="nm-inici">{opts}</select></label>
+        <span class="dn-espai"></span>
+        <button type="button" class="btn btn-secondary" id="nm-nova">{X[lang]["altra"]}</button>
+      </div>
+      <p class="nm-msg" id="nm-msg" role="status"></p>
+      <div class="nm-munts" id="nm-munts"></div>
+      <label class="dn-camp nm-veure"><input type="checkbox" id="nm-veure"> {y["veure"]}</label>
+      <div class="nm-binari" id="nm-binari" hidden></div>
+    </div>
+""" + plec(y["nim_per"], y["nim_per_l"])
+    return pagina(lang, "/docencia/juegos/nim/", y["nim"], y["nim_desc"], migues(lang), cos,
+                  extra_head=f'<script defer src="/assets/js/nim.js?v={V}"></script>\n')
+
 
 def xrom(lang):
     """La barra i el peu de la /docencia/ de l'idioma, tal com són."""
@@ -443,7 +802,7 @@ function toggleMenu(){{document.querySelector("nav").classList.toggle("open");}}
 
 
 def hub(lang):
-    t = T[lang]; p = PREFIX[lang]; x = X[lang]
+    t = T[lang]; p = PREFIX[lang]; x = X[lang]; y = Y[lang]
     cos = f"""
     <div class="page-header">
       <span class="section-label">{t["doc"]}</span>
@@ -456,6 +815,8 @@ def hub(lang):
       <ul class="jc-llista">
         <li><a href="{p}/docencia/juegos/cifras/"><span class="jc-nom">{t["diana"]}</span><span class="jc-sub">{t["diana_sub"]}</span></a><p>{t["diana_desc"]}</p></li>
         <li><a href="{p}/docencia/juegos/konigsberg/"><span class="jc-nom">{x["kb"]}</span><span class="jc-sub">{x["kb_sub"]}</span></a><p>{x["kb_desc"]}</p></li>
+        <li><a href="{p}/docencia/juegos/hanoi/"><span class="jc-nom">{y["hanoi"]}</span><span class="jc-sub">{y["hanoi_sub"]}</span></a><p>{y["hanoi_desc"]}</p></li>
+        <li><a href="{p}/docencia/juegos/nim/"><span class="jc-nom">{y["nim"]}</span><span class="jc-sub">{y["nim_sub"]}</span></a><p>{y["nim_desc"]}</p></li>
       </ul>
     </section>
 
@@ -464,6 +825,10 @@ def hub(lang):
       <ul class="jc-llista">
         <li><a href="{p}/docencia/juegos/monty-hall/"><span class="jc-nom">{x["monty"]}</span><span class="jc-sub">{x["monty_sub"]}</span></a><p>{x["monty_desc"]}</p></li>
         <li><a href="{p}/docencia/juegos/galton/"><span class="jc-nom">{x["galton"]}</span><span class="jc-sub">{x["galton_sub"]}</span></a><p>{x["galton_desc"]}</p></li>
+        <li><a href="{p}/docencia/juegos/cumpleanos/"><span class="jc-nom">{y["aniv"]}</span><span class="jc-sub">{y["aniv_sub"]}</span></a><p>{y["aniv_desc"]}</p></li>
+        <li><a href="{p}/docencia/juegos/buffon/"><span class="jc-nom">{y["buffon"]}</span><span class="jc-sub">{y["buffon_sub"]}</span></a><p>{y["buffon_desc"]}</p></li>
+        <li><a href="{p}/docencia/juegos/caos/"><span class="jc-nom">{y["caos"]}</span><span class="jc-sub">{y["caos_sub"]}</span></a><p>{y["caos_desc"]}</p></li>
+        <li><a href="{p}/docencia/juegos/collatz/"><span class="jc-nom">{y["collatz"]}</span><span class="jc-sub">{y["collatz_sub"]}</span></a><p>{y["collatz_desc"]}</p></li>
       </ul>
     </section>
 """
@@ -552,7 +917,7 @@ def main():
         (base / "cifras").mkdir(parents=True, exist_ok=True)
         (base / "index.html").write_text(hub(lang), encoding="utf-8")
         (base / "cifras/index.html").write_text(diana(lang), encoding="utf-8")
-        for slug, fn in (("monty-hall", monty), ("galton", galton), ("konigsberg", konigsberg)):
+        for slug, fn in (("monty-hall", monty), ("galton", galton), ("konigsberg", konigsberg), ("hanoi", hanoi), ("collatz", collatz), ("cumpleanos", aniversari), ("buffon", buffon), ("caos", caos), ("nim", nim)):
             (base / slug).mkdir(parents=True, exist_ok=True)
             (base / slug / "index.html").write_text(fn(lang), encoding="utf-8")
         print(f"  ✓ {base.relative_to(REPO)}/ (hub i cifras)")
