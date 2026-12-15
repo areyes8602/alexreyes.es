@@ -54,9 +54,9 @@ CURSOS = [
     # enllaços (el full el pinta com a HTML): {p} és el prefix de l'idioma.
     ({"es": "Juegos y curiosidades", "ca": "Jocs i curiositats", "en": "Games and curiosities"}, [
         ("juegos", "/docencia/juegos/", {"es": "Juegos y curiosidades", "ca": "Jocs i curiositats", "en": "Games and curiosities"}, None,
-         {"es": 'Juegos de matemáticas para la clase y para casa. <a href="{p}/docencia/juegos/cifras/">Cifras</a>: con seis números y las cuatro operaciones, llega al número objetivo o acércate lo máximo antes de que se acabe el tiempo.',
-          "ca": 'Jocs de matemàtiques per a la classe i per a casa. <a href="{p}/docencia/juegos/cifras/">Xifres</a>: amb sis nombres i les quatre operacions, arriba al nombre objectiu o acosta-t\'hi tant com puguis abans que s\'acabi el temps.',
-          "en": 'Maths games for class and for home. <a href="{p}/docencia/juegos/cifras/">Numbers</a>: with six numbers and the four operations, reach the target number or get as close as you can before time runs out.'}),
+         {"es": 'Juegos y curiosidades de matemáticas para la clase y para casa: <a href="{p}/docencia/juegos/cifras/">Cifras</a>, <a href="{p}/docencia/juegos/konigsberg/">los puentes de Königsberg</a>, <a href="{p}/docencia/juegos/monty-hall/">las tres puertas (Monty Hall)</a> y <a href="{p}/docencia/juegos/galton/">la máquina de Galton</a>.',
+          "ca": 'Jocs i curiositats de matemàtiques per a la classe i per a casa: <a href="{p}/docencia/juegos/cifras/">Xifres</a>, <a href="{p}/docencia/juegos/konigsberg/">els ponts de Königsberg</a>, <a href="{p}/docencia/juegos/monty-hall/">les tres portes (Monty Hall)</a> i <a href="{p}/docencia/juegos/galton/">la màquina de Galton</a>.',
+          "en": 'Maths games and curiosities for class and for home: <a href="{p}/docencia/juegos/cifras/">Numbers</a>, <a href="{p}/docencia/juegos/konigsberg/">the bridges of Königsberg</a>, <a href="{p}/docencia/juegos/monty-hall/">the three doors (Monty Hall)</a> and <a href="{p}/docencia/juegos/galton/">the Galton board</a>.'}),
     ]),
 ]
 # El text del botó quan l'entrada no és una matèria.
