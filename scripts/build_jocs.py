@@ -19,7 +19,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 PREFIX = {"es": "", "ca": "/ca", "en": "/en"}
 BASE = "https://alexreyes.es"
-V = "202612160005"
+V = "202612160020"
 
 T = {
     "es": {
@@ -32,10 +32,10 @@ T = {
         "diana_sub": "juego de cifras",
         "diana_desc": "Con seis números y las cuatro operaciones, llega al número objetivo o acércate lo máximo antes de que se acabe el tiempo.",
         "diana_p": "Elige seis números, saca un objetivo de tres cifras y, con sumas, restas, multiplicaciones y divisiones, llega a él o quédate lo más cerca posible antes de que se acabe el tiempo. Al final verás la mejor solución.",
-        "cats": [("Bajos", "1, 2, 3"), ("Medios", "4, 5, 6"), ("Altos", "7, 8, 9, 10"), ("Grandes", "25, 50, 75, 100")],
+        "cats": [("Bajos", "1, 2, 3"), ("Medios", "4, 5, 6"), ("Altos", "7, 8, 9, 10"), ("Grandes", "25, 50, 75, 100"), ("Muy grandes", "150, 200, 250, 500")],
         "pick": "Elige seis números", "pick_p": "Cada vez que tocas una categoría sale un número al azar de esa categoría.",
         "azar": "Completar al azar", "borrar": "Vaciar", "lanzar": "Sacar el objetivo",
-        "obj": "Objetivo", "tiempo": "Tiempo", "durada": "Tiempo por ronda", "so": "Sonido",
+        "nivell": "Nivel", "normal": "Normal", "dificil": "Difícil", "obj": "Objetivo", "tiempo": "Tiempo", "durada": "Tiempo por ronda", "so": "Sonido",
         "pantalla": "Pantalla completa", "nova": "Nueva partida",
         "jugar": "Tus números", "ops": "Operaciones", "desfes": "Deshacer", "reinicia": "Volver a empezar",
         "pasos": "Tus operaciones", "millor": "Tu mejor número", "pausa": "Pausa", "acaba": "Ver la solución",
@@ -44,6 +44,7 @@ T = {
             "Cada número se usa como mucho una vez, y no hace falta usarlos todos.",
             "Solo sumas, restas, multiplicaciones y divisiones, y solo con números naturales: nada de negativos ni de fracciones (la división tiene que ser exacta).",
             "Cada resultado se puede volver a usar como un número más.",
+            "Nivel difícil: siete números, una categoría más (150, 200, 250 y 500) y un objetivo de cuatro cifras, del 1000 al 9999.",
             "Gana quien llega al objetivo o, si nadie llega, quien se queda más cerca.",
             "En clase: el proyector enseña los números y el tiempo, cada uno lo intenta en su papel y, al acabar, se comparan los resultados con la mejor solución.",
         ],
@@ -60,10 +61,10 @@ T = {
         "diana_sub": "joc de xifres",
         "diana_desc": "Amb sis nombres i les quatre operacions, arriba al nombre objectiu o acosta-t'hi tant com puguis abans que s'acabi el temps.",
         "diana_p": "Tria sis nombres, treu un objectiu de tres xifres i, amb sumes, restes, multiplicacions i divisions, arriba-hi o queda't tan a prop com puguis abans que s'acabi el temps. Al final veuràs la millor solució.",
-        "cats": [("Baixos", "1, 2, 3"), ("Mitjans", "4, 5, 6"), ("Alts", "7, 8, 9, 10"), ("Grans", "25, 50, 75, 100")],
+        "cats": [("Baixos", "1, 2, 3"), ("Mitjans", "4, 5, 6"), ("Alts", "7, 8, 9, 10"), ("Grans", "25, 50, 75, 100"), ("Molt grans", "150, 200, 250, 500")],
         "pick": "Tria sis nombres", "pick_p": "Cada cop que toques una categoria en surt un nombre a l'atzar.",
         "azar": "Completa a l'atzar", "borrar": "Buida", "lanzar": "Treu l'objectiu",
-        "obj": "Objectiu", "tiempo": "Temps", "durada": "Temps per ronda", "so": "So",
+        "nivell": "Nivell", "normal": "Normal", "dificil": "Difícil", "obj": "Objectiu", "tiempo": "Temps", "durada": "Temps per ronda", "so": "So",
         "pantalla": "Pantalla completa", "nova": "Partida nova",
         "jugar": "Els teus nombres", "ops": "Operacions", "desfes": "Desfés", "reinicia": "Torna a començar",
         "pasos": "Les teves operacions", "millor": "El teu millor nombre", "pausa": "Pausa", "acaba": "Mostra la solució",
@@ -72,6 +73,7 @@ T = {
             "Cada nombre es fa servir com a molt un cop, i no cal fer-los servir tots.",
             "Només sumes, restes, multiplicacions i divisions, i només amb nombres naturals: res de negatius ni de fraccions (la divisió ha de ser exacta).",
             "Cada resultat es pot tornar a fer servir com un nombre més.",
+            "Nivell difícil: set nombres, una categoria més (150, 200, 250 i 500) i un objectiu de quatre xifres, del 1000 al 9999.",
             "Guanya qui arriba a l'objectiu o, si no hi arriba ningú, qui s'hi queda més a prop.",
             "A classe: el projector ensenya els nombres i el temps, cadascú ho prova al seu paper i, en acabar, es comparen els resultats amb la millor solució.",
         ],
@@ -88,10 +90,10 @@ T = {
         "diana_sub": "numbers game",
         "diana_desc": "With six numbers and the four operations, reach the target number or get as close as you can before time runs out.",
         "diana_p": "Pick six numbers, draw a three-digit target and, adding, subtracting, multiplying and dividing, reach it or get as close as you can before time runs out. At the end you will see the best solution.",
-        "cats": [("Low", "1, 2, 3"), ("Middle", "4, 5, 6"), ("High", "7, 8, 9, 10"), ("Big", "25, 50, 75, 100")],
+        "cats": [("Low", "1, 2, 3"), ("Middle", "4, 5, 6"), ("High", "7, 8, 9, 10"), ("Big", "25, 50, 75, 100"), ("Very big", "150, 200, 250, 500")],
         "pick": "Pick six numbers", "pick_p": "Each time you tap a category, a random number from it comes out.",
         "azar": "Fill at random", "borrar": "Clear", "lanzar": "Draw the target",
-        "obj": "Target", "tiempo": "Time", "durada": "Time per round", "so": "Sound",
+        "nivell": "Level", "normal": "Normal", "dificil": "Hard", "obj": "Target", "tiempo": "Time", "durada": "Time per round", "so": "Sound",
         "pantalla": "Full screen", "nova": "New game",
         "jugar": "Your numbers", "ops": "Operations", "desfes": "Undo", "reinicia": "Start over",
         "pasos": "Your operations", "millor": "Your best number", "pausa": "Pause", "acaba": "Show the solution",
@@ -100,6 +102,7 @@ T = {
             "Each number can be used at most once, and you don't have to use them all.",
             "Only addition, subtraction, multiplication and division, and only with whole numbers: no negatives and no fractions (division must be exact).",
             "Every result can be used again as one more number.",
+            "Hard level: seven numbers, one more category (150, 200, 250 and 500) and a four-digit target, from 1000 to 9999.",
             "Whoever reaches the target wins or, if nobody does, whoever gets closest.",
             "In class: the projector shows the numbers and the time, everyone tries on paper and, at the end, the results are compared with the best solution.",
         ],
@@ -234,6 +237,7 @@ def diana(lang):
 
     <div id="diana" class="dn" data-fase="tria">
       <div class="dn-eines">
+        <div class="dn-nivell" role="group" aria-label="{t["nivell"]}"><button type="button" data-nivell="normal">{t["normal"]}</button><button type="button" data-nivell="dificil">{t["dificil"]}</button></div>
         <label class="dn-camp">{t["durada"]} <select id="dn-durada"></select></label>
         <label class="dn-camp"><input type="checkbox" id="dn-so"> {t["so"]}</label>
         <span class="dn-espai"></span>
@@ -254,7 +258,7 @@ def diana(lang):
       </div>
 
       <section class="dn-tria">
-        <h2>{t["pick"]}</h2>
+        <h2 id="dn-pick">{t["pick"]}</h2>
         <div class="dn-nums" id="dn-tria-nums"></div>
         <p class="dn-nota">{t["pick_p"]} <span id="dn-falten"></span></p>
         <div class="dn-cats">

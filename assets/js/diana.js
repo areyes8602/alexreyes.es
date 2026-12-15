@@ -11,7 +11,7 @@
   const L = typeof document !== 'undefined' ? (document.documentElement.lang || 'es').slice(0, 2) : 'es';
   const TT = {
     es: {
-      pick: 'Elige seis números', faltan: n => n === 1 ? 'Falta 1 número' : `Faltan ${n} números`,
+      pick: n => `Elige ${['', '', '', '', '', '', 'seis', 'siete'][n]} números`, faltan: n => n === 1 ? 'Falta 1 número' : `Faltan ${n} números`,
       azar: 'Completar al azar', borrar: 'Vaciar', lanzar: 'Sacar el objetivo',
       objetivo: 'Objetivo', tiempo: 'Tiempo', seg: 's', pausa: 'Pausa', sigue: 'Seguir',
       acabar: 'Ver la solución', nueva: 'Nueva partida', deshacer: 'Deshacer', reiniciar: 'Volver a empezar',
@@ -24,7 +24,7 @@
       durada: 'Tiempo por ronda', objetivoOculto: '¿?',
     },
     ca: {
-      pick: 'Tria sis nombres', faltan: n => n === 1 ? 'Falta 1 nombre' : `Falten ${n} nombres`,
+      pick: n => `Tria ${['', '', '', '', '', '', 'sis', 'set'][n]} nombres`, faltan: n => n === 1 ? 'Falta 1 nombre' : `Falten ${n} nombres`,
       azar: "Completa a l'atzar", borrar: 'Buida', lanzar: "Treu l'objectiu",
       objetivo: 'Objectiu', tiempo: 'Temps', seg: 's', pausa: 'Pausa', sigue: 'Continua',
       acabar: 'Mostra la solució', nueva: 'Partida nova', deshacer: 'Desfés', reiniciar: 'Torna a començar',
@@ -37,7 +37,7 @@
       durada: 'Temps per ronda', objetivoOculto: '?',
     },
     en: {
-      pick: 'Pick six numbers', faltan: n => n === 1 ? '1 number left' : `${n} numbers left`,
+      pick: n => `Pick ${['', '', '', '', '', '', 'six', 'seven'][n]} numbers`, faltan: n => n === 1 ? '1 number left' : `${n} numbers left`,
       azar: 'Fill at random', borrar: 'Clear', lanzar: 'Draw the target',
       objetivo: 'Target', tiempo: 'Time', seg: 's', pausa: 'Pause', sigue: 'Resume',
       acabar: 'Show the solution', nueva: 'New game', deshacer: 'Undo', reiniciar: 'Start over',
@@ -60,6 +60,12 @@
     [7, 8, 9, 10],
     [25, 50, 75, 100],
   ];
+  // Els dos nivells (l'Àlex, 15/12/2026). El difícil afegeix una cinquena
+  // categoria, un setè nombre i un objectiu de quatre xifres.
+  const NIVELLS = {
+    normal: { cats: CATS, n: 6, min: 100, max: 999, durada: 45 },
+    dificil: { cats: CATS.concat([[150, 200, 250, 500]]), n: 7, min: 1000, max: 9999, durada: 90 },
+  };
   const OPS = { '+': (a, b) => a + b, '−': (a, b) => a - b, '×': (a, b) => a * b, '÷': (a, b) => a / b };
   const DURADES = [30, 45, 60, 90, 120, 180];
 
@@ -73,7 +79,7 @@
   // s'hi arriba exactament es busca sense límit, per si hi ha res millor.
   const SOSTRE = 2000;
   function resol(nums, objectiu) {
-    const a = cerca(nums, objectiu, SOSTRE);
+    const a = cerca(nums, objectiu, Math.max(SOSTRE, 2 * objectiu));
     if (a.d === 0) return a;
     const b = cerca(nums, objectiu, Infinity);
     return b.d < a.d ? b : a;
@@ -115,7 +121,7 @@
     return millor;
   }
   // Per a les proves des de la consola o node.
-  if (typeof module !== 'undefined') { module.exports = { resol, CATS }; return; }
+  if (typeof module !== 'undefined') { module.exports = { resol, CATS, NIVELLS }; return; }
   window.Diana = { resol };
 
   const arrel = document.getElementById('diana');
@@ -124,10 +130,31 @@
   const atzar = arr => arr[Math.floor(Math.random() * arr.length)];
 
   const E = {
-    fase: 'tria', nums: [], objectiu: null, durada: 45, queda: 0, rellotge: null, pausa: false,
+    fase: 'tria', nivell: 'normal', nums: [], objectiu: null, durada: 45, queda: 0, rellotge: null, pausa: false,
     fitxes: [], passos: [], sel: null, op: null, millor: null, solucio: null, so: true,
   };
-  try { const d = +localStorage.getItem('diana-durada'); if (DURADES.includes(d)) E.durada = d; E.so = localStorage.getItem('diana-so') !== '0'; } catch (e) {}
+  try {
+    const nv = localStorage.getItem('diana-nivell'); if (NIVELLS[nv]) E.nivell = nv;
+    E.durada = NIVELLS[E.nivell].durada;
+    const d = +localStorage.getItem('diana-durada-' + E.nivell); if (DURADES.includes(d)) E.durada = d;
+    E.so = localStorage.getItem('diana-so') !== '0';
+  } catch (e) {}
+  const NV = () => NIVELLS[E.nivell];
+
+  // ─── El solucionador va en un Worker: amb set nombres pot trigar un segon i
+  // el rellotge no s'ha d'aturar. Si no n'hi ha, es fa aquí mateix.
+  let worker = null, torn = 0;
+  try {
+    const codi = `const SOSTRE = ${SOSTRE};\n${cerca.toString()}\n${resol.toString()}\n` +
+      'onmessage = e => postMessage({ torn: e.data.torn, s: resol(e.data.nums, e.data.obj) });';
+    worker = new Worker(URL.createObjectURL(new Blob([codi], { type: 'text/javascript' })));
+    worker.onmessage = e => { if (e.data.torn === torn) { E.solucio = e.data.s; pintaSolucio(); } };
+  } catch (e) { worker = null; }
+  function demanaSolucio() {
+    E.solucio = null; torn++;
+    if (worker) worker.postMessage({ torn, nums: E.nums.slice(), obj: E.objectiu });
+    else setTimeout(() => { E.solucio = resol(E.nums, E.objectiu); pintaSolucio(); }, 0);
+  }
 
   // ─── So: un toc curt els últims cinc segons i un altre de més llarg en acabar.
   let ctx = null;
@@ -147,11 +174,14 @@
     arrel.dataset.fase = E.fase;
     // Els sis nombres triats.
     const caselles = [];
-    for (let i = 0; i < 6; i++) caselles.push(`<span class="dn-n${E.nums[i] == null ? ' buit' : ''}">${E.nums[i] ?? ''}</span>`);
+    for (let i = 0; i < NV().n; i++) caselles.push(`<span class="dn-n${E.nums[i] == null ? ' buit' : ''}">${E.nums[i] ?? ''}</span>`);
     $('#dn-tria-nums').innerHTML = caselles.join('');
-    const falten = 6 - E.nums.length;
+    const falten = NV().n - E.nums.length;
+    $('#dn-pick').textContent = TX.pick(NV().n);
+    arrel.dataset.nivell = E.nivell;
+    arrel.querySelectorAll('[data-nivell]').forEach(b => { b.classList.toggle('on', b.dataset.nivell === E.nivell); b.disabled = E.fase === 'joc' || E.fase === 'roda'; b.setAttribute('aria-pressed', b.dataset.nivell === E.nivell); });
     $('#dn-falten').textContent = falten ? TX.faltan(falten) : '';
-    arrel.querySelectorAll('[data-cat]').forEach(b => { b.disabled = falten === 0; });
+    arrel.querySelectorAll('[data-cat]').forEach(b => { b.disabled = falten === 0; b.hidden = +b.dataset.cat >= NV().cats.length; });
     $('#dn-azar').disabled = falten === 0;
     $('#dn-borrar').disabled = E.nums.length === 0;
     $('#dn-lanzar').disabled = falten !== 0;
@@ -191,6 +221,7 @@
     if (E.fase !== 'fi') { caixa.hidden = true; return; }
     caixa.hidden = false;
     const s = E.solucio;
+    if (!s) { caixa.innerHTML = `<h2>${TX.sol}</h2><p>${TX.buscando}</p>`; return; }
     let cap = '';
     const dUsuari = E.millor == null ? Infinity : Math.abs(E.millor - E.objectiu);
     if (dUsuari === 0) cap = `<p class="dn-ok">${TX.ganaste}</p>`;
@@ -205,8 +236,9 @@
   arrel.addEventListener('click', ev => {
     const b = ev.target.closest('button');
     if (!b || b.disabled) return;
-    if (b.dataset.cat != null && E.nums.length < 6) { E.nums.push(atzar(CATS[+b.dataset.cat])); pinta(); }
-    else if (b.id === 'dn-azar') { while (E.nums.length < 6) E.nums.push(atzar(CATS[Math.floor(Math.random() * 4)])); pinta(); }
+    if (b.dataset.cat != null && E.nums.length < NV().n) { E.nums.push(atzar(NV().cats[+b.dataset.cat])); pinta(); }
+    else if (b.dataset.nivell) canviaNivell(b.dataset.nivell);
+    else if (b.id === 'dn-azar') { while (E.nums.length < NV().n) E.nums.push(atzar(atzar(NV().cats))); pinta(); }
     else if (b.id === 'dn-borrar') { E.nums = []; pinta(); }
     else if (b.id === 'dn-lanzar') comença();
     else if (b.dataset.f != null) triaFitxa(+b.dataset.f);
@@ -220,7 +252,7 @@
   });
   $('#dn-durada').addEventListener('change', ev => {
     E.durada = +ev.target.value;
-    try { localStorage.setItem('diana-durada', E.durada); } catch (e) {}
+    try { localStorage.setItem('diana-durada-' + E.nivell, E.durada); } catch (e) {}
     pinta();
   });
   $('#dn-so').addEventListener('change', ev => {
@@ -231,17 +263,18 @@
   function comença() {
     // L'objectiu «roda» uns instants abans de quedar-se quiet.
     E.fase = 'roda'; arrel.dataset.fase = 'roda';
-    const fi = 100 + Math.floor(Math.random() * 900);
+    const { min, max } = NV(), aObj = () => min + Math.floor(Math.random() * (max - min + 1));
+    const fi = aObj();
     let n = 0;
     const roda = E.roda = setInterval(() => {
-      $('#dn-obj').textContent = 100 + Math.floor(Math.random() * 900);
+      $('#dn-obj').textContent = aObj();
       if (++n >= 14) {
         clearInterval(roda); E.roda = null;
         E.objectiu = fi;
         E.fitxes = E.nums.map(v => ({ v, usada: false }));
         E.passos = []; E.sel = null; E.op = null; E.pausa = false;
         E.millor = millorDe();
-        E.solucio = resol(E.nums, E.objectiu);
+        demanaSolucio();
         E.queda = E.durada; E.fase = 'joc';
         pinta();
         E.rellotge = setInterval(tic, 1000);
@@ -265,9 +298,21 @@
     pinta();
   }
 
+  function canviaNivell(nv) {
+    if (!NIVELLS[nv] || nv === E.nivell) return;
+    E.nivell = nv;
+    E.durada = NIVELLS[nv].durada;
+    try {
+      localStorage.setItem('diana-nivell', nv);
+      const d = +localStorage.getItem('diana-durada-' + nv); if (DURADES.includes(d)) E.durada = d;
+    } catch (e) {}
+    $('#dn-durada').value = E.durada;
+    nova();
+  }
+
   function nova() {
     clearInterval(E.rellotge); clearInterval(E.roda); E.roda = null;
-    Object.assign(E, { fase: 'tria', nums: [], objectiu: null, fitxes: [], passos: [], sel: null, op: null, millor: null, solucio: null, pausa: false });
+    Object.assign(E, { fase: 'tria', nums: [], objectiu: null, fitxes: [], passos: [], sel: null, op: null, millor: null, solucio: null, pausa: false }); torn++;
     $('#dn-avis').textContent = '';
     pinta();
   }
