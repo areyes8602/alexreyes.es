@@ -19,8 +19,8 @@
       sol: 'La mejor solución', solExacta: 'Se puede llegar exactamente:', solCerca: d => `No se puede llegar exactamente. Lo más cerca posible, a ${d}:`,
       yaEsta: 'El objetivo ya está entre los números.', fin: '¡Tiempo!', ganaste: '¡Diana! Has llegado al objetivo.',
       igual: 'Has llegado tan cerca como se podía.', neg: 'Solo números naturales: el resultado no puede ser negativo ni cero.',
-      div: 'La división tiene que ser exacta.', pasos: 'Tus operaciones', sinPasos: 'Toca un número, una operación y otro número.',
-      buscando: 'Buscando la mejor solución…', pantalla: 'Pantalla completa', sonido: 'Sonido',
+      div: 'La división tiene que ser exacta.', pasos: 'Tus operaciones', sinPasos: 'Arrastra un número encima de otro, o toca un número, una operación y otro número.',
+      buscando: 'Buscando la mejor solución…', siEs: 'Sí: se puede llegar exactamente.', noEs: d => `No se puede llegar exactamente: lo más cerca posible queda a ${d}.`, menu: 'Elige la operación', cancela: 'Cancelar', pantalla: 'Pantalla completa', sonido: 'Sonido',
       durada: 'Tiempo por ronda', objetivoOculto: '¿?',
     },
     ca: {
@@ -32,8 +32,8 @@
       sol: 'La millor solució', solExacta: "S'hi pot arribar exactament:", solCerca: d => `No s'hi pot arribar exactament. El més a prop possible, a ${d}:`,
       yaEsta: "L'objectiu ja és entre els nombres.", fin: 'Temps!', ganaste: "Diana! Has arribat a l'objectiu.",
       igual: "Hi has arribat tan a prop com es podia.", neg: 'Només nombres naturals: el resultat no pot ser negatiu ni zero.',
-      div: 'La divisió ha de ser exacta.', pasos: 'Les teves operacions', sinPasos: 'Toca un nombre, una operació i un altre nombre.',
-      buscando: 'Buscant la millor solució…', pantalla: 'Pantalla completa', sonido: 'So',
+      div: 'La divisió ha de ser exacta.', pasos: 'Les teves operacions', sinPasos: "Arrossega un nombre damunt d'un altre, o toca un nombre, una operació i un altre nombre.",
+      buscando: 'Buscant la millor solució…', siEs: "Sí: s'hi pot arribar exactament.", noEs: d => `No s'hi pot arribar exactament: el més a prop possible queda a ${d}.`, menu: "Tria l'operació", cancela: 'Cancel·la', pantalla: 'Pantalla completa', sonido: 'So',
       durada: 'Temps per ronda', objetivoOculto: '?',
     },
     en: {
@@ -45,8 +45,8 @@
       sol: 'The best solution', solExacta: 'It can be reached exactly:', solCerca: d => `It can't be reached exactly. The closest possible, ${d} away:`,
       yaEsta: 'The target is already one of the numbers.', fin: "Time's up!", ganaste: 'On target! You reached it.',
       igual: 'You got as close as possible.', neg: 'Whole numbers only: the result cannot be negative or zero.',
-      div: 'The division must be exact.', pasos: 'Your operations', sinPasos: 'Tap a number, an operation and another number.',
-      buscando: 'Looking for the best solution…', pantalla: 'Full screen', sonido: 'Sound',
+      div: 'The division must be exact.', pasos: 'Your operations', sinPasos: 'Drag one number onto another, or tap a number, an operation and another number.',
+      buscando: 'Looking for the best solution…', siEs: 'Yes: it can be reached exactly.', noEs: d => `It can't be reached exactly: the closest possible is ${d} away.`, menu: 'Choose the operation', cancela: 'Cancel', pantalla: 'Full screen', sonido: 'Sound',
       durada: 'Time per round', objetivoOculto: '?',
     },
   };
@@ -204,6 +204,8 @@
     $('#dn-millor').innerHTML = E.millor == null ? TX.ninguno
       : `<strong>${E.millor}</strong> <span>(${TX.a(Math.abs(E.millor - E.objectiu))})</span>`;
     $('#dn-pausa').textContent = E.pausa ? TX.sigue : TX.pausa;
+    $('#dn-pista').disabled = E.fase !== 'joc';
+    if (E.fase !== 'joc') { $('#dn-pista-txt').textContent = ''; tancaMenu(); }
     $('#dn-pausa').disabled = E.fase !== 'joc';
     $('#dn-acaba').hidden = E.fase !== 'joc';
     pintaSolucio();
@@ -247,6 +249,9 @@
     else if (b.id === 'dn-reinicia') { while (E.passos.length) desfes(true); pinta(); }
     else if (b.id === 'dn-pausa') { E.pausa = !E.pausa; pinta(); }
     else if (b.id === 'dn-acaba') acaba();
+    else if (b.id === 'dn-pista') pista();
+    else if (b.dataset.menu != null) { const [i, j, op] = b.dataset.menu.split('|'); tancaMenu(); aplica(+i, +j, op); }
+    else if (b.id === 'dn-menu-no') tancaMenu();
     else if (b.id === 'dn-nova') nova();
     else if (b.id === 'dn-pantalla') pantalla();
   });
@@ -322,13 +327,18 @@
     if (E.fase !== 'joc') return;
     if (E.sel == null || E.op == null) { E.sel = E.sel === i ? null : i; E.op = null; pinta(); return; }
     if (i === E.sel) { E.sel = null; E.op = null; pinta(); return; }
-    const a = E.fitxes[E.sel].v, b = E.fitxes[i].v, op = E.op;
+    aplica(E.sel, i, E.op);
+  }
+
+  // Fa l'operació entre dues fitxes (en aquest ordre) i hi posa el resultat.
+  function aplica(i, j, op) {
+    const a = E.fitxes[i].v, b = E.fitxes[j].v;
     const r = OPS[op](a, b);
     if (op === '−' && r <= 0) return avis(TX.neg);
     if (op === '÷' && !Number.isInteger(r)) return avis(TX.div);
-    E.fitxes[E.sel].usada = true; E.fitxes[i].usada = true;
+    E.fitxes[i].usada = true; E.fitxes[j].usada = true;
     E.fitxes.forEach(f => { f.nou = false; });
-    E.fitxes.push({ v: r, usada: false, nou: true, de: [E.sel, i] });
+    E.fitxes.push({ v: r, usada: false, nou: true, de: [i, j] });
     E.passos.push([a, op, b, r]);
     E.sel = null; E.op = null;
     $('#dn-avis').textContent = '';
@@ -355,6 +365,83 @@
   }
 
   function avis(t) { $('#dn-avis').textContent = t; }
+
+  // Si es pot arribar exactament, sense dir com.
+  function pista() {
+    if (!E.solucio) { avis(TX.buscando); setTimeout(() => { if (E.fase === 'joc') pista(); }, 400); return; }
+    $('#dn-avis').textContent = '';
+    $('#dn-pista-txt').textContent = E.solucio.d === 0 ? TX.siEs : TX.noEs(E.solucio.d);
+  }
+
+  // ─── Arrossegar: una fitxa damunt d'una altra obre el menú amb les quatre
+  // operacions, ja fetes, i s'hi tria la bona. Amb punter (ratolí, dit o
+  // llapis): serveix igual a l'ordinador, a la tauleta i a la pissarra digital.
+  // Al menú, la resta i la divisió van en l'ordre que dona un natural.
+  let ar = null;
+  arrel.addEventListener('pointerdown', ev => {
+    const f = ev.target.closest('.dn-f');
+    if (!f || f.disabled || E.fase !== 'joc' || ev.button) return;
+    ar = { i: +f.dataset.f, el: f, x: ev.clientX, y: ev.clientY, fantasma: null };
+  });
+  window.addEventListener('pointermove', ev => {
+    if (!ar) return;
+    if (!ar.fantasma) {
+      if (Math.hypot(ev.clientX - ar.x, ev.clientY - ar.y) < 8) return;
+      ar.fantasma = ar.el.cloneNode(true);
+      ar.fantasma.classList.add('dn-fantasma');
+      document.body.appendChild(ar.fantasma);
+      ar.el.classList.add('dn-arrossegada');
+      tancaMenu();
+    }
+    ev.preventDefault();
+    ar.fantasma.style.transform = `translate(${ev.clientX}px, ${ev.clientY}px) translate(-50%, -50%)`;
+    const sota = dessota(ev);
+    arrel.querySelectorAll('.dn-f.dn-diana').forEach(x => x !== sota && x.classList.remove('dn-diana'));
+    if (sota) sota.classList.add('dn-diana');
+  }, { passive: false });
+  window.addEventListener('pointerup', ev => {
+    if (!ar) return;
+    const a = ar; ar = null;
+    if (!a.fantasma) return;
+    a.fantasma.remove(); a.el.classList.remove('dn-arrossegada');
+    arrel.querySelectorAll('.dn-diana').forEach(x => x.classList.remove('dn-diana'));
+    // El clic que ve després d'arrossegar no compta com a tria.
+    const atura = e => { e.stopPropagation(); e.preventDefault(); };
+    arrel.addEventListener('click', atura, { capture: true, once: true });
+    setTimeout(() => arrel.removeEventListener('click', atura, { capture: true }), 0);
+    const sota = dessota(ev);
+    if (sota) obreMenu(a.i, +sota.dataset.f, sota);
+  });
+  window.addEventListener('pointercancel', () => {
+    if (ar && ar.fantasma) { ar.fantasma.remove(); ar.el.classList.remove('dn-arrossegada'); }
+    ar = null;
+  });
+  function dessota(ev) {
+    const el = document.elementFromPoint(ev.clientX, ev.clientY);
+    const f = el && el.closest('.dn-f');
+    return f && !f.disabled && !f.classList.contains('dn-arrossegada') && !f.classList.contains('dn-fantasma') ? f : null;
+  }
+  function obreMenu(i, j, el) {
+    if (i === j) return;
+    tancaMenu();
+    const a = E.fitxes[i].v, b = E.fitxes[j].v;
+    const [g, p, ig, ip] = a >= b ? [a, b, i, j] : [b, a, j, i];
+    const opcions = [[i, '+', j, a + b], [i, '×', j, a * b]];
+    if (g > p) opcions.splice(1, 0, [ig, '−', ip, g - p]);
+    if (g % p === 0 && p > 1) opcions.push([ig, '÷', ip, g / p]);
+    const m = document.createElement('div');
+    m.className = 'dn-menu'; m.id = 'dn-menu'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', TX.menu);
+    m.innerHTML = opcions.map(([x, op, y, rr]) =>
+      `<button type="button" data-menu="${x}|${y}|${op}">${E.fitxes[x].v} ${op} ${E.fitxes[y].v} = <strong>${rr}</strong></button>`).join('') +
+      `<button type="button" id="dn-menu-no" class="dn-menu-no">${TX.cancela}</button>`;
+    el.closest('.dn-tauler > div').appendChild(m);
+    const caixa = el.getBoundingClientRect(), pare = m.parentElement.getBoundingClientRect();
+    m.style.left = Math.max(0, caixa.left - pare.left) + 'px';
+    m.style.top = (caixa.bottom - pare.top + 8) + 'px';
+    m.querySelector('button').focus();
+  }
+  function tancaMenu() { const m = document.getElementById('dn-menu'); if (m) m.remove(); }
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape') tancaMenu(); });
 
   function pantalla() {
     const el = document.documentElement;

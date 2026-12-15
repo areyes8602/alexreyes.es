@@ -19,7 +19,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 PREFIX = {"es": "", "ca": "/ca", "en": "/en"}
 BASE = "https://alexreyes.es"
-V = "202612160020"
+V = "202612160045"
 
 T = {
     "es": {
@@ -38,7 +38,7 @@ T = {
         "nivell": "Nivel", "normal": "Normal", "dificil": "Difícil", "obj": "Objetivo", "tiempo": "Tiempo", "durada": "Tiempo por ronda", "so": "Sonido",
         "pantalla": "Pantalla completa", "nova": "Nueva partida",
         "jugar": "Tus números", "ops": "Operaciones", "desfes": "Deshacer", "reinicia": "Volver a empezar",
-        "pasos": "Tus operaciones", "millor": "Tu mejor número", "pausa": "Pausa", "acaba": "Ver la solución",
+        "pasos": "Tus operaciones", "millor": "Tu mejor número", "pausa": "Pausa", "acaba": "Ver la solución", "pista": "¿Se puede llegar exactamente?",
         "regles": "Reglas",
         "regles_l": [
             "Cada número se usa como mucho una vez, y no hace falta usarlos todos.",
@@ -49,7 +49,7 @@ T = {
             "En clase: el proyector enseña los números y el tiempo, cada uno lo intenta en su papel y, al acabar, se comparan los resultados con la mejor solución.",
         ],
         "como": "Cómo se juega en la pantalla",
-        "como_p": "Toca un número, una operación y otro número: los dos se cambian por el resultado. «Deshacer» quita la última operación.",
+        "como_p": "Arrastra un número encima de otro y elige la operación en el menú que sale, con el resultado ya hecho. También puedes tocar un número, una operación y otro número. Los dos se cambian por el resultado y «Deshacer» quita la última operación. Funciona con ratón, en el móvil y en una pantalla táctil o pizarra digital.",
     },
     "ca": {
         "inici": "Inici", "doc": "Docència", "raco": "Jocs i curiositats", "skip": "Salta al contingut",
@@ -67,7 +67,7 @@ T = {
         "nivell": "Nivell", "normal": "Normal", "dificil": "Difícil", "obj": "Objectiu", "tiempo": "Temps", "durada": "Temps per ronda", "so": "So",
         "pantalla": "Pantalla completa", "nova": "Partida nova",
         "jugar": "Els teus nombres", "ops": "Operacions", "desfes": "Desfés", "reinicia": "Torna a començar",
-        "pasos": "Les teves operacions", "millor": "El teu millor nombre", "pausa": "Pausa", "acaba": "Mostra la solució",
+        "pasos": "Les teves operacions", "millor": "El teu millor nombre", "pausa": "Pausa", "acaba": "Mostra la solució", "pista": "S'hi pot arribar exactament?",
         "regles": "Regles",
         "regles_l": [
             "Cada nombre es fa servir com a molt un cop, i no cal fer-los servir tots.",
@@ -78,7 +78,7 @@ T = {
             "A classe: el projector ensenya els nombres i el temps, cadascú ho prova al seu paper i, en acabar, es comparen els resultats amb la millor solució.",
         ],
         "como": "Com es juga a la pantalla",
-        "como_p": "Toca un nombre, una operació i un altre nombre: tots dos es canvien pel resultat. «Desfés» treu l'última operació.",
+        "como_p": "Arrossega un nombre damunt d'un altre i tria l'operació al menú que surt, amb el resultat ja fet. També pots tocar un nombre, una operació i un altre nombre. Tots dos es canvien pel resultat i «Desfés» treu l'última operació. Funciona amb ratolí, al mòbil i en una pantalla tàctil o pissarra digital.",
     },
     "en": {
         "inici": "Home", "doc": "Teaching", "raco": "Games and curiosities", "skip": "Skip to content",
@@ -96,7 +96,7 @@ T = {
         "nivell": "Level", "normal": "Normal", "dificil": "Hard", "obj": "Target", "tiempo": "Time", "durada": "Time per round", "so": "Sound",
         "pantalla": "Full screen", "nova": "New game",
         "jugar": "Your numbers", "ops": "Operations", "desfes": "Undo", "reinicia": "Start over",
-        "pasos": "Your operations", "millor": "Your best number", "pausa": "Pause", "acaba": "Show the solution",
+        "pasos": "Your operations", "millor": "Your best number", "pausa": "Pause", "acaba": "Show the solution", "pista": "Can it be reached exactly?",
         "regles": "Rules",
         "regles_l": [
             "Each number can be used at most once, and you don't have to use them all.",
@@ -107,7 +107,7 @@ T = {
             "In class: the projector shows the numbers and the time, everyone tries on paper and, at the end, the results are compared with the best solution.",
         ],
         "como": "How to play on screen",
-        "como_p": "Tap a number, an operation and another number: both are replaced by the result. “Undo” removes the last operation.",
+        "como_p": "Drag one number onto another and pick the operation from the menu that appears, with the result already worked out. You can also tap a number, an operation and another number. Both are replaced by the result, and “Undo” removes the last operation. It works with a mouse, on a phone and on a touch screen or interactive whiteboard.",
     },
 }
 OG_LOCALE = {"es": "es_ES", "ca": "ca_ES", "en": "en_US"}
@@ -282,8 +282,10 @@ def diana(lang):
               <button type="button" class="btn btn-secondary" id="dn-desfes">{t["desfes"]}</button>
               <button type="button" class="btn btn-secondary" id="dn-reinicia">{t["reinicia"]}</button>
               <button type="button" class="btn btn-secondary" id="dn-pausa">{t["pausa"]}</button>
+              <button type="button" class="btn btn-secondary" id="dn-pista">{t["pista"]}</button>
               <button type="button" class="btn dn-primari" id="dn-acaba">{t["acaba"]}</button>
             </div>
+            <p class="dn-pista-txt" id="dn-pista-txt" role="status"></p>
           </div>
           <div class="dn-costat">
             <p class="dn-et">{t["millor"]}</p>
