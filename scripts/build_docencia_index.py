@@ -49,7 +49,18 @@ CURSOS = [
         ("cangur", "/docencia/cangur/", {"es": "Copa &amp; Prova Cangur", "ca": "Copa &amp; Prova Cangur", "en": "Copa &amp; Prova Cangur"}, None,
          {"es": "Preparación para las competiciones matemáticas de la SCM: Copa Cangur y Prova Cangur.", "ca": "Preparació per a les competicions matemàtiques de la SCM: Copa Cangur i Prova Cangur.", "en": "Preparation for the SCM mathematics competitions: Copa Cangur and Prova Cangur."}),
     ]),
+    # El racó de jocs i curiositats (l'Àlex, 15/12/2026): sota el Cangur i
+    # sobre l'arxiu. Les pàgines, de scripts/build_jocs.py. El desc porta
+    # enllaços (el full el pinta com a HTML): {p} és el prefix de l'idioma.
+    ({"es": "Juegos y curiosidades", "ca": "Jocs i curiositats", "en": "Games and curiosities"}, [
+        ("juegos", "/docencia/juegos/", {"es": "Juegos y curiosidades", "ca": "Jocs i curiositats", "en": "Games and curiosities"}, None,
+         {"es": 'Juegos de matemáticas para la clase y para casa. <a href="{p}/docencia/juegos/diana/">La diana</a>: con seis números y las cuatro operaciones, llega al número objetivo o acércate lo máximo antes de que se acabe el tiempo.',
+          "ca": 'Jocs de matemàtiques per a la classe i per a casa. <a href="{p}/docencia/juegos/diana/">La diana</a>: amb sis nombres i les quatre operacions, arriba al nombre objectiu o acosta-t\'hi tant com puguis abans que s\'acabi el temps.',
+          "en": 'Maths games for class and for home. <a href="{p}/docencia/juegos/diana/">On Target</a>: with six numbers and the four operations, reach the target number or get as close as you can before time runs out.'}),
+    ]),
 ]
+# El text del botó quan l'entrada no és una matèria.
+OBRE = {"juegos": {"es": "Abrir los juegos", "ca": "Obre els jocs", "en": "Open the games"}}
 ARXIU = [
     # L'Àlex no les fa servir (10/12/2026): fora del curs, a l'arxiu. Les
     # pàgines es mantenen (i /tutoria/ i el seu accés no canvien).
@@ -87,6 +98,7 @@ ICONES = {
     "pau": '<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v5"/>',
     "cangur": '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9.5 17h5"/>',
     "arxiu": '<rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v12h14V8M10 12h4"/>',
+    "jocs": '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01"/>',
 }
 # El nom a la pestanya del mòbil (l'Àlex, 10/12/2026: al mòbil totes deien
 # «Matemàtiques» i no servien). El curs i, si cal, la matèria, curt.
@@ -97,10 +109,11 @@ MOBIL = {
     "ccss-1btl": {"es": "1.º BTL CCSS", "ca": "1r BTL CCSS", "en": "1st BTL Soc. Sci."},
     "ib-ai": {"es": "IB AI", "ca": "IB AI", "en": "IB AI"},
     "cangur": {"es": "Cangur", "ca": "Cangur", "en": "Cangur"},
+    "juegos": {"es": "Juegos", "ca": "Jocs", "en": "Games"},
 }
 ICONA = {"2eso": "mates", "eso-3": "mates", "eso-4": "mates", "ccss-1btl": "mates",
          "projectes-2eso": "projectes", "tutoria-2eso": "tutoria", "ib-ai": "ib",
-         "selectivitat": "pau", "cangur": "cangur"}
+         "selectivitat": "pau", "cangur": "cangur", "juegos": "jocs"}
 
 
 def ic(nom):
@@ -131,8 +144,10 @@ def nav(lang):
             cur = f'<span class="arx-cur">{curt}</span>' if curt else ''
             mob = f'<span class="arx-mob">{MOBIL[code][lang]}</span>' if code in MOBIL else ''
             ds = f' data-sub="{html.escape(sub[lang], quote=True)}"' if sub else ''
+            if code in OBRE:
+                ds += f' data-obre="{html.escape(OBRE[code][lang], quote=True)}"'
             out.append(f'        <a class="arx-i" href="{href(lang, h)}" data-id="{code}" data-mena="assig" data-grup="{html.escape(grup[lang])}"{ds} '
-                       f'data-desc="{html.escape(desc[lang], quote=True)}"><span class="arx-it">{ic(ICONA[code])}<span class="arx-tt">{tt[lang]}</span>{mob}{cur}</span></a>')
+                       f'data-desc="{html.escape(desc[lang].replace("{p}", PREFIX[lang]), quote=True)}"><span class="arx-it">{ic(ICONA[code])}<span class="arx-tt">{tt[lang]}</span>{mob}{cur}</span></a>')
     out.append(f'        <details class="dc-arxiu" id="dc-arxiu"><summary class="arx-g">{t["arxiu"]}</summary>')
     for code, h, tt in ARXIU:
         out.append(f'          <a class="arx-i" href="{href(lang, h)}" data-id="{code}" data-mena="arxiu" data-grup="{html.escape(t["arxiu"])}" '
@@ -179,7 +194,7 @@ def script(lang):
       <button class="arx-torna" type="button">${LB.back}</button>
       <span class="section-label">${esc(e.dataset.grup)}</span>
       <div class="arx-cap dc-cap"><h2><a href="${esc(href)}">${titol}</a>${sub ? ` <span class="dc-sub">${esc(sub)}</span>` : ''}</h2>
-        <a class="btn btn-tonal dc-obre" href="${esc(href)}">${LB.open}<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <a class="btn btn-tonal dc-obre" href="${esc(href)}">${esc(e.dataset.obre || LB.open)}<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       ${resum ? '' : `<p class="arx-desc">${e.dataset.desc}</p>`}
       ${resum}
     </div>`;
