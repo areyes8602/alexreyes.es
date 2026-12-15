@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612132215">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612160045">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612161200">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/cifras/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/cifras/">
@@ -32,7 +32,7 @@
 <meta name="twitter:title" content="Cifras — Àlex Reyes">
 <meta name="twitter:description" content="Con seis números y las cuatro operaciones, llega al número objetivo o acércate lo máximo antes de que se acabe el tiempo.">
 <meta name="twitter:image" content="https://alexreyes.es/og-image.jpg">
-<script defer src="/assets/js/diana.js?v=202612160045"></script>
+<script defer src="/assets/js/diana.js?v=202612161200"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://alexreyes.es/"},{"@type":"ListItem","position":2,"name":"Docencia","item":"https://alexreyes.es/docencia/"},{"@type":"ListItem","position":3,"name":"Juegos y curiosidades","item":"https://alexreyes.es/docencia/juegos/"},{"@type":"ListItem","position":4,"name":"Cifras","item":"https://alexreyes.es/docencia/juegos/cifras/"}]}</script>
 </head>
 <body>
@@ -75,90 +75,71 @@
 
     <div class="page-header dn-cap">
       <span class="section-label">Juegos y curiosidades</span>
-      <h1 style="margin:0.3rem 0 0.8rem">Cifras</h1>
-      <p style="font-size:1rem;color:var(--text-soft)">Elige seis números, saca un objetivo de tres cifras y, con sumas, restas, multiplicaciones y divisiones, llega a él o quédate lo más cerca posible antes de que se acabe el tiempo. Al final verás la mejor solución.</p>
+      <h1 style="margin:0.3rem 0 0.5rem">Cifras</h1>
+      <p class="dn-intro">Sale un número objetivo, eliges los números por categorías y, con las cuatro operaciones, intentas llegar a él antes de que se acabe el tiempo.</p>
     </div>
 
-    <div id="diana" class="dn" data-fase="tria">
+    <div id="diana" class="dn" data-fase="inici">
       <div class="dn-eines">
         <div class="dn-nivell" role="group" aria-label="Nivel"><button type="button" data-nivell="normal">Normal</button><button type="button" data-nivell="dificil">Difícil</button></div>
-        <label class="dn-camp">Tiempo por ronda <select id="dn-durada"></select></label>
-        <label class="dn-camp"><input type="checkbox" id="dn-so"> Sonido</label>
+        <label class="dn-camp"><span class="dn-lab">Tiempo por ronda</span> <select id="dn-durada" aria-label="Tiempo por ronda"></select></label>
+        <label class="dn-camp dn-camp-so"><input type="checkbox" id="dn-so"> Sonido</label>
         <span class="dn-espai"></span>
-        <button type="button" class="btn btn-secondary" id="dn-pantalla">Pantalla completa</button>
-        <button type="button" class="btn btn-tonal" id="dn-nova">Nueva partida</button>
+        <button type="button" class="btn btn-secondary dn-nomes-gran" id="dn-pantalla">Pantalla completa</button>
+        <button type="button" class="btn btn-secondary" id="dn-nova">Nueva partida</button>
       </div>
 
       <div class="dn-escena">
         <div class="dn-obj-bloc">
           <span class="dn-et">Objetivo</span>
           <span class="dn-obj" id="dn-obj" aria-live="polite">?</span>
+          <button type="button" class="btn dn-primari" id="dn-treu">Sacar el objetivo</button>
         </div>
         <div class="dn-temps">
           <span class="dn-et">Tiempo</span>
-          <span class="dn-seg" id="dn-seg">60</span>
+          <span class="dn-seg" id="dn-seg">45</span>
           <span class="dn-barra"><span class="dn-barra-in" id="dn-barra-in"></span></span>
         </div>
       </div>
 
-      <section class="dn-tria">
-        <h2 id="dn-pick">Elige seis números</h2>
-        <div class="dn-nums" id="dn-tria-nums"></div>
-        <p class="dn-nota">Cada vez que tocas una categoría sale un número al azar de esa categoría. <span id="dn-falten"></span></p>
-        <div class="dn-cats">
-          <button type="button" class="dn-cat" data-cat="0"><span>Bajos</span><small>1, 2, 3</small></button>
-          <button type="button" class="dn-cat" data-cat="1"><span>Medios</span><small>4, 5, 6</small></button>
-          <button type="button" class="dn-cat" data-cat="2"><span>Altos</span><small>7, 8, 9, 10</small></button>
-          <button type="button" class="dn-cat" data-cat="3"><span>Grandes</span><small>25, 50, 75, 100</small></button>
-          <button type="button" class="dn-cat" data-cat="4"><span>Muy grandes</span><small>150, 200, 250, 500</small></button>
-        </div>
-        <div class="dn-accions">
-          <button type="button" class="btn btn-secondary" id="dn-azar">Completar al azar</button>
-          <button type="button" class="btn btn-secondary" id="dn-borrar">Vaciar</button>
-          <button type="button" class="btn dn-primari" id="dn-lanzar">Sacar el objetivo</button>
-        </div>
-      </section>
+      <div class="dn-tria">
+        <p class="dn-tria-txt" id="dn-tria-txt" role="status"></p>
+        <div class="dn-cats"><button type="button" class="dn-cat" data-cat="0"><span>Bajos</span><small>1, 2, 3</small></button><button type="button" class="dn-cat" data-cat="1"><span>Medios</span><small>4, 5, 6</small></button><button type="button" class="dn-cat" data-cat="2"><span>Altos</span><small>7, 8, 9, 10</small></button><button type="button" class="dn-cat" data-cat="3"><span>Grandes</span><small>25, 50, 75, 100</small></button><button type="button" class="dn-cat" data-cat="4"><span>Muy grandes</span><small>150, 200, 250, 500</small></button></div>
+      </div>
 
-      <section class="dn-joc">
-        <div class="dn-tauler">
-          <div>
-            <h2>Tus números</h2>
-            <div class="dn-fitxes" id="dn-fitxes"></div>
-            <div class="dn-ops" role="group" aria-label="Operaciones"><button type="button" class="dn-op" data-op="+" aria-label="+">+</button><button type="button" class="dn-op" data-op="−" aria-label="−">−</button><button type="button" class="dn-op" data-op="×" aria-label="×">×</button><button type="button" class="dn-op" data-op="÷" aria-label="÷">÷</button></div>
-            <p class="dn-avis" id="dn-avis" role="status"></p>
-            <div class="dn-accions">
-              <button type="button" class="btn btn-secondary" id="dn-desfes">Deshacer</button>
-              <button type="button" class="btn btn-secondary" id="dn-reinicia">Volver a empezar</button>
-              <button type="button" class="btn btn-secondary" id="dn-pausa">Pausa</button>
-              <button type="button" class="btn btn-secondary" id="dn-pista">¿Se puede llegar exactamente?</button>
-              <button type="button" class="btn dn-primari" id="dn-acaba">Ver la solución</button>
-            </div>
-            <p class="dn-pista-txt" id="dn-pista-txt" role="status"></p>
-          </div>
-          <div class="dn-costat">
-            <p class="dn-et">Tu mejor número</p>
-            <p class="dn-millor" id="dn-millor">—</p>
-            <p class="dn-et">Tus operaciones</p>
-            <ol class="dn-llista" id="dn-passos"></ol>
-          </div>
+      <div class="dn-fitxes" id="dn-fitxes"></div>
+
+      <div class="dn-joc">
+        <div class="dn-sgs" role="group"><button type="button" class="dn-sg" data-sg="+" aria-label="+">+</button><button type="button" class="dn-sg" data-sg="−" aria-label="−">−</button><button type="button" class="dn-sg" data-sg="×" aria-label="×">×</button><button type="button" class="dn-sg" data-sg="÷" aria-label="÷">÷</button></div>
+        <ol class="dn-files" id="dn-files"></ol>
+        <p class="dn-avis" id="dn-avis" role="status"></p>
+        <p class="dn-millor-l"><span class="dn-et">Tu mejor número</span> <span class="dn-millor" id="dn-millor">—</span></p>
+        <div class="dn-accions">
+          <button type="button" class="btn btn-secondary" id="dn-desfes">Deshacer</button>
+          <button type="button" class="btn btn-secondary" id="dn-pista">¿Se puede?</button>
+          <button type="button" class="btn btn-secondary" id="dn-pausa">Pausa</button>
+          <button type="button" class="btn dn-primari" id="dn-acaba">Ver la solución</button>
         </div>
-        <div class="dn-sol" id="dn-sol" hidden></div>
-      </section>
+        <p class="dn-pista-txt" id="dn-pista-txt" role="status"></p>
+      </div>
+
+      <div class="dn-sol" id="dn-sol" hidden></div>
     </div>
 
-    <section class="dn-regles">
-      <h2>Reglas</h2>
+    <details class="dn-regles">
+      <summary>Reglas</summary>
       <ul>
-        <li>Cada número se usa como mucho una vez, y no hace falta usarlos todos.</li>
-        <li>Solo sumas, restas, multiplicaciones y divisiones, y solo con números naturales: nada de negativos ni de fracciones (la división tiene que ser exacta).</li>
-        <li>Cada resultado se puede volver a usar como un número más.</li>
-        <li>Nivel difícil: siete números, una categoría más (150, 200, 250 y 500) y un objetivo de cuatro cifras, del 1000 al 9999.</li>
-        <li>Gana quien llega al objetivo o, si nadie llega, quien se queda más cerca.</li>
+        <li>Primero sale el objetivo. Después eliges los números tocando las categorías: cada toque saca uno al azar. Cuando están todos, empieza el tiempo.</li>
+        <li>Cada número se usa una sola vez. El resultado de cada operación pasa a ser un número más.</li>
+        <li>Solo números naturales: nada de negativos ni de fracciones (la división tiene que ser exacta).</li>
+        <li>Llegar al objetivo es una diana. Si además usas todos los números, es perfecto.</li>
+        <li>Si nadie llega, gana quien se queda más cerca.</li>
+        <li>Nivel difícil: siete números, una categoría más (150, 200, 250 y 500) y un objetivo del 1000 al 9999.</li>
         <li>En clase: el proyector enseña los números y el tiempo, cada uno lo intenta en su papel y, al acabar, se comparan los resultados con la mejor solución.</li>
       </ul>
       <h3>Cómo se juega en la pantalla</h3>
-      <p>Arrastra un número encima de otro y elige la operación en el menú que sale, con el resultado ya hecho. También puedes tocar un número, una operación y otro número. Los dos se cambian por el resultado y «Deshacer» quita la última operación. Funciona con ratón, en el móvil y en una pantalla táctil o pizarra digital.</p>
-    </section>
+      <p>Cada operación va en una fila: arrastra o toca un número, un signo y otro número. Al completarla sale el resultado, que queda como un número más, y se abre otra fila. Toca una casilla para vaciarla; «Deshacer» quita la última operación.</p>
+    </details>
 
   </div>
 </main>
