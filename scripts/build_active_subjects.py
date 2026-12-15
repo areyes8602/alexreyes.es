@@ -2127,6 +2127,10 @@ def escriu_sessions_docencia(unitats):
                     y["unitat_num"] = num_de(y["unitat"])
                 llista.append(y)
             r[k] = sorted(llista, key=lambda x: (x.get(camp) or x.get("posat") or ""))
+        # Avisos destacats (una fitxa per a una guàrdia…): surten a dalt de la
+        # vista prèvia de /docencia/ i de l'Inici de la matèria fins a «fins».
+        if ag.get("avisos"):
+            r["avisos"] = ag["avisos"]
     out = res
     dest = REPO / "assets" / "data" / "docencia-agenda.json"
     dest.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

@@ -206,6 +206,18 @@
     const peu = de.prop ? esc(T('posats', fmt(de.data, LLARG))) + (ses && ses.apunts ? ` · <a href="${esc(ses.apunts)}">${esc(T('apunts_aquella'))}</a>` : '') : esc(falta(de.data));
     return `<div class="mt-dbox"><span class="mt-dk">${ICO_DEURES}${esc(cap)}</span><p class="mt-dt">${esc(de.t)}</p><span class="mt-ks">${peu}</span></div>`;
   }
+  // Un avís destacat (data/agenda.json, «avisos»), entre «des_de» i «fins»,
+  // tots dos inclosos: va a dalt de tot, en taronja, perquè es vegi.
+  // Només al resum de /docencia/: el hub ja té el seu avís (subject-notice).
+  function blocAvisos(cfg) {
+    return (ag(cfg.codi).avisos || []).filter(x => (!x.des_de || x.des_de <= AVUI) && (!x.fins || AVUI <= x.fins)).map(x => {
+      const h = tl(x.href);
+      // Estil en línia: així no cal canviar la versió de style.css a tot el web.
+      return `<div class="mt-avis" role="note" style="display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.4);border-left:5px solid #f59e0b;border-radius:12px;padding:1rem 1.25rem;margin:0 0 1.4rem">`
+        + `<span style="flex:1 1 20rem;min-width:0;display:flex;flex-direction:column;gap:.2rem"><b style="font-size:1.1rem">${esc(tl(x.titol))}</b><span>${esc(tl(x.text))}</span></span>`
+        + (h ? `<a class="btn btn-primary" style="text-decoration:none" href="${esc(h)}">${esc(tl(x.boto) || h)} →</a>` : '') + '</div>';
+    }).join('');
+  }
   // El que ve: exàmens, entregues i deures (menys els de la caixa), amb la data
   // a l'esquerra. Uns deures sense dia diuen «Propera classe», no el dia que es van posar.
   function proximament(cfg, n) {
@@ -240,7 +252,7 @@
     if (!OK) return '';
     // El mateix que l'Inici de la matèria (l'Àlex, 10/12/2026: és la seva
     // vista prèvia): botons, material, el que ve i les últimes classes.
-    return `<div class="mt mt-resum"><div class="mt-dalt">${blocAra(cfg, true)}${blocDeures(cfg)}</div>`
+    return `<div class="mt mt-resum">${blocAvisos(cfg)}<div class="mt-dalt">${blocAra(cfg, true)}${blocDeures(cfg)}</div>`
       + `<div class="mt-dues">${proximament(cfg)}${ultimes(cfg)}</div></div>`;
   }
 
