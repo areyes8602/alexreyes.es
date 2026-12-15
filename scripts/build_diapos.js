@@ -115,13 +115,16 @@ function desa(man) {
   const server = await serve();
   const base = `http://127.0.0.1:${server.address().port}`;
   const browser = await chromium.launch();
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
   let i = 0, mal = 0;
   async function obrer() {
     while (i < pend.length) {
       const j = pend[i++];
       try {
-        const r = await imprimeix(ctx, base, j);
+        // Un context nou per pàgina: lang-persist.js desa l'idioma de la primera i
+        // redirigiria les altres a la seva versió (tots els PDF sortirien iguals).
+        const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+        let r;
+        try { r = await imprimeix(ctx, base, j); } finally { await ctx.close(); }
         man[j.rel] = j.hash;
         desa(man);  // a cada página: si se corta a medias, no se repite lo hecho
         console.log(`  ${path.relative(REPO, j.pdf)}  ${r.n} diapositivas${r.err ? `  ⚠ ${r.err} .katex-error` : ''}`);
