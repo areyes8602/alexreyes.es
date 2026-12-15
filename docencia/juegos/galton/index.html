@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es" data-versions="es=/docencia/juegos/galton/ ca=/ca/docencia/juegos/galton/ en=/en/docencia/juegos/galton/">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Máquina de Galton — Àlex Reyes</title>
+<meta name="description" content="Bolas que caen entre clavos y van a la izquierda o a la derecha: el histograma se acerca a la binomial y, con muchas filas, a la campana de Gauss.">
+<script>(function(){var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);else document.documentElement.setAttribute('data-theme','light');})();</script>
+<script src="/assets/js/lang-persist.js?v=202612102213"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="/style.css?v=202612132215">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612161300">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="canonical" href="https://alexreyes.es/docencia/juegos/galton/">
+<link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/galton/">
+<link rel="alternate" hreflang="ca" href="https://alexreyes.es/ca/docencia/juegos/galton/">
+<link rel="alternate" hreflang="en" href="https://alexreyes.es/en/docencia/juegos/galton/">
+<link rel="alternate" hreflang="x-default" href="https://alexreyes.es/docencia/juegos/galton/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexreyes.es/docencia/juegos/galton/">
+<meta property="og:title" content="Máquina de Galton — Àlex Reyes">
+<meta property="og:description" content="Bolas que caen entre clavos y van a la izquierda o a la derecha: el histograma se acerca a la binomial y, con muchas filas, a la campana de Gauss.">
+<meta property="og:image" content="https://alexreyes.es/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="ca_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="alexreyes.es">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Máquina de Galton — Àlex Reyes">
+<meta name="twitter:description" content="Bolas que caen entre clavos y van a la izquierda o a la derecha: el histograma se acerca a la binomial y, con muchas filas, a la campana de Gauss.">
+<meta name="twitter:image" content="https://alexreyes.es/og-image.jpg">
+<script defer src="/assets/js/galton.js?v=202612161300"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://alexreyes.es/"},{"@type":"ListItem","position":2,"name":"Docencia","item":"https://alexreyes.es/docencia/"},{"@type":"ListItem","position":3,"name":"Juegos y curiosidades","item":"https://alexreyes.es/docencia/juegos/"},{"@type":"ListItem","position":4,"name":"Máquina de Galton","item":"https://alexreyes.es/docencia/juegos/galton/"}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-brand">alexreyes.es</a>
+    <div class="nav-links">
+      <a href="/docencia/" class="nav-active">Docencia</a>
+      <a href="/doctorado/">Doctorado</a>
+      <a href="/notas/">Notas</a>
+      <a href="/cv/">CV</a>
+      <a href="/contacto/">Contacto</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-sw">
+        <a href="/docencia/juegos/galton/" class="lang-active">ES</a><span class="lang-sep">&middot;</span><a href="/ca/docencia/juegos/galton/">CA</a><span class="lang-sep">&middot;</span><a href="/en/docencia/juegos/galton/">EN</a>
+      </div>
+      <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="container ample" style="padding-top:2.2rem;padding-bottom:5rem">
+
+    <div class="breadcrumb">
+      <a href="/">Inicio</a>
+      <span class="sep">/</span>
+      <a href="/docencia/">Docencia</a>
+      <span class="sep">/</span>
+      <a href="/docencia/juegos/">Juegos y curiosidades</a>
+      <span class="sep">/</span>
+      <span class="current">Máquina de Galton</span>
+    </div>
+
+    <div class="page-header dn-cap">
+      <span class="section-label">Juegos y curiosidades</span>
+      <h1 style="margin:0.3rem 0 0.5rem">Máquina de Galton</h1>
+      <p class="jc-intro">Cada bola choca con un clavo en cada fila y va a la derecha con probabilidad p. La casilla donde cae es el número de veces que ha ido a la derecha, una binomial B(n, p).</p>
+    </div>
+
+    <div id="galton" class="jc-app gl">
+      <div class="dn-eines">
+        <label class="dn-camp">Filas <input type="range" id="gl-n" min="3" max="16" step="1" value="10"> <b id="gl-n-val">10</b></label>
+        <label class="dn-camp">p <input type="range" id="gl-p" min="0.05" max="0.95" step="0.05" value="0.5"> <b id="gl-p-val">0,50</b></label>
+        <label class="dn-camp">Velocidad <select id="gl-veloc"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+        <label class="dn-camp"><input type="checkbox" id="gl-binom" checked> <span class="gl-l-b">Binomial</span></label>
+        <label class="dn-camp"><input type="checkbox" id="gl-normal"> <span class="gl-l-n">Normal</span></label>
+      </div>
+      <canvas class="gl-canvas" id="gl-canvas"></canvas>
+      <div class="dn-accions">
+        <button type="button" class="btn dn-primari" data-deixa="1">Soltar 1</button>
+        <button type="button" class="btn btn-secondary" data-deixa="10">Soltar 10</button>
+        <button type="button" class="btn btn-secondary" data-deixa="100">Soltar 100</button>
+        <button type="button" class="btn btn-secondary" data-cop="1000">1000 de golpe</button>
+        <button type="button" class="btn btn-secondary" id="gl-zero">Vaciar</button>
+      </div>
+      <dl class="gl-dades">
+        <div><dt>Bolas</dt><dd id="gl-total">0</dd></div>
+        <div><dt>Media</dt><dd id="gl-mitjana">—</dd></div>
+        <div><dt>Varianza</dt><dd id="gl-var">—</dd></div>
+      </dl>
+    </div>
+
+    <details class="dn-regles">
+      <summary>Qué se ve</summary>
+      <ul>
+        <li>La casilla k (de 0 a n) recoge las bolas que han ido k veces a la derecha. Hay C(n, k) caminos que llegan a ella, por eso las del centro se llenan más: es el triángulo de Pascal.</li>
+        <li>La probabilidad de caer en k es C(n, k)·pᵏ·(1−p)ⁿ⁻ᵏ: la línea verde, multiplicada por el número de bolas.</li>
+        <li>La media se acerca a np y la varianza a np(1−p). Con muchas filas, la binomial se parece a la normal N(np, √(np(1−p))): la línea discontinua.</li>
+        <li>Prueba p distinto de 0,5: la campana se desplaza y se vuelve asimétrica cuando hay pocas filas.</li>
+      </ul>
+    </details>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <span><strong>Àlex Reyes</strong> &middot; Matemáticas, docencia y doctorado</span>
+      <span>Barcelona &middot; &copy; 2026 Àlex Reyes &middot; <a href="/assets/NOTICES.txt" style="color:inherit">Licencias</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){document.querySelector("nav").classList.toggle("open");}function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('theme',n);}
+</script>
+<script defer src="/assets/js/search.js?v=202612102213"></script>
+</body>
+</html>

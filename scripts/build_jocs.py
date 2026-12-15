@@ -19,7 +19,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 PREFIX = {"es": "", "ca": "/ca", "en": "/en"}
 BASE = "https://alexreyes.es"
-V = "202612161200"
+V = "202612161300"
 
 T = {
     "es": {
@@ -109,6 +109,257 @@ T = {
 }
 OG_LOCALE = {"es": "es_ES", "ca": "ca_ES", "en": "en_US"}
 
+# ─── Els altres jocs i curiositats (l'Àlex, 16/12/2026): les tres portes
+# (Monty Hall), la màquina de Galton i els ponts de Königsberg.
+X = {
+    "es": {
+        "monty": "Las tres puertas", "monty_sub": "el problema de Monty Hall",
+        "monty_desc": "Elige una puerta, el presentador abre otra con una cabra y decides si te quedas o cambias. ¿Qué estrategia gana más? Juega y simula miles de partidas.",
+        "monty_p": "Detrás de una puerta hay un coche y detrás de las otras, cabras. Eliges una, el presentador (que sabe dónde está el coche) abre otra con una cabra y te deja cambiar. ¿Te quedas o cambias?",
+        "portes": "Puertas", "queda_b": "Me quedo", "canvia_b": "Cambio", "altra": "Otra partida",
+        "jo": "Tus partidas", "sim": "Simulación", "sim_p": "El ordenador juega muchas partidas a la vez, quedándose y cambiando, y dibuja cómo va la frecuencia de victorias de cada estrategia.",
+        "simula": "Simular", "zero": "Poner a cero",
+        "lleg_q": "quedarse", "lleg_c": "cambiar", "lleg_t": "las líneas discontinuas son la probabilidad teórica",
+        "monty_per": "¿Por qué conviene cambiar?",
+        "monty_per_l": [
+            "Al principio aciertas el coche con probabilidad 1/3. Eso no cambia porque el presentador abra una puerta: él siempre puede abrir una con cabra.",
+            "Si te quedas, ganas solo si habías acertado: 1/3. Si cambias, ganas justo cuando habías fallado: 2/3.",
+            "Con más puertas se ve mejor: con 10, aciertas a la primera 1 de cada 10 veces y el presentador abre 8 cabras. Cambiar gana 9 de cada 10.",
+            "En clase: que cada uno juegue diez partidas siempre con la misma estrategia y se junten los resultados de toda la clase antes de mirar la simulación.",
+        ],
+        "galton": "Máquina de Galton", "galton_sub": "de la binomial a la normal",
+        "galton_desc": "Bolas que caen entre clavos y van a la izquierda o a la derecha: el histograma se acerca a la binomial y, con muchas filas, a la campana de Gauss.",
+        "galton_p": "Cada bola choca con un clavo en cada fila y va a la derecha con probabilidad p. La casilla donde cae es el número de veces que ha ido a la derecha, una binomial B(n, p).",
+        "files": "Filas", "veloc": "Velocidad", "binom": "Binomial", "normal": "Normal",
+        "deixa": "Soltar", "cop": "de golpe", "buida": "Vaciar", "boles": "Bolas", "mitjana": "Media", "variancia": "Varianza",
+        "galton_per": "Qué se ve",
+        "galton_per_l": [
+            "La casilla k (de 0 a n) recoge las bolas que han ido k veces a la derecha. Hay C(n, k) caminos que llegan a ella, por eso las del centro se llenan más: es el triángulo de Pascal.",
+            "La probabilidad de caer en k es C(n, k)·pᵏ·(1−p)ⁿ⁻ᵏ: la línea verde, multiplicada por el número de bolas.",
+            "La media se acerca a np y la varianza a np(1−p). Con muchas filas, la binomial se parece a la normal N(np, √(np(1−p))): la línea discontinua.",
+            "Prueba p distinto de 0,5: la campana se desplaza y se vuelve asimétrica cuando hay pocas filas.",
+        ],
+        "kb": "Los puentes de Königsberg", "kb_sub": "grafos y caminos de Euler",
+        "kb_desc": "¿Se puede pasear por Königsberg cruzando sus siete puentes una sola vez? Inténtalo en el mapa y en el grafo, y descubre la regla de Euler con más retos.",
+        "kb_p": "En Königsberg había siete puentes que unían las dos orillas del río, una isla y otra porción de tierra. ¿Se puede dar un paseo que cruce cada puente exactamente una vez?",
+        "repte": "Reto", "mapa": "Mapa", "graf": "Grafo", "graus": "Grados", "construeix": "Construir",
+        "desfes": "Deshacer", "reinicia": "Volver a empezar", "pot": "¿Se puede? (Euler)",
+        "reptes": [("konigsberg", "Los 7 puentes de Königsberg"), ("konigsberg8", "Königsberg con un puente más"), ("casa", "La casa (sin levantar el lápiz)"), ("estrella", "La estrella del pentágono"), ("quadrat", "El cuadrado con diagonales"), ("graella", "La cuadrícula"), ("buit", "Tu propio grafo")],
+        "kb_per": "La idea de Euler",
+        "kb_per_l": [
+            "En 1736, Leonhard Euler se dio cuenta de que la forma del mapa no importa: solo qué tierras une cada puente. Cada tierra es un vértice y cada puente, una arista. Así nació la teoría de grafos.",
+            "El grado de un vértice es el número de aristas que salen de él. Cada vez que pasas por un vértice entras y sales: gastas dos aristas.",
+            "Por eso, en un grafo conexo, se puede recorrer cada arista una sola vez solo si hay 0 o 2 vértices de grado impar. Con 0 se acaba donde se empieza (circuito); con 2, se empieza en uno y se acaba en el otro.",
+            "En Königsberg las cuatro tierras tienen grado impar (3, 3, 5 y 3): no se puede. Con «Construir» puedes añadir un puente y ver que con uno más ya sale.",
+        ],
+    },
+    "ca": {
+        "monty": "Les tres portes", "monty_sub": "el problema de Monty Hall",
+        "monty_desc": "Tries una porta, el presentador n'obre una altra amb una cabra i decideixes si et quedes la teva o canvies. Quina estratègia guanya més? Juga i simula milers de partides.",
+        "monty_p": "Darrere d'una porta hi ha un cotxe i darrere de les altres, cabres. En tries una, el presentador (que sap on és el cotxe) n'obre una altra amb una cabra i et deixa canviar. Et quedes la teva o canvies?",
+        "portes": "Portes", "queda_b": "Em quedo la meva", "canvia_b": "Canvio", "altra": "Una altra partida",
+        "jo": "Les teves partides", "sim": "Simulació", "sim_p": "L'ordinador juga moltes partides alhora, quedant-se la porta i canviant, i dibuixa com va la freqüència de victòries de cada estratègia.",
+        "simula": "Simula", "zero": "Posa a zero",
+        "lleg_q": "quedar-se", "lleg_c": "canviar", "lleg_t": "les línies discontínues són la probabilitat teòrica",
+        "monty_per": "Per què convé canviar?",
+        "monty_per_l": [
+            "Al principi encertes el cotxe amb probabilitat 1/3. Això no canvia perquè el presentador obri una porta: ell sempre en pot obrir una amb cabra.",
+            "Si et quedes la teva, només guanyes si havies encertat: 1/3. Si canvies, guanyes just quan havies fallat: 2/3.",
+            "Amb més portes es veu millor: amb 10, encertes a la primera 1 de cada 10 vegades i el presentador obre 8 cabres. Canviar guanya 9 de cada 10.",
+            "A classe: que cadascú jugui deu partides sempre amb la mateixa estratègia i s'ajuntin els resultats de tota la classe abans de mirar la simulació.",
+        ],
+        "galton": "Màquina de Galton", "galton_sub": "de la binomial a la normal",
+        "galton_desc": "Boles que cauen entre claus i van a l'esquerra o a la dreta: l'histograma s'acosta a la binomial i, amb moltes files, a la campana de Gauss.",
+        "galton_p": "Cada bola xoca amb un clau a cada fila i va a la dreta amb probabilitat p. La casella on cau és el nombre de vegades que ha anat a la dreta, una binomial B(n, p).",
+        "files": "Files", "veloc": "Velocitat", "binom": "Binomial", "normal": "Normal",
+        "deixa": "Deixa anar", "cop": "de cop", "buida": "Buida", "boles": "Boles", "mitjana": "Mitjana", "variancia": "Variància",
+        "galton_per": "Què s'hi veu",
+        "galton_per_l": [
+            "La casella k (de 0 a n) recull les boles que han anat k vegades a la dreta. Hi arriben C(n, k) camins, per això les del centre s'omplen més: és el triangle de Pascal.",
+            "La probabilitat de caure a k és C(n, k)·pᵏ·(1−p)ⁿ⁻ᵏ: la línia verda, multiplicada pel nombre de boles.",
+            "La mitjana s'acosta a np i la variància a np(1−p). Amb moltes files, la binomial s'assembla a la normal N(np, √(np(1−p))): la línia discontínua.",
+            "Prova una p diferent de 0,5: la campana es desplaça i es torna asimètrica quan hi ha poques files.",
+        ],
+        "kb": "Els ponts de Königsberg", "kb_sub": "grafs i camins d'Euler",
+        "kb_desc": "Es pot passejar per Königsberg creuant els seus set ponts un sol cop? Prova-ho al mapa i al graf, i descobreix la regla d'Euler amb més reptes.",
+        "kb_p": "A Königsberg hi havia set ponts que unien les dues ribes del riu, una illa i una altra porció de terra. Es pot fer un passeig que creui cada pont exactament un cop?",
+        "repte": "Repte", "mapa": "Mapa", "graf": "Graf", "graus": "Graus", "construeix": "Construeix",
+        "desfes": "Desfés", "reinicia": "Torna a començar", "pot": "Es pot? (Euler)",
+        "reptes": [("konigsberg", "Els 7 ponts de Königsberg"), ("konigsberg8", "Königsberg amb un pont més"), ("casa", "La casa (sense aixecar el llapis)"), ("estrella", "L'estrella del pentàgon"), ("quadrat", "El quadrat amb diagonals"), ("graella", "La quadrícula"), ("buit", "El teu propi graf")],
+        "kb_per": "La idea d'Euler",
+        "kb_per_l": [
+            "El 1736, Leonhard Euler es va adonar que la forma del mapa no importa: només quines terres uneix cada pont. Cada terra és un vèrtex i cada pont, una aresta. Així va néixer la teoria de grafs.",
+            "El grau d'un vèrtex és el nombre d'arestes que en surten. Cada cop que passes per un vèrtex hi entres i en surts: gastes dues arestes.",
+            "Per això, en un graf connex, només es pot recórrer cada aresta un sol cop si hi ha 0 o 2 vèrtexs de grau senar. Amb 0 s'acaba on es comença (circuit); amb 2, es comença en un i s'acaba a l'altre.",
+            "A Königsberg les quatre terres tenen grau senar (3, 3, 5 i 3): no es pot. Amb «Construeix» pots afegir un pont i veure que amb un més ja surt.",
+        ],
+    },
+    "en": {
+        "monty": "The three doors", "monty_sub": "the Monty Hall problem",
+        "monty_desc": "Pick a door, the host opens another one with a goat and you decide whether to stick or switch. Which strategy wins more often? Play and simulate thousands of games.",
+        "monty_p": "Behind one door there is a car and behind the others, goats. You pick one, the host (who knows where the car is) opens another door with a goat and lets you switch. Do you stick or switch?",
+        "portes": "Doors", "queda_b": "I'll stick", "canvia_b": "I'll switch", "altra": "Play again",
+        "jo": "Your games", "sim": "Simulation", "sim_p": "The computer plays many games at once, sticking and switching, and plots how the winning frequency of each strategy evolves.",
+        "simula": "Simulate", "zero": "Reset",
+        "lleg_q": "stick", "lleg_c": "switch", "lleg_t": "the dashed lines are the theoretical probability",
+        "monty_per": "Why is it better to switch?",
+        "monty_per_l": [
+            "At first you pick the car with probability 1/3. That does not change when the host opens a door: he can always open one with a goat.",
+            "If you stick, you win only if you had picked right: 1/3. If you switch, you win exactly when you had picked wrong: 2/3.",
+            "It is easier to see with more doors: with 10, you pick right first time 1 in 10 times and the host opens 8 goats. Switching wins 9 times in 10.",
+            "In class: everyone plays ten games always with the same strategy, and the whole class pools the results before looking at the simulation.",
+        ],
+        "galton": "Galton board", "galton_sub": "from the binomial to the normal",
+        "galton_desc": "Balls falling between pegs, going left or right: the histogram approaches the binomial and, with many rows, the bell curve.",
+        "galton_p": "Each ball hits one peg in every row and goes right with probability p. The bin where it lands is the number of times it went right, a binomial B(n, p).",
+        "files": "Rows", "veloc": "Speed", "binom": "Binomial", "normal": "Normal",
+        "deixa": "Drop", "cop": "at once", "buida": "Clear", "boles": "Balls", "mitjana": "Mean", "variancia": "Variance",
+        "galton_per": "What you see",
+        "galton_per_l": [
+            "Bin k (from 0 to n) collects the balls that went right k times. C(n, k) paths lead to it, which is why the middle bins fill up more: it is Pascal's triangle.",
+            "The probability of landing in k is C(n, k)·pᵏ·(1−p)ⁿ⁻ᵏ: the green line, multiplied by the number of balls.",
+            "The mean approaches np and the variance np(1−p). With many rows the binomial looks like the normal N(np, √(np(1−p))): the dashed line.",
+            "Try p other than 0.5: the bell shifts and becomes lopsided when there are few rows.",
+        ],
+        "kb": "The bridges of Königsberg", "kb_sub": "graphs and Euler paths",
+        "kb_desc": "Can you walk through Königsberg crossing each of its seven bridges exactly once? Try it on the map and on the graph, and discover Euler's rule with more challenges.",
+        "kb_p": "Königsberg had seven bridges joining the two banks of the river, an island and another piece of land. Is there a walk that crosses every bridge exactly once?",
+        "repte": "Challenge", "mapa": "Map", "graf": "Graph", "graus": "Degrees", "construeix": "Build",
+        "desfes": "Undo", "reinicia": "Start again", "pot": "Can it be done? (Euler)",
+        "reptes": [("konigsberg", "The 7 bridges of Königsberg"), ("konigsberg8", "Königsberg with one more bridge"), ("casa", "The house (without lifting the pencil)"), ("estrella", "The pentagon star"), ("quadrat", "The square with diagonals"), ("graella", "The grid"), ("buit", "Your own graph")],
+        "kb_per": "Euler's idea",
+        "kb_per_l": [
+            "In 1736 Leonhard Euler realised that the shape of the map does not matter: only which pieces of land each bridge joins. Each piece of land is a vertex and each bridge an edge. That is how graph theory was born.",
+            "The degree of a vertex is the number of edges leaving it. Every time you pass through a vertex you go in and out: you use up two edges.",
+            "So, in a connected graph, you can travel along every edge exactly once only if there are 0 or 2 vertices of odd degree. With 0 you finish where you start (a circuit); with 2 you start at one and finish at the other.",
+            "In Königsberg all four pieces of land have odd degree (3, 3, 5 and 3): it can't be done. With “Build” you can add a bridge and see that with one more it works.",
+        ],
+    },
+}
+
+
+def plec(titol, llista):
+    lis = "\n".join(f"        <li>{x}</li>" for x in llista)
+    return f"""
+    <details class="dn-regles">
+      <summary>{titol}</summary>
+      <ul>
+{lis}
+      </ul>
+    </details>
+"""
+
+
+def capcalera(lang, nom, intro):
+    t = T[lang]
+    return f"""
+    <div class="page-header dn-cap">
+      <span class="section-label">{t["raco"]}</span>
+      <h1 style="margin:0.3rem 0 0.5rem">{nom}</h1>
+      <p class="jc-intro">{intro}</p>
+    </div>
+"""
+
+
+def migues(lang):
+    t = T[lang]; p = PREFIX[lang]
+    return [(t["inici"], f"{p}/"), (t["doc"], f"{p}/docencia/"), (t["raco"], f"{p}/docencia/juegos/")]
+
+
+def monty(lang):
+    x = X[lang]
+    portes = "".join(f'<button type="button" data-n="{n}">{n}</button>' for n in (3, 5, 10))
+    sims = "".join(f'<button type="button" class="btn btn-secondary" data-sim="{n}">{x["simula"]} {n:,}</button>'.replace(",", "." if lang != "en" else ",") for n in (100, 1000, 10000))
+    cos = capcalera(lang, x["monty"], x["monty_p"]) + f"""
+    <div id="monty" class="jc-app mh" data-fase="tria">
+      <div class="dn-eines">
+        <span class="dn-camp">{x["portes"]}</span>
+        <div class="dn-nivell" role="group" aria-label="{x["portes"]}">{portes}</div>
+      </div>
+      <p class="mh-msg" id="mh-msg" role="status"></p>
+      <div class="mh-portes" id="mh-portes"></div>
+      <div class="dn-accions">
+        <button type="button" class="btn btn-secondary" id="mh-queda">{x["queda_b"]}</button>
+        <button type="button" class="btn dn-primari" id="mh-canvia">{x["canvia_b"]}</button>
+        <button type="button" class="btn dn-primari" id="mh-altra">{x["altra"]}</button>
+      </div>
+
+      <section class="mh-recompte">
+        <div>
+          <h2>{x["jo"]}</h2>
+          <div id="mh-jo"></div>
+          <button type="button" class="btn btn-secondary mh-zero" id="mh-zero-jo">{x["zero"]}</button>
+        </div>
+        <div>
+          <h2>{x["sim"]}</h2>
+          <p class="mh-nota">{x["sim_p"]}</p>
+          <div class="dn-accions">{sims}</div>
+          <div id="mh-sim"></div>
+          <canvas class="mh-graf" id="mh-graf"></canvas>
+          <p class="mh-llegenda"><span class="mh-l-c">{x["lleg_c"]}</span> <span class="mh-l-q">{x["lleg_q"]}</span> · {x["lleg_t"]}</p>
+          <button type="button" class="btn btn-secondary mh-zero" id="mh-zero-sim">{x["zero"]}</button>
+        </div>
+      </section>
+    </div>
+""" + plec(x["monty_per"], x["monty_per_l"])
+    return pagina(lang, "/docencia/juegos/monty-hall/", x["monty"], x["monty_desc"], migues(lang), cos,
+                  extra_head=f'<script defer src="/assets/js/monty.js?v={V}"></script>\n')
+
+
+def galton(lang):
+    x = X[lang]
+    cos = capcalera(lang, x["galton"], x["galton_p"]) + f"""
+    <div id="galton" class="jc-app gl">
+      <div class="dn-eines">
+        <label class="dn-camp">{x["files"]} <input type="range" id="gl-n" min="3" max="16" step="1" value="10"> <b id="gl-n-val">10</b></label>
+        <label class="dn-camp">p <input type="range" id="gl-p" min="0.05" max="0.95" step="0.05" value="0.5"> <b id="gl-p-val">0,50</b></label>
+        <label class="dn-camp">{x["veloc"]} <select id="gl-veloc"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+        <label class="dn-camp"><input type="checkbox" id="gl-binom" checked> <span class="gl-l-b">{x["binom"]}</span></label>
+        <label class="dn-camp"><input type="checkbox" id="gl-normal"> <span class="gl-l-n">{x["normal"]}</span></label>
+      </div>
+      <canvas class="gl-canvas" id="gl-canvas"></canvas>
+      <div class="dn-accions">
+        <button type="button" class="btn dn-primari" data-deixa="1">{x["deixa"]} 1</button>
+        <button type="button" class="btn btn-secondary" data-deixa="10">{x["deixa"]} 10</button>
+        <button type="button" class="btn btn-secondary" data-deixa="100">{x["deixa"]} 100</button>
+        <button type="button" class="btn btn-secondary" data-cop="1000">1000 {x["cop"]}</button>
+        <button type="button" class="btn btn-secondary" id="gl-zero">{x["buida"]}</button>
+      </div>
+      <dl class="gl-dades">
+        <div><dt>{x["boles"]}</dt><dd id="gl-total">0</dd></div>
+        <div><dt>{x["mitjana"]}</dt><dd id="gl-mitjana">—</dd></div>
+        <div><dt>{x["variancia"]}</dt><dd id="gl-var">—</dd></div>
+      </dl>
+    </div>
+""" + plec(x["galton_per"], x["galton_per_l"])
+    return pagina(lang, "/docencia/juegos/galton/", x["galton"], x["galton_desc"], migues(lang), cos,
+                  extra_head=f'<script defer src="/assets/js/galton.js?v={V}"></script>\n')
+
+
+def konigsberg(lang):
+    x = X[lang]
+    opts = "".join(f'<option value="{k}">{n}</option>' for k, n in x["reptes"])
+    cos = capcalera(lang, x["kb"], x["kb_p"]) + f"""
+    <div id="konigsberg" class="jc-app kb">
+      <div class="dn-eines">
+        <label class="dn-camp"><span class="dn-lab">{x["repte"]}</span> <select id="kb-repte" aria-label="{x["repte"]}">{opts}</select></label>
+        <div class="dn-nivell" id="kb-vista" role="group"><button type="button" data-vista="mapa">{x["mapa"]}</button><button type="button" data-vista="graf">{x["graf"]}</button></div>
+        <label class="dn-camp"><input type="checkbox" id="kb-graus"> {x["graus"]}</label>
+        <button type="button" class="btn btn-secondary kb-constr" id="kb-construeix">{x["construeix"]}</button>
+      </div>
+      <p class="kb-msg" id="kb-msg" role="status"></p>
+      <svg class="kb-svg" id="kb-svg" viewBox="0 0 600 400" role="img" aria-label="{x["kb"]}"></svg>
+      <div class="dn-accions">
+        <button type="button" class="btn btn-secondary" id="kb-desfes">{x["desfes"]}</button>
+        <button type="button" class="btn btn-secondary" id="kb-reinicia">{x["reinicia"]}</button>
+        <button type="button" class="btn dn-primari" id="kb-pot">{x["pot"]}</button>
+      </div>
+      <p class="kb-euler" id="kb-euler" role="status"></p>
+    </div>
+""" + plec(x["kb_per"], x["kb_per_l"])
+    return pagina(lang, "/docencia/juegos/konigsberg/", x["kb"], x["kb_desc"], migues(lang), cos,
+                  extra_head=f'<script defer src="/assets/js/konigsberg.js?v={V}"></script>\n')
+
 
 def xrom(lang):
     """La barra i el peu de la /docencia/ de l'idioma, tal com són."""
@@ -192,7 +443,7 @@ function toggleMenu(){{document.querySelector("nav").classList.toggle("open");}}
 
 
 def hub(lang):
-    t = T[lang]; p = PREFIX[lang]
+    t = T[lang]; p = PREFIX[lang]; x = X[lang]
     cos = f"""
     <div class="page-header">
       <span class="section-label">{t["doc"]}</span>
@@ -204,13 +455,15 @@ def hub(lang):
       <h2>{t["jocs"]}</h2>
       <ul class="jc-llista">
         <li><a href="{p}/docencia/juegos/cifras/"><span class="jc-nom">{t["diana"]}</span><span class="jc-sub">{t["diana_sub"]}</span></a><p>{t["diana_desc"]}</p></li>
+        <li><a href="{p}/docencia/juegos/konigsberg/"><span class="jc-nom">{x["kb"]}</span><span class="jc-sub">{x["kb_sub"]}</span></a><p>{x["kb_desc"]}</p></li>
       </ul>
     </section>
 
     <section class="jc-seccio">
       <h2>{t["curios"]}</h2>
       <ul class="jc-llista">
-        <li class="jc-off"><span class="jc-nom">{t["curios_p"]}</span><span class="jc-sub">{t["aviat"]}</span></li>
+        <li><a href="{p}/docencia/juegos/monty-hall/"><span class="jc-nom">{x["monty"]}</span><span class="jc-sub">{x["monty_sub"]}</span></a><p>{x["monty_desc"]}</p></li>
+        <li><a href="{p}/docencia/juegos/galton/"><span class="jc-nom">{x["galton"]}</span><span class="jc-sub">{x["galton_sub"]}</span></a><p>{x["galton_desc"]}</p></li>
       </ul>
     </section>
 """
@@ -299,6 +552,9 @@ def main():
         (base / "cifras").mkdir(parents=True, exist_ok=True)
         (base / "index.html").write_text(hub(lang), encoding="utf-8")
         (base / "cifras/index.html").write_text(diana(lang), encoding="utf-8")
+        for slug, fn in (("monty-hall", monty), ("galton", galton), ("konigsberg", konigsberg)):
+            (base / slug).mkdir(parents=True, exist_ok=True)
+            (base / slug / "index.html").write_text(fn(lang), encoding="utf-8")
         print(f"  ✓ {base.relative_to(REPO)}/ (hub i cifras)")
 
 
