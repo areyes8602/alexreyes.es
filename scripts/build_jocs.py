@@ -19,7 +19,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 PREFIX = {"es": "", "ca": "/ca", "en": "/en"}
 BASE = "https://alexreyes.es"
-V = "202612152345"
+V = "202612160005"
 
 T = {
     "es": {
@@ -32,7 +32,7 @@ T = {
         "diana_sub": "juego de cifras",
         "diana_desc": "Con seis números y las cuatro operaciones, llega al número objetivo o acércate lo máximo antes de que se acabe el tiempo.",
         "diana_p": "Elige seis números, saca un objetivo de tres cifras y, con sumas, restas, multiplicaciones y divisiones, llega a él o quédate lo más cerca posible antes de que se acabe el tiempo. Al final verás la mejor solución.",
-        "cats": [("Pequeños", "1 a 10"), ("Medianos", "15 a 30"), ("Grandes", "40 a 75"), ("Enormes", "100 a 200")],
+        "cats": [("Bajos", "1, 2, 3"), ("Medios", "4, 5, 6"), ("Altos", "7, 8, 9, 10"), ("Grandes", "25, 50, 75, 100")],
         "pick": "Elige seis números", "pick_p": "Cada vez que tocas una categoría sale un número al azar de esa categoría.",
         "azar": "Completar al azar", "borrar": "Vaciar", "lanzar": "Sacar el objetivo",
         "obj": "Objetivo", "tiempo": "Tiempo", "durada": "Tiempo por ronda", "so": "Sonido",
@@ -60,7 +60,7 @@ T = {
         "diana_sub": "joc de xifres",
         "diana_desc": "Amb sis nombres i les quatre operacions, arriba al nombre objectiu o acosta-t'hi tant com puguis abans que s'acabi el temps.",
         "diana_p": "Tria sis nombres, treu un objectiu de tres xifres i, amb sumes, restes, multiplicacions i divisions, arriba-hi o queda't tan a prop com puguis abans que s'acabi el temps. Al final veuràs la millor solució.",
-        "cats": [("Petits", "1 a 10"), ("Mitjans", "15 a 30"), ("Grans", "40 a 75"), ("Enormes", "100 a 200")],
+        "cats": [("Baixos", "1, 2, 3"), ("Mitjans", "4, 5, 6"), ("Alts", "7, 8, 9, 10"), ("Grans", "25, 50, 75, 100")],
         "pick": "Tria sis nombres", "pick_p": "Cada cop que toques una categoria en surt un nombre a l'atzar.",
         "azar": "Completa a l'atzar", "borrar": "Buida", "lanzar": "Treu l'objectiu",
         "obj": "Objectiu", "tiempo": "Temps", "durada": "Temps per ronda", "so": "So",
@@ -88,7 +88,7 @@ T = {
         "diana_sub": "numbers game",
         "diana_desc": "With six numbers and the four operations, reach the target number or get as close as you can before time runs out.",
         "diana_p": "Pick six numbers, draw a three-digit target and, adding, subtracting, multiplying and dividing, reach it or get as close as you can before time runs out. At the end you will see the best solution.",
-        "cats": [("Small", "1 to 10"), ("Medium", "15 to 30"), ("Large", "40 to 75"), ("Huge", "100 to 200")],
+        "cats": [("Low", "1, 2, 3"), ("Middle", "4, 5, 6"), ("High", "7, 8, 9, 10"), ("Big", "25, 50, 75, 100")],
         "pick": "Pick six numbers", "pick_p": "Each time you tap a category, a random number from it comes out.",
         "azar": "Fill at random", "borrar": "Clear", "lanzar": "Draw the target",
         "obj": "Target", "tiempo": "Time", "durada": "Time per round", "so": "Sound",

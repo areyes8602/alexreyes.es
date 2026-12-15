@@ -11,7 +11,6 @@
   const L = typeof document !== 'undefined' ? (document.documentElement.lang || 'es').slice(0, 2) : 'es';
   const TT = {
     es: {
-      cats: ['Pequeños', 'Medianos', 'Grandes', 'Enormes'],
       pick: 'Elige seis números', faltan: n => n === 1 ? 'Falta 1 número' : `Faltan ${n} números`,
       azar: 'Completar al azar', borrar: 'Vaciar', lanzar: 'Sacar el objetivo',
       objetivo: 'Objetivo', tiempo: 'Tiempo', seg: 's', pausa: 'Pausa', sigue: 'Seguir',
@@ -25,7 +24,6 @@
       durada: 'Tiempo por ronda', objetivoOculto: '¿?',
     },
     ca: {
-      cats: ['Petits', 'Mitjans', 'Grans', 'Enormes'],
       pick: 'Tria sis nombres', faltan: n => n === 1 ? 'Falta 1 nombre' : `Falten ${n} nombres`,
       azar: "Completa a l'atzar", borrar: 'Buida', lanzar: "Treu l'objectiu",
       objetivo: 'Objectiu', tiempo: 'Temps', seg: 's', pausa: 'Pausa', sigue: 'Continua',
@@ -39,7 +37,6 @@
       durada: 'Temps per ronda', objetivoOculto: '?',
     },
     en: {
-      cats: ['Small', 'Medium', 'Large', 'Huge'],
       pick: 'Pick six numbers', faltan: n => n === 1 ? '1 number left' : `${n} numbers left`,
       azar: 'Fill at random', borrar: 'Clear', lanzar: 'Draw the target',
       objetivo: 'Target', tiempo: 'Time', seg: 's', pausa: 'Pause', sigue: 'Resume',
@@ -55,12 +52,13 @@
   };
   const TX = TT[L] || TT.es;
 
-  // Les quatre categories, de petita a gran. Cada clic en treu un a l'atzar.
+  // Les quatre categories, de petita a gran (l'Àlex, 15/12/2026). Cada clic
+  // en treu un a l'atzar.
   const CATS = [
-    [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
-    [15, 20, 25, 30],
-    [40, 50, 60, 75],
-    [100, 150, 200],
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9, 10],
+    [25, 50, 75, 100],
   ];
   const OPS = { '+': (a, b) => a + b, '−': (a, b) => a - b, '×': (a, b) => a * b, '÷': (a, b) => a / b };
   const DURADES = [30, 45, 60, 90, 120, 180];
@@ -126,7 +124,7 @@
   const atzar = arr => arr[Math.floor(Math.random() * arr.length)];
 
   const E = {
-    fase: 'tria', nums: [], objectiu: null, durada: 60, queda: 0, rellotge: null, pausa: false,
+    fase: 'tria', nums: [], objectiu: null, durada: 45, queda: 0, rellotge: null, pausa: false,
     fitxes: [], passos: [], sel: null, op: null, millor: null, solucio: null, so: true,
   };
   try { const d = +localStorage.getItem('diana-durada'); if (DURADES.includes(d)) E.durada = d; E.so = localStorage.getItem('diana-so') !== '0'; } catch (e) {}
