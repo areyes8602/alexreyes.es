@@ -235,10 +235,10 @@
     E.fase = 'roda'; arrel.dataset.fase = 'roda';
     const fi = 100 + Math.floor(Math.random() * 900);
     let n = 0;
-    const roda = setInterval(() => {
+    const roda = E.roda = setInterval(() => {
       $('#dn-obj').textContent = 100 + Math.floor(Math.random() * 900);
       if (++n >= 14) {
-        clearInterval(roda);
+        clearInterval(roda); E.roda = null;
         E.objectiu = fi;
         E.fitxes = E.nums.map(v => ({ v, usada: false }));
         E.passos = []; E.sel = null; E.op = null; E.pausa = false;
@@ -268,7 +268,7 @@
   }
 
   function nova() {
-    clearInterval(E.rellotge);
+    clearInterval(E.rellotge); clearInterval(E.roda); E.roda = null;
     Object.assign(E, { fase: 'tria', nums: [], objectiu: null, fitxes: [], passos: [], sel: null, op: null, millor: null, solucio: null, pausa: false });
     $('#dn-avis').textContent = '';
     pinta();
