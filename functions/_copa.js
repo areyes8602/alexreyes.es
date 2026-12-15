@@ -745,8 +745,8 @@ export function fesCopa(zona) {
           else if (body.pas === "tot") n = p.equips;
           else if (body.pas === "surt") n = null;
           else return json({ error: "dades" }, 400);
-          // En començar la revelació s'acaba el mode ocult: el que surti després ja és la veritat.
-          await db.prepare(`UPDATE copa_partides SET revelats = ?${body.pas === "inicia" ? ", ocult = NULL" : ""} WHERE id = ?`)
+          // En començar (o deixar) la revelació s'acaba el mode ocult: el que surti després ja és la veritat.
+          await db.prepare(`UPDATE copa_partides SET revelats = ?${body.pas === "inicia" || body.pas === "surt" ? ", ocult = NULL" : ""} WHERE id = ?`)
             .bind(n, p.id).run();
           return json({ ok: true, revelats: n });
         }
@@ -754,6 +754,8 @@ export function fesCopa(zona) {
         // El mode ocult: el marcador públic es congela en aquest moment.
         case "oculta": {
           if (!p.inici) return json({ error: "no_comencada" }, 409);
+          // Durant la revelació no té sentit (i en sortir-ne deixaria el marcador congelat).
+          if (body.ocult && p.revelats !== null && p.revelats !== undefined) return json({ error: "revelacio" }, 409);
           await db.prepare(`UPDATE copa_partides SET ocult = ? WHERE id = ?`).bind(body.ocult ? (p.ocult || ara) : null, p.id).run();
           return json({ ok: true });
         }
