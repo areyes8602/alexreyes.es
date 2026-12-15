@@ -54,9 +54,9 @@ CURSOS = [
     # enllaços (el full el pinta com a HTML): {p} és el prefix de l'idioma.
     ({"es": "Juegos y curiosidades", "ca": "Jocs i curiositats", "en": "Games and curiosities"}, [
         ("juegos", "/docencia/juegos/", {"es": "Juegos y curiosidades", "ca": "Jocs i curiositats", "en": "Games and curiosities"}, None,
-         {"es": 'Juegos de matemáticas para la clase y para casa. <a href="{p}/docencia/juegos/diana/">La diana</a>: con seis números y las cuatro operaciones, llega al número objetivo o acércate lo máximo antes de que se acabe el tiempo.',
-          "ca": 'Jocs de matemàtiques per a la classe i per a casa. <a href="{p}/docencia/juegos/diana/">La diana</a>: amb sis nombres i les quatre operacions, arriba al nombre objectiu o acosta-t\'hi tant com puguis abans que s\'acabi el temps.',
-          "en": 'Maths games for class and for home. <a href="{p}/docencia/juegos/diana/">On Target</a>: with six numbers and the four operations, reach the target number or get as close as you can before time runs out.'}),
+         {"es": 'Juegos de matemáticas para la clase y para casa. <a href="{p}/docencia/juegos/cifras/">Cifras</a>: con seis números y las cuatro operaciones, llega al número objetivo o acércate lo máximo antes de que se acabe el tiempo.',
+          "ca": 'Jocs de matemàtiques per a la classe i per a casa. <a href="{p}/docencia/juegos/cifras/">Xifres</a>: amb sis nombres i les quatre operacions, arriba al nombre objectiu o acosta-t\'hi tant com puguis abans que s\'acabi el temps.',
+          "en": 'Maths games for class and for home. <a href="{p}/docencia/juegos/cifras/">Numbers</a>: with six numbers and the four operations, reach the target number or get as close as you can before time runs out.'}),
     ]),
 ]
 # El text del botó quan l'entrada no és una matèria.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """build_jocs.py — El racó «Jocs i curiositats» de Docència (es, ca, en).
 
-Escriu el hub /docencia/juegos/ i el primer joc, La diana (/docencia/juegos/diana/),
+Escriu el hub /docencia/juegos/ i el primer joc, Cifras (/docencia/juegos/cifras/),
 a l'arrel (castellà), a /ca/ i a /en/, amb els mateixos slugs. La barra i el peu
 surten de la /docencia/index.html de cada idioma, així no se separen. El joc és
 assets/js/diana.js i el seu estil, assets/css/jocs.css.
@@ -28,8 +28,8 @@ T = {
         "hub_p": "Juegos de matemáticas para jugar en clase, con el proyector, o en casa. Y, poco a poco, curiosidades para pensar un rato.",
         "jocs": "Juegos", "curios": "Curiosidades", "aviat": "próximamente",
         "curios_p": "Problemas curiosos, paradojas y números con historia.",
-        "diana": "La diana",
-        "diana_sub": "juego de cifras",
+        "diana": "Cifras",
+        "diana_sub": "juego de cálculo",
         "diana_desc": "Con seis números y las cuatro operaciones, llega al número objetivo o acércate lo máximo antes de que se acabe el tiempo.",
         "diana_p": "Elige seis números, saca un objetivo de tres cifras y, con sumas, restas, multiplicaciones y divisiones, llega a él o quédate lo más cerca posible antes de que se acabe el tiempo. Al final verás la mejor solución.",
         "cats": [("Bajos", "1, 2, 3"), ("Medios", "4, 5, 6"), ("Altos", "7, 8, 9, 10"), ("Grandes", "25, 50, 75, 100"), ("Muy grandes", "150, 200, 250, 500")],
@@ -57,8 +57,8 @@ T = {
         "hub_p": "Jocs de matemàtiques per jugar a classe, amb el projector, o a casa. I, a poc a poc, curiositats per pensar una estona.",
         "jocs": "Jocs", "curios": "Curiositats", "aviat": "aviat",
         "curios_p": "Problemes curiosos, paradoxes i nombres amb història.",
-        "diana": "La diana",
-        "diana_sub": "joc de xifres",
+        "diana": "Xifres",
+        "diana_sub": "joc de càlcul",
         "diana_desc": "Amb sis nombres i les quatre operacions, arriba al nombre objectiu o acosta-t'hi tant com puguis abans que s'acabi el temps.",
         "diana_p": "Tria sis nombres, treu un objectiu de tres xifres i, amb sumes, restes, multiplicacions i divisions, arriba-hi o queda't tan a prop com puguis abans que s'acabi el temps. Al final veuràs la millor solució.",
         "cats": [("Baixos", "1, 2, 3"), ("Mitjans", "4, 5, 6"), ("Alts", "7, 8, 9, 10"), ("Grans", "25, 50, 75, 100"), ("Molt grans", "150, 200, 250, 500")],
@@ -86,8 +86,8 @@ T = {
         "hub_p": "Maths games to play in class, on the projector, or at home. And, little by little, curiosities to think about for a while.",
         "jocs": "Games", "curios": "Curiosities", "aviat": "coming soon",
         "curios_p": "Curious problems, paradoxes and numbers with a story.",
-        "diana": "On Target",
-        "diana_sub": "numbers game",
+        "diana": "Numbers",
+        "diana_sub": "arithmetic game",
         "diana_desc": "With six numbers and the four operations, reach the target number or get as close as you can before time runs out.",
         "diana_p": "Pick six numbers, draw a three-digit target and, adding, subtracting, multiplying and dividing, reach it or get as close as you can before time runs out. At the end you will see the best solution.",
         "cats": [("Low", "1, 2, 3"), ("Middle", "4, 5, 6"), ("High", "7, 8, 9, 10"), ("Big", "25, 50, 75, 100"), ("Very big", "150, 200, 250, 500")],
@@ -206,7 +206,7 @@ def hub(lang):
     <section class="jc-seccio">
       <h2>{t["jocs"]}</h2>
       <ul class="jc-llista">
-        <li><a href="{p}/docencia/juegos/diana/"><span class="jc-nom">{t["diana"]}</span><span class="jc-sub">{t["diana_sub"]}</span></a><p>{t["diana_desc"]}</p></li>
+        <li><a href="{p}/docencia/juegos/cifras/"><span class="jc-nom">{t["diana"]}</span><span class="jc-sub">{t["diana_sub"]}</span></a><p>{t["diana_desc"]}</p></li>
       </ul>
     </section>
 
@@ -308,7 +308,7 @@ def diana(lang):
     </section>
 """
     titol = t["diana"]
-    return pagina(lang, "/docencia/juegos/diana/", titol, t["diana_desc"],
+    return pagina(lang, "/docencia/juegos/cifras/", titol, t["diana_desc"],
                   [(t["inici"], f"{p}/"), (t["doc"], f"{p}/docencia/"), (t["raco"], f"{p}/docencia/juegos/")], cos,
                   extra_head=f'<script defer src="/assets/js/diana.js?v={V}"></script>\n')
 
@@ -316,10 +316,10 @@ def diana(lang):
 def main():
     for lang in ("es", "ca", "en"):
         base = REPO / PREFIX[lang].lstrip("/") / "docencia/juegos"
-        (base / "diana").mkdir(parents=True, exist_ok=True)
+        (base / "cifras").mkdir(parents=True, exist_ok=True)
         (base / "index.html").write_text(hub(lang), encoding="utf-8")
-        (base / "diana/index.html").write_text(diana(lang), encoding="utf-8")
-        print(f"  ✓ {base.relative_to(REPO)}/ (hub i diana)")
+        (base / "cifras/index.html").write_text(diana(lang), encoding="utf-8")
+        print(f"  ✓ {base.relative_to(REPO)}/ (hub i cifras)")
 
 
 if __name__ == "__main__":
