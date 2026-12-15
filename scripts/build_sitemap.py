@@ -62,6 +62,7 @@ trilingual_paths = [
     '/docencia/', '/docencia/ejercicios/', '/docencia/apuntes/', '/docencia/mi-examen/', '/docencia/mis-apuntes/',
     '/docencia/ib-ai/2024-2026/', '/docencia/ib-ai/2025-2027/',
     '/docencia/ccss-1btl/', '/docencia/cangur/', '/docencia/2eso/',
+    '/docencia/juegos/', '/docencia/juegos/diana/',
     # Asignaturas activas del curso 2026–27 sin temario propio todavía
     '/docencia/eso-3/', '/docencia/eso-4/',
     '/docencia/projectes-2eso/', '/docencia/tutoria-2eso/',

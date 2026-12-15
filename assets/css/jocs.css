@@ -1,0 +1,155 @@
+/* ═══ JOCS I CURIOSITATS (15/12/2026) ════════════════════════════════════
+   El racó de jocs de Docència (/docencia/juegos/) i La diana, el joc de
+   xifres. Pensat per al projector: els nombres grans, el temps a la vista i
+   pocs colors (el verd de la secció, --accent-ink). Sense targetes: llistes. */
+
+/* ─── El hub: llistes, com l'arxiu. */
+.jc-seccio { margin-top: 2.2rem; }
+.jc-seccio h2 { font-size: 1.05rem; margin-bottom: 0.6rem; }
+.jc-llista { list-style: none; border-top: 1px solid var(--border); }
+.jc-llista li { padding: 0.9rem 0; border-bottom: 1px solid var(--border); }
+.jc-llista a { display: inline-flex; align-items: baseline; gap: 0.6rem; text-decoration: none; color: var(--text); }
+.jc-llista a:hover { color: var(--accent-ink); opacity: 1; }
+.jc-nom { font-weight: 600; font-size: 1.02rem; }
+.jc-sub { font-size: 0.85rem; color: var(--text-faint); }
+.jc-llista p { margin-top: 0.25rem; color: var(--text-soft); font-size: 0.93rem; }
+.jc-off .jc-nom { font-weight: 400; color: var(--text-soft); }
+
+/* ─── La diana. */
+.dn { --dn-gran: clamp(3.4rem, 9vw, 7.5rem); margin-top: 1.4rem; }
+.dn h2 { font-size: 1.05rem; margin-bottom: 0.8rem; }
+.dn .btn { height: 2.6rem; padding: 0 1.05rem; border-radius: 8px; font-size: 0.95rem; text-decoration: none; }
+.dn .btn:hover { opacity: 1; }
+.dn .btn:disabled { opacity: 0.4; cursor: default; }
+.dn .btn-secondary { background: var(--bg); border: 1px solid var(--border-strong); color: var(--text); }
+.dn .btn-secondary:not(:disabled):hover { border-color: var(--accent-ink); color: var(--accent-ink); }
+.dn .dn-primari { background: var(--accent-ink); color: #fff; }
+[data-theme="dark"] .dn .dn-primari { color: #0a0a0a; }
+.dn .dn-primari:not(:disabled):hover { background: color-mix(in srgb, var(--accent-ink) 86%, #000); }
+
+.dn-eines { display: flex; align-items: center; gap: 0.8rem 1.2rem; flex-wrap: wrap; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+.dn-camp { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.92rem; color: var(--text-soft); }
+.dn-camp select { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border-strong); border-radius: 6px; padding: 0.3rem 0.4rem; }
+.dn-espai { flex: 1; }
+/* El nivell: control segmentat, com HL/SL. */
+.dn-nivell { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 8px; overflow: hidden; }
+.dn-nivell button { font: inherit; font-size: 0.92rem; padding: 0.45rem 0.9rem; border: 0; background: var(--bg); color: var(--text-soft); cursor: pointer; }
+.dn-nivell button + button { border-left: 1px solid var(--border-strong); }
+.dn-nivell button.on { background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; }
+.dn-nivell button:disabled { cursor: default; }
+.dn-nivell button:disabled:not(.on) { opacity: 0.45; }
+
+/* L'objectiu i el temps, ben grans. */
+.dn-escena { display: flex; align-items: stretch; gap: 2.5rem; flex-wrap: wrap; padding: 1.6rem 0; border-bottom: 1px solid var(--border); }
+.dn-et { display: block; font-size: 0.85rem; color: var(--text-faint); font-weight: 500; margin-bottom: 0.2rem; }
+.dn-obj-bloc { flex: 0 0 auto; }
+.dn-obj { display: block; font-size: var(--dn-gran); font-weight: 700; line-height: 1; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; color: var(--accent-ink); min-width: 3ch; }
+.dn[data-nivell="dificil"] .dn-obj { min-width: 4ch; }
+.dn[data-fase="tria"] .dn-obj { color: var(--text-faint); }
+.dn[data-fase="roda"] .dn-obj { color: var(--text-soft); }
+.dn-temps { flex: 1 1 16rem; display: flex; flex-direction: column; justify-content: flex-end; }
+.dn-seg { font-size: calc(var(--dn-gran) * 0.6); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.dn-barra { display: block; height: 10px; margin-top: 0.8rem; background: var(--bg-hover); border-radius: 99px; overflow: hidden; }
+.dn-barra-in { display: block; height: 100%; background: var(--accent-ink); transform-origin: left; transition: transform 1s linear; }
+.dn.dn-urgent .dn-seg { color: #b91c1c; }
+.dn.dn-urgent .dn-barra-in { background: #dc2626; }
+[data-theme="dark"] .dn.dn-urgent .dn-seg { color: #f87171; }
+
+/* La tria dels sis nombres. */
+.dn-tria, .dn-joc { padding-top: 1.4rem; }
+.dn-nums, .dn-fitxes { display: flex; gap: 0.7rem; flex-wrap: wrap; }
+.dn-n, .dn-f {
+  min-width: 4.6rem; height: 4.6rem; padding: 0 0.7rem; display: inline-flex; align-items: center; justify-content: center;
+  font: 600 clamp(1.6rem, 3.4vw, 2.4rem)/1 var(--font); font-variant-numeric: tabular-nums;
+  border: 2px solid var(--border-strong); border-radius: 10px; background: var(--bg); color: var(--text);
+}
+.dn-n.buit { border-style: dashed; border-color: var(--border); }
+.dn-nota { margin: 0.8rem 0 1rem; color: var(--text-soft); font-size: 0.92rem; }
+.dn-nota span { color: var(--text); font-weight: 500; }
+.dn-cats { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.dn-cat {
+  display: inline-flex; flex-direction: column; align-items: flex-start; gap: 0.1rem; padding: 0.55rem 1rem; min-width: 8.5rem;
+  font: inherit; text-align: left; cursor: pointer; background: var(--accent-soft); color: var(--accent-ink);
+  border: 1px solid transparent; border-radius: 8px;
+}
+.dn-cat span { font-weight: 600; font-size: 1rem; }
+.dn-cat small { font-size: 0.8rem; color: var(--text-soft); }
+.dn-cat:not(:disabled):hover { border-color: var(--accent-line); }
+.dn-cat:disabled { opacity: 0.4; cursor: default; }
+.dn-cat[hidden] { display: none; }
+.dn-accions { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.1rem; }
+
+/* Fases: la tria es veu fins que surt l'objectiu; el tauler, després. */
+.dn[data-fase="joc"] .dn-tria, .dn[data-fase="fi"] .dn-tria { display: none; }
+.dn[data-fase="tria"] .dn-joc, .dn[data-fase="roda"] .dn-joc { display: none; }
+.dn[data-fase="roda"] .dn-tria button { pointer-events: none; opacity: 0.4; }
+
+/* El tauler de joc. */
+.dn-tauler { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 22rem); gap: 2rem; }
+.dn-f { cursor: grab; touch-action: none; user-select: none; transition: border-color .12s, background-color .12s; }
+.dn-f.dn-arrossegada { opacity: 0.3; }
+.dn-f.dn-diana { border-color: var(--accent-ink); background: var(--accent-soft); transform: scale(1.06); }
+.dn-fantasma { position: fixed; top: 0; left: 0; z-index: 50; pointer-events: none; cursor: grabbing; box-shadow: 0 8px 24px rgba(0,0,0,.18); border-color: var(--accent-ink) !important; }
+/* El menú d'operacions que surt en deixar anar una fitxa damunt d'una altra. */
+.dn-tauler > div { position: relative; }
+.dn-menu { position: absolute; z-index: 40; display: flex; flex-direction: column; min-width: 13rem; padding: 0.35rem; background: var(--bg); border: 1px solid var(--border-strong); border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.14); }
+.dn-menu button { font: inherit; font-size: 1.25rem; font-variant-numeric: tabular-nums; text-align: left; padding: 0.55rem 0.8rem; border: 0; border-radius: 7px; background: none; color: var(--text); cursor: pointer; }
+.dn-menu button:hover, .dn-menu button:focus-visible { background: var(--accent-soft); color: var(--accent-ink); outline: none; }
+.dn-menu .dn-menu-no { font-size: 0.88rem; color: var(--text-faint); border-top: 1px solid var(--border); border-radius: 0 0 7px 7px; margin-top: 0.2rem; }
+.dn-pista-txt { margin-top: 0.6rem; font-weight: 500; color: var(--accent-ink); min-height: 1.4em; }
+.dn-f:not(:disabled):hover { border-color: var(--accent-ink); }
+.dn-f.on { background: var(--accent-ink); border-color: var(--accent-ink); color: #fff; }
+[data-theme="dark"] .dn-f.on { color: #0a0a0a; }
+.dn-f.nou { border-color: var(--accent-line); background: var(--accent-soft); }
+.dn-f.nou.on { background: var(--accent-ink); }
+.dn-f:disabled { cursor: default; }
+.dn-ops { display: flex; gap: 0.6rem; margin-top: 1rem; }
+.dn-op {
+  width: 4rem; height: 4rem; font: 600 2rem/1 var(--font); cursor: pointer;
+  border: 2px solid var(--border-strong); border-radius: 50%; background: var(--bg); color: var(--text);
+}
+.dn-op:not(:disabled):hover { border-color: var(--accent-ink); color: var(--accent-ink); }
+.dn-op.on { background: var(--accent-ink); border-color: var(--accent-ink); color: #fff; }
+[data-theme="dark"] .dn-op.on { color: #0a0a0a; }
+.dn-op:disabled { opacity: 0.35; cursor: default; }
+.dn-avis { min-height: 1.4em; margin-top: 0.7rem; color: #b91c1c; font-size: 0.92rem; }
+[data-theme="dark"] .dn-avis { color: #f87171; }
+.dn-costat { border-left: 1px solid var(--border); padding-left: 1.6rem; }
+.dn-millor { font-size: 2.2rem; font-weight: 700; margin-bottom: 1.2rem; font-variant-numeric: tabular-nums; }
+.dn-millor span { font-size: 1rem; font-weight: 500; color: var(--text-soft); }
+.dn-llista { list-style: decimal; padding-left: 1.4rem; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.dn-llista li { padding: 0.2rem 0; }
+.dn-llista .dn-buit { list-style: none; margin-left: -1.4rem; font-size: 0.92rem; color: var(--text-faint); }
+
+/* La solució, en acabar. */
+.dn-sol { margin-top: 1.8rem; padding-top: 1.4rem; border-top: 1px solid var(--border); }
+.dn-sol p { color: var(--text-soft); margin-bottom: 0.6rem; }
+.dn-sol .dn-ok { color: var(--accent-ink); font-weight: 600; font-size: 1.1rem; }
+.dn-sol .dn-llista { font-size: 1.4rem; margin: 0.4rem 0 0.8rem; }
+.dn-final { font-size: 2rem; }
+.dn-final strong { color: var(--accent-ink); }
+.dn-final span { font-size: 1rem; color: var(--text-soft); }
+
+/* Les regles. */
+.dn-regles { margin-top: 3rem; padding-top: 1.4rem; border-top: 1px solid var(--border); max-width: 60rem; }
+.dn-regles h2 { font-size: 1.05rem; margin-bottom: 0.6rem; }
+.dn-regles h3 { font-size: 0.98rem; margin: 1.2rem 0 0.4rem; }
+.dn-regles ul { padding-left: 1.2rem; }
+.dn-regles li, .dn-regles p { color: var(--text-soft); font-size: 0.95rem; margin-bottom: 0.35rem; }
+
+/* Pantalla completa (projector): només el joc, encara més gran. */
+body.dn-pantalla nav, body.dn-pantalla footer, body.dn-pantalla .breadcrumb, body.dn-pantalla .dn-cap,
+body.dn-pantalla .dn-regles, body.dn-pantalla .skip-link { display: none; }
+body.dn-pantalla .dn { --dn-gran: clamp(5rem, 14vw, 12rem); margin-top: 0; }
+body.dn-pantalla .dn-n, body.dn-pantalla .dn-f { min-width: 6rem; height: 6rem; font-size: 3rem; }
+body.dn-pantalla .dn-llista { font-size: 1.5rem; }
+body.dn-pantalla main .container { padding-top: 1.2rem !important; }
+
+@media (max-width: 760px) {
+  .dn-tauler { grid-template-columns: 1fr; }
+  .dn-costat { border-left: 0; padding-left: 0; border-top: 1px solid var(--border); padding-top: 1rem; }
+  .dn-escena { gap: 1.2rem; }
+  .dn-n, .dn-f { min-width: 3.6rem; height: 3.6rem; }
+  .dn-op { width: 3.4rem; height: 3.4rem; }
+  .dn-cat { min-width: calc(50% - 0.3rem); }
+}
