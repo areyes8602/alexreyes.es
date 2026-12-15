@@ -582,11 +582,11 @@ SUBJ_1BTL = {
     # desapareix automàticament a les 00:00 del dia indicat (hora de Barcelona).
     "notice": {
         "text": {
-            "es": "📌 <strong>Aviso:</strong> el <strong>22 de mayo de 2026 a las 23:59</strong> es la fecha límite para entregar el trabajo de Estadística al Teams de la asignatura.",
-            "ca": "📌 <strong>Avís:</strong> el <strong>22 de maig de 2026 a les 23:59</strong> és la data límit per entregar el treball d'Estadística al Teams de l'assignatura.",
-            "en": "📌 <strong>Notice:</strong> <strong>22 May 2026 at 23:59</strong> is the deadline to submit the Statistics project on the subject's Teams.",
+            "es": "<strong>Miércoles 16 de diciembre:</strong> ficha de repaso de <strong>sistemas no lineales y dominios</strong> para la clase. Las soluciones se abren a las 13:00. <a href=\"/aula/ccss-1btl/apuntes/2627-u-funcions/08-repas-16-des.html\" style=\"font-weight:600;color:var(--accent-ink,#047857);white-space:nowrap\">Abrir la ficha &rarr;</a>",
+            "ca": "<strong>Dimecres 16 de desembre:</strong> fitxa de repàs de <strong>sistemes no lineals i dominis</strong> per a la classe. Les solucions s'obren a les 13:00. <a href=\"/ca/aula/ccss-1btl/apuntes/2627-u-funcions/08-repas-16-des.html\" style=\"font-weight:600;color:var(--accent-ink,#047857);white-space:nowrap\">Obre la fitxa &rarr;</a>",
+            "en": "<strong>Wednesday 16 December:</strong> review sheet on <strong>non-linear systems and domains</strong> for the class. The solutions open at 13:00. <a href=\"/en/aula/ccss-1btl/apuntes/2627-u-funcions/08-repas-16-des.html\" style=\"font-weight:600;color:var(--accent-ink,#047857);white-space:nowrap\">Open the sheet &rarr;</a>",
         },
-        "expire_iso": "2026-05-23T00:00:00",
+        "expire_iso": "2026-12-19T00:00:00",
     },
     # Units in language of instruction (Catalan), descriptions per language.
     # Keep keys aligned with SUBJ_2ESO so the regular hub renderer can use them.
