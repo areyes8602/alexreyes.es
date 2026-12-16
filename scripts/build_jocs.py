@@ -19,13 +19,13 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 PREFIX = {"es": "", "ca": "/ca", "en": "/en"}
 BASE = "https://alexreyes.es"
-V = "202612182000"
+V = "202612191300"
 
 T = {
     "es": {
         "inici": "Inicio", "doc": "Docencia", "raco": "Juegos y curiosidades", "skip": "Saltar al contenido",
         "hub_desc": "Juegos de matemáticas para jugar en clase, con el proyector, o en casa, y curiosidades para pensar un rato.",
-        "hub_p": "Juegos de matemáticas para jugar en clase, con el proyector, o en casa. Y, poco a poco, curiosidades para pensar un rato.",
+        "hub_p": "Juegos de matemáticas para jugar en clase, con el proyector, o en casa, y curiosidades para pensar un rato. Busca por tema o salta a una sección.",
         "jocs": "Juegos", "curios": "Curiosidades", "aviat": "próximamente",
         "curios_p": "Problemas curiosos, paradojas y números con historia.",
         "diana": "Cifras",
@@ -53,7 +53,7 @@ T = {
     "ca": {
         "inici": "Inici", "doc": "Docència", "raco": "Jocs i curiositats", "skip": "Salta al contingut",
         "hub_desc": "Jocs de matemàtiques per jugar a classe, amb el projector, o a casa, i curiositats per pensar una estona.",
-        "hub_p": "Jocs de matemàtiques per jugar a classe, amb el projector, o a casa. I, a poc a poc, curiositats per pensar una estona.",
+        "hub_p": "Jocs de matemàtiques per jugar a classe, amb el projector, o a casa, i curiositats per pensar una estona. Cerca per tema o salta a una secció.",
         "jocs": "Jocs", "curios": "Curiositats", "aviat": "aviat",
         "curios_p": "Problemes curiosos, paradoxes i nombres amb història.",
         "diana": "Xifres",
@@ -81,7 +81,7 @@ T = {
     "en": {
         "inici": "Home", "doc": "Teaching", "raco": "Games and curiosities", "skip": "Skip to content",
         "hub_desc": "Maths games to play in class, on the projector, or at home, and curiosities to think about for a while.",
-        "hub_p": "Maths games to play in class, on the projector, or at home. And, little by little, curiosities to think about for a while.",
+        "hub_p": "Maths games to play in class, on the projector, or at home, and curiosities to think about for a while. Search by topic or jump to a section.",
         "jocs": "Games", "curios": "Curiosities", "aviat": "coming soon",
         "curios_p": "Curious problems, paradoxes and numbers with a story.",
         "diana": "Numbers",
@@ -4748,41 +4748,76 @@ ICONES_JOCS = {
 }
 
 
-def fitxes(lang):
-    """[(títol de la secció, [(slug, nom, sub, desc)])]."""
+# Les set seccions del rincón (catàleg, 16/12/26). Cada secció: (clau del títol, slugs en ordre).
+SECCIONS = [
+    ("calc", ["cifras", "haz-24", "contrarreloj", "cadena", "estimacion", "piramide", "ecuaciones"]),
+    ("acert", ["konigsberg", "hanoi", "puzzle-15", "lobo-cabra-col", "jarras", "ocho-reinas", "salto-caballo", "doce-monedas",
+               "tres-casas", "cerillas", "cuadrados-magicos", "cuadrado-perdido", "viajante"]),
+    ("estr", ["nim", "cuatro-colores", "dilema-prisionero", "monty-hall", "dados-efron", "secretaria"]),
+    ("geo", ["reuleaux", "ruedas-cuadradas", "braquistocrona", "solidos-platonicos", "hipercubo", "lissajous", "penrose",
+             "superficies-minimas", "catenaria", "mobius", "fractales", "caos", "teselaciones", "vida", "problema-sofa"]),
+    ("teo", ["pitagoras", "infinitos-primos", "formula-euler", "teorema-pick", "napoleon-morley", "recta-euler", "galeria-arte",
+             "sumas-sin-palabras", "hotel-hilbert"]),
+    ("num", ["pi", "numero-aureo", "triangulo-pascal", "kaprekar", "trucos-cifras", "numeros-grandes", "collatz", "benford",
+             "cumpleanos", "galton", "buffon", "falsos-positivos", "simpson", "cromos", "votaciones", "criptografia", "rsa",
+             "digitos-control", "red-neuronal"]),
+    ("fis", ["rattleback", "tippe-top", "levitron", "pendulo-doble", "ola-pendulos", "efecto-dzhanibekov", "billares", "espejos",
+             "voladizo", "orbitas-kepler"]),
+]
+NOMS_SECCIONS = {
+    "es": {"calc": "Cálculo mental y ecuaciones", "acert": "Acertijos", "estr": "Juegos de estrategia", "geo": "Geometría y formas",
+           "teo": "Grandes teoremas", "num": "Números y azar", "fis": "Física",
+           "cerca": "Buscar un juego o una curiosidad", "cerca_ph": "Buscar: primos, péndulo, probabilidad…", "cap": "No hay nada con esas palabras."},
+    "ca": {"calc": "Càlcul mental i equacions", "acert": "Enigmes", "estr": "Jocs d'estratègia", "geo": "Geometria i formes",
+           "teo": "Grans teoremes", "num": "Nombres i atzar", "fis": "Física",
+           "cerca": "Cercar un joc o una curiositat", "cerca_ph": "Cerca: primers, pèndol, probabilitat…", "cap": "No hi ha res amb aquestes paraules."},
+    "en": {"calc": "Mental maths and equations", "acert": "Puzzles", "estr": "Strategy games", "geo": "Geometry and shapes",
+           "teo": "Great theorems", "num": "Numbers and chance", "fis": "Physics",
+           "cerca": "Search for a game or a curiosity", "cerca_ph": "Search: primes, pendulum, probability…", "cap": "Nothing matches those words."},
+}
+
+
+def _totes(lang):
+    """Totes les fitxes per slug: {slug: (nom, sub, desc)}."""
     t, x, y, z, w, v6, v7, v8, v9, v10 = T[lang], X[lang], Y[lang], Z[lang], W[lang], V6[lang], V7[lang], V8[lang], V9[lang], V10[lang]
     e = lambda d, k: (d[k], d[k + "_sub"], d[k + "_desc"])
-    return [
-        (z["sec"], [("cifras", t["diana"], t["diana_sub"], t["diana_desc"])] + [(s, *e(z, k)) for s, k in (
-            ("haz-24", "f24"), ("contrarreloj", "cr"), ("cadena", "cd"), ("estimacion", "es"), ("piramide", "pr"), ("ecuaciones", "eq"))]),
-        (t["jocs"], [("konigsberg", *e(x, "kb")), ("hanoi", *e(y, "hanoi")), ("nim", *e(y, "nim")),
-                     ("cuatro-colores", *e(w, "qc")), ("criptografia", *e(w, "cp")), ("dilema-prisionero", *e(w, "dp"))]),
-        (t["curios"], [("monty-hall", *e(x, "monty")), ("galton", *e(x, "galton")), ("cumpleanos", *e(y, "aniv")),
-                       ("buffon", *e(y, "buffon")), ("caos", *e(y, "caos")), ("collatz", *e(y, "collatz")),
-                       ("vida", *e(w, "vd")), ("simpson", *e(w, "sm"))]),
-        (v6["geo"], [(sl, *e(v6, k)) for sl, k in (("reuleaux", "ru"), ("ruedas-cuadradas", "rq"), ("braquistocrona", "bq"), ("solidos-platonicos", "pl"),
-                     ("hipercubo", "hc"), ("lissajous", "lj"), ("penrose", "pn"), ("superficies-minimas", "sf"), ("catenaria", "ct"))]
-                    + [("mobius", *e(w, "mb")), ("fractales", *e(w, "fr")), ("teselaciones", *e(w, "ts"))]),
-        (v7["teo"], [(sl, *e(v7, k)) for sl, k in (("pitagoras", "pt"), ("infinitos-primos", "pm"), ("formula-euler", "fe"), ("teorema-pick", "pk"), ("napoleon-morley", "nm"),
-                     ("recta-euler", "re"), ("galeria-arte", "ga"), ("sumas-sin-palabras", "ss"), ("hotel-hilbert", "hh"))]),
-        (v8["sec"], [(sl, *e(v8, k)) for sl, k in (("puzzle-15", "qz"), ("lobo-cabra-col", "rc"), ("jarras", "gr"), ("ocho-reinas", "rn"), ("salto-caballo", "cv"),
-                     ("doce-monedas", "mn"), ("tres-casas", "cs"), ("cerillas", "cr"), ("cuadrados-magicos", "mg"), ("cuadrado-perdido", "pd"))]),
-        (v9["sec"], [(sl, *e(v9, k)) for sl, k in FITXES9]),
-        (v10["sec"], [(sl, *e(v10, k)) for sl, k in FITXES10]),
-        (w["fis"], [("rattleback", *e(w, "rb")), ("tippe-top", *e(w, "tt")), ("levitron", *e(w, "lv"))]),
-    ]
+    f = {"cifras": (t["diana"], t["diana_sub"], t["diana_desc"])}
+    for d, parells in (
+        (z, (("haz-24", "f24"), ("contrarreloj", "cr"), ("cadena", "cd"), ("estimacion", "es"), ("piramide", "pr"), ("ecuaciones", "eq"))),
+        (x, (("konigsberg", "kb"), ("monty-hall", "monty"), ("galton", "galton"))),
+        (y, (("hanoi", "hanoi"), ("nim", "nim"), ("cumpleanos", "aniv"), ("buffon", "buffon"), ("caos", "caos"), ("collatz", "collatz"))),
+        (w, (("cuatro-colores", "qc"), ("criptografia", "cp"), ("dilema-prisionero", "dp"), ("vida", "vd"), ("simpson", "sm"),
+             ("mobius", "mb"), ("fractales", "fr"), ("teselaciones", "ts"), ("rattleback", "rb"), ("tippe-top", "tt"), ("levitron", "lv"))),
+        (v6, (("reuleaux", "ru"), ("ruedas-cuadradas", "rq"), ("braquistocrona", "bq"), ("solidos-platonicos", "pl"), ("hipercubo", "hc"),
+              ("lissajous", "lj"), ("penrose", "pn"), ("superficies-minimas", "sf"), ("catenaria", "ct"))),
+        (v7, (("pitagoras", "pt"), ("infinitos-primos", "pm"), ("formula-euler", "fe"), ("teorema-pick", "pk"), ("napoleon-morley", "nm"),
+              ("recta-euler", "re"), ("galeria-arte", "ga"), ("sumas-sin-palabras", "ss"), ("hotel-hilbert", "hh"))),
+        (v8, (("puzzle-15", "qz"), ("lobo-cabra-col", "rc"), ("jarras", "gr"), ("ocho-reinas", "rn"), ("salto-caballo", "cv"),
+              ("doce-monedas", "mn"), ("tres-casas", "cs"), ("cerillas", "cr"), ("cuadrados-magicos", "mg"), ("cuadrado-perdido", "pd"))),
+        (v9, FITXES9), (v10, FITXES10)):
+        for sl, k in parells:
+            f[sl] = e(d, k)
+    return f
+
+
+def fitxes(lang):
+    """[(títol de la secció, [(slug, nom, sub, desc)])], en les set seccions."""
+    f, n = _totes(lang), NOMS_SECCIONS[lang]
+    usats = [sl for _, sls in SECCIONS for sl in sls]
+    assert sorted(usats) == sorted(f) and len(usats) == len(set(usats)), "cada pàgina ha d'anar a una sola secció"
+    return [(n[k], [(sl, *f[sl]) for sl in sls]) for k, sls in SECCIONS]
 
 
 def targetes(lang, nivell="h2"):
     p = PREFIX[lang]
     out = []
-    for titol, items in fitxes(lang):
+    for (clau, _), (titol, items) in zip(SECCIONS, fitxes(lang)):
         cards = "".join(
             f'<a class="jc-card" href="{p}/docencia/juegos/{s}/">'
             f'<svg class="jc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONES_JOCS[s]}</svg>'
             f'<span class="jc-nom">{nom}</span><span class="jc-sub">{sub}</span><span class="jc-desc">{desc}</span></a>'
             for s, nom, sub, desc in items)
-        out.append(f'<section class="jc-seccio"><{nivell}>{titol}</{nivell}><div class="jc-cards">{cards}</div></section>')
+        out.append(f'<section class="jc-seccio" id="sec-{clau}"><{nivell}>{titol} <span class="jc-n">{len(items)}</span></{nivell}><div class="jc-cards">{cards}</div></section>')
     return "\n".join(out)
 
 
@@ -4869,6 +4904,8 @@ function toggleMenu(){{document.querySelector("nav").classList.toggle("open");}}
 
 def hub(lang):
     t = T[lang]; p = PREFIX[lang]; x = X[lang]; y = Y[lang]; z = Z[lang]
+    ns = NOMS_SECCIONS[lang]
+    index = "".join(f'<a href="#sec-{k}">{ns[k]}</a>' for k, _ in SECCIONS)
     cos = f"""
     <div class="page-header">
       <span class="section-label">{t["doc"]}</span>
@@ -4876,10 +4913,18 @@ def hub(lang):
       <p style="font-size:1rem;color:var(--text-soft)">{t["hub_p"]}</p>
     </div>
 
+    <div class="jc-filtre">
+      <label class="sr-only" for="jc-cerca">{ns["cerca"]}</label>
+      <input type="search" id="jc-cerca" placeholder="{ns["cerca_ph"]}" autocomplete="off">
+      <div class="jc-index" role="navigation" aria-label="{t["raco"]}">{index}</div>
+    </div>
+    <p class="kb-msg" id="jc-cap" hidden>{ns["cap"]}</p>
+
     {targetes(lang)}
 """
     return pagina(lang, "/docencia/juegos/", t["raco"], t["hub_desc"],
-                  [(t["inici"], f"{p}/"), (t["doc"], f"{p}/docencia/")], cos)
+                  [(t["inici"], f"{p}/"), (t["doc"], f"{p}/docencia/")], cos,
+                  extra_head=f'<script defer src="/assets/js/jocs-hub.js?v={V}"></script>\n')
 
 
 def diana(lang):
