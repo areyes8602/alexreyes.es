@@ -19,7 +19,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 PREFIX = {"es": "", "ca": "/ca", "en": "/en"}
 BASE = "https://alexreyes.es"
-V = "202612171200"
+V = "202612171500"
 
 T = {
     "es": {
@@ -1735,6 +1735,487 @@ NOUS = (("cuatro-colores", quatre_colors), ("mobius", mobius), ("vida", vida), (
 
 
 
+# ─── Sisena tanda (l'Àlex, 16/12/2026): geometria i formes (Reuleaux, rodes quadrades,
+# braquistòcrona, sòlids platònics, hipercub, Lissajous, Penrose, superfícies mínimes, catenària).
+V6 = {
+    "es": {
+        "geo": "Geometría y formas",
+        "ru": "El triángulo de Reuleaux", "ru_sub": "ruedas que no son redondas",
+        "ru_desc": "Una figura que no es un círculo pero tiene siempre la misma anchura: rueda bajo una tabla sin que suba ni baje y hace agujeros casi cuadrados.",
+        "ru_p": "Elige una figura y mírala rodar bajo una tabla o girar dentro de un cuadrado.",
+        "figura": "Figura", "tri": "Triángulo", "pent": "Pentágono", "hept": "Heptágono", "cercle": "Círculo", "vista": "Vista", "rodar": "Rodar", "broca": "Taladro", "pausa": "Pausa",
+        "ru_per": "Qué tiene de especial", "ru_per_l": [
+            "Se dibuja con tres arcos: cada uno tiene el centro en un vértice del triángulo equilátero y pasa por los otros dos. La distancia entre dos rectas paralelas que lo tocan es siempre la misma: el lado del triángulo.",
+            "Por eso una tabla apoyada sobre rodillos así no sube ni baja, aunque el centro de cada rodillo sí lo hace (la línea naranja).",
+            "Teorema de Barbier (1860): toda figura de anchura constante w tiene perímetro π·w, como el círculo. De todas ellas, el triángulo de Reuleaux es la de menor área y el círculo la de mayor.",
+            "Girando dentro de un cuadrado, lo toca siempre por los cuatro lados: con una broca así se taladran agujeros casi cuadrados (cubren alrededor del 98,8 % del cuadrado, con las esquinas un poco redondeadas).",
+            "Lleva el nombre del ingeniero Franz Reuleaux (siglo XIX). Las monedas británicas de 20 y 50 peniques son heptágonos de Reuleaux: así las máquinas las miden bien en cualquier posición.",
+        ],
+        "rq": "Ruedas cuadradas", "rq_sub": "y un camino a medida",
+        "rq_desc": "Una rueda cuadrada rueda tan suave como una redonda si el camino está hecho de arcos de catenaria invertidos. El eje no sube ni baja.",
+        "rq_p": "Elige cuántos lados tiene la rueda. Quita el camino para ver qué pasaría sobre un suelo plano.",
+        "costats": "Lados", "cami": "Con el camino adecuado",
+        "rq_per": "Cómo funciona", "rq_per_l": [
+            "Cada tramo del camino es un trozo de catenaria cabeza abajo, y = −cosh x (con la rueda de radio interior 1). Cada tramo mide exactamente lo mismo que un lado de la rueda.",
+            "Al rodar sin deslizar, el punto de la rueda que toca el camino está siempre justo debajo del eje, a la altura que hace falta para que el eje quede plano (la línea discontinua).",
+            "Funciona con cuadrados, pentágonos, hexágonos… y para cada uno hace falta un camino distinto. Con un triángulo no: las esquinas chocarían con el camino.",
+            "Hay bicicletas y triciclos de ruedas cuadradas de verdad, por ejemplo en algunos museos de matemáticas.",
+        ],
+        "bq": "La braquistócrona", "bq_sub": "el camino más rápido no es el más corto",
+        "bq_desc": "Carrera de bolas de A a B: por una recta, por un arco y por una cicloide. Gana la cicloide. Y además, desde cualquier altura, tarda lo mismo en llegar al fondo.",
+        "bq_p": "Pulsa «Carrera» y mira quién llega antes a B. También puedes dibujar tu curva y competir.",
+        "cursa": "Carrera", "tauto": "Tautócrona", "corre": "Salida", "dib": "Dibujar mi curva",
+        "bq_per": "La historia", "bq_per_l": [
+            "En 1696 Johann Bernoulli retó a los matemáticos de Europa: ¿por qué curva baja más rápido una bola de A a B, solo por la gravedad? Lo resolvieron él mismo, su hermano Jakob, Newton, Leibniz y L'Hôpital.",
+            "La respuesta es la cicloide, la curva que dibuja un punto de una rueda que gira (aquí, cabeza abajo). La recta es el camino más corto pero no el más rápido: la cicloide baja muy deprisa al principio y gana velocidad pronto.",
+            "Una curva que sube por encima de A no llega nunca: sin rozamiento, una bola no puede subir más alto de donde salió.",
+            "Tautócrona: en una cicloide, una bola tarda lo mismo en llegar al fondo salga de donde salga, π·√(a/g). Christiaan Huygens lo usó en el siglo XVII para hacer relojes de péndulo más exactos.",
+            "La animación va a cámara lenta ×2. Los tiempos son los reales para una cicloide de radio a = 1 m.",
+        ],
+        "pl": "Los sólidos platónicos", "pl_sub": "por qué solo hay cinco",
+        "pl_desc": "Tetraedro, cubo, octaedro, dodecaedro e icosaedro: los únicos sólidos con todas las caras iguales y regulares. Gíralos, mira su dual y descubre por qué no hay un sexto.",
+        "pl_p": "Elige un sólido y arrástralo para girarlo. Abajo, junta polígonos alrededor de un vértice.",
+        "dual": "Ver el dual", "poligon": "Polígono", "quants": "Cuántos en el vértice", "vertex": "¿Cuántos caben en un vértice?",
+        "pl_per": "Por qué solo cinco", "pl_per_l": [
+            "En cada vértice se juntan al menos tres caras, y la suma de sus ángulos tiene que ser menor que 360°; si no, quedan planas o no caben.",
+            "Triángulos (60°): 3, 4 o 5 por vértice (tetraedro, octaedro, icosaedro); 6 ya suman 360°. Cuadrados (90°): solo 3 (cubo). Pentágonos (108°): solo 3 (dodecaedro). Hexágonos (120°): 3 ya suman 360°.",
+            "Euclides lo demostró en el último libro de los Elementos. Platón los asoció a los elementos (fuego, tierra, aire, agua y el cosmos) y Kepler intentó explicar las órbitas de los planetas encajándolos uno dentro de otro.",
+            "Siempre se cumple V − A + C = 2 (Euler, 1758).",
+            "El dual se obtiene poniendo un vértice en el centro de cada cara: el cubo y el octaedro son duales, igual que el dodecaedro y el icosaedro; el tetraedro es dual de sí mismo.",
+        ],
+        "hc": "El hipercubo", "hc_sub": "un cubo de cuatro dimensiones",
+        "hc_desc": "Un punto que se mueve da un segmento; un segmento, un cuadrado; un cuadrado, un cubo; un cubo, un teseracto. Mira su sombra girar en la cuarta dimensión.",
+        "hc_p": "Elige la dimensión. Arrastra para girar y mira cómo gira el teseracto en la cuarta dimensión.",
+        "dim": "Dimensión", "gir4": "Girar en la 4.ª dimensión",
+        "hc_per": "Cómo se construye", "hc_per_l": [
+            "Para pasar de una dimensión a la siguiente se duplica la figura y se unen los vértices correspondientes. Por eso el número de vértices se duplica: 1, 2, 4, 8, 16.",
+            "Cada color es una dirección: el teseracto tiene cuatro direcciones perpendiculares entre sí, y las aristas de cada color son paralelas.",
+            "Lo que se ve es una sombra en perspectiva, como la foto de un cubo es una sombra en 2D. Al girar en un plano que incluye la cuarta dimensión, el cubo de dentro pasa a ser el de fuera.",
+            "Las caras de dimensión k de un hipercubo de dimensión n son C(n, k)·2ⁿ⁻ᵏ. El nombre «teseracto» lo inventó Charles Howard Hinton en 1888, y Dalí pintó un hipercubo desplegado en Corpus Hypercubus (1954).",
+        ],
+        "lj": "Lissajous y espirógrafo", "lj_sub": "dibujar con círculos",
+        "lj_desc": "Dos movimientos circulares a la vez dibujan curvas preciosas. Se cierran o no según una fracción, y el máximo común divisor dice cuándo.",
+        "lj_p": "Mueve los controles y mira cómo se dibuja la curva. En el espirógrafo, cada dibujo nuevo va encima del anterior.",
+        "lis": "Lissajous", "esp": "Espirógrafo", "fase": "Desfase", "anell": "Dientes del anillo", "roda": "Dientes de la rueda", "llapis": "Posición del lápiz", "esborra": "Borrar",
+        "lj_per": "Qué hay detrás", "lj_per_l": [
+            "Lissajous: x = sin(a·t + δ), y = sin(b·t). Si a y b son enteros, la curva se cierra; la forma depende solo de a : b simplificada. Es lo que se ve en un osciloscopio al juntar dos señales.",
+            "Las estudió Jules Lissajous en 1857, con espejos pegados a diapasones y un rayo de luz.",
+            "Espirógrafo: una rueda de r dientes gira dentro de un anillo de R dientes. El dibujo tiene R / mcd(R, r) puntas y se cierra después de r / mcd(R, r) vueltas de la rueda.",
+            "Por eso, si R y r son primos entre sí, salen muchísimas puntas y tarda mucho en cerrarse.",
+            "La curva se llama hipotrocoide. El juguete lo creó el ingeniero Denys Fisher en 1965.",
+        ],
+        "pn": "El mosaico de Penrose", "pn_sub": "llena el plano sin repetirse nunca",
+        "pn_desc": "Dos rombos, uno grueso y uno fino, cubren el plano entero sin repetir nunca el mismo dibujo. Y la proporción entre ellos es el número áureo.",
+        "pn_p": "Sube las iteraciones: cada triángulo se divide en otros más pequeños y el mosaico se hace más fino.",
+        "iter": "Iteraciones", "trimostra": "Ver los triángulos",
+        "pn_per": "Qué tiene de especial", "pn_per_l": [
+            "Un mosaico normal se repite: si lo desplazas, coincide consigo mismo. Este no, nunca, por mucho que lo desplaces; pero cualquier trozo vuelve a aparecer en otros sitios.",
+            "Roger Penrose lo encontró en 1974. Aquí se construye partiendo cada rombo en dos triángulos (de Robinson) y dividiéndolos una y otra vez.",
+            "La proporción de rombos gruesos y finos se acerca a φ ≈ 1,618, el número áureo, que aparece también en los ángulos (36° y 72°).",
+            "En 1982 Dan Shechtman encontró cristales con esta simetría de orden cinco, los cuasicristales, y ganó el Nobel de Química en 2011.",
+            "En 2023, David Smith, un aficionado, encontró «el sombrero»: una sola pieza que llena el plano sin repetirse nunca. Lo demostró con Myers, Kaplan y Goodman-Strauss.",
+        ],
+        "sf": "Pompas de jabón", "sf_sub": "superficies mínimas y el camino más corto",
+        "sf_desc": "Una pompa de jabón siempre busca la menor área posible. Así une ciudades con el camino más corto (con ángulos de 120°) y entre dos aros forma una catenoide.",
+        "sf_p": "Arrastra los pueblos y mira el camino más corto que los une. En «Entre dos aros», sepáralos hasta que la pompa se rompa.",
+        "steiner": "El camino más corto", "aros": "Entre dos aros", "pobles": "Pueblos",
+        "sf_per": "Por qué pasa", "sf_per_l": [
+            "La película de jabón tiene tensión superficial: tira hasta quedarse con la menor área posible, como una goma elástica.",
+            "Entre dos placas con clavos (los pueblos), la película dibuja el camino más corto que los une, y puede necesitar puntos nuevos (de Steiner) donde se juntan tres caminos a 120°. El camino gris solo une pueblos con pueblos y es más largo.",
+            "Para cuatro pueblos en un cuadrado de lado 1, el camino más corto mide 1 + √3 ≈ 2,73, menos que las dos diagonales (2,83) y que tres lados (3).",
+            "Entre dos aros se forma una catenoide, la superficie que se obtiene al hacer girar una catenaria. Si la separación pasa de unas 1,33 veces el radio, ya no hay catenoide posible y la pompa se rompe en dos discos.",
+            "Joseph Plateau estudió estas reglas en el siglo XIX. El arquitecto Frei Otto usó maquetas con películas de jabón para diseñar cubiertas como la del estadio olímpico de Múnich.",
+        ],
+        "ct": "La catenaria", "ct_sub": "la curva de una cadena colgada",
+        "ct_desc": "Una cadena colgada no forma una parábola, sino una catenaria. Cabeza abajo es el arco más estable posible, y Gaudí lo usó para diseñar sus edificios.",
+        "ct_p": "Arrastra los extremos y cambia la longitud de la cadena. Compárala con una parábola o dale la vuelta.",
+        "llarg": "Longitud", "par": "Comparar con una parábola", "inv": "Cabeza abajo (arco)",
+        "ct_per": "La curva", "ct_per_l": [
+            "Su ecuación es y = a·cosh(x/a), con cosh x = (eˣ + e⁻ˣ)/2. Galileo pensaba que era una parábola; se parecen mucho cuando cuelga poco, pero no son iguales (mira la separación con la cadena larga).",
+            "La encontraron en 1691 Leibniz, Huygens y Johann Bernoulli, respondiendo a un reto de Jakob Bernoulli.",
+            "Cabeza abajo, un arco con forma de catenaria solo trabaja a compresión: el peso va siguiendo la curva y no tiende a abrirse. Robert Hooke ya lo dijo en el siglo XVII.",
+            "Gaudí colgaba cadenas y saquitos de perdigones para diseñar la cripta de la Colonia Güell y miraba la maqueta en un espejo, cabeza abajo.",
+            "Un puente colgante es distinto: el cable aguanta un tablero que pesa lo mismo a cada metro de horizontal, y entonces sí forma una parábola.",
+        ],
+    },
+    "ca": {
+        "geo": "Geometria i formes",
+        "ru": "El triangle de Reuleaux", "ru_sub": "rodes que no són rodones",
+        "ru_desc": "Una figura que no és un cercle però sempre té la mateixa amplada: roda sota una taula sense que pugi ni baixi i fa forats gairebé quadrats.",
+        "ru_p": "Tria una figura i mira-la rodar sota una taula o girar dins d'un quadrat.",
+        "figura": "Figura", "tri": "Triangle", "pent": "Pentàgon", "hept": "Heptàgon", "cercle": "Cercle", "vista": "Vista", "rodar": "Rodar", "broca": "Trepant", "pausa": "Pausa",
+        "ru_per": "Què té d'especial", "ru_per_l": [
+            "Es dibuixa amb tres arcs: cadascun té el centre en un vèrtex del triangle equilàter i passa pels altres dos. La distància entre dues rectes paral·leles que el toquen és sempre la mateixa: el costat del triangle.",
+            "Per això una taula recolzada sobre corrons així no puja ni baixa, encara que el centre de cada corró sí que ho fa (la línia taronja).",
+            "Teorema de Barbier (1860): tota figura d'amplada constant w té perímetre π·w, com el cercle. De totes, el triangle de Reuleaux és la d'àrea més petita i el cercle la de més gran.",
+            "Girant dins d'un quadrat, el toca sempre pels quatre costats: amb una broca així es fan forats gairebé quadrats (cobreixen al voltant del 98,8 % del quadrat, amb les cantonades una mica arrodonides).",
+            "Porta el nom de l'enginyer Franz Reuleaux (segle XIX). Les monedes britàniques de 20 i 50 penics són heptàgons de Reuleaux: així les màquines les mesuren bé en qualsevol posició.",
+        ],
+        "rq": "Rodes quadrades", "rq_sub": "i un camí a mida",
+        "rq_desc": "Una roda quadrada roda tan suau com una de rodona si el camí està fet d'arcs de catenària invertits. L'eix no puja ni baixa.",
+        "rq_p": "Tria quants costats té la roda. Treu el camí per veure què passaria sobre un terra pla.",
+        "costats": "Costats", "cami": "Amb el camí adequat",
+        "rq_per": "Com funciona", "rq_per_l": [
+            "Cada tram del camí és un tros de catenària de cap per avall, y = −cosh x (amb la roda de radi interior 1). Cada tram fa exactament el mateix que un costat de la roda.",
+            "En rodar sense lliscar, el punt de la roda que toca el camí és sempre just a sota de l'eix, a l'alçada que cal perquè l'eix quedi pla (la línia discontínua).",
+            "Funciona amb quadrats, pentàgons, hexàgons… i per a cadascun cal un camí diferent. Amb un triangle no: les cantonades xocarien amb el camí.",
+            "Hi ha bicicletes i tricicles de rodes quadrades de debò, per exemple en alguns museus de matemàtiques.",
+        ],
+        "bq": "La braquistòcrona", "bq_sub": "el camí més ràpid no és el més curt",
+        "bq_desc": "Cursa de boles d'A a B: per una recta, per un arc i per una cicloide. Guanya la cicloide. I a més, des de qualsevol alçada, triga el mateix a arribar al fons.",
+        "bq_p": "Prem «Cursa» i mira qui arriba abans a B. També pots dibuixar la teva corba i competir.",
+        "cursa": "Cursa", "tauto": "Tautòcrona", "corre": "Sortida", "dib": "Dibuixa la meva corba",
+        "bq_per": "La història", "bq_per_l": [
+            "El 1696 Johann Bernoulli va reptar els matemàtics d'Europa: per quina corba baixa més de pressa una bola d'A a B, només per la gravetat? El van resoldre ell mateix, el seu germà Jakob, Newton, Leibniz i L'Hôpital.",
+            "La resposta és la cicloide, la corba que dibuixa un punt d'una roda que gira (aquí, de cap per avall). La recta és el camí més curt però no el més ràpid: la cicloide baixa molt de pressa al principi i guanya velocitat aviat.",
+            "Una corba que puja per sobre d'A no hi arriba mai: sense fregament, una bola no pot pujar més amunt d'on ha sortit.",
+            "Tautòcrona: en una cicloide, una bola triga el mateix a arribar al fons surti d'on surti, π·√(a/g). Christiaan Huygens ho va fer servir al segle XVII per fer rellotges de pèndol més exactes.",
+            "L'animació va a càmera lenta ×2. Els temps són els reals per a una cicloide de radi a = 1 m.",
+        ],
+        "pl": "Els sòlids platònics", "pl_sub": "per què només n'hi ha cinc",
+        "pl_desc": "Tetraedre, cub, octaedre, dodecaedre i icosaedre: els únics sòlids amb totes les cares iguals i regulars. Gira'ls, mira'n el dual i descobreix per què no n'hi ha un sisè.",
+        "pl_p": "Tria un sòlid i arrossega'l per girar-lo. A sota, ajunta polígons al voltant d'un vèrtex.",
+        "dual": "Mostra el dual", "poligon": "Polígon", "quants": "Quants al vèrtex", "vertex": "Quants en caben en un vèrtex?",
+        "pl_per": "Per què només cinc", "pl_per_l": [
+            "A cada vèrtex s'hi ajunten almenys tres cares, i la suma dels seus angles ha de ser més petita que 360°; si no, queden planes o no hi caben.",
+            "Triangles (60°): 3, 4 o 5 per vèrtex (tetraedre, octaedre, icosaedre); 6 ja sumen 360°. Quadrats (90°): només 3 (cub). Pentàgons (108°): només 3 (dodecaedre). Hexàgons (120°): 3 ja sumen 360°.",
+            "Euclides ho va demostrar a l'últim llibre dels Elements. Plató els va associar als elements (foc, terra, aire, aigua i el cosmos) i Kepler va intentar explicar les òrbites dels planetes encaixant-los l'un dins de l'altre.",
+            "Sempre es compleix V − A + C = 2 (Euler, 1758).",
+            "El dual s'obté posant un vèrtex al centre de cada cara: el cub i l'octaedre són duals, igual que el dodecaedre i l'icosaedre; el tetraedre és dual de si mateix.",
+        ],
+        "hc": "L'hipercub", "hc_sub": "un cub de quatre dimensions",
+        "hc_desc": "Un punt que es mou dona un segment; un segment, un quadrat; un quadrat, un cub; un cub, un tesseracte. Mira'n l'ombra girar en la quarta dimensió.",
+        "hc_p": "Tria la dimensió. Arrossega per girar i mira com gira el tesseracte en la quarta dimensió.",
+        "dim": "Dimensió", "gir4": "Gira en la 4a dimensió",
+        "hc_per": "Com es construeix", "hc_per_l": [
+            "Per passar d'una dimensió a la següent es duplica la figura i s'uneixen els vèrtexs corresponents. Per això el nombre de vèrtexs es duplica: 1, 2, 4, 8, 16.",
+            "Cada color és una direcció: el tesseracte té quatre direccions perpendiculars entre si, i les arestes de cada color són paral·leles.",
+            "El que es veu és una ombra en perspectiva, com la foto d'un cub és una ombra en 2D. En girar en un pla que inclou la quarta dimensió, el cub de dins passa a ser el de fora.",
+            "Les cares de dimensió k d'un hipercub de dimensió n són C(n, k)·2ⁿ⁻ᵏ. El nom «tesseracte» el va inventar Charles Howard Hinton el 1888, i Dalí va pintar un hipercub desplegat a Corpus Hypercubus (1954).",
+        ],
+        "lj": "Lissajous i espirògraf", "lj_sub": "dibuixar amb cercles",
+        "lj_desc": "Dos moviments circulars alhora dibuixen corbes precioses. Es tanquen o no segons una fracció, i el màxim comú divisor diu quan.",
+        "lj_p": "Mou els controls i mira com es dibuixa la corba. A l'espirògraf, cada dibuix nou va damunt de l'anterior.",
+        "lis": "Lissajous", "esp": "Espirògraf", "fase": "Desfasament", "anell": "Dents de l'anell", "roda": "Dents de la roda", "llapis": 'Posició del llapis', "esborra": "Esborra",
+        "lj_per": "Què hi ha al darrere", "lj_per_l": [
+            "Lissajous: x = sin(a·t + δ), y = sin(b·t). Si a i b són enters, la corba es tanca; la forma només depèn de a : b simplificada. És el que es veu en un oscil·loscopi en ajuntar dos senyals.",
+            "Les va estudiar Jules Lissajous el 1857, amb miralls enganxats a diapasons i un raig de llum.",
+            "Espirògraf: una roda de r dents gira dins d'un anell de R dents. El dibuix té R / mcd(R, r) puntes i es tanca després de r / mcd(R, r) voltes de la roda.",
+            "Per això, si R i r són primers entre si, en surten moltíssimes puntes i triga molt a tancar-se.",
+            "La corba es diu hipotrocoide. La joguina la va crear l'enginyer Denys Fisher el 1965.",
+        ],
+        "pn": "El mosaic de Penrose", "pn_sub": "omple el pla sense repetir-se mai",
+        "pn_desc": "Dos rombes, un de gruixut i un de prim, cobreixen tot el pla sense repetir mai el mateix dibuix. I la proporció entre ells és el nombre d'or.",
+        "pn_p": "Puja les iteracions: cada triangle es divideix en d'altres de més petits i el mosaic es fa més fi.",
+        "iter": "Iteracions", "trimostra": "Mostra els triangles",
+        "pn_per": "Què té d'especial", "pn_per_l": [
+            "Un mosaic normal es repeteix: si el desplaces, coincideix amb si mateix. Aquest no, mai, per molt que el desplacis; però qualsevol tros torna a aparèixer en altres llocs.",
+            "Roger Penrose el va trobar el 1974. Aquí es construeix partint cada rombe en dos triangles (de Robinson) i dividint-los una vegada i una altra.",
+            "La proporció de rombes gruixuts i prims s'acosta a φ ≈ 1,618, el nombre d'or, que també apareix als angles (36° i 72°).",
+            "El 1982 Dan Shechtman va trobar cristalls amb aquesta simetria d'ordre cinc, els quasicristalls, i va guanyar el Nobel de Química el 2011.",
+            "El 2023, David Smith, un aficionat, va trobar «el barret»: una sola peça que omple el pla sense repetir-se mai. Ho va demostrar amb Myers, Kaplan i Goodman-Strauss.",
+        ],
+        "sf": "Bombolles de sabó", "sf_sub": "superfícies mínimes i el camí més curt",
+        "sf_desc": "Una bombolla de sabó sempre busca l'àrea més petita possible. Així uneix ciutats amb el camí més curt (amb angles de 120°) i entre dos anells forma una catenoide.",
+        "sf_p": "Arrossega els pobles i mira el camí més curt que els uneix. A «Entre dos anells», separa'ls fins que la bombolla es trenqui.",
+        "steiner": "El camí més curt", "aros": "Entre dos anells", "pobles": "Pobles",
+        "sf_per": "Per què passa", "sf_per_l": [
+            "La pel·lícula de sabó té tensió superficial: estira fins a quedar-se amb l'àrea més petita possible, com una goma elàstica.",
+            "Entre dues plaques amb claus (els pobles), la pel·lícula dibuixa el camí més curt que els uneix, i pot necessitar punts nous (de Steiner) on s'ajunten tres camins a 120°. El camí gris només uneix pobles amb pobles i és més llarg.",
+            "Per a quatre pobles en un quadrat de costat 1, el camí més curt fa 1 + √3 ≈ 2,73, menys que les dues diagonals (2,83) i que tres costats (3).",
+            "Entre dos anells es forma una catenoide, la superfície que s'obté fent girar una catenària. Si la separació passa d'unes 1,33 vegades el radi, ja no hi ha catenoide possible i la bombolla es trenca en dos discos.",
+            "Joseph Plateau va estudiar aquestes regles al segle XIX. L'arquitecte Frei Otto va fer servir maquetes amb pel·lícules de sabó per dissenyar cobertes com la de l'estadi olímpic de Munic.",
+        ],
+        "ct": "La catenària", "ct_sub": "la corba d'una cadena penjada",
+        "ct_desc": "Una cadena penjada no forma una paràbola, sinó una catenària. De cap per avall és l'arc més estable possible, i Gaudí la va fer servir per dissenyar els seus edificis.",
+        "ct_p": "Arrossega els extrems i canvia la longitud de la cadena. Compara-la amb una paràbola o gira-la.",
+        "llarg": "Longitud", "par": "Compara amb una paràbola", "inv": "De cap per avall (arc)",
+        "ct_per": "La corba", "ct_per_l": [
+            "La seva equació és y = a·cosh(x/a), amb cosh x = (eˣ + e⁻ˣ)/2. Galileu pensava que era una paràbola; s'assemblen molt quan penja poc, però no són iguals (mira la separació amb la cadena llarga).",
+            "La van trobar el 1691 Leibniz, Huygens i Johann Bernoulli, responent a un repte de Jakob Bernoulli.",
+            "De cap per avall, un arc amb forma de catenària només treballa a compressió: el pes segueix la corba i no tendeix a obrir-se. Robert Hooke ja ho va dir al segle XVII.",
+            "Gaudí penjava cadenes i saquets de perdigons per dissenyar la cripta de la Colònia Güell i mirava la maqueta en un mirall, de cap per avall.",
+            "Un pont penjant és diferent: el cable aguanta un tauler que pesa el mateix a cada metre d'horitzontal, i aleshores sí que forma una paràbola.",
+        ],
+    },
+    "en": {
+        "geo": "Geometry and shapes",
+        "ru": "The Reuleaux triangle", "ru_sub": "wheels that are not round",
+        "ru_desc": "A shape that is not a circle yet always has the same width: it rolls under a plank without lifting it and drills almost square holes.",
+        "ru_p": "Choose a shape and watch it roll under a plank or turn inside a square.",
+        "figura": "Shape", "tri": "Triangle", "pent": "Pentagon", "hept": "Heptagon", "cercle": "Circle", "vista": "View", "rodar": "Roll", "broca": "Drill", "pausa": "Pause",
+        "ru_per": "What is special about it", "ru_per_l": [
+            "It is drawn with three arcs: each is centred on a vertex of an equilateral triangle and passes through the other two. The distance between two parallel lines touching it is always the same: the side of the triangle.",
+            "That is why a plank resting on such rollers neither rises nor falls, although the centre of each roller does (the orange line).",
+            "Barbier's theorem (1860): every shape of constant width w has perimeter π·w, like the circle. Of them all, the Reuleaux triangle has the least area and the circle the most.",
+            "Turning inside a square, it always touches all four sides: a drill bit like this cuts almost square holes (about 98.8% of the square, with slightly rounded corners).",
+            "It is named after the engineer Franz Reuleaux (19th century). The British 20p and 50p coins are Reuleaux heptagons, so machines measure them correctly in any position.",
+        ],
+        "rq": "Square wheels", "rq_sub": "and a road made to measure",
+        "rq_desc": "A square wheel rolls as smoothly as a round one if the road is made of upside-down catenary arcs. The axle neither rises nor falls.",
+        "rq_p": "Choose how many sides the wheel has. Remove the road to see what would happen on flat ground.",
+        "costats": "Sides", "cami": "With the right road",
+        "rq_per": "How it works", "rq_per_l": [
+            "Each piece of road is an upside-down catenary, y = −cosh x (for a wheel with inner radius 1). Each piece is exactly as long as one side of the wheel.",
+            "Rolling without slipping, the point of the wheel touching the road is always right below the axle, at just the height that keeps the axle level (the dashed line).",
+            "It works with squares, pentagons, hexagons… each needing its own road. Not with a triangle: its corners would hit the road.",
+            "There are real square-wheeled bicycles and tricycles, for example in some maths museums.",
+        ],
+        "bq": "The brachistochrone", "bq_sub": "the fastest path is not the shortest",
+        "bq_desc": "A ball race from A to B: along a straight line, an arc and a cycloid. The cycloid wins. And from any height, it takes the same time to reach the bottom.",
+        "bq_p": "Press «Race» and see who reaches B first. You can also draw your own curve and compete.",
+        "cursa": "Race", "tauto": "Tautochrone", "corre": "Go", "dib": "Draw my curve",
+        "bq_per": "The story", "bq_per_l": [
+            "In 1696 Johann Bernoulli challenged Europe's mathematicians: along which curve does a ball roll fastest from A to B under gravity alone? He solved it, and so did his brother Jakob, Newton, Leibniz and L'Hôpital.",
+            "The answer is the cycloid, the curve traced by a point on a rolling wheel (here upside down). The straight line is the shortest path but not the fastest: the cycloid drops steeply at first and gains speed early.",
+            "A curve that rises above A never arrives: without friction, a ball cannot climb higher than where it started.",
+            "Tautochrone: on a cycloid a ball takes the same time to reach the bottom wherever it starts, π·√(a/g). Christiaan Huygens used this in the 17th century to build more accurate pendulum clocks.",
+            "The animation runs in slow motion ×2. The times are the real ones for a cycloid of radius a = 1 m.",
+        ],
+        "pl": "The Platonic solids", "pl_sub": "why there are only five",
+        "pl_desc": "Tetrahedron, cube, octahedron, dodecahedron and icosahedron: the only solids whose faces are all the same regular polygon. Turn them, see their duals and find out why there is no sixth.",
+        "pl_p": "Choose a solid and drag to turn it. Below, fit polygons around a vertex.",
+        "dual": "Show the dual", "poligon": "Polygon", "quants": "How many at the vertex", "vertex": "How many fit at a vertex?",
+        "pl_per": "Why only five", "pl_per_l": [
+            "At least three faces meet at each vertex, and their angles must add up to less than 360°; otherwise they lie flat or do not fit.",
+            "Triangles (60°): 3, 4 or 5 per vertex (tetrahedron, octahedron, icosahedron); 6 already make 360°. Squares (90°): only 3 (cube). Pentagons (108°): only 3 (dodecahedron). Hexagons (120°): 3 already make 360°.",
+            "Euclid proved it in the last book of the Elements. Plato linked them to the elements (fire, earth, air, water and the cosmos), and Kepler tried to explain the planets' orbits by nesting them inside each other.",
+            "V − E + F = 2 always holds (Euler, 1758).",
+            "The dual has a vertex at the centre of each face: the cube and the octahedron are duals, as are the dodecahedron and the icosahedron; the tetrahedron is its own dual.",
+        ],
+        "hc": "The hypercube", "hc_sub": "a cube in four dimensions",
+        "hc_desc": "A moving point makes a segment; a segment, a square; a square, a cube; a cube, a tesseract. Watch its shadow turn in the fourth dimension.",
+        "hc_p": "Choose the dimension. Drag to turn it and watch the tesseract rotate in the fourth dimension.",
+        "dim": "Dimension", "gir4": "Rotate in the 4th dimension",
+        "hc_per": "How it is built", "hc_per_l": [
+            "To go up one dimension, copy the shape and join the matching vertices. That is why the number of vertices doubles: 1, 2, 4, 8, 16.",
+            "Each colour is a direction: the tesseract has four mutually perpendicular directions, and edges of the same colour are parallel.",
+            "What you see is a perspective shadow, just as a photo of a cube is a 2D shadow. Rotating in a plane that includes the fourth dimension, the inner cube becomes the outer one.",
+            "An n-dimensional hypercube has C(n, k)·2ⁿ⁻ᵏ faces of dimension k. Charles Howard Hinton coined the word «tesseract» in 1888, and Dalí painted an unfolded hypercube in Corpus Hypercubus (1954).",
+        ],
+        "lj": "Lissajous and Spirograph", "lj_sub": "drawing with circles",
+        "lj_desc": "Two circular motions at once draw beautiful curves. Whether they close depends on a fraction, and the greatest common divisor says when.",
+        "lj_p": "Move the controls and watch the curve being drawn. In the spirograph, each new drawing goes on top of the last one.",
+        "lis": "Lissajous", "esp": "Spirograph", "fase": "Phase shift", "anell": "Teeth on the ring", "roda": "Teeth on the wheel", "llapis": "Pen position", "esborra": "Clear",
+        "lj_per": "What is behind it", "lj_per_l": [
+            "Lissajous: x = sin(a·t + δ), y = sin(b·t). If a and b are whole numbers the curve closes; its shape depends only on a : b in lowest terms. It is what an oscilloscope shows when it combines two signals.",
+            "Jules Lissajous studied them in 1857, with mirrors attached to tuning forks and a beam of light.",
+            "Spirograph: a wheel with r teeth turns inside a ring with R teeth. The drawing has R / gcd(R, r) points and closes after r / gcd(R, r) turns of the wheel.",
+            "So if R and r are coprime, you get a great many points and it takes a long time to close.",
+            "The curve is called a hypotrochoid. The engineer Denys Fisher created the toy in 1965.",
+        ],
+        "pn": "Penrose tiling", "pn_sub": "fills the plane and never repeats",
+        "pn_desc": "Two rhombs, a thick one and a thin one, cover the whole plane without ever repeating the same pattern. And the ratio between them is the golden ratio.",
+        "pn_p": "Raise the iterations: each triangle splits into smaller ones and the tiling gets finer.",
+        "iter": "Iterations", "trimostra": "Show the triangles",
+        "pn_per": "What is special about it", "pn_per_l": [
+            "An ordinary tiling repeats: shift it and it matches itself. This one never does, however far you shift it; yet any patch appears again elsewhere.",
+            "Roger Penrose found it in 1974. Here it is built by splitting each rhomb into two (Robinson) triangles and subdividing them again and again.",
+            "The ratio of thick to thin rhombs approaches φ ≈ 1.618, the golden ratio, which also appears in the angles (36° and 72°).",
+            "In 1982 Dan Shechtman found crystals with this five-fold symmetry, quasicrystals, and won the 2011 Nobel Prize in Chemistry.",
+            "In 2023 David Smith, an amateur, found «the hat»: a single tile that fills the plane without ever repeating. He proved it with Myers, Kaplan and Goodman-Strauss.",
+        ],
+        "sf": "Soap films", "sf_sub": "minimal surfaces and the shortest path",
+        "sf_desc": "A soap film always seeks the least possible area. That is how it joins towns with the shortest network (with 120° angles) and forms a catenoid between two rings.",
+        "sf_p": "Drag the towns and see the shortest network joining them. In «Between two rings», pull them apart until the film breaks.",
+        "steiner": "The shortest path", "aros": "Between two rings", "pobles": "Towns",
+        "sf_per": "Why it happens", "sf_per_l": [
+            "A soap film has surface tension: it pulls until it has the least possible area, like a rubber band.",
+            "Between two plates with pins (the towns), the film draws the shortest network joining them, and it may need new points (Steiner points) where three paths meet at 120°. The grey network joins only towns to towns and is longer.",
+            "For four towns on a square of side 1, the shortest network is 1 + √3 ≈ 2.73, less than the two diagonals (2.83) and three sides (3).",
+            "Between two rings a catenoid forms, the surface you get by spinning a catenary. Once the gap exceeds about 1.33 times the radius no catenoid is possible, and the film breaks into two discs.",
+            "Joseph Plateau studied these rules in the 19th century. The architect Frei Otto used soap-film models to design roofs such as the Munich Olympic Stadium's.",
+        ],
+        "ct": "The catenary", "ct_sub": "the curve of a hanging chain",
+        "ct_desc": "A hanging chain does not form a parabola but a catenary. Turned upside down it is the most stable arch, and Gaudí used it to design his buildings.",
+        "ct_p": "Drag the ends and change the length of the chain. Compare it with a parabola or turn it upside down.",
+        "llarg": "Length", "par": "Compare with a parabola", "inv": "Upside down (arch)",
+        "ct_per": "The curve", "ct_per_l": [
+            "Its equation is y = a·cosh(x/a), with cosh x = (eˣ + e⁻ˣ)/2. Galileo thought it was a parabola; they look alike when it hangs only a little, but they are not the same (look at the gap with a long chain).",
+            "Leibniz, Huygens and Johann Bernoulli found it in 1691, answering a challenge from Jakob Bernoulli.",
+            "Upside down, a catenary arch works only in compression: the weight follows the curve and the arch does not tend to spread. Robert Hooke said so in the 17th century.",
+            "Gaudí hung chains and little bags of shot to design the crypt of the Colònia Güell, and looked at the model upside down in a mirror.",
+            "A suspension bridge is different: its cable carries a deck that weighs the same per metre of horizontal, and then it does form a parabola.",
+        ],
+    },
+}
+
+
+def _pagv(lang, slug, k, cos, js):
+    v = V6[lang]
+    return pagina(lang, f"/docencia/juegos/{slug}/", v[k], v[k + "_desc"], migues(lang), cos,
+                  extra_head=f'<script defer src="/assets/js/{js}.js?v={V}"></script>\n')
+
+
+def reuleaux(lang):
+    v = V6[lang]
+    cos = capcalera(lang, v["ru"], v["ru_p"]) + f"""
+    <div id="reuleaux" class="jc-app ru">
+      <div class="dn-eines">
+        {seg("data-n", [(3, v["tri"]), (5, v["pent"]), (7, v["hept"]), (0, v["cercle"])], v["figura"])}
+        {seg("data-vista", [("rodar", v["rodar"]), ("broca", v["broca"])], v["vista"])}
+        <span class="dn-espai"></span>
+        <button type="button" class="btn btn-secondary" id="ru-pausa">{v["pausa"]}</button>
+      </div>
+      <canvas class="jc-cv" id="ru-cv"></canvas>
+      <dl class="gl-dades" id="ru-dades"></dl>
+    </div>
+""" + plec(v["ru_per"], v["ru_per_l"])
+    return _pagv(lang, "reuleaux", "ru", cos, "reuleaux")
+
+
+def rodes(lang):
+    v = V6[lang]
+    cos = capcalera(lang, v["rq"], v["rq_p"]) + f"""
+    <div id="rodes" class="jc-app rq">
+      <div class="dn-eines">
+        <span class="dn-camp">{v["costats"]}</span>
+        {seg("data-n", [(4, 4), (5, 5), (6, 6)], v["costats"])}
+        <label class="dn-camp"><input type="checkbox" id="rq-cami" checked> {v["cami"]}</label>
+        <span class="dn-espai"></span>
+        <button type="button" class="btn btn-secondary" id="rq-pausa">{V6[lang]["pausa"]}</button>
+      </div>
+      <canvas class="jc-cv" id="rq-cv"></canvas>
+      <p class="kb-msg ko" id="rq-msg" role="status"></p>
+      <dl class="gl-dades" id="rq-dades"></dl>
+    </div>
+""" + plec(v["rq_per"], v["rq_per_l"])
+    return _pagv(lang, "ruedas-cuadradas", "rq", cos, "rodes")
+
+
+def braquistocrona(lang):
+    v = V6[lang]
+    cos = capcalera(lang, v["bq"], v["bq_p"]) + f"""
+    <div id="braquistocrona" class="jc-app bq">
+      <div class="dn-eines">
+        {seg("data-mode", [("cursa", v["cursa"]), ("tauto", v["tauto"])], v["bq"])}
+        <span class="dn-espai"></span>
+        <button type="button" class="btn btn-secondary" id="bq-dibuixa">{v["dib"]}</button>
+        <button type="button" class="btn dn-primari" id="bq-corre">{v["corre"]}</button>
+      </div>
+      <canvas class="jc-cv jc-mou" id="bq-cv"></canvas>
+      <p class="qc-estat" id="bq-lenta"></p>
+      <p class="kb-msg" id="bq-msg" role="status"></p>
+      <div class="pr-hist-w"><table class="pr-taula" id="bq-temps"></table></div>
+    </div>
+""" + plec(v["bq_per"], v["bq_per_l"])
+    return _pagv(lang, "braquistocrona", "bq", cos, "braquistocrona")
+
+
+def platonics(lang):
+    v = V6[lang]
+    noms = {"es": ["Tetraedro", "Cubo", "Octaedro", "Dodecaedro", "Icosaedro"], "ca": ["Tetraedre", "Cub", "Octaedre", "Dodecaedre", "Icosaedre"], "en": ["Tetrahedron", "Cube", "Octahedron", "Dodecahedron", "Icosahedron"]}[lang]
+    cos = capcalera(lang, v["pl"], v["pl_p"]) + f"""
+    <div id="platonics" class="jc-app pl">
+      <div class="dn-eines">
+        {seg("data-s", list(zip(("tetra", "cub", "octa", "dodeca", "icosa"), noms)), v["pl"])}
+        <span class="dn-espai"></span>
+        <button type="button" class="btn btn-secondary" id="pl-dual">{v["dual"]}</button>
+      </div>
+      <canvas class="jc-cv jc-mou" id="pl-cv"></canvas>
+      <dl class="gl-dades" id="pl-dades"></dl>
+      <h2 class="jc-h2">{v["vertex"]}</h2>
+      <div class="dn-eines">
+        <span class="dn-camp">{v["poligon"]}</span>
+        {seg("data-vn", [(3, "△"), (4, "□"), (5, "⬠"), (6, "⬡")], v["poligon"])}
+        <label class="dn-camp">{v["quants"]} <input type="range" id="pl-vk" min="1" max="6" value="3"> <b id="pl-vk-val">3</b></label>
+      </div>
+      <canvas class="jc-cv" id="pl-vx"></canvas>
+      <p class="kb-msg" id="pl-vmsg" role="status"></p>
+    </div>
+""" + plec(v["pl_per"], v["pl_per_l"])
+    return _pagv(lang, "solidos-platonicos", "pl", cos, "platonics")
+
+
+def hipercub(lang):
+    v = V6[lang]
+    cos = capcalera(lang, v["hc"], v["hc_p"]) + f"""
+    <div id="hipercub" class="jc-app hc">
+      <div class="dn-eines">
+        <span class="dn-camp">{v["dim"]}</span>
+        {seg("data-d", [(1, 1), (2, 2), (3, 3), (4, 4)], v["dim"])}
+        <label class="dn-camp"><input type="checkbox" id="hc-4d" checked> {v["gir4"]}</label>
+      </div>
+      <canvas class="jc-cv jc-mou" id="hc-cv"></canvas>
+      <div class="pr-hist-w"><table class="pr-taula hc-taula" id="hc-taula"></table></div>
+    </div>
+""" + plec(v["hc_per"], v["hc_per_l"])
+    return _pagv(lang, "hipercubo", "hc", cos, "hipercub")
+
+
+def lissajous(lang):
+    v = V6[lang]
+    rg = lambda i, lab, mn, mx, val, st=1: f'<label class="dn-camp">{lab} <input type="range" id="{i}" min="{mn}" max="{mx}" step="{st}" value="{val}"> <b id="{i}-val"></b></label>'
+    cos = capcalera(lang, v["lj"], v["lj_p"]) + f"""
+    <div id="lissajous" class="jc-app lj" data-tab="lis">
+      <div class="dn-eines">
+        {seg("data-tab", [("lis", v["lis"]), ("esp", v["esp"])], v["lj"])}
+        <span class="dn-espai"></span>
+        <button type="button" class="btn btn-secondary" id="lj-esborra">{v["esborra"]}</button>
+      </div>
+      <div class="dn-eines lj-lis">{rg("lj-a", "a", 1, 9, 3)}{rg("lj-b", "b", 1, 9, 2)}{rg("lj-f", v["fase"], 0, 180, 90, 5)}</div>
+      <div class="dn-eines lj-esp">{rg("es-R", v["anell"], 40, 144, 96, 4)}{rg("es-r", v["roda"], 12, 90, 35)}{rg("es-d", v["llapis"], 10, 100, 70, 5)}</div>
+      <canvas class="jc-cv" id="lj-cv"></canvas>
+      <dl class="gl-dades" id="lj-dades"></dl>
+    </div>
+""" + plec(v["lj_per"], v["lj_per_l"])
+    return _pagv(lang, "lissajous", "lj", cos, "lissajous")
+
+
+def penrose(lang):
+    v = V6[lang]
+    cos = capcalera(lang, v["pn"], v["pn_p"]) + f"""
+    <div id="penrose" class="jc-app pn">
+      <div class="dn-eines">
+        <label class="dn-camp">{v["iter"]} <input type="range" id="pn-n" min="0" max="8" value="5"> <b id="pn-n-val">5</b></label>
+        <label class="dn-camp"><input type="checkbox" id="pn-tri"> {v["trimostra"]}</label>
+      </div>
+      <canvas class="jc-cv" id="pn-cv"></canvas>
+      <dl class="gl-dades" id="pn-dades"></dl>
+    </div>
+""" + plec(v["pn_per"], v["pn_per_l"])
+    return _pagv(lang, "penrose", "pn", cos, "penrose")
+
+
+def superficies(lang):
+    v = V6[lang]
+    cos = capcalera(lang, v["sf"], v["sf_p"]) + f"""
+    <div id="superficies" class="jc-app sf" data-tab="steiner">
+      <div class="dn-eines">
+        {seg("data-tab", [("steiner", v["steiner"]), ("aros", v["aros"])], v["sf"])}
+        <span class="sf-st dn-camp">{v["pobles"]}</span>
+        <span class="sf-st">{seg("data-n", [(3, 3), (4, 4)], v["pobles"])}</span>
+        <label class="dn-camp sf-ar">{v["aros"]} <input type="range" id="sf-h" min="10" max="140" value="80"> <b id="sf-h-val"></b></label>
+      </div>
+      <canvas class="jc-cv jc-mou" id="sf-cv"></canvas>
+      <p class="kb-msg" id="sf-msg" role="status"></p>
+      <dl class="gl-dades" id="sf-dades"></dl>
+    </div>
+""" + plec(v["sf_per"], v["sf_per_l"])
+    return _pagv(lang, "superficies-minimas", "sf", cos, "steiner")
+
+
+def catenaria(lang):
+    v = V6[lang]
+    cos = capcalera(lang, v["ct"], v["ct_p"]) + f"""
+    <div id="catenaria" class="jc-app ct">
+      <div class="dn-eines">
+        <label class="dn-camp">{v["llarg"]} <input type="range" id="ct-l" min="105" max="200" value="150"> <b id="ct-l-val"></b></label>
+        <label class="dn-camp"><input type="checkbox" id="ct-par"> {v["par"]}</label>
+        <label class="dn-camp"><input type="checkbox" id="ct-inv"> {v["inv"]}</label>
+      </div>
+      <canvas class="jc-cv jc-mou" id="ct-cv"></canvas>
+      <dl class="gl-dades" id="ct-dades"></dl>
+    </div>
+""" + plec(v["ct_per"], v["ct_per_l"])
+    return _pagv(lang, "catenaria", "ct", cos, "catenaria")
+
+
+NOUS6 = (("reuleaux", reuleaux), ("ruedas-cuadradas", rodes), ("braquistocrona", braquistocrona), ("solidos-platonicos", platonics),
+         ("hipercubo", hipercub), ("lissajous", lissajous), ("penrose", penrose), ("superficies-minimas", superficies), ("catenaria", catenaria))
+
+
+
 # ─── Les targetes del racó (l'Àlex, 16/12/2026: «cambiar la vista a cards»).
 # Una sola llista per al hub i per al full de /docencia/ (build_docencia_index.py
 # la importa). Cada joc porta una icona de línia pròpia.
@@ -1765,13 +2246,22 @@ ICONES_JOCS = {
     "simpson": '<path d="M3 21h18M5 21v-9M8 21v-6M13 21v-12M16 21v-8"/><path d="M4 7l5 3 5-6 6 4"/>',
     "rattleback": '<path d="M2.5 13c2-3.5 17-3.5 19 0-2 4-17 4-19 0z"/><path d="M8 6a6 3 0 0 1 8 0M16 6l-.5-1.8M16 6l-1.9.3"/>',
     "tippe-top": '<circle cx="12" cy="14" r="6.5"/><path d="M12 7.5V3M8 9.5h8"/>',
+    "reuleaux": '<path d="M12 3.5L19.4 16.3A8.5 8.5 0 0 1 4.6 16.3zM12 3.5A8.5 8.5 0 0 1 19.4 16.3M19.4 16.3A8.5 8.5 0 0 1 4.6 16.3M4.6 16.3A8.5 8.5 0 0 1 12 3.5"/>',
+    "ruedas-cuadradas": '<rect x="7" y="3" width="10" height="10" rx="0.5"/><path d="M2 20c2.5-3 5.5-3 7.5 0s5-3 7.5 0 3.5-2 5 0"/><circle cx="12" cy="8" r="1"/>',
+    "braquistocrona": '<path d="M3 4c1 9 6 14 18 15"/><path d="M3 4l18 15" stroke-dasharray="2 2"/><circle cx="3" cy="4" r="1.3"/><circle cx="21" cy="19" r="1.3"/>',
+    "solidos-platonicos": '<path d="M12 2.5l8.5 5v9L12 21.5l-8.5-5v-9z"/><path d="M12 2.5v9.5M3.5 7.5L12 12l8.5-4.5M12 12v9.5"/>',
+    "hipercubo": '<rect x="3" y="3" width="13" height="13"/><rect x="8" y="8" width="13" height="13"/><path d="M3 3l5 5M16 3l5 5M3 16l5 5M16 16l5 5"/>',
+    "lissajous": '<path d="M12 12c3-6 7-8 8-6s-2 7-8 6-9 1-8 6 5 0 8-6z"/>',
+    "penrose": '<path d="M12 3l3 4.5-3 4.5-3-4.5zM12 12l5.5-1 2 5.5-5.5 1zM12 12l-5.5-1-2 5.5 5.5 1zM12 12l2 5.5-2 3.5-2-3.5z"/>',
+    "superficies-minimas": '<circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M6.5 7.3L9.5 12 6.5 16.7M17.5 7.3L14.5 12l3 4.7M9.5 12h5"/>',
+    "catenaria": '<path d="M3 5c3 15 15 15 18 0"/><circle cx="3" cy="5" r="1.3"/><circle cx="21" cy="5" r="1.3"/>',
     "levitron": '<rect x="3" y="18" width="18" height="3" rx="1"/><path d="M6 10.5h12l-1.5 2h-9zM12 10.5V7M12 12.5v1.5"/><path d="M8 15.5h.01M12 15.5h.01M16 15.5h.01"/>',
 }
 
 
 def fitxes(lang):
     """[(títol de la secció, [(slug, nom, sub, desc)])]."""
-    t, x, y, z, w = T[lang], X[lang], Y[lang], Z[lang], W[lang]
+    t, x, y, z, w, v6 = T[lang], X[lang], Y[lang], Z[lang], W[lang], V6[lang]
     e = lambda d, k: (d[k], d[k + "_sub"], d[k + "_desc"])
     return [
         (z["sec"], [("cifras", t["diana"], t["diana_sub"], t["diana_desc"])] + [(s, *e(z, k)) for s, k in (
@@ -1780,8 +2270,10 @@ def fitxes(lang):
                      ("cuatro-colores", *e(w, "qc")), ("criptografia", *e(w, "cp")), ("dilema-prisionero", *e(w, "dp"))]),
         (t["curios"], [("monty-hall", *e(x, "monty")), ("galton", *e(x, "galton")), ("cumpleanos", *e(y, "aniv")),
                        ("buffon", *e(y, "buffon")), ("caos", *e(y, "caos")), ("collatz", *e(y, "collatz")),
-                       ("mobius", *e(w, "mb")), ("vida", *e(w, "vd")), ("fractales", *e(w, "fr")),
-                       ("teselaciones", *e(w, "ts")), ("simpson", *e(w, "sm"))]),
+                       ("vida", *e(w, "vd")), ("simpson", *e(w, "sm"))]),
+        (v6["geo"], [(sl, *e(v6, k)) for sl, k in (("reuleaux", "ru"), ("ruedas-cuadradas", "rq"), ("braquistocrona", "bq"), ("solidos-platonicos", "pl"),
+                     ("hipercubo", "hc"), ("lissajous", "lj"), ("penrose", "pn"), ("superficies-minimas", "sf"), ("catenaria", "ct"))]
+                    + [("mobius", *e(w, "mb")), ("fractales", *e(w, "fr")), ("teselaciones", *e(w, "ts"))]),
         (w["fis"], [("rattleback", *e(w, "rb")), ("tippe-top", *e(w, "tt")), ("levitron", *e(w, "lv"))]),
     ]
 
@@ -1976,7 +2468,7 @@ def main():
         (base / "cifras").mkdir(parents=True, exist_ok=True)
         (base / "index.html").write_text(hub(lang), encoding="utf-8")
         (base / "cifras/index.html").write_text(diana(lang), encoding="utf-8")
-        for slug, fn in (("monty-hall", monty), ("galton", galton), ("konigsberg", konigsberg), ("hanoi", hanoi), ("collatz", collatz), ("cumpleanos", aniversari), ("buffon", buffon), ("caos", caos), ("nim", nim), ("haz-24", fes24), ("contrarreloj", contrarrellotge), ("cadena", cadena), ("estimacion", estimacio), ("piramide", piramide), ("ecuaciones", equacions)) + NOUS:
+        for slug, fn in (("monty-hall", monty), ("galton", galton), ("konigsberg", konigsberg), ("hanoi", hanoi), ("collatz", collatz), ("cumpleanos", aniversari), ("buffon", buffon), ("caos", caos), ("nim", nim), ("haz-24", fes24), ("contrarreloj", contrarrellotge), ("cadena", cadena), ("estimacion", estimacio), ("piramide", piramide), ("ecuaciones", equacions)) + NOUS + NOUS6:
             (base / slug).mkdir(parents=True, exist_ok=True)
             (base / slug / "index.html").write_text(fn(lang), encoding="utf-8")
         print(f"  ✓ {base.relative_to(REPO)}/ (hub i cifras)")
