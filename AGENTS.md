@@ -1063,8 +1063,9 @@ materias por curso, sin buscadores y con el archivo plegado
   nueva es una entrada `.arx-i` más en el índice, no una tarjeta.
 - **Excepción: Juegos y curiosidades** (Àlex, 16/12/2026): el hub `/docencia/juegos/` y su
   panel en `/docencia/` van en tarjetas con icono (`targetes()` de `build_jocs.py`, una sola lista
-  para los dos; `build_docencia_index.py` la importa). Un juego nuevo: entrada en `fitxes()` y en
-  `ICONES_JOCS`.
+  para los dos; `build_docencia_index.py` la importa). Un juego nuevo: su ficha en `_totes()`, su sitio en
+  `SECCIONS` (las 7 secciones), su nivel en `NIVELLS` (tots / eso / btl, para el filtro del hub) y su icono en
+  `ICONES_JOCS`; `fitxes()` se para si falta alguno.
 - **Menos tarjetas** (Àlex, 04/12/2026: «en vez de tanta card»): los datos de la
   asignatura (`.info-grid`) son una sola franja con separadores; no se añaden
   rejillas de tarjetas nuevas donde una lista o un arxiu sirven.

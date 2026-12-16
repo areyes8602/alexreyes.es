@@ -19,7 +19,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 PREFIX = {"es": "", "ca": "/ca", "en": "/en"}
 BASE = "https://alexreyes.es"
-V = "202612191300"
+V = "202612191800"
 
 T = {
     "es": {
@@ -4662,6 +4662,304 @@ FITXES10 = (("pendulo-doble", "pdb"), ("ola-pendulos", "ol"), ("efecto-dzhanibek
             ("orbitas-kepler", "ke"), ("problema-sofa", "so"), ("rsa", "rs"), ("digitos-control", "dc"), ("viajante", "vj"), ("red-neuronal", "xn"))
 
 
+# ─── Últims enigmes del catàleg (l'Àlex, 16/12/2026: «hazlo todo y lo acabamos»).
+V11 = {
+    "es": {
+        "cs": "El código secreto", "cs_sub": "adivinar un código con pistas",
+        "cs_desc": "Un código de cuatro cifras del 1 al 6. Cada intento te dice cuántas están en su sitio y cuántas están pero en otro. ¿Cuántos intentos necesitas?",
+        "cs_p": "Adivina el código. Puedes ver cuántos códigos siguen siendo posibles después de cada pista, o dejar que el ordenador termine la partida.",
+        "cifres": "Cifras", "veure_q": "Ver cuántos códigos quedan", "prova": "Probar", "esborra": "Borrar", "ordinador": "Que lo resuelva el ordenador", "nou_codi": "Nuevo código",
+        "cs_per": "Cuántas preguntas hacen falta", "cs_per_l": [
+            "Con cuatro cifras del 1 al 6 hay 6⁴ = 1.296 códigos. Cada pista divide los códigos posibles en grupos, y se trata de elegir el intento que deja el grupo más pequeño en el peor caso.",
+            "En 1977 Donald Knuth demostró con esa idea (minimax) que siempre bastan 5 intentos, empezando por 1122. El ordenador de esta página juega así.",
+            "Es un juego de lápiz y papel muy antiguo, «toros y vacas» o «muertos y heridos», que en los años setenta se convirtió en juego de mesa con fichas de colores.",
+            "Lo que se practica es el razonamiento por casos: cada pista elimina posibilidades, y el número de códigos que quedan mide cuánta información ha dado.",
+        ],
+        "bt": "Los sombreros", "bt_sub": "una fila, dos colores y la paridad",
+        "bt_desc": "Diez personas en fila con sombreros blancos o negros. Cada una ve los de delante, no el suyo, y tiene que adivinar su color. Con una buena estrategia se salvan nueve seguro.",
+        "bt_p": "Desde el final de la fila, cada persona dice un color en voz alta. Compara decirlo al azar con la estrategia de la paridad.",
+        "persones": "Personas", "estrategia": "Estrategia", "e_atzar": "Al azar", "e_par": "Paridad", "veure_b": "Ver todos los sombreros", "seguent": "Siguiente", "tots_parlen": "Que hablen todos", "nova_fila": "Nueva fila", "simula": "Probar 10.000 filas",
+        "bt_per": "Por qué funciona la paridad", "bt_per_l": [
+            "La última de la fila cuenta los sombreros negros que ve. Si son pares dice «blanco» y si son impares, «negro». Ella no sabe el suyo, pero da una señal a todas las demás.",
+            "La siguiente ve los mismos sombreros menos el suyo. Si la paridad que ve no coincide con la que se anunció, su sombrero es negro; si coincide, blanco.",
+            "Cada una lleva la cuenta de lo que han dicho las de detrás. Así, todas menos la primera aciertan siempre: con 10 personas se salvan al menos 9, y con 100, al menos 99.",
+            "Con más colores funciona igual: se suman los colores numerados (0, 1, 2…) y se usa el resto de dividir entre el número de colores, la aritmética modular.",
+        ],
+        "mt": "Mentirosos y veraces", "mt_sub": "dos puertas, dos guardianes, una pregunta",
+        "mt_desc": "Dos puertas, una buena y una mala, y dos guardianes: uno siempre dice la verdad y el otro siempre miente. Solo puedes hacer una pregunta. Y en la isla, ¿quién miente?",
+        "mt_p": "En las puertas, elige a quién preguntas y qué. En la isla, decide quién dice la verdad y quién miente para que todas las frases cuadren.",
+        "portes": "Las dos puertas", "illa": "La isla", "pregunta_a": "Preguntar a", "guardia": "Guardián", "porta_e": "Puerta izquierda", "porta_d": "Puerta derecha", "obre": "Abrir", "nova_ronda": "Otra ronda", "enigma": "Enigma", "comprova": "Comprobar",
+        "mt_per": "Cómo se piensa", "mt_per_l": [
+            "Preguntar directamente «¿es esta la buena?» no sirve: no sabes si te habla el veraz o el mentiroso.",
+            "La pregunta «¿qué me diría tu compañero?» pasa la respuesta por los dos guardianes, uno que la deja igual y otro que la invierte. Sale siempre al revés de la verdad: abre la otra puerta.",
+            "«Si te preguntara si es la buena, ¿me dirías que sí?» hace que el mentiroso mienta sobre su propia mentira, y la respuesta sale siempre verdadera.",
+            "En la isla se razona por casos: si A dice la verdad, su frase es cierta; si miente, es falsa. Un caso que lleva a una contradicción queda descartado. Raymond Smullyan hizo famosos estos acertijos en ¿Cómo se llama este libro? (1978).",
+        ],
+        "zb": "El acertijo de Einstein", "zb_sub": "una tabla y unas pistas",
+        "zb_desc": "Casas en fila, cada una con un color, una persona, una mascota… y unas cuantas pistas. Con lógica pura se puede saber quién vive en cada casa.",
+        "zb_p": "Rellena la tabla con las pistas. Las casas están en fila, numeradas de izquierda a derecha. Cada reto es nuevo y tiene una única solución.",
+        "nivell": "Nivel", "facil": "3 casas", "mitja": "4 casas", "dificil": "5 casas", "pista_b": "Pista", "nou_repte": "Otro reto", "pistes": "Pistas",
+        "zb_per": "De dónde viene", "zb_per_l": [
+            "Se suele decir que lo inventó Albert Einstein y que solo el 2 % de la gente sabe resolverlo, pero no hay ninguna prueba de ninguna de las dos cosas. La versión más conocida, la de la cebra, se publicó en la revista Life International en 1962.",
+            "El truco es ir anotando lo que es seguro y lo que es imposible. Una pista como «A vive justo a la izquierda de B» deja fuera la última casa para A y la primera para B.",
+            "Cada reto de esta página se genera al momento: se elige una solución al azar y se añaden pistas hasta que la solución es única, y después se quitan las que sobran.",
+        ],
+        "cb": "El cubo mágico", "cb_sub": "girar caras y contar posiciones",
+        "cb_desc": "El cubo de 3×3 (o de 2×2) que se gira cara a cara. Tiene más de 43 trillones de posiciones, y desde cualquiera bastan 20 giros para resolverlo.",
+        "cb_p": "Gira las caras, mézclalo y prueba a resolverlo. Abajo puedes escribir una secuencia de giros y ver cuántas veces hay que repetirla para volver al inicio.",
+        "mida": "Tamaño", "barreja": "Mezclar", "desfes": "Deshacer", "reinicia": "Empezar de nuevo", "seq": "Secuencia", "ordre_b": "¿Cuántas repeticiones?", "aplica": "Aplicar una vez", "ordre_t": "Repetir una secuencia",
+        "cb_per": "La matemática del cubo", "cb_per_l": [
+            "Lo inventó Ernő Rubik en Budapest en 1974. El de 3×3 tiene 43.252.003.274.489.856.000 posiciones; el de 2×2, 3.674.160.",
+            "En 2010, Tomas Rokicki, Herbert Kociemba, Morley Davidson y John Dethridge demostraron, con muchísimas horas de ordenador, que cualquier posición se resuelve en 20 giros como máximo: es el «número de Dios». En el de 2×2 es 11.",
+            "Los giros forman un grupo: cada secuencia, repetida bastantes veces, vuelve al inicio. «R U» necesita 105 repeticiones, y «R U R′ U′», solo 6.",
+            "Notación: U arriba, D abajo, R derecha, L izquierda, F delante y B detrás. Una letra sola gira esa cara en el sentido de las agujas del reloj, mirándola de frente; con ′, al revés.",
+        ],
+    },
+    "ca": {
+        "cs": "El codi secret", "cs_sub": "endevinar un codi amb pistes",
+        "cs_desc": "Un codi de quatre xifres de l'1 al 6. Cada intent et diu quantes són al seu lloc i quantes hi són però en un altre. Quants intents necessites?",
+        "cs_p": "Endevina el codi. Pots veure quants codis continuen sent possibles després de cada pista, o deixar que l'ordinador acabi la partida.",
+        "cifres": "Xifres", "veure_q": "Veure quants codis queden", "prova": "Provar", "esborra": "Esborrar", "ordinador": "Que el resolgui l'ordinador", "nou_codi": "Codi nou",
+        "cs_per": "Quantes preguntes calen", "cs_per_l": [
+            "Amb quatre xifres de l'1 al 6 hi ha 6⁴ = 1.296 codis. Cada pista reparteix els codis possibles en grups, i es tracta de triar l'intent que deixa el grup més petit en el pitjor cas.",
+            "El 1977 Donald Knuth va demostrar amb aquesta idea (minimax) que sempre n'hi ha prou amb 5 intents, començant per 1122. L'ordinador d'aquesta pàgina juga així.",
+            "És un joc de llapis i paper molt antic, «toros i vaques», que als anys setanta es va convertir en joc de taula amb fitxes de colors.",
+            "El que es practica és el raonament per casos: cada pista elimina possibilitats, i el nombre de codis que queden mesura quanta informació ha donat.",
+        ],
+        "bt": "Els barrets", "bt_sub": "una fila, dos colors i la paritat",
+        "bt_desc": "Deu persones en fila amb barrets blancs o negres. Cadascuna veu els de davant, no el seu, i n'ha d'endevinar el color. Amb una bona estratègia se'n salven nou segur.",
+        "bt_p": "Des del final de la fila, cada persona diu un color en veu alta. Compara dir-lo a l'atzar amb l'estratègia de la paritat.",
+        "persones": "Persones", "estrategia": "Estratègia", "e_atzar": "A l'atzar", "e_par": "Paritat", "veure_b": "Veure tots els barrets", "seguent": "Següent", "tots_parlen": "Que parlin tots", "nova_fila": "Fila nova", "simula": "Provar 10.000 files",
+        "bt_per": "Per què funciona la paritat", "bt_per_l": [
+            "L'última de la fila compta els barrets negres que veu. Si són parells diu «blanc» i si són senars, «negre». Ella no sap el seu, però dona un senyal a totes les altres.",
+            "La següent veu els mateixos barrets menys el seu. Si la paritat que veu no coincideix amb la que s'ha anunciat, el seu barret és negre; si coincideix, blanc.",
+            "Cadascuna porta el compte del que han dit les de darrere. Així, totes menys la primera encerten sempre: amb 10 persones se'n salven almenys 9, i amb 100, almenys 99.",
+            "Amb més colors funciona igual: se sumen els colors numerats (0, 1, 2…) i es fa servir el residu de dividir pel nombre de colors, l'aritmètica modular.",
+        ],
+        "mt": "Mentiders i veraços", "mt_sub": "dues portes, dos guardians, una pregunta",
+        "mt_desc": "Dues portes, una de bona i una de dolenta, i dos guardians: un sempre diu la veritat i l'altre sempre menteix. Només pots fer una pregunta. I a l'illa, qui menteix?",
+        "mt_p": "A les portes, tria a qui preguntes i què. A l'illa, decideix qui diu la veritat i qui menteix perquè totes les frases quadrin.",
+        "portes": "Les dues portes", "illa": "L'illa", "pregunta_a": "Preguntar a", "guardia": "Guardià", "porta_e": "Porta esquerra", "porta_d": "Porta dreta", "obre": "Obrir", "nova_ronda": "Una altra ronda", "enigma": "Enigma", "comprova": "Comprovar",
+        "mt_per": "Com es pensa", "mt_per_l": [
+            "Preguntar directament «és aquesta la bona?» no serveix: no saps si et parla el veraç o el mentider.",
+            "La pregunta «què em diria el teu company?» fa passar la resposta pels dos guardians, un que la deixa igual i un altre que la inverteix. Surt sempre al revés de la veritat: obre l'altra porta.",
+            "«Si et preguntés si és la bona, em diries que sí?» fa que el mentider menteixi sobre la seva pròpia mentida, i la resposta surt sempre certa.",
+            "A l'illa es raona per casos: si A diu la veritat, la seva frase és certa; si menteix, és falsa. Un cas que porta a una contradicció queda descartat. Raymond Smullyan va fer famosos aquests enigmes a What Is the Name of This Book? (1978).",
+        ],
+        "zb": "L'enigma d'Einstein", "zb_sub": "una taula i unes pistes",
+        "zb_desc": "Cases en fila, cadascuna amb un color, una persona, una mascota… i unes quantes pistes. Amb lògica pura es pot saber qui viu a cada casa.",
+        "zb_p": "Omple la taula amb les pistes. Les cases estan en fila, numerades d'esquerra a dreta. Cada repte és nou i té una única solució.",
+        "nivell": "Nivell", "facil": "3 cases", "mitja": "4 cases", "dificil": "5 cases", "pista_b": "Pista", "nou_repte": "Un altre repte", "pistes": "Pistes",
+        "zb_per": "D'on ve", "zb_per_l": [
+            "Se sol dir que el va inventar Albert Einstein i que només el 2 % de la gent el sap resoldre, però no hi ha cap prova de cap de les dues coses. La versió més coneguda, la de la zebra, es va publicar a la revista Life International el 1962.",
+            "El truc és anar anotant el que és segur i el que és impossible. Una pista com «A viu just a l'esquerra de B» deixa fora l'última casa per a A i la primera per a B.",
+            "Cada repte d'aquesta pàgina es genera al moment: es tria una solució a l'atzar i s'hi afegeixen pistes fins que la solució és única, i després es treuen les que sobren.",
+        ],
+        "cb": "El cub màgic", "cb_sub": "girar cares i comptar posicions",
+        "cb_desc": "El cub de 3×3 (o de 2×2) que es gira cara a cara. Té més de 43 trilions de posicions, i des de qualsevol n'hi ha prou amb 20 girs per resoldre'l.",
+        "cb_p": "Gira les cares, barreja'l i prova de resoldre'l. A sota pots escriure una seqüència de girs i veure quantes vegades s'ha de repetir per tornar a l'inici.",
+        "mida": "Mida", "barreja": "Barrejar", "desfes": "Desfer", "reinicia": "Tornar a començar", "seq": "Seqüència", "ordre_b": "Quantes repeticions?", "aplica": "Aplicar un cop", "ordre_t": "Repetir una seqüència",
+        "cb_per": "La matemàtica del cub", "cb_per_l": [
+            "El va inventar Ernő Rubik a Budapest el 1974. El de 3×3 té 43.252.003.274.489.856.000 posicions; el de 2×2, 3.674.160.",
+            "El 2010, Tomas Rokicki, Herbert Kociemba, Morley Davidson i John Dethridge van demostrar, amb moltíssimes hores d'ordinador, que qualsevol posició es resol en 20 girs com a màxim: és el «nombre de Déu». En el de 2×2 és 11.",
+            "Els girs formen un grup: cada seqüència, repetida prou vegades, torna a l'inici. «R U» necessita 105 repeticions, i «R U R′ U′», només 6.",
+            "Notació: U a dalt, D a baix, R dreta, L esquerra, F davant i B darrere. Una lletra sola gira aquella cara en el sentit de les agulles del rellotge, mirant-la de cara; amb ′, al revés.",
+        ],
+    },
+    "en": {
+        "cs": "The secret code", "cs_sub": "guessing a code from clues",
+        "cs_desc": "A four-digit code with digits from 1 to 6. Each guess tells you how many are in the right place and how many are in the code but elsewhere. How many guesses do you need?",
+        "cs_p": "Crack the code. You can see how many codes are still possible after each clue, or let the computer finish the game.",
+        "cifres": "Digits", "veure_q": "Show how many codes are left", "prova": "Try", "esborra": "Delete", "ordinador": "Let the computer solve it", "nou_codi": "New code",
+        "cs_per": "How many questions are needed", "cs_per_l": [
+            "With four digits from 1 to 6 there are 6⁴ = 1,296 codes. Each clue splits the possible codes into groups, and the aim is to choose the guess that leaves the smallest group in the worst case.",
+            "In 1977 Donald Knuth used that idea (minimax) to prove that 5 guesses are always enough, starting with 1122. The computer on this page plays that way.",
+            "It is a very old pencil-and-paper game, “bulls and cows”, which in the 1970s became a board game with coloured pegs.",
+            "What you practise is reasoning by cases: each clue rules out possibilities, and the number of codes left measures how much information it gave.",
+        ],
+        "bt": "The hats", "bt_sub": "a line, two colours and parity",
+        "bt_desc": "Ten people in a line wearing white or black hats. Each one sees the hats in front, not their own, and must guess its colour. With a good strategy, nine are always saved.",
+        "bt_p": "From the back of the line, each person says a colour out loud. Compare guessing at random with the parity strategy.",
+        "persones": "People", "estrategia": "Strategy", "e_atzar": "Random", "e_par": "Parity", "veure_b": "Show all the hats", "seguent": "Next", "tots_parlen": "Everyone speaks", "nova_fila": "New line", "simula": "Try 10,000 lines",
+        "bt_per": "Why parity works", "bt_per_l": [
+            "The last person in the line counts the black hats they see. If the number is even they say “white”, and if it is odd, “black”. They do not know their own hat, but they give a signal to everyone else.",
+            "The next person sees the same hats except their own. If the parity they see does not match the one announced, their hat is black; if it matches, white.",
+            "Each one keeps track of what the people behind have said. So everyone except the first is always right: with 10 people at least 9 are saved, and with 100, at least 99.",
+            "With more colours it works the same way: number the colours (0, 1, 2…), add them up and use the remainder after dividing by the number of colours, modular arithmetic.",
+        ],
+        "mt": "Liars and truth-tellers", "mt_sub": "two doors, two guards, one question",
+        "mt_desc": "Two doors, one good and one bad, and two guards: one always tells the truth and the other always lies. You may ask one question. And on the island, who is lying?",
+        "mt_p": "At the doors, choose whom you ask and what. On the island, decide who tells the truth and who lies so that every sentence fits.",
+        "portes": "The two doors", "illa": "The island", "pregunta_a": "Ask", "guardia": "Guard", "porta_e": "Left door", "porta_d": "Right door", "obre": "Open", "nova_ronda": "Another round", "enigma": "Puzzle", "comprova": "Check",
+        "mt_per": "How to think about it", "mt_per_l": [
+            "Asking directly “is this the good one?” does not help: you do not know whether the truth-teller or the liar is answering.",
+            "The question “what would your partner say?” sends the answer through both guards, one who keeps it and one who flips it. It always comes out the opposite of the truth: open the other door.",
+            "“If I asked you whether it is the good one, would you say yes?” makes the liar lie about their own lie, and the answer always comes out true.",
+            "On the island you reason by cases: if A tells the truth, their sentence is true; if A lies, it is false. A case that leads to a contradiction is ruled out. Raymond Smullyan made these puzzles famous in What Is the Name of This Book? (1978).",
+        ],
+        "zb": "Einstein's riddle", "zb_sub": "a table and some clues",
+        "zb_desc": "Houses in a row, each with a colour, a person, a pet… and a handful of clues. With pure logic you can work out who lives in each house.",
+        "zb_p": "Fill in the table using the clues. The houses are in a row, numbered from left to right. Each puzzle is new and has exactly one solution.",
+        "nivell": "Level", "facil": "3 houses", "mitja": "4 houses", "dificil": "5 houses", "pista_b": "Hint", "nou_repte": "Another puzzle", "pistes": "Clues",
+        "zb_per": "Where it comes from", "zb_per_l": [
+            "It is often said that Albert Einstein invented it and that only 2% of people can solve it, but there is no evidence for either claim. The best-known version, the zebra puzzle, was published in Life International magazine in 1962.",
+            "The trick is to keep note of what is certain and what is impossible. A clue such as “A lives immediately to the left of B” rules out the last house for A and the first for B.",
+            "Every puzzle on this page is generated on the spot: a random solution is chosen, clues are added until the solution is unique, and then the unnecessary ones are removed.",
+        ],
+        "cb": "The magic cube", "cb_sub": "turning faces and counting positions",
+        "cb_desc": "The 3×3 (or 2×2) cube that turns face by face. It has more than 43 quintillion positions, and from any of them 20 turns are enough to solve it.",
+        "cb_p": "Turn the faces, scramble it and try to solve it. Below you can type a sequence of turns and see how many times it must be repeated to get back to the start.",
+        "mida": "Size", "barreja": "Scramble", "desfes": "Undo", "reinicia": "Start again", "seq": "Sequence", "ordre_b": "How many repetitions?", "aplica": "Apply once", "ordre_t": "Repeating a sequence",
+        "cb_per": "The mathematics of the cube", "cb_per_l": [
+            "Ernő Rubik invented it in Budapest in 1974. The 3×3 has 43,252,003,274,489,856,000 positions; the 2×2, 3,674,160.",
+            "In 2010, Tomas Rokicki, Herbert Kociemba, Morley Davidson and John Dethridge proved, with a huge amount of computer time, that any position can be solved in at most 20 turns: “God's number”. For the 2×2 it is 11.",
+            "The turns form a group: any sequence, repeated enough times, returns to the start. “R U” needs 105 repetitions, and “R U R′ U′” only 6.",
+            "Notation: U up, D down, R right, L left, F front and B back. A single letter turns that face clockwise as you look at it; with ′, the other way.",
+        ],
+    },
+}
+
+
+def _pag11(lang, slug, k, cos, js):
+    v = V11[lang]
+    return pagina(lang, f"/docencia/juegos/{slug}/", v[k], v[k + "_desc"], migues(lang), cos,
+                  extra_head=f'<script defer src="/assets/js/{js}.js?v={V}"></script>\n')
+
+
+def codi_pag(lang):
+    v = V11[lang]
+    pad = "".join(f'<button type="button" data-d="{d}" class="cs-b cs-{d}" aria-label="{d}">{d}</button>' for d in range(1, 7))
+    cos = capcalera(lang, v["cs"], v["cs_p"]) + f"""
+    <div id="codi" class="jc-app cs">
+      <div class="dn-eines">
+        <span class="dn-camp">{v["cifres"]}</span>{seg("data-n", [("3", "3"), ("4", "4")], v["cifres"])}
+        <label class="dn-camp"><input type="checkbox" id="cs-veure"> {v["veure_q"]}</label>
+      </div>
+      <div class="cs-joc">
+        <div class="cs-actual" id="cs-actual" aria-live="polite"></div>
+        <div class="cs-pad">{pad}<button type="button" class="btn btn-secondary" id="cs-esborra">{v["esborra"]}</button></div>
+        <div class="dn-accions">
+          <button type="button" class="btn dn-primari" id="cs-prova">{v["prova"]}</button>
+          <button type="button" class="btn btn-secondary" id="cs-ordinador">{v["ordinador"]}</button>
+          <button type="button" class="btn btn-secondary" id="cs-nou">{v["nou_codi"]}</button>
+        </div>
+      </div>
+      <p class="kb-msg" id="cs-msg" role="status"></p>
+      <p class="cs-quants" id="cs-quants"></p>
+      <ol class="cs-files" id="cs-files"></ol>
+    </div>
+""" + plec(v["cs_per"], v["cs_per_l"])
+    return _pag11(lang, "codigo-secreto", "cs", cos, "codi")
+
+
+def barrets_pag(lang):
+    v = V11[lang]
+    cos = capcalera(lang, v["bt"], v["bt_p"]) + f"""
+    <div id="barrets" class="jc-app bt">
+      <div class="dn-eines">
+        <span class="dn-camp">{v["persones"]}</span>{seg("data-n", [("5", "5"), ("10", "10"), ("20", "20")], v["persones"])}
+        <span class="dn-camp">{v["estrategia"]}</span>{seg("data-e", [("atzar", v["e_atzar"]), ("par", v["e_par"])], v["estrategia"])}
+        <label class="dn-camp"><input type="checkbox" id="bt-veure"> {v["veure_b"]}</label>
+      </div>
+      <ol class="bt-fila" id="bt-fila"></ol>
+      <div class="dn-accions">
+        <button type="button" class="btn dn-primari" id="bt-seg">{v["seguent"]}</button>
+        <button type="button" class="btn btn-secondary" id="bt-tots">{v["tots_parlen"]}</button>
+        <button type="button" class="btn btn-secondary" id="bt-nova">{v["nova_fila"]}</button>
+        <button type="button" class="btn btn-secondary" id="bt-sim">{v["simula"]}</button>
+      </div>
+      <p class="kb-msg" id="bt-msg" role="status"></p>
+      <dl class="gl-dades" id="bt-dades"></dl>
+    </div>
+""" + plec(v["bt_per"], v["bt_per_l"])
+    return _pag11(lang, "sombreros", "bt", cos, "barrets")
+
+
+def mentiders_pag(lang):
+    v = V11[lang]
+    guard = lambda g, porta, nom: f"""<div class="mt-lloc"><span class="mt-guardia" aria-hidden="true"><svg viewBox="0 0 40 52"><circle cx="20" cy="11" r="8"/><path d="M5 50c0-12 6-22 15-22s15 10 15 22"/></svg></span><b>{v["guardia"]} {g}</b>
+          <button type="button" class="mt-porta" data-porta="{porta}"><span class="mt-full"></span><span>{v["obre"]}: {nom}</span></button></div>"""
+    enig = seg("data-k", [(str(i), str(i + 1)) for i in range(6)], v["enigma"])
+    cos = capcalera(lang, v["mt"], v["mt_p"]) + f"""
+    <div id="mentiders" class="jc-app mt" data-tab="portes">
+      <div class="dn-eines">{seg("data-tab", [("portes", v["portes"]), ("illa", v["illa"])], v["mt"])}</div>
+      <div data-sols="portes">
+        <div class="mt-escena">
+          {guard("A", 0, v["porta_e"])}
+          {guard("B", 1, v["porta_d"])}
+        </div>
+        <div class="dn-eines"><span class="dn-camp">{v["pregunta_a"]}</span>{seg("data-g", [("0", f'{v["guardia"]} A'), ("1", f'{v["guardia"]} B')], v["pregunta_a"])}</div>
+        <div class="mt-preg" id="mt-preg"></div>
+        <p class="mt-resp" id="mt-resp" aria-live="polite"></p>
+        <p class="kb-msg" id="mt-msg" role="status"></p>
+        <div class="dn-accions"><button type="button" class="btn btn-secondary" id="mt-nova">{v["nova_ronda"]}</button></div>
+      </div>
+      <div data-sols="illa">
+        <div class="dn-eines"><span class="dn-camp">{v["enigma"]}</span>{enig}</div>
+        <ul class="mt-frases" id="mt-frases"></ul>
+        <div class="mt-tria" id="mt-tria"></div>
+        <div class="dn-accions"><button type="button" class="btn dn-primari" id="mt-comprova">{v["comprova"]}</button></div>
+        <p class="kb-msg" id="mt-i-msg" role="status"></p>
+      </div>
+    </div>
+""" + plec(v["mt_per"], v["mt_per_l"])
+    return _pag11(lang, "mentirosos", "mt", cos, "mentiders")
+
+
+def zebra_pag(lang):
+    v = V11[lang]
+    cos = capcalera(lang, v["zb"], v["zb_p"]) + f"""
+    <div id="zebra" class="jc-app zb">
+      <div class="dn-eines">
+        <span class="dn-camp">{v["nivell"]}</span>{seg("data-n", [("3", v["facil"]), ("4", v["mitja"]), ("5", v["dificil"])], v["nivell"])}
+      </div>
+      <div class="zb-cos">
+        <div class="zb-marc"><table class="zb-taula" id="zb-taula"></table></div>
+        <div class="zb-col"><h2 class="gn-t">{v["pistes"]}</h2><ol class="zb-pistes" id="zb-pistes"></ol></div>
+      </div>
+      <div class="dn-accions">
+        <button type="button" class="btn dn-primari" id="zb-comprova">{v["comprova"]}</button>
+        <button type="button" class="btn btn-secondary" id="zb-pista">{v["pista_b"]}</button>
+        <button type="button" class="btn btn-secondary" id="zb-nou">{v["nou_repte"]}</button>
+      </div>
+      <p class="kb-msg" id="zb-msg" role="status"></p>
+    </div>
+""" + plec(v["zb_per"], v["zb_per_l"])
+    return _pag11(lang, "einstein", "zb", cos, "zebra")
+
+
+def cub_pag(lang):
+    v = V11[lang]
+    botons = "".join(f'<button type="button" data-m="{c}{p}">{c}{"′" if p else ""}</button>' for c in "UDLRFB" for p in ("", "'"))
+    cos = capcalera(lang, v["cb"], v["cb_p"]) + f"""
+    <div id="cub" class="jc-app cb">
+      <div class="dn-eines">
+        <span class="dn-camp">{v["mida"]}</span>{seg("data-n", [("2", "2×2"), ("3", "3×3")], v["mida"])}
+        <span class="dn-espai"></span>
+        <button type="button" class="btn dn-primari" id="cb-barreja">{v["barreja"]}</button>
+        <button type="button" class="btn btn-secondary" id="cb-desfes">{v["desfes"]}</button>
+        <button type="button" class="btn btn-secondary" id="cb-reinicia">{v["reinicia"]}</button>
+      </div>
+      <canvas class="jc-cv jc-mou cb-cv" id="cb-cv"></canvas>
+      <div class="cb-girs" role="group" aria-label="{v["cb"]}">{botons}</div>
+      <p class="kb-msg" id="cb-msg" role="status"></p>
+      <dl class="gl-dades" id="cb-dades"></dl>
+      <h2 class="gn-t">{v["ordre_t"]}</h2>
+      <div class="dn-eines">
+        <label class="dn-camp">{v["seq"]} <input class="kp-n cb-seq" id="cb-seq" type="text" value="R U" autocomplete="off" spellcheck="false"></label>
+        <button type="button" class="btn dn-primari" id="cb-ordre">{v["ordre_b"]}</button>
+        <button type="button" class="btn btn-secondary" id="cb-aplica">{v["aplica"]}</button>
+      </div>
+      <p class="kb-msg" id="cb-o-msg" role="status"></p>
+    </div>
+""" + plec(v["cb_per"], v["cb_per_l"])
+    return _pag11(lang, "cubo", "cb", cos, "cub")
+
+
+NOUS11 = (("codigo-secreto", codi_pag), ("sombreros", barrets_pag), ("mentirosos", mentiders_pag), ("einstein", zebra_pag), ("cubo", cub_pag))
+FITXES11 = (("codigo-secreto", "cs"), ("sombreros", "bt"), ("mentirosos", "mt"), ("einstein", "zb"), ("cubo", "cb"))
+
+
 # ─── Les targetes del racó (l'Àlex, 16/12/2026: «cambiar la vista a cards»).
 # Una sola llista per al hub i per al full de /docencia/ (build_docencia_index.py
 # la importa). Cada joc porta una icona de línia pròpia.
@@ -4744,6 +5042,11 @@ ICONES_JOCS = {
     "digitos-control": '<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10v4M9 10v4M12 10v4M15 10v4"/><path d="M17.5 12.5l1.2 1.2 2-2.5"/>',
     "viajante": '<circle cx="5" cy="6" r="2"/><circle cx="18" cy="4" r="2"/><circle cx="20" cy="15" r="2"/><circle cx="9" cy="19" r="2"/><circle cx="12" cy="11" r="2"/><path d="M7 6.5l9-2M18.5 6l1.2 7M18.3 16.3l-7.5 2.2M8 17.3l3-4.6M10.5 9.5L6.5 7.5"/>',
     "red-neuronal": '<circle cx="4" cy="8" r="2"/><circle cx="4" cy="16" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="20" cy="12" r="2"/><path d="M6 8l4-3M6 8l4 4M6 8l4 11M6 16l4-11M6 16l4-4M6 16l4 3M14 5l4 7M14 12h4M14 19l4-7"/>',
+    "codigo-secreto": '<circle cx="5" cy="8" r="2"/><circle cx="10" cy="8" r="2"/><circle cx="15" cy="8" r="2"/><circle cx="20" cy="8" r="2"/><path d="M4 15h16"/><circle cx="6" cy="18" r="1" fill="currentColor"/><circle cx="10" cy="18" r="1"/>',
+    "sombreros": '<path d="M3 15h8M5 15l1.5-6h3L11 15"/><path d="M13 15h8M15 15l1.5-6h3L21 15" fill="currentColor"/><circle cx="7" cy="18.5" r="2"/><circle cx="17" cy="18.5" r="2"/>',
+    "mentirosos": '<rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/><circle cx="8" cy="12" r=".8" fill="currentColor"/><circle cx="16" cy="12" r=".8" fill="currentColor"/>',
+    "einstein": '<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9.3h18M3 14.6h18M9 4v16M15 4v16"/><path d="M10.5 11.5l1.3 1.3 2-2.5"/>',
+    "cubo": '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5L12 12l8-4.5M12 12v9"/><path d="M6.7 9l8 4.5M9.3 4.5l8 4.5M4 12l8 4.5M8 19l0-9"/>',
     "levitron": '<rect x="3" y="18" width="18" height="3" rx="1"/><path d="M6 10.5h12l-1.5 2h-9zM12 10.5V7M12 12.5v1.5"/><path d="M8 15.5h.01M12 15.5h.01M16 15.5h.01"/>',
 }
 
@@ -4752,8 +5055,8 @@ ICONES_JOCS = {
 SECCIONS = [
     ("calc", ["cifras", "haz-24", "contrarreloj", "cadena", "estimacion", "piramide", "ecuaciones"]),
     ("acert", ["konigsberg", "hanoi", "puzzle-15", "lobo-cabra-col", "jarras", "ocho-reinas", "salto-caballo", "doce-monedas",
-               "tres-casas", "cerillas", "cuadrados-magicos", "cuadrado-perdido", "viajante"]),
-    ("estr", ["nim", "cuatro-colores", "dilema-prisionero", "monty-hall", "dados-efron", "secretaria"]),
+               "tres-casas", "cerillas", "cuadrados-magicos", "cuadrado-perdido", "viajante", "sombreros", "mentirosos", "einstein", "cubo"]),
+    ("estr", ["codigo-secreto", "nim", "cuatro-colores", "dilema-prisionero", "monty-hall", "dados-efron", "secretaria"]),
     ("geo", ["reuleaux", "ruedas-cuadradas", "braquistocrona", "solidos-platonicos", "hipercubo", "lissajous", "penrose",
              "superficies-minimas", "catenaria", "mobius", "fractales", "caos", "teselaciones", "vida", "problema-sofa"]),
     ("teo", ["pitagoras", "infinitos-primos", "formula-euler", "teorema-pick", "napoleon-morley", "recta-euler", "galeria-arte",
@@ -4764,14 +5067,16 @@ SECCIONS = [
     ("fis", ["rattleback", "tippe-top", "levitron", "pendulo-doble", "ola-pendulos", "efecto-dzhanibekov", "billares", "espejos",
              "voladizo", "orbitas-kepler"]),
 ]
+# El nivell de cada pàgina: el curs a partir del qual s'entén («tots», ESO o batxillerat).
+NIVELLS = {"cifras": "tots", "haz-24": "tots", "contrarreloj": "tots", "cadena": "tots", "estimacion": "tots", "piramide": "tots", "konigsberg": "tots", "hanoi": "tots", "puzzle-15": "tots", "lobo-cabra-col": "tots", "jarras": "tots", "cerillas": "tots", "cuadrados-magicos": "tots", "cubo": "tots", "codigo-secreto": "tots", "nim": "tots", "cuatro-colores": "tots", "mobius": "tots", "teselaciones": "tots", "vida": "tots", "kaprekar": "tots", "trucos-cifras": "tots", "collatz": "tots", "rattleback": "tots", "tippe-top": "tots", "ecuaciones": "eso", "ocho-reinas": "eso", "salto-caballo": "eso", "doce-monedas": "eso", "tres-casas": "eso", "cuadrado-perdido": "eso", "viajante": "eso", "mentirosos": "eso", "einstein": "eso", "dilema-prisionero": "eso", "monty-hall": "eso", "dados-efron": "eso", "reuleaux": "eso", "solidos-platonicos": "eso", "hipercubo": "eso", "penrose": "eso", "superficies-minimas": "eso", "fractales": "eso", "caos": "eso", "pitagoras": "eso", "infinitos-primos": "eso", "formula-euler": "eso", "teorema-pick": "eso", "napoleon-morley": "eso", "recta-euler": "eso", "galeria-arte": "eso", "sumas-sin-palabras": "eso", "pi": "eso", "numero-aureo": "eso", "triangulo-pascal": "eso", "numeros-grandes": "eso", "cumpleanos": "eso", "votaciones": "eso", "criptografia": "eso", "digitos-control": "eso", "levitron": "eso", "ola-pendulos": "eso", "billares": "eso", "espejos": "eso", "sombreros": "btl", "secretaria": "btl", "ruedas-cuadradas": "btl", "braquistocrona": "btl", "lissajous": "btl", "catenaria": "btl", "problema-sofa": "btl", "hotel-hilbert": "btl", "benford": "btl", "galton": "btl", "buffon": "btl", "falsos-positivos": "btl", "simpson": "btl", "cromos": "btl", "rsa": "btl", "red-neuronal": "btl", "pendulo-doble": "btl", "efecto-dzhanibekov": "btl", "voladizo": "btl", "orbitas-kepler": "btl"}
 NOMS_SECCIONS = {
-    "es": {"calc": "Cálculo mental y ecuaciones", "acert": "Acertijos", "estr": "Juegos de estrategia", "geo": "Geometría y formas",
+    "es": {"niv": "Nivel", "niv_tot": "Cualquier nivel", "tots": "Para todos", "eso": "ESO", "btl": "Bachillerato", "calc": "Cálculo mental y ecuaciones", "acert": "Acertijos", "estr": "Juegos de estrategia", "geo": "Geometría y formas",
            "teo": "Grandes teoremas", "num": "Números y azar", "fis": "Física",
            "cerca": "Buscar un juego o una curiosidad", "cerca_ph": "Buscar: primos, péndulo, probabilidad…", "cap": "No hay nada con esas palabras."},
-    "ca": {"calc": "Càlcul mental i equacions", "acert": "Enigmes", "estr": "Jocs d'estratègia", "geo": "Geometria i formes",
+    "ca": {"niv": "Nivell", "niv_tot": "Qualsevol nivell", "tots": "Per a tothom", "eso": "ESO", "btl": "Batxillerat", "calc": "Càlcul mental i equacions", "acert": "Enigmes", "estr": "Jocs d'estratègia", "geo": "Geometria i formes",
            "teo": "Grans teoremes", "num": "Nombres i atzar", "fis": "Física",
            "cerca": "Cercar un joc o una curiositat", "cerca_ph": "Cerca: primers, pèndol, probabilitat…", "cap": "No hi ha res amb aquestes paraules."},
-    "en": {"calc": "Mental maths and equations", "acert": "Puzzles", "estr": "Strategy games", "geo": "Geometry and shapes",
+    "en": {"niv": "Level", "niv_tot": "Any level", "tots": "For everyone", "eso": "Secondary", "btl": "Sixth form", "calc": "Mental maths and equations", "acert": "Puzzles", "estr": "Strategy games", "geo": "Geometry and shapes",
            "teo": "Great theorems", "num": "Numbers and chance", "fis": "Physics",
            "cerca": "Search for a game or a curiosity", "cerca_ph": "Search: primes, pendulum, probability…", "cap": "Nothing matches those words."},
 }
@@ -4794,7 +5099,7 @@ def _totes(lang):
               ("recta-euler", "re"), ("galeria-arte", "ga"), ("sumas-sin-palabras", "ss"), ("hotel-hilbert", "hh"))),
         (v8, (("puzzle-15", "qz"), ("lobo-cabra-col", "rc"), ("jarras", "gr"), ("ocho-reinas", "rn"), ("salto-caballo", "cv"),
               ("doce-monedas", "mn"), ("tres-casas", "cs"), ("cerillas", "cr"), ("cuadrados-magicos", "mg"), ("cuadrado-perdido", "pd"))),
-        (v9, FITXES9), (v10, FITXES10)):
+        (v9, FITXES9), (v10, FITXES10), (V11[lang], FITXES11)):
         for sl, k in parells:
             f[sl] = e(d, k)
     return f
@@ -4805,6 +5110,7 @@ def fitxes(lang):
     f, n = _totes(lang), NOMS_SECCIONS[lang]
     usats = [sl for _, sls in SECCIONS for sl in sls]
     assert sorted(usats) == sorted(f) and len(usats) == len(set(usats)), "cada pàgina ha d'anar a una sola secció"
+    assert sorted(NIVELLS) == sorted(f), "cada pàgina ha de tenir el seu nivell a NIVELLS"
     return [(n[k], [(sl, *f[sl]) for sl in sls]) for k, sls in SECCIONS]
 
 
@@ -4813,9 +5119,9 @@ def targetes(lang, nivell="h2"):
     out = []
     for (clau, _), (titol, items) in zip(SECCIONS, fitxes(lang)):
         cards = "".join(
-            f'<a class="jc-card" href="{p}/docencia/juegos/{s}/">'
+            f'<a class="jc-card" href="{p}/docencia/juegos/{s}/" data-niv="{NIVELLS[s]}">'
             f'<svg class="jc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONES_JOCS[s]}</svg>'
-            f'<span class="jc-nom">{nom}</span><span class="jc-sub">{sub}</span><span class="jc-desc">{desc}</span></a>'
+            f'<span class="jc-nom">{nom}</span><span class="jc-sub">{sub}</span><span class="jc-desc">{desc}</span><span class="jc-niv">{NOMS_SECCIONS[lang][NIVELLS[s]]}</span></a>'
             for s, nom, sub, desc in items)
         out.append(f'<section class="jc-seccio" id="sec-{clau}"><{nivell}>{titol} <span class="jc-n">{len(items)}</span></{nivell}><div class="jc-cards">{cards}</div></section>')
     return "\n".join(out)
@@ -4906,6 +5212,7 @@ def hub(lang):
     t = T[lang]; p = PREFIX[lang]; x = X[lang]; y = Y[lang]; z = Z[lang]
     ns = NOMS_SECCIONS[lang]
     index = "".join(f'<a href="#sec-{k}">{ns[k]}</a>' for k, _ in SECCIONS)
+    nivs = "".join(f'<button type="button" data-niv="{k}"{' class="on" aria-pressed="true"' if k == "" else ""}>{ns[k] if k else ns["niv_tot"]}</button>' for k in ("", "tots", "eso", "btl"))
     cos = f"""
     <div class="page-header">
       <span class="section-label">{t["doc"]}</span>
@@ -4916,6 +5223,7 @@ def hub(lang):
     <div class="jc-filtre">
       <label class="sr-only" for="jc-cerca">{ns["cerca"]}</label>
       <input type="search" id="jc-cerca" placeholder="{ns["cerca_ph"]}" autocomplete="off">
+      <div class="dn-nivell jc-nivs" role="group" aria-label="{ns["niv"]}">{nivs}</div>
       <div class="jc-index" role="navigation" aria-label="{t["raco"]}">{index}</div>
     </div>
     <p class="kb-msg" id="jc-cap" hidden>{ns["cap"]}</p>
@@ -5008,7 +5316,7 @@ def main():
         (base / "cifras").mkdir(parents=True, exist_ok=True)
         (base / "index.html").write_text(hub(lang), encoding="utf-8")
         (base / "cifras/index.html").write_text(diana(lang), encoding="utf-8")
-        for slug, fn in (("monty-hall", monty), ("galton", galton), ("konigsberg", konigsberg), ("hanoi", hanoi), ("collatz", collatz), ("cumpleanos", aniversari), ("buffon", buffon), ("caos", caos), ("nim", nim), ("haz-24", fes24), ("contrarreloj", contrarrellotge), ("cadena", cadena), ("estimacion", estimacio), ("piramide", piramide), ("ecuaciones", equacions)) + NOUS + NOUS6 + NOUS7 + NOUS8 + NOUS9 + NOUS10:
+        for slug, fn in (("monty-hall", monty), ("galton", galton), ("konigsberg", konigsberg), ("hanoi", hanoi), ("collatz", collatz), ("cumpleanos", aniversari), ("buffon", buffon), ("caos", caos), ("nim", nim), ("haz-24", fes24), ("contrarreloj", contrarrellotge), ("cadena", cadena), ("estimacion", estimacio), ("piramide", piramide), ("ecuaciones", equacions)) + NOUS + NOUS6 + NOUS7 + NOUS8 + NOUS9 + NOUS10 + NOUS11:
             (base / slug).mkdir(parents=True, exist_ok=True)
             (base / slug / "index.html").write_text(fn(lang), encoding="utf-8")
         print(f"  ✓ {base.relative_to(REPO)}/ (hub i cifras)")
