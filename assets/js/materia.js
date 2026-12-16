@@ -28,7 +28,7 @@
       aquest_mes: 'Aquest mes', res_mes: 'Res apuntat aquest mes.',
       ara_som: 'Ara som a la unitat @ de @', apunts_ultima: "Apunts de l'última classe", deures_prop: 'Deures per a la propera classe',
       deures_dia: 'Deures per al @', posats: 'Posats el @', ultimes: 'Últimes classes', totes: 'Totes',
-      cap_ex_ara: 'Cap examen anunciat de moment.', mat_u: 'Material de la unitat', mat_te: "Teoria de la unitat", mat_ap: "Apunts de classe", mat_ms: "Manuscrits de classe", mat_dte: "l'essencial, igual cada curs", mat_dap: "les classes d'aquest curs, en net", mat_dms: "les mateixes classes, tal com les escric", mat_ll: "Llista d'exercicis", mat_dll: "els exercicis de la unitat, per practicar", mat_no: "encara no n'hi ha", mat_tot: 'Tota la unitat', apunts_aquella: "Apunts d'aquella classe", cerca_ph: 'Cerca apunts i exàmens',
+      cap_ex_ara: 'Cap examen anunciat de moment.', mat_u: 'Material de la unitat', mat_te: "Teoria de la unitat", mat_ap: "Apunts de classe", mat_ms: "Manuscrits de classe", mat_dte: "l'essencial, igual cada curs", mat_dap: "les classes d'aquest curs, en net", mat_dms: "les mateixes classes, tal com les escric", mat_ll: "Llista d'exercicis", mat_dll: "els exercicis de la unitat, per practicar", mat_no: "encara no n'hi ha", cg_mat: 'Material', cg_repas: 'Copes de repàs a classe', cg_obre: 'Obre-la', mat_tot: 'Tota la unitat', apunts_aquella: "Apunts d'aquella classe", cerca_ph: 'Cerca apunts i exàmens',
     },
     es: {
       g: 'La materia', inici: 'Inicio', inici_s: 'Lo que toca ahora', cal: 'Calendario', cal_s: 'Exámenes, entregas, deberes y clases',
@@ -43,7 +43,7 @@
       aquest_mes: 'Este mes', res_mes: 'Nada apuntado este mes.',
       ara_som: 'Ahora estamos en la unidad @ de @', apunts_ultima: 'Apuntes de la última clase', deures_prop: 'Deberes para la próxima clase',
       deures_dia: 'Deberes para el @', posats: 'Puestos el @', ultimes: 'Últimas clases', totes: 'Todas',
-      cap_ex_ara: 'Ningún examen anunciado por ahora.', mat_u: 'Material de la unidad', mat_te: "Teoría de la unidad", mat_ap: "Apuntes de clase", mat_ms: "Manuscritos de clase", mat_dte: "lo esencial, igual cada curso", mat_dap: "las clases de este curso, a limpio", mat_dms: "las mismas clases, tal como las escribo", mat_ll: 'Lista de ejercicios', mat_dll: 'los ejercicios de la unidad, para practicar', mat_no: 'todavía no hay', mat_tot: 'Toda la unidad', apunts_aquella: 'Apuntes de esa clase', cerca_ph: 'Buscar apuntes y exámenes',
+      cap_ex_ara: 'Ningún examen anunciado por ahora.', mat_u: 'Material de la unidad', mat_te: "Teoría de la unidad", mat_ap: "Apuntes de clase", mat_ms: "Manuscritos de clase", mat_dte: "lo esencial, igual cada curso", mat_dap: "las clases de este curso, a limpio", mat_dms: "las mismas clases, tal como las escribo", mat_ll: 'Lista de ejercicios', mat_dll: 'los ejercicios de la unidad, para practicar', mat_no: 'todavía no hay', cg_mat: 'Material', cg_repas: 'Copas de repaso en clase', cg_obre: 'Ábrela', mat_tot: 'Toda la unidad', apunts_aquella: 'Apuntes de esa clase', cerca_ph: 'Buscar apuntes y exámenes',
     },
     en: {
       g: 'The subject', inici: 'Home', inici_s: "What's on now", cal: 'Calendar', cal_s: 'Exams, deadlines, homework and classes',
@@ -58,7 +58,7 @@
       aquest_mes: 'This month', res_mes: 'Nothing on this month.',
       ara_som: "We're on unit @ of @", apunts_ultima: 'Notes from the last class', deures_prop: 'Homework for the next class',
       deures_dia: 'Homework for @', posats: 'Set on @', ultimes: 'Recent classes', totes: 'All',
-      cap_ex_ara: 'No exam announced yet.', mat_u: 'Unit material', mat_te: "Unit theory", mat_ap: "Class notes", mat_ms: "Handwritten class notes", mat_dte: "the essentials, the same every year", mat_dap: "this year's classes, written up", mat_dms: "the same classes, as I wrote them", mat_ll: 'Exercise list', mat_dll: "the unit's exercises, for practice", mat_no: 'not available yet', mat_tot: 'Whole unit', apunts_aquella: 'Notes from that class', cerca_ph: 'Search notes and exams',
+      cap_ex_ara: 'No exam announced yet.', mat_u: 'Unit material', mat_te: "Unit theory", mat_ap: "Class notes", mat_ms: "Handwritten class notes", mat_dte: "the essentials, the same every year", mat_dap: "this year's classes, written up", mat_dms: "the same classes, as I wrote them", mat_ll: 'Exercise list', mat_dll: "the unit's exercises, for practice", mat_no: 'not available yet', cg_mat: 'Material', cg_repas: 'Review cups in class', cg_obre: 'Open', mat_tot: 'Whole unit', apunts_aquella: 'Notes from that class', cerca_ph: 'Search notes and exams',
     },
   };
   const LOC = { ca: 'ca-ES', es: 'es-ES', en: 'en-GB' };
@@ -199,6 +199,30 @@
       return h ? `<a class="mt-m mt-m-${c}" href="${esc(h)}">${dins}</a>` : `<span class="mt-m mt-m-${c} mt-m-off" aria-disabled="true">${dins}</span>`;
     });
     return `<div class="mt-mat4w"><div class="mt-mat mt-mat-cap"><span class="mt-mat-k">${esc(T('mat_u'))}</span></div><div class="mt-mat4">${cards.join('')}</div></div>`;
+  }
+  // Copa & Prova Cangur (l'Àlex, 16/12/2026): el resum de /docencia/ i la pàgina
+  // de la matèria ensenyen el mateix, amb les mateixes targetes que el material
+  // d'una unitat: la Copa, la Prova, els problemes per tema i la web oficial, i a
+  // sota les copes de repàs fetes a classe. Tot surt d'assets/data/cangur.json.
+  let CG = null, CGcua = [];
+  function carregaCangur(fet) {
+    if (CG && CG.then === undefined) { fet && fet(); return; }
+    if (fet) CGcua.push(fet);
+    if (CG) return;
+    CG = fetch('/assets/data/cangur.json', { cache: 'no-cache' })
+      .then(r => r.ok ? r.json() : {}).catch(() => ({}))
+      .then(d => { CG = d || {}; CGcua.splice(0).forEach(f => f()); });
+  }
+  function cangur() {
+    if (!CG || CG.then !== undefined) return '';
+    estilMaterial();
+    const cards = (CG.targetes || []).map(x => {
+      const ext = x.extern ? ' target="_blank" rel="noopener"' : '';
+      return `<a class="mt-m" style="--mt-c:${esc(x.color || 'var(--accent-ink)')}" href="${esc(tl(x.href))}"${ext}>${ic(x.icona)}<span class="mt-m-t"><b>${esc(tl(x.titol))}</b><small>${esc(tl(x.desc))}</small></span></a>`;
+    });
+    const rep = (CG.repas || []).map(x => `<li class="mt-f"><span class="mt-d">${esc(fmt(x.data))}</span><span class="mt-c"><span class="mt-t">${esc(tl(x.titol))}</span><span class="mt-fs">${esc(tl(x.curs))}</span></span><span class="mt-x"><span class="mt-links"><a href="${esc(tl(x.href))}">${esc(T('cg_obre'))}</a></span></span></li>`).join('');
+    return `<div class="mt-mat4w" style="margin-top:.4rem"><div class="mt-mat mt-mat-cap"><span class="mt-mat-k">${esc(T('cg_mat'))}</span></div><div class="mt-mat4">${cards.join('')}</div></div>`
+      + (rep ? `<div class="mt-sec"><div class="mt-sec-h"><h3 class="arx-h3">${esc(T('cg_repas'))}</h3></div><ul class="mt-llista">${rep}</ul></div>` : '');
   }
   // L'estil de les quatre targetes, un sol cop: així no cal canviar la versió
   // de style.css a tot el web.
@@ -345,6 +369,8 @@
     apunts: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
     manuscrit: '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
     fitxa: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/>',
+    copa: '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9.5 17h5"/>',
+    extern: '<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
     formulari: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h3M13 12h3M8 16h3M13 16h3"/>',
   };
   // El material de les unitats el pinten els hubs amb una emoji per tipus: aquí
@@ -413,5 +439,5 @@
     panell.querySelectorAll('.arx-mou [data-va]').forEach(b => b.addEventListener('click', () => b.dataset.va && ves(b.dataset.va)));
   }
 
-  window.Materia = { carrega, index, indexInfo, pinta, resum, lliga, IDS, T, ic, icEmoji, cerca, item, capUnitat, lligaUnitat };
+  window.Materia = { carrega, carregaCangur, cangur, index, indexInfo, pinta, resum, lliga, IDS, T, ic, icEmoji, cerca, item, capUnitat, lligaUnitat };
 })();
