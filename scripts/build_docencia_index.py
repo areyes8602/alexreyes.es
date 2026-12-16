@@ -53,15 +53,8 @@ CURSOS = [
         ("cangur", "/docencia/cangur/", {"es": "Copa &amp; Prova Cangur", "ca": "Copa &amp; Prova Cangur", "en": "Copa &amp; Prova Cangur"}, None,
          {"es": "Preparación para las competiciones matemáticas de la SCM: Copa Cangur y Prova Cangur.", "ca": "Preparació per a les competicions matemàtiques de la SCM: Copa Cangur i Prova Cangur.", "en": "Preparation for the SCM mathematics competitions: Copa Cangur and Prova Cangur."}),
     ]),
-    # El racó de jocs i curiositats (l'Àlex, 15/12/2026): sota el Cangur i
-    # sobre l'arxiu. Les pàgines, de scripts/build_jocs.py. El desc porta
-    # enllaços (el full el pinta com a HTML): {p} és el prefix de l'idioma.
-    ({"es": "Juegos y curiosidades", "ca": "Jocs i curiositats", "en": "Games and curiosities"}, [
-        ("juegos", "/docencia/juegos/", {"es": "Juegos y curiosidades", "ca": "Jocs i curiositats", "en": "Games and curiosities"}, None,
-         {"es": "Juegos y curiosidades de matemáticas para la clase y para casa.",
-          "ca": "Jocs i curiositats de matemàtiques per a la classe i per a casa.",
-          "en": "Maths games and curiosities for class and for home."}),
-    ]),
+    # El racó de jocs i curiositats ja no surt aquí: és a Divulgació
+    # (/notas/), l'Àlex, 16/12/2026. Les adreces /docencia/juegos/ no canvien.
 ]
 # El text del botó quan l'entrada no és una matèria.
 OBRE = {"juegos": {"es": "Abrir los juegos", "ca": "Obre els jocs", "en": "Open the games"}}

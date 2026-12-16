@@ -23,7 +23,7 @@ V = "202612191800"
 
 T = {
     "es": {
-        "inici": "Inicio", "doc": "Docencia", "raco": "Juegos y curiosidades", "skip": "Saltar al contenido",
+        "inici": "Inicio", "doc": "Divulgación", "raco": "Juegos y curiosidades", "skip": "Saltar al contenido",
         "hub_desc": "Juegos de matemáticas para jugar en clase, con el proyector, o en casa, y curiosidades para pensar un rato.",
         "hub_p": "Juegos de matemáticas para jugar en clase, con el proyector, o en casa, y curiosidades para pensar un rato. Busca por tema o salta a una sección.",
         "jocs": "Juegos", "curios": "Curiosidades", "aviat": "próximamente",
@@ -51,7 +51,7 @@ T = {
         "como_p": "Cada operación va en una fila: arrastra o toca un número, un signo y otro número. Al completarla sale el resultado, que queda como un número más, y se abre otra fila. Toca una casilla para vaciarla; «Deshacer» quita la última operación.",
     },
     "ca": {
-        "inici": "Inici", "doc": "Docència", "raco": "Jocs i curiositats", "skip": "Salta al contingut",
+        "inici": "Inici", "doc": "Divulgació", "raco": "Jocs i curiositats", "skip": "Salta al contingut",
         "hub_desc": "Jocs de matemàtiques per jugar a classe, amb el projector, o a casa, i curiositats per pensar una estona.",
         "hub_p": "Jocs de matemàtiques per jugar a classe, amb el projector, o a casa, i curiositats per pensar una estona. Cerca per tema o salta a una secció.",
         "jocs": "Jocs", "curios": "Curiositats", "aviat": "aviat",
@@ -79,7 +79,7 @@ T = {
         "como_p": "Cada operació va en una fila: arrossega o toca un nombre, un signe i un altre nombre. En completar-la surt el resultat, que queda com un nombre més, i s'obre una altra fila. Toca una casella per buidar-la; «Desfés» treu l'última operació.",
     },
     "en": {
-        "inici": "Home", "doc": "Teaching", "raco": "Games and curiosities", "skip": "Skip to content",
+        "inici": "Home", "doc": "Outreach", "raco": "Games and curiosities", "skip": "Skip to content",
         "hub_desc": "Maths games to play in class, on the projector, or at home, and curiosities to think about for a while.",
         "hub_p": "Maths games to play in class, on the projector, or at home, and curiosities to think about for a while. Search by topic or jump to a section.",
         "jocs": "Games", "curios": "Curiosities", "aviat": "coming soon",
@@ -263,7 +263,7 @@ def capcalera(lang, nom, intro):
 
 def migues(lang):
     t = T[lang]; p = PREFIX[lang]
-    return [(t["inici"], f"{p}/"), (t["doc"], f"{p}/docencia/"), (t["raco"], f"{p}/docencia/juegos/")]
+    return [(t["inici"], f"{p}/"), (t["doc"], f"{p}/notas/"), (t["raco"], f"{p}/docencia/juegos/")]
 
 
 def monty(lang):
@@ -5131,6 +5131,11 @@ def xrom(lang):
     """La barra i el peu de la /docencia/ de l'idioma, tal com són."""
     s = (REPO / PREFIX[lang].lstrip("/") / "docencia/index.html").read_text(encoding="utf-8")
     nav = re.search(r"<nav>.*?</nav>", s, re.S).group(0)
+    # Els jocs són de Divulgació (l'Àlex, 16/12/2026): la barra marca
+    # Divulgació i no Docència, encara que les adreces siguin /docencia/juegos/.
+    nav = nav.replace(' class="nav-active">', '>', 1)
+    nav, n = re.subn(r'(<a href="[^"]*/notas/")>', r'\1 class="nav-active">', nav, count=1)
+    assert n == 1
     peu = re.search(r"<footer>.*?</footer>", s, re.S).group(0)
     return nav, peu
 
@@ -5231,7 +5236,7 @@ def hub(lang):
     {targetes(lang)}
 """
     return pagina(lang, "/docencia/juegos/", t["raco"], t["hub_desc"],
-                  [(t["inici"], f"{p}/"), (t["doc"], f"{p}/docencia/")], cos,
+                  [(t["inici"], f"{p}/"), (t["doc"], f"{p}/notas/")], cos,
                   extra_head=f'<script defer src="/assets/js/jocs-hub.js?v={V}"></script>\n')
 
 
@@ -5307,7 +5312,7 @@ def diana(lang):
 """
     titol = t["diana"]
     return pagina(lang, "/docencia/juegos/cifras/", titol, t["diana_desc"],
-                  [(t["inici"], f"{p}/"), (t["doc"], f"{p}/docencia/"), (t["raco"], f"{p}/docencia/juegos/")], cos,
+                  [(t["inici"], f"{p}/"), (t["doc"], f"{p}/notas/"), (t["raco"], f"{p}/docencia/juegos/")], cos,
                   extra_head=f'<script defer src="/assets/js/diana.js?v={V}"></script>\n')
 
 DIVULGA = {
