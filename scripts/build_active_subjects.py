@@ -349,7 +349,9 @@ SUBJ_2ESO = {
                  # Apunts d'aquest curs. Els de 2025–26 es queden al seu any arxivat,
                  # a /aula/eso-2/apuntes/u-fraccions/: cada curs té els seus.
                  "apunts":"/aula/eso-2/apuntes/2627-u-fraccions/",
-                 "fitxes":"/aula/eso-2/ejercicios/2627-u-fraccions/"},
+                 "fitxes":"/aula/eso-2/ejercicios/2627-u-fraccions/",
+                 "teoria":"/aula/eso-2/apuntes/fraccions/",
+                 "teoria_titol":"Fraccions"},
                 {"num":"02","slug":"decimals","title":"Nombres decimals","llibre":"U4",
                  "desc_l":{"ca":"Decimals exactes i periòdics, fracció generatriu, aproximacions.",
                            "es":"Decimales exactos y periódicos, fracción generatriz, aproximaciones.",
