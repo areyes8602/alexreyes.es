@@ -291,7 +291,11 @@
   // ─── 4. Operacions: un exercici nou i els passos de classe ────────────
   function appOperacions(box) {
     var c = el('div', { 'class': 'ma-ctls' }); box.appendChild(c);
-    var op = seleccio(c, T('Operació', 'Operation', 'Operación'), [T('Suma i resta', 'Addition and subtraction', 'Suma y resta'), T('Multiplicació', 'Multiplication', 'Multiplicación'), T('Divisió', 'Division', 'División')], nou);
+    // data-ops="sr": només suma i resta (apartat 7); "md": multiplicació i divisió (apartat 8).
+    var NOMS = [T('Suma i resta', 'Addition and subtraction', 'Suma y resta'), T('Multiplicació', 'Multiplication', 'Multiplicación'), T('Divisió', 'Division', 'División')];
+    var M = { sr: [0], md: [1, 2] }[box.getAttribute('data-ops')] || [0, 1, 2];
+    var op = M.length > 1 ? seleccio(c, T('Operació', 'Operation', 'Operación'), M.map(function (i) { return NOMS[i]; }), nou) : null;
+    function tipus() { return op ? M[+op.value] : M[0]; }
     var out = el('div', { 'class': 'ma-out', 'aria-live': 'polite' }); box.appendChild(out);
     var c2 = el('div', { 'class': 'ma-ctls' }); box.appendChild(c2);
     var sol = el('div', { 'class': 'ma-out' }); box.appendChild(sol);
@@ -300,13 +304,13 @@
     function fr() { var d, n; do { d = DEN[rand(0, DEN.length - 1)]; n = rand(1, d + 4); } while (n % d === 0); return [n, d]; }
     function nou() {
       do { A = fr(); B = fr(); Cc = fr(); } while (mcmL([A, B, Cc].map(function (f) { return simp(f[0], f[1])[1]; })) > 60); s1 = Math.random() < 0.5 ? -1 : 1; s2 = Math.random() < 0.5 ? -1 : 1;
-      var t = +op.value;
+      var t = tipus();
       var e = t === 0 ? frTex(A[0], A[1]) + (s1 < 0 ? '-' : '+') + frTex(B[0], B[1]) + (s2 < 0 ? '-' : '+') + frTex(Cc[0], Cc[1])
         : frTex(A[0], A[1]) + (t === 1 ? '\\cdot' : T(':', '\\div', ':')) + frTex(B[0], B[1]);
       out.innerHTML = '<p class="ma-gran">$' + e + '$</p>'; km(out); sol.innerHTML = '';
     }
     function passos() {
-      var t = +op.value, h = '';
+      var t = tipus(), h = '';
       if (t === 0) {
         var L = [A, [s1 * B[0], B[1]], [s2 * Cc[0], Cc[1]]].map(function (f) { return simp(f[0], f[1]); });
         h += '<p>1. ' + T('Simplifiquem', 'Simplify', 'Simplificamos') + ': $' + L.map(function (f, i) { return (i && f[0] >= 0 ? '+' : '') + frTex(f[0], f[1]); }).join('') + '$</p>';
