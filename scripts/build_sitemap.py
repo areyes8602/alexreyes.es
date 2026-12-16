@@ -62,7 +62,7 @@ trilingual_paths = [
     '/docencia/', '/docencia/ejercicios/', '/docencia/apuntes/', '/docencia/mi-examen/', '/docencia/mis-apuntes/',
     '/docencia/ib-ai/2024-2026/', '/docencia/ib-ai/2025-2027/',
     '/docencia/ccss-1btl/', '/docencia/cangur/', '/docencia/2eso/',
-    '/docencia/juegos/', '/docencia/juegos/cifras/', '/docencia/juegos/monty-hall/', '/docencia/juegos/galton/', '/docencia/juegos/konigsberg/', '/docencia/juegos/hanoi/', '/docencia/juegos/collatz/', '/docencia/juegos/cumpleanos/', '/docencia/juegos/buffon/', '/docencia/juegos/caos/', '/docencia/juegos/nim/',
+    '/docencia/juegos/', '/docencia/juegos/cifras/', '/docencia/juegos/monty-hall/', '/docencia/juegos/galton/', '/docencia/juegos/konigsberg/', '/docencia/juegos/hanoi/', '/docencia/juegos/collatz/', '/docencia/juegos/cumpleanos/', '/docencia/juegos/buffon/', '/docencia/juegos/caos/', '/docencia/juegos/nim/', '/docencia/juegos/haz-24/', '/docencia/juegos/contrarreloj/', '/docencia/juegos/cadena/', '/docencia/juegos/estimacion/', '/docencia/juegos/piramide/', '/docencia/juegos/ecuaciones/',
     # Asignaturas activas del curso 2026–27 sin temario propio todavía
     '/docencia/eso-3/', '/docencia/eso-4/',
     '/docencia/projectes-2eso/', '/docencia/tutoria-2eso/',
