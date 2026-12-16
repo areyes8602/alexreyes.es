@@ -149,6 +149,142 @@ const PRINT_CSS = `
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 `;
 
+// ─── formato propio de «Llistat d'exercicis» ──────────────────────────────
+// Las páginas con ejercicios .exercise (llistats, fitxes) no se imprimen como copia de la web:
+// cabecera de ficha (curso · unidad, título, Nom/Grup/Data o «Solucions»), leyenda de niveles,
+// bandas de sección, número en círculo y apartados en columnas cuando son cortos.
+const LIST_CSS = `
+  body.pdf-llistat { font-size: 10.5pt !important; }
+  body.pdf-llistat .exam-header { display: none !important; }
+  body.pdf-llistat p.niveles { display: none !important; }
+  .ll-cap { border: 1.5px solid #4338ca; border-radius: 8px; padding: 0.55rem 0.9rem 0.6rem; margin: 0 0 0.9rem;
+            break-inside: avoid; }
+  .ll-cap .ll-curs { display: flex; justify-content: space-between; align-items: center;
+            font-size: 8.5pt; letter-spacing: 0.04em; text-transform: uppercase; color: #4338ca; font-weight: 700; }
+  .ll-cap .ll-tipus { background: #4338ca; color: #fff; border-radius: 999px; padding: 0.05rem 0.6rem;
+            font-size: 7.5pt; letter-spacing: 0.06em; }
+  .ll-cap .ll-tipus.sol { background: #15803d; }
+  .ll-cap h1 { font-size: 17pt !important; margin: 0.2rem 0 0.1rem !important; line-height: 1.2 !important; color: #111 !important; }
+  .ll-cap .ll-dades { display: grid; grid-template-columns: 3fr 1fr 1fr; gap: 1.2rem; margin-top: 0.55rem;
+            font-size: 9pt; color: #333; }
+  .ll-cap .ll-dades span { border-bottom: 1px solid #999; padding-bottom: 0.1rem; }
+  .ll-llegenda { font-size: 8.5pt; color: #555; margin: 0 0 0.6rem; display: flex; gap: 1.1rem; flex-wrap: wrap; }
+  .ll-llegenda b { font-weight: 600; }
+  body.pdf-llistat .ll-h { font-family: var(--font) !important; font-size: 11pt !important; font-weight: 700 !important; color: #3730a3 !important;
+            background: #eef2ff !important; border: none !important; border-left: 4px solid #4338ca !important;
+            padding: 0.28rem 0.6rem !important; margin: 1rem 0 0.45rem !important; border-radius: 0 4px 4px 0;
+            break-after: avoid; }
+  body.pdf-llistat .exercise { margin: 0.5rem 0 0.7rem !important; break-inside: avoid;
+            border: none !important; padding: 0 !important; background: none !important; }
+  body.pdf-llistat .exercise.llarg { break-inside: auto; }
+  body.pdf-llistat .exercise-head { display: flex !important; align-items: center !important; gap: 0.5rem !important;
+            margin: 0 0 0.2rem !important; flex-wrap: nowrap !important; }
+  body.pdf-llistat .exercise-head .num { display: inline-flex !important; align-items: center; justify-content: center;
+            width: 1.55rem; height: 1.55rem; min-width: 1.55rem; border-radius: 50%; background: #15803d !important;
+            color: #fff !important; font-weight: 700; font-size: 9pt; padding: 0 !important; border: none !important;
+            font-family: inherit !important; }
+  body.pdf-llistat .exercise-head .ttl { font-weight: 700 !important; font-size: 10.5pt !important; color: #111 !important;
+            flex: 1; text-transform: none !important; letter-spacing: 0 !important; }
+  body.pdf-llistat .exercise-head .nivel { background: none !important; padding: 0 !important; font-size: 9pt !important;
+            letter-spacing: 0.1em; font-weight: 400 !important; }
+  body.pdf-llistat .exercise-head .nivel.n1 { color: #15803d !important; }
+  body.pdf-llistat .exercise-head .nivel.n2 { color: #b45309 !important; }
+  body.pdf-llistat .exercise-head .nivel.n3 { color: #b91c1c !important; }
+  body.pdf-llistat .exercise > p { margin: 0.15rem 0 0.3rem 2.05rem !important; }
+  body.pdf-llistat .exercise > figure, body.pdf-llistat .exercise > .fr-fig { margin-left: 2.05rem !important; }
+  body.pdf-llistat .apart { margin: 0.12rem 0 !important; break-inside: avoid; }
+  body.pdf-llistat .apart-stmt { padding: 0.12rem 0.3rem !important; }
+  body.pdf-llistat .apart-stmt .letter { font-family: inherit !important; font-weight: 700; color: #15803d !important;
+            font-size: 9.5pt !important; min-width: 1.1rem; }
+  .ll-aparts { display: grid; column-gap: 1.2rem; row-gap: 0.15rem; margin: 0.1rem 0 0.1rem 1.75rem; }
+  .ll-aparts.c1 { grid-template-columns: 1fr; }
+  .ll-aparts.c2 { grid-template-columns: 1fr 1fr; }
+  .ll-aparts.c3 { grid-template-columns: 1fr 1fr 1fr; }
+  .ll-aparts.c4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+  /* versión con soluciones: la resolución en un recuadro suave y el resultado en negrita */
+  body.pdf-llistat .sol-unwrapped { background: #f6f7f9 !important; border-left: 2px solid #94a3b8;
+            border-radius: 0 4px 4px 0; padding: 0.15rem 0.6rem 0.2rem !important; margin: 0.05rem 0 0.25rem 1.5rem;
+            font-size: 9.5pt; color: #333; }
+  body.pdf-llistat .sol-unwrapped .apart-solution { padding: 0 !important; font-size: 9.5pt !important; }
+  body.pdf-llistat .sol-unwrapped p { margin: 0.12rem 0 !important; }
+  body.pdf-llistat .apart-solution .final { font-weight: 700; color: #111 !important; background: none !important;
+            border: none !important; padding: 0 !important; margin: 0.1rem 0 0 !important; }
+  body.pdf-llistat .apart-solution .final::before { content: '→ ' !important; display: inline !important; color: #15803d !important;
+            font-size: 10pt !important; letter-spacing: 0 !important; margin: 0 !important; }
+`;
+
+// Se ejecuta en la página tras transformDom: monta la cabecera de ficha y la leyenda.
+function listHeader({ mode, lang }) {
+  if (!document.querySelector('.exercise .exercise-head')) return false;
+  document.body.classList.add('pdf-llistat');
+  const T = {
+    ca: { tipus: "Llistat d'exercicis", sol: 'Solucions', nom: 'Nom i cognoms', grup: 'Grup', data: 'Data',
+          n: ['directe', 'combina passos', 'problema o raonament'], niv: 'Nivell' },
+    es: { tipus: 'Lista de ejercicios', sol: 'Soluciones', nom: 'Nombre y apellidos', grup: 'Grupo', data: 'Fecha',
+          n: ['directo', 'combina pasos', 'problema o razonamiento'], niv: 'Nivel' },
+    en: { tipus: 'Exercise list', sol: 'Solutions', nom: 'Name', grup: 'Group', data: 'Date',
+          n: ['direct', 'several steps', 'problem or reasoning'], niv: 'Level' },
+  }[lang] || null;
+  const t = T || { tipus: '', sol: 'Solucions', nom: 'Nom', grup: 'Grup', data: 'Data', n: ['', '', ''], niv: '' };
+  const hdr = document.querySelector('.exam-header');
+  const curs = (hdr && hdr.querySelector('.section-label') || {}).textContent || '';
+  const tag = (hdr && hdr.querySelector('.tag') || {}).textContent || t.tipus;
+  const h1 = ((hdr && hdr.querySelector('h1')) || document.querySelector('h1') || {}).textContent || '';
+  const esc = x => x.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  const cap = document.createElement('div');
+  cap.className = 'll-cap';
+  cap.innerHTML = `<div class="ll-curs"><span>${esc(curs.trim())}</span>` +
+    (mode === 'con' ? `<span class="ll-tipus sol">${esc(t.sol)}</span>` : `<span class="ll-tipus">${esc(tag.trim())}</span>`) +
+    `</div><h1>${esc(h1.trim())}</h1>` +
+    (mode === 'sin' ? `<div class="ll-dades"><span>${t.nom}:</span><span>${t.grup}:</span><span>${t.data}:</span></div>` : '');
+  const leg = document.createElement('div');
+  leg.className = 'll-llegenda';
+  if (document.querySelector('.exercise-head .nivel')) {
+    leg.innerHTML = ['●○○', '●●○', '●●●'].map((d, i) => `<span><b>${d}</b> ${t.niv} ${i + 1}: ${t.n[i]}</span>`).join('');
+  }
+  const anchor = hdr || document.querySelector('article') || document.body.firstChild;
+  anchor.parentNode.insertBefore(cap, anchor);
+  if (leg.innerHTML) cap.after(leg);
+  return true;
+}
+
+// Con el CSS de impresión ya aplicado: agrupa los apartados de cada ejercicio en una rejilla de
+// 1–4 columnas según la anchura natural de su enunciado; si hay soluciones, la columna es una.
+function listGrid({ mode }) {
+  const W = (document.querySelector('.exercise') || document.body).getBoundingClientRect().width || 670;
+  document.querySelectorAll('.exercise').forEach(ex => {
+    const aparts = Array.from(ex.querySelectorAll(':scope > .apart'));
+    if (!aparts.length) return;
+    // con figuras o tablas, una columna; con soluciones, como mucho dos
+    const fig = aparts.some(a => a.querySelector('img, figure, table, .fr-fig'));
+    const n = aparts.length;
+    const opts = fig ? [1] : (mode === 'sin' ? [4, 3, 2, 1] : [2, 1]).filter(c => c <= n || c === 1);
+    const grid = document.createElement('div');
+    aparts[0].before(grid);
+    aparts.forEach(a => grid.appendChild(a));
+    // si algún enunciado se parte en dos líneas con esas columnas, una columna menos
+    const parteix = () => Array.from(grid.querySelectorAll(':scope > .apart')).some(ap => {
+      const st = ap.querySelector('.apart-stmt');
+      if (!st) return false;
+      const cell = ap.getBoundingClientRect().width;
+      const prev = st.style.cssText;
+      st.style.display = 'inline-flex'; st.style.whiteSpace = 'nowrap';
+      const w = st.getBoundingClientRect().width;
+      st.style.cssText = prev;
+      return w > cell + 1;
+    });
+    let cols = 1;
+    for (const c of opts) {
+      grid.className = 'll-aparts c' + c;
+      if (c === 1 || !parteix()) { cols = c; break; }
+    }
+    // 5 o 6 apartados en 4 columnas quedan cojos: mejor 3
+    if (cols === 4 && n % 4 && n % 4 < 3 && n < 8) cols = 3;
+    grid.className = 'll-aparts c' + cols;
+    if (ex.getBoundingClientRect().height > 520) ex.classList.add('llarg');
+  });
+}
+
 // ─── manipulación del DOM (se ejecuta dentro de la página) ─────────────────
 // mode: 'sin' (quita soluciones) | 'con' (despliega todo).
 function transformDom({ mode, collection }) {
@@ -300,12 +436,21 @@ async function render(browser, baseUrl, job, mode) {
       throwOnError: false,
     });
   });
+  const isList = await page.evaluate(listHeader, { mode, lang: job.lang });
   await page.addStyleTag({ content: PRINT_CSS });
+  if (isList) await page.addStyleTag({ content: LIST_CSS });
   await page.emulateMedia({ media: 'print' });
   await page.evaluate(() => document.fonts.ready);
   await page.evaluate(() => Promise.all(Array.from(document.images).map(i => i.complete ? 1 :
     new Promise(r => { i.onload = i.onerror = r; }))));
   await page.waitForTimeout(400);
+  // la rejilla se mide con las fuentes ya cargadas (KaTeX cambia los anchos)
+  if (isList) {
+    // medimos con el ancho real de la caja de impresión: A4 menos márgenes = 178 mm ≈ 673 px
+    await page.setViewportSize({ width: 673, height: 1000 });
+    await page.waitForTimeout(150);
+    await page.evaluate(listGrid, { mode });
+  }
   // Control de calidad: TeX sin renderizar o errores de KaTeX
   const q = await page.evaluate(() => {
     const raw = [];
@@ -324,7 +469,7 @@ async function render(browser, baseUrl, job, mode) {
   if (AUDIT && mode === 'sin' && job.solutions && leftover) warnings.push(`audit: ${leftover} restos de solución visibles`);
   const title = q.title.replace(/\s*[—·|-]\s*alexreyes\.es\s*$/i, '').trim();
   const bytes = await page.pdf({
-    format: 'A4', printBackground: false, preferCSSPageSize: false,
+    format: 'A4', printBackground: isList, preferCSSPageSize: false,
     margin: { top: '22mm', right: '16mm', bottom: '20mm', left: '16mm' },
     displayHeaderFooter: true,
     headerTemplate: headerTemplate(title, job.solutions ? mode : 'sin', job.lang),
