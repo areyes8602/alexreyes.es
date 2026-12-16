@@ -128,7 +128,8 @@ def breadcrumb_for(col, tags, lang='es'):
             '<span class="sep">/</span>',
             f'<a href="{pr}/docencia/ib-ai/">IB Mathematics AI</a>',
         ]
-        if col.get("promocion"):
+        # «all» vol dir «de totes les promocions»: no té pàgina pròpia.
+        if col.get("promocion") and col["promocion"] != "all":
             parts += [
                 '<span class="sep">/</span>',
                 f'<a href="{pr}/docencia/ib-ai/{esc(col["promocion"])}/">{L["promocion"]} {esc(col["promocion"])}</a>',
@@ -255,6 +256,7 @@ def render_page(col, tags, lang='es'):
     fecha = format_fecha(col.get("fecha"), lang)
     grupo = col.get("grupo") or ""
     promocion = col.get("promocion") or ""
+    if promocion == "all": promocion = ""  # de totes les promocions
     pdf_url = col.get("pdf_enunciados") or col.get("pdf_original") or ""
     pdf_sol_url = col.get("pdf_soluciones") or ""
     tipo_col = tc.get("curso_academico") or ""  # yeah not ideal; prefer tipo_coleccion
