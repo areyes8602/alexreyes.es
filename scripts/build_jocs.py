@@ -19,7 +19,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 PREFIX = {"es": "", "ca": "/ca", "en": "/en"}
 BASE = "https://alexreyes.es"
-V = "202612171700"
+V = "202612171900"
 
 T = {
     "es": {
@@ -2732,6 +2732,581 @@ NOUS7 = (("pitagoras", pitagoras), ("infinitos-primos", primers), ("formula-eule
          ("napoleon-morley", napoleo), ("recta-euler", recta_euler), ("galeria-arte", galeria), ("sumas-sin-palabras", sumes), ("hotel-hilbert", hilbert))
 
 
+V8 = {
+    "es": {
+        "sec": "Acertijos",
+        "qz": "El puzle del 15", "qz_sub": "fichas que se deslizan y una paridad que no cambia",
+        "qz_desc": "Ordena las fichas deslizándolas. La mitad de las posiciones no tienen solución, y una cuenta de paridad lo dice antes de empezar.",
+        "qz_p": "Desliza las fichas hasta ordenarlas. Mira la paridad: dice si se puede antes de intentarlo.",
+        "barreja": "Barajar", "loyd": "La trampa de Loyd",
+        "qz_per": "Por qué la mitad no se puede", "qz_per_l": [
+            "Cada movimiento intercambia el hueco con una ficha: cambia la paridad de la permutación (par ↔ impar) y, a la vez, la distancia del hueco a su esquina sube o baja 1. La suma de las dos paridades nunca cambia.",
+            "En la posición ordenada las dos son pares. Si en una posición la suma es impar, no hay manera de llegar al orden. Por eso con el 14 y el 15 cambiados es imposible: es una sola permutación de dos fichas, con el hueco en su sitio.",
+            "W. W. Johnson y W. E. Story lo demostraron en 1879. Las posiciones con solución son exactamente la mitad: 16!/2, unos 10,5 billones.",
+            "El puzle causó furor en 1880. Sam Loyd aseguró haberlo inventado (no es cierto: lo ideó Noyes Chapman) y ofreció un premio por resolver la posición del 14 y el 15, sabiendo que nadie lo cobraría.",
+            "Hoy se sabe que cualquier posición con solución se resuelve en 80 movimientos o menos. En el de 3 × 3 hay 181 440 posiciones con solución y ninguna necesita más de 31.",
+        ],
+        "rc": "El lobo, la cabra y la col", "rc_sub": "cruzar el río y el grafo de estados",
+        "rc_desc": "Un barquero tiene que cruzar con un lobo, una cabra y una col, y solo cabe una cosa en la barca. Debajo, todos los estados posibles como un grafo.",
+        "rc_p": "Pasa a los tres a la otra orilla sin dejar solos al lobo con la cabra ni a la cabra con la col.",
+        "creua": "Cruzar", "desfes": "Deshacer", "reinicia": "Empezar de nuevo", "solucio": "Ver la solución",
+        "rc_per": "El acertijo y su grafo", "rc_per_l": [
+            "Aparece en un libro de problemas para estudiantes que se atribuye a Alcuino de York, hacia el año 800. Tiene más de 1200 años.",
+            "Cada estado dice en qué orilla está cada uno: 2⁴ = 16 posibilidades. Seis son peligrosas (el barquero no está y alguien se come a alguien), así que quedan 10.",
+            "Unimos dos estados si un viaje lleva de uno a otro. El acertijo es buscar un camino en ese grafo, y el más corto tiene 7 viajes.",
+            "Hay exactamente dos soluciones de 7 viajes: en el tercer viaje se puede llevar el lobo o la col. La clave está en que la cabra tiene que volver atrás una vez.",
+        ],
+        "gr": "Las jarras de agua", "gr_sub": "medir litros con el máximo común divisor",
+        "gr_desc": "Con una jarra de 3 litros y otra de 5, sin marcas, ¿cómo se miden 4? Llena, vacía y trasvasa. Y descubre cuándo es imposible.",
+        "gr_p": "Elige un reto y consigue la cantidad exacta en una de las dos jarras.",
+        "oa": "Llenar A", "ob": "Llenar B", "va": "Vaciar A", "vb": "Vaciar B", "ab": "A → B", "ba": "B → A", "gsol": "Solución más corta",
+        "gr_per": "Qué cantidades se pueden medir", "gr_per_l": [
+            "Todo lo que se puede tener en una jarra es de la forma ax + by, con x e y enteros (positivos o negativos): llenar suma, vaciar resta.",
+            "La identidad de Bézout dice que los números de esa forma son exactamente los múltiplos del máximo común divisor de a y b. Con 6 y 9 (m.c.d. 3), nunca saldrán 4 litros.",
+            "Si el m.c.d. es 1, se puede medir cualquier cantidad entera hasta la jarra grande. Un truco que siempre funciona: llenar la pequeña, echarla en la grande y, cuando la grande se llena, vaciarla.",
+            "La solución más corta se busca como en un mapa: desde (0, 0), se prueban todos los estados a un paso, luego a dos… El primero que tiene la cantidad buscada es el más cercano.",
+            "Niccolò Tartaglia ya planteó en el siglo XVI repartir 8 litros en dos partes iguales con jarras de 5 y 3.",
+        ],
+        "rn": "Las ocho reinas", "rn_sub": "colocar sin atacarse y la vuelta atrás",
+        "rn_desc": "Pon ocho reinas en un tablero de ajedrez sin que ninguna ataque a otra. Hay 92 maneras. Y mira cómo las encuentra un ordenador probando y volviendo atrás.",
+        "rn_p": "Coloca las reinas o mira cómo las busca el algoritmo, paso a paso.",
+        "juga": "Jugar", "busca": "Vuelta atrás", "pas": "Paso", "anima": "Animar", "vel": "Velocidad", "buida": "Vaciar el tablero",
+        "rn_per": "El problema", "rn_per_l": [
+            "Lo propuso el ajedrecista Max Bezzel en 1848. En 1850 Franz Nauck dio las 92 soluciones, y también se interesó Gauss.",
+            "Si no se cuentan como distintas las que son giros o reflejos de otra, quedan 12 soluciones esencialmente diferentes.",
+            "La vuelta atrás (backtracking) pone una reina por fila. Si en una fila no cabe en ninguna columna, vuelve a la fila anterior y mueve esa reina. Es la idea con la que se resuelven los sudokus por ordenador.",
+            "Con n reinas en un tablero n × n hay solución para todo n menos 2 y 3. Para n = 4 hay 2; para n = 6, solo 4; para n = 7, 40.",
+        ],
+        "cv": "El salto del caballo", "cv_sub": "recorrer todo el tablero y la regla de Warnsdorff",
+        "cv_desc": "Haz que el caballo de ajedrez pase por todas las casillas una sola vez. Si te atascas, la regla de Warnsdorff lo termina por ti.",
+        "cv_p": "Elige dónde empieza el caballo y salta casilla a casilla sin repetir ninguna.",
+        "pistes": "Pistas de Warnsdorff", "warns": "Terminar con Warnsdorff",
+        "cv_per": "Recorridos y la regla", "cv_per_l": [
+            "Es uno de los problemas más antiguos del ajedrez: aparece en textos árabes y de la India de hace más de mil años. Euler lo estudió en 1759.",
+            "La regla de H. C. von Warnsdorff (1823): salta siempre a la casilla desde la que hay menos saltos posibles. Las casillas difíciles se visitan pronto y no se quedan aisladas. Las pistas muestran ese número en cada casilla.",
+            "El caballo cambia de color en cada salto. En un tablero impar, como el de 5 × 5, hay una casilla más de un color, así que hay que empezar en ese color y el recorrido no puede ser cerrado.",
+            "En el tablero de 8 × 8 hay unos 13 billones de recorridos cerrados (Brendan McKay los contó en 1997).",
+        ],
+        "mn": "Las doce monedas", "mn_sub": "encontrar la falsa con tres pesadas",
+        "mn_desc": "Una de doce monedas es falsa: pesa más o pesa menos. Con tres pesadas en una balanza de dos platos, descubre cuál es y cómo pesa.",
+        "mn_p": "Pon monedas en los platos y pesa. Cuidado: la balanza no decide la moneda falsa hasta el final, así que solo vale una estrategia segura.",
+        "m12": "12 monedas · 3 pesadas", "m9": "9 monedas · 2 pesadas (pesa más)", "pesa": "Pesar", "treu": "Bajar las monedas", "veure": "Ver cuántas posibilidades quedan", "pmes": "Pesa más", "pmenys": "Pesa menos",
+        "mn_per": "Una estrategia", "mn_per_l": [
+            "Hay 24 posibilidades (12 monedas × pesa más o menos) y cada pesada tiene 3 resultados: con 3 pesadas, 3 · 3 · 3 = 27 casos. Apenas llega, así que cada pesada tiene que repartir las posibilidades en tres grupos casi iguales.",
+            "Primera: 1 2 3 4 contra 5 6 7 8. Si se equilibran, la falsa está entre 9 y 12 (8 posibilidades). Si no, está entre 1 y 8 y ya sabes hacia dónde se inclinaría (también 8).",
+            "Si se equilibraron: 9 10 11 contra 1 2 3 (buenas). Si vuelven a equilibrarse, es la 12 y la última pesada dice si pesa más o menos. Si no, está entre 9, 10 y 11 y ya sabes si pesa más o menos: se pesa 9 contra 10.",
+            "Si bajó la izquierda: 1 2 5 contra 3 6 9. Cada resultado deja 3 casos o menos, y la tercera pesada los separa. Pruébalo con la balanza.",
+            "Con n pesadas se pueden resolver hasta (3ⁿ − 3)/2 monedas: 12 con 3 pesadas y 39 con 4 (Freeman Dyson, 1946).",
+        ],
+        "cs": "Las tres casas", "cs_sub": "unir sin cruzar: imposible en el plano, posible en un toro",
+        "cs_desc": "Une cada una de tres casas con el agua, la luz y el gas sin que se cruce ninguna línea. En el papel no se puede. En un donut, sí.",
+        "cs_p": "Dibuja las nueve conexiones sin cruces. Primero en el plano, después en el toro.",
+        "pla": "Plano", "tor": "Toro", "cdesfes": "Borrar la última", "esborra": "Borrar todo", "csol": "Ver una solución",
+        "cs_per": "Por qué no se puede en el plano", "cs_per_l": [
+            "Es el grafo K₃,₃: dos grupos de tres puntos y cada punto de un grupo unido a los tres del otro. Henry Dudeney lo popularizó como acertijo a principios del siglo XX.",
+            "Si se pudiera dibujar en el plano, la fórmula de Euler (V − A + C = 2) daría 6 − 9 + C = 2, o sea, C = 5 regiones.",
+            "Pero cada región tiene al menos 4 lados, porque un camino cerrado tiene que alternar casas y suministros. Cada línea separa dos regiones, así que 2 · 9 ≥ 4 · 5, es decir, 18 ≥ 20. Falso: no se puede.",
+            "Kazimierz Kuratowski demostró en 1930 que un grafo se puede dibujar sin cruces en el plano si y solo si no contiene, en el fondo, ni K₃,₃ ni K₅.",
+            "En un toro la fórmula es V − A + C = 0 y la cuenta ya no lo impide: sobre una taza con asa se puede.",
+        ],
+        "cr": "Cerillas", "cr_sub": "mueve una o dos y arregla la igualdad",
+        "cr_desc": "Una operación hecha con cerillas, como los números de un reloj digital, que es falsa. Mueve una cerilla, o dos, para que sea cierta.",
+        "cr_p": "Toca una cerilla para cogerla y un hueco para dejarla.",
+        "k1": "Mover 1", "k2": "Mover 2", "nou": "Otra", "torna": "Volver a empezar", "rsol": "Ver la solución",
+        "cr_per": "Cómo se hacen", "cr_per_l": [
+            "Cada cifra tiene 7 huecos, como en un reloj digital. Una cerilla puede pasar de un hueco a otro de la misma cifra (el 6 se convierte en 0 o en 9) o a otra cifra o al signo (el + se convierte en −).",
+            "Los retos se fabrican solos: se parte de una igualdad cierta, se mueven cerillas al azar hasta tener una falsa en la que todo se lee bien, y se comprueba que no se arregla con menos movimientos.",
+            "Puede haber más de una solución: cualquiera que deje la igualdad cierta vale.",
+            "Un buen truco: cuenta cuántas cerillas tiene cada número. El 1 tiene 2, el 7 tiene 3, el 4 tiene 4, el 2, el 3 y el 5 tienen 5, el 0, el 6 y el 9 tienen 6 y el 8 tiene 7.",
+        ],
+        "mg": "Cuadrados mágicos", "mg_sub": "el 15 del Lo Shu, el 34 de Durero y el 33 de la Sagrada Família",
+        "mg_desc": "Coloca del 1 al 9 para que todo sume 15, construye cuadrados grandes con el método siamés y busca las sumas escondidas de los cuadrados de Durero y de la Sagrada Família.",
+        "mg_p": "Elige un cuadrado. En el de 3 × 3, rellénalo tú.",
+        "lo": "3 × 3", "si": "Método siamés", "du": "Durero", "sf": "Sagrada Família", "mbuida": "Vaciar", "ant": "Anterior", "seg": "Siguiente grupo",
+        "mg_per": "Un poco de historia", "mg_per_l": [
+            "Según la leyenda china, el cuadrado de 3 × 3 (Lo Shu) apareció dibujado en el caparazón de una tortuga que salió del río Luo. Es el único de 3 × 3, salvo giros y simetrías: el 5 siempre en el centro.",
+            "La constante de un cuadrado n × n con los números del 1 al n² es n(n² + 1)/2: 15, 34, 65, 111…",
+            "El método siamés lo trajo a Europa Simon de La Loubère en 1693, de un viaje a Siam (la actual Tailandia). Funciona para cualquier n impar.",
+            "Hay 880 cuadrados mágicos de 4 × 4 (Bernard Frénicle de Bessy, 1693). El de Durero suma 34 de muchísimas maneras, y en la fila de abajo se lee 1514, el año del grabado.",
+            "El de Subirachs no es «normal»: repite números para que la constante sea 33. Hay 310 grupos de casillas de cualquier tamaño que suman 33.",
+        ],
+        "pd": "El cuadrado que falta", "pd_sub": "las piezas son las mismas, pero aparece un hueco",
+        "pd_desc": "Cuatro piezas forman un triángulo. Se recolocan y sobra un cuadradito. ¿De dónde sale? Y un cuadrado de 64 que se convierte en un rectángulo de 65.",
+        "pd_p": "Pulsa «Cambiar las piezas» y busca dónde está el truco.",
+        "cu": "Triángulo de Curry", "fi": "64 = 65", "canvia": "Cambiar las piezas", "recta": "Dibujar la recta de verdad",
+        "pd_per": "Dónde está el truco", "pd_per_l": [
+            "Ninguna de las dos figuras es un triángulo: los dos triángulos de colores tienen pendientes 3/8 y 2/5, muy parecidas pero distintas. La «hipotenusa» es una línea quebrada que no se ve a simple vista.",
+            "Entre las dos posiciones hay un paralelogramo finísimo de área 1: justo el cuadradito que «desaparece».",
+            "Paul Curry, un mago aficionado de Nueva York, lo presentó en 1953.",
+            "El de 64 = 65 usa números de Fibonacci (3, 5, 8, 13…). La identidad de Cassini dice que el cuadrado de uno se diferencia en 1 del producto de sus vecinos. Por eso funciona con 5, 8 y 13, y con cualquier trío seguido.",
+        ],
+    },
+    "ca": {
+        "sec": "Enigmes",
+        "qz": "El trencaclosques del 15", "qz_sub": "fitxes que llisquen i una paritat que no canvia",
+        "qz_desc": "Ordena les fitxes fent-les lliscar. La meitat de les posicions no tenen solució, i un compte de paritat ho diu abans de començar.",
+        "qz_p": "Fes lliscar les fitxes fins a ordenar-les. Mira la paritat: diu si es pot abans d'intentar-ho.",
+        "barreja": "Barreja", "loyd": "El parany de Loyd",
+        "qz_per": "Per què la meitat no es pot", "qz_per_l": [
+            "Cada moviment intercanvia el forat amb una fitxa: canvia la paritat de la permutació (parell ↔ senar) i, alhora, la distància del forat a la seva cantonada puja o baixa 1. La suma de les dues paritats no canvia mai.",
+            "A la posició ordenada totes dues són parelles. Si en una posició la suma és senar, no hi ha manera d'arribar a l'ordre. Per això amb el 14 i el 15 canviats és impossible: és una sola permutació de dues fitxes, amb el forat al seu lloc.",
+            "W. W. Johnson i W. E. Story ho van demostrar el 1879. Les posicions amb solució són exactament la meitat: 16!/2, uns 10,5 bilions.",
+            "El trencaclosques va fer furor el 1880. Sam Loyd va assegurar que l'havia inventat (no és cert: el va idear Noyes Chapman) i va oferir un premi per resoldre la posició del 14 i el 15, sabent que ningú no el cobraria.",
+            "Avui se sap que qualsevol posició amb solució es resol en 80 moviments o menys. En el de 3 × 3 hi ha 181.440 posicions amb solució i cap no en necessita més de 31.",
+        ],
+        "rc": "El llop, la cabra i la col", "rc_sub": "creuar el riu i el graf d'estats",
+        "rc_desc": "Un barquer ha de creuar amb un llop, una cabra i una col, i a la barca només hi cap una cosa. A sota, tots els estats possibles com un graf.",
+        "rc_p": "Passa'ls tots tres a l'altra riba sense deixar sols el llop amb la cabra ni la cabra amb la col.",
+        "creua": "Creua", "desfes": "Desfés", "reinicia": "Torna a començar", "solucio": "Mostra la solució",
+        "rc_per": "L'enigma i el seu graf", "rc_per_l": [
+            "Apareix en un llibre de problemes per a estudiants que s'atribueix a Alcuí de York, cap a l'any 800. Té més de 1.200 anys.",
+            "Cada estat diu a quina riba és cadascú: 2⁴ = 16 possibilitats. Sis són perilloses (el barquer no hi és i algú es menja algú), així que en queden 10.",
+            "Unim dos estats si un viatge porta de l'un a l'altre. L'enigma és buscar un camí en aquest graf, i el més curt té 7 viatges.",
+            "Hi ha exactament dues solucions de 7 viatges: al tercer viatge es pot portar el llop o la col. La clau és que la cabra ha de tornar enrere una vegada.",
+        ],
+        "gr": "Les gerres d'aigua", "gr_sub": "mesurar litres amb el màxim comú divisor",
+        "gr_desc": "Amb una gerra de 3 litres i una altra de 5, sense marques, com es mesuren 4 litres? Omple, buida i aboca. I descobreix quan és impossible.",
+        "gr_p": "Tria un repte i aconsegueix la quantitat exacta en una de les dues gerres.",
+        "oa": "Omple A", "ob": "Omple B", "va": "Buida A", "vb": "Buida B", "ab": "A → B", "ba": "B → A", "gsol": "Solució més curta",
+        "gr_per": "Quines quantitats es poden mesurar", "gr_per_l": [
+            "Tot el que es pot tenir en una gerra és de la forma ax + by, amb x i y enters (positius o negatius): omplir suma, buidar resta.",
+            "La identitat de Bézout diu que els nombres d'aquesta forma són exactament els múltiples del màxim comú divisor de a i b. Amb 6 i 9 (m.c.d. 3), mai no en sortiran 4 litres.",
+            "Si el m.c.d. és 1, es pot mesurar qualsevol quantitat entera fins a la gerra gran. Un truc que sempre funciona: omplir la petita, abocar-la a la gran i, quan la gran és plena, buidar-la.",
+            "La solució més curta es busca com en un mapa: des de (0, 0), es proven tots els estats a un pas, després a dos… El primer que té la quantitat buscada és el més proper.",
+            "Niccolò Tartaglia ja va plantejar al segle XVI repartir 8 litres en dues parts iguals amb gerres de 5 i 3.",
+        ],
+        "rn": "Les vuit reines", "rn_sub": "col·locar-les sense atacar-se i la tornada enrere",
+        "rn_desc": "Posa vuit reines en un tauler d'escacs sense que cap n'ataqui una altra. Hi ha 92 maneres. I mira com les troba un ordinador provant i tornant enrere.",
+        "rn_p": "Col·loca les reines o mira com les busca l'algorisme, pas a pas.",
+        "juga": "Juga", "busca": "Tornada enrere", "pas": "Pas", "anima": "Anima", "vel": "Velocitat", "buida": "Buida el tauler",
+        "rn_per": "El problema", "rn_per_l": [
+            "El va proposar l'escaquista Max Bezzel el 1848. El 1850 Franz Nauck en va donar les 92 solucions, i també s'hi va interessar Gauss.",
+            "Si no es compten com a diferents les que són girs o reflexos d'una altra, queden 12 solucions essencialment diferents.",
+            "La tornada enrere (backtracking) posa una reina per fila. Si en una fila no cap a cap columna, torna a la fila anterior i mou aquella reina. És la idea amb què es resolen els sudokus per ordinador.",
+            "Amb n reines en un tauler n × n hi ha solució per a tot n menys 2 i 3. Per a n = 4 n'hi ha 2; per a n = 6, només 4; per a n = 7, 40.",
+        ],
+        "cv": "El salt del cavall", "cv_sub": "recórrer tot el tauler i la regla de Warnsdorff",
+        "cv_desc": "Fes que el cavall d'escacs passi per totes les caselles una sola vegada. Si t'encalles, la regla de Warnsdorff l'acaba per tu.",
+        "cv_p": "Tria on comença el cavall i salta de casella en casella sense repetir-ne cap.",
+        "pistes": "Pistes de Warnsdorff", "warns": "Acaba amb Warnsdorff",
+        "cv_per": "Recorreguts i la regla", "cv_per_l": [
+            "És un dels problemes més antics dels escacs: apareix en textos àrabs i de l'Índia de fa més de mil anys. Euler el va estudiar el 1759.",
+            "La regla de H. C. von Warnsdorff (1823): salta sempre a la casella des de la qual hi ha menys salts possibles. Les caselles difícils es visiten aviat i no queden aïllades. Les pistes mostren aquest nombre a cada casella.",
+            "El cavall canvia de color a cada salt. En un tauler senar, com el de 5 × 5, hi ha una casella més d'un color, així que cal començar en aquest color i el recorregut no pot ser tancat.",
+            "Al tauler de 8 × 8 hi ha uns 13 bilions de recorreguts tancats (Brendan McKay els va comptar el 1997).",
+        ],
+        "mn": "Les dotze monedes", "mn_sub": "trobar la falsa amb tres pesades",
+        "mn_desc": "Una de dotze monedes és falsa: pesa més o pesa menys. Amb tres pesades en una balança de dos plats, descobreix quina és i com pesa.",
+        "mn_p": "Posa monedes als plats i pesa. Compte: la balança no decideix la moneda falsa fins al final, així que només val una estratègia segura.",
+        "m12": "12 monedes · 3 pesades", "m9": "9 monedes · 2 pesades (pesa més)", "pesa": "Pesa", "treu": "Baixa les monedes", "veure": "Mostra quantes possibilitats queden", "pmes": "Pesa més", "pmenys": "Pesa menys",
+        "mn_per": "Una estratègia", "mn_per_l": [
+            "Hi ha 24 possibilitats (12 monedes × pesa més o menys) i cada pesada té 3 resultats: amb 3 pesades, 3 · 3 · 3 = 27 casos. Just hi arriba, així que cada pesada ha de repartir les possibilitats en tres grups gairebé iguals.",
+            "Primera: 1 2 3 4 contra 5 6 7 8. Si s'equilibren, la falsa és entre la 9 i la 12 (8 possibilitats). Si no, és entre l'1 i la 8 i ja saps cap on s'inclinaria (també 8).",
+            "Si s'han equilibrat: 9 10 11 contra 1 2 3 (bones). Si es tornen a equilibrar, és la 12 i l'última pesada diu si pesa més o menys. Si no, és entre la 9, la 10 i l'11 i ja saps si pesa més o menys: es pesa la 9 contra la 10.",
+            "Si ha baixat l'esquerra: 1 2 5 contra 3 6 9. Cada resultat deixa 3 casos o menys, i la tercera pesada els separa. Prova-ho amb la balança.",
+            "Amb n pesades es poden resoldre fins a (3ⁿ − 3)/2 monedes: 12 amb 3 pesades i 39 amb 4 (Freeman Dyson, 1946).",
+        ],
+        "cs": "Les tres cases", "cs_sub": "unir sense creuar: impossible al pla, possible en un tor",
+        "cs_desc": "Uneix cadascuna de tres cases amb l'aigua, la llum i el gas sense que es creui cap línia. Al paper no es pot. En un dònut, sí.",
+        "cs_p": "Dibuixa les nou connexions sense creuaments. Primer al pla, després al tor.",
+        "pla": "Pla", "tor": "Tor", "cdesfes": "Esborra l'última", "esborra": "Esborra-ho tot", "csol": "Mostra una solució",
+        "cs_per": "Per què no es pot al pla", "cs_per_l": [
+            "És el graf K₃,₃: dos grups de tres punts i cada punt d'un grup unit als tres de l'altre. Henry Dudeney el va popularitzar com a enigma a principis del segle XX.",
+            "Si es pogués dibuixar al pla, la fórmula d'Euler (V − A + C = 2) donaria 6 − 9 + C = 2, és a dir, C = 5 regions.",
+            "Però cada regió té almenys 4 costats, perquè un camí tancat ha d'alternar cases i subministraments. Cada línia separa dues regions, així que 2 · 9 ≥ 4 · 5, és a dir, 18 ≥ 20. Fals: no es pot.",
+            "Kazimierz Kuratowski va demostrar el 1930 que un graf es pot dibuixar sense creuaments al pla si i només si no conté, en el fons, ni K₃,₃ ni K₅.",
+            "En un tor la fórmula és V − A + C = 0 i el compte ja no ho impedeix: sobre una tassa amb nansa es pot fer.",
+        ],
+        "cr": "Llumins", "cr_sub": "mou-ne un o dos i arregla la igualtat",
+        "cr_desc": "Una operació feta amb llumins, com els números d'un rellotge digital, que és falsa. Mou un llumí, o dos, perquè sigui certa.",
+        "cr_p": "Toca un llumí per agafar-lo i un forat per deixar-lo.",
+        "k1": "Mou-ne 1", "k2": "Mou-ne 2", "nou": "Una altra", "torna": "Torna a començar", "rsol": "Mostra la solució",
+        "cr_per": "Com es fan", "cr_per_l": [
+            "Cada xifra té 7 forats, com en un rellotge digital. Un llumí pot passar d'un forat a un altre de la mateixa xifra (el 6 es converteix en 0 o en 9) o a una altra xifra o al signe (el + es converteix en −).",
+            "Els reptes es fabriquen sols: es parteix d'una igualtat certa, es mouen llumins a l'atzar fins a tenir-ne una de falsa en què tot es llegeix bé, i es comprova que no s'arregla amb menys moviments.",
+            "Hi pot haver més d'una solució: qualsevol que deixi la igualtat certa val.",
+            "Un bon truc: compta quants llumins té cada número. L'1 en té 2, el 7 en té 3, el 4 en té 4, el 2, el 3 i el 5 en tenen 5, el 0, el 6 i el 9 en tenen 6 i el 8 en té 7.",
+        ],
+        "mg": "Quadrats màgics", "mg_sub": "el 15 del Lo Shu, el 34 de Dürer i el 33 de la Sagrada Família",
+        "mg_desc": "Col·loca de l'1 al 9 perquè tot sumi 15, construeix quadrats grans amb el mètode siamès i busca les sumes amagades dels quadrats de Dürer i de la Sagrada Família.",
+        "mg_p": "Tria un quadrat. El de 3 × 3, omple'l tu.",
+        "lo": "3 × 3", "si": "Mètode siamès", "du": "Dürer", "sf": "Sagrada Família", "mbuida": "Buida", "ant": "Anterior", "seg": "Grup següent",
+        "mg_per": "Una mica d'història", "mg_per_l": [
+            "Segons la llegenda xinesa, el quadrat de 3 × 3 (Lo Shu) va aparèixer dibuixat a la closca d'una tortuga que va sortir del riu Luo. És l'únic de 3 × 3, llevat de girs i simetries: el 5 sempre al centre.",
+            "La constant d'un quadrat n × n amb els nombres de l'1 al n² és n(n² + 1)/2: 15, 34, 65, 111…",
+            "El mètode siamès el va portar a Europa Simon de La Loubère el 1693, d'un viatge a Siam (l'actual Tailàndia). Funciona per a qualsevol n senar.",
+            "Hi ha 880 quadrats màgics de 4 × 4 (Bernard Frénicle de Bessy, 1693). El de Dürer suma 34 de moltíssimes maneres, i a la fila de baix s'hi llegeix 1514, l'any del gravat.",
+            "El de Subirachs no és «normal»: repeteix nombres perquè la constant sigui 33. Hi ha 310 grups de caselles de qualsevol mida que sumen 33.",
+        ],
+        "pd": "El quadrat que falta", "pd_sub": "les peces són les mateixes, però apareix un forat",
+        "pd_desc": "Quatre peces formen un triangle. Es recol·loquen i sobra un quadradet. D'on surt? I un quadrat de 64 que es converteix en un rectangle de 65.",
+        "pd_p": "Prem «Canvia les peces» i busca on és el truc.",
+        "cu": "Triangle de Curry", "fi": "64 = 65", "canvia": "Canvia les peces", "recta": "Dibuixa la recta de veritat",
+        "pd_per": "On és el truc", "pd_per_l": [
+            "Cap de les dues figures no és un triangle: els dos triangles de colors tenen pendents 3/8 i 2/5, molt semblants però diferents. La «hipotenusa» és una línia trencada que no es veu a primer cop d'ull.",
+            "Entre les dues posicions hi ha un paral·lelogram finíssim d'àrea 1: just el quadradet que «desapareix».",
+            "Paul Curry, un mag afeccionat de Nova York, el va presentar el 1953.",
+            "El de 64 = 65 fa servir nombres de Fibonacci (3, 5, 8, 13…). La identitat de Cassini diu que el quadrat d'un es diferencia en 1 del producte dels seus veïns. Per això funciona amb 5, 8 i 13, i amb qualsevol trio seguit.",
+        ],
+    },
+    "en": {
+        "sec": "Puzzles",
+        "qz": "The 15 puzzle", "qz_sub": "sliding tiles and a parity that never changes",
+        "qz_desc": "Put the tiles in order by sliding them. Half of all positions cannot be solved, and a parity count tells you before you start.",
+        "qz_p": "Slide the tiles until they are in order. Watch the parity: it tells you whether it can be done before you try.",
+        "barreja": "Shuffle", "loyd": "Loyd's trap",
+        "qz_per": "Why half cannot be solved", "qz_per_l": [
+            "Each move swaps the gap with a tile: it changes the parity of the permutation (even ↔ odd) and, at the same time, the distance from the gap to its corner goes up or down by 1. The sum of the two parities never changes.",
+            "In the solved position both are even. If the sum is odd in a position, there is no way to reach the solved one. That is why swapping 14 and 15 makes it impossible: it is a single swap of two tiles, with the gap in place.",
+            "W. W. Johnson and W. E. Story proved it in 1879. Exactly half the positions are solvable: 16!/2, about 10.5 trillion.",
+            "The puzzle was a craze in 1880. Sam Loyd claimed he had invented it (he had not: Noyes Chapman did) and offered a prize for solving the 14–15 position, knowing nobody would ever claim it.",
+            "Today we know that any solvable position can be solved in 80 moves or fewer. The 3 × 3 version has 181,440 solvable positions and none needs more than 31.",
+        ],
+        "rc": "The wolf, the goat and the cabbage", "rc_sub": "crossing the river and the graph of states",
+        "rc_desc": "A boatman must cross with a wolf, a goat and a cabbage, and the boat holds only one of them. Below, every possible state as a graph.",
+        "rc_p": "Get all three to the other bank without leaving the wolf alone with the goat or the goat alone with the cabbage.",
+        "creua": "Cross", "desfes": "Undo", "reinicia": "Start again", "solucio": "Show the solution",
+        "rc_per": "The puzzle and its graph", "rc_per_l": [
+            "It appears in a book of problems for students attributed to Alcuin of York, around the year 800. It is more than 1,200 years old.",
+            "Each state says which bank everyone is on: 2⁴ = 16 possibilities. Six are dangerous (the boatman is away and someone eats someone), so 10 remain.",
+            "Two states are joined if one crossing takes you from one to the other. The puzzle is to find a path in that graph, and the shortest one has 7 crossings.",
+            "There are exactly two solutions with 7 crossings: on the third trip you can take the wolf or the cabbage. The key is that the goat has to go back once.",
+        ],
+        "gr": "The water jugs", "gr_sub": "measuring litres with the greatest common divisor",
+        "gr_desc": "With a 3-litre jug and a 5-litre jug, with no marks, how do you measure 4 litres? Fill, empty and pour. And find out when it is impossible.",
+        "gr_p": "Choose a challenge and get the exact amount in one of the two jugs.",
+        "oa": "Fill A", "ob": "Fill B", "va": "Empty A", "vb": "Empty B", "ab": "A → B", "ba": "B → A", "gsol": "Shortest solution",
+        "gr_per": "Which amounts can be measured", "gr_per_l": [
+            "Anything you can have in a jug has the form ax + by, with x and y whole numbers (positive or negative): filling adds, emptying subtracts.",
+            "Bézout's identity says that the numbers of that form are exactly the multiples of the greatest common divisor of a and b. With 6 and 9 (gcd 3), you will never get 4 litres.",
+            "If the gcd is 1, any whole amount up to the big jug can be measured. A trick that always works: fill the small one, pour it into the big one and, when the big one is full, empty it.",
+            "The shortest solution is found as on a map: from (0, 0), every state one step away is tried, then two steps… The first one with the target amount is the nearest.",
+            "Niccolò Tartaglia already posed in the 16th century how to split 8 litres into two equal parts with jugs of 5 and 3.",
+        ],
+        "rn": "The eight queens", "rn_sub": "placing them without attacks, and backtracking",
+        "rn_desc": "Place eight queens on a chessboard so that none attacks another. There are 92 ways. And watch how a computer finds them by trying and going back.",
+        "rn_p": "Place the queens yourself or watch the algorithm search for them, step by step.",
+        "juga": "Play", "busca": "Backtracking", "pas": "Step", "anima": "Animate", "vel": "Speed", "buida": "Clear the board",
+        "rn_per": "The problem", "rn_per_l": [
+            "The chess composer Max Bezzel posed it in 1848. In 1850 Franz Nauck gave all 92 solutions, and Gauss was interested too.",
+            "If solutions that are rotations or reflections of another are not counted as different, 12 essentially different ones remain.",
+            "Backtracking places one queen per row. If a row has no free column, it goes back to the previous row and moves that queen. It is the same idea computers use to solve sudokus.",
+            "With n queens on an n × n board there is a solution for every n except 2 and 3. For n = 4 there are 2; for n = 6, only 4; for n = 7, 40.",
+        ],
+        "cv": "The knight's tour", "cv_sub": "covering the whole board, and Warnsdorff's rule",
+        "cv_desc": "Make the chess knight visit every square exactly once. If you get stuck, Warnsdorff's rule finishes it for you.",
+        "cv_p": "Choose where the knight starts and jump from square to square without repeating any.",
+        "pistes": "Warnsdorff hints", "warns": "Finish with Warnsdorff",
+        "cv_per": "Tours and the rule", "cv_per_l": [
+            "It is one of the oldest chess problems: it appears in Arabic and Indian texts more than a thousand years old. Euler studied it in 1759.",
+            "H. C. von Warnsdorff's rule (1823): always jump to the square with the fewest onward jumps. The awkward squares are visited early and are not left stranded. The hints show that number on each square.",
+            "The knight changes colour on every jump. On an odd board, like the 5 × 5, one colour has one more square, so you must start on that colour and the tour cannot be closed.",
+            "On the 8 × 8 board there are about 13 trillion closed tours (Brendan McKay counted them in 1997).",
+        ],
+        "mn": "The twelve coins", "mn_sub": "finding the fake with three weighings",
+        "mn_desc": "One of twelve coins is fake: it is heavier or lighter. With three weighings on a two-pan balance, find out which one it is and how it weighs.",
+        "mn_p": "Put coins on the pans and weigh. Careful: the balance does not decide which coin is fake until the end, so only a sure-fire strategy works.",
+        "m12": "12 coins · 3 weighings", "m9": "9 coins · 2 weighings (heavier)", "pesa": "Weigh", "treu": "Take the coins off", "veure": "Show how many possibilities are left", "pmes": "Heavier", "pmenys": "Lighter",
+        "mn_per": "A strategy", "mn_per_l": [
+            "There are 24 possibilities (12 coins × heavier or lighter) and each weighing has 3 outcomes: with 3 weighings, 3 · 3 · 3 = 27 cases. That is only just enough, so each weighing must split the possibilities into three nearly equal groups.",
+            "First: 1 2 3 4 against 5 6 7 8. If they balance, the fake is among 9 to 12 (8 possibilities). If not, it is among 1 to 8 and you know which way it would tip (also 8).",
+            "If they balanced: 9 10 11 against 1 2 3 (genuine). If they balance again, it is 12 and the last weighing tells you whether it is heavier or lighter. If not, it is among 9, 10 and 11 and you know whether it is heavier or lighter: weigh 9 against 10.",
+            "If the left side went down: 1 2 5 against 3 6 9. Each outcome leaves 3 cases or fewer, and the third weighing separates them. Try it on the balance.",
+            "With n weighings you can solve up to (3ⁿ − 3)/2 coins: 12 with 3 weighings and 39 with 4 (Freeman Dyson, 1946).",
+        ],
+        "cs": "The three utilities", "cs_sub": "joining without crossings: impossible on the plane, possible on a torus",
+        "cs_desc": "Connect each of three houses to water, power and gas without any lines crossing. On paper it cannot be done. On a doughnut, it can.",
+        "cs_p": "Draw the nine connections with no crossings. First on the plane, then on the torus.",
+        "pla": "Plane", "tor": "Torus", "cdesfes": "Delete the last", "esborra": "Delete all", "csol": "Show a solution",
+        "cs_per": "Why it cannot be done on the plane", "cs_per_l": [
+            "It is the graph K₃,₃: two groups of three points, with every point in one group joined to all three in the other. Henry Dudeney made it popular as a puzzle in the early 20th century.",
+            "If it could be drawn on the plane, Euler's formula (V − E + F = 2) would give 6 − 9 + F = 2, so F = 5 regions.",
+            "But every region has at least 4 sides, because a closed path must alternate houses and utilities. Each line borders two regions, so 2 · 9 ≥ 4 · 5, that is, 18 ≥ 20. False: it cannot be done.",
+            "Kazimierz Kuratowski proved in 1930 that a graph can be drawn on the plane without crossings if and only if it does not contain, deep down, either K₃,₃ or K₅.",
+            "On a torus the formula is V − E + F = 0 and the count no longer forbids it: it can be done on a mug with a handle.",
+        ],
+        "cr": "Matchsticks", "cr_sub": "move one or two and fix the equation",
+        "cr_desc": "A sum made of matchsticks, like the digits on a digital clock, that is false. Move one match, or two, to make it true.",
+        "cr_p": "Tap a match to pick it up and a gap to put it down.",
+        "k1": "Move 1", "k2": "Move 2", "nou": "Another", "torna": "Start again", "rsol": "Show the solution",
+        "cr_per": "How they are made", "cr_per_l": [
+            "Each digit has 7 slots, as on a digital clock. A match can go from one slot to another in the same digit (6 turns into 0 or 9), to another digit or to the sign (+ turns into −).",
+            "The challenges make themselves: starting from a true equation, matches are moved at random until there is a false one where everything can still be read, and it is checked that it cannot be fixed with fewer moves.",
+            "There may be more than one solution: any that makes the equation true counts.",
+            "A good trick: count how many matches each digit has. 1 has 2, 7 has 3, 4 has 4, 2, 3 and 5 have 5, 0, 6 and 9 have 6 and 8 has 7.",
+        ],
+        "mg": "Magic squares", "mg_sub": "the 15 of the Lo Shu, Dürer's 34 and the Sagrada Família's 33",
+        "mg_desc": "Place 1 to 9 so that everything adds up to 15, build large squares with the Siamese method and find the hidden sums in Dürer's square and the Sagrada Família's.",
+        "mg_p": "Choose a square. Fill in the 3 × 3 one yourself.",
+        "lo": "3 × 3", "si": "Siamese method", "du": "Dürer", "sf": "Sagrada Família", "mbuida": "Clear", "ant": "Previous", "seg": "Next group",
+        "mg_per": "A little history", "mg_per_l": [
+            "According to Chinese legend, the 3 × 3 square (Lo Shu) appeared drawn on the shell of a turtle that came out of the river Luo. It is the only 3 × 3 one, apart from rotations and reflections: 5 is always in the middle.",
+            "The constant of an n × n square with the numbers 1 to n² is n(n² + 1)/2: 15, 34, 65, 111…",
+            "Simon de La Loubère brought the Siamese method to Europe in 1693, from a journey to Siam (now Thailand). It works for any odd n.",
+            "There are 880 magic squares of order 4 (Bernard Frénicle de Bessy, 1693). Dürer's adds up to 34 in a great many ways, and the bottom row reads 1514, the year of the engraving.",
+            "Subirachs's is not a “normal” one: it repeats numbers so that the constant is 33. There are 310 groups of squares of any size that add up to 33.",
+        ],
+        "pd": "The missing square", "pd_sub": "the same pieces, but a hole appears",
+        "pd_desc": "Four pieces make a triangle. They are rearranged and one little square is left over. Where does it come from? And a square of 64 that turns into a rectangle of 65.",
+        "pd_p": "Press “Switch the pieces” and look for the trick.",
+        "cu": "Curry's triangle", "fi": "64 = 65", "canvia": "Switch the pieces", "recta": "Draw the true straight line",
+        "pd_per": "Where the trick is", "pd_per_l": [
+            "Neither figure is a triangle: the two coloured triangles have slopes 3/8 and 2/5, very close but not equal. The “hypotenuse” is a bent line that the eye does not notice.",
+            "Between the two positions there is a very thin parallelogram of area 1: exactly the little square that “disappears”.",
+            "Paul Curry, an amateur magician from New York, presented it in 1953.",
+            "The 64 = 65 one uses Fibonacci numbers (3, 5, 8, 13…). Cassini's identity says that the square of one differs by 1 from the product of its neighbours. That is why it works with 5, 8 and 13, and with any three in a row.",
+        ],
+    },
+}
+
+
+def _pag8(lang, slug, k, cos, js):
+    v = V8[lang]
+    return pagina(lang, f"/docencia/juegos/{slug}/", v[k], v[k + "_desc"], migues(lang), cos,
+                  extra_head=f'<script defer src="/assets/js/{js}.js?v={V}"></script>\n')
+
+
+def quinze(lang):
+    v = V8[lang]
+    cos = capcalera(lang, v["qz"], v["qz_p"]) + f"""
+    <div id="quinze" class="jc-app qz">
+      <div class="dn-eines">
+        {seg("data-n", [(3, "3 × 3"), (4, "4 × 4")], v["qz"])}
+        <span class="dn-espai"></span>
+        <button type="button" class="btn btn-secondary" id="qz-loyd">{v["loyd"]}</button>
+        <button type="button" class="btn dn-primari" id="qz-barreja">{v["barreja"]}</button>
+      </div>
+      <canvas class="jc-cv qz-cv" id="qz-cv"></canvas>
+      <p class="kb-msg" id="qz-msg" role="status"></p>
+      <dl class="gl-dades" id="qz-dades"></dl>
+    </div>
+""" + plec(v["qz_per"], v["qz_per_l"])
+    return _pag8(lang, "puzzle-15", "qz", cos, "quinze")
+
+
+def riu(lang):
+    v = V8[lang]
+    cos = capcalera(lang, v["rc"], v["rc_p"]) + f"""
+    <div id="riu" class="jc-app rc">
+      <div class="rc-escena">
+        <div class="rc-riba" id="rc-e"></div>
+        <div class="rc-riu"><div class="rc-barca" id="rc-barca"></div></div>
+        <div class="rc-riba" id="rc-d"></div>
+      </div>
+      <div class="dn-accions">
+        <button type="button" class="btn dn-primari" id="rc-creua">{v["creua"]}</button>
+        <button type="button" class="btn btn-secondary" id="rc-desfes">{v["desfes"]}</button>
+        <button type="button" class="btn btn-secondary" id="rc-reinicia">{v["reinicia"]}</button>
+        <button type="button" class="btn btn-secondary" id="rc-solucio">{v["solucio"]}</button>
+      </div>
+      <p class="kb-msg" id="rc-msg" role="status"></p>
+      <dl class="gl-dades" id="rc-dades"></dl>
+      <p class="qc-estat" id="rc-graf-t"></p>
+      <canvas class="jc-cv" id="rc-cv"></canvas>
+    </div>
+""" + plec(v["rc_per"], v["rc_per_l"])
+    return _pag8(lang, "lobo-cabra-col", "rc", cos, "riu")
+
+
+def gerres(lang):
+    v = V8[lang]
+    reptes = [(i, f"{a} · {b} → {t}") for i, (a, b, t) in enumerate(((3, 5, 4), (5, 7, 6), (4, 9, 6), (7, 11, 2), (6, 9, 4)))]
+    ops = "".join(f'<button type="button" class="btn btn-secondary" data-op="{o}">{v[k]}</button>' for o, k in (("oa", "oa"), ("ob", "ob"), ("ba", "va"), ("bb", "vb"), ("ab", "ab"), ("ba2", "ba")))
+    cos = capcalera(lang, v["gr"], v["gr_p"]) + f"""
+    <div id="gerres" class="jc-app gr">
+      <div class="dn-eines">
+        {seg("data-r", reptes, v["gr"])}
+      </div>
+      <canvas class="jc-cv" id="gr-cv"></canvas>
+      <div class="dn-accions gr-ops">{ops}</div>
+      <div class="dn-accions">
+        <button type="button" class="btn btn-secondary" id="gr-reinicia">{v["reinicia"]}</button>
+        <button type="button" class="btn dn-primari" id="gr-sol">{v["gsol"]}</button>
+      </div>
+      <p class="kb-msg" id="gr-msg" role="status"></p>
+      <dl class="gl-dades" id="gr-dades"></dl>
+    </div>
+""" + plec(v["gr_per"], v["gr_per_l"])
+    return _pag8(lang, "jarras", "gr", cos, "gerres")
+
+
+def reines(lang):
+    v = V8[lang]
+    cos = capcalera(lang, v["rn"], v["rn_p"]) + f"""
+    <div id="reines" class="jc-app rn" data-tab="juga">
+      <div class="dn-eines">
+        {seg("data-tab", [("juga", v["juga"]), ("busca", v["busca"])], v["rn"])}
+        {seg("data-n", [(n, f"{n} × {n}") for n in (4, 5, 6, 7, 8)], v["rn"])}
+      </div>
+      <div class="dn-eines rn-bt">
+        <label class="dn-camp">{v["vel"]} <input type="range" id="rn-vel" min="1" max="5" value="3"></label>
+        <span class="dn-espai"></span>
+        <button type="button" class="btn btn-secondary" id="rn-pas">{v["pas"]}</button>
+        <button type="button" class="btn dn-primari" id="rn-juga">{v["anima"]}</button>
+      </div>
+      <canvas class="jc-cv rn-cv" id="rn-cv"></canvas>
+      <p class="kb-msg" id="rn-msg" role="status"></p>
+      <dl class="gl-dades" id="rn-dades"></dl>
+      <div class="dn-accions"><button type="button" class="btn btn-secondary" id="rn-buida">{v["buida"]}</button></div>
+    </div>
+""" + plec(v["rn_per"], v["rn_per_l"])
+    return _pag8(lang, "ocho-reinas", "rn", cos, "reines")
+
+
+def cavall(lang):
+    v = V8[lang]
+    cos = capcalera(lang, v["cv"], v["cv_p"]) + f"""
+    <div id="cavall" class="jc-app cvl">
+      <div class="dn-eines">
+        {seg("data-n", [(n, f"{n} × {n}") for n in (5, 6, 7, 8)], v["cv"])}
+        <label class="dn-camp"><input type="checkbox" id="cv-pistes"> {v["pistes"]}</label>
+      </div>
+      <canvas class="jc-cv rn-cv" id="cv-cv"></canvas>
+      <p class="kb-msg" id="cv-msg" role="status"></p>
+      <dl class="gl-dades" id="cv-dades"></dl>
+      <div class="dn-accions">
+        <button type="button" class="btn btn-secondary" id="cv-desfes">{v["desfes"]}</button>
+        <button type="button" class="btn btn-secondary" id="cv-reinicia">{v["reinicia"]}</button>
+        <button type="button" class="btn dn-primari" id="cv-warns">{v["warns"]}</button>
+      </div>
+    </div>
+""" + plec(v["cv_per"], v["cv_per_l"])
+    return _pag8(lang, "salto-caballo", "cv", cos, "cavall")
+
+
+def monedes(lang):
+    v = V8[lang]
+    cos = capcalera(lang, v["mn"], v["mn_p"]) + f"""
+    <div id="monedes" class="jc-app mn">
+      <div class="dn-eines">
+        {seg("data-m", [(12, v["m12"]), (9, v["m9"])], v["mn"])}
+        <label class="dn-camp"><input type="checkbox" id="mn-veure"> {v["veure"]}</label>
+      </div>
+      <canvas class="jc-cv" id="mn-cv"></canvas>
+      <div class="mn-monedes" id="mn-monedes"></div>
+      <div class="dn-accions">
+        <button type="button" class="btn dn-primari" id="mn-pesa">{v["pesa"]}</button>
+        <button type="button" class="btn btn-secondary" id="mn-treu">{v["treu"]}</button>
+        <button type="button" class="btn btn-secondary" id="mn-reinicia">{v["reinicia"]}</button>
+      </div>
+      <div class="dn-accions" id="mn-signe" hidden>
+        <button type="button" class="btn dn-primari" id="mn-mes">{v["pmes"]}</button>
+        <button type="button" class="btn dn-primari" id="mn-menys">{v["pmenys"]}</button>
+      </div>
+      <p class="kb-msg" id="mn-msg" role="status"></p>
+      <dl class="gl-dades" id="mn-dades"></dl>
+      <ol class="mn-hist" id="mn-hist"></ol>
+    </div>
+""" + plec(v["mn_per"], v["mn_per_l"])
+    return _pag8(lang, "doce-monedas", "mn", cos, "monedes")
+
+
+def cases(lang):
+    v = V8[lang]
+    cos = capcalera(lang, v["cs"], v["cs_p"]) + f"""
+    <div id="cases" class="jc-app cs" data-tab="pla">
+      <div class="dn-eines">
+        {seg("data-tab", [("pla", v["pla"]), ("tor", v["tor"])], v["cs"])}
+        <span class="dn-espai"></span>
+        <button type="button" class="btn btn-secondary" id="cs-desfes">{v["cdesfes"]}</button>
+        <button type="button" class="btn btn-secondary" id="cs-esborra">{v["esborra"]}</button>
+        <button type="button" class="btn dn-primari" id="cs-sol">{v["csol"]}</button>
+      </div>
+      <canvas class="jc-cv jc-mou" id="cs-cv"></canvas>
+      <p class="kb-msg" id="cs-msg" role="status"></p>
+      <dl class="gl-dades" id="cs-dades"></dl>
+    </div>
+""" + plec(v["cs_per"], v["cs_per_l"])
+    return _pag8(lang, "tres-casas", "cs", cos, "cases")
+
+
+def cerilles(lang):
+    v = V8[lang]
+    cos = capcalera(lang, v["cr"], v["cr_p"]) + f"""
+    <div id="cerilles" class="jc-app crl">
+      <div class="dn-eines">
+        {seg("data-k", [(1, v["k1"]), (2, v["k2"])], v["cr"])}
+        <span class="dn-espai"></span>
+        <button type="button" class="btn dn-primari" id="cr-nou">{v["nou"]}</button>
+      </div>
+      <canvas class="jc-cv" id="cr-cv"></canvas>
+      <p class="kb-msg" id="cr-msg" role="status"></p>
+      <dl class="gl-dades" id="cr-dades"></dl>
+      <div class="dn-accions">
+        <button type="button" class="btn btn-secondary" id="cr-reinicia">{v["torna"]}</button>
+        <button type="button" class="btn btn-secondary" id="cr-sol">{v["rsol"]}</button>
+      </div>
+    </div>
+""" + plec(v["cr_per"], v["cr_per_l"])
+    return _pag8(lang, "cerillas", "cr", cos, "cerilles")
+
+
+def magics(lang):
+    v = V8[lang]
+    tecles = "".join(f'<button type="button" data-v="{n}">{n}</button>' for n in range(1, 10)) + '<button type="button" data-v="0">×</button>'
+    cos = capcalera(lang, v["mg"], v["mg_p"]) + f"""
+    <div id="magics" class="jc-app mg" data-tab="lo">
+      <div class="dn-eines">
+        {seg("data-tab", [(k, v[k]) for k in ("lo", "si", "du", "sf")], v["mg"])}
+      </div>
+      <div class="mg-lo-v">
+        <div class="mg-g" id="mg-lo"></div>
+        <div class="mg-teclat" id="mg-teclat">{tecles}</div>
+        <div class="mg-sumes" id="mg-sumes"></div>
+        <p class="kb-msg" id="mg-msg" role="status"></p>
+        <div class="dn-accions"><button type="button" class="btn btn-secondary" id="mg-buida">{v["mbuida"]}</button></div>
+      </div>
+      <div class="mg-si-v">
+        <div class="dn-eines">
+          {seg("data-n", [(n, f"{n} × {n}") for n in (3, 5, 7)], v["si"])}
+          <span class="dn-espai"></span>
+          <button type="button" class="btn btn-secondary" id="mg-si-pas">{V8[lang]["pas"]}</button>
+          <button type="button" class="btn dn-primari" id="mg-si-juga">{V8[lang]["anima"]}</button>
+        </div>
+        <div class="mg-g" id="mg-si"></div>
+        <p class="kb-msg" id="mg-si-msg" role="status"></p>
+        <dl class="gl-dades" id="mg-si-dades"></dl>
+      </div>
+      <div class="mg-q-v">
+        <p class="qc-estat" id="mg-q-txt"></p>
+        <div class="mg-g" id="mg-q"></div>
+        <p class="kb-msg ok" id="mg-q-msg" role="status"></p>
+        <div class="dn-accions">
+          <button type="button" class="btn btn-secondary" id="mg-q-ant">{v["ant"]}</button>
+          <button type="button" class="btn dn-primari" id="mg-q-seg">{v["seg"]}</button>
+        </div>
+        <dl class="gl-dades" id="mg-q-dades"></dl>
+      </div>
+    </div>
+""" + plec(v["mg_per"], v["mg_per_l"])
+    return _pag8(lang, "cuadrados-magicos", "mg", cos, "magics")
+
+
+def perdut(lang):
+    v = V8[lang]
+    cos = capcalera(lang, v["pd"], v["pd_p"]) + f"""
+    <div id="perdut" class="jc-app pd" data-tab="cu">
+      <div class="dn-eines">
+        {seg("data-tab", [("cu", v["cu"]), ("fi", v["fi"])], v["pd"])}
+        <span class="pd-f">{seg("data-f", [(5, "2 · 3 · 5"), (8, "3 · 5 · 8"), (13, "5 · 8 · 13")], v["fi"])}</span>
+      </div>
+      <div class="dn-eines">
+        <label class="dn-camp"><input type="checkbox" id="pd-recta"> {v["recta"]}</label>
+        <span class="dn-espai"></span>
+        <button type="button" class="btn dn-primari" id="pd-canvia">{v["canvia"]}</button>
+      </div>
+      <canvas class="jc-cv" id="pd-cv"></canvas>
+      <p class="kb-msg" id="pd-msg" role="status"></p>
+      <dl class="gl-dades" id="pd-dades"></dl>
+    </div>
+""" + plec(v["pd_per"], v["pd_per_l"])
+    return _pag8(lang, "cuadrado-perdido", "pd", cos, "perdut")
+
+
+NOUS8 = (("puzzle-15", quinze), ("lobo-cabra-col", riu), ("jarras", gerres), ("ocho-reinas", reines), ("salto-caballo", cavall),
+         ("doce-monedas", monedes), ("tres-casas", cases), ("cerillas", cerilles), ("cuadrados-magicos", magics), ("cuadrado-perdido", perdut))
+
+
 
 # ─── Les targetes del racó (l'Àlex, 16/12/2026: «cambiar la vista a cards»).
 # Una sola llista per al hub i per al full de /docencia/ (build_docencia_index.py
@@ -2781,13 +3356,23 @@ ICONES_JOCS = {
     "galeria-arte": '<path d="M3 20V8l4 4V4l5 6 3-6 3 7 3-3v12z"/><circle cx="12" cy="15" r="1.4" fill="currentColor"/>',
     "sumas-sin-palabras": '<rect x="3" y="3" width="4" height="4"/><path d="M3 7v4h8V3H7M3 11v4h12V3h-4M3 15v6h18V3h-6"/>',
     "hotel-hilbert": '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2M11 21v-3h2v3"/>',
+    "puzzle-15": '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/><path d="M15.8 15.8h4.4v4.4h-4.4z" fill="currentColor" stroke="none" opacity=".25"/>',
+    "lobo-cabra-col": '<path d="M2 17c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0 2-.5 2-.5"/><path d="M6 13h12l-2 3H8z"/><path d="M12 13V6l4 3h-4"/>',
+    "jarras": '<path d="M4 6h6v14H4zM13 3h7v17h-7z"/><path d="M4 14h6M13 12h7"/>',
+    "ocho-reinas": '<path d="M5 18l-1.5-9 4.5 4 4-7 4 7 4.5-4L19 18z"/><path d="M5 21h14"/>',
+    "salto-caballo": '<path d="M7 21h11v-2c0-4-2-6-2-9l1.5-3L14 5l-2-2-1 3C8 7 6 10 6 13l3 .5 2-1.5-2 4-2 3z"/>',
+    "doce-monedas": '<path d="M12 4v15M7 20h10M4 7h16"/><path d="M4 7l-2.5 6h5zM20 7l-2.5 6h5z"/><circle cx="4" cy="11" r="1"/><circle cx="20" cy="11" r="1"/>',
+    "tres-casas": '<path d="M2 7l3-3 3 3v3H2zM9 7l3-3 3 3v3H9zM16 7l3-3 3 3v3h-6z"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M5 10v7M12 10l-6 7.5M19 10l-6.5 7.5"/>',
+    "cerillas": '<path d="M5 4v7M5 13v7M5 4h6M11 4v7M5 12h6M14 12h6M17 9v6"/><circle cx="5" cy="4" r="1.2" fill="currentColor"/><circle cx="11" cy="4" r="1.2" fill="currentColor"/>',
+    "cuadrados-magicos": '<rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18M3 3l18 18"/>',
+    "cuadrado-perdido": '<path d="M2 20h20L2 9z"/><path d="M13 20v-4h4v4" stroke-dasharray="1.5 1.5"/>',
     "levitron": '<rect x="3" y="18" width="18" height="3" rx="1"/><path d="M6 10.5h12l-1.5 2h-9zM12 10.5V7M12 12.5v1.5"/><path d="M8 15.5h.01M12 15.5h.01M16 15.5h.01"/>',
 }
 
 
 def fitxes(lang):
     """[(títol de la secció, [(slug, nom, sub, desc)])]."""
-    t, x, y, z, w, v6, v7 = T[lang], X[lang], Y[lang], Z[lang], W[lang], V6[lang], V7[lang]
+    t, x, y, z, w, v6, v7, v8 = T[lang], X[lang], Y[lang], Z[lang], W[lang], V6[lang], V7[lang], V8[lang]
     e = lambda d, k: (d[k], d[k + "_sub"], d[k + "_desc"])
     return [
         (z["sec"], [("cifras", t["diana"], t["diana_sub"], t["diana_desc"])] + [(s, *e(z, k)) for s, k in (
@@ -2802,6 +3387,8 @@ def fitxes(lang):
                     + [("mobius", *e(w, "mb")), ("fractales", *e(w, "fr")), ("teselaciones", *e(w, "ts"))]),
         (v7["teo"], [(sl, *e(v7, k)) for sl, k in (("pitagoras", "pt"), ("infinitos-primos", "pm"), ("formula-euler", "fe"), ("teorema-pick", "pk"), ("napoleon-morley", "nm"),
                      ("recta-euler", "re"), ("galeria-arte", "ga"), ("sumas-sin-palabras", "ss"), ("hotel-hilbert", "hh"))]),
+        (v8["sec"], [(sl, *e(v8, k)) for sl, k in (("puzzle-15", "qz"), ("lobo-cabra-col", "rc"), ("jarras", "gr"), ("ocho-reinas", "rn"), ("salto-caballo", "cv"),
+                     ("doce-monedas", "mn"), ("tres-casas", "cs"), ("cerillas", "cr"), ("cuadrados-magicos", "mg"), ("cuadrado-perdido", "pd"))]),
         (w["fis"], [("rattleback", *e(w, "rb")), ("tippe-top", *e(w, "tt")), ("levitron", *e(w, "lv"))]),
     ]
 
@@ -2996,7 +3583,7 @@ def main():
         (base / "cifras").mkdir(parents=True, exist_ok=True)
         (base / "index.html").write_text(hub(lang), encoding="utf-8")
         (base / "cifras/index.html").write_text(diana(lang), encoding="utf-8")
-        for slug, fn in (("monty-hall", monty), ("galton", galton), ("konigsberg", konigsberg), ("hanoi", hanoi), ("collatz", collatz), ("cumpleanos", aniversari), ("buffon", buffon), ("caos", caos), ("nim", nim), ("haz-24", fes24), ("contrarreloj", contrarrellotge), ("cadena", cadena), ("estimacion", estimacio), ("piramide", piramide), ("ecuaciones", equacions)) + NOUS + NOUS6 + NOUS7:
+        for slug, fn in (("monty-hall", monty), ("galton", galton), ("konigsberg", konigsberg), ("hanoi", hanoi), ("collatz", collatz), ("cumpleanos", aniversari), ("buffon", buffon), ("caos", caos), ("nim", nim), ("haz-24", fes24), ("contrarreloj", contrarrellotge), ("cadena", cadena), ("estimacion", estimacio), ("piramide", piramide), ("ecuaciones", equacions)) + NOUS + NOUS6 + NOUS7 + NOUS8:
             (base / slug).mkdir(parents=True, exist_ok=True)
             (base / slug / "index.html").write_text(fn(lang), encoding="utf-8")
         print(f"  ✓ {base.relative_to(REPO)}/ (hub i cifras)")
