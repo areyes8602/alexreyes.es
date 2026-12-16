@@ -28,7 +28,7 @@
       aquest_mes: 'Aquest mes', res_mes: 'Res apuntat aquest mes.',
       ara_som: 'Ara som a la unitat @ de @', apunts_ultima: "Apunts de l'última classe", deures_prop: 'Deures per a la propera classe',
       deures_dia: 'Deures per al @', posats: 'Posats el @', ultimes: 'Últimes classes', totes: 'Totes',
-      cap_ex_ara: 'Cap examen anunciat de moment.', mat_u: 'Material de la unitat', mat_te: "Teoria de la unitat", mat_ap: "Apunts de classe", mat_ms: "Manuscrits de classe", mat_dte: "l'essencial, igual cada curs", mat_dap: "les classes d'aquest curs, en net", mat_dms: "les mateixes classes, tal com les escric", mat_ll: "Llista d'exercicis", mat_tot: 'Tota la unitat', apunts_aquella: "Apunts d'aquella classe", cerca_ph: 'Cerca apunts i exàmens',
+      cap_ex_ara: 'Cap examen anunciat de moment.', mat_u: 'Material de la unitat', mat_te: "Teoria de la unitat", mat_ap: "Apunts de classe", mat_ms: "Manuscrits de classe", mat_dte: "l'essencial, igual cada curs", mat_dap: "les classes d'aquest curs, en net", mat_dms: "les mateixes classes, tal com les escric", mat_ll: "Llista d'exercicis", mat_dll: "els exercicis de la unitat, per practicar", mat_no: "encara no n'hi ha", mat_tot: 'Tota la unitat', apunts_aquella: "Apunts d'aquella classe", cerca_ph: 'Cerca apunts i exàmens',
     },
     es: {
       g: 'La materia', inici: 'Inicio', inici_s: 'Lo que toca ahora', cal: 'Calendario', cal_s: 'Exámenes, entregas, deberes y clases',
@@ -43,7 +43,7 @@
       aquest_mes: 'Este mes', res_mes: 'Nada apuntado este mes.',
       ara_som: 'Ahora estamos en la unidad @ de @', apunts_ultima: 'Apuntes de la última clase', deures_prop: 'Deberes para la próxima clase',
       deures_dia: 'Deberes para el @', posats: 'Puestos el @', ultimes: 'Últimas clases', totes: 'Todas',
-      cap_ex_ara: 'Ningún examen anunciado por ahora.', mat_u: 'Material de la unidad', mat_te: "Teoría de la unidad", mat_ap: "Apuntes de clase", mat_ms: "Manuscritos de clase", mat_dte: "lo esencial, igual cada curso", mat_dap: "las clases de este curso, a limpio", mat_dms: "las mismas clases, tal como las escribo", mat_ll: 'Lista de ejercicios', mat_tot: 'Toda la unidad', apunts_aquella: 'Apuntes de esa clase', cerca_ph: 'Buscar apuntes y exámenes',
+      cap_ex_ara: 'Ningún examen anunciado por ahora.', mat_u: 'Material de la unidad', mat_te: "Teoría de la unidad", mat_ap: "Apuntes de clase", mat_ms: "Manuscritos de clase", mat_dte: "lo esencial, igual cada curso", mat_dap: "las clases de este curso, a limpio", mat_dms: "las mismas clases, tal como las escribo", mat_ll: 'Lista de ejercicios', mat_dll: 'los ejercicios de la unidad, para practicar', mat_no: 'todavía no hay', mat_tot: 'Toda la unidad', apunts_aquella: 'Apuntes de esa clase', cerca_ph: 'Buscar apuntes y exámenes',
     },
     en: {
       g: 'The subject', inici: 'Home', inici_s: "What's on now", cal: 'Calendar', cal_s: 'Exams, deadlines, homework and classes',
@@ -58,7 +58,7 @@
       aquest_mes: 'This month', res_mes: 'Nothing on this month.',
       ara_som: "We're on unit @ of @", apunts_ultima: 'Notes from the last class', deures_prop: 'Homework for the next class',
       deures_dia: 'Homework for @', posats: 'Set on @', ultimes: 'Recent classes', totes: 'All',
-      cap_ex_ara: 'No exam announced yet.', mat_u: 'Unit material', mat_te: "Unit theory", mat_ap: "Class notes", mat_ms: "Handwritten class notes", mat_dte: "the essentials, the same every year", mat_dap: "this year's classes, written up", mat_dms: "the same classes, as I wrote them", mat_ll: 'Exercise list', mat_tot: 'Whole unit', apunts_aquella: 'Notes from that class', cerca_ph: 'Search notes and exams',
+      cap_ex_ara: 'No exam announced yet.', mat_u: 'Unit material', mat_te: "Unit theory", mat_ap: "Class notes", mat_ms: "Handwritten class notes", mat_dte: "the essentials, the same every year", mat_dap: "this year's classes, written up", mat_dms: "the same classes, as I wrote them", mat_ll: 'Exercise list', mat_dll: "the unit's exercises, for practice", mat_no: 'not available yet', mat_tot: 'Whole unit', apunts_aquella: 'Notes from that class', cerca_ph: 'Search notes and exams',
     },
   };
   const LOC = { ca: 'ca-ES', es: 'es-ES', en: 'en-GB' };
@@ -180,23 +180,38 @@
         + (ult && ult.apunts ? `<a class="btn btn-secondary" href="${esc(ult.apunts)}">${esc(T('apunts_ultima'))}</a>` : '') + '</p>'
       : '';
     return `<div class="mt-ara"><span class="mt-k">${esc(T('ara_som', p.pos, p.total))}</span>`
-      + `<h3 class="mt-ut">${esc(tl(u.title))}</h3>${desc ? `<p class="mt-um">${esc(desc)}</p>` : ''}${p.barra}${materialAra(cfg, u, !bots)}${bots}</div>`;
+      + `<h3 class="mt-ut">${esc(tl(u.title))}</h3>${desc ? `<p class="mt-um">${esc(desc)}</p>` : ''}${p.barra}${bots}</div>`;
   }
   // El material de la unitat d'ara, a un toc (l'Àlex, 10/12/2026: la pàgina és
-  // per als alumnes). El que no hi és no surt.
-  function materialAra(cfg, u, ambTota) {
-    // Tres menes d'apunts (l'Àlex, 13/12/2026): la teoria de la unitat (fixa),
-    // els apunts de classe d'aquest curs i els manuscrits d'aquestes classes.
-    // Cadascun és una targeta amb el seu color i una línia que diu què és; la
-    // llista d'exercicis i «tota la unitat» van a sota, com a botons.
-    const tipus = [[u.teoria, 'teoria', 'mat_te', 'te'], [u.apunts, 'apunts', 'mat_ap', 'ap'], [u.manuscrits, 'manuscrit', 'mat_ms', 'ms']]
-      .filter(x => x[0]).map(([h, i, k, c]) => `<a class="mt-m mt-m-${c}" href="${esc(h)}">${ic(i)}<span class="mt-m-t"><b>${esc(T(k))}</b><small>${esc(T(k.replace('mat_', 'mat_d')))}</small></span></a>`);
-    const altres = u.fitxes ? [`<a href="${esc(u.fitxes)}">${ic('fitxa')}${esc(T('mat_ll'))}</a>`] : [];
-    if (ambTota && cfg.unitHref) altres.push(`<a href="${esc(cfg.unitHref(u.num))}" class="mt-mat-tot">${esc(T('mat_tot'))} →</a>`);
-    if (!tipus.length && !altres.length) return '';
-    return `<div class="mt-mat mt-mat-cap"><span class="mt-mat-k">${esc(T('mat_u'))}</span></div>`
-      + (tipus.length ? `<div class="mt-mat3">${tipus.join('')}</div>` : '')
-      + (altres.length ? `<div class="mt-mat">${altres.join('')}</div>` : '');
+  // per als alumnes). Quatre targetes, sempre les mateixes i en el mateix ordre
+  // a totes les matèries (l'Àlex, 16/12/2026: «cada curs té les cards
+  // diferents»): la teoria de la unitat (fixa), els apunts de classe d'aquest
+  // curs, els manuscrits d'aquestes classes i la llista d'exercicis. La que encara
+  // no hi és surt en gris, sense enllaç. Van a tota l'amplada, sota la unitat i
+  // els deures, perquè la caixa de deures no les faci saltar de línia.
+  function materialAra(cfg) {
+    const u = unitatAra(cfg); if (!u) return '';
+    estilMaterial();
+    const tipus = [[u.teoria, 'teoria', 'mat_te', 'te'], [u.apunts, 'apunts', 'mat_ap', 'ap'],
+      [u.manuscrits, 'manuscrit', 'mat_ms', 'ms'], [u.fitxes, 'fitxa', 'mat_ll', 'll']];
+    const cards = tipus.map(([h, i, k, c]) => {
+      const dins = `${ic(i)}<span class="mt-m-t"><b>${esc(T(k))}</b><small>${esc(h ? T(k.replace('mat_', 'mat_d')) : T('mat_no'))}</small></span>`;
+      return h ? `<a class="mt-m mt-m-${c}" href="${esc(h)}">${dins}</a>` : `<span class="mt-m mt-m-${c} mt-m-off" aria-disabled="true">${dins}</span>`;
+    });
+    return `<div class="mt-mat4w"><div class="mt-mat mt-mat-cap"><span class="mt-mat-k">${esc(T('mat_u'))}</span></div><div class="mt-mat4">${cards.join('')}</div></div>`;
+  }
+  // L'estil de les quatre targetes, un sol cop: així no cal canviar la versió
+  // de style.css a tot el web.
+  function estilMaterial() {
+    if (document.getElementById('mt-mat4-css')) return;
+    const st = document.createElement('style'); st.id = 'mt-mat4-css';
+    st.textContent = '.mt-mat4w{margin-top:1.6rem}.mt-mat4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}'
+      + '.mt-mat4 .mt-m-t b{white-space:normal}.mt-m-ll{--mt-c:#0d9488}'
+      + '.mt-m-off{--mt-c:var(--border-strong);color:var(--text-faint);background:transparent;cursor:default}'
+      + '.mt-m-off:hover{background:transparent}.mt-m-off .mt-m-t b{color:var(--text-faint);font-weight:500}'
+      + '@media (max-width:900px){.mt-mat4{grid-template-columns:repeat(2,minmax(0,1fr))}}'
+      + '@media (max-width:520px){.mt-mat4{grid-template-columns:1fr}}';
+    document.head.appendChild(st);
   }
   function blocDeures(cfg) {
     const de = deuresPendents(cfg)[0];
@@ -244,7 +259,7 @@
   }
   function pintaInici(cfg) {
     if (!OK) return `<div class="arx-pag">${cfg.cap || ''}</div>`;
-    return `<div class="arx-pag mt">${cfg.cap || ''}<div class="mt-dalt">${blocAra(cfg, true)}${blocDeures(cfg)}</div>`
+    return `<div class="arx-pag mt">${cfg.cap || ''}<div class="mt-dalt">${blocAra(cfg, true)}${blocDeures(cfg)}</div>${materialAra(cfg)}`
       + `<div class="mt-dues">${proximament(cfg)}${ultimes(cfg)}</div></div>`;
   }
   // El resum de /docencia/.
@@ -252,7 +267,7 @@
     if (!OK) return '';
     // El mateix que l'Inici de la matèria (l'Àlex, 10/12/2026: és la seva
     // vista prèvia): botons, material, el que ve i les últimes classes.
-    return `<div class="mt mt-resum">${blocAvisos(cfg)}<div class="mt-dalt">${blocAra(cfg, true)}${blocDeures(cfg)}</div>`
+    return `<div class="mt mt-resum">${blocAvisos(cfg)}<div class="mt-dalt">${blocAra(cfg, true)}${blocDeures(cfg)}</div>${materialAra(cfg)}`
       + `<div class="mt-dues">${proximament(cfg)}${ultimes(cfg)}</div></div>`;
   }
 
