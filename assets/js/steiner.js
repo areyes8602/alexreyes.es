@@ -8,9 +8,12 @@
   const L = (document.documentElement.lang || 'es').slice(0, 2);
   const LOC = L === 'en' ? 'en-US' : L;
   const TT = {
-    es: { pm1: 'Dos pompas sueltas son esferas: es la forma con menos superficie para el aire que llevan dentro. Arrastra la de la derecha hasta que toque la otra.', pm2: 'Se han juntado: comparten una pared y las tres películas se encuentran a 120°. ', pla: 'Son iguales: la pared es plana.', corba: 'La pared se curva hacia la grande, porque la pequeña tiene más presión.', r1: 'Radio de la primera', r2: 'Radio de la segunda', rp: 'Radio de la pared', inf: 'plana', mst: 'Uniendo solo pueblos', st: 'Con puntos de Steiner', estalvi: 'Ahorro', sep: 'Separación entre aros', area: 'Área de la pompa', discs: 'Área de los dos discos', trenca: 'Los aros están demasiado separados: la pompa se rompe y quedan dos discos planos.', meta: 'La pompa aguanta, aunque dos discos tendrían menos área: está a punto de romperse.', ok: 'La pompa toma la forma de una catenoide, la superficie de área mínima entre los dos aros.' },
-    ca: { pm1: 'Dues bombolles soltes són esferes: és la forma amb menys superfície per a l\'aire que porten a dins. Arrossega la de la dreta fins que toqui l\'altra.', pm2: 'S\'han ajuntat: comparteixen una paret i les tres pel·lícules es troben a 120°. ', pla: 'Són iguals: la paret és plana.', corba: 'La paret es corba cap a la gran, perquè la petita té més pressió.', r1: 'Radi de la primera', r2: 'Radi de la segona', rp: 'Radi de la paret', inf: 'plana', mst: 'Unint només pobles', st: 'Amb punts de Steiner', estalvi: 'Estalvi', sep: 'Separació entre anells', area: 'Àrea de la bombolla', discs: 'Àrea dels dos discos', trenca: 'Els anells estan massa separats: la bombolla es trenca i queden dos discos plans.', meta: 'La bombolla aguanta, tot i que dos discos tindrien menys àrea: és a punt de trencar-se.', ok: "La bombolla pren la forma d'una catenoide, la superfície d'àrea mínima entre els dos anells." },
-    en: { pm1: 'Two free bubbles are spheres: the shape with the least surface for the air inside them. Drag the one on the right until it touches the other.', pm2: 'They have joined: they share a wall and the three films meet at 120°. ', pla: 'They are equal: the wall is flat.', corba: 'The wall bulges into the bigger one, because the smaller one has more pressure.', r1: 'Radius of the first', r2: 'Radius of the second', rp: 'Radius of the wall', inf: 'flat', mst: 'Joining towns only', st: 'With Steiner points', estalvi: 'Saving', sep: 'Distance between rings', area: 'Area of the film', discs: 'Area of the two discs', trenca: 'The rings are too far apart: the film breaks and two flat discs remain.', meta: 'The film holds, although two discs would have less area: it is about to break.', ok: 'The film takes the shape of a catenoid, the surface of least area between the two rings.' },
+    es: { pm1: 'Dos pompas sueltas son esferas: es la forma con menos superficie para el aire que llevan dentro. Arrastra la de la derecha hasta que toque la otra.', pm2: 'Se han juntado: comparten una pared y las tres películas se encuentran a 120°. ', pla: 'Son iguales: la pared es plana.', corba: 'La pared se curva hacia la grande, porque la pequeña tiene más presión.', r1: 'Radio de la primera', r2: 'Radio de la segunda', rp: 'Radio de la pared', inf: 'plana', mst: 'Uniendo solo pueblos', st: 'Con puntos de Steiner', estalvi: 'Ahorro', sep: 'Separación entre aros', area: 'Área de la pompa', discs: 'Área de los dos discos', trenca: 'Los aros están demasiado separados: la pompa se rompe y quedan dos discos planos.', meta: 'La pompa aguanta, aunque dos discos tendrían menos área: está a punto de romperse.', ok: 'La pompa toma la forma de una catenoide, la superficie de área mínima entre los dos aros.',
+      mc: { tetra: 'Al sacar un tetraedro de alambre del agua jabonosa, seis películas triangulares van de cada arista al centro.', cub: 'Con un cubo aparecen trece películas y un cuadradito en el medio, que no toca ninguna arista.', prisma: 'Con un prisma triangular, las películas se juntan en una línea vertical en el centro.' }, mcg: 'Arrastra para girarlo.', pel: 'Películas', lin: 'Líneas de Plateau', ang: 'Ángulos', angv: '120° y 109,5°' },
+    ca: { pm1: 'Dues bombolles soltes són esferes: és la forma amb menys superfície per a l\'aire que porten a dins. Arrossega la de la dreta fins que toqui l\'altra.', pm2: 'S\'han ajuntat: comparteixen una paret i les tres pel·lícules es troben a 120°. ', pla: 'Són iguals: la paret és plana.', corba: 'La paret es corba cap a la gran, perquè la petita té més pressió.', r1: 'Radi de la primera', r2: 'Radi de la segona', rp: 'Radi de la paret', inf: 'plana', mst: 'Unint només pobles', st: 'Amb punts de Steiner', estalvi: 'Estalvi', sep: 'Separació entre anells', area: 'Àrea de la bombolla', discs: 'Àrea dels dos discos', trenca: 'Els anells estan massa separats: la bombolla es trenca i queden dos discos plans.', meta: 'La bombolla aguanta, tot i que dos discos tindrien menys àrea: és a punt de trencar-se.', ok: "La bombolla pren la forma d'una catenoide, la superfície d'àrea mínima entre els dos anells.",
+      mc: { tetra: "En treure un tetraedre de filferro de l'aigua sabonosa, sis pel·lícules triangulars van de cada aresta al centre.", cub: 'Amb un cub apareixen tretze pel·lícules i un quadradet al mig, que no toca cap aresta.', prisma: 'Amb un prisma triangular, les pel·lícules s\'ajunten en una línia vertical al centre.' }, mcg: 'Arrossega per girar-lo.', pel: 'Pel·lícules', lin: 'Línies de Plateau', ang: 'Angles', angv: '120° i 109,5°' },
+    en: { pm1: 'Two free bubbles are spheres: the shape with the least surface for the air inside them. Drag the one on the right until it touches the other.', pm2: 'They have joined: they share a wall and the three films meet at 120°. ', pla: 'They are equal: the wall is flat.', corba: 'The wall bulges into the bigger one, because the smaller one has more pressure.', r1: 'Radius of the first', r2: 'Radius of the second', rp: 'Radius of the wall', inf: 'flat', mst: 'Joining towns only', st: 'With Steiner points', estalvi: 'Saving', sep: 'Distance between rings', area: 'Area of the film', discs: 'Area of the two discs', trenca: 'The rings are too far apart: the film breaks and two flat discs remain.', meta: 'The film holds, although two discs would have less area: it is about to break.', ok: 'The film takes the shape of a catenoid, the surface of least area between the two rings.',
+      mc: { tetra: 'Lift a wire tetrahedron out of soapy water and six triangular films run from each edge to the centre.', cub: 'A cube gives thirteen films and a little square in the middle that touches no edge.', prisma: 'With a triangular prism, the films meet along a vertical line in the centre.' }, mcg: 'Drag to turn it.', pel: 'Films', lin: 'Plateau lines', ang: 'Angles', angv: '120° and 109.5°' },
   };
   const TX = TT[L] || TT.es;
   const f = (x, d) => x.toLocaleString(LOC, { maximumFractionDigits: d, minimumFractionDigits: d });
@@ -72,14 +75,46 @@
     const rp = Math.abs(r2 - r1) < 1e-9 ? Infinity : r1 * r2 / Math.abs(r2 - r1);
     return { d, p, h, rp };
   }
-  if (typeof module !== 'undefined') { module.exports = { steiner, mst, catenoide, doble }; return; }
+  // Armazons de filferro i la pel·lícula que hi queda (lleis de Plateau). Cares planes:
+  // a la realitat algunes es corben una mica. V: vèrtexs del filferro; A: arestes;
+  // F: pel·lícules (polígons); B: línies de Plateau (on es troben tres pel·lícules).
+  function marc(nom) {
+    if (nom === 'tetra') {
+      const V = [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]], O = [0, 0, 0], A = [], F = [];
+      for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) { A.push([V[i], V[j]]); F.push([V[i], V[j], O]); }
+      return { V, A, F, B: V.map(v => [O, v]) };
+    }
+    if (nom === 'cub') {
+      const s = 0.3, Vx = (x, y, z) => [x, y, z], S = (x, z) => [s * x, 0, s * z], A = [], F = [], B = [];
+      const C = [[1, 1], [1, -1], [-1, -1], [-1, 1]];
+      for (let k = 0; k < 4; k++) {
+        const [x, z] = C[k], [x2, z2] = C[(k + 1) % 4];
+        for (const y of [1, -1]) { A.push([Vx(x, y, z), Vx(x2, y, z2)]); F.push([Vx(x, y, z), Vx(x2, y, z2), S(x2, z2), S(x, z)]); B.push([S(x, z), Vx(x, y, z)]); }
+        A.push([Vx(x, 1, z), Vx(x, -1, z)]); F.push([Vx(x, 1, z), Vx(x, -1, z), S(x, z)]); B.push([S(x, z), S(x2, z2)]);
+      }
+      F.push(C.map(([x, z]) => S(x, z)));
+      const V = []; for (const x of [1, -1]) for (const y of [1, -1]) for (const z of [1, -1]) V.push([x, y, z]);
+      return { V, A, F, B };
+    }
+    // Prisma triangular: dos punts on es troben quatre línies a 109,47° (tan 19,47° = 0,354).
+    const H = 1.15, R = 1.05, dz = R * Math.SQRT2 / 4, T = [0, 1, 2].map(k => { const a = Math.PI / 2 + 2 * Math.PI * k / 3; return [R * Math.cos(a), H, R * Math.sin(a)]; });
+    const Bt = T.map(([x, , z]) => [x, -H, z]), P = [0, H - dz, 0], Q = [0, -H + dz, 0], A = [], F = [], B = [[P, Q]];
+    for (let k = 0; k < 3; k++) {
+      const j = (k + 1) % 3;
+      A.push([T[k], T[j]], [Bt[k], Bt[j]], [T[k], Bt[k]]);
+      F.push([T[k], T[j], P], [Bt[k], Bt[j], Q], [T[k], Bt[k], Q, P]);
+      B.push([P, T[k]], [Q, Bt[k]]);
+    }
+    return { V: T.concat(Bt), A, F, B };
+  }
+  if (typeof module !== 'undefined') { module.exports = { steiner, mst, catenoide, doble, marc }; return; }
 
   const arrel = document.getElementById('superficies');
   if (!arrel) return;
   const $ = s => arrel.querySelector(s);
   const cv = $('#sf-cv'), cx = cv.getContext('2d'); const CW = cv.width = 900, CH = cv.height = 500;
   const INI = { 3: [[220, 380], [680, 380], [450, 90]], 4: [[230, 110], [670, 110], [670, 400], [230, 400]] };
-  const E = { tab: 'pompes', n: 4, P: INI[4].map(p => p.slice()), drag: -1, bx: 640, juntes: false, arr: false, anim: null };
+  const E = { tab: 'marcs', m: 'tetra', rx: -0.45, ry: 0.6, gir: null, auto: true, rot: null,  n: 4, P: INI[4].map(p => p.slice()), drag: -1, bx: 640, juntes: false, arr: false, anim: null };
   // Irisació de pel·lícula prima: franges de colors suaus, amb un toc de llum.
   function irisa(x0, y0, x1, y1, a) {
     const g = cx.createLinearGradient(x0, y0, x1, y1);
@@ -136,6 +171,33 @@
     $('#sf-msg').textContent = !E.juntes ? TX.pm1 : TX.pm2 + (isFinite(D.rp) ? TX.corba : TX.pla);
   }
 
+  function pintaMarc() {
+    const dk = document.documentElement.dataset.theme === 'dark';
+    fons(dk);
+    const M = marc(E.m), S = E.m === 'cub' ? 118 : 150, D = 5.5, X0 = CW / 2, Y0 = CH / 2 + 5;
+    const cy = Math.cos(E.ry), sy = Math.sin(E.ry), cxr = Math.cos(E.rx), sxr = Math.sin(E.rx);
+    const gira = ([x, y, z]) => { const x1 = cy * x + sy * z, z1 = -sy * x + cy * z, y1 = cxr * y - sxr * z1, z2 = sxr * y + cxr * z1; return [x1, y1, z2]; };
+    const pr = p => { const [x, y, z] = gira(p), k = D / (D - z); return [X0 + S * x * k, Y0 - S * y * k, z]; };
+    const prof = ps => ps.reduce((a, p) => a + gira(p)[2], 0) / ps.length;
+    // Ombra a terra.
+    cx.fillStyle = dk ? 'rgba(0,0,0,0.35)' : 'rgba(30,60,90,0.12)'; cx.beginPath(); cx.ellipse(X0, CH - 26, 190, 14, 0, 0, 2 * Math.PI); cx.fill();
+    const fil = (a, b, front) => { const p = pr(a), q = pr(b); cx.strokeStyle = dk ? (front ? '#d4d4d8' : '#71717a') : (front ? '#3f3f46' : '#a1a1aa'); cx.lineWidth = front ? 5 : 3.5; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(p[0], p[1]); cx.lineTo(q[0], q[1]); cx.stroke(); };
+    const ar = M.A.map(a => [a, prof(a)]);
+    for (const [a, z] of ar) if (z < 0) fil(a[0], a[1], false);
+    // Pel·lícules de darrere cap endavant, irisades i molt transparents.
+    M.F.map(f => [f, prof(f)]).sort((a, b) => a[1] - b[1]).forEach(([f], i) => {
+      const ps = f.map(pr), xs = ps.map(p => p[0]), ys = ps.map(p => p[1]);
+      const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+      cx.beginPath(); ps.forEach((p, k) => cx[k ? 'lineTo' : 'moveTo'](p[0], p[1])); cx.closePath();
+      cx.fillStyle = i % 2 ? irisa(x0, y0, x1, y1, 0.3) : irisa(x1, y0, x0, y1, 0.3); cx.fill();
+      cx.strokeStyle = dk ? 'rgba(255,255,255,0.18)' : 'rgba(255,255,255,0.55)'; cx.lineWidth = 1; cx.stroke();
+    });
+    // Línies de Plateau: on es troben tres pel·lícules.
+    for (const [a, b] of M.B) { const p = pr(a), q = pr(b); cx.strokeStyle = irisa(p[0], p[1], q[0], q[1], 1); cx.lineWidth = 3; cx.beginPath(); cx.moveTo(p[0], p[1]); cx.lineTo(q[0], q[1]); cx.stroke(); }
+    for (const [a, z] of ar) if (z >= 0) fil(a[0], a[1], true);
+    $('#sf-dades').innerHTML = `<div><dt>${TX.pel}</dt><dd>${M.F.length}</dd></div><div><dt>${TX.lin}</dt><dd>${M.B.length}</dd></div><div><dt>${TX.ang}</dt><dd>${TX.angv}</dd></div>`;
+    $('#sf-msg').textContent = TX.mc[E.m] + ' ' + TX.mcg;
+  }
   function pintaSteiner() {
     const dk = document.documentElement.dataset.theme === 'dark';
     fons(dk);
@@ -187,7 +249,9 @@
     arrel.dataset.tab = E.tab;
     arrel.querySelectorAll('[data-tab]').forEach(b => { if (b === arrel) return; const on = b.dataset.tab === E.tab; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     arrel.querySelectorAll('[data-n]').forEach(b => { const on = +b.dataset.n === E.n; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-    E.tab === 'steiner' ? pintaSteiner() : E.tab === 'aros' ? pintaBombolla() : pintaPompes();
+    arrel.querySelectorAll('[data-m]').forEach(b => { const on = b.dataset.m === E.m; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    E.tab === 'marcs' ? pintaMarc() : E.tab === 'steiner' ? pintaSteiner() : E.tab === 'aros' ? pintaBombolla() : pintaPompes();
+    if (E.tab === 'marcs' && E.auto && !E.rot) E.rot = setInterval(() => { if (E.tab !== 'marcs' || !E.auto) { clearInterval(E.rot); E.rot = null; return; } E.ry += 0.012; pintaMarc(); }, 40);
   }
   const punt = ev => { const r = cv.getBoundingClientRect(); return [(ev.clientX - r.left) * CW / r.width, (ev.clientY - r.top) * CH / r.height]; };
   cv.addEventListener('pointerdown', ev => { if (E.tab === 'pompes') { const p = punt(ev), r2 = 130 * +$('#sf-r').value / 100; if (dist(p, [E.bx, CH / 2]) < r2 + 10) { E.arr = true; cv.setPointerCapture(ev.pointerId); } return; } }, true);
@@ -199,12 +263,16 @@
     pinta();
   });
   cv.addEventListener('pointerup', () => { E.arr = false; });
+  cv.addEventListener('pointerdown', ev => { if (E.tab !== 'marcs') return; E.auto = false; E.gir = [ev.clientX, ev.clientY]; cv.setPointerCapture(ev.pointerId); });
+  cv.addEventListener('pointermove', ev => { if (!E.gir) return; const r = cv.getBoundingClientRect(); E.ry += (ev.clientX - E.gir[0]) / r.width * 4; E.rx = Math.max(-1.4, Math.min(1.4, E.rx + (ev.clientY - E.gir[1]) / r.height * 3)); E.gir = [ev.clientX, ev.clientY]; pintaMarc(); });
+  cv.addEventListener('pointerup', () => { E.gir = null; });
   cv.addEventListener('pointerdown', ev => { if (E.tab !== 'steiner') return; const p = punt(ev); let m = 40; E.P.forEach((q, i) => { const d = dist(p, q); if (d < m) { m = d; E.drag = i; } }); if (E.drag >= 0) cv.setPointerCapture(ev.pointerId); });
   cv.addEventListener('pointermove', ev => { if (E.drag < 0) return; const p = punt(ev); E.P[E.drag] = [Math.max(15, Math.min(CW - 15, p[0])), Math.max(15, Math.min(CH - 15, p[1]))]; pinta(); });
   cv.addEventListener('pointerup', () => { E.drag = -1; });
   arrel.addEventListener('click', ev => {
     const b = ev.target.closest('button'); if (!b) return;
     if (b.dataset.tab) { E.tab = b.dataset.tab; pinta(); }
+    else if (b.dataset.m) { E.m = b.dataset.m; pinta(); }
     else if (b.dataset.n) { E.n = +b.dataset.n; E.P = INI[E.n].map(p => p.slice()); pinta(); }
   });
   $('#sf-h').addEventListener('input', pinta);

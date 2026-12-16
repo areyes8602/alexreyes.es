@@ -19,7 +19,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 PREFIX = {"es": "", "ca": "/ca", "en": "/en"}
 BASE = "https://alexreyes.es"
-V = "202612172000"
+V = "202612181000"
 
 T = {
     "es": {
@@ -1817,8 +1817,8 @@ V6 = {
         ],
         "sf": "Pompas de jabón", "sf_sub": "superficies mínimas y el camino más corto",
         "sf_desc": "Una pompa de jabón siempre busca la menor área posible. Así une ciudades con el camino más corto (con ángulos de 120°) y entre dos aros forma una catenoide.",
-        "sf_p": "Acerca dos pompas hasta que se junten y mira la pared que comparten. Después, une pueblos con una película de jabón y estira una pompa entre dos aros hasta que se rompa.",
-        "pompes": "Pompas", "mida2": "Tamaño de la segunda", "separa": "Separarlas", "steiner": "El camino más corto", "aros": "Entre dos aros", "pobles": "Pueblos",
+        "sf_p": "Gira armazones de alambre con su película de jabón. Después, acerca dos pompas hasta que se junten y mira la pared que comparten. Después, une pueblos con una película de jabón y estira una pompa entre dos aros hasta que se rompa.",
+        "marcs": "Armazones", "mtetra": "Tetraedro", "mcub": "Cubo", "mprisma": "Prisma", "pompes": "Pompas", "mida2": "Tamaño de la segunda", "separa": "Separarlas", "steiner": "El camino más corto", "aros": "Entre dos aros", "pobles": "Pueblos",
         "sf_cl": "Para hacerlo en clase", "sf_cl_l": [
             "Agua, un buen chorro de lavavajillas y un poco de glicerina. Con alambre o pajitas se hacen armazones: al sacarlos del agua jabonosa, la película elige sola la superficie de área mínima.",
             "Dos placas de metacrilato separadas por unos palillos clavados (los pueblos): al sumergirlas, la película dibuja el árbol de Steiner con sus ángulos de 120°.",
@@ -1826,6 +1826,7 @@ V6 = {
             'Para verlo de verdad: <a class="rec-video" href="https://www.youtube.com/watch?v=b9VPMeEHvo0" target="_blank" rel="noopener">Geometria amb bombolles de sabó</a>, un taller de Anton Aubanell (vídeo, en catalán).',
         ],
         "sf_per": "Por qué pasa", "sf_per_l": [
+            "En los armazones, las películas se juntan siempre de tres en tres a 120° (las líneas de colores del dibujo), y esas líneas, de cuatro en cuatro a unos 109,5°. Son las leyes de Plateau. El dibujo usa caras planas; en la realidad algunas se curvan un poco, como los lados del cuadradito del cubo.",
             "La película de jabón tiene tensión superficial: tira hasta quedarse con la menor área posible, como una goma elástica. Por eso una pompa suelta es una esfera: de todas las formas que encierran el mismo aire, es la de menos superficie.",
             "Cuando dos pompas se juntan, comparten una pared y las tres películas se encuentran a 120°. Si son iguales, la pared es plana; si no, se curva hacia la grande, porque la pequeña tiene más presión dentro.",
             "Entre dos placas con clavos (los pueblos), la película dibuja el camino más corto que los une, y puede necesitar puntos nuevos (de Steiner) donde se juntan tres caminos a 120°. El camino gris solo une pueblos con pueblos y es más largo.",
@@ -1924,8 +1925,8 @@ V6 = {
         ],
         "sf": "Bombolles de sabó", "sf_sub": "superfícies mínimes i el camí més curt",
         "sf_desc": "Una bombolla de sabó sempre busca l'àrea més petita possible. Així uneix ciutats amb el camí més curt (amb angles de 120°) i entre dos anells forma una catenoide.",
-        "sf_p": "Acosta dues bombolles fins que s'ajuntin i mira la paret que comparteixen. Després, uneix pobles amb una pel·lícula de sabó i estira una bombolla entre dos anells fins que es trenqui.",
-        "pompes": "Bombolles", "mida2": "Mida de la segona", "separa": "Separa-les", "steiner": "El camí més curt", "aros": "Entre dos anells", "pobles": "Pobles",
+        "sf_p": "Gira armadures de filferro amb la seva pel·lícula de sabó. Després, acosta dues bombolles fins que s'ajuntin i mira la paret que comparteixen. Després, uneix pobles amb una pel·lícula de sabó i estira una bombolla entre dos anells fins que es trenqui.",
+        "marcs": "Armadures", "mtetra": "Tetraedre", "mcub": "Cub", "mprisma": "Prisma", "pompes": "Bombolles", "mida2": "Mida de la segona", "separa": "Separa-les", "steiner": "El camí més curt", "aros": "Entre dos anells", "pobles": "Pobles",
         "sf_cl": "Per fer-ho a classe", "sf_cl_l": [
             "Aigua, un bon raig de rentaplats i una mica de glicerina. Amb filferro o canyetes es fan armadures: en treure-les de l'aigua sabonosa, la pel·lícula tria sola la superfície d'àrea mínima.",
             "Dues plaques de metacrilat separades per uns bastonets clavats (els pobles): en submergir-les, la pel·lícula dibuixa l'arbre de Steiner amb els seus angles de 120°.",
@@ -1933,6 +1934,7 @@ V6 = {
             'Per veure-ho de debò: <a class="rec-video" href="https://www.youtube.com/watch?v=b9VPMeEHvo0" target="_blank" rel="noopener">Geometria amb bombolles de sabó</a>, un taller de l\'Anton Aubanell (vídeo, en català).',
         ],
         "sf_per": "Per què passa", "sf_per_l": [
+            "A les armadures, les pel·lícules s'ajunten sempre de tres en tres a 120° (les línies de colors del dibuix), i aquestes línies, de quatre en quatre a uns 109,5°. Són les lleis de Plateau. El dibuix fa servir cares planes; a la realitat algunes es corben una mica, com els costats del quadradet del cub.",
             "La pel·lícula de sabó té tensió superficial: estira fins a quedar-se amb l'àrea més petita possible, com una goma elàstica. Per això una bombolla solta és una esfera: de totes les formes que tanquen el mateix aire, és la de menys superfície.",
             "Quan dues bombolles s'ajunten, comparteixen una paret i les tres pel·lícules es troben a 120°. Si són iguals, la paret és plana; si no, es corba cap a la gran, perquè la petita té més pressió a dins.",
             "Entre dues plaques amb claus (els pobles), la pel·lícula dibuixa el camí més curt que els uneix, i pot necessitar punts nous (de Steiner) on s'ajunten tres camins a 120°. El camí gris només uneix pobles amb pobles i és més llarg.",
@@ -2031,8 +2033,8 @@ V6 = {
         ],
         "sf": "Soap films", "sf_sub": "minimal surfaces and the shortest path",
         "sf_desc": "A soap film always seeks the least possible area. That is how it joins towns with the shortest network (with 120° angles) and forms a catenoid between two rings.",
-        "sf_p": "Push two bubbles together until they join and look at the wall they share. Then join towns with a soap film and stretch a film between two rings until it breaks.",
-        "pompes": "Bubbles", "mida2": "Size of the second", "separa": "Pull apart", "steiner": "The shortest path", "aros": "Between two rings", "pobles": "Towns",
+        "sf_p": "Turn wire frames with their soap film. Then push two bubbles together until they join and look at the wall they share. Then join towns with a soap film and stretch a film between two rings until it breaks.",
+        "marcs": "Frames", "mtetra": "Tetrahedron", "mcub": "Cube", "mprisma": "Prism", "pompes": "Bubbles", "mida2": "Size of the second", "separa": "Pull apart", "steiner": "The shortest path", "aros": "Between two rings", "pobles": "Towns",
         "sf_cl": "Try it in class", "sf_cl_l": [
             "Water, a good squirt of washing-up liquid and a little glycerine. Make frames from wire or straws: when you lift them out of the soapy water, the film picks the surface of least area by itself.",
             "Two acrylic plates held apart by a few pegs (the towns): dip them and the film draws the Steiner tree with its 120° angles.",
@@ -2040,6 +2042,7 @@ V6 = {
             'To see it for real: <a class="rec-video" href="https://www.youtube.com/watch?v=b9VPMeEHvo0" target="_blank" rel="noopener">Geometria amb bombolles de sabó</a>, a workshop by Anton Aubanell (video, in Catalan).',
         ],
         "sf_per": "Why it happens", "sf_per_l": [
+            "On the frames, the films always meet three at a time at 120° (the coloured lines in the drawing), and those lines meet four at a time at about 109.5°. These are Plateau's laws. The drawing uses flat faces; in reality some curve a little, like the sides of the cube's small square.",
             "A soap film has surface tension: it pulls until it has the least possible area, like a rubber band. That is why a free bubble is a sphere: of all the shapes holding the same air, it has the least surface.",
             "When two bubbles join, they share a wall and the three films meet at 120°. If they are equal, the wall is flat; if not, it bulges into the bigger one, because the smaller one has more pressure inside.",
             "Between two plates with pins (the towns), the film draws the shortest network joining them, and it may need new points (Steiner points) where three paths meet at 120°. The grey network joins only towns to towns and is longer.",
@@ -2201,9 +2204,10 @@ def penrose(lang):
 def superficies(lang):
     v = V6[lang]
     cos = capcalera(lang, v["sf"], v["sf_p"]) + f"""
-    <div id="superficies" class="jc-app sf" data-tab="pompes">
+    <div id="superficies" class="jc-app sf" data-tab="marcs">
       <div class="dn-eines">
-        {seg("data-tab", [("pompes", v["pompes"]), ("steiner", v["steiner"]), ("aros", v["aros"])], v["sf"])}
+        {seg("data-tab", [("marcs", v["marcs"]), ("pompes", v["pompes"]), ("steiner", v["steiner"]), ("aros", v["aros"])], v["sf"])}
+        <span class="sf-mc">{seg("data-m", [("tetra", v["mtetra"]), ("cub", v["mcub"]), ("prisma", v["mprisma"])], v["marcs"])}</span>
         <span class="sf-st dn-camp">{v["pobles"]}</span>
         <span class="sf-st">{seg("data-n", [(3, 3), (4, 4)], v["pobles"])}</span>
         <label class="dn-camp sf-pm">{v["mida2"]} <input type="range" id="sf-r" min="40" max="100" value="70"></label>
@@ -3313,6 +3317,707 @@ NOUS8 = (("puzzle-15", quinze), ("lobo-cabra-col", riu), ("jarras", gerres), ("o
 
 
 
+# ─── Tanda 4 del catàleg, «Números y azar» (l'Àlex, 16/12/2026: «Subelo y sigue»).
+V9 = {
+    "es": {
+        "sec": "Números y azar",
+        "pi": "π de muchas maneras", "pi_sub": "puntos al azar, polígonos y series",
+        "pi_desc": "Tres caminos hacia π: lanzar puntos al azar en un cuadrado, encerrar el círculo entre polígonos como Arquímedes y sumar series infinitas.",
+        "pi_p": "Lanza puntos al azar, aumenta los lados de los polígonos o suma términos de una serie, y mira cuántas cifras de π consigues.",
+        "mc": "Al azar", "arq": "Arquímedes", "ser": "Series", "pluja": "Lluvia de puntos", "buida": "Vaciar", "costats": "Lados", "termes": "Términos",
+        "pi_per": "Tres maneras de atrapar π", "pi_per_l": [
+            "Al azar: la probabilidad de que un punto del cuadrado caiga dentro del cuarto de círculo es su área, π/4. Es un método de Montecarlo: el error baja como 1/√N, así que es muy lento.",
+            "Arquímedes, en el siglo III a. C., dibujó polígonos de 96 lados por dentro y por fuera del círculo y obtuvo 3 + 10/71 < π < 3 + 1/7, es decir, 3,1408 < π < 3,1429.",
+            "La serie π/4 = 1 − 1/3 + 1/5 − 1/7 + … lleva el nombre de Leibniz, pero en la India ya la conocían Madhava y su escuela, en Kerala, siglos antes. Es bonita y lentísima.",
+            "John Wallis encontró en 1655 un producto infinito: π/2 = (2·2)/(1·3) · (4·4)/(3·5) · (6·6)/(5·7) · … La serie de Nilakantha (siglo XV), 3 + 4/(2·3·4) − 4/(4·5·6) + …, va mucho más deprisa.",
+        ],
+        "au": "El número áureo", "au_sub": "girasoles, Fibonacci y φ",
+        "au_desc": "Coloca semillas girando siempre el mismo ángulo: con 137,5° sale un girasol perfecto. Y los rectángulos de Fibonacci, cuyos cocientes se acercan a φ ≈ 1,618.",
+        "au_p": "Cambia el ángulo entre semillas y mira cuándo se llena el girasol. En la otra pestaña, junta cuadrados de Fibonacci y dibuja su espiral.",
+        "gs": "Girasol", "fi": "Fibonacci", "angle": "Ángulo", "aureo": "Áureo", "quad": "Cuadrados", "quoc": "Cociente",
+        "au_per": "Por qué 137,5°", "au_per_l": [
+            "El número áureo es φ = (1 + √5)/2 ≈ 1,618. Si cada semilla gira 1/φ de vuelta respecto a la anterior (o, lo que es lo mismo, 360° · (1 − 1/φ) ≈ 137,508°), nunca se alinean.",
+            "Con un ángulo que es una fracción sencilla de vuelta, como 2/5 (144°) o 3/8 (135°), las semillas forman rayos rectos y dejan huecos. φ es el número «más irracional»: su fracción continua es 1 + 1/(1 + 1/(1 + …)) y es el que peor se aproxima con fracciones.",
+            "Por eso en un girasol se cuentan espirales en dos sentidos, y suelen ser dos números de Fibonacci seguidos: 34 y 55, o 55 y 89. El modelo del dibujo (radio proporcional a √n) es el de Helmut Vogel, de 1979.",
+            "En la sucesión de Fibonacci (1, 1, 2, 3, 5, 8, 13…) cada número es la suma de los dos anteriores, y el cociente entre dos seguidos se acerca a φ: 13/8 = 1,625; 21/13 ≈ 1,615.",
+            "Ojo con los mitos: muchas de las apariciones que se atribuyen a φ (en el Partenón, en la Mona Lisa o en el cuerpo humano) no aguantan una medición cuidadosa.",
+        ],
+        "pc": "El triángulo de Pascal", "pc_sub": "caminos, Sierpinski y Fibonacci escondidos",
+        "pc_desc": "Cada número es la suma de los dos de encima. Coloréalo según el resto al dividir y aparece el triángulo de Sierpinski; suma sus diagonales y salen los números de Fibonacci.",
+        "pc_p": "Toca un número para ver los caminos que llegan a él. Colorea según el resto al dividir entre 2, 3, 5 o 7, o busca a Fibonacci en las diagonales.",
+        "files": "Filas", "color": "Colorear por el resto", "cap": "Nada", "pfib": "Diagonales de Fibonacci",
+        "pc_per": "Lo que esconde", "pc_per_l": [
+            "El número de la fila n y la posición k es el número combinatorio C(n, k): las maneras de elegir k cosas entre n, y también los caminos que bajan desde arriba hasta él.",
+            "La fila n suma 2ⁿ, y los números de la fila n son los coeficientes de (a + b)ⁿ: por ejemplo, (a + b)³ = a³ + 3a²b + 3ab² + b³.",
+            "Si se pintan los números impares, aparece el triángulo de Sierpinski, un fractal. Con otros restos salen dibujos parecidos con más agujeros.",
+            "Las diagonales poco inclinadas suman los números de Fibonacci: 1, 1, 2, 3, 5, 8, 13…",
+            "En China se conoce como triángulo de Yang Hui (siglo XIII) y en Irán, de Jayam. Blaise Pascal le dedicó un tratado en 1654, publicado en 1665.",
+        ],
+        "kp": "La constante de Kaprekar", "kp_sub": "el número 6174 al que siempre se llega",
+        "kp_desc": "Ordena las cifras de un número de mayor a menor y de menor a mayor y réstalos. Repite. Con cuatro cifras siempre acabas en 6174, en siete pasos como mucho.",
+        "kp_p": "Escribe un número de cuatro cifras (que no sean todas iguales) y mira cómo llega a 6174.",
+        "xifres": "Cifras", "atzar": "Al azar",
+        "kp_per": "La curiosidad", "kp_per_l": [
+            "La encontró D. R. Kaprekar, un profesor de matemáticas de la India, en 1949.",
+            "Los ceros cuentan: de 1000 sale 1000 − 0001 = 0999, luego 9990 − 0999 = 8991, y sigue hasta 6174.",
+            "Con cuatro cifras, ningún número necesita más de 7 pasos. Con tres cifras pasa lo mismo con 495, en 6 pasos como mucho.",
+            "Con 2 o 5 cifras no hay ningún número fijo: el proceso cae en ciclos. Con 6 cifras hay dos, 549945 y 631764.",
+        ],
+        "tr": "Trucos con cifras", "tr_sub": "1089, las cartas que adivinan y 142857",
+        "tr_desc": "Tres trucos de magia que son matemáticas: el 1089 que siempre sale, unas cartas que adivinan un número del 1 al 63 y el número 142857, que gira al multiplicarlo.",
+        "tr_p": "Prueba los tres trucos y después abre la explicación.",
+        "mil": "1089", "car": "Las cartas", "rot": "142857", "n3": "Tu número", "revela": "Adivinar", "torna": "Otra vez", "mult": "Multiplicar por",
+        "tr_per": "Cómo funcionan", "tr_per_l": [
+            "1089: si el número es abc con a > c, al restar cba queda 99 · (a − c), que siempre es 198, 297, 396, 495, 594, 693, 792 u 891. Todos cumplen que el número más su vuelta da 1089.",
+            "Las cartas: cada carta tiene los números que usan una potencia de 2 (1, 2, 4, 8, 16, 32) al escribirlos en binario. Sumando el primer número de cada carta elegida, sale el tuyo. El 45 está en las cartas del 32, el 8, el 4 y el 1.",
+            "142857 es el periodo de 1/7 = 0,142857142857… Al multiplicarlo por 2, 3, 4, 5 o 6 salen las mismas cifras rotadas, porque 2/7, 3/7… tienen el mismo periodo empezando en otro sitio. Por 7 da 999999.",
+        ],
+        "gn": "Números enormes", "gn_sub": "el ajedrez y los granos de trigo, y hasta el gúgol",
+        "gn_desc": "Un grano de trigo en la primera casilla, dos en la segunda, cuatro en la tercera… Al llegar a la 64 no hay trigo en el mundo para pagarlo. Y una escalera de números enormes.",
+        "gn_p": "Llena el tablero doblando los granos en cada casilla, o toca una casilla. Debajo, una escalera de números grandes.",
+        "omple": "Llenar", "escala": "Escalera de números grandes",
+        "gn_per": "Crecer doblando", "gn_per_l": [
+            "La leyenda dice que el inventor del ajedrez pidió como premio un grano en la primera casilla y el doble en cada una de las siguientes. En total son 2⁶⁴ − 1 = 18 446 744 073 709 551 615 granos.",
+            "Doblar 10 veces multiplica por 1024: más o menos por mil. Por eso 2⁶⁴ ≈ 16 · 10¹⁸.",
+            "El gúgol (10¹⁰⁰) lo bautizó un niño de nueve años, sobrino del matemático Edward Kasner. Es mayor que el número de átomos del universo observable, unos 10⁸⁰.",
+            "Hay 52! ≈ 8 · 10⁶⁷ maneras de ordenar una baraja de póquer: casi seguro que la que tienes en la mano después de barajar bien no ha existido nunca.",
+            "Claude Shannon estimó en 10¹²⁰ el número de partidas de ajedrez distintas.",
+        ],
+        "bf": "La ley de Benford", "bf_sub": "por qué tantos números empiezan por 1",
+        "bf_desc": "En muchas listas de números, casi un 30 % empiezan por 1 y menos de un 5 % por 9. Compruébalo con potencias de 2, Fibonacci, factoriales o tus propios números.",
+        "bf_p": "Elige una lista de números y compara su primera cifra con la ley de Benford (los puntos rojos).",
+        "p2": "Potencias de 2", "bfib": "Fibonacci", "fact": "Factoriales", "prod": "Productos al azar", "unif": "Al azar (1–999)", "tu": "Los tuyos",
+        "tu_ph": "Pega aquí tus números: precios, poblaciones, distancias…", "quants": "Cuántos",
+        "bf_per": "La ley", "bf_per_l": [
+            "La probabilidad de que la primera cifra sea d es log₁₀(1 + 1/d): un 30,1 % para el 1, un 17,6 % para el 2… y un 4,6 % para el 9.",
+            "Simon Newcomb se dio cuenta en 1881 de que las primeras páginas de las tablas de logaritmos estaban más gastadas. Frank Benford lo comprobó en 1938 con más de 20 000 números de listas muy distintas.",
+            "Se cumple en datos que abarcan varios órdenes de magnitud y crecen multiplicando: poblaciones, precios, superficies de ríos. Si cambias de unidades (de euros a dólares), sigue cumpliéndose.",
+            "No se cumple con números que están en un rango estrecho (alturas de personas, notas de un examen) ni con números asignados (teléfonos, códigos postales).",
+            "En auditoría se usa para detectar cifras inventadas: las personas que se inventan números suelen repartir la primera cifra demasiado igual. Es una pista, no una prueba.",
+        ],
+        "by": "Falsos positivos", "by_sub": "el teorema de Bayes con mil personas",
+        "by_desc": "Una prueba acierta el 90 % de las veces y das positivo. ¿Qué probabilidad hay de que estés enfermo? Con una enfermedad rara, mucho menos de lo que parece.",
+        "by_p": "Cambia cuánta gente está enferma y lo buena que es la prueba. Cada punto es una persona de mil.",
+        "prev": "Enfermos en la población", "sens": "Sensibilidad (detecta a los enfermos)", "espec": "Especificidad (descarta a los sanos)",
+        "repeteix": "Repetir la prueba a los positivos", "reinicia": "Empezar de nuevo", "nomes": "Mirar solo los positivos",
+        "by_per": "Por qué pasa", "by_per_l": [
+            "Con 1000 personas y un 1 % de enfermos, hay 10 enfermos y 990 sanos. Una prueba con un 90 % de sensibilidad detecta 9 de los 10; con un 95 % de especificidad, se equivoca con un 5 % de los sanos: unos 50 falsos positivos.",
+            "De los 59 positivos, solo 9 están enfermos: un 15 %. Lo que manda es lo rara que es la enfermedad, no solo lo buena que es la prueba. Es un error tan común que tiene nombre: falacia de la tasa base.",
+            "El teorema de Bayes lo resume: P(enfermo | positivo) = P(positivo | enfermo) · P(enfermo) / P(positivo). Lo publicaron en 1763, después de la muerte de Thomas Bayes.",
+            "Repetir la prueba a los positivos ayuda mucho, siempre que los errores de la segunda prueba no dependan de los de la primera: los positivos ya son un grupo con muchos más enfermos.",
+            "Contar personas, en vez de multiplicar porcentajes, hace el problema mucho más fácil de entender. Es lo que hace el dibujo.",
+        ],
+        "ef": "Los dados de Efron", "ef_sub": "cuatro dados en los que siempre hay uno mejor",
+        "ef_desc": "A gana a B, B gana a C, C gana a D… y D gana a A, cada uno 2 de cada 3 veces. Elige tu dado y deja que el ordenador elija después: siempre tendrá uno mejor.",
+        "ef_p": "Elige tu dado. El ordenador elige el suyo sabiendo el tuyo, y tiráis los dos: gana el número más alto.",
+        "tira": "Tirar", "tira10": "10 tiradas", "tira1000": "1000 tiradas",
+        "ef_per": "Ganar no es transitivo", "ef_per_l": [
+            "Los inventó el estadístico Bradley Efron, de Stanford, en los años sesenta, y Martin Gardner los dio a conocer en 1970.",
+            "A (4, 4, 4, 4, 0, 0) gana a B (todo treses) cuando saca 4: 2 de cada 3 veces. B gana a C (6, 6, 2, 2, 2, 2) cuando C saca 2: también 2/3. C gana a D (5, 5, 5, 1, 1, 1) 2/3 de las veces, y D gana a A, otra vez 2/3.",
+            "Es como piedra, papel o tijera, pero con dados: «ser mejor que» no es transitivo cuando hay azar. Quien elige segundo siempre puede ganar a la larga.",
+            "La tabla da todas las parejas: cada número cuenta cuántas de las 36 combinaciones gana el dado de la fila.",
+        ],
+        "cm": "Llenar el álbum de cromos", "cm_sub": "por qué los últimos cuestan tanto",
+        "cm_desc": "¿Cuántos cromos hay que comprar para llenar un álbum de 50? Unos 225 de media, y casi la mitad se van en los últimos. Compra sobres o simula mil álbumes.",
+        "cm_p": "Compra sobres de 5 cromos hasta llenar el álbum, o simula mil álbumes de golpe y mira cuánto cuesta cada uno.",
+        "mida": "Cromos del álbum", "sobre": "Comprar un sobre", "cmple": "Llenar solo", "cnou": "Álbum nuevo", "csim": "Simular 1000 álbumes",
+        "cm_per": "Las cuentas", "cm_per_l": [
+            "Con n cromos distintos y todos igual de probables, cuando ya tienes k, cada cromo nuevo cuesta de media n/(n − k) compras. El primero sale a la primera; el último cuesta n.",
+            "Sumando, hacen falta de media n · (1 + 1/2 + 1/3 + … + 1/n) cromos, que es más o menos n · (ln n + 0,577). Para 50 cromos son unos 225; para 500, unos 3400.",
+            "La mitad del álbum se llena enseguida: con 50 cromos, los primeros 25 cuestan unos 34 cromos y los 25 últimos, unos 191.",
+            "Este cálculo supone que todos los cromos salen igual de a menudo y que no se intercambian. Intercambiar repetidos con amigos lo abarata muchísimo.",
+        ],
+        "sc": "El problema de la secretaria", "sc_sub": "decidir sin volver atrás y la regla del 37 %",
+        "sc_desc": "Ves los candidatos uno a uno y tienes que decidir en el momento, sin volver atrás. La mejor estrategia: dejar pasar el 37 % y quedarse con el primero que supere a todos.",
+        "sc_p": "Juega: los candidatos llegan uno a uno y solo sabes si el que ves es mejor o peor que los anteriores. O mira qué estrategia funciona mejor.",
+        "joc": "Jugar", "est": "Estrategia", "cands": "Candidatos", "contracta": "Contratar", "seg": "Siguiente", "nova": "Nueva partida", "salta": "Dejar pasar", "sim": "Simular 5000 veces",
+        "sc_per": "La regla del 37 %", "sc_per_l": [
+            "Martin Gardner lo popularizó en 1960. Las reglas: n candidatos en orden al azar, solo se sabe cómo es cada uno comparado con los anteriores, y hay que aceptar o rechazar en el momento.",
+            "Estrategia: dejar pasar los r primeros sin elegir a ninguno, solo para mirar, y después quedarse con el primero que sea mejor que todos los vistos.",
+            "La probabilidad de acertar es mayor cuando r es más o menos n/e, el 37 % de los candidatos, y entonces se acierta un 37 % de las veces (1/e ≈ 0,368). Lo sorprendente es que no baja aunque haya mil o un millón de candidatos.",
+            "Si pasan demasiado pocos, no tienes con qué comparar; si pasan demasiados, lo más probable es que el mejor ya se haya ido.",
+        ],
+        "dh": "Cómo se reparten los escaños", "dh_sub": "D'Hondt, Sainte-Laguë y la paradoja de Condorcet",
+        "dh_desc": "Los mismos votos pueden dar repartos distintos según el método. Compara D'Hondt con Sainte-Laguë y los restos mayores, con umbral. Y descubre cómo una votación puede hacer un ciclo.",
+        "dh_p": "Cambia los votos de cinco partidos inventados, los escaños y el umbral, y compara los métodos. En la otra pestaña, ordena tres opciones y busca al ganador.",
+        "rep": "Repartir escaños", "cond": "Condorcet", "escons": "Escaños", "llindar": "Umbral", "cap_u": "Sin umbral", "pre": "Ejemplos",
+        "pa": "Uno grande", "pb": "Dos empatados", "pcc": "Muy desigual", "cic": "Ciclo", "tres": "Ganadores distintos", "clar": "Ganador claro",
+        "dh_per": "Los métodos", "dh_per_l": [
+            "D'Hondt (Victor D'Hondt, 1878, y antes Thomas Jefferson, 1792) divide los votos de cada partido entre 1, 2, 3… y reparte los escaños a los cocientes más grandes. Favorece un poco a los partidos grandes.",
+            "En España se usa para el Congreso, provincia a provincia, con un umbral del 3 % de los votos de cada provincia. El reparto por provincias hace que el resultado sea menos proporcional que en el dibujo.",
+            "Sainte-Laguë (André Sainte-Laguë, 1910) divide entre 1, 3, 5, 7… y es más proporcional. Se usa, por ejemplo, para el Bundestag alemán.",
+            "Los restos mayores (Hamilton) dan a cada partido la parte entera de lo que le toca y reparten lo que falta a los decimales más grandes. Tiene la paradoja de Alabama (1880): al aumentar los escaños, un partido puede perder uno.",
+            "Michel Balinski y Peyton Young demostraron que ningún método evita a la vez todas las paradojas y respeta siempre la parte que toca a cada uno.",
+            "Condorcet (1785): aunque cada votante ordene las opciones sin contradicciones, la mayoría puede preferir X a Y, Y a Z y Z a X. Kenneth Arrow demostró en 1951 que ningún sistema para tres o más opciones cumple todas las condiciones razonables a la vez.",
+        ],
+    },
+    "ca": {
+        "sec": "Nombres i atzar",
+        "pi": "π de moltes maneres", "pi_sub": "punts a l'atzar, polígons i sèries",
+        "pi_desc": "Tres camins cap a π: llançar punts a l'atzar en un quadrat, tancar el cercle entre polígons com Arquimedes i sumar sèries infinites.",
+        "pi_p": "Llança punts a l'atzar, augmenta els costats dels polígons o suma termes d'una sèrie, i mira quantes xifres de π aconsegueixes.",
+        "mc": "A l'atzar", "arq": "Arquimedes", "ser": "Sèries", "pluja": "Pluja de punts", "buida": "Buida", "costats": "Costats", "termes": "Termes",
+        "pi_per": "Tres maneres d'atrapar π", "pi_per_l": [
+            "A l'atzar: la probabilitat que un punt del quadrat caigui dins del quart de cercle és la seva àrea, π/4. És un mètode de Montecarlo: l'error baixa com 1/√N, així que és molt lent.",
+            "Arquimedes, al segle III aC, va dibuixar polígons de 96 costats per dins i per fora del cercle i va obtenir 3 + 10/71 < π < 3 + 1/7, és a dir, 3,1408 < π < 3,1429.",
+            "La sèrie π/4 = 1 − 1/3 + 1/5 − 1/7 + … porta el nom de Leibniz, però a l'Índia ja la coneixien Madhava i la seva escola, a Kerala, segles abans. És bonica i lentíssima.",
+            "John Wallis va trobar el 1655 un producte infinit: π/2 = (2·2)/(1·3) · (4·4)/(3·5) · (6·6)/(5·7) · … La sèrie de Nilakantha (segle XV), 3 + 4/(2·3·4) − 4/(4·5·6) + …, va molt més de pressa.",
+        ],
+        "au": "El nombre auri", "au_sub": "gira-sols, Fibonacci i φ",
+        "au_desc": "Col·loca llavors girant sempre el mateix angle: amb 137,5° surt un gira-sol perfecte. I els rectangles de Fibonacci, els quocients dels quals s'acosten a φ ≈ 1,618.",
+        "au_p": "Canvia l'angle entre llavors i mira quan s'omple el gira-sol. A l'altra pestanya, ajunta quadrats de Fibonacci i dibuixa'n l'espiral.",
+        "gs": "Gira-sol", "fi": "Fibonacci", "angle": "Angle", "aureo": "Auri", "quad": "Quadrats", "quoc": "Quocient",
+        "au_per": "Per què 137,5°", "au_per_l": [
+            "El nombre auri és φ = (1 + √5)/2 ≈ 1,618. Si cada llavor gira 1/φ de volta respecte de l'anterior (o, el que és el mateix, 360° · (1 − 1/φ) ≈ 137,508°), no s'alineen mai.",
+            "Amb un angle que és una fracció senzilla de volta, com 2/5 (144°) o 3/8 (135°), les llavors formen raigs rectes i deixen forats. φ és el nombre «més irracional»: la seva fracció contínua és 1 + 1/(1 + 1/(1 + …)) i és el que pitjor s'aproxima amb fraccions.",
+            "Per això en un gira-sol es compten espirals en dos sentits, i solen ser dos nombres de Fibonacci seguits: 34 i 55, o 55 i 89. El model del dibuix (radi proporcional a √n) és el de Helmut Vogel, del 1979.",
+            "A la successió de Fibonacci (1, 1, 2, 3, 5, 8, 13…) cada nombre és la suma dels dos anteriors, i el quocient entre dos de seguits s'acosta a φ: 13/8 = 1,625; 21/13 ≈ 1,615.",
+            "Compte amb els mites: moltes de les aparicions que s'atribueixen a φ (al Partenó, a la Gioconda o al cos humà) no aguanten una mesura acurada.",
+        ],
+        "pc": "El triangle de Pascal", "pc_sub": "camins, Sierpinski i Fibonacci amagats",
+        "pc_desc": "Cada nombre és la suma dels dos de sobre. Pinta'l segons el residu en dividir i apareix el triangle de Sierpinski; suma'n les diagonals i surten els nombres de Fibonacci.",
+        "pc_p": "Toca un nombre per veure els camins que hi arriben. Pinta segons el residu en dividir entre 2, 3, 5 o 7, o busca Fibonacci a les diagonals.",
+        "files": "Files", "color": "Pinta pel residu", "cap": "Res", "pfib": "Diagonals de Fibonacci",
+        "pc_per": "El que amaga", "pc_per_l": [
+            "El nombre de la fila n i la posició k és el nombre combinatori C(n, k): les maneres de triar k coses entre n, i també els camins que baixen des de dalt fins a ell.",
+            "La fila n suma 2ⁿ, i els nombres de la fila n són els coeficients de (a + b)ⁿ: per exemple, (a + b)³ = a³ + 3a²b + 3ab² + b³.",
+            "Si es pinten els nombres senars, apareix el triangle de Sierpinski, un fractal. Amb altres residus surten dibuixos semblants amb més forats.",
+            "Les diagonals poc inclinades sumen els nombres de Fibonacci: 1, 1, 2, 3, 5, 8, 13…",
+            "A la Xina es coneix com a triangle de Yang Hui (segle XIII) i a l'Iran, de Khayyam. Blaise Pascal li va dedicar un tractat el 1654, publicat el 1665.",
+        ],
+        "kp": "La constant de Kaprekar", "kp_sub": "el nombre 6174 al qual sempre s'arriba",
+        "kp_desc": "Ordena les xifres d'un nombre de més gran a més petita i de més petita a més gran i resta'ls. Repeteix. Amb quatre xifres sempre acabes a 6174, en set passos com a molt.",
+        "kp_p": "Escriu un nombre de quatre xifres (que no siguin totes iguals) i mira com arriba a 6174.",
+        "xifres": "Xifres", "atzar": "A l'atzar",
+        "kp_per": "La curiositat", "kp_per_l": [
+            "La va trobar D. R. Kaprekar, un professor de matemàtiques de l'Índia, el 1949.",
+            "Els zeros compten: de 1000 surt 1000 − 0001 = 0999, després 9990 − 0999 = 8991, i continua fins a 6174.",
+            "Amb quatre xifres, cap nombre no necessita més de 7 passos. Amb tres xifres passa el mateix amb 495, en 6 passos com a molt.",
+            "Amb 2 o 5 xifres no hi ha cap nombre fix: el procés cau en cicles. Amb 6 xifres n'hi ha dos, 549945 i 631764.",
+        ],
+        "tr": "Trucs amb xifres", "tr_sub": "1089, les cartes que endevinen i 142857",
+        "tr_desc": "Tres trucs de màgia que són matemàtiques: el 1089 que sempre surt, unes cartes que endevinen un nombre de l'1 al 63 i el nombre 142857, que gira en multiplicar-lo.",
+        "tr_p": "Prova els tres trucs i després obre l'explicació.",
+        "mil": "1089", "car": "Les cartes", "rot": "142857", "n3": "El teu nombre", "revela": "Endevina", "torna": "Una altra vegada", "mult": "Multiplica per",
+        "tr_per": "Com funcionen", "tr_per_l": [
+            "1089: si el nombre és abc amb a > c, en restar-li cba queda 99 · (a − c), que sempre és 198, 297, 396, 495, 594, 693, 792 o 891. Tots compleixen que el nombre més la seva volta dona 1089.",
+            "Les cartes: cada carta té els nombres que fan servir una potència de 2 (1, 2, 4, 8, 16, 32) quan s'escriuen en binari. Sumant el primer nombre de cada carta triada, surt el teu. El 45 és a les cartes del 32, el 8, el 4 i l'1.",
+            "142857 és el període d'1/7 = 0,142857142857… En multiplicar-lo per 2, 3, 4, 5 o 6 surten les mateixes xifres rotades, perquè 2/7, 3/7… tenen el mateix període començant en un altre lloc. Per 7 dona 999999.",
+        ],
+        "gn": "Nombres enormes", "gn_sub": "els escacs i els grans de blat, i fins al googol",
+        "gn_desc": "Un gra de blat a la primera casella, dos a la segona, quatre a la tercera… En arribar a la 64 no hi ha blat al món per pagar-ho. I una escala de nombres enormes.",
+        "gn_p": "Omple el tauler doblant els grans a cada casella, o toca una casella. A sota, una escala de nombres grans.",
+        "omple": "Omple", "escala": "Escala de nombres grans",
+        "gn_per": "Créixer doblant", "gn_per_l": [
+            "La llegenda diu que l'inventor dels escacs va demanar com a premi un gra a la primera casella i el doble a cadascuna de les següents. En total són 2⁶⁴ − 1 = 18 446 744 073 709 551 615 grans.",
+            "Doblar 10 vegades multiplica per 1024: més o menys per mil. Per això 2⁶⁴ ≈ 16 · 10¹⁸.",
+            "El googol (10¹⁰⁰) el va batejar un nen de nou anys, nebot del matemàtic Edward Kasner. És més gran que el nombre d'àtoms de l'univers observable, uns 10⁸⁰.",
+            "Hi ha 52! ≈ 8 · 10⁶⁷ maneres d'ordenar una baralla de pòquer: gairebé segur que la que tens a la mà després de remenar bé no ha existit mai.",
+            "Claude Shannon va estimar en 10¹²⁰ el nombre de partides d'escacs diferents.",
+        ],
+        "bf": "La llei de Benford", "bf_sub": "per què tants nombres comencen per 1",
+        "bf_desc": "En moltes llistes de nombres, gairebé un 30 % comencen per 1 i menys d'un 5 % per 9. Comprova-ho amb potències de 2, Fibonacci, factorials o els teus propis nombres.",
+        "bf_p": "Tria una llista de nombres i compara'n la primera xifra amb la llei de Benford (els punts vermells).",
+        "p2": "Potències de 2", "bfib": "Fibonacci", "fact": "Factorials", "prod": "Productes a l'atzar", "unif": "A l'atzar (1–999)", "tu": "Els teus",
+        "tu_ph": "Enganxa aquí els teus nombres: preus, poblacions, distàncies…", "quants": "Quants",
+        "bf_per": "La llei", "bf_per_l": [
+            "La probabilitat que la primera xifra sigui d és log₁₀(1 + 1/d): un 30,1 % per a l'1, un 17,6 % per al 2… i un 4,6 % per al 9.",
+            "Simon Newcomb es va adonar el 1881 que les primeres pàgines de les taules de logaritmes estaven més gastades. Frank Benford ho va comprovar el 1938 amb més de 20 000 nombres de llistes molt diferents.",
+            "Es compleix en dades que abasten diversos ordres de magnitud i creixen multiplicant: poblacions, preus, superfícies de rius. Si canvies d'unitats (d'euros a dòlars), es continua complint.",
+            "No es compleix amb nombres que estan en un rang estret (alçades de persones, notes d'un examen) ni amb nombres assignats (telèfons, codis postals).",
+            "En auditoria s'utilitza per detectar xifres inventades: les persones que s'inventen nombres solen repartir la primera xifra massa igual. És una pista, no una prova.",
+        ],
+        "by": "Falsos positius", "by_sub": "el teorema de Bayes amb mil persones",
+        "by_desc": "Una prova encerta el 90 % de les vegades i dones positiu. Quina probabilitat hi ha que estiguis malalt? Amb una malaltia rara, molta menys del que sembla.",
+        "by_p": "Canvia quanta gent està malalta i com de bona és la prova. Cada punt és una persona de mil.",
+        "prev": "Malalts a la població", "sens": "Sensibilitat (detecta els malalts)", "espec": "Especificitat (descarta els sans)",
+        "repeteix": "Repeteix la prova als positius", "reinicia": "Torna a començar", "nomes": "Mira només els positius",
+        "by_per": "Per què passa", "by_per_l": [
+            "Amb 1000 persones i un 1 % de malalts, hi ha 10 malalts i 990 sans. Una prova amb un 90 % de sensibilitat en detecta 9 de 10; amb un 95 % d'especificitat, s'equivoca amb un 5 % dels sans: uns 50 falsos positius.",
+            "Dels 59 positius, només 9 estan malalts: un 15 %. El que mana és com de rara és la malaltia, no només com de bona és la prova. És un error tan comú que té nom: fal·làcia de la taxa base.",
+            "El teorema de Bayes ho resumeix: P(malalt | positiu) = P(positiu | malalt) · P(malalt) / P(positiu). Es va publicar el 1763, després de la mort de Thomas Bayes.",
+            "Repetir la prova als positius ajuda molt, sempre que els errors de la segona prova no depenguin dels de la primera: els positius ja són un grup amb molts més malalts.",
+            "Comptar persones, en comptes de multiplicar percentatges, fa el problema molt més fàcil d'entendre. És el que fa el dibuix.",
+        ],
+        "ef": "Els daus d'Efron", "ef_sub": "quatre daus en què sempre n'hi ha un de millor",
+        "ef_desc": "A guanya B, B guanya C, C guanya D… i D guanya A, cadascun 2 de cada 3 vegades. Tria el teu dau i deixa que l'ordinador triï després: sempre en tindrà un de millor.",
+        "ef_p": "Tria el teu dau. L'ordinador tria el seu sabent el teu, i tireu tots dos: guanya el nombre més alt.",
+        "tira": "Tira", "tira10": "10 tirades", "tira1000": "1000 tirades",
+        "ef_per": "Guanyar no és transitiu", "ef_per_l": [
+            "Els va inventar l'estadístic Bradley Efron, de Stanford, als anys seixanta, i Martin Gardner els va donar a conèixer el 1970.",
+            "A (4, 4, 4, 4, 0, 0) guanya B (tot tresos) quan treu 4: 2 de cada 3 vegades. B guanya C (6, 6, 2, 2, 2, 2) quan C treu 2: també 2/3. C guanya D (5, 5, 5, 1, 1, 1) 2/3 de les vegades, i D guanya A, un altre cop 2/3.",
+            "És com pedra, paper o tisora, però amb daus: «ser millor que» no és transitiu quan hi ha atzar. Qui tria segon sempre pot guanyar a la llarga.",
+            "La taula dona totes les parelles: cada nombre compta quantes de les 36 combinacions guanya el dau de la fila.",
+        ],
+        "cm": "Omplir l'àlbum de cromos", "cm_sub": "per què els últims costen tant",
+        "cm_desc": "Quants cromos cal comprar per omplir un àlbum de 50? Uns 225 de mitjana, i gairebé la meitat se'n van en els últims. Compra sobres o simula mil àlbums.",
+        "cm_p": "Compra sobres de 5 cromos fins a omplir l'àlbum, o simula mil àlbums de cop i mira quant costa cadascun.",
+        "mida": "Cromos de l'àlbum", "sobre": "Compra un sobre", "cmple": "Omple sol", "cnou": "Àlbum nou", "csim": "Simula 1000 àlbums",
+        "cm_per": "Els comptes", "cm_per_l": [
+            "Amb n cromos diferents i tots igual de probables, quan ja en tens k, cada cromo nou costa de mitjana n/(n − k) compres. El primer surt a la primera; l'últim en costa n.",
+            "Sumant, calen de mitjana n · (1 + 1/2 + 1/3 + … + 1/n) cromos, que és més o menys n · (ln n + 0,577). Per a 50 cromos són uns 225; per a 500, uns 3400.",
+            "La meitat de l'àlbum s'omple de seguida: amb 50 cromos, els primers 25 costen uns 34 cromos i els 25 últims, uns 191.",
+            "Aquest càlcul suposa que tots els cromos surten igual de sovint i que no se n'intercanvien. Intercanviar repetits amb amics ho abarateix moltíssim.",
+        ],
+        "sc": "El problema de la secretària", "sc_sub": "decidir sense tornar enrere i la regla del 37 %",
+        "sc_desc": "Veus els candidats d'un en un i has de decidir en el moment, sense tornar enrere. La millor estratègia: deixar passar el 37 % i quedar-se el primer que superi tots els altres.",
+        "sc_p": "Juga: els candidats arriben d'un en un i només saps si el que veus és millor o pitjor que els anteriors. O mira quina estratègia funciona millor.",
+        "joc": "Juga", "est": "Estratègia", "cands": "Candidats", "contracta": "Contracta", "seg": "Següent", "nova": "Partida nova", "salta": "Deixar passar", "sim": "Simula 5000 vegades",
+        "sc_per": "La regla del 37 %", "sc_per_l": [
+            "Martin Gardner el va popularitzar el 1960. Les regles: n candidats en ordre a l'atzar, només se sap com és cadascun comparat amb els anteriors, i cal acceptar o rebutjar en el moment.",
+            "Estratègia: deixar passar els r primers sense triar-ne cap, només per mirar, i després quedar-se el primer que sigui millor que tots els vistos.",
+            "La probabilitat d'encertar és més gran quan r és més o menys n/e, el 37 % dels candidats, i llavors s'encerta un 37 % de les vegades (1/e ≈ 0,368). El sorprenent és que no baixa encara que hi hagi mil o un milió de candidats.",
+            "Si en passen massa pocs, no tens amb què comparar; si en passen massa, el més probable és que el millor ja hagi marxat.",
+        ],
+        "dh": "Com es reparteixen els escons", "dh_sub": "D'Hondt, Sainte-Laguë i la paradoxa de Condorcet",
+        "dh_desc": "Els mateixos vots poden donar repartiments diferents segons el mètode. Compara D'Hondt amb Sainte-Laguë i les restes més grans, amb llindar. I descobreix com una votació pot fer un cicle.",
+        "dh_p": "Canvia els vots de cinc partits inventats, els escons i el llindar, i compara els mètodes. A l'altra pestanya, ordena tres opcions i busca el guanyador.",
+        "rep": "Repartir escons", "cond": "Condorcet", "escons": "Escons", "llindar": "Llindar", "cap_u": "Sense llindar", "pre": "Exemples",
+        "pa": "Un de gran", "pb": "Dos empatats", "pcc": "Molt desigual", "cic": "Cicle", "tres": "Guanyadors diferents", "clar": "Guanyador clar",
+        "dh_per": "Els mètodes", "dh_per_l": [
+            "D'Hondt (Victor D'Hondt, 1878, i abans Thomas Jefferson, 1792) divideix els vots de cada partit entre 1, 2, 3… i reparteix els escons als quocients més grans. Afavoreix una mica els partits grans.",
+            "A Espanya s'utilitza per al Congrés, província a província, amb un llindar del 3 % dels vots de cada província. El repartiment per províncies fa que el resultat sigui menys proporcional que al dibuix.",
+            "Sainte-Laguë (André Sainte-Laguë, 1910) divideix entre 1, 3, 5, 7… i és més proporcional. S'utilitza, per exemple, per al Bundestag alemany.",
+            "Les restes més grans (Hamilton) donen a cada partit la part entera del que li toca i reparteixen el que falta als decimals més grans. Té la paradoxa d'Alabama (1880): en augmentar els escons, un partit en pot perdre un.",
+            "Michel Balinski i Peyton Young van demostrar que cap mètode no evita alhora totes les paradoxes i respecta sempre la part que toca a cadascú.",
+            "Condorcet (1785): encara que cada votant ordeni les opcions sense contradiccions, la majoria pot preferir X a Y, Y a Z i Z a X. Kenneth Arrow va demostrar el 1951 que cap sistema per a tres opcions o més no compleix totes les condicions raonables alhora.",
+        ],
+    },
+    "en": {
+        "sec": "Numbers and chance",
+        "pi": "π in many ways", "pi_sub": "random points, polygons and series",
+        "pi_desc": "Three roads to π: throw random points into a square, trap the circle between polygons like Archimedes, and add up infinite series.",
+        "pi_p": "Throw random points, add sides to the polygons or sum terms of a series, and see how many digits of π you get.",
+        "mc": "At random", "arq": "Archimedes", "ser": "Series", "pluja": "Rain of points", "buida": "Clear", "costats": "Sides", "termes": "Terms",
+        "pi_per": "Three ways to catch π", "pi_per_l": [
+            "At random: the chance that a point in the square lands inside the quarter circle is its area, π/4. It is a Monte Carlo method: the error shrinks like 1/√N, so it is very slow.",
+            "Archimedes, in the 3rd century BC, drew 96-sided polygons inside and outside the circle and found 3 + 10/71 < π < 3 + 1/7, that is, 3.1408 < π < 3.1429.",
+            "The series π/4 = 1 − 1/3 + 1/5 − 1/7 + … is named after Leibniz, but in India Madhava and his school, in Kerala, knew it centuries earlier. It is beautiful and painfully slow.",
+            "John Wallis found an infinite product in 1655: π/2 = (2·2)/(1·3) · (4·4)/(3·5) · (6·6)/(5·7) · … The Nilakantha series (15th century), 3 + 4/(2·3·4) − 4/(4·5·6) + …, is much faster.",
+        ],
+        "au": "The golden ratio", "au_sub": "sunflowers, Fibonacci and φ",
+        "au_desc": "Place seeds turning by the same angle each time: with 137.5° you get a perfect sunflower. And the Fibonacci rectangles, whose ratios approach φ ≈ 1.618.",
+        "au_p": "Change the angle between seeds and see when the sunflower fills up. In the other tab, join Fibonacci squares and draw their spiral.",
+        "gs": "Sunflower", "fi": "Fibonacci", "angle": "Angle", "aureo": "Golden", "quad": "Squares", "quoc": "Ratio",
+        "au_per": "Why 137.5°", "au_per_l": [
+            "The golden ratio is φ = (1 + √5)/2 ≈ 1.618. If each seed turns 1/φ of a turn from the previous one (or, the same thing, 360° · (1 − 1/φ) ≈ 137.508°), they never line up.",
+            "With an angle that is a simple fraction of a turn, like 2/5 (144°) or 3/8 (135°), the seeds form straight rays and leave gaps. φ is the “most irrational” number: its continued fraction is 1 + 1/(1 + 1/(1 + …)) and it is the hardest to approximate with fractions.",
+            "That is why a sunflower shows spirals in two directions, usually two consecutive Fibonacci numbers: 34 and 55, or 55 and 89. The model in the drawing (radius proportional to √n) is Helmut Vogel's, from 1979.",
+            "In the Fibonacci sequence (1, 1, 2, 3, 5, 8, 13…) each number is the sum of the two before, and the ratio of consecutive ones approaches φ: 13/8 = 1.625; 21/13 ≈ 1.615.",
+            "Beware of myths: many of the appearances credited to φ (in the Parthenon, the Mona Lisa or the human body) do not survive careful measurement.",
+        ],
+        "pc": "Pascal's triangle", "pc_sub": "paths, Sierpinski and hidden Fibonacci",
+        "pc_desc": "Each number is the sum of the two above it. Colour it by the remainder on division and the Sierpinski triangle appears; add up its diagonals and the Fibonacci numbers come out.",
+        "pc_p": "Tap a number to see the paths that reach it. Colour by the remainder on division by 2, 3, 5 or 7, or look for Fibonacci in the diagonals.",
+        "files": "Rows", "color": "Colour by remainder", "cap": "None", "pfib": "Fibonacci diagonals",
+        "pc_per": "What it hides", "pc_per_l": [
+            "The number in row n and position k is the binomial coefficient C(n, k): the ways to choose k things out of n, and also the paths that go down from the top to it.",
+            "Row n adds up to 2ⁿ, and the numbers in row n are the coefficients of (a + b)ⁿ: for example, (a + b)³ = a³ + 3a²b + 3ab² + b³.",
+            "If you colour the odd numbers, the Sierpinski triangle appears, a fractal. Other remainders give similar pictures with more holes.",
+            "The shallow diagonals add up to the Fibonacci numbers: 1, 1, 2, 3, 5, 8, 13…",
+            "In China it is known as Yang Hui's triangle (13th century) and in Iran as Khayyam's. Blaise Pascal wrote a treatise on it in 1654, published in 1665.",
+        ],
+        "kp": "Kaprekar's constant", "kp_sub": "the number 6174 you always reach",
+        "kp_desc": "Sort the digits of a number from largest to smallest and from smallest to largest, and subtract. Repeat. With four digits you always end at 6174, in seven steps at most.",
+        "kp_p": "Type a four-digit number (not all digits equal) and watch it reach 6174.",
+        "xifres": "Digits", "atzar": "Random",
+        "kp_per": "The curiosity", "kp_per_l": [
+            "It was found by D. R. Kaprekar, a mathematics teacher in India, in 1949.",
+            "Zeros count: 1000 gives 1000 − 0001 = 0999, then 9990 − 0999 = 8991, and on to 6174.",
+            "With four digits, no number needs more than 7 steps. With three digits the same happens with 495, in at most 6 steps.",
+            "With 2 or 5 digits there is no fixed number: the process falls into cycles. With 6 digits there are two, 549945 and 631764.",
+        ],
+        "tr": "Number tricks", "tr_sub": "1089, the mind-reading cards and 142857",
+        "tr_desc": "Three magic tricks that are really mathematics: the 1089 that always appears, cards that guess a number from 1 to 63, and the number 142857, which rotates when you multiply it.",
+        "tr_p": "Try the three tricks, then open the explanation.",
+        "mil": "1089", "car": "The cards", "rot": "142857", "n3": "Your number", "revela": "Guess", "torna": "Again", "mult": "Multiply by",
+        "tr_per": "How they work", "tr_per_l": [
+            "1089: if the number is abc with a > c, subtracting cba leaves 99 · (a − c), which is always 198, 297, 396, 495, 594, 693, 792 or 891. Each of them plus its reverse gives 1089.",
+            "The cards: each card holds the numbers that use one power of 2 (1, 2, 4, 8, 16, 32) when written in binary. Adding the first number on each chosen card gives yours. 45 is on the cards for 32, 8, 4 and 1.",
+            "142857 is the repeating block of 1/7 = 0.142857142857… Multiplying it by 2, 3, 4, 5 or 6 gives the same digits rotated, because 2/7, 3/7… have the same block starting elsewhere. Times 7 gives 999999.",
+        ],
+        "gn": "Huge numbers", "gn_sub": "the chessboard and the grains of wheat, up to the googol",
+        "gn_desc": "One grain of wheat on the first square, two on the second, four on the third… By square 64 there is not enough wheat in the world to pay. And a ladder of huge numbers.",
+        "gn_p": "Fill the board doubling the grains on each square, or tap a square. Below, a ladder of big numbers.",
+        "omple": "Fill", "escala": "Ladder of big numbers",
+        "gn_per": "Growing by doubling", "gn_per_l": [
+            "The legend says the inventor of chess asked for one grain on the first square and twice as many on each next one. In total that is 2⁶⁴ − 1 = 18,446,744,073,709,551,615 grains.",
+            "Doubling 10 times multiplies by 1024: roughly by a thousand. That is why 2⁶⁴ ≈ 16 · 10¹⁸.",
+            "The googol (10¹⁰⁰) was named by a nine-year-old boy, nephew of the mathematician Edward Kasner. It is larger than the number of atoms in the observable universe, about 10⁸⁰.",
+            "There are 52! ≈ 8 · 10⁶⁷ ways to order a deck of cards: almost certainly the one in your hands after a good shuffle has never existed before.",
+            "Claude Shannon estimated the number of different chess games at 10¹²⁰.",
+        ],
+        "bf": "Benford's law", "bf_sub": "why so many numbers start with 1",
+        "bf_desc": "In many lists of numbers, almost 30% start with 1 and fewer than 5% with 9. Check it with powers of 2, Fibonacci, factorials or your own numbers.",
+        "bf_p": "Choose a list of numbers and compare its first digits with Benford's law (the red dots).",
+        "p2": "Powers of 2", "bfib": "Fibonacci", "fact": "Factorials", "prod": "Random products", "unif": "Random (1–999)", "tu": "Yours",
+        "tu_ph": "Paste your numbers here: prices, populations, distances…", "quants": "How many",
+        "bf_per": "The law", "bf_per_l": [
+            "The chance that the first digit is d is log₁₀(1 + 1/d): 30.1% for 1, 17.6% for 2… and 4.6% for 9.",
+            "Simon Newcomb noticed in 1881 that the first pages of logarithm tables were more worn. Frank Benford checked it in 1938 with more than 20,000 numbers from very different lists.",
+            "It holds for data that spread over several orders of magnitude and grow by multiplying: populations, prices, river areas. If you change units (euros to dollars), it still holds.",
+            "It fails for numbers in a narrow range (people's heights, exam marks) and for assigned numbers (phone numbers, postcodes).",
+            "Auditors use it to spot made-up figures: people who invent numbers tend to spread the first digit too evenly. It is a clue, not a proof.",
+        ],
+        "by": "False positives", "by_sub": "Bayes' theorem with a thousand people",
+        "by_desc": "A test is right 90% of the time and you test positive. What is the chance you are ill? With a rare disease, much lower than it seems.",
+        "by_p": "Change how many people are ill and how good the test is. Each dot is one person out of a thousand.",
+        "prev": "Ill in the population", "sens": "Sensitivity (catches the ill)", "espec": "Specificity (clears the healthy)",
+        "repeteix": "Repeat the test on the positives", "reinicia": "Start again", "nomes": "Show only the positives",
+        "by_per": "Why it happens", "by_per_l": [
+            "With 1000 people and 1% ill, there are 10 ill and 990 healthy. A test with 90% sensitivity catches 9 of the 10; with 95% specificity, it is wrong for 5% of the healthy: about 50 false positives.",
+            "Of the 59 positives, only 9 are ill: 15%. What matters is how rare the disease is, not just how good the test is. The mistake is so common it has a name: the base rate fallacy.",
+            "Bayes' theorem sums it up: P(ill | positive) = P(positive | ill) · P(ill) / P(positive). It was published in 1763, after Thomas Bayes's death.",
+            "Repeating the test on the positives helps a lot, as long as the second test's errors do not depend on the first's: the positives are already a group with many more ill people.",
+            "Counting people, instead of multiplying percentages, makes the problem much easier to understand. That is what the drawing does.",
+        ],
+        "ef": "Efron's dice", "ef_sub": "four dice where there is always a better one",
+        "ef_desc": "A beats B, B beats C, C beats D… and D beats A, each 2 times out of 3. Choose your die and let the computer choose after you: it will always have a better one.",
+        "ef_p": "Choose your die. The computer chooses its own knowing yours, and you both roll: the higher number wins.",
+        "tira": "Roll", "tira10": "10 rolls", "tira1000": "1000 rolls",
+        "ef_per": "Winning is not transitive", "ef_per_l": [
+            "They were invented by the statistician Bradley Efron, of Stanford, in the 1960s, and Martin Gardner made them known in 1970.",
+            "A (4, 4, 4, 4, 0, 0) beats B (all threes) when it rolls 4: 2 times out of 3. B beats C (6, 6, 2, 2, 2, 2) when C rolls 2: also 2/3. C beats D (5, 5, 5, 1, 1, 1) 2/3 of the time, and D beats A, 2/3 again.",
+            "It is like rock, paper, scissors, but with dice: “better than” is not transitive when chance is involved. Whoever chooses second can always win in the long run.",
+            "The table gives every pair: each number counts how many of the 36 combinations the row die wins.",
+        ],
+        "cm": "Filling the sticker album", "cm_sub": "why the last ones cost so much",
+        "cm_desc": "How many stickers must you buy to fill an album of 50? About 225 on average, and almost half go on the last few. Buy packs or simulate a thousand albums.",
+        "cm_p": "Buy packs of 5 stickers until the album is full, or simulate a thousand albums at once and see what each one costs.",
+        "mida": "Stickers in the album", "sobre": "Buy a pack", "cmple": "Fill by itself", "cnou": "New album", "csim": "Simulate 1000 albums",
+        "cm_per": "The sums", "cm_per_l": [
+            "With n different stickers, all equally likely, once you have k each new one costs on average n/(n − k) purchases. The first comes straight away; the last costs n.",
+            "Adding up, you need on average n · (1 + 1/2 + 1/3 + … + 1/n) stickers, roughly n · (ln n + 0.577). For 50 stickers that is about 225; for 500, about 3400.",
+            "Half the album fills quickly: with 50 stickers, the first 25 cost about 34 stickers and the last 25 about 191.",
+            "This assumes every sticker comes up equally often and nobody swaps. Swapping duplicates with friends makes it far cheaper.",
+        ],
+        "sc": "The secretary problem", "sc_sub": "deciding with no going back and the 37% rule",
+        "sc_desc": "You see the candidates one by one and must decide on the spot, with no going back. The best strategy: let 37% go by and take the first one better than all of them.",
+        "sc_p": "Play: candidates arrive one at a time and you only know whether the one in front of you is better or worse than those before. Or see which strategy works best.",
+        "joc": "Play", "est": "Strategy", "cands": "Candidates", "contracta": "Hire", "seg": "Next", "nova": "New game", "salta": "Let pass", "sim": "Simulate 5000 times",
+        "sc_per": "The 37% rule", "sc_per_l": [
+            "Martin Gardner popularised it in 1960. The rules: n candidates in random order, you only know how each compares with those before, and you must accept or reject on the spot.",
+            "Strategy: let the first r go by without choosing any, just to look, and then take the first one better than all those seen.",
+            "The chance of success is highest when r is about n/e, 37% of the candidates, and then you succeed 37% of the time (1/e ≈ 0.368). The surprise is that it does not drop even with a thousand or a million candidates.",
+            "If too few go by, you have nothing to compare with; if too many, the best one has most likely already gone.",
+        ],
+        "dh": "How seats are shared out", "dh_sub": "D'Hondt, Sainte-Laguë and Condorcet's paradox",
+        "dh_desc": "The same votes can give different results depending on the method. Compare D'Hondt with Sainte-Laguë and largest remainder, with a threshold. And see how a vote can go round in a cycle.",
+        "dh_p": "Change the votes of five made-up parties, the seats and the threshold, and compare the methods. In the other tab, rank three options and look for the winner.",
+        "rep": "Share out seats", "cond": "Condorcet", "escons": "Seats", "llindar": "Threshold", "cap_u": "None", "pre": "Examples",
+        "pa": "One big party", "pb": "Two tied", "pcc": "Very uneven", "cic": "Cycle", "tres": "Different winners", "clar": "Clear winner",
+        "dh_per": "The methods", "dh_per_l": [
+            "D'Hondt (Victor D'Hondt, 1878, and before him Thomas Jefferson, 1792) divides each party's votes by 1, 2, 3… and gives the seats to the largest quotients. It slightly favours big parties.",
+            "Spain uses it for its Congress, province by province, with a threshold of 3% of each province's votes. Sharing out by province makes the result less proportional than in the drawing.",
+            "Sainte-Laguë (André Sainte-Laguë, 1910) divides by 1, 3, 5, 7… and is more proportional. It is used, for example, for the German Bundestag.",
+            "Largest remainder (Hamilton) gives each party the whole part of its share and hands out the rest to the largest decimals. It has the Alabama paradox (1880): adding seats can make a party lose one.",
+            "Michel Balinski and Peyton Young proved that no method avoids every paradox and always respects each party's share at the same time.",
+            "Condorcet (1785): even if each voter ranks the options consistently, the majority can prefer X to Y, Y to Z and Z to X. Kenneth Arrow proved in 1951 that no system for three or more options meets every reasonable condition at once.",
+        ],
+    },
+}
+
+
+def _pag9(lang, slug, k, cos, js):
+    v = V9[lang]
+    return pagina(lang, f"/docencia/juegos/{slug}/", v[k], v[k + "_desc"], migues(lang), cos,
+                  extra_head=f'<script defer src="/assets/js/{js}.js?v={V}"></script>\n')
+
+
+def _rang(lab, ident, mn, mx, val, pas=1, cls="", out=True):
+    o = f' <b id="{ident}-val"></b>' if out else ""
+    c = f' {cls}' if cls else ""
+    return f'<label class="dn-camp{c}">{lab} <input type="range" id="{ident}" min="{mn}" max="{mx}" step="{pas}" value="{val}">{o}</label>'
+
+
+def pi_pag(lang):
+    v = V9[lang]
+    cos = capcalera(lang, v["pi"], v["pi_p"]) + f"""
+    <div id="pi" class="jc-app pi" data-tab="mc">
+      <div class="dn-eines">
+        {seg("data-tab", [("mc", v["mc"]), ("arq", v["arq"]), ("ser", v["ser"])], v["pi"])}
+      </div>
+      <div class="dn-eines" data-sols="mc">
+        {seg("data-k", [(10, "+10"), (100, "+100"), (1000, "+1000")], v["mc"])}
+        <span class="dn-espai"></span>
+        <button type="button" class="btn dn-primari" id="pi-pluja">{v["pluja"]}</button>
+        <button type="button" class="btn btn-secondary" id="pi-buida">{v["buida"]}</button>
+      </div>
+      <div class="dn-eines" data-sols="arq">{_rang(v["costats"], "pi-n", 0, 6, 0, out=False)}</div>
+      <div class="dn-eines" data-sols="ser">
+        {seg("data-s", [("leibniz", "Leibniz"), ("wallis", "Wallis"), ("nila", "Nilakantha")], v["ser"])}
+        {_rang(v["termes"], "pi-t", 2, 200, 20, out=False)} <b id="pi-t-val"></b>
+      </div>
+      <canvas class="jc-cv" id="pi-cv"></canvas>
+      <p class="kb-msg" id="pi-msg" role="status"></p>
+      <dl class="gl-dades" id="pi-dades"></dl>
+    </div>
+""" + plec(v["pi_per"], v["pi_per_l"])
+    return _pag9(lang, "pi", "pi", cos, "pi")
+
+
+def auri_pag(lang):
+    v = V9[lang]
+    cos = capcalera(lang, v["au"], v["au_p"]) + f"""
+    <div id="auri" class="jc-app au" data-tab="gs">
+      <div class="dn-eines">
+        {seg("data-tab", [("gs", v["gs"]), ("fi", v["fi"])], v["au"])}
+      </div>
+      <div class="dn-eines" data-sols="gs">
+        {seg("data-a", [("aur", v["aureo"]), ("135", "135°"), ("137", "137°"), ("138", "138°"), ("144", "144°")], v["angle"])}
+        {_rang(v["angle"], "au-a", 130000, 145000, 137508)}
+      </div>
+      <div class="dn-eines" data-sols="fi">{_rang(v["quad"], "au-k", 2, 12, 8, out=False)}</div>
+      <canvas class="jc-cv" id="au-cv"></canvas>
+      <p class="kb-msg" id="au-msg" role="status"></p>
+      <dl class="gl-dades" id="au-dades"></dl>
+      <table class="au-taula" data-sols="fi"><thead><tr><th>{v["quoc"]}</th><th></th></tr></thead><tbody id="au-taula"></tbody></table>
+    </div>
+""" + plec(v["au_per"], v["au_per_l"])
+    return _pag9(lang, "numero-aureo", "au", cos, "auri")
+
+
+def pascal_pag(lang):
+    v = V9[lang]
+    cos = capcalera(lang, v["pc"], v["pc_p"]) + f"""
+    <div id="pascal" class="jc-app pc">
+      <div class="dn-eines">
+        <span class="dn-camp">{v["files"]}</span>{seg("data-n", [(8, 8), (16, 16), (32, 32), (64, 64)], v["files"])}
+      </div>
+      <div class="dn-eines">
+        <span class="dn-camp">{v["color"]}</span>{seg("data-m", [(0, v["cap"]), (2, 2), (3, 3), (5, 5), (7, 7)], v["color"])}
+        <span class="dn-espai"></span>
+        <button type="button" class="btn btn-secondary" id="pc-fib">{v["pfib"]}</button>
+      </div>
+      <canvas class="jc-cv jc-mou" id="pc-cv"></canvas>
+      <p class="kb-msg" id="pc-msg" role="status"></p>
+      <dl class="gl-dades" id="pc-dades"></dl>
+    </div>
+""" + plec(v["pc_per"], v["pc_per_l"])
+    return _pag9(lang, "triangulo-pascal", "pc", cos, "pascal")
+
+
+def kaprekar_pag(lang):
+    v = V9[lang]
+    cos = capcalera(lang, v["kp"], v["kp_p"]) + f"""
+    <div id="kaprekar" class="jc-app kp">
+      <div class="dn-eines">
+        <span class="dn-camp">{v["xifres"]}</span>{seg("data-d", [(4, 4), (3, 3)], v["xifres"])}
+        <input class="kp-n" id="kp-n" type="text" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="{v["kp"]}">
+        <button type="button" class="btn btn-secondary" id="kp-atzar">{v["atzar"]}</button>
+      </div>
+      <ol class="kp-passos" id="kp-passos"></ol>
+      <p class="kb-msg" id="kp-msg" role="status"></p>
+      <p class="qc-estat" id="kp-hist-t"></p>
+      <div class="kp-hist" id="kp-hist"></div>
+    </div>
+""" + plec(v["kp_per"], v["kp_per_l"])
+    return _pag9(lang, "kaprekar", "kp", cos, "kaprekar")
+
+
+def trucs_pag(lang):
+    v = V9[lang]
+    cos = capcalera(lang, v["tr"], v["tr_p"]) + f"""
+    <div id="trucs" class="jc-app tr" data-tab="mil">
+      <div class="dn-eines">
+        {seg("data-tab", [("mil", v["mil"]), ("car", v["car"]), ("rot", v["rot"])], v["tr"])}
+      </div>
+      <div data-sols="mil">
+        <div class="dn-eines"><label class="dn-camp">{v["n3"]} <input class="kp-n" id="tr-n" type="text" inputmode="numeric" maxlength="3" autocomplete="off"></label></div>
+        <ol class="kp-passos" id="tr-passos"></ol>
+      </div>
+      <div data-sols="car">
+        <div class="tr-cartes" id="tr-cartes"></div>
+        <div class="dn-accions">
+          <button type="button" class="btn dn-primari" id="tr-revela">{v["revela"]}</button>
+          <button type="button" class="btn btn-secondary" id="tr-torna">{v["torna"]}</button>
+        </div>
+      </div>
+      <div data-sols="rot">
+        <div class="dn-eines">{_rang(v["mult"], "tr-k", 1, 7, 2)}</div>
+        <div class="tr-cicle" id="tr-cicle"></div>
+      </div>
+      <p class="kb-msg" id="tr-msg" role="status"></p>
+    </div>
+""" + plec(v["tr_per"], v["tr_per_l"])
+    return _pag9(lang, "trucos-cifras", "tr", cos, "trucs")
+
+
+def grans_pag(lang):
+    v = V9[lang]
+    cos = capcalera(lang, v["gn"], v["gn_p"]) + f"""
+    <div id="grans" class="jc-app gn">
+      <div class="dn-eines"><span class="dn-espai"></span><button type="button" class="btn dn-primari" id="gn-omple">{v["omple"]}</button></div>
+      <canvas class="jc-cv jc-mou gn-cv" id="gn-cv"></canvas>
+      <p class="kb-msg" id="gn-msg" role="status"></p>
+      <dl class="gl-dades" id="gn-dades"></dl>
+      <h2 class="gn-t">{v["escala"]}</h2>
+      <ol class="gn-escala" id="gn-escala"></ol>
+    </div>
+""" + plec(v["gn_per"], v["gn_per_l"])
+    return _pag9(lang, "numeros-grandes", "gn", cos, "grans")
+
+
+def benford_pag(lang):
+    v = V9[lang]
+    cos = capcalera(lang, v["bf"], v["bf_p"]) + f"""
+    <div id="benford" class="jc-app bf">
+      <div class="dn-eines">
+        {seg("data-l", [("p2", v["p2"]), ("fib", v["bfib"]), ("fact", v["fact"]), ("prod", v["prod"]), ("unif", v["unif"]), ("tu", v["tu"])], v["bf"])}
+      </div>
+      <div class="dn-eines bf-n"><span class="dn-camp">{v["quants"]}</span>{seg("data-n", [(100, 100), (1000, 1000), (10000, "10 000" if lang != "en" else "10,000")], v["quants"])}</div>
+      <textarea class="bf-tu" id="bf-tu" rows="3" placeholder="{v["tu_ph"]}" aria-label="{v["tu"]}"></textarea>
+      <canvas class="jc-cv" id="bf-cv"></canvas>
+      <p class="kb-msg" id="bf-msg" role="status"></p>
+      <dl class="gl-dades" id="bf-dades"></dl>
+    </div>
+""" + plec(v["bf_per"], v["bf_per_l"])
+    return _pag9(lang, "benford", "bf", cos, "benford")
+
+
+def bayes_pag(lang):
+    v = V9[lang]
+    cos = capcalera(lang, v["by"], v["by_p"]) + f"""
+    <div id="bayes" class="jc-app by">
+      <div class="by-ctl">
+        {_rang(v["prev"], "by-p", 0, 9, 3, out=False)} <b id="by-p-val"></b>
+        {_rang(v["sens"], "by-s", 50, 100, 90, out=False)} <b id="by-s-val"></b>
+        {_rang(v["espec"], "by-e", 500, 999, 950, out=False)} <b id="by-e-val"></b>
+      </div>
+      <canvas class="jc-cv" id="by-cv"></canvas>
+      <div class="dn-eines">
+        <label class="dn-camp"><input type="checkbox" id="by-pos"> {v["nomes"]}</label>
+        <span class="dn-espai"></span>
+        <button type="button" class="btn dn-primari" id="by-repeteix">{v["repeteix"]}</button>
+        <button type="button" class="btn btn-secondary" id="by-torna">{v["reinicia"]}</button>
+      </div>
+      <p class="kb-msg" id="by-msg" role="status"></p>
+      <dl class="gl-dades" id="by-dades"></dl>
+    </div>
+""" + plec(v["by_per"], v["by_per_l"])
+    return _pag9(lang, "falsos-positivos", "by", cos, "bayes")
+
+
+def efron_pag(lang):
+    v = V9[lang]
+    daus = "".join(f'<button type="button" class="ef-tria" data-dau="{d}" aria-label="{d}"></button>' for d in "ABCD")
+    cos = capcalera(lang, v["ef"], v["ef_p"]) + f"""
+    <div id="efron" class="jc-app ef">
+      <div class="ef-daus" role="group" aria-label="{v["ef"]}">{daus}</div>
+      <p class="kb-msg" id="ef-msg" role="status"></p>
+      <div id="ef-joc" hidden>
+        <div class="ef-mesa"><div id="ef-cara-tu"></div><div id="ef-cara-jo"></div></div>
+        <div class="dn-accions">
+          <button type="button" class="btn dn-primari" data-t="1">{v["tira"]}</button>
+          <button type="button" class="btn btn-secondary" data-t="10">{v["tira10"]}</button>
+          <button type="button" class="btn btn-secondary" data-t="1000">{v["tira1000"]}</button>
+        </div>
+        <dl class="gl-dades" id="ef-dades"></dl>
+      </div>
+      <table class="ef-taula" id="ef-taula"></table>
+    </div>
+""" + plec(v["ef_per"], v["ef_per_l"])
+    return _pag9(lang, "dados-efron", "ef", cos, "efron")
+
+
+def cromos_pag(lang):
+    v = V9[lang]
+    cos = capcalera(lang, v["cm"], v["cm_p"]) + f"""
+    <div id="cromos" class="jc-app cm">
+      <div class="dn-eines">
+        <span class="dn-camp">{v["mida"]}</span>{seg("data-n", [(10, 10), (50, 50), (200, 200), (500, 500)], v["mida"])}
+      </div>
+      <div class="cm-album" id="cm-album"></div>
+      <div class="dn-accions">
+        <button type="button" class="btn dn-primari" id="cm-sobre">{v["sobre"]}</button>
+        <button type="button" class="btn btn-secondary" id="cm-omple">{v["cmple"]}</button>
+        <button type="button" class="btn btn-secondary" id="cm-nou">{v["cnou"]}</button>
+        <button type="button" class="btn btn-secondary" id="cm-sim">{v["csim"]}</button>
+      </div>
+      <p class="kb-msg" id="cm-msg" role="status"></p>
+      <dl class="gl-dades" id="cm-dades"></dl>
+      <div id="cm-hist-w" hidden>
+        <p class="qc-estat" id="cm-hist-t"></p>
+        <canvas class="jc-cv" id="cm-cv"></canvas>
+        <dl class="gl-dades" id="cm-hist-d"></dl>
+      </div>
+    </div>
+""" + plec(v["cm_per"], v["cm_per_l"])
+    return _pag9(lang, "cromos", "cm", cos, "cromos")
+
+
+def secretaria_pag(lang):
+    v = V9[lang]
+    cos = capcalera(lang, v["sc"], v["sc_p"]) + f"""
+    <div id="secretaria" class="jc-app sc" data-tab="joc">
+      <div class="dn-eines">
+        {seg("data-tab", [("joc", v["joc"]), ("est", v["est"])], v["sc"])}
+      </div>
+      <div data-sols="joc">
+        <div class="dn-eines"><span class="dn-camp">{v["cands"]}</span>{seg("data-n", [(10, 10), (20, 20), (40, 40)], v["cands"])}</div>
+        <p class="qc-estat" id="sc-cand"></p>
+        <div class="sc-fila" id="sc-fila"></div>
+        <p class="kb-msg" id="sc-msg" role="status"></p>
+        <div class="dn-accions">
+          <button type="button" class="btn dn-primari" id="sc-tria">{v["contracta"]}</button>
+          <button type="button" class="btn btn-secondary" id="sc-seg">{v["seg"]}</button>
+          <button type="button" class="btn btn-secondary" id="sc-nova">{v["nova"]}</button>
+        </div>
+        <dl class="gl-dades" id="sc-dades"></dl>
+      </div>
+      <div data-sols="est">
+        <div class="dn-eines">
+          {_rang(v["cands"], "sc-n", 5, 100, 20, out=False)} <b id="sc-n-val"></b>
+          {_rang(v["salta"], "sc-r", 0, 19, 7, out=False)} <b id="sc-r-val"></b>
+          <span class="dn-espai"></span>
+          <button type="button" class="btn dn-primari" id="sc-sim">{v["sim"]}</button>
+        </div>
+        <canvas class="jc-cv" id="sc-cv"></canvas>
+        <p class="kb-msg ok" id="sc-e-msg" role="status"></p>
+        <dl class="gl-dades" id="sc-e-dades"></dl>
+      </div>
+    </div>
+""" + plec(v["sc_per"], v["sc_per_l"])
+    return _pag9(lang, "secretaria", "sc", cos, "secretaria")
+
+
+def dhondt_pag(lang):
+    v = V9[lang]
+    cos = capcalera(lang, v["dh"], v["dh_p"]) + f"""
+    <div id="dhondt" class="jc-app dh" data-tab="rep">
+      <div class="dn-eines">
+        {seg("data-tab", [("rep", v["rep"]), ("cond", v["cond"])], v["dh"])}
+      </div>
+      <div data-sols="rep">
+        <div class="dn-eines"><span class="dn-camp">{v["pre"]}</span>{seg("data-pre", [("a", v["pa"]), ("b", v["pb"]), ("c", v["pcc"])], v["pre"])}</div>
+        <div class="dh-vots" id="dh-vots"></div>
+        <div class="dn-eines">
+          {_rang(v["escons"], "dh-e", 1, 40, 7, out=False)} <b id="dh-e-val"></b>
+          <span class="dn-camp">{v["llindar"]}</span>{seg("data-u", [(0, v["cap_u"]), (3, "3 %"), (5, "5 %")], v["llindar"])}
+        </div>
+        <div class="dh-taula-w"><table class="dh-res" id="dh-res"></table></div>
+        <p class="kb-msg" id="dh-msg" role="status"></p>
+        <div class="dh-taula-w"><table class="dh-q" id="dh-q"></table></div>
+      </div>
+      <div data-sols="cond">
+        <div class="dn-eines"><span class="dn-camp">{v["pre"]}</span>{seg("data-cpre", [("cicle", v["cic"]), ("tres", v["tres"]), ("clar", v["clar"])], v["pre"])}</div>
+        <table class="dh-g" id="dh-g"></table>
+        <div id="dh-c"></div>
+        <p class="kb-msg" id="dh-c-msg" role="status"></p>
+      </div>
+    </div>
+""" + plec(v["dh_per"], v["dh_per_l"])
+    return _pag9(lang, "votaciones", "dh", cos, "dhondt")
+
+
+NOUS9 = (("pi", pi_pag), ("numero-aureo", auri_pag), ("triangulo-pascal", pascal_pag), ("kaprekar", kaprekar_pag),
+         ("trucos-cifras", trucs_pag), ("numeros-grandes", grans_pag), ("benford", benford_pag), ("falsos-positivos", bayes_pag),
+         ("dados-efron", efron_pag), ("cromos", cromos_pag), ("secretaria", secretaria_pag), ("votaciones", dhondt_pag))
+FITXES9 = (("pi", "pi"), ("numero-aureo", "au"), ("triangulo-pascal", "pc"), ("kaprekar", "kp"), ("trucos-cifras", "tr"), ("numeros-grandes", "gn"),
+           ("benford", "bf"), ("falsos-positivos", "by"), ("dados-efron", "ef"), ("cromos", "cm"), ("secretaria", "sc"), ("votaciones", "dh"))
+
+
+
 # ─── Les targetes del racó (l'Àlex, 16/12/2026: «cambiar la vista a cards»).
 # Una sola llista per al hub i per al full de /docencia/ (build_docencia_index.py
 # la importa). Cada joc porta una icona de línia pròpia.
@@ -3371,13 +4076,25 @@ ICONES_JOCS = {
     "cerillas": '<path d="M5 4v7M5 13v7M5 4h6M11 4v7M5 12h6M14 12h6M17 9v6"/><circle cx="5" cy="4" r="1.2" fill="currentColor"/><circle cx="11" cy="4" r="1.2" fill="currentColor"/>',
     "cuadrados-magicos": '<rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18M3 3l18 18"/>',
     "cuadrado-perdido": '<path d="M2 20h20L2 9z"/><path d="M13 20v-4h4v4" stroke-dasharray="1.5 1.5"/>',
+    "pi": '<circle cx="12" cy="12" r="9"/><path d="M7 9h10M10 9v8M14 9v6.5c0 1 .6 1.5 1.5 1.5"/>',
+    "numero-aureo": '<rect x="2.5" y="5" width="19" height="14" rx="1"/><path d="M14.5 5v14M14.5 12h7M18 12v7"/><path d="M14.5 19A9 9 0 0 1 5.5 10a5 5 0 0 1 9-5"/>',
+    "triangulo-pascal": '<path d="M12 3.5h.01M9.5 8h.01M14.5 8h.01M7 12.5h.01M12 12.5h.01M17 12.5h.01M4.5 17h.01M9.5 17h.01M14.5 17h.01M19.5 17h.01"/><path d="M12 2l10 18H2z"/>',
+    "kaprekar": '<path d="M4 7h7M4 12h7M4 17h7M15 7l5 5-5 5"/>',
+    "trucos-cifras": '<path d="M4 19L14 9M14 9l2-4 1 3 3 1-4 2z"/><path d="M5 5h.01M9 3h.01M19 15h.01M21 19h.01"/>',
+    "numeros-grandes": '<rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 12h18M12 3v18"/><path d="M5 19.5h.01M8 18v3M15 14v5M19 4v8" />',
+    "benford": '<path d="M3 21h18M5 21V6M9 21v-8M13 21v-10.5M17 21v-12M5 21v0"/><path d="M5 6l4 7 4-2.5 4-1.5"/>',
+    "falsos-positivos": '<circle cx="6" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="18" cy="12" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',
+    "dados-efron": '<rect x="2.5" y="8" width="10" height="10" rx="2"/><rect x="12" y="3" width="9.5" height="9.5" rx="2"/><path d="M6 11.5h.01M9 14.5h.01M15 6h.01M18.5 9.5h.01M16.8 7.8h.01"/>',
+    "cromos": '<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M9 4v16M15 4v16M3 12h18"/><path d="M10.5 13.5h3v5h-3z" fill="currentColor" stroke="none" opacity=".3"/>',
+    "secretaria": '<circle cx="5" cy="9" r="2"/><circle cx="12" cy="9" r="2"/><circle cx="19" cy="9" r="2"/><path d="M2 18c0-2.5 1.4-4 3-4s3 1.5 3 4M9 18c0-2.5 1.4-4 3-4s3 1.5 3 4M16 18c0-2.5 1.4-4 3-4s3 1.5 3 4"/><path d="M17 3.5l2 2 3-3"/>',
+    "votaciones": '<rect x="4" y="11" width="16" height="10" rx="1"/><path d="M8 11V4h8v7M10 7h4M8 15h8"/>',
     "levitron": '<rect x="3" y="18" width="18" height="3" rx="1"/><path d="M6 10.5h12l-1.5 2h-9zM12 10.5V7M12 12.5v1.5"/><path d="M8 15.5h.01M12 15.5h.01M16 15.5h.01"/>',
 }
 
 
 def fitxes(lang):
     """[(títol de la secció, [(slug, nom, sub, desc)])]."""
-    t, x, y, z, w, v6, v7, v8 = T[lang], X[lang], Y[lang], Z[lang], W[lang], V6[lang], V7[lang], V8[lang]
+    t, x, y, z, w, v6, v7, v8, v9 = T[lang], X[lang], Y[lang], Z[lang], W[lang], V6[lang], V7[lang], V8[lang], V9[lang]
     e = lambda d, k: (d[k], d[k + "_sub"], d[k + "_desc"])
     return [
         (z["sec"], [("cifras", t["diana"], t["diana_sub"], t["diana_desc"])] + [(s, *e(z, k)) for s, k in (
@@ -3394,6 +4111,7 @@ def fitxes(lang):
                      ("recta-euler", "re"), ("galeria-arte", "ga"), ("sumas-sin-palabras", "ss"), ("hotel-hilbert", "hh"))]),
         (v8["sec"], [(sl, *e(v8, k)) for sl, k in (("puzzle-15", "qz"), ("lobo-cabra-col", "rc"), ("jarras", "gr"), ("ocho-reinas", "rn"), ("salto-caballo", "cv"),
                      ("doce-monedas", "mn"), ("tres-casas", "cs"), ("cerillas", "cr"), ("cuadrados-magicos", "mg"), ("cuadrado-perdido", "pd"))]),
+        (v9["sec"], [(sl, *e(v9, k)) for sl, k in FITXES9]),
         (w["fis"], [("rattleback", *e(w, "rb")), ("tippe-top", *e(w, "tt")), ("levitron", *e(w, "lv"))]),
     ]
 
@@ -3588,7 +4306,7 @@ def main():
         (base / "cifras").mkdir(parents=True, exist_ok=True)
         (base / "index.html").write_text(hub(lang), encoding="utf-8")
         (base / "cifras/index.html").write_text(diana(lang), encoding="utf-8")
-        for slug, fn in (("monty-hall", monty), ("galton", galton), ("konigsberg", konigsberg), ("hanoi", hanoi), ("collatz", collatz), ("cumpleanos", aniversari), ("buffon", buffon), ("caos", caos), ("nim", nim), ("haz-24", fes24), ("contrarreloj", contrarrellotge), ("cadena", cadena), ("estimacion", estimacio), ("piramide", piramide), ("ecuaciones", equacions)) + NOUS + NOUS6 + NOUS7 + NOUS8:
+        for slug, fn in (("monty-hall", monty), ("galton", galton), ("konigsberg", konigsberg), ("hanoi", hanoi), ("collatz", collatz), ("cumpleanos", aniversari), ("buffon", buffon), ("caos", caos), ("nim", nim), ("haz-24", fes24), ("contrarreloj", contrarrellotge), ("cadena", cadena), ("estimacion", estimacio), ("piramide", piramide), ("ecuaciones", equacions)) + NOUS + NOUS6 + NOUS7 + NOUS8 + NOUS9:
             (base / slug).mkdir(parents=True, exist_ok=True)
             (base / slug / "index.html").write_text(fn(lang), encoding="utf-8")
         print(f"  ✓ {base.relative_to(REPO)}/ (hub i cifras)")
