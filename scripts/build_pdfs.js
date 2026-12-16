@@ -172,7 +172,7 @@ const LIST_CSS = `
   .ll-llegenda b { font-weight: 600; }
   body.pdf-llistat .ll-h { font-family: var(--font) !important; font-size: 11pt !important; font-weight: 700 !important; color: #3730a3 !important;
             background: #eef2ff !important; border: none !important; border-left: 4px solid #4338ca !important;
-            padding: 0.28rem 0.6rem !important; margin: 1rem 0 0.45rem !important; border-radius: 0 4px 4px 0;
+            padding: 0.32rem 0.65rem !important; margin: 1.7rem 0 0.8rem !important; border-radius: 0 4px 4px 0;
             break-after: avoid; }
   body.pdf-llistat .exercise { margin: 0.5rem 0 0.7rem !important; break-inside: avoid;
             border: none !important; padding: 0 !important; background: none !important; }
@@ -245,7 +245,7 @@ function listHeader({ mode, lang }) {
   const anchor = hdr || document.querySelector('article') || document.body.firstChild;
   anchor.parentNode.insertBefore(cap, anchor);
   if (leg.innerHTML) cap.after(leg);
-  return true;
+  return { curs: curs.trim(), titol: h1.trim(), sol: t.sol };
 }
 
 // Con el CSS de impresión ya aplicado: agrupa los apartados de cada ejercicio en una rejilla de
@@ -397,6 +397,20 @@ function headerTemplate(title, mode, lang) {
     box-sizing:border-box;display:flex;justify-content:space-between}.h b{color:#111}</style>
     <div class="h"><b>alexreyes.es</b><span>${esc(title)}${esc(tag)}</span></div>`;
 }
+// Cabecera y pie propios de las listas: fino, con la marca en índigo y la página en una pastilla.
+function listHeaderTemplate(info) {
+  return `<style>.h{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:7.5pt;color:#64748b;flex:1;padding-bottom:2.2mm;border-bottom:0.6pt solid #c7d2fe;display:flex;justify-content:space-between;
+    align-items:baseline}.h b{color:#4338ca;letter-spacing:.02em}</style>
+    <div style="width:100%;padding:0 16mm;display:flex;box-sizing:border-box"><div class="h"><b>alexreyes.es</b><span>${esc(info.curs)}</span></div></div>`;
+}
+function listFooterTemplate(info, mode, lang) {
+  const tag = mode === 'con' ? ` · ${info.sol}` : '';
+  return `<style>.f{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:7.5pt;color:#64748b;flex:1;padding-top:2.2mm;border-top:0.6pt solid #e2e8f0;display:flex;justify-content:space-between;
+    align-items:center}.p{background:#4338ca;color:#fff;border-radius:99px;padding:.4mm 2.4mm;font-weight:700;
+    -webkit-print-color-adjust:exact}</style>
+    <div style="width:100%;padding:0 16mm;display:flex;box-sizing:border-box"><div class="f"><span>${esc(info.titol)}${esc(tag)} · &copy; ${YEAR} Àlex Reyes</span>
+    <span class="p"><span class="pageNumber"></span> / <span class="totalPages"></span></span></div></div>`;
+}
 function footerTemplate(lang) {
   return `<style>.f{font-family:-apple-system,'Inter',sans-serif;font-size:8pt;color:#555;width:100%;padding:0 16mm;
     box-sizing:border-box;display:flex;justify-content:space-between}</style>
@@ -469,11 +483,11 @@ async function render(browser, baseUrl, job, mode) {
   if (AUDIT && mode === 'sin' && job.solutions && leftover) warnings.push(`audit: ${leftover} restos de solución visibles`);
   const title = q.title.replace(/\s*[—·|-]\s*alexreyes\.es\s*$/i, '').trim();
   const bytes = await page.pdf({
-    format: 'A4', printBackground: isList, preferCSSPageSize: false,
+    format: 'A4', printBackground: !!isList, preferCSSPageSize: false,
     margin: { top: '22mm', right: '16mm', bottom: '20mm', left: '16mm' },
     displayHeaderFooter: true,
-    headerTemplate: headerTemplate(title, job.solutions ? mode : 'sin', job.lang),
-    footerTemplate: footerTemplate(job.lang),
+    headerTemplate: isList ? listHeaderTemplate(isList) : headerTemplate(title, job.solutions ? mode : 'sin', job.lang),
+    footerTemplate: isList ? listFooterTemplate(isList, mode, job.lang) : footerTemplate(job.lang),
   });
   await ctx.close();
   return { bytes, warnings };
