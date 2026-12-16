@@ -23,7 +23,7 @@ V = "202612191800"
 
 T = {
     "es": {
-        "inici": "Inicio", "doc": "Docencia", "raco": "Juegos y curiosidades", "skip": "Saltar al contenido",
+        "inici": "Inicio", "doc": "Divulgación", "raco": "Juegos y curiosidades", "skip": "Saltar al contenido",
         "hub_desc": "Juegos de matemáticas para jugar en clase, con el proyector, o en casa, y curiosidades para pensar un rato.",
         "hub_p": "Juegos de matemáticas para jugar en clase, con el proyector, o en casa, y curiosidades para pensar un rato. Busca por tema o salta a una sección.",
         "jocs": "Juegos", "curios": "Curiosidades", "aviat": "próximamente",
@@ -51,7 +51,7 @@ T = {
         "como_p": "Cada operación va en una fila: arrastra o toca un número, un signo y otro número. Al completarla sale el resultado, que queda como un número más, y se abre otra fila. Toca una casilla para vaciarla; «Deshacer» quita la última operación.",
     },
     "ca": {
-        "inici": "Inici", "doc": "Docència", "raco": "Jocs i curiositats", "skip": "Salta al contingut",
+        "inici": "Inici", "doc": "Divulgació", "raco": "Jocs i curiositats", "skip": "Salta al contingut",
         "hub_desc": "Jocs de matemàtiques per jugar a classe, amb el projector, o a casa, i curiositats per pensar una estona.",
         "hub_p": "Jocs de matemàtiques per jugar a classe, amb el projector, o a casa, i curiositats per pensar una estona. Cerca per tema o salta a una secció.",
         "jocs": "Jocs", "curios": "Curiositats", "aviat": "aviat",
@@ -79,7 +79,7 @@ T = {
         "como_p": "Cada operació va en una fila: arrossega o toca un nombre, un signe i un altre nombre. En completar-la surt el resultat, que queda com un nombre més, i s'obre una altra fila. Toca una casella per buidar-la; «Desfés» treu l'última operació.",
     },
     "en": {
-        "inici": "Home", "doc": "Teaching", "raco": "Games and curiosities", "skip": "Skip to content",
+        "inici": "Home", "doc": "Outreach", "raco": "Games and curiosities", "skip": "Skip to content",
         "hub_desc": "Maths games to play in class, on the projector, or at home, and curiosities to think about for a while.",
         "hub_p": "Maths games to play in class, on the projector, or at home, and curiosities to think about for a while. Search by topic or jump to a section.",
         "jocs": "Games", "curios": "Curiosities", "aviat": "coming soon",
@@ -263,7 +263,7 @@ def capcalera(lang, nom, intro):
 
 def migues(lang):
     t = T[lang]; p = PREFIX[lang]
-    return [(t["inici"], f"{p}/"), (t["doc"], f"{p}/docencia/"), (t["raco"], f"{p}/docencia/juegos/")]
+    return [(t["inici"], f"{p}/"), (t["doc"], f"{p}/notas/"), (t["raco"], f"{p}/docencia/juegos/")]
 
 
 def monty(lang):
@@ -5131,6 +5131,11 @@ def xrom(lang):
     """La barra i el peu de la /docencia/ de l'idioma, tal com són."""
     s = (REPO / PREFIX[lang].lstrip("/") / "docencia/index.html").read_text(encoding="utf-8")
     nav = re.search(r"<nav>.*?</nav>", s, re.S).group(0)
+    # Els jocs són de Divulgació (l'Àlex, 16/12/2026): la barra marca
+    # Divulgació i no Docència, encara que les adreces siguin /docencia/juegos/.
+    nav = nav.replace(' class="nav-active">', '>', 1)
+    nav, n = re.subn(r'(<a href="[^"]*/notas/")>', r'\1 class="nav-active">', nav, count=1)
+    assert n == 1
     peu = re.search(r"<footer>.*?</footer>", s, re.S).group(0)
     return nav, peu
 
@@ -5231,7 +5236,7 @@ def hub(lang):
     {targetes(lang)}
 """
     return pagina(lang, "/docencia/juegos/", t["raco"], t["hub_desc"],
-                  [(t["inici"], f"{p}/"), (t["doc"], f"{p}/docencia/")], cos,
+                  [(t["inici"], f"{p}/"), (t["doc"], f"{p}/notas/")], cos,
                   extra_head=f'<script defer src="/assets/js/jocs-hub.js?v={V}"></script>\n')
 
 
@@ -5307,8 +5312,41 @@ def diana(lang):
 """
     titol = t["diana"]
     return pagina(lang, "/docencia/juegos/cifras/", titol, t["diana_desc"],
-                  [(t["inici"], f"{p}/"), (t["doc"], f"{p}/docencia/"), (t["raco"], f"{p}/docencia/juegos/")], cos,
+                  [(t["inici"], f"{p}/"), (t["doc"], f"{p}/notas/"), (t["raco"], f"{p}/docencia/juegos/")], cos,
                   extra_head=f'<script defer src="/assets/js/diana.js?v={V}"></script>\n')
+
+DIVULGA = {
+    "es": {"t": "Juegos y curiosidades", "p": lambda n: f"{n} juegos, simulaciones y curiosidades de matemáticas para jugar en clase con el proyector o en casa, repartidos en siete secciones.", "tots": lambda n: f"Ver los {n} juegos y curiosidades"},
+    "ca": {"t": "Jocs i curiositats", "p": lambda n: f"{n} jocs, simulacions i curiositats de matemàtiques per jugar a classe amb el projector o a casa, repartits en set seccions.", "tots": lambda n: f"Veure els {n} jocs i curiositats"},
+    "en": {"t": "Games and curiosities", "p": lambda n: f"{n} maths games, simulations and curiosities to play in class on the projector or at home, in seven sections.", "tots": lambda n: f"See all {n} games and curiosities"},
+}
+
+
+def divulgacio(lang):
+    """El bloc de jocs de la portada de Divulgació (/notas/): una fila per secció, que porta al hub."""
+    p, d = PREFIX[lang], DIVULGA[lang]
+    secs = list(zip(SECCIONS, fitxes(lang)))
+    n = sum(len(items) for _, (_, items) in secs)
+    files = "".join(
+        f'<a class="dv-fila" href="{p}/docencia/juegos/#sec-{k}"><span class="dv-nom">{titol} <span class="dv-n">{len(items)}</span></span>'
+        f'<span class="dv-ex">{", ".join(nom for _, nom, _, _ in items[:4])}…</span></a>'
+        for (k, _), (titol, items) in secs)
+    return f"""    <div class="dv-cap" id="juegos">
+      <h2>{d["t"]}</h2>
+      <p style="font-size:0.98rem;color:var(--text-soft);max-width:42rem">{d["p"](n)}</p>
+    </div>
+    <div class="dv-files">{files}</div>
+    <p class="dv-tots"><a class="btn btn-tonal" href="{p}/docencia/juegos/">{d["tots"](n)}</a></p>
+"""
+
+
+def posa_a_divulgacio(lang):
+    f = REPO / PREFIX[lang].lstrip("/") / "notas/index.html"
+    s = f.read_text(encoding="utf-8")
+    s2 = re.sub(r"(<!-- JOCS:START -->\n).*?(\s*<!-- JOCS:END -->)", lambda m: m.group(1) + divulgacio(lang) + m.group(2).lstrip("\n"), s, count=1, flags=re.S)
+    if s2 != s:
+        f.write_text(s2, encoding="utf-8")
+
 
 def main():
     for lang in ("es", "ca", "en"):
@@ -5319,6 +5357,7 @@ def main():
         for slug, fn in (("monty-hall", monty), ("galton", galton), ("konigsberg", konigsberg), ("hanoi", hanoi), ("collatz", collatz), ("cumpleanos", aniversari), ("buffon", buffon), ("caos", caos), ("nim", nim), ("haz-24", fes24), ("contrarreloj", contrarrellotge), ("cadena", cadena), ("estimacion", estimacio), ("piramide", piramide), ("ecuaciones", equacions)) + NOUS + NOUS6 + NOUS7 + NOUS8 + NOUS9 + NOUS10 + NOUS11:
             (base / slug).mkdir(parents=True, exist_ok=True)
             (base / slug / "index.html").write_text(fn(lang), encoding="utf-8")
+        posa_a_divulgacio(lang)
         print(f"  ✓ {base.relative_to(REPO)}/ (hub i cifras)")
 
 

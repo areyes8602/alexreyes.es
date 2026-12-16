@@ -20,7 +20,7 @@ LABELS = {
     "es": {
         "html_lang": "es",
         "home": "Inicio", "docencia": "Docencia",
-        "doctorado_nav": "Doctorado", "notas_nav": "Notas", "cv_nav": "CV", "contacto_nav": "Contacto",
+        "doctorado_nav": "Doctorado", "notas_nav": "Divulgación", "cv_nav": "CV", "contacto_nav": "Contacto",
         "info_subpage_title": "Información de la asignatura",
         "section_label": "Información general",
         "back_hub": "Volver al hub de la asignatura",
@@ -67,7 +67,7 @@ LABELS = {
     "ca": {
         "html_lang": "ca",
         "home": "Inici", "docencia": "Docència",
-        "doctorado_nav": "Doctorat", "notas_nav": "Notes", "cv_nav": "CV", "contacto_nav": "Contacte",
+        "doctorado_nav": "Doctorat", "notas_nav": "Divulgació", "cv_nav": "CV", "contacto_nav": "Contacte",
         "info_subpage_title": "Informació de l'assignatura",
         "section_label": "Informació general",
         "back_hub": "Tornar al hub de l'assignatura",
@@ -114,7 +114,7 @@ LABELS = {
     "en": {
         "html_lang": "en",
         "home": "Home", "docencia": "Teaching",
-        "doctorado_nav": "PhD", "notas_nav": "Notes", "cv_nav": "CV", "contacto_nav": "Contact",
+        "doctorado_nav": "PhD", "notas_nav": "Outreach", "cv_nav": "CV", "contacto_nav": "Contact",
         "info_subpage_title": "Subject information",
         "section_label": "General information",
         "back_hub": "Back to the subject hub",
