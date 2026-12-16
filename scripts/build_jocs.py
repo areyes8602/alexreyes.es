@@ -19,7 +19,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 PREFIX = {"es": "", "ca": "/ca", "en": "/en"}
 BASE = "https://alexreyes.es"
-V = "202612161400"
+V = "202612170900"
 
 T = {
     "es": {
@@ -720,6 +720,369 @@ def nim(lang):
                   extra_head=f'<script defer src="/assets/js/nim.js?v={V}"></script>\n')
 
 
+Z = {
+    "es": {
+        "sec": "Cálculo mental y ecuaciones",
+        "f24": "Haz 24", "f24_sub": "cuatro números, cuatro operaciones",
+        "f24_desc": "Cuatro números, una vez cada uno, y las cuatro operaciones para llegar a 24. En los niveles altos hay que pasar por fracciones.",
+        "f24_p": "Combina los cuatro números, una vez cada uno, hasta llegar al objetivo. Toca un número, un signo y otro número.",
+        "obj": "Objetivo", "facil": "Fácil", "normal": "Normal", "dificil": "Difícil", "nivell": "Nivel",
+        "desfes": "Deshacer", "altra": "Otra mano", "pista": "Pista", "sol": "Ver una solución",
+        "f24_per": "Cómo se juega", "f24_per_l": [
+            "Cada fila es una operación: número, signo, número. El resultado pasa a ser un número más y los dos usados desaparecen.",
+            "Se acaba cuando solo queda un número. Si es el objetivo, mano resuelta.",
+            "Fácil: siempre hay un camino solo con números naturales. Normal: puede hacer falta pasar por fracciones o negativos. Difícil: solo se puede con fracciones o negativos (por ejemplo, 1, 5, 5, 5).",
+            "Todas las manos tienen solución: el ordenador la ha buscado antes de dártelas.",
+        ],
+        "cr": "Contrarreloj", "cr_sub": "cálculo mental contra el tiempo",
+        "cr_desc": "Tablas, sumas y restas, potencias, porcentajes o fracciones: tantas como puedas en el tiempo que elijas. Cada modo guarda su récord.",
+        "cr_p": "Responde tantas como puedas. Cuando la respuesta es correcta, pasa sola a la siguiente.",
+        "modes": [("taules", "Tablas"), ("sumes", "Sumas y restas"), ("mescla", "Mezcla"), ("potencies", "Potencias"), ("percent", "Porcentajes"), ("fraccions", "Fracciones")],
+        "durada": "Tiempo", "comenca": "Empezar", "para": "Parar", "encerts": "Aciertos", "rec": "Récord", "esb": "Borrar",
+        "cr_per": "Cómo se juega", "cr_per_l": [
+            "Escribe con el teclado de la pantalla o el del ordenador. No hace falta pulsar Intro: si es correcta, pasa sola.",
+            "Intro con una respuesta mal cuenta como fallo y borra lo escrito.",
+            "El récord se guarda en este navegador, para cada modo y cada tiempo.",
+        ],
+        "cd": "Cadena", "cd_sub": "operaciones seguidas, de memoria",
+        "cd_desc": "Sale un número y, una tras otra, unas cuantas operaciones. No se puede escribir nada hasta el final: ¿cuánto da?",
+        "cd_p": "Sale un número y luego operaciones, una tras otra. Hazlas de cabeza y escribe el resultado al final.",
+        "llarg": "Operaciones", "ritme": "Ritmo", "juga": "Empezar", "comprova": "Comprobar", "mostra": "Ver el resultado", "resultat": "Resultado",
+        "cd_per": "Niveles", "cd_per_l": [
+            "Fácil: sumas y restas. Normal: también multiplicar, dividir, la mitad y el doble. Difícil: además el triple, al cuadrado y entre 10.",
+            "Todos los resultados intermedios son números naturales hasta 200.",
+            "Para jugar en clase: proyéctalo con un ritmo lento y que cada uno escriba el resultado en su cuaderno.",
+        ],
+        "es": "Estimación", "es_sub": "aproximar en pocos segundos",
+        "es_desc": "Diez operaciones y pocos segundos para cada una: no da tiempo a hacerlas, hay que estimar. Cuanto más cerca, más puntos.",
+        "es_p": "Escribe una aproximación antes de que se acabe el tiempo. Cuanto más cerca, más puntos.",
+        "segons": "Segundos", "ronda": "Ronda", "punts": "Puntos", "envia": "Enviar", "seguent": "Siguiente",
+        "es_per": "Puntuación", "es_per_l": [
+            "A menos del 2 % del resultado: 10 puntos. A menos del 5 %: 7. A menos del 10 %: 4. A menos del 20 %: 1.",
+            "Truco: redondea cada número a una o dos cifras significativas y opera con eso. 47 × 83 ≈ 50 × 80 = 4000 (el exacto es 3901).",
+        ],
+        "pr": "Pirámide de números", "pr_sub": "sumas y ecuaciones",
+        "pr_desc": "Cada ladrillo es la suma de los dos de abajo. Faltan algunos: complétala. En el nivel difícil hace falta una ecuación.",
+        "pr_p": "Cada ladrillo es la suma de los dos que tiene debajo. Escribe los que faltan.",
+        "pisos": "Pisos", "comprova_pr": "Comprobar", "nova": "Otra", "sol_pr": "Ver la solución",
+        "pr_per": "La idea", "pr_per_l": [
+            "Si conoces dos ladrillos vecinos, conoces el de encima (suma). Si conoces uno y el de encima, conoces el otro (resta).",
+            "En el nivel difícil no basta con sumar y restar: llama x a un ladrillo, escribe los demás en función de x y plantea una ecuación.",
+            "Con una base de n números, el de arriba es la base multiplicada por una fila del triángulo de Pascal: con 4, a + 3b + 3c + d.",
+        ],
+        "eq": "Ecuaciones con balanza y cerillas", "eq_sub": "resolver ecuaciones de primer grado",
+        "eq_desc": "Una ecuación es una balanza equilibrada o dos mesas con cajas de cerillas y cerillas sueltas. Quita lo mismo de los dos lados hasta saber qué hay en cada caja.",
+        "eq_p": "Quita lo mismo de los dos lados hasta que quede una x sola. Toca una pieza para quitarla.",
+        "vista": "Vista", "balanca": "Balanza", "cerilles": "Cajas de cerillas",
+        "treu_u": "−1 de cada lado", "treu_x": "−x de cada lado", "rep": "Repartir", "propia": "Tu ecuación", "posa": "Poner",
+        "passos": "Pasos",
+        "eq_per": "La idea", "eq_per_l": [
+            "Si los dos platos pesan lo mismo y quitas lo mismo de cada uno, siguen pesando lo mismo. Eso es lo que permite pasar de 3x + 2 = x + 10 a 2x = 8.",
+            "Con las cerillas: cada caja tiene el mismo número de cerillas, que no sabemos. Quitar una caja o una cerilla de cada mesa no cambia que las dos tengan las mismas.",
+            "Cuando en un lado solo quedan x y en el otro solo unidades, se reparte: 2x = 8 quiere decir que dos cajas tienen 8 cerillas, 4 en cada una.",
+            "Fácil: x + b = c o ax = c. Normal: ax + b = c. Difícil: x en los dos lados. Puedes escribir tu propia ecuación (con números naturales).",
+        ],
+    },
+    "ca": {
+        "sec": "Càlcul mental i equacions",
+        "f24": "Fes 24", "f24_sub": "quatre nombres, quatre operacions",
+        "f24_desc": "Quatre nombres, un cop cadascun, i les quatre operacions per arribar a 24. Als nivells alts cal passar per fraccions.",
+        "f24_p": "Combina els quatre nombres, un cop cadascun, fins a arribar a l'objectiu. Toca un nombre, un signe i un altre nombre.",
+        "obj": "Objectiu", "facil": "Fàcil", "normal": "Normal", "dificil": "Difícil", "nivell": "Nivell",
+        "desfes": "Desfés", "altra": "Una altra mà", "pista": "Pista", "sol": "Mostra una solució",
+        "f24_per": "Com es juga", "f24_per_l": [
+            "Cada fila és una operació: nombre, signe, nombre. El resultat passa a ser un nombre més i els dos que s'han fet servir desapareixen.",
+            "S'acaba quan només queda un nombre. Si és l'objectiu, mà resolta.",
+            "Fàcil: sempre hi ha un camí només amb nombres naturals. Normal: pot caldre passar per fraccions o negatius. Difícil: només es pot amb fraccions o negatius (per exemple, 1, 5, 5, 5).",
+            "Totes les mans tenen solució: l'ordinador l'ha buscada abans de donar-te-les.",
+        ],
+        "cr": "Contrarellotge", "cr_sub": "càlcul mental contra el temps",
+        "cr_desc": "Taules, sumes i restes, potències, percentatges o fraccions: tantes com puguis en el temps que triïs. Cada mode guarda el seu rècord.",
+        "cr_p": "Respon-ne tantes com puguis. Quan la resposta és bona, passa sola a la següent.",
+        "modes": [("taules", "Taules"), ("sumes", "Sumes i restes"), ("mescla", "Barreja"), ("potencies", "Potències"), ("percent", "Percentatges"), ("fraccions", "Fraccions")],
+        "durada": "Temps", "comenca": "Comença", "para": "Para", "encerts": "Encerts", "rec": "Rècord", "esb": "Esborra",
+        "cr_per": "Com es juga", "cr_per_l": [
+            "Escriu amb el teclat de la pantalla o el de l'ordinador. No cal prémer Retorn: si és bona, passa sola.",
+            "Retorn amb una resposta dolenta compta com a errada i esborra el que has escrit.",
+            "El rècord es guarda en aquest navegador, per a cada mode i cada temps.",
+        ],
+        "cd": "Cadena", "cd_sub": "operacions seguides, de memòria",
+        "cd_desc": "Surt un nombre i, una darrere l'altra, unes quantes operacions. No es pot escriure res fins al final: quant dona?",
+        "cd_p": "Surt un nombre i després operacions, una darrere l'altra. Fes-les de cap i escriu el resultat al final.",
+        "llarg": "Operacions", "ritme": "Ritme", "juga": "Comença", "comprova": "Comprova", "mostra": "Mostra el resultat", "resultat": "Resultat",
+        "cd_per": "Nivells", "cd_per_l": [
+            "Fàcil: sumes i restes. Normal: també multiplicar, dividir, la meitat i el doble. Difícil: a més el triple, al quadrat i entre 10.",
+            "Tots els resultats intermedis són nombres naturals fins a 200.",
+            "Per jugar a classe: projecta-ho amb un ritme lent i que cadascú escrigui el resultat a la llibreta.",
+        ],
+        "es": "Estimació", "es_sub": "aproximar en pocs segons",
+        "es_desc": "Deu operacions i pocs segons per a cadascuna: no hi ha temps de fer-les, cal estimar. Com més a prop, més punts.",
+        "es_p": "Escriu una aproximació abans que s'acabi el temps. Com més a prop, més punts.",
+        "segons": "Segons", "ronda": "Ronda", "punts": "Punts", "envia": "Envia", "seguent": "Següent",
+        "es_per": "Puntuació", "es_per_l": [
+            "A menys del 2 % del resultat: 10 punts. A menys del 5 %: 7. A menys del 10 %: 4. A menys del 20 %: 1.",
+            "Truc: arrodoneix cada nombre a una o dues xifres significatives i opera amb això. 47 × 83 ≈ 50 × 80 = 4000 (l'exacte és 3901).",
+        ],
+        "pr": "Piràmide de nombres", "pr_sub": "sumes i equacions",
+        "pr_desc": "Cada maó és la suma dels dos de sota. En falten alguns: completa-la. Al nivell difícil cal una equació.",
+        "pr_p": "Cada maó és la suma dels dos que té a sota. Escriu els que falten.",
+        "pisos": "Pisos", "comprova_pr": "Comprova", "nova": "Una altra", "sol_pr": "Mostra la solució",
+        "pr_per": "La idea", "pr_per_l": [
+            "Si coneixes dos maons veïns, coneixes el de sobre (suma). Si en coneixes un i el de sobre, coneixes l'altre (resta).",
+            "Al nivell difícil no n'hi ha prou de sumar i restar: anomena x un maó, escriu els altres en funció de x i planteja una equació.",
+            "Amb una base de n nombres, el de dalt és la base multiplicada per una fila del triangle de Pascal: amb 4, a + 3b + 3c + d.",
+        ],
+        "eq": "Equacions amb balança i llumins", "eq_sub": "resoldre equacions de primer grau",
+        "eq_desc": "Una equació és una balança equilibrada o dues taules amb capses de llumins i llumins solts. Treu el mateix dels dos costats fins a saber què hi ha a cada capsa.",
+        "eq_p": "Treu el mateix dels dos costats fins que quedi una x sola. Toca una peça per treure-la.",
+        "vista": "Vista", "balanca": "Balança", "cerilles": "Capses de llumins",
+        "treu_u": "−1 de cada costat", "treu_x": "−x de cada costat", "rep": "Reparteix", "propia": "La teva equació", "posa": "Posa",
+        "passos": "Passos",
+        "eq_per": "La idea", "eq_per_l": [
+            "Si els dos plats pesen el mateix i en treus el mateix de cadascun, continuen pesant el mateix. Això és el que permet passar de 3x + 2 = x + 10 a 2x = 8.",
+            "Amb els llumins: cada capsa té el mateix nombre de llumins, que no sabem. Treure una capsa o un llumí de cada taula no canvia que totes dues en tinguin els mateixos.",
+            "Quan a un costat només queden x i a l'altre només unitats, es reparteix: 2x = 8 vol dir que dues capses tenen 8 llumins, 4 a cadascuna.",
+            "Fàcil: x + b = c o ax = c. Normal: ax + b = c. Difícil: x als dos costats. Pots escriure la teva equació (amb nombres naturals).",
+        ],
+    },
+    "en": {
+        "sec": "Mental maths and equations",
+        "f24": "Make 24", "f24_sub": "four numbers, four operations",
+        "f24_desc": "Four numbers, once each, and the four operations to make 24. On the harder levels you have to go through fractions.",
+        "f24_p": "Combine the four numbers, once each, to reach the target. Tap a number, a sign and another number.",
+        "obj": "Target", "facil": "Easy", "normal": "Normal", "dificil": "Hard", "nivell": "Level",
+        "desfes": "Undo", "altra": "New hand", "pista": "Hint", "sol": "Show a solution",
+        "f24_per": "How to play", "f24_per_l": [
+            "Each row is one operation: number, sign, number. The result becomes a new number and the two you used disappear.",
+            "It ends when only one number is left. If it is the target, the hand is solved.",
+            "Easy: there is always a way with whole numbers only. Normal: you may need fractions or negatives along the way. Hard: it can only be done with fractions or negatives (for example 1, 5, 5, 5).",
+            "Every hand has a solution: the computer found one before dealing it.",
+        ],
+        "cr": "Against the clock", "cr_sub": "mental arithmetic against time",
+        "cr_desc": "Times tables, adding and subtracting, powers, percentages or fractions: as many as you can in the time you choose. Each mode keeps its record.",
+        "cr_p": "Answer as many as you can. When the answer is right, the next one comes up by itself.",
+        "modes": [("taules", "Tables"), ("sumes", "Add and subtract"), ("mescla", "Mixed"), ("potencies", "Powers"), ("percent", "Percentages"), ("fraccions", "Fractions")],
+        "durada": "Time", "comenca": "Start", "para": "Stop", "encerts": "Correct", "rec": "Record", "esb": "Delete",
+        "cr_per": "How to play", "cr_per_l": [
+            "Type on the on-screen keypad or on your keyboard. No need to press Enter: if it is right, it moves on.",
+            "Enter with a wrong answer counts as a mistake and clears what you typed.",
+            "The record is kept in this browser, for each mode and each time.",
+        ],
+        "cd": "Chain", "cd_sub": "operations in a row, in your head",
+        "cd_desc": "A number appears and then, one after another, a few operations. You cannot write anything until the end: what do you get?",
+        "cd_p": "A number appears and then operations, one after another. Do them in your head and type the result at the end.",
+        "llarg": "Operations", "ritme": "Pace", "juga": "Start", "comprova": "Check", "mostra": "Show the result", "resultat": "Result",
+        "cd_per": "Levels", "cd_per_l": [
+            "Easy: adding and subtracting. Normal: also multiplying, dividing, half and double. Hard: also treble, squared and divided by 10.",
+            "Every intermediate result is a whole number up to 200.",
+            "For class: project it at a slow pace and have everyone write the result in their notebook.",
+        ],
+        "es": "Estimation", "es_sub": "approximate in a few seconds",
+        "es_desc": "Ten calculations and a few seconds for each: no time to work them out, so estimate. The closer you are, the more points.",
+        "es_p": "Type an estimate before the time runs out. The closer you are, the more points.",
+        "segons": "Seconds", "ronda": "Round", "punts": "Points", "envia": "Send", "seguent": "Next",
+        "es_per": "Scoring", "es_per_l": [
+            "Within 2% of the answer: 10 points. Within 5%: 7. Within 10%: 4. Within 20%: 1.",
+            "Tip: round each number to one or two significant figures and work with that. 47 × 83 ≈ 50 × 80 = 4000 (the exact answer is 3901).",
+        ],
+        "pr": "Number pyramid", "pr_sub": "sums and equations",
+        "pr_desc": "Each brick is the sum of the two below it. Some are missing: fill them in. On the hard level you need an equation.",
+        "pr_p": "Each brick is the sum of the two bricks below it. Fill in the missing ones.",
+        "pisos": "Rows", "comprova_pr": "Check", "nova": "New one", "sol_pr": "Show the solution",
+        "pr_per": "The idea", "pr_per_l": [
+            "If you know two neighbouring bricks, you know the one above (add). If you know one and the one above, you know the other (subtract).",
+            "On the hard level adding and subtracting is not enough: call one brick x, write the others in terms of x and set up an equation.",
+            "With a base of n numbers, the top is the base times a row of Pascal's triangle: with 4, a + 3b + 3c + d.",
+        ],
+        "eq": "Equations with scales and matches", "eq_sub": "solving linear equations",
+        "eq_desc": "An equation is a balanced scale, or two tables with matchboxes and loose matches. Take the same from both sides until you know what is in each box.",
+        "eq_p": "Take the same from both sides until x is on its own. Tap a piece to take it away.",
+        "vista": "View", "balanca": "Scales", "cerilles": "Matchboxes",
+        "treu_u": "−1 from each side", "treu_x": "−x from each side", "rep": "Share out", "propia": "Your equation", "posa": "Set",
+        "passos": "Steps",
+        "eq_per": "The idea", "eq_per_l": [
+            "If both pans weigh the same and you take the same from each, they still weigh the same. That is what takes you from 3x + 2 = x + 10 to 2x = 8.",
+            "With matches: every box holds the same number of matches, which we do not know. Taking a box or a match from each table does not change the fact that both have the same.",
+            "When one side has only x and the other only units, share out: 2x = 8 means two boxes hold 8 matches, 4 in each.",
+            "Easy: x + b = c or ax = c. Normal: ax + b = c. Hard: x on both sides. You can type your own equation (with whole numbers).",
+        ],
+    },
+}
+
+
+def fes24(lang):
+    z = Z[lang]
+    signes = "".join(f'<button type="button" class="dn-sg" data-sg="{o}" aria-label="{o}">{o}</button>' for o in ("+", "−", "×", "÷"))
+    cos = capcalera(lang, z["f24"], z["f24_p"]) + f"""
+    <div id="fes24" class="jc-app f24">
+      <div class="dn-eines">
+        {seg("data-nivell", [("facil", z["facil"]), ("normal", z["normal"]), ("dificil", z["dificil"])], z["nivell"])}
+        <span class="dn-camp">{z["obj"]}</span>
+        {seg("data-obj", [(10, 10), (24, 24), (36, 36)], z["obj"])}
+      </div>
+      <div class="f24-cap">
+        <span class="f24-obj" id="f24-obj" aria-live="polite">24</span>
+        <p class="f24-enunciat" id="f24-enunciat"></p>
+        <span class="f24-marc"><span id="f24-fetes"></span> · <span id="f24-temps">0 s</span></span>
+      </div>
+      <div class="dn-fitxes" id="f24-fitxes"></div>
+      <div class="dn-sgs" role="group">{signes}</div>
+      <ol class="dn-files" id="f24-files"></ol>
+      <p class="dn-avis" id="f24-avis" role="status"></p>
+      <div class="dn-accions">
+        <button type="button" class="btn btn-secondary" id="f24-desfes">{z["desfes"]}</button>
+        <button type="button" class="btn btn-secondary" id="f24-pista">{z["pista"]}</button>
+        <button type="button" class="btn btn-secondary" id="f24-sol">{z["sol"]}</button>
+        <button type="button" class="btn dn-primari" id="f24-nova">{z["altra"]}</button>
+      </div>
+      <div class="f24-ajuda" id="f24-ajuda" role="status"></div>
+    </div>
+""" + plec(z["f24_per"], z["f24_per_l"])
+    return pagina(lang, "/docencia/juegos/haz-24/", z["f24"], z["f24_desc"], migues(lang), cos,
+                  extra_head=f'<script defer src="/assets/js/fes24.js?v={V}"></script>\n')
+
+
+def contrarrellotge(lang):
+    z = Z[lang]
+    tecles = "".join(f'<button type="button" data-k="{k}">{k}</button>' for k in "789456123")
+    tecles += f'<button type="button" data-k="esb" aria-label="{z["esb"]}">⌫</button><button type="button" data-k="0">0</button><button type="button" data-k="ok" class="cr-ok" aria-label="OK">↵</button>'
+    cos = capcalera(lang, z["cr"], z["cr_p"]) + f"""
+    <div id="contrarellotge" class="jc-app cr" data-fase="inici">
+      <div class="dn-eines cr-modes">
+        {seg("data-mode", z["modes"], z["nivell"])}
+      </div>
+      <div class="dn-eines">
+        <span class="dn-camp">{z["durada"]}</span>
+        {seg("data-durada", [(30, "30 s"), (60, "1 min"), (120, "2 min")], z["durada"])}
+        <span class="dn-espai"></span>
+        <button type="button" class="btn dn-primari" id="cr-comenca">{z["comenca"]}</button>
+        <button type="button" class="btn btn-secondary" id="cr-para" hidden>{z["para"]}</button>
+      </div>
+      <div class="cr-escena">
+        <div class="cr-temps"><span class="cr-seg" id="cr-seg">60</span><span class="dn-barra"><span class="dn-barra-in" id="cr-barra"></span></span></div>
+        <p class="cr-q" id="cr-q" aria-live="polite"></p>
+        <p class="cr-entrada" id="cr-entrada" aria-live="polite"> </p>
+        <div class="cr-teclat" role="group">{tecles}</div>
+      </div>
+      <dl class="gl-dades"><div><dt>{z["encerts"]}</dt><dd id="cr-encerts">0</dd></div><div><dt>{z["rec"]}</dt><dd id="cr-rec">0</dd></div></dl>
+      <p class="kb-msg ok" id="cr-nou" role="status"></p>
+      <ul class="cr-ultims" id="cr-ultims"></ul>
+    </div>
+""" + plec(z["cr_per"], z["cr_per_l"])
+    return pagina(lang, "/docencia/juegos/contrarreloj/", z["cr"], z["cr_desc"], migues(lang), cos,
+                  extra_head=f'<script defer src="/assets/js/contrarellotge.js?v={V}"></script>\n')
+
+
+def cadena(lang):
+    z = Z[lang]
+    cos = capcalera(lang, z["cd"], z["cd_p"]) + f"""
+    <div id="cadena" class="jc-app cd" data-fase="inici">
+      <div class="dn-eines">
+        {seg("data-nivell", [("facil", z["facil"]), ("normal", z["normal"]), ("dificil", z["dificil"])], z["nivell"])}
+        <label class="dn-camp">{z["llarg"]} <input type="range" id="cd-llarg" min="3" max="15" value="8"> <span id="cd-llarg-val">8</span></label>
+        <label class="dn-camp">{z["ritme"]} <input type="range" id="cd-ritme" min="1" max="6" step="0.5" value="2.5"> <span id="cd-ritme-val">2,5 s</span></label>
+        <span class="dn-espai"></span>
+        <button type="button" class="btn dn-primari" id="cd-juga">{z["juga"]}</button>
+      </div>
+      <div class="cd-escena">
+        <span class="cd-comptador" id="cd-comptador"></span>
+        <div class="cd-gran" id="cd-gran" aria-live="polite"></div>
+      </div>
+      <div class="cd-resposta">
+        <label class="dn-camp">{z["resultat"]} <input type="text" inputmode="numeric" id="cd-entrada" class="cz-input" autocomplete="off"></label>
+        <button type="button" class="btn dn-primari" id="cd-comprova">{z["comprova"]}</button>
+        <button type="button" class="btn btn-secondary" id="cd-mostra">{z["mostra"]}</button>
+      </div>
+      <p class="kb-msg" id="cd-msg" role="status"></p>
+      <ol class="cd-passos" id="cd-passos"></ol>
+    </div>
+""" + plec(z["cd_per"], z["cd_per_l"])
+    return pagina(lang, "/docencia/juegos/cadena/", z["cd"], z["cd_desc"], migues(lang), cos,
+                  extra_head=f'<script defer src="/assets/js/cadena.js?v={V}"></script>\n')
+
+
+def estimacio(lang):
+    z = Z[lang]
+    cos = capcalera(lang, z["es"], z["es_p"]) + f"""
+    <div id="estimacio" class="jc-app es" data-fase="inici">
+      <div class="dn-eines">
+        {seg("data-nivell", [("facil", z["facil"]), ("normal", z["normal"]), ("dificil", z["dificil"])], z["nivell"])}
+        <span class="dn-camp">{z["segons"]}</span>
+        {seg("data-segons", [(5, 5), (8, 8), (12, 12)], z["segons"])}
+        <span class="dn-espai"></span>
+        <button type="button" class="btn dn-primari" id="es-comenca">{z["comenca"]}</button>
+      </div>
+      <div class="cr-escena">
+        <div class="es-cap"><span id="es-ronda"></span><span class="cr-seg" id="es-seg"></span></div>
+        <p class="cr-q" id="es-q" aria-live="polite"></p>
+        <div class="cd-resposta">
+          <label class="dn-camp">≈ <input type="text" inputmode="decimal" id="es-entrada" class="cz-input" autocomplete="off"></label>
+          <button type="button" class="btn dn-primari" id="es-envia" hidden>{z["envia"]}</button>
+          <button type="button" class="btn dn-primari" id="es-seguent" hidden>{z["seguent"]}</button>
+        </div>
+        <p class="es-res" id="es-res" role="status"></p>
+      </div>
+      <dl class="gl-dades"><div><dt>{z["punts"]}</dt><dd id="es-punts">0</dd></div></dl>
+      <p class="kb-msg ok" id="es-fi" role="status"></p>
+      <ul class="cr-ultims" id="es-hist"></ul>
+    </div>
+""" + plec(z["es_per"], z["es_per_l"])
+    return pagina(lang, "/docencia/juegos/estimacion/", z["es"], z["es_desc"], migues(lang), cos,
+                  extra_head=f'<script defer src="/assets/js/estimacio.js?v={V}"></script>\n')
+
+
+def piramide(lang):
+    z = Z[lang]
+    cos = capcalera(lang, z["pr"], z["pr_p"]) + f"""
+    <div id="piramide" class="jc-app pr">
+      <div class="dn-eines">
+        {seg("data-nivell", [("facil", z["facil"]), ("normal", z["normal"]), ("dificil", z["dificil"])], z["nivell"])}
+        <span class="dn-camp">{z["pisos"]}</span>
+        {seg("data-n", [(3, 3), (4, 4), (5, 5)], z["pisos"])}
+      </div>
+      <div class="pr-pir" id="pr-pir"></div>
+      <p class="kb-msg" id="pr-msg" role="status"></p>
+      <div class="dn-accions">
+        <button type="button" class="btn dn-primari" id="pr-comprova">{z["comprova_pr"]}</button>
+        <button type="button" class="btn btn-secondary" id="pr-sol">{z["sol_pr"]}</button>
+        <button type="button" class="btn btn-secondary" id="pr-nova">{z["nova"]}</button>
+      </div>
+    </div>
+""" + plec(z["pr_per"], z["pr_per_l"])
+    return pagina(lang, "/docencia/juegos/piramide/", z["pr"], z["pr_desc"], migues(lang), cos,
+                  extra_head=f'<script defer src="/assets/js/piramide.js?v={V}"></script>\n')
+
+
+def equacions(lang):
+    z = Z[lang]
+    cos = capcalera(lang, z["eq"], z["eq_p"]) + f"""
+    <div id="equacions" class="jc-app eq" data-vista="balanca">
+      <div class="dn-eines">
+        {seg("data-vista", [("balanca", z["balanca"]), ("cerilles", z["cerilles"])], z["vista"])}
+        {seg("data-nivell", [("facil", z["facil"]), ("normal", z["normal"]), ("dificil", z["dificil"])], z["nivell"])}
+        <span class="dn-espai"></span>
+        <button type="button" class="btn btn-secondary" id="eq-nova">{Z[lang]["nova"]}</button>
+      </div>
+      <p class="eq-eq" id="eq-eq" aria-live="polite"></p>
+      <div class="eq-escena" id="eq-escena"></div>
+      <p class="kb-msg" id="eq-msg" role="status"></p>
+      <div class="dn-accions">
+        <button type="button" class="btn btn-secondary" id="eq-x">{z["treu_x"]}</button>
+        <button type="button" class="btn btn-secondary" id="eq-u">{z["treu_u"]}</button>
+        <button type="button" class="btn dn-primari" id="eq-rep">{z["rep"]}</button>
+        <button type="button" class="btn btn-secondary" id="eq-desfes">{z["desfes"]}</button>
+      </div>
+      <details class="eq-pas-plec" open><summary>{z["passos"]}</summary><ol class="eq-passos" id="eq-passos"></ol></details>
+      <div class="dn-eines eq-propia">
+        <label class="dn-camp">{z["propia"]} <input type="text" id="eq-propia" class="cz-input" placeholder="3x + 2 = x + 10" autocomplete="off" spellcheck="false"></label>
+        <button type="button" class="btn btn-secondary" id="eq-posa">{z["posa"]}</button>
+      </div>
+    </div>
+""" + plec(z["eq_per"], z["eq_per_l"])
+    return pagina(lang, "/docencia/juegos/ecuaciones/", z["eq"], z["eq_desc"], migues(lang), cos,
+                  extra_head=f'<script defer src="/assets/js/equacions.js?v={V}"></script>\n')
+
+
 def xrom(lang):
     """La barra i el peu de la /docencia/ de l'idioma, tal com són."""
     s = (REPO / PREFIX[lang].lstrip("/") / "docencia/index.html").read_text(encoding="utf-8")
@@ -802,7 +1165,7 @@ function toggleMenu(){{document.querySelector("nav").classList.toggle("open");}}
 
 
 def hub(lang):
-    t = T[lang]; p = PREFIX[lang]; x = X[lang]; y = Y[lang]
+    t = T[lang]; p = PREFIX[lang]; x = X[lang]; y = Y[lang]; z = Z[lang]
     cos = f"""
     <div class="page-header">
       <span class="section-label">{t["doc"]}</span>
@@ -811,9 +1174,21 @@ def hub(lang):
     </div>
 
     <section class="jc-seccio">
-      <h2>{t["jocs"]}</h2>
+      <h2>{z["sec"]}</h2>
       <ul class="jc-llista">
         <li><a href="{p}/docencia/juegos/cifras/"><span class="jc-nom">{t["diana"]}</span><span class="jc-sub">{t["diana_sub"]}</span></a><p>{t["diana_desc"]}</p></li>
+        <li><a href="{p}/docencia/juegos/haz-24/"><span class="jc-nom">{z["f24"]}</span><span class="jc-sub">{z["f24_sub"]}</span></a><p>{z["f24_desc"]}</p></li>
+        <li><a href="{p}/docencia/juegos/contrarreloj/"><span class="jc-nom">{z["cr"]}</span><span class="jc-sub">{z["cr_sub"]}</span></a><p>{z["cr_desc"]}</p></li>
+        <li><a href="{p}/docencia/juegos/cadena/"><span class="jc-nom">{z["cd"]}</span><span class="jc-sub">{z["cd_sub"]}</span></a><p>{z["cd_desc"]}</p></li>
+        <li><a href="{p}/docencia/juegos/estimacion/"><span class="jc-nom">{z["es"]}</span><span class="jc-sub">{z["es_sub"]}</span></a><p>{z["es_desc"]}</p></li>
+        <li><a href="{p}/docencia/juegos/piramide/"><span class="jc-nom">{z["pr"]}</span><span class="jc-sub">{z["pr_sub"]}</span></a><p>{z["pr_desc"]}</p></li>
+        <li><a href="{p}/docencia/juegos/ecuaciones/"><span class="jc-nom">{z["eq"]}</span><span class="jc-sub">{z["eq_sub"]}</span></a><p>{z["eq_desc"]}</p></li>
+      </ul>
+    </section>
+
+    <section class="jc-seccio">
+      <h2>{t["jocs"]}</h2>
+      <ul class="jc-llista">
         <li><a href="{p}/docencia/juegos/konigsberg/"><span class="jc-nom">{x["kb"]}</span><span class="jc-sub">{x["kb_sub"]}</span></a><p>{x["kb_desc"]}</p></li>
         <li><a href="{p}/docencia/juegos/hanoi/"><span class="jc-nom">{y["hanoi"]}</span><span class="jc-sub">{y["hanoi_sub"]}</span></a><p>{y["hanoi_desc"]}</p></li>
         <li><a href="{p}/docencia/juegos/nim/"><span class="jc-nom">{y["nim"]}</span><span class="jc-sub">{y["nim_sub"]}</span></a><p>{y["nim_desc"]}</p></li>
@@ -917,7 +1292,7 @@ def main():
         (base / "cifras").mkdir(parents=True, exist_ok=True)
         (base / "index.html").write_text(hub(lang), encoding="utf-8")
         (base / "cifras/index.html").write_text(diana(lang), encoding="utf-8")
-        for slug, fn in (("monty-hall", monty), ("galton", galton), ("konigsberg", konigsberg), ("hanoi", hanoi), ("collatz", collatz), ("cumpleanos", aniversari), ("buffon", buffon), ("caos", caos), ("nim", nim)):
+        for slug, fn in (("monty-hall", monty), ("galton", galton), ("konigsberg", konigsberg), ("hanoi", hanoi), ("collatz", collatz), ("cumpleanos", aniversari), ("buffon", buffon), ("caos", caos), ("nim", nim), ("haz-24", fes24), ("contrarreloj", contrarrellotge), ("cadena", cadena), ("estimacion", estimacio), ("piramide", piramide), ("ecuaciones", equacions)):
             (base / slug).mkdir(parents=True, exist_ok=True)
             (base / slug / "index.html").write_text(fn(lang), encoding="utf-8")
         print(f"  ✓ {base.relative_to(REPO)}/ (hub i cifras)")
