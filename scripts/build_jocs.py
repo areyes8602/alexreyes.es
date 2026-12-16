@@ -5315,37 +5315,102 @@ def diana(lang):
                   [(t["inici"], f"{p}/"), (t["doc"], f"{p}/notas/"), (t["raco"], f"{p}/docencia/juegos/")], cos,
                   extra_head=f'<script defer src="/assets/js/diana.js?v={V}"></script>\n')
 
+# ─── La portada de Divulgació (/notas/), en format arxiu (l'Àlex, 16/12/2026):
+# a l'esquerra «Notes» i, sota «Jocs i curiositats», les set seccions; a la
+# dreta, el full triat. El full de les notes és HTML fix de notas/index.html
+# (el filtre, de build_notas_filter.py); aquest script escriu l'índex (entre
+# DV:NAV) i els fulls de les seccions (entre JOCS), amb les seves targetes.
+# El comportament, a assets/js/divulgacio.js.
 DIVULGA = {
-    "es": {"t": "Juegos y curiosidades", "p": lambda n: f"{n} juegos, simulaciones y curiosidades de matemáticas para jugar en clase con el proyector o en casa, repartidos en siete secciones.", "tots": lambda n: f"Ver los {n} juegos y curiosidades"},
-    "ca": {"t": "Jocs i curiositats", "p": lambda n: f"{n} jocs, simulacions i curiositats de matemàtiques per jugar a classe amb el projector o a casa, repartits en set seccions.", "tots": lambda n: f"Veure els {n} jocs i curiositats"},
-    "en": {"t": "Games and curiosities", "p": lambda n: f"{n} maths games, simulations and curiosities to play in class on the projector or at home, in seven sections.", "tots": lambda n: f"See all {n} games and curiosities"},
+    "es": {"t": "Juegos y curiosidades", "notes": "Notas", "nav": "Secciones de Divulgación", "back": "‹ Todo",
+           "tots": lambda n: f"Ver los {n} juegos en una sola página, con buscador"},
+    "ca": {"t": "Jocs i curiositats", "notes": "Notes", "nav": "Seccions de Divulgació", "back": "‹ Tot",
+           "tots": lambda n: f"Veure els {n} jocs en una sola pàgina, amb cercador"},
+    "en": {"t": "Games and curiosities", "notes": "Notes", "nav": "Outreach sections", "back": "‹ All",
+           "tots": lambda n: f"See all {n} games on one page, with search"},
 }
+# Una frase per secció, per al full.
+DESC_SECCIONS = {
+    "es": {"calc": "Juegos para entrenar el cálculo mental y para entender qué es resolver una ecuación.",
+           "acert": "Acertijos clásicos y modernos: se pueden resolver a mano y aquí se pueden comprobar.",
+           "estr": "Juegos contra el ordenador o entre dos en los que hay una estrategia ganadora o una que es la mejor.",
+           "geo": "Formas con propiedades sorprendentes, curvas óptimas, dimensiones de más y patrones que no se repiten.",
+           "teo": "Algunos de los teoremas más bonitos, con demostraciones que se ven y se tocan.",
+           "num": "Números con historia, probabilidad que engaña a la intuición y matemáticas detrás de la vida diaria.",
+           "fis": "Juguetes y fenómenos físicos simulados con sus ecuaciones de verdad."},
+    "ca": {"calc": "Jocs per entrenar el càlcul mental i per entendre què és resoldre una equació.",
+           "acert": "Enigmes clàssics i moderns: es poden resoldre a mà i aquí es poden comprovar.",
+           "estr": "Jocs contra l'ordinador o entre dos en què hi ha una estratègia guanyadora o una que és la millor.",
+           "geo": "Formes amb propietats sorprenents, corbes òptimes, dimensions de més i patrons que no es repeteixen.",
+           "teo": "Alguns dels teoremes més bonics, amb demostracions que es veuen i es toquen.",
+           "num": "Nombres amb història, probabilitat que enganya la intuïció i matemàtiques darrere la vida de cada dia.",
+           "fis": "Joguines i fenòmens físics simulats amb les seves equacions de veritat."},
+    "en": {"calc": "Games to train mental arithmetic and to understand what solving an equation means.",
+           "acert": "Classic and modern puzzles: you can solve them by hand and check them here.",
+           "estr": "Games against the computer or for two players, with a winning strategy or a best one.",
+           "geo": "Shapes with surprising properties, optimal curves, extra dimensions and patterns that never repeat.",
+           "teo": "Some of the most beautiful theorems, with proofs you can see and touch.",
+           "num": "Numbers with a story, probability that fools intuition and the maths behind everyday life.",
+           "fis": "Physical toys and phenomena, simulated with their real equations."},
+}
+# La icona de cada secció: la d'un dels seus jocs.
+ICONA_SECCIO = {"calc": "cifras", "acert": "puzzle-15", "estr": "nim", "geo": "reuleaux", "teo": "pitagoras", "num": "pi", "fis": "pendulo-doble"}
+ICONA_NOTES = '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'
 
 
-def divulgacio(lang):
-    """El bloc de jocs de la portada de Divulgació (/notas/): una fila per secció, que porta al hub."""
-    p, d = PREFIX[lang], DIVULGA[lang]
-    secs = list(zip(SECCIONS, fitxes(lang)))
-    n = sum(len(items) for _, (_, items) in secs)
-    files = "".join(
-        f'<a class="dv-fila" href="{p}/docencia/juegos/#sec-{k}"><span class="dv-nom">{titol} <span class="dv-n">{len(items)}</span></span>'
-        f'<span class="dv-ex">{", ".join(nom for _, nom, _, _ in items[:4])}…</span></a>'
-        for (k, _), (titol, items) in secs)
-    return f"""    <div class="dv-cap" id="juegos">
-      <h2>{d["t"]}</h2>
-      <p style="font-size:0.98rem;color:var(--text-soft);max-width:42rem">{d["p"](n)}</p>
-    </div>
-    <div class="dv-files">{files}</div>
-    <p class="dv-tots"><a class="btn btn-tonal" href="{p}/docencia/juegos/">{d["tots"](n)}</a></p>
-"""
+def _ic(cos):
+    return ('<svg class="arx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{cos}</svg>')
+
+
+def divulgacio_nav(lang, n_notes):
+    """L'índex de l'arxiu de Divulgació. Sense JS, cada entrada porta a un lloc de veritat."""
+    p, d, ns = PREFIX[lang], DIVULGA[lang], NOMS_SECCIONS[lang]
+    out = [f'      <div class="arx-l sense-num" id="arx-l" role="navigation" aria-label="{d["nav"]}">',
+           f'        <a class="arx-i" href="#notas" data-id="notas"><span class="arx-it">{_ic(ICONA_NOTES)}<span class="arx-tt">{d["notes"]}</span><span class="arx-n">{n_notes}</span></span></a>',
+           f'        <p class="arx-g">{d["t"]}</p>']
+    for k, sls in SECCIONS:
+        out.append(f'        <a class="arx-i" href="{p}/docencia/juegos/#sec-{k}" data-id="{k}"><span class="arx-it">{_ic(ICONES_JOCS[ICONA_SECCIO[k]])}'
+                   f'<span class="arx-tt">{ns[k]}</span><span class="arx-n">{len(sls)}</span></span></a>')
+    out.append('      </div>')
+    return "\n".join(out) + "\n"
+
+
+def divulgacio_fulls(lang):
+    """Els fulls de les set seccions: el títol, una frase i les targetes."""
+    p, d, ns = PREFIX[lang], DIVULGA[lang], NOMS_SECCIONS[lang]
+    n = sum(len(sls) for _, sls in SECCIONS)
+    out = []
+    for (k, _), (titol, items) in zip(SECCIONS, fitxes(lang)):
+        cards = "".join(
+            f'<a class="jc-card" href="{p}/docencia/juegos/{s}/" data-niv="{NIVELLS[s]}">'
+            f'<svg class="jc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONES_JOCS[s]}</svg>'
+            f'<span class="jc-nom">{nom}</span><span class="jc-sub">{sub}</span><span class="jc-desc">{desc}</span><span class="jc-niv">{ns[NIVELLS[s]]}</span></a>'
+            for s, nom, sub, desc in items)
+        out.append(
+            f'        <div class="arx-pag dv-pan" id="dv-{k}" data-id="{k}" hidden>\n'
+            f'          <button class="arx-torna" type="button">{d["back"]}</button>\n'
+            f'          <span class="section-label">{d["t"]}</span>\n'
+            f'          <div class="arx-cap"><h2>{titol}</h2><span class="arx-capn">{len(items)}</span></div>\n'
+            f'          <p class="arx-desc">{DESC_SECCIONS[lang][k]}</p>\n'
+            f'          <div class="jc-full"><div class="jc-cards">{cards}</div></div>\n'
+            f'          <p class="dv-tots"><a href="{p}/docencia/juegos/#sec-{k}">{d["tots"](n)}</a></p>\n'
+            f'        </div>')
+    return "\n".join(out) + "\n"
 
 
 def posa_a_divulgacio(lang):
     f = REPO / PREFIX[lang].lstrip("/") / "notas/index.html"
     s = f.read_text(encoding="utf-8")
-    s2 = re.sub(r"(<!-- JOCS:START -->\n).*?(\s*<!-- JOCS:END -->)", lambda m: m.group(1) + divulgacio(lang) + m.group(2).lstrip("\n"), s, count=1, flags=re.S)
-    if s2 != s:
-        f.write_text(s2, encoding="utf-8")
+    n_notes = s.count('<div class="flt-item"')
+    for marca, cos in (("DV:NAV", divulgacio_nav(lang, n_notes)), ("JOCS", divulgacio_fulls(lang))):
+        a, b = f"<!-- {marca}:START -->\n", f"<!-- {marca}:END -->"
+        assert s.count(a) == 1 and s.count(b) == 1, marca
+        i, j = s.index(a) + len(a), s.index(b)
+        s = s[:i] + cos + "    " + s[j:]
+    s = re.sub(r'/assets/css/jocs\.css\?v=\d+', f'/assets/css/jocs.css?v={V}', s)
+    s = re.sub(r'/assets/js/divulgacio\.js\?v=\d+', f'/assets/js/divulgacio.js?v={V}', s)
+    f.write_text(s, encoding="utf-8")
 
 
 def main():
