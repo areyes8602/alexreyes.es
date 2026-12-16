@@ -37,7 +37,7 @@ CFG = {
            "skip": "Salta al contingut", "brand": "/ca/", "slabel": "Recerca doctoral", "h1": "Cronologia",
            "crumb": [("Inici", "/ca/"), ("Doctorat", "/ca/doctorado/"), ("Cronologia", "/ca/doctorado/cronologia/")],
            "links": [("/ca/docencia/", "Docència"), ("/ca/doctorado/", "Doctorat"), ("/ca/notas/", "Divulgació"), ("/ca/cv/", "CV"), ("/ca/contacto/", "Contacte")],
-           "footer": '<span><strong>Àlex Reyes</strong> &middot; Matemàtiques, docència i doctorat</span>\n      <span>Barcelona &middot; &copy; 2026 Àlex Reyes &middot; <a href="/assets/NOTICES.txt" style="color:inherit">Licencias</a></span>'},
+           "footer": '<span><strong>Àlex Reyes</strong> &middot; Matemàtiques, docència i doctorat</span>\n      <span>Barcelona &middot; &copy; 2026 Àlex Reyes &middot; <a href="/assets/NOTICES.txt" style="color:inherit">Llicències</a></span>'},
     "en": {"path": "en/doctorado/cronologia/index.html", "lang": "en", "loc": "en_US", "alts": ["es_ES", "ca_ES"],
            "title": "Timeline — PhD — Àlex Reyes",
            "desc": "Timeline of Àlex Reyes's PhD: milestones, 2026–2033 period (part-time) and a possible extension.",
@@ -157,7 +157,7 @@ def page(c, lang, data):
           f'<a href="{c["crumb"][1][1]}">{c["crumb"][1][0]}</a>',
           f'<span class="current">{c["crumb"][2][0]}</span>'])))
     return f"""<!DOCTYPE html>
-<html lang="{c['lang']}">
+<html lang="{c['lang']}" data-versions="es=/doctorado/cronologia/ ca=/ca/doctorado/cronologia/ en=/en/doctorado/cronologia/">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">

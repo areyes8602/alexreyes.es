@@ -588,6 +588,21 @@ NO van en `/aula/` ni usan sus templates. Convenciones:
 - Noticia en la home (ver sección de noticias) y sitemap:
   añade `'/notas/{slug}/'` a `trilingual_paths` en `build_sitemap.py` y re-corre.
 
+## Portada del doctorado: arxiu (`build_doctorado.py`)
+
+Àlex (16/12/2026): `/doctorado/` deja las tarjetas y pasa a **arxiu**, como Docència y
+Divulgación. Cabecera, franja de datos (`.info-grid`) y, a la izquierda, «Investigación»
+(Paper 1 · Paper 2 · Líneas de trabajo) y «Recorrido y recursos» (Publicaciones y charlas ·
+Cronología · Bibliografía · Visualizaciones); a la derecha la ficha elegida (`#paper-1`…),
+con el mismo `divulgacio.js`. Todo el `<main>` de las tres versiones lo escribe
+`scripts/build_doctorado.py`: los textos se editan ahí y se vuelve a pasar. La ficha de
+Cronología lee `assets/data/cronologia-doctorado.json` (la misma fuente que
+`build_cronologia.py`). Filas sin enlace: `.doc-files` en `style.css`.
+
+- Lo que es público del doctorado es solo lo que está en arXiv. El Paper 1 **no está
+  enviado a ninguna revista** (Àlex, 16/12/2026: *Integers* lo rechazó); no se pone
+  «enviado a…» ni el nombre de una revista sin que él lo diga.
+
 ## Transcreación i18n (NO traducción literal)
 
 Las versiones /ca/ y /en/ de contenido divulgativo deben **escribirse de forma
