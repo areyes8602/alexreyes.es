@@ -19,7 +19,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 PREFIX = {"es": "", "ca": "/ca", "en": "/en"}
 BASE = "https://alexreyes.es"
-V = "202612171500"
+V = "202612171700"
 
 T = {
     "es": {
@@ -1819,6 +1819,12 @@ V6 = {
         "sf_desc": "Una pompa de jabón siempre busca la menor área posible. Así une ciudades con el camino más corto (con ángulos de 120°) y entre dos aros forma una catenoide.",
         "sf_p": "Arrastra los pueblos y mira el camino más corto que los une. En «Entre dos aros», sepáralos hasta que la pompa se rompa.",
         "steiner": "El camino más corto", "aros": "Entre dos aros", "pobles": "Pueblos",
+        "sf_cl": "Para hacerlo en clase", "sf_cl_l": [
+            "Agua, un buen chorro de lavavajillas y un poco de glicerina. Con alambre o pajitas se hacen armazones: al sacarlos del agua jabonosa, la película elige sola la superficie de área mínima.",
+            "Dos placas de metacrilato separadas por unos palillos clavados (los pueblos): al sumergirlas, la película dibuja el árbol de Steiner con sus ángulos de 120°.",
+            "Con el armazón de un tetraedro, seis triángulos se juntan en el centro; con el de un cubo, aparece un cuadradito en medio. Las películas siempre se encuentran de tres en tres a 120°, y las aristas, de cuatro en cuatro a unos 109,5° (leyes de Plateau).",
+            'Para verlo de verdad: <a class="rec-video" href="https://www.youtube.com/watch?v=b9VPMeEHvo0" target="_blank" rel="noopener">Geometria amb bombolles de sabó</a>, un taller de Anton Aubanell (vídeo, en catalán).',
+        ],
         "sf_per": "Por qué pasa", "sf_per_l": [
             "La película de jabón tiene tensión superficial: tira hasta quedarse con la menor área posible, como una goma elástica.",
             "Entre dos placas con clavos (los pueblos), la película dibuja el camino más corto que los une, y puede necesitar puntos nuevos (de Steiner) donde se juntan tres caminos a 120°. El camino gris solo une pueblos con pueblos y es más largo.",
@@ -1919,6 +1925,12 @@ V6 = {
         "sf_desc": "Una bombolla de sabó sempre busca l'àrea més petita possible. Així uneix ciutats amb el camí més curt (amb angles de 120°) i entre dos anells forma una catenoide.",
         "sf_p": "Arrossega els pobles i mira el camí més curt que els uneix. A «Entre dos anells», separa'ls fins que la bombolla es trenqui.",
         "steiner": "El camí més curt", "aros": "Entre dos anells", "pobles": "Pobles",
+        "sf_cl": "Per fer-ho a classe", "sf_cl_l": [
+            "Aigua, un bon raig de rentaplats i una mica de glicerina. Amb filferro o canyetes es fan armadures: en treure-les de l'aigua sabonosa, la pel·lícula tria sola la superfície d'àrea mínima.",
+            "Dues plaques de metacrilat separades per uns bastonets clavats (els pobles): en submergir-les, la pel·lícula dibuixa l'arbre de Steiner amb els seus angles de 120°.",
+            "Amb l'armadura d'un tetraedre, sis triangles s'ajunten al centre; amb la d'un cub, apareix un quadradet al mig. Les pel·lícules sempre es troben de tres en tres a 120°, i les arestes, de quatre en quatre a uns 109,5° (lleis de Plateau).",
+            'Per veure-ho de debò: <a class="rec-video" href="https://www.youtube.com/watch?v=b9VPMeEHvo0" target="_blank" rel="noopener">Geometria amb bombolles de sabó</a>, un taller de l\'Anton Aubanell (vídeo, en català).',
+        ],
         "sf_per": "Per què passa", "sf_per_l": [
             "La pel·lícula de sabó té tensió superficial: estira fins a quedar-se amb l'àrea més petita possible, com una goma elàstica.",
             "Entre dues plaques amb claus (els pobles), la pel·lícula dibuixa el camí més curt que els uneix, i pot necessitar punts nous (de Steiner) on s'ajunten tres camins a 120°. El camí gris només uneix pobles amb pobles i és més llarg.",
@@ -2019,6 +2031,12 @@ V6 = {
         "sf_desc": "A soap film always seeks the least possible area. That is how it joins towns with the shortest network (with 120° angles) and forms a catenoid between two rings.",
         "sf_p": "Drag the towns and see the shortest network joining them. In «Between two rings», pull them apart until the film breaks.",
         "steiner": "The shortest path", "aros": "Between two rings", "pobles": "Towns",
+        "sf_cl": "Try it in class", "sf_cl_l": [
+            "Water, a good squirt of washing-up liquid and a little glycerine. Make frames from wire or straws: when you lift them out of the soapy water, the film picks the surface of least area by itself.",
+            "Two acrylic plates held apart by a few pegs (the towns): dip them and the film draws the Steiner tree with its 120° angles.",
+            "With a tetrahedron frame, six triangles meet in the centre; with a cube frame, a small square appears in the middle. Films always meet in threes at 120°, and the edges meet in fours at about 109.5° (Plateau's laws).",
+            'To see it for real: <a class="rec-video" href="https://www.youtube.com/watch?v=b9VPMeEHvo0" target="_blank" rel="noopener">Geometria amb bombolles de sabó</a>, a workshop by Anton Aubanell (video, in Catalan).',
+        ],
         "sf_per": "Why it happens", "sf_per_l": [
             "A soap film has surface tension: it pulls until it has the least possible area, like a rubber band.",
             "Between two plates with pins (the towns), the film draws the shortest network joining them, and it may need new points (Steiner points) where three paths meet at 120°. The grey network joins only towns to towns and is longer.",
@@ -2191,7 +2209,7 @@ def superficies(lang):
       <p class="kb-msg" id="sf-msg" role="status"></p>
       <dl class="gl-dades" id="sf-dades"></dl>
     </div>
-""" + plec(v["sf_per"], v["sf_per_l"])
+""" + plec(v["sf_per"], v["sf_per_l"]) + plec(v["sf_cl"], v["sf_cl_l"])
     return _pagv(lang, "superficies-minimas", "sf", cos, "steiner")
 
 
@@ -2213,6 +2231,505 @@ def catenaria(lang):
 
 NOUS6 = (("reuleaux", reuleaux), ("ruedas-cuadradas", rodes), ("braquistocrona", braquistocrona), ("solidos-platonicos", platonics),
          ("hipercubo", hipercub), ("lissajous", lissajous), ("penrose", penrose), ("superficies-minimas", superficies), ("catenaria", catenaria))
+
+
+
+# ─── Tanda 2 (l'Àlex, 16/12/2026: «sigue con tanda 2»): teoremes que es veuen.
+V7 = {
+    "es": {
+        "teo": "Grandes teoremas",
+        "pt": "El teorema de Pitágoras", "pt_sub": "cuatro demostraciones que se mueven",
+        "pt_desc": "a² + b² = c², visto de cuatro formas: un puzle de triángulos, la demostración de Euclides, la silla de Bhaskara y el trapecio de un presidente.",
+        "pt_p": "Elige una demostración y pulsa «Animar». Con «Forma» cambias el triángulo.",
+        "puzzle": "Puzle", "euclides": "Euclides", "bhaskara": "Bhaskara", "garfield": "Garfield", "forma": "Forma", "pas": "Paso", "anima": "Animar",
+        "pt_per": "Un poco de historia", "pt_per_l": [
+            "Los babilonios ya conocían ternas como 3, 4, 5 hace casi 4000 años, mucho antes que Pitágoras (siglo VI a. C.). La primera demostración escrita que se conserva es la de los Elementos de Euclides (libro I, proposición 47).",
+            "El puzle de los cuatro triángulos aparece en textos chinos antiguos. Bhaskara II (India, siglo XII) dibujó la suya y, según se cuenta, solo escribió debajo: «¡Mira!».",
+            "James A. Garfield publicó la del trapecio en 1876, cinco años antes de ser presidente de Estados Unidos.",
+            "En 1927 Elisha Loomis reunió 367 demostraciones distintas en un libro. Hoy se conocen muchas más.",
+            "Funciona al revés: si a² + b² = c², el triángulo es rectángulo. Así marcaban ángulos rectos con una cuerda de 12 nudos (3 + 4 + 5).",
+        ],
+        "pm": "Hay infinitos números primos", "pm_sub": "Euclides, la criba y la espiral de Ulam",
+        "pm_desc": "Multiplica los primos que conoces, suma 1 y siempre aparece uno nuevo. Además, la criba de Eratóstenes animada y la misteriosa espiral de Ulam.",
+        "pm_p": "Elige una vista. En «Euclides», añade primos a la lista y mira qué sale.",
+        "eu": "Euclides", "criba": "Criba", "ulam": "Espiral de Ulam", "llista": "Primos que tienes", "prod": "Producto + 1", "torna": "Empezar con el 2",
+        "fins": "Hasta", "mida": "Tamaño", "euler41": "Empezar en 41 (n² + n + 41)",
+        "pm_per": "Por qué funciona", "pm_per_l": [
+            "Euclides (Elementos, libro IX, proposición 20): si los primos fueran solo p₁, p₂, …, pₖ, el número N = p₁·p₂·…·pₖ + 1 no se podría dividir por ninguno, porque siempre sobra 1. Así que N es primo o tiene un factor primo que no estaba en la lista.",
+            "Ojo: N no siempre es primo. 2·3·5·7·11·13 + 1 = 30031 = 59 · 509. Pero 59 y 509 son primos nuevos, que es lo que importa.",
+            "La criba de Eratóstenes (siglo III a. C.): se tachan los múltiplos de cada primo. Basta con llegar a √n, porque un número compuesto siempre tiene un factor menor o igual que su raíz.",
+            "Stanislaw Ulam (1963), aburrido en una reunión, escribió los números en espiral y marcó los primos: salen muchas diagonales. Nadie sabe explicarlo del todo.",
+            "Euler encontró que n² + n + 41 da primos para n = 0, 1, …, 39. Empezando la espiral en 41, esos primos caen en una sola diagonal.",
+        ],
+        "fe": "La fórmula de Euler", "fe_sub": "V − A + C = 2",
+        "fe_desc": "En cualquier poliedro sin agujeros, vértices menos aristas más caras da 2. Córtale puntas y el número no cambia. En un toro, da 0.",
+        "fe_p": "Elige un poliedro y toca un vértice para cortar esa punta. Arrastra para girarlo.",
+        "cub": "Cubo", "tetra": "Tetraedro", "octa": "Octaedro", "prisma": "Prisma", "tor": "Toro", "talla": "Cortar una punta al azar", "reinicia": "Empezar de nuevo",
+        "fe_per": "Qué hay detrás", "fe_per_l": [
+            "Leonhard Euler la publicó en 1758. Vale para todos los poliedros convexos y, en general, para los que no tienen agujeros.",
+            "Al cortar una punta donde se juntan k aristas, aparecen k − 1 vértices nuevos, k aristas nuevas y 1 cara nueva: (k − 1) − k + 1 = 0. El total no cambia.",
+            "Si el poliedro tiene un agujero, como un donut, V − A + C = 0. Con g agujeros, 2 − 2g. Es la característica de Euler, el primer invariante topológico: no cambia al estirar o deformar.",
+            "Con esta fórmula se demuestra que solo hay cinco sólidos platónicos y que un balón de fútbol clásico tiene exactamente 12 pentágonos.",
+        ],
+        "pk": "El teorema de Pick", "pk_sub": "área contando puntos",
+        "pk_desc": "El área de un polígono dibujado sobre una trama de puntos se calcula contando: I + B/2 − 1. Dibuja la forma que quieras y compruébalo.",
+        "pk_p": "Arrastra los vértices sobre la trama y compara las dos cuentas.",
+        "altra": "Otra forma",
+        "pk_per": "La fórmula", "pk_per_l": [
+            "Georg Pick la publicó en 1899: si un polígono tiene los vértices en puntos de una trama, su área es A = I + B/2 − 1, con I los puntos de dentro y B los del borde.",
+            "El área se comprueba con la fórmula del cordón de zapato: se multiplican las coordenadas en cruz y se divide entre 2.",
+            "Solo vale para polígonos simples (sin lados que se crucen) y sin agujeros. Con un agujero, hay que sumar 1.",
+            "En el espacio no hay nada parecido: hay tetraedros con vértices en una trama 3D, sin puntos dentro ni en las aristas, y con el volumen tan grande como se quiera (tetraedros de Reeve).",
+        ],
+        "nm": "Napoleón y Morley", "nm_sub": "triángulos equiláteros que salen de cualquiera",
+        "nm_desc": "Sobre cualquier triángulo aparecen triángulos equiláteros escondidos: uniendo los centros de tres equiláteros, o cortando sus ángulos en tres.",
+        "nm_p": "Arrastra los vértices A, B y C. El triángulo azul siempre es equilátero.",
+        "nap": "Napoleón", "mor": "Morley", "dins": "Equiláteros hacia dentro",
+        "nm_per": "Los dos teoremas", "nm_per_l": [
+            "Napoleón: se dibuja un triángulo equilátero sobre cada lado. Sus tres centros forman otro triángulo equilátero. Si se dibujan hacia dentro, también.",
+            "Se atribuye a Napoleón Bonaparte, que era aficionado a la geometría, pero no hay pruebas de que lo descubriera él.",
+            "Morley (1899): se parte cada ángulo en tres partes iguales. Los trisectores vecinos se cortan en tres puntos que siempre forman un triángulo equilátero. Se conoce como «el milagro de Morley».",
+            "Es sorprendente que nadie lo viera antes: los griegos ya sabían trazar bisectrices, pero dividir un ángulo en tres con regla y compás es imposible en general.",
+        ],
+        "re": "La recta de Euler", "re_sub": "y la circunferencia de los nueve puntos",
+        "re_desc": "El circuncentro, el baricentro y el ortocentro de cualquier triángulo están siempre en una recta. Y nueve puntos notables están siempre en una circunferencia.",
+        "re_p": "Arrastra los vértices y mira cómo O, G y H no se salen nunca de la recta roja.",
+        "alt": "Alturas", "med": "Medianas", "mtz": "Mediatrices", "cerc": "Circunscrita", "nou": "Nueve puntos",
+        "re_per": "Qué se ve", "re_per_l": [
+            "O es el circuncentro (corte de las mediatrices), G el baricentro (de las medianas) y H el ortocentro (de las alturas). Euler demostró en 1765 que están alineados y que HG es siempre el doble de GO.",
+            "La circunferencia de los nueve puntos pasa por los puntos medios de los lados, por los pies de las alturas y por los puntos medios entre cada vértice y H.",
+            "Su centro N está justo en medio de O y H, y su radio es la mitad del de la circunscrita.",
+            "Feuerbach (1822) demostró que además toca a la circunferencia inscrita y a las tres exinscritas.",
+        ],
+        "ga": "La galería de arte", "ga_sub": "¿cuántos vigilantes hacen falta?",
+        "ga_desc": "Un museo con n paredes siempre se puede vigilar con ⌊n/3⌋ vigilantes. Colócalos tú y descubre la demostración de los tres colores.",
+        "ga_p": "Toca dentro del museo para poner un vigilante. Lo amarillo es lo que ven.",
+        "pinta": "Peine", "ela": "Sala en L", "museu": "Museo", "fisk": "Demostración de Fisk", "treu": "Quitar vigilantes",
+        "ga_per": "El teorema", "ga_per_l": [
+            "Victor Klee lo preguntó en 1973 y Václav Chvátal lo demostró en 1975: para un museo de n paredes, ⌊n/3⌋ vigilantes siempre bastan, y a veces hacen falta todos (como en el peine).",
+            "Steve Fisk encontró en 1978 una demostración de pocas líneas: se divide el museo en triángulos con diagonales, se pintan los vértices con tres colores de modo que cada triángulo tenga uno de cada, y se ponen los vigilantes en el color que menos sale.",
+            "Cada triángulo tiene un vértice de cada color, así que cada triángulo tiene un vigilante en una esquina y lo ve entero. Y el color que menos sale tiene como mucho n/3 vértices.",
+            "Con salas de ángulos rectos basta con ⌊n/4⌋.",
+        ],
+        "ss": "Sumas sin palabras", "ss_sub": "fórmulas que se ven en un dibujo",
+        "ss_desc": "Los impares forman cuadrados, dos escaleras forman un rectángulo, los cubos llenan un cuadrado y las mitades llenan la unidad.",
+        "ss_p": "Elige una suma, mueve n o pulsa «Animar».",
+        "senars": "Impares", "tri": "1 + 2 + … + n", "cubs": "Cubos", "geo": "Mitades",
+        "ss_per": "Las fórmulas", "ss_per_l": [
+            "1 + 3 + 5 + … + (2n − 1) = n². Ya lo sabían los pitagóricos con piedrecitas.",
+            "1 + 2 + … + n = n(n + 1)/2. Se cuenta que Gauss, de niño, sumó del 1 al 100 en un momento: 50 parejas que suman 101, 5050.",
+            "1³ + 2³ + … + n³ = (1 + 2 + … + n)². Nicómaco de Gerasa (siglo I) ya lo conocía.",
+            "1/2 + 1/4 + 1/8 + … = 1. Es la paradoja de Zenón: Aquiles nunca alcanza la tortuga… aunque la alcanza, porque infinitos trozos pueden sumar una cantidad finita.",
+        ],
+        "hh": "El hotel de Hilbert", "hh_sub": "y la diagonal de Cantor",
+        "hh_desc": "Un hotel infinito y lleno donde siempre cabe alguien más, incluso infinitos autobuses. Y un número que no está en ninguna lista: hay infinitos más grandes que otros.",
+        "hh_p": "Haz llegar huéspedes al hotel lleno. En «Diagonal de Cantor», construye un número que no está en la lista.",
+        "hotel": "Hotel de Hilbert", "cantor": "Diagonal de Cantor", "u": "Llega un huésped", "bus": "Llega un autobús infinito", "busos": "Llegan infinitos autobuses",
+        "cpas": "Siguiente cifra", "cnova": "Otra lista",
+        "hh_per": "Infinitos de distintos tamaños", "hh_per_l": [
+            "David Hilbert usó el hotel en una conferencia de 1924 para explicar que con el infinito no valen las reglas de siempre: «lleno» no significa «no cabe nadie más».",
+            "Los números naturales, los pares y las fracciones son «igual de infinitos»: se pueden emparejar uno a uno con las habitaciones. Se dice que son numerables.",
+            "Georg Cantor demostró en 1891 que los números decimales entre 0 y 1 no lo son: dada cualquier lista, el número de la diagonal cambiada no está en ella. Hay más decimales que naturales.",
+            "Se usan solo el 4 y el 5 para no caer en la trampa de 0,4999… = 0,5000…, que son el mismo número escrito de dos formas.",
+        ],
+    },
+    "ca": {
+        "teo": "Grans teoremes",
+        "pt": "El teorema de Pitàgores", "pt_sub": "quatre demostracions que es mouen",
+        "pt_desc": "a² + b² = c², vist de quatre maneres: un trencaclosques de triangles, la demostració d'Euclides, la cadira de Bhaskara i el trapezi d'un president.",
+        "pt_p": "Tria una demostració i prem «Anima». Amb «Forma» canvies el triangle.",
+        "puzzle": "Trencaclosques", "euclides": "Euclides", "bhaskara": "Bhaskara", "garfield": "Garfield", "forma": "Forma", "pas": "Pas", "anima": "Anima",
+        "pt_per": "Una mica d'història", "pt_per_l": [
+            "Els babilonis ja coneixien ternes com 3, 4, 5 fa gairebé 4000 anys, molt abans de Pitàgores (segle VI aC). La primera demostració escrita que es conserva és la dels Elements d'Euclides (llibre I, proposició 47).",
+            "El trencaclosques dels quatre triangles apareix en textos xinesos antics. Bhaskara II (Índia, segle XII) en va dibuixar la seva i, segons s'explica, només hi va escriure a sota: «Mira!».",
+            "James A. Garfield va publicar la del trapezi el 1876, cinc anys abans de ser president dels Estats Units.",
+            "El 1927 Elisha Loomis va reunir 367 demostracions diferents en un llibre. Avui se'n coneixen moltes més.",
+            "Funciona al revés: si a² + b² = c², el triangle és rectangle. Així marcaven angles rectes amb una corda de 12 nusos (3 + 4 + 5).",
+        ],
+        "pm": "Hi ha infinits nombres primers", "pm_sub": "Euclides, el garbell i l'espiral d'Ulam",
+        "pm_desc": "Multiplica els primers que coneixes, suma'n 1 i sempre n'apareix un de nou. A més, el garbell d'Eratòstenes animat i la misteriosa espiral d'Ulam.",
+        "pm_p": "Tria una vista. A «Euclides», afegeix primers a la llista i mira què en surt.",
+        "eu": "Euclides", "criba": "Garbell", "ulam": "Espiral d'Ulam", "llista": "Primers que tens", "prod": "Producte + 1", "torna": "Començar amb el 2",
+        "fins": "Fins a", "mida": "Mida", "euler41": "Començar a 41 (n² + n + 41)",
+        "pm_per": "Per què funciona", "pm_per_l": [
+            "Euclides (Elements, llibre IX, proposició 20): si els primers fossin només p₁, p₂, …, pₖ, el nombre N = p₁·p₂·…·pₖ + 1 no es podria dividir per cap, perquè sempre en sobra 1. Així que N és primer o té un factor primer que no era a la llista.",
+            "Compte: N no sempre és primer. 2·3·5·7·11·13 + 1 = 30031 = 59 · 509. Però 59 i 509 són primers nous, que és el que importa.",
+            "El garbell d'Eratòstenes (segle III aC): es ratllen els múltiples de cada primer. N'hi ha prou d'arribar a √n, perquè un nombre compost sempre té un factor menor o igual que la seva arrel.",
+            "Stanislaw Ulam (1963), avorrit en una reunió, va escriure els nombres en espiral i va marcar els primers: en surten moltes diagonals. Ningú no sap explicar-ho del tot.",
+            "Euler va trobar que n² + n + 41 dona primers per a n = 0, 1, …, 39. Començant l'espiral a 41, aquests primers cauen en una sola diagonal.",
+        ],
+        "fe": "La fórmula d'Euler", "fe_sub": "V − A + C = 2",
+        "fe_desc": "En qualsevol poliedre sense forats, vèrtexs menys arestes més cares dona 2. Talla-li puntes i el nombre no canvia. En un tor, dona 0.",
+        "fe_p": "Tria un poliedre i toca un vèrtex per tallar aquella punta. Arrossega per girar-lo.",
+        "cub": "Cub", "tetra": "Tetraedre", "octa": "Octaedre", "prisma": "Prisma", "tor": "Tor", "talla": "Tallar una punta a l'atzar", "reinicia": "Tornar a començar",
+        "fe_per": "Què hi ha al darrere", "fe_per_l": [
+            "Leonhard Euler la va publicar el 1758. Val per a tots els poliedres convexos i, en general, per als que no tenen forats.",
+            "En tallar una punta on s'ajunten k arestes, apareixen k − 1 vèrtexs nous, k arestes noves i 1 cara nova: (k − 1) − k + 1 = 0. El total no canvia.",
+            "Si el poliedre té un forat, com un dònut, V − A + C = 0. Amb g forats, 2 − 2g. És la característica d'Euler, el primer invariant topològic: no canvia en estirar o deformar.",
+            "Amb aquesta fórmula es demostra que només hi ha cinc sòlids platònics i que una pilota de futbol clàssica té exactament 12 pentàgons.",
+        ],
+        "pk": "El teorema de Pick", "pk_sub": "àrea comptant punts",
+        "pk_desc": "L'àrea d'un polígon dibuixat sobre una trama de punts es calcula comptant: I + B/2 − 1. Dibuixa la forma que vulguis i comprova-ho.",
+        "pk_p": "Arrossega els vèrtexs sobre la trama i compara els dos comptes.",
+        "altra": "Una altra forma",
+        "pk_per": "La fórmula", "pk_per_l": [
+            "Georg Pick la va publicar el 1899: si un polígon té els vèrtexs en punts d'una trama, la seva àrea és A = I + B/2 − 1, amb I els punts de dins i B els de la vora.",
+            "L'àrea es comprova amb la fórmula del cordó de sabata: es multipliquen les coordenades en creu i es divideix entre 2.",
+            "Només val per a polígons simples (sense costats que es creuin) i sense forats. Amb un forat, cal sumar-hi 1.",
+            "A l'espai no hi ha res de semblant: hi ha tetraedres amb vèrtexs en una trama 3D, sense punts a dins ni a les arestes, i amb el volum tan gran com es vulgui (tetraedres de Reeve).",
+        ],
+        "nm": "Napoleó i Morley", "nm_sub": "triangles equilàters que surten de qualsevol",
+        "nm_desc": "Sobre qualsevol triangle apareixen triangles equilàters amagats: unint els centres de tres equilàters, o tallant-ne els angles en tres.",
+        "nm_p": "Arrossega els vèrtexs A, B i C. El triangle blau sempre és equilàter.",
+        "nap": "Napoleó", "mor": "Morley", "dins": "Equilàters cap a dins",
+        "nm_per": "Els dos teoremes", "nm_per_l": [
+            "Napoleó: es dibuixa un triangle equilàter sobre cada costat. Els seus tres centres formen un altre triangle equilàter. Si es dibuixen cap a dins, també.",
+            "S'atribueix a Napoleó Bonaparte, que era afeccionat a la geometria, però no hi ha proves que el descobrís ell.",
+            "Morley (1899): es parteix cada angle en tres parts iguals. Els trisectors veïns es tallen en tres punts que sempre formen un triangle equilàter. Es coneix com «el miracle de Morley».",
+            "Sorprèn que ningú no ho veiés abans: els grecs ja sabien traçar bisectrius, però dividir un angle en tres amb regle i compàs és impossible en general.",
+        ],
+        "re": "La recta d'Euler", "re_sub": "i la circumferència dels nou punts",
+        "re_desc": "El circumcentre, el baricentre i l'ortocentre de qualsevol triangle sempre són en una recta. I nou punts notables sempre són en una circumferència.",
+        "re_p": "Arrossega els vèrtexs i mira com O, G i H no surten mai de la recta vermella.",
+        "alt": "Altures", "med": "Mitjanes", "mtz": "Mediatrius", "cerc": "Circumscrita", "nou": "Nou punts",
+        "re_per": "Què s'hi veu", "re_per_l": [
+            "O és el circumcentre (on es tallen les mediatrius), G el baricentre (les mitjanes) i H l'ortocentre (les altures). Euler va demostrar el 1765 que estan alineats i que HG és sempre el doble de GO.",
+            "La circumferència dels nou punts passa pels punts mitjans dels costats, pels peus de les altures i pels punts mitjans entre cada vèrtex i H.",
+            "El seu centre N és just al mig d'O i H, i el seu radi és la meitat del de la circumscrita.",
+            "Feuerbach (1822) va demostrar que, a més, toca la circumferència inscrita i les tres exinscrites.",
+        ],
+        "ga": "La galeria d'art", "ga_sub": "quants vigilants calen?",
+        "ga_desc": "Un museu amb n parets sempre es pot vigilar amb ⌊n/3⌋ vigilants. Col·loca'ls tu i descobreix la demostració dels tres colors.",
+        "ga_p": "Toca dins del museu per posar-hi un vigilant. El groc és el que veuen.",
+        "pinta": "Pinta", "ela": "Sala en L", "museu": "Museu", "fisk": "Demostració de Fisk", "treu": "Treure vigilants",
+        "ga_per": "El teorema", "ga_per_l": [
+            "Victor Klee ho va preguntar el 1973 i Václav Chvátal ho va demostrar el 1975: per a un museu de n parets, ⌊n/3⌋ vigilants sempre n'hi ha prou, i de vegades calen tots (com a la pinta).",
+            "Steve Fisk va trobar el 1978 una demostració de poques línies: es divideix el museu en triangles amb diagonals, es pinten els vèrtexs amb tres colors de manera que cada triangle en tingui un de cada, i es posen els vigilants al color que menys surt.",
+            "Cada triangle té un vèrtex de cada color, així que cada triangle té un vigilant en un vèrtex i el veu sencer. I el color que menys surt té com a molt n/3 vèrtexs.",
+            "Amb sales d'angles rectes n'hi ha prou amb ⌊n/4⌋.",
+        ],
+        "ss": "Sumes sense paraules", "ss_sub": "fórmules que es veuen en un dibuix",
+        "ss_desc": "Els senars formen quadrats, dues escales formen un rectangle, els cubs omplen un quadrat i les meitats omplen la unitat.",
+        "ss_p": "Tria una suma, mou n o prem «Anima».",
+        "senars": "Senars", "tri": "1 + 2 + … + n", "cubs": "Cubs", "geo": "Meitats",
+        "ss_per": "Les fórmules", "ss_per_l": [
+            "1 + 3 + 5 + … + (2n − 1) = n². Ja ho sabien els pitagòrics amb pedretes.",
+            "1 + 2 + … + n = n(n + 1)/2. S'explica que Gauss, de petit, va sumar de l'1 al 100 en un moment: 50 parelles que sumen 101, 5050.",
+            "1³ + 2³ + … + n³ = (1 + 2 + … + n)². Nicòmac de Gerasa (segle I) ja ho coneixia.",
+            "1/2 + 1/4 + 1/8 + … = 1. És la paradoxa de Zenó: Aquil·les no atrapa mai la tortuga… tot i que l'atrapa, perquè infinits trossos poden sumar una quantitat finita.",
+        ],
+        "hh": "L'hotel de Hilbert", "hh_sub": "i la diagonal de Cantor",
+        "hh_desc": "Un hotel infinit i ple on sempre hi cap algú més, fins i tot infinits autobusos. I un nombre que no és a cap llista: hi ha infinits més grans que d'altres.",
+        "hh_p": "Fes arribar hostes a l'hotel ple. A «Diagonal de Cantor», construeix un nombre que no és a la llista.",
+        "hotel": "Hotel de Hilbert", "cantor": "Diagonal de Cantor", "u": "Arriba un hoste", "bus": "Arriba un autobús infinit", "busos": "Arriben infinits autobusos",
+        "cpas": "Xifra següent", "cnova": "Una altra llista",
+        "hh_per": "Infinits de mides diferents", "hh_per_l": [
+            "David Hilbert va fer servir l'hotel en una conferència del 1924 per explicar que amb l'infinit no valen les regles de sempre: «ple» no vol dir «no hi cap ningú més».",
+            "Els nombres naturals, els parells i les fraccions són «igual d'infinits»: es poden aparellar un a un amb les habitacions. Es diu que són numerables.",
+            "Georg Cantor va demostrar el 1891 que els nombres decimals entre 0 i 1 no ho són: donada qualsevol llista, el nombre de la diagonal canviada no hi és. Hi ha més decimals que naturals.",
+            "Es fan servir només el 4 i el 5 per no caure en el parany de 0,4999… = 0,5000…, que són el mateix nombre escrit de dues maneres.",
+        ],
+    },
+    "en": {
+        "teo": "Great theorems",
+        "pt": "Pythagoras' theorem", "pt_sub": "four proofs that move",
+        "pt_desc": "a² + b² = c², seen four ways: a puzzle of triangles, Euclid's proof, Bhaskara's chair and a president's trapezoid.",
+        "pt_p": "Pick a proof and press “Animate”. Use “Shape” to change the triangle.",
+        "puzzle": "Puzzle", "euclides": "Euclid", "bhaskara": "Bhaskara", "garfield": "Garfield", "forma": "Shape", "pas": "Step", "anima": "Animate",
+        "pt_per": "A bit of history", "pt_per_l": [
+            "The Babylonians knew triples such as 3, 4, 5 almost 4000 years ago, long before Pythagoras (6th century BC). The oldest written proof we have is in Euclid's Elements (book I, proposition 47).",
+            "The four-triangle puzzle appears in ancient Chinese texts. Bhaskara II (India, 12th century) drew his own and, so the story goes, wrote only one word under it: “Behold!”.",
+            "James A. Garfield published the trapezoid proof in 1876, five years before he became President of the United States.",
+            "In 1927 Elisha Loomis collected 367 different proofs in one book. Many more are known today.",
+            "It works backwards too: if a² + b² = c², the triangle has a right angle. That is how right angles were marked with a rope of 12 knots (3 + 4 + 5).",
+        ],
+        "pm": "There are infinitely many primes", "pm_sub": "Euclid, the sieve and Ulam's spiral",
+        "pm_desc": "Multiply the primes you know, add 1, and a new one always turns up. Plus the sieve of Eratosthenes in motion and the mysterious Ulam spiral.",
+        "pm_p": "Pick a view. In “Euclid”, add primes to the list and see what comes out.",
+        "eu": "Euclid", "criba": "Sieve", "ulam": "Ulam spiral", "llista": "Primes you have", "prod": "Product + 1", "torna": "Start with 2",
+        "fins": "Up to", "mida": "Size", "euler41": "Start at 41 (n² + n + 41)",
+        "pm_per": "Why it works", "pm_per_l": [
+            "Euclid (Elements, book IX, proposition 20): if the only primes were p₁, p₂, …, pₖ, the number N = p₁·p₂·…·pₖ + 1 could not be divided by any of them, because there is always 1 left over. So N is prime or has a prime factor that was not on the list.",
+            "Careful: N is not always prime. 2·3·5·7·11·13 + 1 = 30031 = 59 · 509. But 59 and 509 are new primes, and that is what matters.",
+            "The sieve of Eratosthenes (3rd century BC): cross out the multiples of each prime. Going up to √n is enough, because a composite number always has a factor no bigger than its square root.",
+            "Stanislaw Ulam (1963), bored in a meeting, wrote the numbers in a spiral and marked the primes: lots of diagonals appear. Nobody can fully explain why.",
+            "Euler found that n² + n + 41 gives primes for n = 0, 1, …, 39. If the spiral starts at 41, those primes fall on a single diagonal.",
+        ],
+        "fe": "Euler's formula", "fe_sub": "V − E + F = 2",
+        "fe_desc": "On any polyhedron without holes, vertices minus edges plus faces is 2. Cut corners off and the number stays put. On a torus, it is 0.",
+        "fe_p": "Pick a polyhedron and tap a vertex to cut off that corner. Drag to turn it.",
+        "cub": "Cube", "tetra": "Tetrahedron", "octa": "Octahedron", "prisma": "Prism", "tor": "Torus", "talla": "Cut a random corner", "reinicia": "Start again",
+        "fe_per": "What is behind it", "fe_per_l": [
+            "Leonhard Euler published it in 1758. It holds for every convex polyhedron and, more generally, for those without holes.",
+            "Cutting off a corner where k edges meet adds k − 1 vertices, k edges and 1 face: (k − 1) − k + 1 = 0. The total does not change.",
+            "If the polyhedron has a hole, like a doughnut, V − E + F = 0. With g holes, 2 − 2g. This is the Euler characteristic, the first topological invariant: stretching or bending does not change it.",
+            "This formula proves that there are only five Platonic solids and that a classic football has exactly 12 pentagons.",
+        ],
+        "pk": "Pick's theorem", "pk_sub": "area by counting dots",
+        "pk_desc": "The area of a polygon drawn on a grid of dots can be found by counting: I + B/2 − 1. Draw any shape you like and check it.",
+        "pk_p": "Drag the vertices on the grid and compare the two counts.",
+        "altra": "Another shape",
+        "pk_per": "The formula", "pk_per_l": [
+            "Georg Pick published it in 1899: if a polygon has its vertices on grid points, its area is A = I + B/2 − 1, where I counts the points inside and B those on the boundary.",
+            "The area is checked with the shoelace formula: multiply the coordinates crosswise and divide by 2.",
+            "It only works for simple polygons (no crossing sides) without holes. With one hole, add 1.",
+            "Nothing like it exists in space: there are tetrahedra with vertices on a 3D grid, no grid points inside or on the edges, and volume as large as you like (Reeve tetrahedra).",
+        ],
+        "nm": "Napoleon and Morley", "nm_sub": "equilateral triangles hidden in any triangle",
+        "nm_desc": "Any triangle hides equilateral triangles: join the centres of three equilateral ones, or cut its angles into three.",
+        "nm_p": "Drag the vertices A, B and C. The blue triangle is always equilateral.",
+        "nap": "Napoleon", "mor": "Morley", "dins": "Equilaterals inwards",
+        "nm_per": "The two theorems", "nm_per_l": [
+            "Napoleon: draw an equilateral triangle on each side. Their three centres make another equilateral triangle. Drawn inwards, they do too.",
+            "It is credited to Napoleon Bonaparte, who liked geometry, but there is no evidence that he discovered it.",
+            "Morley (1899): split each angle into three equal parts. Neighbouring trisectors meet in three points that always form an equilateral triangle. It is known as “Morley's miracle”.",
+            "It is surprising nobody saw it earlier: the Greeks could draw angle bisectors, but trisecting an angle with straightedge and compass is impossible in general.",
+        ],
+        "re": "The Euler line", "re_sub": "and the nine-point circle",
+        "re_desc": "The circumcentre, centroid and orthocentre of any triangle always lie on a line. And nine special points always lie on a circle.",
+        "re_p": "Drag the vertices and watch O, G and H never leave the red line.",
+        "alt": "Altitudes", "med": "Medians", "mtz": "Perpendicular bisectors", "cerc": "Circumcircle", "nou": "Nine points",
+        "re_per": "What you see", "re_per_l": [
+            "O is the circumcentre (where the perpendicular bisectors meet), G the centroid (the medians) and H the orthocentre (the altitudes). Euler proved in 1765 that they are collinear and that HG is always twice GO.",
+            "The nine-point circle passes through the midpoints of the sides, the feet of the altitudes and the midpoints between each vertex and H.",
+            "Its centre N is exactly halfway between O and H, and its radius is half that of the circumcircle.",
+            "Feuerbach (1822) proved that it also touches the incircle and the three excircles.",
+        ],
+        "ga": "The art gallery", "ga_sub": "how many guards are needed?",
+        "ga_desc": "A museum with n walls can always be watched by ⌊n/3⌋ guards. Place them yourself and discover the three-colour proof.",
+        "ga_p": "Tap inside the museum to place a guard. The yellow area is what they see.",
+        "pinta": "Comb", "ela": "L-shaped room", "museu": "Museum", "fisk": "Fisk's proof", "treu": "Remove guards",
+        "ga_per": "The theorem", "ga_per_l": [
+            "Victor Klee asked the question in 1973 and Václav Chvátal proved it in 1975: for a museum with n walls, ⌊n/3⌋ guards are always enough, and sometimes all of them are needed (as in the comb).",
+            "In 1978 Steve Fisk found a proof a few lines long: split the museum into triangles with diagonals, colour the vertices with three colours so that every triangle has one of each, and put guards on the least used colour.",
+            "Every triangle has a vertex of each colour, so every triangle has a guard at a corner who sees all of it. And the least used colour has at most n/3 vertices.",
+            "For rooms with right angles only, ⌊n/4⌋ guards are enough.",
+        ],
+        "ss": "Proofs without words", "ss_sub": "formulas you can see in a picture",
+        "ss_desc": "Odd numbers make squares, two staircases make a rectangle, cubes fill a square and halves fill the whole.",
+        "ss_p": "Pick a sum, move n or press “Animate”.",
+        "senars": "Odd numbers", "tri": "1 + 2 + … + n", "cubs": "Cubes", "geo": "Halves",
+        "ss_per": "The formulas", "ss_per_l": [
+            "1 + 3 + 5 + … + (2n − 1) = n². The Pythagoreans already knew it with pebbles.",
+            "1 + 2 + … + n = n(n + 1)/2. The story goes that young Gauss added 1 to 100 in no time: 50 pairs adding up to 101, 5050.",
+            "1³ + 2³ + … + n³ = (1 + 2 + … + n)². Nicomachus of Gerasa (1st century) already knew it.",
+            "1/2 + 1/4 + 1/8 + … = 1. This is Zeno's paradox: Achilles never catches the tortoise… except that he does, because infinitely many pieces can add up to a finite amount.",
+        ],
+        "hh": "Hilbert's hotel", "hh_sub": "and Cantor's diagonal",
+        "hh_desc": "An infinite, full hotel where there is always room for one more, even for infinitely many buses. And a number that is on no list: some infinities are bigger than others.",
+        "hh_p": "Bring guests to the full hotel. In “Cantor's diagonal”, build a number that is not on the list.",
+        "hotel": "Hilbert's hotel", "cantor": "Cantor's diagonal", "u": "One guest arrives", "bus": "An infinite bus arrives", "busos": "Infinitely many buses arrive",
+        "cpas": "Next digit", "cnova": "Another list",
+        "hh_per": "Infinities of different sizes", "hh_per_l": [
+            "David Hilbert used the hotel in a 1924 lecture to show that the usual rules fail with infinity: “full” does not mean “no room for anyone else”.",
+            "The natural numbers, the even numbers and the fractions are “equally infinite”: they can be paired one to one with the rooms. They are called countable.",
+            "Georg Cantor proved in 1891 that the decimals between 0 and 1 are not: for any list, the number made from the changed diagonal is not on it. There are more decimals than natural numbers.",
+            "Only 4 and 5 are used to avoid the trap of 0.4999… = 0.5000…, which are the same number written in two ways.",
+        ],
+    },
+}
+
+
+def _pag7(lang, slug, k, cos, js):
+    v = V7[lang]
+    return pagina(lang, f"/docencia/juegos/{slug}/", v[k], v[k + "_desc"], migues(lang), cos,
+                  extra_head=f'<script defer src="/assets/js/{js}.js?v={V}"></script>\n')
+
+
+def pitagoras(lang):
+    v = V7[lang]
+    cos = capcalera(lang, v["pt"], v["pt_p"]) + f"""
+    <div id="pitagoras" class="jc-app pt">
+      <div class="dn-eines">
+        {seg("data-d", [("puzzle", v["puzzle"]), ("euclides", v["euclides"]), ("bhaskara", v["bhaskara"]), ("garfield", v["garfield"])], v["pt"])}
+        <span class="dn-espai"></span>
+        <button type="button" class="btn dn-primari" id="pt-juga">{v["anima"]}</button>
+      </div>
+      <div class="dn-eines">
+        <label class="dn-camp">{v["forma"]} <input type="range" id="pt-f" min="22" max="68" value="37"></label>
+        <label class="dn-camp">{v["pas"]} <input type="range" id="pt-t" min="0" max="1000" value="0"></label>
+      </div>
+      <canvas class="jc-cv" id="pt-cv"></canvas>
+      <p class="kb-msg" id="pt-msg" role="status"></p>
+      <dl class="gl-dades" id="pt-dades"></dl>
+    </div>
+""" + plec(v["pt_per"], v["pt_per_l"])
+    return _pag7(lang, "pitagoras", "pt", cos, "pitagoras")
+
+
+def primers(lang):
+    v = V7[lang]
+    cos = capcalera(lang, v["pm"], v["pm_p"]) + f"""
+    <div id="primers" class="jc-app pm" data-tab="eu">
+      <div class="dn-eines">
+        {seg("data-tab", [("eu", v["eu"]), ("cr", v["criba"]), ("ul", v["ulam"])], v["pm"])}
+      </div>
+      <div class="pm-eu">
+        <dl class="gl-dades pm-gran"><div><dt>{v["llista"]}</dt><dd id="pm-llista"></dd></div><div><dt>{v["prod"]}</dt><dd id="pm-prod"></dd></div></dl>
+        <p class="kb-msg" id="pm-eu-msg" role="status"></p>
+        <div class="dn-accions">
+          <button type="button" class="btn dn-primari" id="pm-afegeix"></button>
+          <button type="button" class="btn btn-secondary" id="pm-reinicia">{v["torna"]}</button>
+        </div>
+        <p class="qc-estat" id="pm-fi"></p>
+      </div>
+      <div class="pm-cr">
+        <div class="dn-eines">
+          <span class="dn-camp">{v["fins"]}</span>
+          {seg("data-n", [(100, 100), (200, 200), (400, 400)], v["fins"])}
+          <span class="dn-espai"></span>
+          <button type="button" class="btn btn-secondary" id="pm-pas">{V7[lang]["pas"]}</button>
+          <button type="button" class="btn dn-primari" id="pm-juga">{V7[lang]["anima"]}</button>
+        </div>
+        <div class="pm-graella" id="pm-graella"></div>
+        <p class="kb-msg" id="pm-cr-msg" role="status"></p>
+      </div>
+      <div class="pm-ul">
+        <div class="dn-eines">
+          <label class="dn-camp">{v["mida"]} <input type="range" id="pm-mida" min="21" max="301" step="2" value="151"> <b id="pm-mida-val"></b></label>
+          <label class="dn-camp"><input type="checkbox" id="pm-euler"> {v["euler41"]}</label>
+        </div>
+        <canvas class="jc-cv pm-ulam" id="pm-cv"></canvas>
+        <dl class="gl-dades" id="pm-dades"></dl>
+      </div>
+    </div>
+""" + plec(v["pm_per"], v["pm_per_l"])
+    return _pag7(lang, "infinitos-primos", "pm", cos, "primers")
+
+
+def formula_euler(lang):
+    v = V7[lang]
+    cos = capcalera(lang, v["fe"], v["fe_p"]) + f"""
+    <div id="formula-euler" class="jc-app fe">
+      <div class="dn-eines">
+        {seg("data-s", [(k, v[k]) for k in ("cub", "tetra", "octa", "prisma", "tor")], v["fe"])}
+        <span class="dn-espai"></span>
+        <button type="button" class="btn btn-secondary" id="fe-reinicia">{v["reinicia"]}</button>
+        <button type="button" class="btn dn-primari" id="fe-atzar">{v["talla"]}</button>
+      </div>
+      <canvas class="jc-cv jc-mou" id="fe-cv"></canvas>
+      <p class="kb-msg" id="fe-msg" role="status"></p>
+      <dl class="gl-dades" id="fe-dades"></dl>
+    </div>
+""" + plec(v["fe_per"], v["fe_per_l"])
+    return _pag7(lang, "formula-euler", "fe", cos, "euler")
+
+
+def pick(lang):
+    v = V7[lang]
+    cos = capcalera(lang, v["pk"], v["pk_p"]) + f"""
+    <div id="pick" class="jc-app pk">
+      <div class="dn-eines">
+        <p class="qc-estat" id="pk-ajuda"></p>
+        <span class="dn-espai"></span>
+        <button type="button" class="btn btn-secondary" id="pk-altra">{v["altra"]}</button>
+      </div>
+      <canvas class="jc-cv jc-mou" id="pk-cv"></canvas>
+      <p class="kb-msg" id="pk-msg" role="status"></p>
+      <dl class="gl-dades" id="pk-dades"></dl>
+    </div>
+""" + plec(v["pk_per"], v["pk_per_l"])
+    return _pag7(lang, "teorema-pick", "pk", cos, "pick")
+
+
+def napoleo(lang):
+    v = V7[lang]
+    cos = capcalera(lang, v["nm"], v["nm_p"]) + f"""
+    <div id="napoleon-morley" class="jc-app nm" data-tab="nap">
+      <div class="dn-eines">
+        {seg("data-tab", [("nap", v["nap"]), ("mor", v["mor"])], v["nm"])}
+        <label class="dn-camp nm-nap"><input type="checkbox" id="nm-dins"> {v["dins"]}</label>
+      </div>
+      <canvas class="jc-cv jc-mou" id="tr-cv"></canvas>
+      <p class="kb-msg ok" id="tr-msg" role="status"></p>
+      <dl class="gl-dades" id="tr-dades"></dl>
+    </div>
+""" + plec(v["nm_per"], v["nm_per_l"])
+    return _pag7(lang, "napoleon-morley", "nm", cos, "triangles")
+
+
+def recta_euler(lang):
+    v = V7[lang]
+    caselles = "".join(f'<label class="dn-camp"><input type="checkbox" id="re-{k}"{" checked" if k in ("alt", "nou") else ""}> {v[k]}</label>' for k in ("alt", "med", "mtz", "cerc", "nou"))
+    cos = capcalera(lang, v["re"], v["re_p"]) + f"""
+    <div id="recta-euler" class="jc-app re">
+      <div class="dn-eines">{caselles}</div>
+      <canvas class="jc-cv jc-mou" id="tr-cv"></canvas>
+      <p class="kb-msg ok" id="tr-msg" role="status"></p>
+      <dl class="gl-dades" id="tr-dades"></dl>
+    </div>
+""" + plec(v["re_per"], v["re_per_l"])
+    return _pag7(lang, "recta-euler", "re", cos, "triangles")
+
+
+def galeria(lang):
+    v = V7[lang]
+    cos = capcalera(lang, v["ga"], v["ga_p"]) + f"""
+    <div id="galeria" class="jc-app ga">
+      <div class="dn-eines">
+        {seg("data-m", [("pinta", v["pinta"]), ("ela", v["ela"]), ("museu", v["museu"])], v["ga"])}
+        <span class="dn-espai"></span>
+        <button type="button" class="btn btn-secondary" id="ga-esborra">{v["treu"]}</button>
+        <button type="button" class="btn btn-secondary" id="ga-fisk">{v["fisk"]}</button>
+      </div>
+      <canvas class="jc-cv jc-mou" id="ga-cv"></canvas>
+      <p class="kb-msg" id="ga-msg" role="status"></p>
+      <dl class="gl-dades" id="ga-dades"></dl>
+    </div>
+""" + plec(v["ga_per"], v["ga_per_l"])
+    return _pag7(lang, "galeria-arte", "ga", cos, "galeria")
+
+
+def sumes(lang):
+    v = V7[lang]
+    cos = capcalera(lang, v["ss"], v["ss_p"]) + f"""
+    <div id="sumes" class="jc-app ss" data-tab="senars">
+      <div class="dn-eines">
+        {seg("data-tab", [(k, v[k]) for k in ("senars", "tri", "cubs", "geo")], v["ss"])}
+        <label class="dn-camp">n <input type="range" id="ss-n" min="1" max="10" value="5"> <b id="ss-n-val"></b></label>
+        <span class="dn-espai"></span>
+        <button type="button" class="btn dn-primari" id="ss-juga">{v["anima"] if "anima" in v else V7[lang]["anima"]}</button>
+      </div>
+      <canvas class="jc-cv" id="ss-cv"></canvas>
+      <p class="kb-msg" id="ss-msg" role="status"></p>
+      <dl class="gl-dades pm-gran" id="ss-dades"></dl>
+    </div>
+""" + plec(v["ss_per"], v["ss_per_l"])
+    return _pag7(lang, "sumas-sin-palabras", "ss", cos, "sumes")
+
+
+def hilbert(lang):
+    v = V7[lang]
+    cos = capcalera(lang, v["hh"], v["hh_p"]) + f"""
+    <div id="hilbert" class="jc-app hh" data-tab="hotel">
+      <div class="dn-eines">
+        {seg("data-tab", [("hotel", v["hotel"]), ("cantor", v["cantor"])], v["hh"])}
+      </div>
+      <div class="hh-ho">
+        <div class="dn-accions">
+          <button type="button" class="btn dn-primari" id="hh-u">{v["u"]}</button>
+          <button type="button" class="btn btn-secondary" id="hh-bus">{v["bus"]}</button>
+          <button type="button" class="btn btn-secondary" id="hh-busos">{v["busos"]}</button>
+          <button type="button" class="btn btn-secondary" id="hh-reinicia">{V7[lang]["reinicia"]}</button>
+        </div>
+        <canvas class="jc-cv" id="hh-cv"></canvas>
+        <p class="kb-msg" id="hh-msg" role="status"></p>
+      </div>
+      <div class="hh-cn">
+        <div class="dn-accions">
+          <button type="button" class="btn dn-primari" id="cn-pas">{v["cpas"]}</button>
+          <button type="button" class="btn btn-secondary" id="cn-nova">{v["cnova"]}</button>
+        </div>
+        <div class="pr-hist-w"><table class="pr-taula cn-taula" id="cn-taula"></table></div>
+        <p class="kb-msg" id="cn-msg" role="status"></p>
+      </div>
+    </div>
+""" + plec(v["hh_per"], v["hh_per_l"])
+    return _pag7(lang, "hotel-hilbert", "hh", cos, "hilbert")
+
+
+NOUS7 = (("pitagoras", pitagoras), ("infinitos-primos", primers), ("formula-euler", formula_euler), ("teorema-pick", pick),
+         ("napoleon-morley", napoleo), ("recta-euler", recta_euler), ("galeria-arte", galeria), ("sumas-sin-palabras", sumes), ("hotel-hilbert", hilbert))
 
 
 
@@ -2255,13 +2772,22 @@ ICONES_JOCS = {
     "penrose": '<path d="M12 3l3 4.5-3 4.5-3-4.5zM12 12l5.5-1 2 5.5-5.5 1zM12 12l-5.5-1-2 5.5 5.5 1zM12 12l2 5.5-2 3.5-2-3.5z"/>',
     "superficies-minimas": '<circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M6.5 7.3L9.5 12 6.5 16.7M17.5 7.3L14.5 12l3 4.7M9.5 12h5"/>',
     "catenaria": '<path d="M3 5c3 15 15 15 18 0"/><circle cx="3" cy="5" r="1.3"/><circle cx="21" cy="5" r="1.3"/>',
+    "pitagoras": '<path d="M5 19V9l8 10z"/><path d="M5 9H1v-.01M5 19h8"/><rect x="5" y="19" width="8" height="2.5" rx="0"/><path d="M5 9l8 10M13 19l6-5-8-5"/>',
+    "infinitos-primos": '<path d="M7 12c0-2.5 2-4 3.5-4S14 12 12 12s3.5 4 5 4 3.5-1.5 3.5-4-2-4-3.5-4-2 1.5-5 4-3 4-5 4S3 14.5 3 12s2-4 3.5-4"/>',
+    "formula-euler": '<path d="M12 3l8 5v8l-8 5-8-5V8z"/><path d="M4 8l8 5 8-5M12 13v8"/><circle cx="12" cy="3" r="1.2" fill="currentColor"/>',
+    "teorema-pick": '<path d="M4 4h.01M10 4h.01M16 4h.01M4 10h.01M16 10h.01M22 10h.01M4 16h.01M10 16h.01M22 16h.01M4 22h.01M16 22h.01"/><path d="M10 4l12 6-6 12-12-6z"/>',
+    "napoleon-morley": '<path d="M4 19L10 6l10 13z"/><path d="M10 13l3.5 2.5-4 .5z"/>',
+    "recta-euler": '<path d="M5 20L9 4l11 16z"/><path d="M2 21L22 3" stroke-dasharray="2 2"/><circle cx="11" cy="13" r="1.3"/>',
+    "galeria-arte": '<path d="M3 20V8l4 4V4l5 6 3-6 3 7 3-3v12z"/><circle cx="12" cy="15" r="1.4" fill="currentColor"/>',
+    "sumas-sin-palabras": '<rect x="3" y="3" width="4" height="4"/><path d="M3 7v4h8V3H7M3 11v4h12V3h-4M3 15v6h18V3h-6"/>',
+    "hotel-hilbert": '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2M11 21v-3h2v3"/>',
     "levitron": '<rect x="3" y="18" width="18" height="3" rx="1"/><path d="M6 10.5h12l-1.5 2h-9zM12 10.5V7M12 12.5v1.5"/><path d="M8 15.5h.01M12 15.5h.01M16 15.5h.01"/>',
 }
 
 
 def fitxes(lang):
     """[(títol de la secció, [(slug, nom, sub, desc)])]."""
-    t, x, y, z, w, v6 = T[lang], X[lang], Y[lang], Z[lang], W[lang], V6[lang]
+    t, x, y, z, w, v6, v7 = T[lang], X[lang], Y[lang], Z[lang], W[lang], V6[lang], V7[lang]
     e = lambda d, k: (d[k], d[k + "_sub"], d[k + "_desc"])
     return [
         (z["sec"], [("cifras", t["diana"], t["diana_sub"], t["diana_desc"])] + [(s, *e(z, k)) for s, k in (
@@ -2274,6 +2800,8 @@ def fitxes(lang):
         (v6["geo"], [(sl, *e(v6, k)) for sl, k in (("reuleaux", "ru"), ("ruedas-cuadradas", "rq"), ("braquistocrona", "bq"), ("solidos-platonicos", "pl"),
                      ("hipercubo", "hc"), ("lissajous", "lj"), ("penrose", "pn"), ("superficies-minimas", "sf"), ("catenaria", "ct"))]
                     + [("mobius", *e(w, "mb")), ("fractales", *e(w, "fr")), ("teselaciones", *e(w, "ts"))]),
+        (v7["teo"], [(sl, *e(v7, k)) for sl, k in (("pitagoras", "pt"), ("infinitos-primos", "pm"), ("formula-euler", "fe"), ("teorema-pick", "pk"), ("napoleon-morley", "nm"),
+                     ("recta-euler", "re"), ("galeria-arte", "ga"), ("sumas-sin-palabras", "ss"), ("hotel-hilbert", "hh"))]),
         (w["fis"], [("rattleback", *e(w, "rb")), ("tippe-top", *e(w, "tt")), ("levitron", *e(w, "lv"))]),
     ]
 
@@ -2468,7 +2996,7 @@ def main():
         (base / "cifras").mkdir(parents=True, exist_ok=True)
         (base / "index.html").write_text(hub(lang), encoding="utf-8")
         (base / "cifras/index.html").write_text(diana(lang), encoding="utf-8")
-        for slug, fn in (("monty-hall", monty), ("galton", galton), ("konigsberg", konigsberg), ("hanoi", hanoi), ("collatz", collatz), ("cumpleanos", aniversari), ("buffon", buffon), ("caos", caos), ("nim", nim), ("haz-24", fes24), ("contrarreloj", contrarrellotge), ("cadena", cadena), ("estimacion", estimacio), ("piramide", piramide), ("ecuaciones", equacions)) + NOUS + NOUS6:
+        for slug, fn in (("monty-hall", monty), ("galton", galton), ("konigsberg", konigsberg), ("hanoi", hanoi), ("collatz", collatz), ("cumpleanos", aniversari), ("buffon", buffon), ("caos", caos), ("nim", nim), ("haz-24", fes24), ("contrarreloj", contrarrellotge), ("cadena", cadena), ("estimacion", estimacio), ("piramide", piramide), ("ecuaciones", equacions)) + NOUS + NOUS6 + NOUS7:
             (base / slug).mkdir(parents=True, exist_ok=True)
             (base / slug / "index.html").write_text(fn(lang), encoding="utf-8")
         print(f"  ✓ {base.relative_to(REPO)}/ (hub i cifras)")
