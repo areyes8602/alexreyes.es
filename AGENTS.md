@@ -532,6 +532,15 @@ python3 scripts/plegar_soluciones.py     # ninguna solución a la vista (--apply
 python3 scripts/build_sitemap.py
 ```
 
+## Páginas «Información» de cada materia (revisión del 16/12/2026)
+
+Se editan a mano: `scripts/build_active_info_pages.py` está desfasado (borra el
+selector de idioma, las etiquetas OG y el versionado). Llevan solo lo que hay:
+horario y, en ESO, los criterios de Àlex (60 % pruebas de seguimiento, 10 %
+actitud, 30 % examen global). En Bachillerato (1.º BTL, IB) no se publican
+criterios de momento. Nada de «Disponible próximamente» ni emojis: un bloque sin
+contenido no se pone. El hub copia los `.info-block` en su pestaña Información.
+
 ## Workflow: regenerar sitemap
 
 Después de cualquier cambio estructural (añadir/quitar páginas, renombrar

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Regenerate sitemap.xml and robots.txt based on the current set of pages."""
 import os
+import re
 from datetime import date
 from pathlib import Path
 
@@ -233,6 +234,19 @@ for p in sorted(_REPO.glob("aula/*/ejercicios/*/*.html")):
     if p.name == "index.html" or _is_retired(p):
         continue
     single_paths.append('/' + str(p.relative_to(_REPO)))
+
+
+# Mirrors /ca/ y /en/ de apuntes, manuscritos y ejercicios: las tres versiones
+# existen (revisión del 16/12/2026: faltaban ~750 páginas en catalán e inglés).
+_vistes = set(single_paths)
+for _p in list(single_paths):
+    if not re.match(r"^/aula/[^/]+/(apuntes|manuscrits|ejercicios)/", _p):
+        continue
+    for _pref in ("ca", "en"):
+        _m = f"/{_pref}{_p}"
+        _fs = _REPO / (_m.lstrip('/') + ('index.html' if _m.endswith('/') else ''))
+        if _m not in _vistes and _fs.exists() and not _is_retired(_fs):
+            single_paths.append(_m); _vistes.add(_m)
 
 
 def url_tag(base_path, lang):
