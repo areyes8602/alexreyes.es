@@ -19,7 +19,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 PREFIX = {"es": "", "ca": "/ca", "en": "/en"}
 BASE = "https://alexreyes.es"
-V = "202612181000"
+V = "202612182000"
 
 T = {
     "es": {
@@ -4018,6 +4018,650 @@ FITXES9 = (("pi", "pi"), ("numero-aureo", "au"), ("triangulo-pascal", "pc"), ("k
 
 
 
+# ─── Tanda 5 del catàleg, «Física i matemàtica d'avui» (l'Àlex, 16/12/2026: «sigue con la siguiente tanda»).
+V10 = {
+    "es": {
+        "sec": "Física y matemática de hoy",
+        "juga": "Empezar", "atura": "Parar", "reinicia": "Empezar de nuevo",
+        "pdb": "El péndulo doble", "pdb_sub": "caos: dos casi iguales que se separan",
+        "pdb_desc": "Dos péndulos dobles que empiezan con una milésima de grado de diferencia. A los pocos segundos ya no se parecen en nada: es el caos determinista.",
+        "pdb_p": "Arrastra la bola de abajo para elegir la posición inicial y suelta los dos péndulos a la vez.",
+        "solta": "Soltar", "dif": "Diferencia inicial",
+        "pdb_per": "Por qué es caótico", "pdb_per_l": [
+            "No hay nada al azar: las ecuaciones deciden exactamente lo que pasará. Pero una diferencia minúscula al principio crece muy deprisa, y a la larga es imposible predecir el movimiento.",
+            "Es la sensibilidad a las condiciones iniciales. Edward Lorenz la descubrió en 1963 con un modelo del tiempo atmosférico, y de una charla suya de 1972 viene el nombre de «efecto mariposa».",
+            "Las ecuaciones del péndulo doble no tienen una fórmula que las resuelva: aquí se calculan paso a paso (método de Runge-Kutta, 400 pasos por segundo).",
+            "Con ángulos pequeños el péndulo doble es casi regular, como dos péndulos acoplados. El caos aparece cuando se suelta desde arriba.",
+        ],
+        "ol": "La ola de péndulos", "ol_sub": "quince péndulos que dibujan serpientes y ondas",
+        "ol_desc": "Quince péndulos de longitudes elegidas con cuidado: forman una serpiente, ondas, dos filas que se cruzan… y a los 60 segundos vuelven a estar alineados.",
+        "ol_p": "Ponlos en marcha y mira qué figuras forman. Puedes verlos desde arriba o de lado, ir más deprisa o mover el tiempo a mano.",
+        "dalt": "Desde arriba", "costat": "De lado", "temps": "Tiempo", "vel": "Velocidad",
+        "ol_per": "Cómo está hecho", "ol_per_l": [
+            "En 60 segundos, el primer péndulo hace 51 oscilaciones, el segundo 52… y el último 65. Como el periodo de un péndulo es T = 2π√(L/g), cada longitud se calcula con L = g · (T/2π)².",
+            "A los 30 s, los péndulos pares han hecho medio ciclo más o menos que los impares: quedan en dos filas. A los 20 s, en tres grupos. A los 60 s todos han hecho un número entero de oscilaciones y vuelven a estar alineados.",
+            "Las ondas que se ven no viajan de verdad: cada péndulo va a lo suyo. Es un efecto de las fases, como el muaré o las ruedas de los coches que en las películas parecen girar hacia atrás.",
+            "Es un montaje clásico de demostración en las facultades de física. En el real, el rozamiento hace que las figuras se vayan apagando.",
+        ],
+        "dz": "El efecto Dzhanibékov", "dz_sub": "girar alrededor del eje intermedio",
+        "dz_desc": "Un libro que gira solo en el espacio. Alrededor de su eje largo o del corto gira tranquilo; alrededor del intermedio, de vez en cuando da media vuelta sin que nadie lo toque.",
+        "dz_p": "Elige el eje alrededor del que empieza a girar el libro y mira si se mantiene.",
+        "llarg": "Eje largo", "mig": "Eje intermedio", "curt": "Eje corto",
+        "dz_per": "La raqueta de tenis", "dz_per_l": [
+            "En 1985, en la estación espacial Saliut 7, el cosmonauta Vladímir Dzhanibékov vio que una tuerca de mariposa que salía girando daba la vuelta cada pocos segundos.",
+            "Se llama también teorema de la raqueta de tenis: lanza una raqueta girando con la cara hacia arriba y, casi siempre, da además media vuelta.",
+            "Todo objeto tiene tres ejes principales con tres momentos de inercia. El giro alrededor del de mayor momento y del de menor es estable; alrededor del intermedio, una perturbación pequeña crece y el objeto se voltea.",
+            "Lo explican las ecuaciones de Euler del sólido rígido, del siglo XVIII. Si el objeto pierde energía, como le pasó al satélite Explorer 1 en 1958, solo queda estable el eje de mayor momento.",
+        ],
+        "bl": "Billares matemáticos", "bl_sub": "rebotes en un rectángulo, una elipse y un estadio",
+        "bl_desc": "Una bola que rebota sin rozamiento. En una mesa elíptica, si pasa por un foco vuelve siempre a pasar por el otro; en forma de estadio, el movimiento es caótico.",
+        "bl_p": "Arrastra desde un punto de la mesa para lanzar la bola. Cambia de mesa y de número de rebotes.",
+        "rect": "Rectángulo", "elip": "Elipse", "est": "Estadio", "rebots": "Rebotes", "focus": "Desde un foco", "atzar": "Al azar", "doble": "Dos tiros casi iguales",
+        "bl_per": "Lo que pasa en cada mesa", "bl_per_l": [
+            "Al rebotar, el ángulo de salida es igual al de llegada. En el rectángulo se puede «desdoblar» la mesa: en vez de rebotar, la bola sigue recta por copias reflejadas de la mesa.",
+            "En la elipse, la recta que une un punto con los dos focos forma ángulos iguales con el borde. Por eso un tiro que pasa por un foco rebota hacia el otro.",
+            "Si no pasa por un foco, la trayectoria queda encerrada por una curva con los mismos focos (una elipse o una hipérbola más pequeña), que se llama cáustica.",
+            "El estadio (dos semicírculos unidos por segmentos) es caótico: Leonid Bunimovich lo demostró en 1979. Dos tiros casi iguales se separan enseguida.",
+        ],
+        "es": "Espejos y luz", "es_sub": "parábolas, elipses y la curva de la taza de café",
+        "es_desc": "Rayos de luz que se reflejan en un espejo parabólico (todos al foco), en una elipse (de un foco al otro) y dentro de una taza, donde dibujan una curva brillante.",
+        "es_p": "Inclina la luz sobre la parábola, mueve el foco de luz dentro de la elipse o cambia de dónde llega la luz a la taza.",
+        "par": "Parábola", "telip": "Elipse", "tassa": "Taza", "ang": "Inclinación", "raigs": "Rayos", "posfocus": "Poner en el foco", "lpar": "Luz paralela", "lvora": "Luz en el borde",
+        "es_per": "Por qué se juntan", "es_per_l": [
+            "En un espejo, el rayo sale con el mismo ángulo con que llega. Cada curva tiene una propiedad que hace que muchos rayos acaben en el mismo sitio.",
+            "La parábola refleja todos los rayos paralelos a su eje hacia el foco. Funciona también al revés: una luz en el foco sale en un haz paralelo, como en los faros.",
+            "La elipse refleja los rayos que salen de un foco hacia el otro, y como todos recorren la misma distancia, llegan a la vez: por eso funciona también con el sonido.",
+            "En un círculo los rayos no se juntan en un punto, sino que se acumulan en una curva, una cáustica (del griego «que quema»). Con luz paralela es una nefroide; con la luz en el borde, una cardioide.",
+        ],
+        "vl": "La pila de bloques", "vl_sub": "sobresalir de la mesa tanto como quieras",
+        "vl_desc": "Apila bloques iguales en el borde de una mesa para que el de arriba sobresalga lo máximo. Con cuatro ya queda entero fuera, y con más se puede llegar tan lejos como se quiera.",
+        "vl_p": "Arrastra los bloques hacia la derecha sin que la pila se caiga. Los puntos marcan el centro de gravedad de los bloques de encima.",
+        "blocs": "Bloques", "opt": "Pila óptima", "recte": "Apilar recto",
+        "vl_per": "La serie armónica", "vl_per_l": [
+            "Una pila aguanta si, en cada nivel, el centro de gravedad de todos los bloques de encima queda sobre el bloque de debajo, y el de toda la pila sobre la mesa.",
+            "La mejor pila con un bloque por nivel sobresale 1/2 + 1/4 + 1/6 + … + 1/(2n) = Hₙ/2, la mitad de la serie armónica.",
+            "Con 4 bloques sobresale 25/24, más de un bloque entero. Con 31, más de dos bloques. Y como la serie armónica no tiene límite (Nicolás de Oresme lo demostró en el siglo XIV), se puede llegar tan lejos como se quiera… con muchísimos bloques.",
+            "Si se permite poner varios bloques en un mismo nivel, se llega bastante más lejos: Mike Paterson y Uri Zwick lo estudiaron en 2006.",
+        ],
+        "ke": "Órbitas y leyes de Kepler", "ke_sub": "lanzar planetas y barrer áreas iguales",
+        "ke_desc": "Lanza un planeta alrededor del Sol y mira su órbita: una elipse con el Sol en un foco, que barre áreas iguales en tiempos iguales.",
+        "ke_p": "Arrastra desde un punto para lanzar el planeta con esa velocidad, o elige una órbita de ejemplo.",
+        "circ": "Circular", "kelip": "Elíptica", "exc": "Muy alargada", "escapa": "Escapa",
+        "ke_per": "Las tres leyes", "ke_per_l": [
+            "Johannes Kepler las dedujo de las observaciones de Tycho Brahe: las dos primeras en 1609 y la tercera en 1619.",
+            "Primera: las órbitas son elipses con el Sol en un foco. Segunda: la línea del Sol al planeta barre áreas iguales en tiempos iguales, así que el planeta va más deprisa cerca del Sol.",
+            "Tercera: el cuadrado del periodo es proporcional al cubo del semieje mayor, T² / a³ = constante. En las unidades de la simulación, esa constante es 4π².",
+            "Isaac Newton demostró en 1687 que las tres salen de una sola ley de la gravedad, que disminuye con el cuadrado de la distancia. Es lo que calcula la simulación, paso a paso.",
+            "Si el planeta va demasiado deprisa, no vuelve: su camino es una hipérbola.",
+        ],
+        "so": "El problema del sofá", "so_sub": "el sofá más grande que gira una esquina",
+        "so_desc": "¿Cuál es el sofá de mayor área que puede girar la esquina de un pasillo de anchura 1? Mira pasar el cuadrado, el semicírculo y el sofá de Hammersley.",
+        "so_p": "Elige un sofá y llévalo por el pasillo, con el botón o moviendo la barra.",
+        "squad": "Cuadrado", "ssemi": "Semicírculo", "sham": "Hammersley", "pos": "Posición",
+        "so_per": "Un problema de 1966", "so_per_l": [
+            "Lo propuso Leo Moser en 1966: un pasillo de anchura 1 con un giro en ángulo recto, y un sofá rígido que hay que pasar sin levantarlo.",
+            "John Hammersley encontró en 1968 un sofá de área π/2 + 2/π ≈ 2,2074, con un agujero semicircular para la esquina. Joseph Gerver encontró en 1992 uno algo mayor, de área ≈ 2,2195.",
+            "Se sabía que el mejor no podía pasar de 2,37 (Kallus y Romik, 2018). En 2024, Jineon Baek presentó una demostración, de más de cien páginas, de que el sofá de Gerver es el mayor posible.",
+            "Es un buen ejemplo de pregunta fácil de entender que tardó casi 60 años en tener respuesta.",
+        ],
+        "rs": "RSA con números pequeños", "rs_sub": "la clave pública y por qué cuesta romperla",
+        "rs_desc": "Elige dos primos, construye una clave pública y una privada, cifra un mensaje letra a letra y descubre por qué romperlo es lo mismo que factorizar.",
+        "rs_p": "Elige los primos p y q y escribe un mensaje. Después intenta romper la clave factorizando n.",
+        "pq": "Primos", "missatge": "Mensaje", "num": "Letras como números (espacio = 0, A = 1…)", "xifrat": "Cifrado", "desxifrat": "Descifrado",
+        "trenca": "Romper la clave", "factoritza": "Factorizar", "gran": "Probar con uno más grande",
+        "rs_per": "Cómo funciona", "rs_per_l": [
+            "Se multiplican dos primos, n = p · q, y se elige e sin divisores comunes con φ(n) = (p − 1)(q − 1). La clave privada d cumple e · d ≡ 1 (mod φ(n)).",
+            "Para cifrar un número m se calcula c = mᵉ mod n; para descifrar, m = cᵈ mod n. Funciona por el teorema de Euler. Cualquiera puede cifrar con (n, e), pero solo quien tiene d puede descifrar.",
+            "Para calcular d hace falta φ(n), y para eso hay que saber p y q. Multiplicar es fácil; factorizar un número de más de 600 cifras, como los que se usan hoy, no lo sabe hacer nadie en un tiempo razonable.",
+            "Lo publicaron Ron Rivest, Adi Shamir y Leonard Adleman en 1977. Clifford Cocks había tenido la misma idea en 1973 en el servicio de inteligencia británico, pero fue secreto hasta 1997.",
+            "Un ordenador cuántico lo bastante grande podría factorizar deprisa con el algoritmo de Peter Shor (1994). Por eso ya se preparan otros sistemas.",
+        ],
+        "dc": "Dígitos de control", "dc_sub": "la letra del DNI, el ISBN y el IBAN",
+        "dc_desc": "La letra del DNI, el último dígito de un ISBN y los dos del IBAN sirven para detectar errores al copiar un número. Cambia una cifra y mira si se detecta.",
+        "dc_p": "Escribe un número o usa uno de ejemplo, y estropéalo cambiando una cifra o intercambiando dos seguidas.",
+        "dni": "DNI", "isbn": "ISBN", "iban": "IBAN", "nou": "Otro ejemplo", "canvi": "Cambiar una cifra", "gira": "Intercambiar dos seguidas",
+        "dc_per": "Cómo detectan errores", "dc_per_l": [
+            "DNI: la letra es el resto de dividir el número entre 23, traducido con la tabla TRWAGMYFPDXBNJZSQVHLCKE. Como 23 es primo, detecta cualquier cifra cambiada.",
+            "ISBN-13: las cifras se suman con pesos 1, 3, 1, 3… y la última hace que el total sea múltiplo de 10. Detecta cualquier cifra cambiada, pero no un intercambio de dos cifras seguidas que se diferencien en 5. El ISBN antiguo, de 10 cifras, usaba el resto entre 11 y detectaba los dos errores (por eso a veces acababa en X, que vale 10).",
+            "IBAN: se pasan las cuatro primeras posiciones al final, las letras se cambian por números (A = 10, B = 11…) y el resto al dividir entre 97 tiene que ser 1. Detecta cualquier cifra cambiada y cualquier intercambio de dos seguidas.",
+            "Los códigos QR van más allá: con los códigos de Reed-Solomon no solo detectan errores, también los corrigen. En el nivel más alto se lee aunque falte casi un 30 %.",
+            "Los números de ejemplo de esta página son inventados.",
+        ],
+        "vj": "El viajante de comercio", "vj_sub": "la ruta más corta y por qué cuesta tanto",
+        "vj_desc": "Pon ciudades en un mapa y busca la ruta más corta que pasa por todas y vuelve al principio. Con 10 ciudades hay 181 440 rutas; con 20, más de 60 000 billones.",
+        "vj_p": "Toca el mapa para poner ciudades y compara el vecino más cercano, la mejora deshaciendo cruces y la mejor ruta posible.",
+        "vei": "Vecino más cercano", "vopt": "Deshacer cruces", "forca": "La mejor (probarlas todas)", "vatzar": "Ciudades al azar", "buida": "Borrar",
+        "vj_per": "Un problema difícil", "vj_per_l": [
+            "Con n ciudades hay (n − 1)!/2 rutas distintas. Probarlas todas se vuelve imposible enseguida: con 20 ciudades son unos 6 · 10¹⁶.",
+            "No se conoce ningún método rápido que encuentre siempre la mejor ruta. Es un problema NP-difícil, y saber si existe ese método es la pregunta «P frente a NP», uno de los siete problemas del milenio, con un millón de dólares de premio.",
+            "En la práctica se usan aproximaciones: el vecino más cercano y luego mejoras como el 2-opt, que deshace los cruces (una ruta óptima nunca se cruza).",
+            "Con métodos muy refinados se han resuelto exactamente casos enormes: en 2006, uno de 85 900 ciudades con el programa Concorde.",
+        ],
+        "xn": "Una red neuronal mínima", "xn_sub": "cómo aprende a separar puntos",
+        "xn_desc": "Una red neuronal pequeña aprende a separar puntos de dos colores ajustando sus pesos con el descenso del gradiente. Una sola neurona solo sabe hacer rectas.",
+        "xn_p": "Elige unos datos y el tamaño de la red, y pulsa «Entrenar». El color de fondo es lo que la red cree en cada zona.",
+        "drecta": "Recta", "dcercle": "Círculo", "dxor": "XOR", "neur": "Neuronas ocultas", "una": "Ninguna (1 neurona)", "entrena": "Entrenar", "color": "Color", "c1": "Naranja", "c0": "Verde",
+        "xn_per": "Lo que hace la red", "xn_per_l": [
+            "Cada neurona hace una suma con pesos de lo que recibe y la pasa por una función que la aplana. La última da un número entre 0 y 1: la confianza en que el punto sea naranja.",
+            "Entrenar es mover los pesos poco a poco en la dirección en que más baja el error (el descenso del gradiente). Las derivadas se calculan hacia atrás, capa a capa: es la retropropagación, popularizada en 1986.",
+            "Una sola neurona (el perceptrón de Frank Rosenblatt, 1958) solo separa con una recta. Marvin Minsky y Seymour Papert hicieron ver en 1969 que no puede con el XOR. Con una capa oculta, la frontera ya se puede curvar.",
+            "Los modelos de inteligencia artificial actuales hacen esto mismo con miles de millones de pesos y muchísimos datos.",
+        ],
+    },
+    "ca": {
+        "sec": "Física i matemàtica d'avui",
+        "juga": "Comença", "atura": "Atura", "reinicia": "Torna a començar",
+        "pdb": "El pèndol doble", "pdb_sub": "caos: dos de gairebé iguals que se separen",
+        "pdb_desc": "Dos pèndols dobles que comencen amb una mil·lèsima de grau de diferència. Al cap de pocs segons ja no s'assemblen gens: és el caos determinista.",
+        "pdb_p": "Arrossega la bola de baix per triar la posició inicial i deixa anar els dos pèndols alhora.",
+        "solta": "Deixa anar", "dif": "Diferència inicial",
+        "pdb_per": "Per què és caòtic", "pdb_per_l": [
+            "No hi ha res a l'atzar: les equacions decideixen exactament què passarà. Però una diferència minúscula al principi creix molt de pressa, i a la llarga és impossible predir el moviment.",
+            "És la sensibilitat a les condicions inicials. Edward Lorenz la va descobrir el 1963 amb un model del temps atmosfèric, i d'una xerrada seva del 1972 ve el nom d'«efecte papallona».",
+            "Les equacions del pèndol doble no tenen una fórmula que les resolgui: aquí es calculen pas a pas (mètode de Runge-Kutta, 400 passos per segon).",
+            "Amb angles petits el pèndol doble és gairebé regular, com dos pèndols acoblats. El caos apareix quan es deixa anar des de dalt.",
+        ],
+        "ol": "L'ona de pèndols", "ol_sub": "quinze pèndols que dibuixen serps i ones",
+        "ol_desc": "Quinze pèndols de llargades triades amb cura: formen una serp, ones, dues files que es creuen… i als 60 segons tornen a estar alineats.",
+        "ol_p": "Posa'ls en marxa i mira quines figures formen. Els pots veure des de dalt o de costat, anar més de pressa o moure el temps a mà.",
+        "dalt": "Des de dalt", "costat": "De costat", "temps": "Temps", "vel": "Velocitat",
+        "ol_per": "Com està fet", "ol_per_l": [
+            "En 60 segons, el primer pèndol fa 51 oscil·lacions, el segon 52… i l'últim 65. Com que el període d'un pèndol és T = 2π√(L/g), cada llargada es calcula amb L = g · (T/2π)².",
+            "Als 30 s, els pèndols parells han fet mig cicle més o menys que els senars: queden en dues files. Als 20 s, en tres grups. Als 60 s tots han fet un nombre enter d'oscil·lacions i tornen a estar alineats.",
+            "Les ones que es veuen no viatgen de debò: cada pèndol va a la seva. És un efecte de les fases, com el moaré o les rodes dels cotxes que a les pel·lícules semblen girar enrere.",
+            "És un muntatge clàssic de demostració a les facultats de física. En el real, el fregament fa que les figures es vagin apagant.",
+        ],
+        "dz": "L'efecte Djanibékov", "dz_sub": "girar al voltant de l'eix intermedi",
+        "dz_desc": "Un llibre que gira sol a l'espai. Al voltant del seu eix llarg o del curt gira tranquil; al voltant de l'intermedi, de tant en tant fa mitja volta sense que ningú el toqui.",
+        "dz_p": "Tria l'eix al voltant del qual comença a girar el llibre i mira si es manté.",
+        "llarg": "Eix llarg", "mig": "Eix intermedi", "curt": "Eix curt",
+        "dz_per": "La raqueta de tennis", "dz_per_l": [
+            "El 1985, a l'estació espacial Saliut 7, el cosmonauta Vladímir Djanibékov va veure que una femella de papallona que sortia girant feia la volta cada pocs segons.",
+            "També se'n diu teorema de la raqueta de tennis: llança una raqueta girant amb la cara cap amunt i, gairebé sempre, fa a més mitja volta.",
+            "Tot objecte té tres eixos principals amb tres moments d'inèrcia. El gir al voltant del de moment més gran i del més petit és estable; al voltant de l'intermedi, una pertorbació petita creix i l'objecte es tomba.",
+            "Ho expliquen les equacions d'Euler del sòlid rígid, del segle XVIII. Si l'objecte perd energia, com li va passar al satèl·lit Explorer 1 el 1958, només queda estable l'eix de moment més gran.",
+        ],
+        "bl": "Billars matemàtics", "bl_sub": "rebots en un rectangle, una el·lipse i un estadi",
+        "bl_desc": "Una bola que rebota sense fregament. En una taula el·líptica, si passa per un focus torna sempre a passar per l'altre; en forma d'estadi, el moviment és caòtic.",
+        "bl_p": "Arrossega des d'un punt de la taula per llançar la bola. Canvia de taula i de nombre de rebots.",
+        "rect": "Rectangle", "elip": "El·lipse", "est": "Estadi", "rebots": "Rebots", "focus": "Des d'un focus", "atzar": "A l'atzar", "doble": "Dos tirs gairebé iguals",
+        "bl_per": "El que passa a cada taula", "bl_per_l": [
+            "En rebotar, l'angle de sortida és igual al d'arribada. Al rectangle es pot «desplegar» la taula: en comptes de rebotar, la bola segueix recta per còpies reflectides de la taula.",
+            "A l'el·lipse, les rectes que uneixen un punt amb els dos focus formen angles iguals amb la vora. Per això un tir que passa per un focus rebota cap a l'altre.",
+            "Si no passa per un focus, la trajectòria queda tancada per una corba amb els mateixos focus (una el·lipse o una hipèrbola més petita), que s'anomena càustica.",
+            "L'estadi (dos semicercles units per segments) és caòtic: Leonid Bunimóvitx ho va demostrar el 1979. Dos tirs gairebé iguals se separen de seguida.",
+        ],
+        "es": "Miralls i llum", "es_sub": "paràboles, el·lipses i la corba de la tassa de cafè",
+        "es_desc": "Raigs de llum que es reflecteixen en un mirall parabòlic (tots al focus), en una el·lipse (d'un focus a l'altre) i dins d'una tassa, on dibuixen una corba brillant.",
+        "es_p": "Inclina la llum sobre la paràbola, mou el focus de llum dins de l'el·lipse o canvia d'on arriba la llum a la tassa.",
+        "par": "Paràbola", "telip": "El·lipse", "tassa": "Tassa", "ang": "Inclinació", "raigs": "Raigs", "posfocus": "Posa-la al focus", "lpar": "Llum paral·lela", "lvora": "Llum a la vora",
+        "es_per": "Per què s'ajunten", "es_per_l": [
+            "En un mirall, el raig surt amb el mateix angle amb què arriba. Cada corba té una propietat que fa que molts raigs acabin al mateix lloc.",
+            "La paràbola reflecteix tots els raigs paral·lels al seu eix cap al focus. Funciona també a l'inrevés: una llum al focus surt en un feix paral·lel, com als fars.",
+            "L'el·lipse reflecteix els raigs que surten d'un focus cap a l'altre, i com que tots recorren la mateixa distància, hi arriben alhora: per això funciona també amb el so.",
+            "En un cercle els raigs no s'ajunten en un punt, sinó que s'acumulen en una corba, una càustica (del grec «que crema»). Amb llum paral·lela és una nefroide; amb la llum a la vora, una cardioide.",
+        ],
+        "vl": "La pila de blocs", "vl_sub": "sobresortir de la taula tant com vulguis",
+        "vl_desc": "Apila blocs iguals a la vora d'una taula perquè el de dalt sobresurti al màxim. Amb quatre ja queda sencer fora, i amb més es pot arribar tan lluny com es vulgui.",
+        "vl_p": "Arrossega els blocs cap a la dreta sense que la pila caigui. Els punts marquen el centre de gravetat dels blocs de sobre.",
+        "blocs": "Blocs", "opt": "Pila òptima", "recte": "Apila recte",
+        "vl_per": "La sèrie harmònica", "vl_per_l": [
+            "Una pila aguanta si, a cada nivell, el centre de gravetat de tots els blocs de sobre queda damunt del bloc de sota, i el de tota la pila damunt de la taula.",
+            "La millor pila amb un bloc per nivell sobresurt 1/2 + 1/4 + 1/6 + … + 1/(2n) = Hₙ/2, la meitat de la sèrie harmònica.",
+            "Amb 4 blocs sobresurt 25/24, més d'un bloc sencer. Amb 31, més de dos blocs. I com que la sèrie harmònica no té límit (Nicolau d'Oresme ho va demostrar al segle XIV), es pot arribar tan lluny com es vulgui… amb moltíssims blocs.",
+            "Si es permet posar diversos blocs en un mateix nivell, s'arriba força més lluny: Mike Paterson i Uri Zwick ho van estudiar el 2006.",
+        ],
+        "ke": "Òrbites i lleis de Kepler", "ke_sub": "llançar planetes i escombrar àrees iguals",
+        "ke_desc": "Llança un planeta al voltant del Sol i mira'n l'òrbita: una el·lipse amb el Sol en un focus, que escombra àrees iguals en temps iguals.",
+        "ke_p": "Arrossega des d'un punt per llançar el planeta amb aquella velocitat, o tria una òrbita d'exemple.",
+        "circ": "Circular", "kelip": "El·líptica", "exc": "Molt allargada", "escapa": "S'escapa",
+        "ke_per": "Les tres lleis", "ke_per_l": [
+            "Johannes Kepler les va deduir de les observacions de Tycho Brahe: les dues primeres el 1609 i la tercera el 1619.",
+            "Primera: les òrbites són el·lipses amb el Sol en un focus. Segona: la línia del Sol al planeta escombra àrees iguals en temps iguals, així que el planeta va més de pressa a prop del Sol.",
+            "Tercera: el quadrat del període és proporcional al cub del semieix major, T² / a³ = constant. En les unitats de la simulació, aquesta constant és 4π².",
+            "Isaac Newton va demostrar el 1687 que totes tres surten d'una sola llei de la gravetat, que disminueix amb el quadrat de la distància. És el que calcula la simulació, pas a pas.",
+            "Si el planeta va massa de pressa, no torna: el seu camí és una hipèrbola.",
+        ],
+        "so": "El problema del sofà", "so_sub": "el sofà més gran que gira una cantonada",
+        "so_desc": "Quin és el sofà d'àrea més gran que pot girar la cantonada d'un passadís d'amplada 1? Mira passar el quadrat, el semicercle i el sofà de Hammersley.",
+        "so_p": "Tria un sofà i porta'l pel passadís, amb el botó o movent la barra.",
+        "squad": "Quadrat", "ssemi": "Semicercle", "sham": "Hammersley", "pos": "Posició",
+        "so_per": "Un problema del 1966", "so_per_l": [
+            "El va proposar Leo Moser el 1966: un passadís d'amplada 1 amb un gir en angle recte, i un sofà rígid que s'ha de passar sense aixecar-lo.",
+            "John Hammersley va trobar el 1968 un sofà d'àrea π/2 + 2/π ≈ 2,2074, amb un forat semicircular per a la cantonada. Joseph Gerver en va trobar el 1992 un de més gran, d'àrea ≈ 2,2195.",
+            "Se sabia que el millor no podia passar de 2,37 (Kallus i Romik, 2018). El 2024, Jineon Baek va presentar una demostració, de més de cent pàgines, que el sofà de Gerver és el més gran possible.",
+            "És un bon exemple de pregunta fàcil d'entendre que va trigar gairebé 60 anys a tenir resposta.",
+        ],
+        "rs": "RSA amb nombres petits", "rs_sub": "la clau pública i per què costa trencar-la",
+        "rs_desc": "Tria dos primers, construeix una clau pública i una de privada, xifra un missatge lletra a lletra i descobreix per què trencar-lo és el mateix que factoritzar.",
+        "rs_p": "Tria els primers p i q i escriu un missatge. Després intenta trencar la clau factoritzant n.",
+        "pq": "Primers", "missatge": "Missatge", "num": "Lletres com a nombres (espai = 0, A = 1…)", "xifrat": "Xifrat", "desxifrat": "Desxifrat",
+        "trenca": "Trencar la clau", "factoritza": "Factoritza", "gran": "Prova amb un de més gran",
+        "rs_per": "Com funciona", "rs_per_l": [
+            "Es multipliquen dos primers, n = p · q, i es tria e sense divisors comuns amb φ(n) = (p − 1)(q − 1). La clau privada d compleix e · d ≡ 1 (mod φ(n)).",
+            "Per xifrar un nombre m es calcula c = mᵉ mod n; per desxifrar, m = cᵈ mod n. Funciona pel teorema d'Euler. Qualsevol pot xifrar amb (n, e), però només qui té d pot desxifrar.",
+            "Per calcular d cal φ(n), i per això cal saber p i q. Multiplicar és fàcil; factoritzar un nombre de més de 600 xifres, com els que es fan servir avui, no ho sap fer ningú en un temps raonable.",
+            "El van publicar Ron Rivest, Adi Shamir i Leonard Adleman el 1977. Clifford Cocks havia tingut la mateixa idea el 1973 al servei d'intel·ligència britànic, però va ser secret fins al 1997.",
+            "Un ordinador quàntic prou gran podria factoritzar de pressa amb l'algorisme de Peter Shor (1994). Per això ja es preparen altres sistemes.",
+        ],
+        "dc": "Dígits de control", "dc_sub": "la lletra del DNI, l'ISBN i l'IBAN",
+        "dc_desc": "La lletra del DNI, l'últim dígit d'un ISBN i els dos de l'IBAN serveixen per detectar errors en copiar un número. Canvia una xifra i mira si es detecta.",
+        "dc_p": "Escriu un número o fes-ne servir un d'exemple, i espatlla'l canviant una xifra o intercanviant-ne dues de seguides.",
+        "dni": "DNI", "isbn": "ISBN", "iban": "IBAN", "nou": "Un altre exemple", "canvi": "Canvia una xifra", "gira": "Intercanvia'n dues de seguides",
+        "dc_per": "Com detecten errors", "dc_per_l": [
+            "DNI: la lletra és el residu de dividir el número entre 23, traduït amb la taula TRWAGMYFPDXBNJZSQVHLCKE. Com que 23 és primer, detecta qualsevol xifra canviada.",
+            "ISBN-13: les xifres se sumen amb pesos 1, 3, 1, 3… i l'última fa que el total sigui múltiple de 10. Detecta qualsevol xifra canviada, però no un intercanvi de dues xifres seguides que es diferenciïn en 5. L'ISBN antic, de 10 xifres, feia servir el residu entre 11 i detectava tots dos errors (per això de vegades acabava en X, que val 10).",
+            "IBAN: es passen les quatre primeres posicions al final, les lletres es canvien per nombres (A = 10, B = 11…) i el residu en dividir entre 97 ha de ser 1. Detecta qualsevol xifra canviada i qualsevol intercanvi de dues de seguides.",
+            "Els codis QR van més enllà: amb els codis de Reed-Solomon no només detecten errors, també els corregeixen. Al nivell més alt es llegeix encara que en falti gairebé un 30 %.",
+            "Els números d'exemple d'aquesta pàgina són inventats.",
+        ],
+        "vj": "El viatjant de comerç", "vj_sub": "la ruta més curta i per què costa tant",
+        "vj_desc": "Posa ciutats en un mapa i busca la ruta més curta que passa per totes i torna al principi. Amb 10 ciutats hi ha 181 440 rutes; amb 20, més de 60 000 bilions.",
+        "vj_p": "Toca el mapa per posar ciutats i compara el veí més proper, la millora desfent encreuaments i la millor ruta possible.",
+        "vei": "Veí més proper", "vopt": "Desfés encreuaments", "forca": "La millor (provar-les totes)", "vatzar": "Ciutats a l'atzar", "buida": "Esborra",
+        "vj_per": "Un problema difícil", "vj_per_l": [
+            "Amb n ciutats hi ha (n − 1)!/2 rutes diferents. Provar-les totes es torna impossible de seguida: amb 20 ciutats en són unes 6 · 10¹⁶.",
+            "No es coneix cap mètode ràpid que trobi sempre la millor ruta. És un problema NP-difícil, i saber si existeix aquest mètode és la pregunta «P contra NP», un dels set problemes del mil·lenni, amb un milió de dòlars de premi.",
+            "A la pràctica es fan servir aproximacions: el veí més proper i després millores com el 2-opt, que desfà els encreuaments (una ruta òptima no es creua mai).",
+            "Amb mètodes molt refinats s'han resolt exactament casos enormes: el 2006, un de 85 900 ciutats amb el programa Concorde.",
+        ],
+        "xn": "Una xarxa neuronal mínima", "xn_sub": "com aprèn a separar punts",
+        "xn_desc": "Una xarxa neuronal petita aprèn a separar punts de dos colors ajustant els seus pesos amb el descens del gradient. Una sola neurona només sap fer rectes.",
+        "xn_p": "Tria unes dades i la mida de la xarxa, i prem «Entrena». El color de fons és el que la xarxa creu a cada zona.",
+        "drecta": "Recta", "dcercle": "Cercle", "dxor": "XOR", "neur": "Neurones amagades", "una": "Cap (1 neurona)", "entrena": "Entrena", "color": "Color", "c1": "Taronja", "c0": "Verd",
+        "xn_per": "El que fa la xarxa", "xn_per_l": [
+            "Cada neurona fa una suma amb pesos del que rep i la passa per una funció que l'aplana. L'última dona un nombre entre 0 i 1: la confiança que el punt sigui taronja.",
+            "Entrenar és moure els pesos a poc a poc en la direcció en què més baixa l'error (el descens del gradient). Les derivades es calculen cap enrere, capa a capa: és la retropropagació, popularitzada el 1986.",
+            "Una sola neurona (el perceptró de Frank Rosenblatt, 1958) només separa amb una recta. Marvin Minsky i Seymour Papert van fer veure el 1969 que no pot amb la XOR. Amb una capa amagada, la frontera ja es pot corbar.",
+            "Els models d'intel·ligència artificial actuals fan això mateix amb milers de milions de pesos i moltíssimes dades.",
+        ],
+    },
+    "en": {
+        "sec": "Physics and today's mathematics",
+        "juga": "Start", "atura": "Stop", "reinicia": "Start again",
+        "pdb": "The double pendulum", "pdb_sub": "chaos: two almost equal ones drift apart",
+        "pdb_desc": "Two double pendulums that start a thousandth of a degree apart. After a few seconds they look nothing alike: this is deterministic chaos.",
+        "pdb_p": "Drag the lower bob to choose the starting position and release both pendulums at once.",
+        "solta": "Release", "dif": "Starting difference",
+        "pdb_per": "Why it is chaotic", "pdb_per_l": [
+            "Nothing is random: the equations decide exactly what will happen. But a tiny difference at the start grows very fast, and in the long run the motion cannot be predicted.",
+            "This is sensitivity to initial conditions. Edward Lorenz discovered it in 1963 with a weather model, and a talk of his in 1972 gave it the name “butterfly effect”.",
+            "The double pendulum's equations have no formula that solves them: here they are computed step by step (Runge–Kutta method, 400 steps per second).",
+            "With small angles the double pendulum is almost regular, like two coupled pendulums. Chaos appears when it is released from high up.",
+        ],
+        "ol": "The pendulum wave", "ol_sub": "fifteen pendulums drawing snakes and waves",
+        "ol_desc": "Fifteen pendulums with carefully chosen lengths: they form a snake, waves, two crossing rows… and after 60 seconds they line up again.",
+        "ol_p": "Set them going and watch the patterns. You can view them from above or from the side, speed them up, or move time by hand.",
+        "dalt": "From above", "costat": "From the side", "temps": "Time", "vel": "Speed",
+        "ol_per": "How it is built", "ol_per_l": [
+            "In 60 seconds, the first pendulum swings 51 times, the second 52… and the last 65. Since a pendulum's period is T = 2π√(L/g), each length is worked out with L = g · (T/2π)².",
+            "At 30 s, the even pendulums have done half a cycle more or less than the odd ones: they form two rows. At 20 s, three groups. At 60 s every pendulum has done a whole number of swings and they line up again.",
+            "The waves you see do not really travel: each pendulum goes its own way. It is an effect of the phases, like moiré patterns or car wheels that seem to turn backwards in films.",
+            "It is a classic demonstration in physics departments. In the real one, friction makes the patterns fade out.",
+        ],
+        "dz": "The Dzhanibekov effect", "dz_sub": "spinning about the intermediate axis",
+        "dz_desc": "A book spinning freely in space. About its long or short axis it spins calmly; about the intermediate one, every so often it turns half over with nobody touching it.",
+        "dz_p": "Choose the axis the book starts spinning about and see whether it stays that way.",
+        "llarg": "Long axis", "mig": "Intermediate axis", "curt": "Short axis",
+        "dz_per": "The tennis racket", "dz_per_l": [
+            "In 1985, on the Salyut 7 space station, cosmonaut Vladimir Dzhanibekov saw that a wing nut spinning off its bolt flipped over every few seconds.",
+            "It is also called the tennis racket theorem: toss a racket spinning with its face up and it nearly always turns half over as well.",
+            "Every object has three principal axes with three moments of inertia. Spin about the axis with the largest or smallest moment is stable; about the intermediate one, a small wobble grows and the object flips.",
+            "Euler's rigid-body equations, from the 18th century, explain it. If the object loses energy, as happened to the Explorer 1 satellite in 1958, only the axis with the largest moment stays stable.",
+        ],
+        "bl": "Mathematical billiards", "bl_sub": "bouncing in a rectangle, an ellipse and a stadium",
+        "bl_desc": "A ball bouncing with no friction. On an elliptical table, if it passes through one focus it always passes through the other; on a stadium-shaped table, the motion is chaotic.",
+        "bl_p": "Drag from a point on the table to shoot the ball. Change the table and the number of bounces.",
+        "rect": "Rectangle", "elip": "Ellipse", "est": "Stadium", "rebots": "Bounces", "focus": "From a focus", "atzar": "Random", "doble": "Two almost equal shots",
+        "bl_per": "What happens on each table", "bl_per_l": [
+            "On a bounce, the outgoing angle equals the incoming one. In the rectangle you can “unfold” the table: instead of bouncing, the ball goes straight on through mirrored copies of the table.",
+            "In the ellipse, the lines from a point to the two foci make equal angles with the edge. That is why a shot through one focus bounces towards the other.",
+            "If it misses the foci, the path stays inside a curve with the same foci (a smaller ellipse or a hyperbola), called a caustic.",
+            "The stadium (two semicircles joined by straight segments) is chaotic: Leonid Bunimovich proved it in 1979. Two almost equal shots soon drift apart.",
+        ],
+        "es": "Mirrors and light", "es_sub": "parabolas, ellipses and the coffee-cup curve",
+        "es_desc": "Light rays reflecting in a parabolic mirror (all to the focus), in an ellipse (from one focus to the other) and inside a cup, where they draw a bright curve.",
+        "es_p": "Tilt the light over the parabola, move the light source inside the ellipse, or change where the light enters the cup.",
+        "par": "Parabola", "telip": "Ellipse", "tassa": "Cup", "ang": "Tilt", "raigs": "Rays", "posfocus": "Put it at the focus", "lpar": "Parallel light", "lvora": "Light on the rim",
+        "es_per": "Why they meet", "es_per_l": [
+            "In a mirror, a ray leaves at the same angle it arrives. Each curve has a property that sends many rays to the same place.",
+            "The parabola reflects every ray parallel to its axis towards the focus. It also works the other way: a light at the focus leaves as a parallel beam, as in headlights.",
+            "The ellipse reflects rays from one focus to the other, and since they all travel the same distance, they arrive together: that is why it works for sound too.",
+            "In a circle the rays do not meet at one point; they pile up along a curve, a caustic (from the Greek for “burning”). With parallel light it is a nephroid; with the light on the rim, a cardioid.",
+        ],
+        "vl": "The block stack", "vl_sub": "overhang the table as far as you like",
+        "vl_desc": "Stack identical blocks on the edge of a table so the top one sticks out as far as possible. With four it is already entirely beyond the edge, and with more you can go as far as you like.",
+        "vl_p": "Drag the blocks to the right without the stack falling. The dots mark the centre of mass of the blocks above.",
+        "blocs": "Blocks", "opt": "Best stack", "recte": "Stack straight",
+        "vl_per": "The harmonic series", "vl_per_l": [
+            "A stack stands if, at every level, the centre of mass of all the blocks above lies over the block below, and that of the whole stack lies over the table.",
+            "The best stack with one block per level overhangs 1/2 + 1/4 + 1/6 + … + 1/(2n) = Hₙ/2, half the harmonic series.",
+            "With 4 blocks it overhangs 25/24, more than a whole block. With 31, more than two blocks. And since the harmonic series has no limit (Nicole Oresme proved it in the 14th century), you can go as far as you like… with a huge number of blocks.",
+            "If several blocks may share a level, you can go much further: Mike Paterson and Uri Zwick studied this in 2006.",
+        ],
+        "ke": "Orbits and Kepler's laws", "ke_sub": "launching planets and sweeping equal areas",
+        "ke_desc": "Launch a planet around the Sun and watch its orbit: an ellipse with the Sun at one focus, sweeping equal areas in equal times.",
+        "ke_p": "Drag from a point to launch the planet with that velocity, or choose an example orbit.",
+        "circ": "Circular", "kelip": "Elliptical", "exc": "Very elongated", "escapa": "Escapes",
+        "ke_per": "The three laws", "ke_per_l": [
+            "Johannes Kepler worked them out from Tycho Brahe's observations: the first two in 1609 and the third in 1619.",
+            "First: orbits are ellipses with the Sun at one focus. Second: the line from the Sun to the planet sweeps equal areas in equal times, so the planet moves faster near the Sun.",
+            "Third: the square of the period is proportional to the cube of the semi-major axis, T² / a³ = constant. In the simulation's units, that constant is 4π².",
+            "Isaac Newton showed in 1687 that all three follow from a single law of gravity that weakens with the square of the distance. That is what the simulation computes, step by step.",
+            "If the planet is too fast, it does not come back: its path is a hyperbola.",
+        ],
+        "so": "The moving sofa problem", "so_sub": "the largest sofa that turns a corner",
+        "so_desc": "What is the largest-area sofa that can turn the corner of a hallway of width 1? Watch the square, the semicircle and Hammersley's sofa go through.",
+        "so_p": "Choose a sofa and move it along the hallway, with the button or by dragging the slider.",
+        "squad": "Square", "ssemi": "Semicircle", "sham": "Hammersley", "pos": "Position",
+        "so_per": "A problem from 1966", "so_per_l": [
+            "Leo Moser posed it in 1966: a hallway of width 1 with a right-angled turn, and a rigid sofa that must get through without being lifted.",
+            "John Hammersley found a sofa of area π/2 + 2/π ≈ 2.2074 in 1968, with a semicircular hole for the corner. Joseph Gerver found a slightly larger one in 1992, of area ≈ 2.2195.",
+            "It was known that the best could not exceed 2.37 (Kallus and Romik, 2018). In 2024, Jineon Baek presented a proof, over a hundred pages long, that Gerver's sofa is the largest possible.",
+            "It is a good example of a question that is easy to understand and took almost 60 years to answer.",
+        ],
+        "rs": "RSA with small numbers", "rs_sub": "the public key and why it is hard to break",
+        "rs_desc": "Choose two primes, build a public and a private key, encrypt a message letter by letter, and see why breaking it is the same as factorising.",
+        "rs_p": "Choose the primes p and q and type a message. Then try to break the key by factorising n.",
+        "pq": "Primes", "missatge": "Message", "num": "Letters as numbers (space = 0, A = 1…)", "xifrat": "Encrypted", "desxifrat": "Decrypted",
+        "trenca": "Breaking the key", "factoritza": "Factorise", "gran": "Try a bigger one",
+        "rs_per": "How it works", "rs_per_l": [
+            "Multiply two primes, n = p · q, and choose e with no common divisor with φ(n) = (p − 1)(q − 1). The private key d satisfies e · d ≡ 1 (mod φ(n)).",
+            "To encrypt a number m, compute c = mᵉ mod n; to decrypt, m = cᵈ mod n. It works by Euler's theorem. Anyone can encrypt with (n, e), but only whoever holds d can decrypt.",
+            "Finding d needs φ(n), and that needs p and q. Multiplying is easy; factorising a number of more than 600 digits, like those used today, is something nobody knows how to do in a reasonable time.",
+            "Ron Rivest, Adi Shamir and Leonard Adleman published it in 1977. Clifford Cocks had the same idea in 1973 in British intelligence, but it stayed secret until 1997.",
+            "A large enough quantum computer could factorise quickly with Peter Shor's algorithm (1994). That is why other systems are already being prepared.",
+        ],
+        "dc": "Check digits", "dc_sub": "the Spanish ID letter, the ISBN and the IBAN",
+        "dc_desc": "The letter of a Spanish ID card (DNI), the last digit of an ISBN and the two in an IBAN are there to catch mistakes when copying a number. Change a digit and see if it is caught.",
+        "dc_p": "Type a number or use an example, and spoil it by changing a digit or swapping two neighbouring ones.",
+        "dni": "DNI", "isbn": "ISBN", "iban": "IBAN", "nou": "Another example", "canvi": "Change a digit", "gira": "Swap two neighbours",
+        "dc_per": "How they catch errors", "dc_per_l": [
+            "DNI: the letter is the remainder of the number divided by 23, read from the table TRWAGMYFPDXBNJZSQVHLCKE. Since 23 is prime, it catches any changed digit.",
+            "ISBN-13: the digits are added with weights 1, 3, 1, 3… and the last one makes the total a multiple of 10. It catches any changed digit, but not a swap of two neighbouring digits that differ by 5. The old 10-digit ISBN used the remainder on division by 11 and caught both errors (which is why it sometimes ended in X, worth 10).",
+            "IBAN: the first four characters move to the end, letters become numbers (A = 10, B = 11…) and the remainder on division by 97 must be 1. It catches any changed digit and any swap of two neighbours.",
+            "QR codes go further: with Reed–Solomon codes they do not just detect errors, they correct them. At the highest level a code can be read with almost 30% missing.",
+            "The example numbers on this page are made up.",
+        ],
+        "vj": "The travelling salesman", "vj_sub": "the shortest route and why it is so hard",
+        "vj_desc": "Place cities on a map and look for the shortest route that visits them all and returns to the start. With 10 cities there are 181,440 routes; with 20, over 60 quadrillion.",
+        "vj_p": "Tap the map to place cities and compare nearest neighbour, improving by undoing crossings, and the best possible route.",
+        "vei": "Nearest neighbour", "vopt": "Undo crossings", "forca": "The best (try them all)", "vatzar": "Random cities", "buida": "Clear",
+        "vj_per": "A hard problem", "vj_per_l": [
+            "With n cities there are (n − 1)!/2 different routes. Trying them all soon becomes impossible: with 20 cities there are about 6 · 10¹⁶.",
+            "No fast method is known that always finds the best route. The problem is NP-hard, and whether such a method exists is the “P versus NP” question, one of the seven Millennium Prize Problems, with a million-dollar prize.",
+            "In practice people use approximations: nearest neighbour and then improvements such as 2-opt, which undoes crossings (an optimal route never crosses itself).",
+            "With very refined methods, huge cases have been solved exactly: in 2006, one with 85,900 cities using the Concorde program.",
+        ],
+        "xn": "A tiny neural network", "xn_sub": "how it learns to separate points",
+        "xn_desc": "A small neural network learns to separate points of two colours by adjusting its weights with gradient descent. A single neuron can only draw straight lines.",
+        "xn_p": "Choose some data and the size of the network, and press “Train”. The background colour is what the network believes in each region.",
+        "drecta": "Line", "dcercle": "Circle", "dxor": "XOR", "neur": "Hidden neurons", "una": "None (1 neuron)", "entrena": "Train", "color": "Colour", "c1": "Orange", "c0": "Green",
+        "xn_per": "What the network does", "xn_per_l": [
+            "Each neuron takes a weighted sum of its inputs and passes it through a squashing function. The last one gives a number between 0 and 1: its confidence that the point is orange.",
+            "Training means nudging the weights in the direction that lowers the error most (gradient descent). The derivatives are computed backwards, layer by layer: backpropagation, popularised in 1986.",
+            "A single neuron (Frank Rosenblatt's perceptron, 1958) can only separate with a straight line. Marvin Minsky and Seymour Papert pointed out in 1969 that it cannot do XOR. With a hidden layer, the boundary can bend.",
+            "Today's artificial intelligence models do the same thing with billions of weights and vast amounts of data.",
+        ],
+    },
+}
+
+
+def _pag10(lang, slug, k, cos, js):
+    v = V10[lang]
+    return pagina(lang, f"/docencia/juegos/{slug}/", v[k], v[k + "_desc"], migues(lang), cos,
+                  extra_head=f'<script defer src="/assets/js/{js}.js?v={V}"></script>\n')
+
+
+def _final(pre, extra=""):
+    return f"""      <canvas class="jc-cv{extra}" id="{pre}-cv"></canvas>
+      <p class="kb-msg" id="{pre}-msg" role="status"></p>
+      <dl class="gl-dades" id="{pre}-dades"></dl>"""
+
+
+def _jb(v, ident, primari=True):
+    c = "btn dn-primari" if primari else "btn btn-secondary"
+    return f'<button type="button" class="{c}" id="{ident}" data-juga="{v["juga"]}" data-atura="{v["atura"]}">{v["juga"]}</button>'
+
+
+def doble_pag(lang):
+    v = V10[lang]
+    dec = "," if lang != "en" else "."
+    cos = capcalera(lang, v["pdb"], v["pdb_p"]) + f"""
+    <div id="doble" class="jc-app pdb">
+      <div class="dn-eines">
+        <span class="dn-camp">{v["dif"]}</span>{seg("data-e", [("0.001", f"0{dec}001°"), ("0.01", f"0{dec}01°"), ("0.1", f"0{dec}1°")], v["dif"])}
+        <span class="dn-espai"></span>
+        <button type="button" class="btn dn-primari" id="pd2-solta">{v["solta"]}</button>
+        <button type="button" class="btn btn-secondary" id="pd2-reinicia">{v["reinicia"]}</button>
+      </div>
+{_final("pd2", " jc-mou")}
+    </div>
+""" + plec(v["pdb_per"], v["pdb_per_l"])
+    return _pag10(lang, "pendulo-doble", "pdb", cos, "doble")
+
+
+def ola_pag(lang):
+    v = V10[lang]
+    cos = capcalera(lang, v["ol"], v["ol_p"]) + f"""
+    <div id="ola" class="jc-app ol">
+      <div class="dn-eines">
+        {seg("data-vista", [("dalt", v["dalt"]), ("costat", v["costat"])], v["ol"])}
+        <span class="dn-camp">{v["vel"]}</span>{seg("data-v", [(1, "1×"), (2, "2×"), (4, "4×")], v["vel"])}
+        <span class="dn-espai"></span>
+        {_jb(v, "ol-play")}
+        <button type="button" class="btn btn-secondary" id="ol-zero">{v["reinicia"]}</button>
+      </div>
+      <div class="dn-eines">{_rang(v["temps"], "ol-t", 0, 600, 0)}</div>
+{_final("ol")}
+    </div>
+""" + plec(v["ol_per"], v["ol_per_l"])
+    return _pag10(lang, "ola-pendulos", "ol", cos, "ola")
+
+
+def dzhani_pag(lang):
+    v = V10[lang]
+    cos = capcalera(lang, v["dz"], v["dz_p"]) + f"""
+    <div id="dzhani" class="jc-app dz">
+      <div class="dn-eines">
+        {seg("data-eix", [(0, v["llarg"]), (1, v["mig"]), (2, v["curt"])], v["dz"])}
+        <span class="dn-espai"></span>
+        {_jb(v, "dz-play")}
+        <button type="button" class="btn btn-secondary" id="dz-reinicia">{v["reinicia"]}</button>
+      </div>
+      <canvas class="jc-cv" id="dz-cv"></canvas>
+      <p class="qc-estat" id="dz-llegenda"></p>
+      <canvas class="jc-cv dz-graf" id="dz-graf"></canvas>
+      <p class="kb-msg" id="dz-msg" role="status"></p>
+      <dl class="gl-dades" id="dz-dades"></dl>
+    </div>
+""" + plec(v["dz_per"], v["dz_per_l"])
+    return _pag10(lang, "efecto-dzhanibekov", "dz", cos, "dzhani")
+
+
+def billar_pag(lang):
+    v = V10[lang]
+    cos = capcalera(lang, v["bl"], v["bl_p"]) + f"""
+    <div id="billar" class="jc-app bl">
+      <div class="dn-eines">
+        {seg("data-f", [("rect", v["rect"]), ("elip", v["elip"]), ("est", v["est"])], v["bl"])}
+        <span class="dn-espai"></span>
+        <button type="button" class="btn btn-secondary" id="bl-focus">{v["focus"]}</button>
+        <button type="button" class="btn btn-secondary" id="bl-atzar">{v["atzar"]}</button>
+      </div>
+      <div class="dn-eines">
+        {_rang(v["rebots"], "bl-k", 5, 500, 60)}
+        <label class="dn-camp"><input type="checkbox" id="bl-doble"> {v["doble"]}</label>
+      </div>
+{_final("bl", " jc-mou")}
+    </div>
+""" + plec(v["bl_per"], v["bl_per_l"])
+    return _pag10(lang, "billares", "bl", cos, "billar")
+
+
+def espills_pag(lang):
+    v = V10[lang]
+    cos = capcalera(lang, v["es"], v["es_p"]) + f"""
+    <div id="espills" class="jc-app es" data-tab="par">
+      <div class="dn-eines">
+        {seg("data-tab", [("par", v["par"]), ("elip", v["telip"]), ("tassa", v["tassa"])], v["es"])}
+      </div>
+      <div class="dn-eines">
+        <span data-sols="par">{_rang(v["ang"], "es-ang", -30, 30, 0)}</span>
+        <button type="button" class="btn btn-secondary" id="es-focus" data-sols="elip">{v["posfocus"]}</button>
+        <span data-sols="tassa">{seg("data-llum", [("par", v["lpar"]), ("vora", v["lvora"])], v["tassa"])}</span>
+        {_rang(v["raigs"], "es-n", 10, 120, 60)}
+      </div>
+      <canvas class="jc-cv jc-mou" id="es-cv"></canvas>
+      <p class="kb-msg" id="es-msg" role="status"></p>
+    </div>
+""" + plec(v["es_per"], v["es_per_l"])
+    return _pag10(lang, "espejos", "es", cos, "espills")
+
+
+def voladis_pag(lang):
+    v = V10[lang]
+    cos = capcalera(lang, v["vl"], v["vl_p"]) + f"""
+    <div id="voladis" class="jc-app vl">
+      <div class="dn-eines">
+        <span class="dn-camp">{v["blocs"]}</span>{seg("data-n", [(2, 2), (3, 3), (4, 4), (6, 6), (8, 8), (12, 12)], v["blocs"])}
+        <span class="dn-espai"></span>
+        <button type="button" class="btn dn-primari" id="vl-opt">{v["opt"]}</button>
+        <button type="button" class="btn btn-secondary" id="vl-recte">{v["recte"]}</button>
+      </div>
+{_final("vl", " jc-mou")}
+    </div>
+""" + plec(v["vl_per"], v["vl_per_l"])
+    return _pag10(lang, "voladizo", "vl", cos, "voladis")
+
+
+def kepler_pag(lang):
+    v = V10[lang]
+    cos = capcalera(lang, v["ke"], v["ke_p"]) + f"""
+    <div id="kepler" class="jc-app ke">
+      <div class="dn-eines">
+        {seg("data-pre", [("circ", v["circ"]), ("elip", v["kelip"]), ("exc", v["exc"]), ("esc", v["escapa"])], v["ke"])}
+      </div>
+{_final("kp2", " jc-mou")}
+    </div>
+""" + plec(v["ke_per"], v["ke_per_l"])
+    return _pag10(lang, "orbitas-kepler", "ke", cos, "kepler")
+
+
+def sofa_pag(lang):
+    v = V10[lang]
+    cos = capcalera(lang, v["so"], v["so_p"]) + f"""
+    <div id="sofa" class="jc-app so">
+      <div class="dn-eines">
+        {seg("data-s", [("quad", v["squad"]), ("semi", v["ssemi"]), ("ham", v["sham"])], v["so"])}
+        <span class="dn-espai"></span>
+        {_jb(v, "so-play")}
+      </div>
+      <div class="dn-eines">{_rang(v["pos"], "so-u", 0, 300, 0, out=False)}</div>
+{_final("so")}
+    </div>
+""" + plec(v["so_per"], v["so_per_l"])
+    return _pag10(lang, "problema-sofa", "so", cos, "sofa")
+
+
+def rsa_pag(lang):
+    v = V10[lang]
+    cos = capcalera(lang, v["rs"], v["rs_p"]) + f"""
+    <div id="rsa" class="jc-app rs">
+      <div class="dn-eines">
+        <span class="dn-camp">{v["pq"]}</span>
+        <label class="dn-camp">p <select id="rs-p"></select></label>
+        <label class="dn-camp">q <select id="rs-q"></select></label>
+        <button type="button" class="btn btn-secondary" id="rs-atzar">{V9[lang]["atzar"]}</button>
+      </div>
+      <dl class="gl-dades" id="rs-dades"></dl>
+      <p class="kb-msg" id="rs-msg" role="status"></p>
+      <label class="rs-camp"><span>{v["missatge"]}</span><input type="text" id="rs-txt" value="HOLA" maxlength="40" autocomplete="off"></label>
+      <dl class="rs-fil">
+        <dt>{v["num"]}</dt><dd id="rs-num"></dd>
+        <dt>{v["xifrat"]}</dt><dd id="rs-xif"></dd>
+        <dt>{v["desxifrat"]}</dt><dd id="rs-desx"></dd>
+      </dl>
+      <h2 class="gn-t">{v["trenca"]}</h2>
+      <div class="dn-eines">
+        <input class="kp-n rs-n" id="rs-n" type="text" inputmode="numeric" autocomplete="off" aria-label="n">
+        <button type="button" class="btn dn-primari" id="rs-trenca">{v["factoritza"]}</button>
+        <button type="button" class="btn btn-secondary" id="rs-gran">{v["gran"]}</button>
+      </div>
+      <p class="kb-msg" id="rs-f-msg" role="status"></p>
+    </div>
+""" + plec(v["rs_per"], v["rs_per_l"])
+    return _pag10(lang, "rsa", "rs", cos, "rsa")
+
+
+def control_pag(lang):
+    v = V10[lang]
+    cos = capcalera(lang, v["dc"], v["dc_p"]) + f"""
+    <div id="control" class="jc-app dc" data-tab="dni">
+      <div class="dn-eines">
+        {seg("data-tab", [("dni", v["dni"]), ("isbn", v["isbn"]), ("iban", v["iban"])], v["dc"])}
+      </div>
+      <div class="dn-eines">
+        <input class="kp-n dc-in" id="dc-in" type="text" autocomplete="off" spellcheck="false" aria-label="{v["dc"]}">
+      </div>
+      <div class="dn-accions">
+        <button type="button" class="btn btn-secondary" id="dc-nou">{v["nou"]}</button>
+        <button type="button" class="btn dn-primari" id="dc-canvi">{v["canvi"]}</button>
+        <button type="button" class="btn btn-secondary" id="dc-gira">{v["gira"]}</button>
+      </div>
+      <ol class="kp-passos dc-passos" id="dc-passos"></ol>
+      <div class="dc-taula" id="dc-taula" data-sols="dni"></div>
+      <p class="kb-msg" id="dc-msg" role="status"></p>
+    </div>
+""" + plec(v["dc_per"], v["dc_per_l"])
+    return _pag10(lang, "digitos-control", "dc", cos, "control")
+
+
+def viatjant_pag(lang):
+    v = V10[lang]
+    cos = capcalera(lang, v["vj"], v["vj_p"]) + f"""
+    <div id="viatjant" class="jc-app vj">
+      <div class="dn-accions">
+        <button type="button" class="btn btn-secondary" id="vj-vei">{v["vei"]}</button>
+        <button type="button" class="btn btn-secondary" id="vj-opt">{v["vopt"]}</button>
+        <button type="button" class="btn dn-primari" id="vj-forca">{v["forca"]}</button>
+        <span class="dn-espai"></span>
+        <button type="button" class="btn btn-secondary" id="vj-atzar">{v["vatzar"]}</button>
+        <button type="button" class="btn btn-secondary" id="vj-buida">{v["buida"]}</button>
+      </div>
+{_final("vj", " jc-mou")}
+    </div>
+""" + plec(v["vj_per"], v["vj_per_l"])
+    return _pag10(lang, "viajante", "vj", cos, "viatjant")
+
+
+def xarxa_pag(lang):
+    v = V10[lang]
+    cos = capcalera(lang, v["xn"], v["xn_p"]) + f"""
+    <div id="xarxa" class="jc-app xn">
+      <div class="dn-eines">
+        {seg("data-d", [("recta", v["drecta"]), ("cercle", v["dcercle"]), ("xor", v["dxor"])], v["xn"])}
+        <span class="dn-camp">{v["neur"]}</span>{seg("data-h", [(0, v["una"]), (2, 2), (4, 4), (8, 8)], v["neur"])}
+      </div>
+      <div class="dn-eines">
+        <span class="dn-camp">{v["color"]}</span>{seg("data-c", [(1, v["c1"]), (0, v["c0"])], v["color"])}
+        <span class="dn-espai"></span>
+        <button type="button" class="btn dn-primari" id="xn-play" data-juga="{v["entrena"]}" data-atura="{v["atura"]}">{v["entrena"]}</button>
+        <button type="button" class="btn btn-secondary" id="xn-reinicia">{v["reinicia"]}</button>
+      </div>
+{_final("xn", " jc-mou")}
+    </div>
+""" + plec(v["xn_per"], v["xn_per_l"])
+    return _pag10(lang, "red-neuronal", "xn", cos, "xarxa")
+
+
+NOUS10 = (("pendulo-doble", doble_pag), ("ola-pendulos", ola_pag), ("efecto-dzhanibekov", dzhani_pag), ("billares", billar_pag),
+          ("espejos", espills_pag), ("voladizo", voladis_pag), ("orbitas-kepler", kepler_pag), ("problema-sofa", sofa_pag),
+          ("rsa", rsa_pag), ("digitos-control", control_pag), ("viajante", viatjant_pag), ("red-neuronal", xarxa_pag))
+FITXES10 = (("pendulo-doble", "pdb"), ("ola-pendulos", "ol"), ("efecto-dzhanibekov", "dz"), ("billares", "bl"), ("espejos", "es"), ("voladizo", "vl"),
+            ("orbitas-kepler", "ke"), ("problema-sofa", "so"), ("rsa", "rs"), ("digitos-control", "dc"), ("viajante", "vj"), ("red-neuronal", "xn"))
+
+
 # ─── Les targetes del racó (l'Àlex, 16/12/2026: «cambiar la vista a cards»).
 # Una sola llista per al hub i per al full de /docencia/ (build_docencia_index.py
 # la importa). Cada joc porta una icona de línia pròpia.
@@ -4088,13 +4732,25 @@ ICONES_JOCS = {
     "cromos": '<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M9 4v16M15 4v16M3 12h18"/><path d="M10.5 13.5h3v5h-3z" fill="currentColor" stroke="none" opacity=".3"/>',
     "secretaria": '<circle cx="5" cy="9" r="2"/><circle cx="12" cy="9" r="2"/><circle cx="19" cy="9" r="2"/><path d="M2 18c0-2.5 1.4-4 3-4s3 1.5 3 4M9 18c0-2.5 1.4-4 3-4s3 1.5 3 4M16 18c0-2.5 1.4-4 3-4s3 1.5 3 4"/><path d="M17 3.5l2 2 3-3"/>',
     "votaciones": '<rect x="4" y="11" width="16" height="10" rx="1"/><path d="M8 11V4h8v7M10 7h4M8 15h8"/>',
+    "pendulo-doble": '<path d="M12 3v.01M12 3l-4 7 7 5"/><circle cx="12" cy="3" r="1.2"/><circle cx="8" cy="10" r="2"/><circle cx="15" cy="15" r="2"/><path d="M4 20c3-2 6 1 9-1s5-2 7 0" stroke-dasharray="2 2"/>',
+    "ola-pendulos": '<path d="M2 3h20M4 3v9M7 3v12M10 3v14M13 3v13M16 3v10M19 3v7"/><circle cx="4" cy="13" r="1.3"/><circle cx="7" cy="16" r="1.3"/><circle cx="10" cy="18" r="1.3"/><circle cx="13" cy="17" r="1.3"/><circle cx="16" cy="14" r="1.3"/><circle cx="19" cy="11" r="1.3"/>',
+    "efecto-dzhanibekov": '<rect x="5" y="8" width="14" height="8" rx="1" transform="rotate(-20 12 12)"/><path d="M12 2v3M12 19v3"/><path d="M16 4a6 3 0 0 1 2 2"/>',
+    "billares": '<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M5 16l5-8 5 8 4-6"/><circle cx="5" cy="16" r="1.3" fill="currentColor"/>',
+    "espejos": '<path d="M3 20a12 12 0 0 1 18 0"/><path d="M6 3v13M12 3v8M18 3v13M6 16l6-5M18 16l-6-5"/><circle cx="12" cy="11" r="1.2" fill="currentColor"/>',
+    "voladizo": '<path d="M2 21h10v-3"/><rect x="5" y="15" width="9" height="3"/><rect x="7.5" y="12" width="9" height="3"/><rect x="9.5" y="9" width="9" height="3"/><rect x="11" y="6" width="9" height="3"/>',
+    "orbitas-kepler": '<ellipse cx="12" cy="12" rx="10" ry="6"/><circle cx="8" cy="12" r="2" fill="currentColor"/><circle cx="20.5" cy="9" r="1.3"/><path d="M8 12l12.5-3"/>',
+    "problema-sofa": '<path d="M2 20h18V3M2 14h12V3"/><path d="M8 18.5c0-2.5 2-4.5 4.5-4.5M6 18.5h4"/>',
+    "rsa": '<circle cx="8" cy="12" r="4"/><path d="M12 12h10M18 12v3M21 12v2"/>',
+    "digitos-control": '<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10v4M9 10v4M12 10v4M15 10v4"/><path d="M17.5 12.5l1.2 1.2 2-2.5"/>',
+    "viajante": '<circle cx="5" cy="6" r="2"/><circle cx="18" cy="4" r="2"/><circle cx="20" cy="15" r="2"/><circle cx="9" cy="19" r="2"/><circle cx="12" cy="11" r="2"/><path d="M7 6.5l9-2M18.5 6l1.2 7M18.3 16.3l-7.5 2.2M8 17.3l3-4.6M10.5 9.5L6.5 7.5"/>',
+    "red-neuronal": '<circle cx="4" cy="8" r="2"/><circle cx="4" cy="16" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="20" cy="12" r="2"/><path d="M6 8l4-3M6 8l4 4M6 8l4 11M6 16l4-11M6 16l4-4M6 16l4 3M14 5l4 7M14 12h4M14 19l4-7"/>',
     "levitron": '<rect x="3" y="18" width="18" height="3" rx="1"/><path d="M6 10.5h12l-1.5 2h-9zM12 10.5V7M12 12.5v1.5"/><path d="M8 15.5h.01M12 15.5h.01M16 15.5h.01"/>',
 }
 
 
 def fitxes(lang):
     """[(títol de la secció, [(slug, nom, sub, desc)])]."""
-    t, x, y, z, w, v6, v7, v8, v9 = T[lang], X[lang], Y[lang], Z[lang], W[lang], V6[lang], V7[lang], V8[lang], V9[lang]
+    t, x, y, z, w, v6, v7, v8, v9, v10 = T[lang], X[lang], Y[lang], Z[lang], W[lang], V6[lang], V7[lang], V8[lang], V9[lang], V10[lang]
     e = lambda d, k: (d[k], d[k + "_sub"], d[k + "_desc"])
     return [
         (z["sec"], [("cifras", t["diana"], t["diana_sub"], t["diana_desc"])] + [(s, *e(z, k)) for s, k in (
@@ -4112,6 +4768,7 @@ def fitxes(lang):
         (v8["sec"], [(sl, *e(v8, k)) for sl, k in (("puzzle-15", "qz"), ("lobo-cabra-col", "rc"), ("jarras", "gr"), ("ocho-reinas", "rn"), ("salto-caballo", "cv"),
                      ("doce-monedas", "mn"), ("tres-casas", "cs"), ("cerillas", "cr"), ("cuadrados-magicos", "mg"), ("cuadrado-perdido", "pd"))]),
         (v9["sec"], [(sl, *e(v9, k)) for sl, k in FITXES9]),
+        (v10["sec"], [(sl, *e(v10, k)) for sl, k in FITXES10]),
         (w["fis"], [("rattleback", *e(w, "rb")), ("tippe-top", *e(w, "tt")), ("levitron", *e(w, "lv"))]),
     ]
 
@@ -4306,7 +4963,7 @@ def main():
         (base / "cifras").mkdir(parents=True, exist_ok=True)
         (base / "index.html").write_text(hub(lang), encoding="utf-8")
         (base / "cifras/index.html").write_text(diana(lang), encoding="utf-8")
-        for slug, fn in (("monty-hall", monty), ("galton", galton), ("konigsberg", konigsberg), ("hanoi", hanoi), ("collatz", collatz), ("cumpleanos", aniversari), ("buffon", buffon), ("caos", caos), ("nim", nim), ("haz-24", fes24), ("contrarreloj", contrarrellotge), ("cadena", cadena), ("estimacion", estimacio), ("piramide", piramide), ("ecuaciones", equacions)) + NOUS + NOUS6 + NOUS7 + NOUS8 + NOUS9:
+        for slug, fn in (("monty-hall", monty), ("galton", galton), ("konigsberg", konigsberg), ("hanoi", hanoi), ("collatz", collatz), ("cumpleanos", aniversari), ("buffon", buffon), ("caos", caos), ("nim", nim), ("haz-24", fes24), ("contrarreloj", contrarrellotge), ("cadena", cadena), ("estimacion", estimacio), ("piramide", piramide), ("ecuaciones", equacions)) + NOUS + NOUS6 + NOUS7 + NOUS8 + NOUS9 + NOUS10:
             (base / slug).mkdir(parents=True, exist_ok=True)
             (base / slug / "index.html").write_text(fn(lang), encoding="utf-8")
         print(f"  ✓ {base.relative_to(REPO)}/ (hub i cifras)")
