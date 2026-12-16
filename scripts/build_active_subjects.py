@@ -23,7 +23,7 @@ LABELS = {
     "es": {
         "html_lang": "es",
         "home": "Inicio", "docencia": "Docencia",
-        "doctorado_nav": "Doctorado", "notas_nav": "Notas", "cv_nav": "CV", "contacto_nav": "Contacto",
+        "doctorado_nav": "Doctorado", "notas_nav": "Divulgación", "cv_nav": "CV", "contacto_nav": "Contacto",
         "info_cta_h": "Información de la asignatura",
         "privat_h": "Área privada",
         "lang_no_es": "Esta materia se imparte en catalán: no tiene versión en castellano.",
@@ -116,7 +116,7 @@ LABELS = {
     "ca": {
         "html_lang": "ca",
         "home": "Inici", "docencia": "Docència",
-        "doctorado_nav": "Doctorat", "notas_nav": "Notes", "cv_nav": "CV", "contacto_nav": "Contacte",
+        "doctorado_nav": "Doctorat", "notas_nav": "Divulgació", "cv_nav": "CV", "contacto_nav": "Contacte",
         "info_cta_h": "Informació de l'assignatura",
         "privat_h": "Àrea privada",
         "lang_no_es": "Aquesta matèria es fa en català: no té versió en castellà.",
@@ -209,7 +209,7 @@ LABELS = {
     "en": {
         "html_lang": "en",
         "home": "Home", "docencia": "Teaching",
-        "doctorado_nav": "PhD", "notas_nav": "Notes", "cv_nav": "CV", "contacto_nav": "Contact",
+        "doctorado_nav": "PhD", "notas_nav": "Outreach", "cv_nav": "CV", "contacto_nav": "Contact",
         "info_cta_h": "Subject information",
         "privat_h": "Private area",
         "lang_no_es": "This subject is taught in Catalan: there is no Spanish version.",

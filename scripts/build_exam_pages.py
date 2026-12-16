@@ -49,7 +49,7 @@ def format_fecha(iso, lang='es'):
 
 LANGS = {
     "es": {
-        "home": "Inicio", "docencia": "Docencia", "doctorado": "Doctorado", "notas": "Notas",
+        "home": "Inicio", "docencia": "Docencia", "doctorado": "Doctorado", "notas": "Divulgación",
         "cv": "CV", "contacto": "Contacto", "skip": "Saltar al contenido",
         "promocion": "Promoción", "fecha": "Fecha", "total": "Total", "puntos": "puntos",
         "preguntas": "Preguntas", "card_help": "Cada tarjeta abre el enunciado correspondiente.",
@@ -60,7 +60,7 @@ LANGS = {
         "footer": "Matemáticas, docencia y doctorado", "licencias": "Licencias",
     },
     "ca": {
-        "home": "Inici", "docencia": "Docència", "doctorado": "Doctorat", "notas": "Notes",
+        "home": "Inici", "docencia": "Docència", "doctorado": "Doctorat", "notas": "Divulgació",
         "cv": "CV", "contacto": "Contacte", "skip": "Salta al contingut",
         "promocion": "Promoció", "fecha": "Data", "total": "Total", "puntos": "punts",
         "preguntas": "Preguntes", "card_help": "Cada targeta obre l'enunciat corresponent.",
@@ -71,7 +71,7 @@ LANGS = {
         "footer": "Matemàtiques, docència i doctorat", "licencias": "Llicències",
     },
     "en": {
-        "home": "Home", "docencia": "Teaching", "doctorado": "PhD", "notas": "Notes",
+        "home": "Home", "docencia": "Teaching", "doctorado": "PhD", "notas": "Outreach",
         "cv": "CV", "contacto": "Contact", "skip": "Skip to content",
         "promocion": "Cohort", "fecha": "Date", "total": "Total", "puntos": "points",
         "preguntas": "Questions", "card_help": "Each card opens its question.",

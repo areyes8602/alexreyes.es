@@ -35,7 +35,7 @@ SHELL = """<!DOCTYPE html>
     <div class="nav-links">
       <a href="/docencia/" class="nav-active">Docencia</a>
       <a href="/doctorado/">Doctorado</a>
-      <a href="/notas/">Notas</a>
+      <a href="/notas/">Divulgación</a>
       <a href="/cv/">CV</a>
       <a href="/contacto/">Contacto</a>
     </div>

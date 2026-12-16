@@ -549,6 +549,11 @@ script — añade ahí los hubs nuevos.
 
 ## Workflow: añadir una NOTA divulgativa (/notas/)
 
+**Divulgación** (Àlex, 16/12/2026): la entrada «Notas» de la barra se llama ahora «Divulgación» /
+«Divulgació» / «Outreach» (misma URL `/notas/`). Su portada tiene dos bloques: las notas y «Juegos y
+curiosidades», que escribe `build_jocs.py` entre `<!-- JOCS:START -->` y `<!-- JOCS:END -->` (una fila por
+sección, enlazada al hub `/docencia/juegos/`, que sigue también en Docència).
+
 Las notas (ensayos/divulgación, p. ej. `anillo-de-collatz`, `fibonacci-collatz`)
 NO van en `/aula/` ni usan sus templates. Convenciones:
 
