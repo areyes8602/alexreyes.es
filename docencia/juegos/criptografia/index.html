@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es" data-versions="es=/docencia/juegos/criptografia/ ca=/ca/docencia/juegos/criptografia/ en=/en/docencia/juegos/criptografia/">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Criptografía — Àlex Reyes</title>
+<meta name="description" content="Cifra un mensaje desplazando el alfabeto y luego descifra uno secreto sin saber la clave, contando cuántas veces sale cada letra.">
+<script>(function(){var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);else document.documentElement.setAttribute('data-theme','light');})();</script>
+<script src="/assets/js/lang-persist.js?v=202612102213"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="/style.css?v=202612132215">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612171200">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="canonical" href="https://alexreyes.es/docencia/juegos/criptografia/">
+<link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/criptografia/">
+<link rel="alternate" hreflang="ca" href="https://alexreyes.es/ca/docencia/juegos/criptografia/">
+<link rel="alternate" hreflang="en" href="https://alexreyes.es/en/docencia/juegos/criptografia/">
+<link rel="alternate" hreflang="x-default" href="https://alexreyes.es/docencia/juegos/criptografia/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexreyes.es/docencia/juegos/criptografia/">
+<meta property="og:title" content="Criptografía — Àlex Reyes">
+<meta property="og:description" content="Cifra un mensaje desplazando el alfabeto y luego descifra uno secreto sin saber la clave, contando cuántas veces sale cada letra.">
+<meta property="og:image" content="https://alexreyes.es/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="ca_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="alexreyes.es">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Criptografía — Àlex Reyes">
+<meta name="twitter:description" content="Cifra un mensaje desplazando el alfabeto y luego descifra uno secreto sin saber la clave, contando cuántas veces sale cada letra.">
+<meta name="twitter:image" content="https://alexreyes.es/og-image.jpg">
+<script defer src="/assets/js/cripto.js?v=202612171200"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://alexreyes.es/"},{"@type":"ListItem","position":2,"name":"Docencia","item":"https://alexreyes.es/docencia/"},{"@type":"ListItem","position":3,"name":"Juegos y curiosidades","item":"https://alexreyes.es/docencia/juegos/"},{"@type":"ListItem","position":4,"name":"Criptografía","item":"https://alexreyes.es/docencia/juegos/criptografia/"}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-brand">alexreyes.es</a>
+    <div class="nav-links">
+      <a href="/docencia/" class="nav-active">Docencia</a>
+      <a href="/doctorado/">Doctorado</a>
+      <a href="/notas/">Notas</a>
+      <a href="/cv/">CV</a>
+      <a href="/contacto/">Contacto</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-sw">
+        <a href="/docencia/juegos/criptografia/" class="lang-active">ES</a><span class="lang-sep">&middot;</span><a href="/ca/docencia/juegos/criptografia/">CA</a><span class="lang-sep">&middot;</span><a href="/en/docencia/juegos/criptografia/">EN</a>
+      </div>
+      <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="container ample" style="padding-top:2.2rem;padding-bottom:5rem">
+
+    <div class="breadcrumb">
+      <a href="/">Inicio</a>
+      <span class="sep">/</span>
+      <a href="/docencia/">Docencia</a>
+      <span class="sep">/</span>
+      <a href="/docencia/juegos/">Juegos y curiosidades</a>
+      <span class="sep">/</span>
+      <span class="current">Criptografía</span>
+    </div>
+
+    <div class="page-header dn-cap">
+      <span class="section-label">Juegos y curiosidades</span>
+      <h1 style="margin:0.3rem 0 0.5rem">Criptografía</h1>
+      <p class="jc-intro">Arriba, cifra o descifra con la clave que elijas. Abajo, descubre la clave de un mensaje secreto.</p>
+    </div>
+
+    <div id="cripto" class="jc-app cp">
+      <h2 class="jc-h2">Cifrado César</h2>
+      <label class="cp-lab" for="cp-text">Texto</label>
+      <textarea id="cp-text" class="cp-text" rows="2" spellcheck="false">Ven al aula de matemáticas a las nueve</textarea>
+      <div class="dn-eines">
+        <select id="cp-mode" aria-label="Cifrar / Descifrar"><option value="xif">Cifrar</option><option value="des">Descifrar</option></select>
+        <label class="dn-camp">Clave <input type="range" id="cp-k" min="0" max="25" value="3"> <b id="cp-k-val">3</b></label>
+      </div>
+      <div class="cp-abc" id="cp-abc" aria-hidden="true"></div>
+      <p class="cp-lab">Resultado</p>
+      <p class="cp-sortida" id="cp-sortida" aria-live="polite"></p>
+      <h2 class="jc-h2">Un mensaje secreto</h2>
+      <p class="cp-secret" id="cp-secret" aria-live="polite"></p>
+      <div class="dn-eines">
+        <label class="dn-camp">Prueba una clave <input type="range" id="cp-prova" min="0" max="25" value="0"> <b id="cp-prova-val"></b></label>
+      </div>
+      <p class="kb-msg" id="cp-msg" role="status"></p>
+      <div class="cp-freqs">
+        <div><p class="cp-lab">Letras del mensaje</p><div class="cp-f" id="cp-f-msg"></div></div>
+        <div><p class="cp-lab">Letras del castellano</p><div class="cp-f" id="cp-f-idi"></div></div>
+      </div>
+      <p class="qc-estat" id="cp-ajuda"></p>
+      <div class="dn-accions">
+        <button type="button" class="btn btn-secondary" id="cp-auto">Pista: buscar por frecuencias</button>
+        <button type="button" class="btn btn-secondary" id="cp-nou">Otro mensaje</button>
+      </div>
+    </div>
+
+    <details class="dn-regles">
+      <summary>Cómo funciona</summary>
+      <ul>
+        <li>Según Suetonio, Julio César cambiaba cada letra por la que va tres posiciones después en el alfabeto. Con clave k, cada letra avanza k posiciones; para descifrar, retrocede k.</li>
+        <li>Solo hay 26 claves posibles: se pueden probar todas. Pero hay un truco mejor: en castellano la letra más frecuente es la E, seguida de la A.</li>
+        <li>Contar las letras de un mensaje cifrado y compararlo con las del idioma se llama análisis de frecuencias. Lo describió el matemático árabe Al-Kindi en el siglo IX.</li>
+        <li>Antes de cifrar se quitan las tildes (la ñ pasa a ser n), porque el alfabeto tiene 26 letras. Los espacios y los signos no cambian.</li>
+      </ul>
+    </details>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <span><strong>Àlex Reyes</strong> &middot; Matemáticas, docencia y doctorado</span>
+      <span>Barcelona &middot; &copy; 2026 Àlex Reyes &middot; <a href="/assets/NOTICES.txt" style="color:inherit">Licencias</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){document.querySelector("nav").classList.toggle("open");}function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('theme',n);}
+</script>
+<script defer src="/assets/js/search.js?v=202612102213"></script>
+</body>
+</html>
