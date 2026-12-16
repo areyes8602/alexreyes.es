@@ -556,9 +556,13 @@ script — añade ahí los hubs nuevos.
 ## Workflow: añadir una NOTA divulgativa (/notas/)
 
 **Divulgación** (Àlex, 16/12/2026): la entrada «Notas» de la barra se llama ahora «Divulgación» /
-«Divulgació» / «Outreach» (misma URL `/notas/`). Su portada tiene dos bloques: las notas y «Juegos y
-curiosidades», que escribe `build_jocs.py` entre `<!-- JOCS:START -->` y `<!-- JOCS:END -->` (una fila por
-sección, enlazada al hub `/docencia/juegos/`, que sigue también en Docència).
+«Divulgació» / «Outreach» (misma URL `/notas/`). Su portada es un **arxiu** (Àlex,
+16/12/2026): a la izquierda «Notas» y, bajo «Juegos y curiosidades», las 7 secciones; a la derecha el
+panel elegido (`#notas`, `#geo`…; `assets/js/divulgacio.js`). El panel de las notas es HTML fijo de la
+página (una nota nueva se añade ahí, como siempre); el índex (entre `<!-- DV:NAV:START/END -->`) y los
+paneles de las secciones con sus tarjetas (entre `<!-- JOCS:START/END -->`) los escribe `build_jocs.py`.
+Los juegos ya no salen en el lateral de Docència; sus páginas siguen en `/docencia/juegos/` con la barra en
+Divulgación.
 
 Las notas (ensayos/divulgación, p. ej. `anillo-de-collatz`, `fibonacci-collatz`)
 NO van en `/aula/` ni usan sus templates. Convenciones:
