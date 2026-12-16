@@ -149,6 +149,12 @@ propias en `distribuciones.js` y enlaces «Para ampliar» a vídeos comprobados.
   `section_card_apunts`, `section_card_manuscrits`) y en la etiqueta naranja de
   cada página. Donde hay teoría, una línea corta debajo del material explica
   cada uno (`mat_dte`…, `desc_teoria`…).
+- **«Material de la unidad» en Docència, igual en todas las materias** (Àlex,
+  16/12/2026): cuatro tarjetas fijas y en este orden, Teoría de la unidad · Apuntes
+  de clase · Manuscritos de clase · Lista de ejercicios (`materialAra` en
+  `materia.js`), a todo el ancho bajo la unidad y los deberes; la que falta sale en
+  gris y sin enlace. Todas las materias empiezan en la unidad 01 (nada de 00), y el
+  total del curso («unidad 3 de 8») sale de «Unitats» en la `info_grid`.
 - En `docencia-unitats.json` la unidad lleva `teoria` (los fijos) y `apunts` (las
   clases: el hub `/aula/ib-ai-hl/apuntes/#<unidad>`). El hub de la materia los pone
   primero en «Apuntes de la unidad», con «Teoría de la unidad» en la columna del
