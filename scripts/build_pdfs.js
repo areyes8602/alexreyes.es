@@ -161,6 +161,7 @@ const LIST_CSS = `
             break-inside: avoid; }
   .ll-cap .ll-curs { display: flex; justify-content: space-between; align-items: center;
             font-size: 8.5pt; letter-spacing: 0.04em; text-transform: uppercase; color: #4338ca; font-weight: 700; }
+  .ll-cap .ll-marca { text-transform: none; letter-spacing: 0.01em; font-size: 9pt; }
   .ll-cap .ll-tipus { background: #4338ca; color: #fff; border-radius: 999px; padding: 0.05rem 0.6rem;
             font-size: 7.5pt; letter-spacing: 0.06em; }
   .ll-cap .ll-tipus.sol { background: #15803d; }
@@ -233,7 +234,7 @@ function listHeader({ mode, lang }) {
   const esc = x => x.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
   const cap = document.createElement('div');
   cap.className = 'll-cap';
-  cap.innerHTML = `<div class="ll-curs"><span>${esc(curs.trim())}</span>` +
+  cap.innerHTML = `<div class="ll-curs"><span><b class="ll-marca">alexreyes.es</b> · ${esc(curs.trim())}</span>` +
     (mode === 'con' ? `<span class="ll-tipus sol">${esc(t.sol)}</span>` : `<span class="ll-tipus">${esc(tag.trim())}</span>`) +
     `</div><h1>${esc(h1.trim())}</h1>` +
     (mode === 'sin' ? `<div class="ll-dades"><span>${t.nom}:</span><span>${t.grup}:</span><span>${t.data}:</span></div>` : '');
@@ -397,12 +398,7 @@ function headerTemplate(title, mode, lang) {
     box-sizing:border-box;display:flex;justify-content:space-between}.h b{color:#111}</style>
     <div class="h"><b>alexreyes.es</b><span>${esc(title)}${esc(tag)}</span></div>`;
 }
-// Cabecera y pie propios de las listas: fino, con la marca en índigo y la página en una pastilla.
-function listHeaderTemplate(info) {
-  return `<style>.h{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:7.5pt;color:#64748b;flex:1;padding-bottom:2.2mm;border-bottom:0.6pt solid #c7d2fe;display:flex;justify-content:space-between;
-    align-items:baseline}.h b{color:#4338ca;letter-spacing:.02em}</style>
-    <div style="width:100%;padding:0 16mm;display:flex;box-sizing:border-box"><div class="h"><b>alexreyes.es</b><span>${esc(info.curs)}</span></div></div>`;
-}
+// Pie propio de las listas: fino, con la página en una pastilla índigo.
 function listFooterTemplate(info, mode, lang) {
   const tag = mode === 'con' ? ` · ${info.sol}` : '';
   return `<style>.f{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:7.5pt;color:#64748b;flex:1;padding-top:2.2mm;border-top:0.6pt solid #e2e8f0;display:flex;justify-content:space-between;
@@ -484,9 +480,11 @@ async function render(browser, baseUrl, job, mode) {
   const title = q.title.replace(/\s*[—·|-]\s*alexreyes\.es\s*$/i, '').trim();
   const bytes = await page.pdf({
     format: 'A4', printBackground: !!isList, preferCSSPageSize: false,
-    margin: { top: '22mm', right: '16mm', bottom: '20mm', left: '16mm' },
+    margin: isList ? { top: '14mm', right: '16mm', bottom: '18mm', left: '16mm' }
+                   : { top: '22mm', right: '16mm', bottom: '20mm', left: '16mm' },
     displayHeaderFooter: true,
-    headerTemplate: isList ? listHeaderTemplate(isList) : headerTemplate(title, job.solutions ? mode : 'sin', job.lang),
+    // en las listas no hay cabecera repetida: la ficha de la primera página hace de cabecera
+    headerTemplate: isList ? '<span></span>' : headerTemplate(title, job.solutions ? mode : 'sin', job.lang),
     footerTemplate: isList ? listFooterTemplate(isList, mode, job.lang) : footerTemplate(job.lang),
   });
   await ctx.close();
