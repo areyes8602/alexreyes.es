@@ -19,7 +19,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 PREFIX = {"es": "", "ca": "/ca", "en": "/en"}
 BASE = "https://alexreyes.es"
-V = "202612171900"
+V = "202612172000"
 
 T = {
     "es": {
@@ -1817,8 +1817,8 @@ V6 = {
         ],
         "sf": "Pompas de jabón", "sf_sub": "superficies mínimas y el camino más corto",
         "sf_desc": "Una pompa de jabón siempre busca la menor área posible. Así une ciudades con el camino más corto (con ángulos de 120°) y entre dos aros forma una catenoide.",
-        "sf_p": "Arrastra los pueblos y mira el camino más corto que los une. En «Entre dos aros», sepáralos hasta que la pompa se rompa.",
-        "steiner": "El camino más corto", "aros": "Entre dos aros", "pobles": "Pueblos",
+        "sf_p": "Acerca dos pompas hasta que se junten y mira la pared que comparten. Después, une pueblos con una película de jabón y estira una pompa entre dos aros hasta que se rompa.",
+        "pompes": "Pompas", "mida2": "Tamaño de la segunda", "separa": "Separarlas", "steiner": "El camino más corto", "aros": "Entre dos aros", "pobles": "Pueblos",
         "sf_cl": "Para hacerlo en clase", "sf_cl_l": [
             "Agua, un buen chorro de lavavajillas y un poco de glicerina. Con alambre o pajitas se hacen armazones: al sacarlos del agua jabonosa, la película elige sola la superficie de área mínima.",
             "Dos placas de metacrilato separadas por unos palillos clavados (los pueblos): al sumergirlas, la película dibuja el árbol de Steiner con sus ángulos de 120°.",
@@ -1826,7 +1826,8 @@ V6 = {
             'Para verlo de verdad: <a class="rec-video" href="https://www.youtube.com/watch?v=b9VPMeEHvo0" target="_blank" rel="noopener">Geometria amb bombolles de sabó</a>, un taller de Anton Aubanell (vídeo, en catalán).',
         ],
         "sf_per": "Por qué pasa", "sf_per_l": [
-            "La película de jabón tiene tensión superficial: tira hasta quedarse con la menor área posible, como una goma elástica.",
+            "La película de jabón tiene tensión superficial: tira hasta quedarse con la menor área posible, como una goma elástica. Por eso una pompa suelta es una esfera: de todas las formas que encierran el mismo aire, es la de menos superficie.",
+            "Cuando dos pompas se juntan, comparten una pared y las tres películas se encuentran a 120°. Si son iguales, la pared es plana; si no, se curva hacia la grande, porque la pequeña tiene más presión dentro.",
             "Entre dos placas con clavos (los pueblos), la película dibuja el camino más corto que los une, y puede necesitar puntos nuevos (de Steiner) donde se juntan tres caminos a 120°. El camino gris solo une pueblos con pueblos y es más largo.",
             "Para cuatro pueblos en un cuadrado de lado 1, el camino más corto mide 1 + √3 ≈ 2,73, menos que las dos diagonales (2,83) y que tres lados (3).",
             "Entre dos aros se forma una catenoide, la superficie que se obtiene al hacer girar una catenaria. Si la separación pasa de unas 1,33 veces el radio, ya no hay catenoide posible y la pompa se rompe en dos discos.",
@@ -1923,8 +1924,8 @@ V6 = {
         ],
         "sf": "Bombolles de sabó", "sf_sub": "superfícies mínimes i el camí més curt",
         "sf_desc": "Una bombolla de sabó sempre busca l'àrea més petita possible. Així uneix ciutats amb el camí més curt (amb angles de 120°) i entre dos anells forma una catenoide.",
-        "sf_p": "Arrossega els pobles i mira el camí més curt que els uneix. A «Entre dos anells», separa'ls fins que la bombolla es trenqui.",
-        "steiner": "El camí més curt", "aros": "Entre dos anells", "pobles": "Pobles",
+        "sf_p": "Acosta dues bombolles fins que s'ajuntin i mira la paret que comparteixen. Després, uneix pobles amb una pel·lícula de sabó i estira una bombolla entre dos anells fins que es trenqui.",
+        "pompes": "Bombolles", "mida2": "Mida de la segona", "separa": "Separa-les", "steiner": "El camí més curt", "aros": "Entre dos anells", "pobles": "Pobles",
         "sf_cl": "Per fer-ho a classe", "sf_cl_l": [
             "Aigua, un bon raig de rentaplats i una mica de glicerina. Amb filferro o canyetes es fan armadures: en treure-les de l'aigua sabonosa, la pel·lícula tria sola la superfície d'àrea mínima.",
             "Dues plaques de metacrilat separades per uns bastonets clavats (els pobles): en submergir-les, la pel·lícula dibuixa l'arbre de Steiner amb els seus angles de 120°.",
@@ -1932,7 +1933,8 @@ V6 = {
             'Per veure-ho de debò: <a class="rec-video" href="https://www.youtube.com/watch?v=b9VPMeEHvo0" target="_blank" rel="noopener">Geometria amb bombolles de sabó</a>, un taller de l\'Anton Aubanell (vídeo, en català).',
         ],
         "sf_per": "Per què passa", "sf_per_l": [
-            "La pel·lícula de sabó té tensió superficial: estira fins a quedar-se amb l'àrea més petita possible, com una goma elàstica.",
+            "La pel·lícula de sabó té tensió superficial: estira fins a quedar-se amb l'àrea més petita possible, com una goma elàstica. Per això una bombolla solta és una esfera: de totes les formes que tanquen el mateix aire, és la de menys superfície.",
+            "Quan dues bombolles s'ajunten, comparteixen una paret i les tres pel·lícules es troben a 120°. Si són iguals, la paret és plana; si no, es corba cap a la gran, perquè la petita té més pressió a dins.",
             "Entre dues plaques amb claus (els pobles), la pel·lícula dibuixa el camí més curt que els uneix, i pot necessitar punts nous (de Steiner) on s'ajunten tres camins a 120°. El camí gris només uneix pobles amb pobles i és més llarg.",
             "Per a quatre pobles en un quadrat de costat 1, el camí més curt fa 1 + √3 ≈ 2,73, menys que les dues diagonals (2,83) i que tres costats (3).",
             "Entre dos anells es forma una catenoide, la superfície que s'obté fent girar una catenària. Si la separació passa d'unes 1,33 vegades el radi, ja no hi ha catenoide possible i la bombolla es trenca en dos discos.",
@@ -2029,8 +2031,8 @@ V6 = {
         ],
         "sf": "Soap films", "sf_sub": "minimal surfaces and the shortest path",
         "sf_desc": "A soap film always seeks the least possible area. That is how it joins towns with the shortest network (with 120° angles) and forms a catenoid between two rings.",
-        "sf_p": "Drag the towns and see the shortest network joining them. In «Between two rings», pull them apart until the film breaks.",
-        "steiner": "The shortest path", "aros": "Between two rings", "pobles": "Towns",
+        "sf_p": "Push two bubbles together until they join and look at the wall they share. Then join towns with a soap film and stretch a film between two rings until it breaks.",
+        "pompes": "Bubbles", "mida2": "Size of the second", "separa": "Pull apart", "steiner": "The shortest path", "aros": "Between two rings", "pobles": "Towns",
         "sf_cl": "Try it in class", "sf_cl_l": [
             "Water, a good squirt of washing-up liquid and a little glycerine. Make frames from wire or straws: when you lift them out of the soapy water, the film picks the surface of least area by itself.",
             "Two acrylic plates held apart by a few pegs (the towns): dip them and the film draws the Steiner tree with its 120° angles.",
@@ -2038,7 +2040,8 @@ V6 = {
             'To see it for real: <a class="rec-video" href="https://www.youtube.com/watch?v=b9VPMeEHvo0" target="_blank" rel="noopener">Geometria amb bombolles de sabó</a>, a workshop by Anton Aubanell (video, in Catalan).',
         ],
         "sf_per": "Why it happens", "sf_per_l": [
-            "A soap film has surface tension: it pulls until it has the least possible area, like a rubber band.",
+            "A soap film has surface tension: it pulls until it has the least possible area, like a rubber band. That is why a free bubble is a sphere: of all the shapes holding the same air, it has the least surface.",
+            "When two bubbles join, they share a wall and the three films meet at 120°. If they are equal, the wall is flat; if not, it bulges into the bigger one, because the smaller one has more pressure inside.",
             "Between two plates with pins (the towns), the film draws the shortest network joining them, and it may need new points (Steiner points) where three paths meet at 120°. The grey network joins only towns to towns and is longer.",
             "For four towns on a square of side 1, the shortest network is 1 + √3 ≈ 2.73, less than the two diagonals (2.83) and three sides (3).",
             "Between two rings a catenoid forms, the surface you get by spinning a catenary. Once the gap exceeds about 1.33 times the radius no catenoid is possible, and the film breaks into two discs.",
@@ -2198,11 +2201,13 @@ def penrose(lang):
 def superficies(lang):
     v = V6[lang]
     cos = capcalera(lang, v["sf"], v["sf_p"]) + f"""
-    <div id="superficies" class="jc-app sf" data-tab="steiner">
+    <div id="superficies" class="jc-app sf" data-tab="pompes">
       <div class="dn-eines">
-        {seg("data-tab", [("steiner", v["steiner"]), ("aros", v["aros"])], v["sf"])}
+        {seg("data-tab", [("pompes", v["pompes"]), ("steiner", v["steiner"]), ("aros", v["aros"])], v["sf"])}
         <span class="sf-st dn-camp">{v["pobles"]}</span>
         <span class="sf-st">{seg("data-n", [(3, 3), (4, 4)], v["pobles"])}</span>
+        <label class="dn-camp sf-pm">{v["mida2"]} <input type="range" id="sf-r" min="40" max="100" value="70"></label>
+        <button type="button" class="btn btn-secondary sf-pm" id="sf-separa">{v["separa"]}</button>
         <label class="dn-camp sf-ar">{v["aros"]} <input type="range" id="sf-h" min="10" max="140" value="80"> <b id="sf-h-val"></b></label>
       </div>
       <canvas class="jc-cv jc-mou" id="sf-cv"></canvas>
