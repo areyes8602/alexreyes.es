@@ -294,6 +294,16 @@ node scripts/build_pdfs.js                      # solo genera lo nuevo o cambiad
   `examenes.css`, el hash cambia y `build_pdfs.js` regenera todo (~3 min, ~70 MB).
 - Fuente del PDF: sistema (Helvetica), no Inter: Inter variable se incrusta como Type 3
   (el doble de peso y se copia mal). Las fórmulas siguen en KaTeX.
+- **Listas de ejercicios (`/ejercicios/`) con formato propio, no copia de la web** (Àlex,
+  17/12/2026, «este es el formato para todos los listados de la web en docencia»): una sola
+  cabecera, que es la ficha de la 1.ª página (alexreyes.es · curso · unidad, título y
+  Nom/Grup/Data, o pastilla verde «Solucions»), sin cabecera repetida en las demás; pie con el
+  título y la página en pastilla índigo; leyenda de niveles; bandas índigo para los bloques
+  (`h2.ll-h` o cualquier `h2` suelto); número en círculo verde; apartados cortos en 2–4
+  columnas medidas con el ancho de impresión (673 px). Lo hace `build_pdfs.js` (`normalizeList`,
+  `listHeader`, `listGrid`, `LIST_CSS`), que lleva también al mismo formato las listas de
+  1r BTL (`.seccion-aula` + `.ejercicio`) y las colecciones de clase (`article.classe-exercise`).
+  Apuntes y exámenes no cambian. Una lista nueva con `.exercise`/`.apart` sale así sola.
 
 ## Workflow: cambiar nav o footer del sitio entero
 

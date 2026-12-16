@@ -149,6 +149,257 @@ const PRINT_CSS = `
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 `;
 
+// ─── formato propio de «Llistat d'exercicis» ──────────────────────────────
+// Las páginas con ejercicios .exercise (llistats, fitxes) no se imprimen como copia de la web:
+// cabecera de ficha (curso · unidad, título, Nom/Grup/Data o «Solucions»), leyenda de niveles,
+// bandas de sección, número en círculo y apartados en columnas cuando son cortos.
+const LIST_CSS = `
+  body.pdf-llistat { font-size: 10.5pt !important; }
+  body.pdf-llistat .exam-header { display: none !important; }
+  body.pdf-llistat p.niveles { display: none !important; }
+  .ll-cap { border: 1.5px solid #4338ca; border-radius: 8px; padding: 0.55rem 0.9rem 0.6rem; margin: 0 0 0.9rem;
+            break-inside: avoid; }
+  .ll-cap .ll-curs { display: flex; justify-content: space-between; align-items: center;
+            font-size: 8.5pt; letter-spacing: 0.04em; text-transform: uppercase; color: #4338ca; font-weight: 700; }
+  .ll-cap .ll-marca { text-transform: none; letter-spacing: 0.01em; font-size: 9pt; }
+  .ll-cap .ll-tipus { background: #4338ca; color: #fff; border-radius: 999px; padding: 0.05rem 0.6rem;
+            font-size: 7.5pt; letter-spacing: 0.06em; }
+  .ll-cap .ll-tipus.sol { background: #15803d; }
+  .ll-cap h1 { font-size: 17pt !important; margin: 0.2rem 0 0.1rem !important; line-height: 1.2 !important; color: #111 !important; }
+  .ll-cap .ll-dades { display: grid; grid-template-columns: 3fr 1fr 1fr; gap: 1.2rem; margin-top: 0.55rem;
+            font-size: 9pt; color: #333; }
+  .ll-cap .ll-dades span { border-bottom: 1px solid #999; padding-bottom: 0.1rem; }
+  .ll-llegenda { font-size: 8.5pt; color: #555; margin: 0 0 0.6rem; display: flex; gap: 1.1rem; flex-wrap: wrap; }
+  .ll-llegenda b { font-weight: 600; }
+  body.pdf-llistat .ll-h { font-family: var(--font) !important; font-size: 11pt !important; font-weight: 700 !important; color: #3730a3 !important;
+            background: #eef2ff !important; border: none !important; border-left: 4px solid #4338ca !important;
+            padding: 0.32rem 0.65rem !important; margin: 1.7rem 0 0.8rem !important; border-radius: 0 4px 4px 0;
+            break-after: avoid; }
+  body.pdf-llistat .exercise { margin: 0.5rem 0 0.7rem !important; break-inside: avoid;
+            border: none !important; padding: 0 !important; background: none !important; }
+  body.pdf-llistat .exercise.llarg { break-inside: auto; }
+  body.pdf-llistat .exercise-head, body.pdf-llistat .exercise > p:first-of-type { break-after: avoid; }
+  body.pdf-llistat .exercise-head { display: flex !important; align-items: center !important; gap: 0.5rem !important;
+            margin: 0 0 0.2rem !important; flex-wrap: nowrap !important; }
+  body.pdf-llistat .exercise-head .num { display: inline-flex !important; align-items: center; justify-content: center;
+            width: 1.55rem; height: 1.55rem; min-width: 1.55rem; border-radius: 50%; background: #15803d !important;
+            color: #fff !important; font-weight: 700; font-size: 9pt; padding: 0 !important; border: none !important;
+            font-family: inherit !important; }
+  body.pdf-llistat .exercise-head .ttl { font-weight: 700 !important; font-size: 10.5pt !important; color: #111 !important;
+            flex: 1; text-transform: none !important; letter-spacing: 0 !important; }
+  body.pdf-llistat .exercise-head:has(.ll-enun) { align-items: flex-start !important; }
+  body.pdf-llistat .exercise-head .ttl.ll-enun { font-weight: 400 !important; padding-top: 0.12rem; line-height: 1.5; }
+  body.pdf-llistat .exercise-head .nivel { background: none !important; padding: 0 !important; font-size: 9pt !important;
+            letter-spacing: 0.1em; font-weight: 400 !important; }
+  body.pdf-llistat .exercise-head .nivel.n1 { color: #15803d !important; }
+  body.pdf-llistat .exercise-head .nivel.n2 { color: #b45309 !important; }
+  body.pdf-llistat .exercise-head .nivel.n3 { color: #b91c1c !important; }
+  body.pdf-llistat .exercise > .statement-wrap,
+  body.pdf-llistat .exercise > .sol-unwrapped:not(.apart *) { margin-left: 2.05rem !important; }
+  body.pdf-llistat .exercise > .apart:not(:has(.apart-stmt)) { margin-left: 2.05rem !important; }
+  body.pdf-llistat .exercise > p { margin: 0.15rem 0 0.3rem 2.05rem !important; }
+  body.pdf-llistat .exercise > figure, body.pdf-llistat .exercise > .fr-fig { margin-left: 2.05rem !important; }
+  body.pdf-llistat .apart { margin: 0.12rem 0 !important; break-inside: avoid; }
+  body.pdf-llistat .apart-stmt { padding: 0.12rem 0.3rem !important; }
+  body.pdf-llistat .apart-stmt .letter { font-family: inherit !important; font-weight: 700; color: #15803d !important;
+            font-size: 9.5pt !important; min-width: 1.1rem; }
+  .ll-aparts { display: grid; column-gap: 1.2rem; row-gap: 0.15rem; margin: 0.1rem 0 0.1rem 1.75rem; }
+  .ll-aparts.c1 { grid-template-columns: 1fr; }
+  .ll-aparts.c2 { grid-template-columns: 1fr 1fr; }
+  .ll-aparts.c3 { grid-template-columns: 1fr 1fr 1fr; }
+  .ll-aparts.c4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+  body.pdf-llistat .apartado-sol { margin: 0.2rem 0 0.35rem !important; break-inside: avoid; }
+  body.pdf-llistat .apartado-sol h4 { font-size: 9.5pt !important; font-weight: 700 !important; margin: 0 0 0.1rem !important; color: #15803d !important; }
+  body.pdf-llistat .apartado-sol h4 .letter { font-family: inherit !important; color: #15803d !important; }
+  body.pdf-llistat .sol-unwrapped .math-block { background: none !important; border: none !important; padding: 0.1rem 0 !important;
+            margin: 0.1rem 0 !important; box-shadow: none !important; }
+  /* figuras con viewBox sin ancho: que no desborden la página (Chrome encogería todo el PDF) */
+  body.pdf-llistat main svg[viewBox]:not(.katex svg) { max-width: 100% !important; max-height: 6.5cm !important; width: auto !important; }
+  body.pdf-llistat .exercise, body.pdf-llistat .sol-unwrapped, body.pdf-llistat .apart { min-width: 0; }
+  /* versión con soluciones: la resolución en un recuadro suave y el resultado en negrita */
+  body.pdf-llistat .sol-unwrapped { background: #f6f7f9 !important; border-left: 2px solid #94a3b8;
+            border-radius: 0 4px 4px 0; padding: 0.15rem 0.6rem 0.2rem !important; margin: 0.05rem 0 0.25rem 1.5rem;
+            font-size: 9.5pt; color: #333; }
+  body.pdf-llistat .sol-unwrapped .apart-solution { padding: 0 !important; font-size: 9.5pt !important; }
+  body.pdf-llistat .sol-unwrapped p { margin: 0.12rem 0 !important; }
+  body.pdf-llistat :is(.apart-solution .final, .ex-final) { font-weight: 700; color: #111 !important; background: none !important;
+            border: none !important; padding: 0 !important; margin: 0.1rem 0 0 !important;
+            display: flex !important; gap: 0.35em; align-items: baseline; flex-wrap: wrap; }
+  body.pdf-llistat .ex-final > p { margin: 0 !important; font-weight: 700 !important; }
+  body.pdf-llistat :is(.apart-solution .final, .ex-final)::before { content: '→ ' !important; display: inline !important; color: #15803d !important;
+            font-size: 10pt !important; letter-spacing: 0 !important; margin: 0 !important; }
+`;
+
+// Antes de transformDom: lleva los otros dos formatos de lista de la web al de .exercise/.apart,
+// para que todas las listas salgan igual en papel.
+//  · 1r BTL (.seccion-aula > h2 + .ejercicio con .ejercicio-cuerpo y details > .solucion-cuerpo):
+//    cada sección es un ejercicio y cada .ejercicio un apartado.
+//  · Ejercicios de clase (article.classe-exercise con ol de apartados y una solución conjunta).
+function normalizeList() {
+  const q = (sel, r = document) => Array.from(r.querySelectorAll(sel));
+  const mk = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  q('.seccion-aula').forEach(sec => {
+    const ejs = q(':scope > .ejercicio', sec);
+    if (!ejs.length) return;
+    const h2 = sec.querySelector(':scope > h2');
+    sec.classList.add('exercise');
+    if (h2) {
+      const num = h2.querySelector('.num');
+      const n = num ? num.textContent.trim() : '';
+      if (num) num.remove();
+      const head = mk('div', 'exercise-head', `<span class="num">${n}</span><span class="ttl"></span>`);
+      head.querySelector('.ttl').innerHTML = h2.innerHTML.trim();
+      h2.replaceWith(head);
+    }
+    q(':scope > .section-intro', sec).forEach(p => p.classList.remove('section-intro'));
+    ejs.forEach(ej => {
+      const numEl = ej.querySelector('.ejercicio-header .num');
+      const letter = (numEl ? numEl.textContent.trim() : '').replace(/^\d+/, '') || '';
+      const cos = ej.querySelector('.ejercicio-cuerpo');
+      const sol = ej.querySelector('details .solucion-cuerpo');
+      const ap = mk('div', 'apart');
+      const det = mk('details');
+      const sum = mk('summary', null, `<span class="letter">${letter ? letter + ')' : ''}</span> <span class="stmt"></span>`);
+      if (cos) { const st = sum.querySelector('.stmt'); while (cos.firstChild) st.appendChild(cos.firstChild);
+                 st.querySelectorAll(':scope > p').forEach((p, i, all) => { if (all.length === 1 || !p.classList.length) p.outerHTML = `<span>${p.innerHTML}</span>`; }); }
+      det.appendChild(sum);
+      if (sol) { const as = mk('div', 'apart-solution'); while (sol.firstChild) as.appendChild(sol.firstChild); det.appendChild(as); }
+      ap.appendChild(det);
+      ej.replaceWith(ap);
+    });
+  });
+  q('article.classe-exercise').forEach(art => {
+    art.classList.add('exercise');
+    // la solución conjunta: su rótulo («Solució pas a pas») no va al papel
+    q(':scope > .apart > details', art).forEach(d => {
+      d.classList.add('solucion');
+      const sm = d.querySelector(':scope > summary');
+      if (sm) sm.textContent = '';
+    });
+    const wrap = art.querySelector(':scope > .statement-wrap');
+    const ol = wrap && wrap.querySelector('ol');
+    if (!ol) return;
+    const lis = q(':scope > li', ol);
+    const aparts = lis.map((li, i) => {
+      const lt = li.querySelector('.letter');
+      const letter = lt ? lt.textContent.trim() : String.fromCharCode(97 + i) + ')';
+      if (lt) lt.remove();
+      const ap = mk('div', 'apart');
+      const st = mk('div', 'apart-stmt', `<span class="letter">${letter}</span> <span class="stmt"></span>`);
+      const inner = li.querySelector(':scope > .stmt');
+      st.querySelector('.stmt').innerHTML = (inner ? inner.innerHTML : li.innerHTML).trim();
+      ap.appendChild(st);
+      return ap;
+    });
+    let after = wrap;
+    aparts.forEach(a => { after.after(a); after = a; });
+    ol.remove();
+    if (!wrap.textContent.trim()) wrap.remove();
+  });
+  // ejercicio sin título: el enunciado sube al lado del número
+  q('.exercise > .exercise-head').forEach(h => {
+    const t = h.querySelector('.ttl');
+    if (t && t.textContent.trim()) return;
+    const nx = h.nextElementSibling;
+    if (!nx || nx.tagName !== 'P') return;
+    if (t) t.remove();
+    const sp = document.createElement('span');
+    sp.className = 'ttl ll-enun';
+    sp.innerHTML = nx.innerHTML;
+    h.appendChild(sp);
+    nx.remove();
+  });
+  // los títulos de bloque sueltos (h2 fuera de un ejercicio) van como banda de sección
+  q('article h2').forEach(h => { if (!h.closest('.exercise')) h.classList.add('ll-h'); });
+}
+
+// Se ejecuta en la página tras transformDom: monta la cabecera de ficha y la leyenda.
+function listHeader({ mode, lang }) {
+  if (!document.querySelector('.exercise .exercise-head')) return false;
+  document.body.classList.add('pdf-llistat');
+  // ejercicio sin título cuyo único apartado no tiene letra: ese enunciado va junto al número
+  document.querySelectorAll('.exercise > .exercise-head').forEach(h => {
+    if (h.querySelector('.ttl')) return;
+    const aps = Array.from(h.parentNode.querySelectorAll(':scope > .apart'));
+    if (aps.length !== 1 || h.nextElementSibling !== aps[0]) return;
+    const st = aps[0].querySelector(':scope > .apart-stmt');
+    if (!st || (st.querySelector('.letter') || { textContent: '' }).textContent.trim()) return;
+    const sp = document.createElement('span');
+    sp.className = 'ttl ll-enun';
+    const inner = st.querySelector('.stmt') || st;
+    sp.innerHTML = inner.innerHTML;
+    h.appendChild(sp);
+    st.remove();
+  });
+  const T = {
+    ca: { tipus: "Llistat d'exercicis", sol: 'Solucions', nom: 'Nom i cognoms', grup: 'Grup', data: 'Data',
+          n: ['directe', 'combina passos', 'problema o raonament'], niv: 'Nivell' },
+    es: { tipus: 'Lista de ejercicios', sol: 'Soluciones', nom: 'Nombre y apellidos', grup: 'Grupo', data: 'Fecha',
+          n: ['directo', 'combina pasos', 'problema o razonamiento'], niv: 'Nivel' },
+    en: { tipus: 'Exercise list', sol: 'Solutions', nom: 'Name', grup: 'Group', data: 'Date',
+          n: ['direct', 'several steps', 'problem or reasoning'], niv: 'Level' },
+  }[lang] || null;
+  const t = T || { tipus: '', sol: 'Solucions', nom: 'Nom', grup: 'Grup', data: 'Data', n: ['', '', ''], niv: '' };
+  const hdr = document.querySelector('.exam-header');
+  const curs = (hdr && hdr.querySelector('.section-label') || {}).textContent || '';
+  const tag = (hdr && hdr.querySelector('.tag') || {}).textContent || t.tipus;
+  const h1 = ((hdr && hdr.querySelector('h1')) || document.querySelector('h1') || {}).textContent || '';
+  const esc = x => x.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  const cap = document.createElement('div');
+  cap.className = 'll-cap';
+  cap.innerHTML = `<div class="ll-curs"><span><b class="ll-marca">alexreyes.es</b> · ${esc(curs.trim())}</span>` +
+    (mode === 'con' ? `<span class="ll-tipus sol">${esc(t.sol)}</span>` : `<span class="ll-tipus">${esc(tag.trim())}</span>`) +
+    `</div><h1>${esc(h1.trim())}</h1>` +
+    (mode === 'sin' ? `<div class="ll-dades"><span>${t.nom}:</span><span>${t.grup}:</span><span>${t.data}:</span></div>` : '');
+  const leg = document.createElement('div');
+  leg.className = 'll-llegenda';
+  if (document.querySelector('.exercise-head .nivel')) {
+    leg.innerHTML = ['●○○', '●●○', '●●●'].map((d, i) => `<span><b>${d}</b> ${t.niv} ${i + 1}: ${t.n[i]}</span>`).join('');
+  }
+  const anchor = hdr || document.querySelector('article') || document.body.firstChild;
+  anchor.parentNode.insertBefore(cap, anchor);
+  if (leg.innerHTML) cap.after(leg);
+  return { curs: curs.trim(), titol: h1.trim(), sol: t.sol };
+}
+
+// Con el CSS de impresión ya aplicado: agrupa los apartados de cada ejercicio en una rejilla de
+// 1–4 columnas según la anchura natural de su enunciado; si hay soluciones, la columna es una.
+function listGrid({ mode }) {
+  const W = (document.querySelector('.exercise') || document.body).getBoundingClientRect().width || 670;
+  document.querySelectorAll('.exercise').forEach(ex => {
+    const aparts = Array.from(ex.querySelectorAll(':scope > .apart')).filter(a => a.querySelector(':scope > .apart-stmt'));
+    if (!aparts.length) return;
+    // con figuras o tablas, una columna; con soluciones, como mucho dos
+    const fig = aparts.some(a => a.querySelector('img, figure, table, .fr-fig'));
+    const n = aparts.length;
+    const opts = fig ? [1] : (mode === 'sin' ? [4, 3, 2, 1] : [2, 1]).filter(c => c <= n || c === 1);
+    const grid = document.createElement('div');
+    aparts[0].before(grid);
+    aparts.forEach(a => grid.appendChild(a));
+    // si algún enunciado se parte en dos líneas con esas columnas, una columna menos
+    const parteix = () => Array.from(grid.querySelectorAll(':scope > .apart')).some(ap => {
+      const st = ap.querySelector('.apart-stmt');
+      if (!st) return false;
+      const cell = ap.getBoundingClientRect().width;
+      const prev = st.style.cssText;
+      st.style.display = 'inline-flex'; st.style.whiteSpace = 'nowrap';
+      const w = st.getBoundingClientRect().width;
+      st.style.cssText = prev;
+      return w > cell + 1;
+    });
+    let cols = 1;
+    for (const c of opts) {
+      grid.className = 'll-aparts c' + c;
+      if (c === 1 || !parteix()) { cols = c; break; }
+    }
+    // 5 o 6 apartados en 4 columnas quedan cojos: mejor 3
+    if (cols === 4 && n % 4 && n % 4 < 3 && n < 8) cols = 3;
+    grid.className = 'll-aparts c' + cols;
+    // con soluciones el ejercicio puede partirse entre páginas (si no, quedan medias páginas en blanco)
+    if (mode === 'con' || ex.getBoundingClientRect().height > 520) ex.classList.add('llarg');
+  });
+}
+
 // ─── manipulación del DOM (se ejecuta dentro de la página) ─────────────────
 // mode: 'sin' (quita soluciones) | 'con' (despliega todo).
 function transformDom({ mode, collection }) {
@@ -261,6 +512,15 @@ function headerTemplate(title, mode, lang) {
     box-sizing:border-box;display:flex;justify-content:space-between}.h b{color:#111}</style>
     <div class="h"><b>alexreyes.es</b><span>${esc(title)}${esc(tag)}</span></div>`;
 }
+// Pie propio de las listas: fino, con la página en una pastilla índigo.
+function listFooterTemplate(info, mode, lang) {
+  const tag = mode === 'con' ? ` · ${info.sol}` : '';
+  return `<style>.f{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:7.5pt;color:#64748b;flex:1;padding-top:2.2mm;border-top:0.6pt solid #e2e8f0;display:flex;justify-content:space-between;
+    align-items:center}.p{background:#4338ca;color:#fff;border-radius:99px;padding:.4mm 2.4mm;font-weight:700;
+    -webkit-print-color-adjust:exact}</style>
+    <div style="width:100%;padding:0 16mm;display:flex;box-sizing:border-box"><div class="f"><span>${esc(info.titol)}${esc(tag)} · &copy; ${YEAR} Àlex Reyes</span>
+    <span class="p"><span class="pageNumber"></span> / <span class="totalPages"></span></span></div></div>`;
+}
 function footerTemplate(lang) {
   return `<style>.f{font-family:-apple-system,'Inter',sans-serif;font-size:8pt;color:#555;width:100%;padding:0 16mm;
     box-sizing:border-box;display:flex;justify-content:space-between}</style>
@@ -291,6 +551,9 @@ async function render(browser, baseUrl, job, mode) {
   await page.waitForFunction(() => typeof window.renderMathInElement === 'function', { timeout: 20000 })
     .catch(() => warnings.push('KaTeX no cargó'));
   if (job.collection) await collectCollection(page);
+  // Formato de lista solo para las listas de ejercicios (/ejercicios/), no para apuntes ni exámenes.
+  const esLlista = /\/ejercicios\//.test(job.url);
+  if (esLlista) await page.evaluate(normalizeList);
   const leftover = await page.evaluate(transformDom, { mode, collection: job.collection });
   // KaTeX puede haber renderizado ya (onload del script); repasamos por si quedó algo sin pintar.
   await page.evaluate(() => {
@@ -300,12 +563,21 @@ async function render(browser, baseUrl, job, mode) {
       throwOnError: false,
     });
   });
+  const isList = esLlista ? await page.evaluate(listHeader, { mode, lang: job.lang }) : false;
   await page.addStyleTag({ content: PRINT_CSS });
+  if (isList) await page.addStyleTag({ content: LIST_CSS });
   await page.emulateMedia({ media: 'print' });
   await page.evaluate(() => document.fonts.ready);
   await page.evaluate(() => Promise.all(Array.from(document.images).map(i => i.complete ? 1 :
     new Promise(r => { i.onload = i.onerror = r; }))));
   await page.waitForTimeout(400);
+  // la rejilla se mide con las fuentes ya cargadas (KaTeX cambia los anchos)
+  if (isList) {
+    // medimos con el ancho real de la caja de impresión: A4 menos márgenes = 178 mm ≈ 673 px
+    await page.setViewportSize({ width: 673, height: 1000 });
+    await page.waitForTimeout(150);
+    await page.evaluate(listGrid, { mode });
+  }
   // Control de calidad: TeX sin renderizar o errores de KaTeX
   const q = await page.evaluate(() => {
     const raw = [];
@@ -324,11 +596,13 @@ async function render(browser, baseUrl, job, mode) {
   if (AUDIT && mode === 'sin' && job.solutions && leftover) warnings.push(`audit: ${leftover} restos de solución visibles`);
   const title = q.title.replace(/\s*[—·|-]\s*alexreyes\.es\s*$/i, '').trim();
   const bytes = await page.pdf({
-    format: 'A4', printBackground: false, preferCSSPageSize: false,
-    margin: { top: '22mm', right: '16mm', bottom: '20mm', left: '16mm' },
+    format: 'A4', printBackground: !!isList, preferCSSPageSize: false,
+    margin: isList ? { top: '14mm', right: '16mm', bottom: '18mm', left: '16mm' }
+                   : { top: '22mm', right: '16mm', bottom: '20mm', left: '16mm' },
     displayHeaderFooter: true,
-    headerTemplate: headerTemplate(title, job.solutions ? mode : 'sin', job.lang),
-    footerTemplate: footerTemplate(job.lang),
+    // en las listas no hay cabecera repetida: la ficha de la primera página hace de cabecera
+    headerTemplate: isList ? '<span></span>' : headerTemplate(title, job.solutions ? mode : 'sin', job.lang),
+    footerTemplate: isList ? listFooterTemplate(isList, mode, job.lang) : footerTemplate(job.lang),
   });
   await ctx.close();
   return { bytes, warnings };
