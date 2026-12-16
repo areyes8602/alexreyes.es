@@ -1915,6 +1915,27 @@ def all_renderables():
     return out
 
 
+def _titols_dels_hubs(code):
+    """Els títols de les unitats en els tres idiomes, tal com surten als hubs.
+
+    Els hubs de castellà i anglès es van traduir a mà (PR 94) i el generador
+    només coneix el títol català. Perquè el resum de /docencia/ no ensenyi el
+    català a les tres versions (revisió del 16/12/2026), es llegeixen del
+    `const UNITS` de cada hub: {num: {"ca": …, "es": …, "en": …}}.
+    """
+    out = {}
+    for lang, pre in (("es", ""), ("ca", "ca/"), ("en", "en/")):
+        f = REPO / pre / "docencia" / code / "index.html"
+        try:
+            m = re.search(r"const UNITS = (\[.*?\]);\n", f.read_text(encoding="utf-8"), re.S)
+            for u in json.loads(m.group(1)) if m else []:
+                if u.get("num") and u.get("title"):
+                    out.setdefault(u["num"], {})[lang] = u["title"]
+        except (OSError, ValueError):
+            pass
+    return out
+
+
 def escriu_unitats_docencia():
     """Les unitats de cada assignatura viva, per a l'arxiu de /docencia/.
 
@@ -1928,8 +1949,9 @@ def escriu_unitats_docencia():
         if s["type"] == "ib" or not s.get("units"):
             continue
         # «de»: el total d'unitats del curs, per a «Ara som a la unitat 4 de 10».
+        titols = _titols_dels_hubs(s["code"])
         out[s["code"]] = [
-            {"num": u["num"], "title": u["title"], "apunts": u.get("apunts"),
+            {"num": u["num"], "title": {"ca": u["title"], **titols.get(u["num"], {})}, "apunts": u.get("apunts"),
              "manuscrits": u.get("manuscrits"), "fitxes": u.get("fitxes"),
              "teoria": u.get("teoria"),
              "desc": u.get("desc_l", {}), "trimestre": u.get("trimestre"),
