@@ -19,7 +19,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 PREFIX = {"es": "", "ca": "/ca", "en": "/en"}
 BASE = "https://alexreyes.es"
-V = "202612170900"
+V = "202612170915"
 
 T = {
     "es": {
@@ -1083,6 +1083,55 @@ def equacions(lang):
                   extra_head=f'<script defer src="/assets/js/equacions.js?v={V}"></script>\n')
 
 
+# ─── Les targetes del racó (l'Àlex, 16/12/2026: «cambiar la vista a cards»).
+# Una sola llista per al hub i per al full de /docencia/ (build_docencia_index.py
+# la importa). Cada joc porta una icona de línia pròpia.
+ICONES_JOCS = {
+    "cifras": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
+    "haz-24": '<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>',
+    "contrarreloj": '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M10 2.5h4M18.5 6.5l1.5-1.5"/>',
+    "cadena": '<rect x="2.5" y="8.5" width="10" height="7" rx="3.5"/><rect x="11.5" y="8.5" width="10" height="7" rx="3.5"/>',
+    "estimacion": '<path d="M4 9.5c2.5-2.5 5.5 2.5 8 0s5.5 2.5 8 0M4 15.5c2.5-2.5 5.5 2.5 8 0s5.5 2.5 8 0"/>',
+    "piramide": '<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="6" y="9.5" width="6" height="5" rx="1"/><rect x="12" y="9.5" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="9" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/>',
+    "ecuaciones": '<path d="M12 3v17M7 20h10M4 6h16"/><path d="M4 6l-2.5 6h5zM20 6l-2.5 6h5z"/>',
+    "konigsberg": '<circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h10M5 8v8M19 8v8M7 18h10M6.5 7.5l11 9"/>',
+    "hanoi": '<path d="M2 20h20M5 20V7M12 20V7M19 20V7"/><rect x="2.5" y="16.5" width="5" height="2" rx="1"/><rect x="3.2" y="13.5" width="3.6" height="2" rx="1"/><rect x="10" y="16.5" width="4" height="2" rx="1"/>',
+    "nim": '<path d="M5 4v6M9 4v6M13 4v6M7 14v6M11 14v6M15 14v6M19 14v6"/>',
+    "monty-hall": '<rect x="2" y="5" width="5.5" height="15" rx="1"/><rect x="9.25" y="5" width="5.5" height="15" rx="1"/><rect x="16.5" y="5" width="5.5" height="15" rx="1"/><path d="M6 13h.01M13.25 13h.01M20.5 13h.01"/>',
+    "galton": '<path d="M12 3h.01M9.5 6h.01M14.5 6h.01M7 9h.01M12 9h.01M17 9h.01"/><path d="M3 21h18M5 21v-2M8.5 21v-5M12 21v-8M15.5 21v-5M19 21v-2"/>',
+    "cumpleanos": '<rect x="4" y="12" width="16" height="8" rx="1.5"/><path d="M4 16c2 1.5 4-1.5 6 0s4-1.5 6 0 3 1 4 0M8 12V9M12 12V9M16 12V9M8 6.5v.01M12 6.5v.01M16 6.5v.01"/>',
+    "buffon": '<path d="M2 6h20M2 12h20M2 18h20M5 15l6-7M13 20l4-11M15 9l6 4"/>',
+    "caos": '<path d="M12 3l9 17H3z"/><path d="M7.5 11.5h9M12 20l-4.5-8.5M12 20l4.5-8.5"/>',
+    "collatz": '<path d="M3 18l3-9 3 4 3-9 3 7 3-3 3 10"/><circle cx="21" cy="18" r="1.2"/>',
+}
+
+
+def fitxes(lang):
+    """[(títol de la secció, [(slug, nom, sub, desc)])]."""
+    t, x, y, z = T[lang], X[lang], Y[lang], Z[lang]
+    e = lambda d, k: (d[k], d[k + "_sub"], d[k + "_desc"])
+    return [
+        (z["sec"], [("cifras", t["diana"], t["diana_sub"], t["diana_desc"])] + [(s, *e(z, k)) for s, k in (
+            ("haz-24", "f24"), ("contrarreloj", "cr"), ("cadena", "cd"), ("estimacion", "es"), ("piramide", "pr"), ("ecuaciones", "eq"))]),
+        (t["jocs"], [("konigsberg", *e(x, "kb")), ("hanoi", *e(y, "hanoi")), ("nim", *e(y, "nim"))]),
+        (t["curios"], [("monty-hall", *e(x, "monty")), ("galton", *e(x, "galton")), ("cumpleanos", *e(y, "aniv")),
+                       ("buffon", *e(y, "buffon")), ("caos", *e(y, "caos")), ("collatz", *e(y, "collatz"))]),
+    ]
+
+
+def targetes(lang, nivell="h2"):
+    p = PREFIX[lang]
+    out = []
+    for titol, items in fitxes(lang):
+        cards = "".join(
+            f'<a class="jc-card" href="{p}/docencia/juegos/{s}/">'
+            f'<svg class="jc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONES_JOCS[s]}</svg>'
+            f'<span class="jc-nom">{nom}</span><span class="jc-sub">{sub}</span><span class="jc-desc">{desc}</span></a>'
+            for s, nom, sub, desc in items)
+        out.append(f'<section class="jc-seccio"><{nivell}>{titol}</{nivell}><div class="jc-cards">{cards}</div></section>')
+    return "\n".join(out)
+
+
 def xrom(lang):
     """La barra i el peu de la /docencia/ de l'idioma, tal com són."""
     s = (REPO / PREFIX[lang].lstrip("/") / "docencia/index.html").read_text(encoding="utf-8")
@@ -1173,39 +1222,7 @@ def hub(lang):
       <p style="font-size:1rem;color:var(--text-soft)">{t["hub_p"]}</p>
     </div>
 
-    <section class="jc-seccio">
-      <h2>{z["sec"]}</h2>
-      <ul class="jc-llista">
-        <li><a href="{p}/docencia/juegos/cifras/"><span class="jc-nom">{t["diana"]}</span><span class="jc-sub">{t["diana_sub"]}</span></a><p>{t["diana_desc"]}</p></li>
-        <li><a href="{p}/docencia/juegos/haz-24/"><span class="jc-nom">{z["f24"]}</span><span class="jc-sub">{z["f24_sub"]}</span></a><p>{z["f24_desc"]}</p></li>
-        <li><a href="{p}/docencia/juegos/contrarreloj/"><span class="jc-nom">{z["cr"]}</span><span class="jc-sub">{z["cr_sub"]}</span></a><p>{z["cr_desc"]}</p></li>
-        <li><a href="{p}/docencia/juegos/cadena/"><span class="jc-nom">{z["cd"]}</span><span class="jc-sub">{z["cd_sub"]}</span></a><p>{z["cd_desc"]}</p></li>
-        <li><a href="{p}/docencia/juegos/estimacion/"><span class="jc-nom">{z["es"]}</span><span class="jc-sub">{z["es_sub"]}</span></a><p>{z["es_desc"]}</p></li>
-        <li><a href="{p}/docencia/juegos/piramide/"><span class="jc-nom">{z["pr"]}</span><span class="jc-sub">{z["pr_sub"]}</span></a><p>{z["pr_desc"]}</p></li>
-        <li><a href="{p}/docencia/juegos/ecuaciones/"><span class="jc-nom">{z["eq"]}</span><span class="jc-sub">{z["eq_sub"]}</span></a><p>{z["eq_desc"]}</p></li>
-      </ul>
-    </section>
-
-    <section class="jc-seccio">
-      <h2>{t["jocs"]}</h2>
-      <ul class="jc-llista">
-        <li><a href="{p}/docencia/juegos/konigsberg/"><span class="jc-nom">{x["kb"]}</span><span class="jc-sub">{x["kb_sub"]}</span></a><p>{x["kb_desc"]}</p></li>
-        <li><a href="{p}/docencia/juegos/hanoi/"><span class="jc-nom">{y["hanoi"]}</span><span class="jc-sub">{y["hanoi_sub"]}</span></a><p>{y["hanoi_desc"]}</p></li>
-        <li><a href="{p}/docencia/juegos/nim/"><span class="jc-nom">{y["nim"]}</span><span class="jc-sub">{y["nim_sub"]}</span></a><p>{y["nim_desc"]}</p></li>
-      </ul>
-    </section>
-
-    <section class="jc-seccio">
-      <h2>{t["curios"]}</h2>
-      <ul class="jc-llista">
-        <li><a href="{p}/docencia/juegos/monty-hall/"><span class="jc-nom">{x["monty"]}</span><span class="jc-sub">{x["monty_sub"]}</span></a><p>{x["monty_desc"]}</p></li>
-        <li><a href="{p}/docencia/juegos/galton/"><span class="jc-nom">{x["galton"]}</span><span class="jc-sub">{x["galton_sub"]}</span></a><p>{x["galton_desc"]}</p></li>
-        <li><a href="{p}/docencia/juegos/cumpleanos/"><span class="jc-nom">{y["aniv"]}</span><span class="jc-sub">{y["aniv_sub"]}</span></a><p>{y["aniv_desc"]}</p></li>
-        <li><a href="{p}/docencia/juegos/buffon/"><span class="jc-nom">{y["buffon"]}</span><span class="jc-sub">{y["buffon_sub"]}</span></a><p>{y["buffon_desc"]}</p></li>
-        <li><a href="{p}/docencia/juegos/caos/"><span class="jc-nom">{y["caos"]}</span><span class="jc-sub">{y["caos_sub"]}</span></a><p>{y["caos_desc"]}</p></li>
-        <li><a href="{p}/docencia/juegos/collatz/"><span class="jc-nom">{y["collatz"]}</span><span class="jc-sub">{y["collatz_sub"]}</span></a><p>{y["collatz_desc"]}</p></li>
-      </ul>
-    </section>
+    {targetes(lang)}
 """
     return pagina(lang, "/docencia/juegos/", t["raco"], t["hub_desc"],
                   [(t["inici"], f"{p}/"), (t["doc"], f"{p}/docencia/")], cos)
