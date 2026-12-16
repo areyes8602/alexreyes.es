@@ -18,6 +18,10 @@ import html
 import json
 import re
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_jocs  # noqa: E402  (les targetes del racó de jocs)
 
 REPO = Path(__file__).resolve().parent.parent
 PAGINES = {"es": REPO / "docencia/index.html", "ca": REPO / "ca/docencia/index.html", "en": REPO / "en/docencia/index.html"}
@@ -54,9 +58,9 @@ CURSOS = [
     # enllaços (el full el pinta com a HTML): {p} és el prefix de l'idioma.
     ({"es": "Juegos y curiosidades", "ca": "Jocs i curiositats", "en": "Games and curiosities"}, [
         ("juegos", "/docencia/juegos/", {"es": "Juegos y curiosidades", "ca": "Jocs i curiositats", "en": "Games and curiosities"}, None,
-         {"es": 'Juegos y curiosidades de matemáticas para la clase y para casa: <a href="{p}/docencia/juegos/cifras/">Cifras</a>, <a href="{p}/docencia/juegos/haz-24/">Haz 24</a>, <a href="{p}/docencia/juegos/contrarreloj/">Contrarreloj</a>, <a href="{p}/docencia/juegos/cadena/">Cadena</a>, <a href="{p}/docencia/juegos/estimacion/">Estimación</a>, <a href="{p}/docencia/juegos/piramide/">la pirámide de números</a>, <a href="{p}/docencia/juegos/ecuaciones/">ecuaciones con balanza y cerillas</a>, <a href="{p}/docencia/juegos/konigsberg/">los puentes de Königsberg</a>, <a href="{p}/docencia/juegos/monty-hall/">las tres puertas (Monty Hall)</a>, <a href="{p}/docencia/juegos/galton/">la máquina de Galton</a>, <a href="{p}/docencia/juegos/hanoi/">las torres de Hanói</a>, <a href="{p}/docencia/juegos/nim/">el Nim</a>, <a href="{p}/docencia/juegos/collatz/">Collatz</a>, <a href="{p}/docencia/juegos/cumpleanos/">la paradoja del cumpleaños</a>, <a href="{p}/docencia/juegos/buffon/">la aguja de Buffon</a> y <a href="{p}/docencia/juegos/caos/">el juego del caos</a>.',
-          "ca": 'Jocs i curiositats de matemàtiques per a la classe i per a casa: <a href="{p}/docencia/juegos/cifras/">Xifres</a>, <a href="{p}/docencia/juegos/haz-24/">Fes 24</a>, <a href="{p}/docencia/juegos/contrarreloj/">Contrarellotge</a>, <a href="{p}/docencia/juegos/cadena/">Cadena</a>, <a href="{p}/docencia/juegos/estimacion/">Estimació</a>, <a href="{p}/docencia/juegos/piramide/">la piràmide de nombres</a>, <a href="{p}/docencia/juegos/ecuaciones/">equacions amb balança i llumins</a>, <a href="{p}/docencia/juegos/konigsberg/">els ponts de Königsberg</a>, <a href="{p}/docencia/juegos/monty-hall/">les tres portes (Monty Hall)</a>, <a href="{p}/docencia/juegos/galton/">la màquina de Galton</a>, <a href="{p}/docencia/juegos/hanoi/">les torres de Hanoi</a>, <a href="{p}/docencia/juegos/nim/">el Nim</a>, <a href="{p}/docencia/juegos/collatz/">Collatz</a>, <a href="{p}/docencia/juegos/cumpleanos/">la paradoxa de l\'aniversari</a>, <a href="{p}/docencia/juegos/buffon/">l\'agulla de Buffon</a> i <a href="{p}/docencia/juegos/caos/">el joc del caos</a>.',
-          "en": 'Maths games and curiosities for class and for home: <a href="{p}/docencia/juegos/cifras/">Numbers</a>, <a href="{p}/docencia/juegos/haz-24/">Make 24</a>, <a href="{p}/docencia/juegos/contrarreloj/">Against the clock</a>, <a href="{p}/docencia/juegos/cadena/">Chain</a>, <a href="{p}/docencia/juegos/estimacion/">Estimation</a>, <a href="{p}/docencia/juegos/piramide/">the number pyramid</a>, <a href="{p}/docencia/juegos/ecuaciones/">equations with scales and matches</a>, <a href="{p}/docencia/juegos/konigsberg/">the bridges of Königsberg</a>, <a href="{p}/docencia/juegos/monty-hall/">the three doors (Monty Hall)</a>, <a href="{p}/docencia/juegos/galton/">the Galton board</a>, <a href="{p}/docencia/juegos/hanoi/">the towers of Hanoi</a>, <a href="{p}/docencia/juegos/nim/">Nim</a>, <a href="{p}/docencia/juegos/collatz/">Collatz</a>, <a href="{p}/docencia/juegos/cumpleanos/">the birthday paradox</a>, <a href="{p}/docencia/juegos/buffon/">Buffon\'s needle</a> and <a href="{p}/docencia/juegos/caos/">the chaos game</a>.'}),
+         {"es": "Juegos y curiosidades de matemáticas para la clase y para casa.",
+          "ca": "Jocs i curiositats de matemàtiques per a la classe i per a casa.",
+          "en": "Maths games and curiosities for class and for home."}),
     ]),
 ]
 # El text del botó quan l'entrada no és una matèria.
@@ -146,6 +150,8 @@ def nav(lang):
             ds = f' data-sub="{html.escape(sub[lang], quote=True)}"' if sub else ''
             if code in OBRE:
                 ds += f' data-obre="{html.escape(OBRE[code][lang], quote=True)}"'
+            if code == "juegos":
+                ds += f' data-cards="{html.escape(build_jocs.targetes(lang, "h3"), quote=True)}"'
             out.append(f'        <a class="arx-i" href="{href(lang, h)}" data-id="{code}" data-mena="assig" data-grup="{html.escape(grup[lang])}"{ds} '
                        f'data-desc="{html.escape(desc[lang].replace("{p}", PREFIX[lang]), quote=True)}"><span class="arx-it">{ic(ICONA[code])}<span class="arx-tt">{tt[lang]}</span>{mob}{cur}</span></a>')
     out.append(f'        <details class="dc-arxiu" id="dc-arxiu"><summary class="arx-g">{t["arxiu"]}</summary>')
@@ -196,6 +202,7 @@ def script(lang):
       <div class="arx-cap dc-cap"><h2><a href="${esc(href)}">${titol}</a>${sub ? ` <span class="dc-sub">${esc(sub)}</span>` : ''}</h2>
         <a class="btn btn-tonal dc-obre" href="${esc(href)}">${esc(e.dataset.obre || LB.open)}<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       ${resum ? '' : `<p class="arx-desc">${e.dataset.desc}</p>`}
+      ${e.dataset.cards ? `<div class="jc-full">${e.dataset.cards}</div>` : ''}
       ${resum}
     </div>`;
     full.querySelector('.arx-torna').addEventListener('click', () => {
@@ -234,6 +241,9 @@ def main():
         i = s.index(INICI_JS)
         j = s.index(FI_JS, i) + len(FI_JS)
         s = s[:i] + script(lang) + s[j:]
+        # Les targetes dels jocs, al full de «Jocs i curiositats».
+        s = re.sub(r'<link rel="stylesheet" href="/assets/css/jocs\.css[^"]*">\n', '', s)
+        s = s.replace('<link rel="icon"', f'<link rel="stylesheet" href="/assets/css/jocs.css?v={build_jocs.V}">\n<link rel="icon"', 1)
         if '/assets/js/materia.js' not in s:
             s = s.replace(INICI_JS.split("\n")[0] + "\n// ─── L'ARXIU de /docencia/",
                           '<script src="/assets/js/materia.js"></script>\n' + INICI_JS, 1)
