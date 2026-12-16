@@ -19,7 +19,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 PREFIX = {"es": "", "ca": "/ca", "en": "/en"}
 BASE = "https://alexreyes.es"
-V = "202612170915"
+V = "202612171200"
 
 T = {
     "es": {
@@ -1083,6 +1083,658 @@ def equacions(lang):
                   extra_head=f'<script defer src="/assets/js/equacions.js?v={V}"></script>\n')
 
 
+# ─── Cinquena tanda (l'Àlex, 16/12/2026): quatre colors, Möbius, vida, fractals,
+# criptografia, tessel·lacions, dilema del presoner, Simpson i tres joguines de física.
+W = {
+    "es": {
+        "fis": "Juguetes de física",
+        "qc": "Cuatro colores", "qc_sub": "colorear un mapa sin que dos vecinos coincidan",
+        "qc_desc": "Pinta un mapa de modo que dos regiones vecinas nunca tengan el mismo color. Con cuatro siempre basta; con tres, a veces no.",
+        "qc_p": "Pinta cada región tocándola, sin que dos vecinas tengan el mismo color. Las fronteras en conflicto se ven en rojo.",
+        "regions": "Regiones", "nou": "Otro mapa", "roda": "La rueda", "buida": "Borrar colores", "quatre": "Resolver con 4", "tres": "¿Basta con 3?", "pinzell": "Color", "esborra": "Borrar",
+        "qc_per": "El teorema", "qc_per_l": [
+            "En 1852 Francis Guthrie, coloreando un mapa de los condados de Inglaterra, sospechó que cuatro colores bastaban para cualquier mapa. Dos regiones que solo se tocan en un punto no cuentan como vecinas.",
+            "Que cinco bastan se demostró en 1890 (Heawood) con un argumento corto. El de cuatro costó más de un siglo.",
+            "Kenneth Appel y Wolfgang Haken lo demostraron en 1976 reduciendo el problema a casi 2000 configuraciones que comprobó un ordenador: fue la primera gran demostración hecha con ordenador y mucha gente la discutió.",
+            "Robertson, Sanders, Seymour y Thomas la simplificaron en 1997, y en 2005 Georges Gonthier la verificó entera con el asistente de demostraciones Coq.",
+            "Tres no siempre bastan: en «La rueda», una región rodeada por un anillo de cinco ya obliga a usar cuatro.",
+        ],
+        "mb": "La banda de Möbius", "mb_sub": "una superficie con una sola cara",
+        "mb_desc": "Una tira con media vuelta tiene una sola cara y un solo borde. Píntala y córtala por la mitad o a un tercio: lo que sale sorprende.",
+        "mb_p": "Elige cuántas medias vueltas lleva la tira. Arrastra para girarla, píntala por una cara o córtala.",
+        "mitges": "Medias vueltas", "pinta": "Pintar una cara", "tall": "Cortar", "cap": "Sin cortar", "mig": "Por la mitad", "terc": "A un tercio",
+        "mb_per": "Para hacerla en clase", "mb_per_l": [
+            "La describieron August Möbius y Johann Listing, por separado, en 1858.",
+            "Con una tira de papel: une los extremos dando media vuelta a uno. Pasa el dedo por el centro sin levantarlo y vuelves al principio habiendo recorrido «las dos caras».",
+            "Cortando por la mitad no se parte en dos: sale una sola banda, el doble de larga y con dos vueltas enteras.",
+            "Cortando a un tercio del borde salen dos bandas enlazadas: una de Möbius y otra el doble de larga.",
+            "Con dos medias vueltas hay dos caras; con tres, otra vez una, y cortarla por la mitad da una banda anudada.",
+        ],
+        "vd": "El juego de la vida", "vd_sub": "cuatro reglas, comportamiento infinito",
+        "vd_desc": "Células que nacen y mueren según cuántas vecinas tienen. De cuatro reglas salen planeadores, cañones y patrones que tardan mil generaciones en calmarse.",
+        "vd_p": "Dibuja células tocando la cuadrícula o elige una figura, y dale a «Jugar».",
+        "juga": "Jugar / Pausa", "pas": "Un paso", "netejar": "Vaciar", "figura": "Figura", "vel": "Velocidad", "gen": "Generación", "pob": "Células vivas", "tor": "Bordes unidos",
+        "figs": [("planador", "Planeador"), ("nau", "Nave"), ("pulsar", "Púlsar"), ("canó", "Cañón"), ("rpento", "R-pentominó"), ("acorn", "Bellota"), ("atzar", "Al azar")],
+        "vd_per": "Las reglas", "vd_per_l": [
+            "Cada casilla está viva o muerta y tiene ocho vecinas.",
+            "Una célula viva con 2 o 3 vecinas vivas sobrevive; si no, muere (de soledad o de superpoblación).",
+            "Una casilla muerta con exactamente 3 vecinas vivas nace.",
+            "Lo inventó John Conway en 1970 y lo dio a conocer Martin Gardner en Scientific American. El cañón de planeadores (Bill Gosper, 1970) fue el primer patrón que crece sin límite.",
+            "El R-pentominó, de solo 5 células, tarda 1103 generaciones en estabilizarse. Con estas reglas se puede construir un ordenador: el juego es Turing-completo.",
+            "Con «Bordes unidos», lo que sale por un lado entra por el contrario (como en un donut).",
+        ],
+        "fr": "Fractales", "fr_sub": "Koch, Sierpinski y Mandelbrot",
+        "fr_desc": "Figuras que se repiten dentro de sí mismas: un copo de perímetro infinito y área finita, un triángulo de área cero y el conjunto de Mandelbrot.",
+        "fr_p": "Elige un fractal y sube las iteraciones. En Mandelbrot, toca para acercarte.",
+        "koch": "Copo de Koch", "sierp": "Triángulo de Sierpinski", "mandel": "Mandelbrot", "iter": "Iteraciones", "allunya": "Alejar", "reinicia": "Volver al inicio",
+        "fr_per": "Qué tienen de raro", "fr_per_l": [
+            "Copo de Koch (Helge von Koch, 1904): en cada paso, cada lado se convierte en cuatro de un tercio. El perímetro se multiplica por 4/3 cada vez y crece sin límite, pero el área no pasa de 8/5 de la del triángulo inicial.",
+            "Triángulo de Sierpinski (Wacław Sierpiński, 1915): se quita el triángulo central y se repite en los tres que quedan. Cada paso deja 3/4 del área: al final, el área es cero.",
+            "La dimensión fractal mide cómo crece el tamaño al ampliar: si al multiplicar por 3 la escala salen 4 copias, la dimensión es log 4 / log 3 ≈ 1,26. Ni una línea (1) ni una superficie (2).",
+            "Conjunto de Mandelbrot: los números complejos c para los que z → z² + c, empezando en 0, no se escapa al infinito. Los colores indican cuánto tarda en escaparse. El borde es infinitamente complicado a cualquier aumento.",
+        ],
+        "cp": "Criptografía", "cp_sub": "el cifrado César y cómo romperlo",
+        "cp_desc": "Cifra un mensaje desplazando el alfabeto y luego descifra uno secreto sin saber la clave, contando cuántas veces sale cada letra.",
+        "cp_p": "Arriba, cifra o descifra con la clave que elijas. Abajo, descubre la clave de un mensaje secreto.",
+        "cesar": "Cifrado César", "text": "Texto", "clau": "Clave", "xifra": "Cifrar", "desxifra": "Descifrar", "sortida": "Resultado",
+        "repte": "Un mensaje secreto", "prova": "Prueba una clave", "freq_msg": "Letras del mensaje", "freq_idi": "Letras del castellano", "nou_msg": "Otro mensaje", "auto": "Pista: buscar por frecuencias",
+        "text0": "Ven al aula de matemáticas a las nueve",
+        "cp_per": "Cómo funciona", "cp_per_l": [
+            "Según Suetonio, Julio César cambiaba cada letra por la que va tres posiciones después en el alfabeto. Con clave k, cada letra avanza k posiciones; para descifrar, retrocede k.",
+            "Solo hay 26 claves posibles: se pueden probar todas. Pero hay un truco mejor: en castellano la letra más frecuente es la E, seguida de la A.",
+            "Contar las letras de un mensaje cifrado y compararlo con las del idioma se llama análisis de frecuencias. Lo describió el matemático árabe Al-Kindi en el siglo IX.",
+            "Antes de cifrar se quitan las tildes (la ñ pasa a ser n), porque el alfabeto tiene 26 letras. Los espacios y los signos no cambian.",
+        ],
+        "ts": "Teselaciones", "ts_sub": "mosaicos al estilo de Escher",
+        "ts_desc": "Deforma el borde de una baldosa: lo que quitas de un lado aparece en el lado opuesto, y el plano se sigue llenando sin huecos.",
+        "ts_p": "Arrastra los puntos del borde de la baldosa del centro. El lado opuesto se deforma igual y el mosaico se sigue cerrando.",
+        "quadrat": "Cuadrado", "hexagon": "Hexágono", "atzar": "Al azar", "recta": "Bordes rectos", "nets": "Ocultar los puntos", "forma": "Forma",
+        "ts_per": "La idea", "ts_per_l": [
+            "Solo hay tres polígonos regulares que llenan el plano solos: el triángulo, el cuadrado y el hexágono (sus ángulos dividen 360°).",
+            "Si una baldosa se repite solo por traslaciones, cada lado debe encajar con su opuesto. Por eso, lo que se le quita a un lado hay que añadírselo al de enfrente.",
+            "M. C. Escher usó esta idea (y giros y simetrías) para convertir baldosas en pájaros, peces y lagartos.",
+            "Con el cuadrado hay dos parejas de lados opuestos; con el hexágono, tres.",
+        ],
+        "dp": "El dilema del prisionero", "dp_sub": "cooperar o traicionar",
+        "dp_desc": "Si los dos cooperan, ganan; si uno traiciona, gana más. ¿Qué conviene cuando se juega muchas veces? Juega contra estrategias y móntales un torneo.",
+        "dp_p": "En cada ronda eliges cooperar o traicionar sin saber qué hará el otro. Después, enfrenta todas las estrategias entre sí.",
+        "coopera": "Cooperar", "traeix": "Traicionar", "rival": "Rival", "rondes": "Rondas", "nova": "Otra partida",
+        "jugar": "Juega tú", "torneig": "Torneo", "fes_torneig": "Hacer el torneo", "soroll": "Con un 5 % de errores", "evol": "Evolución", "fes_evol": "Ver la evolución", "tria": "Estrategias",
+        "dp_per": "Las reglas y la historia", "dp_per_l": [
+            "Puntos de cada ronda: si los dos cooperan, 3 cada uno; si los dos traicionan, 1; si uno traiciona y el otro coopera, 5 para el que traiciona y 0 para el otro.",
+            "En una sola ronda, traicionar siempre da más, hagas lo que hagas el otro. Pero si los dos piensan así, sacan 1 en lugar de 3: ese es el dilema.",
+            "Lo plantearon Merrill Flood y Melvin Dresher en 1950 y Albert Tucker le puso la historia de los prisioneros.",
+            "En 1980 Robert Axelrod organizó torneos entre programas. Ganó «Ojo por ojo» (Anatol Rapoport): cooperar la primera vez y luego copiar lo que hizo el otro.",
+            "En el torneo de aquí, cada estrategia juega 200 rondas contra todas (incluida ella misma). En la evolución, las que sacan más puntos tienen más descendencia en la generación siguiente.",
+        ],
+        "sm": "La paradoja de Simpson", "sm_sub": "gana en cada grupo y pierde en el total",
+        "sm_desc": "Un tratamiento es mejor en los casos leves y en los graves, pero peor en el total. No es un error de cuentas: pasa con datos reales.",
+        "sm_p": "Compara las dos opciones en cada grupo y en el total. En el ejemplo propio puedes cambiar los números.",
+        "ex": "Ejemplo", "rinyo": "Cálculos renales", "bat": "Béisbol", "propi": "El tuyo",
+        "sm_per": "Por qué pasa", "sm_per_l": [
+            "El total no es la media de los dos porcentajes: cada grupo pesa según cuántos casos tiene.",
+            "En los cálculos renales, el tratamiento A se usó sobre todo en los casos difíciles (cálculos grandes), donde el éxito es menor en cualquier tratamiento. Por eso su total sale peor aunque sea mejor en cada grupo.",
+            "Moraleja: antes de comparar totales, hay que mirar si hay una variable escondida (aquí, el tamaño del cálculo) que reparte los casos de forma desigual.",
+            "Lleva el nombre de Edward Simpson, que lo describió en 1951, aunque Udny Yule ya lo había notado en 1903.",
+        ],
+        "rb": "El rattleback", "rb_sub": "la piedra celta que solo gira hacia un lado",
+        "rb_desc": "Una pieza curva que gira bien en un sentido; en el otro se pone a cabecear y da media vuelta sola. Y si le das un golpecito en una punta, empieza a girar.",
+        "rb_p": "Hazlo girar hacia un lado o hacia el otro, o dale un golpecito. Arrastra para mirarlo desde otro lado.",
+        "tipus": "Modelo", "celta": "Celta", "tortuga": "Corto y ancho", "doble": "De los dos lados", "horari": "Girar ↻", "antihorari": "Girar ↺", "toc": "Golpe en una punta", "costat": "Golpe de lado", "atura": "Parar",
+        "rb_per": "Cómo lo hace", "rb_per_l": [
+            "La parte de abajo es como medio huevo alargado. La clave está en que la masa está un poco torcida respecto de esa forma: los ejes en los que la masa está repartida no coinciden con los de la curvatura.",
+            "Al girar en el sentido «malo», esa torsión convierte el giro en cabeceo (se balancea de punta a punta). El cabeceo, a su vez, empuja el giro hacia el otro lado. Al revés no pasa: en el sentido «bueno» el cabeceo se apaga.",
+            "No se crea energía: el giro pasa a balanceo y el balanceo vuelve a ser giro. El rozamiento con la mesa es imprescindible (rueda sin deslizar).",
+            "Se llama piedra celta porque los arqueólogos notaron el efecto en hachas de piedra antiguas. Se vende con muchos nombres (rattleback, celt, «Russian rattleback»…), siempre con la misma idea.",
+            "La gráfica muestra el giro (arriba, sentido horario) y el balanceo. «De los dos lados» es un diseño que cambia de sentido varias veces.",
+            "La simulación resuelve las ecuaciones de un sólido que rueda sin deslizar, con un poco de rozamiento del aire.",
+        ],
+        "tt": "La peonza que se da la vuelta", "tt_sub": "tippe top",
+        "tt_desc": "Una peonza en forma de bola con un palito. La lanzas con el palito hacia arriba y, al cabo de unos segundos, se da la vuelta sola y gira sobre el palito.",
+        "tt_p": "Elige la velocidad de giro y lánzala. Fíjate en la altura del centro de masas (el punto negro).",
+        "w": "Velocidad de giro", "llanca": "Lanzar", "sense": "Sin rozamiento",
+        "tt_per": "Por qué se da la vuelta", "tt_per_l": [
+            "El centro de masas (el punto negro) está un poco por debajo del centro de la bola. Al darse la vuelta, sube: gana energía potencial.",
+            "Esa energía sale del giro: el rozamiento de la bola al deslizar sobre la mesa frena la rotación y, a la vez, hace inclinarse la peonza cada vez más.",
+            "Sin rozamiento no pasa (pruébalo con la casilla). Y si gira demasiado despacio, tampoco: no le da tiempo.",
+            "Hay una foto famosa de Niels Bohr y Wolfgang Pauli mirando una con mucha atención.",
+            "La simulación resuelve las ecuaciones de una bola rígida con el centro de masas desplazado y rozamiento de deslizamiento con la mesa.",
+        ],
+        "lv": "El levitrón", "lv_sub": "una peonza que flota sobre un imán",
+        "lv_desc": "Una peonza imantada flota sobre una base imantada, pero solo si pesa lo justo y gira dentro de una ventana de velocidades. Ajusta el peso con arandelas.",
+        "lv_p": "Elige cuántas arandelas lleva y a qué velocidad gira, y suéltala. Si no flota, el mensaje dice por qué.",
+        "pes": "Peso", "gir": "Giro", "solta": "Soltar",
+        "lv_per": "Cómo flota", "lv_per_l": [
+            "Con imanes quietos no se puede flotar de forma estable: lo demostró Samuel Earnshaw en 1842. Sin girar, la peonza se da la vuelta y se pega a la base.",
+            "Girando, la peonza se comporta como un giroscopio: no se da la vuelta y su imán sigue la dirección del campo. Así la fuerza magnética la empuja hacia arriba.",
+            "Solo hay una franja estrecha de alturas (en verde) donde está sujeta a la vez hacia arriba y hacia los lados. Por eso el peso tiene que ser justo: con más peso cae, con menos se va por un lado.",
+            "La gráfica de abajo es la energía potencial a lo largo del eje: la peonza se queda en el fondo del valle, si lo hay.",
+            "El aire la va frenando y, cuando baja del giro mínimo, cae. Lo inventó Roy Harrigan (patente de 1983); Michael Berry explicó la física en 1996.",
+            "El campo de la base se calcula como el de un imán en forma de anillo. Las cifras (alturas, ventana de giro) son de la simulación, no de un juguete concreto.",
+        ],
+    },
+    "ca": {
+        "fis": "Joguines de física",
+        "qc": "Quatre colors", "qc_sub": "pintar un mapa sense que dos veïns coincideixin",
+        "qc_desc": "Pinta un mapa de manera que dues regions veïnes no tinguin mai el mateix color. Amb quatre sempre n'hi ha prou; amb tres, de vegades no.",
+        "qc_p": "Pinta cada regió tocant-la, sense que dues veïnes tinguin el mateix color. Les fronteres en conflicte es veuen en vermell.",
+        "regions": "Regions", "nou": "Un altre mapa", "roda": "La roda", "buida": "Esborra els colors", "quatre": "Resol amb 4", "tres": "N'hi ha prou amb 3?", "pinzell": "Color", "esborra": "Esborra",
+        "qc_per": "El teorema", "qc_per_l": [
+            "El 1852 Francis Guthrie, pintant un mapa dels comtats d'Anglaterra, va sospitar que quatre colors n'hi havia prou per a qualsevol mapa. Dues regions que només es toquen en un punt no compten com a veïnes.",
+            "Que n'hi ha prou amb cinc es va demostrar el 1890 (Heawood) amb un argument curt. El de quatre va costar més d'un segle.",
+            "Kenneth Appel i Wolfgang Haken ho van demostrar el 1976 reduint el problema a gairebé 2000 configuracions que va comprovar un ordinador: va ser la primera gran demostració feta amb ordinador i molta gent la va discutir.",
+            "Robertson, Sanders, Seymour i Thomas la van simplificar el 1997, i el 2005 Georges Gonthier la va verificar sencera amb l'assistent de demostracions Coq.",
+            "Tres no sempre n'hi ha prou: a «La roda», una regió envoltada per un anell de cinc ja obliga a fer-ne servir quatre.",
+        ],
+        "mb": "La banda de Möbius", "mb_sub": "una superfície amb una sola cara",
+        "mb_desc": "Una tira amb mitja volta té una sola cara i una sola vora. Pinta-la i talla-la pel mig o a un terç: el que en surt sorprèn.",
+        "mb_p": "Tria quantes mitges voltes porta la tira. Arrossega per girar-la, pinta-la per una cara o talla-la.",
+        "mitges": "Mitges voltes", "pinta": "Pinta una cara", "tall": "Talla", "cap": "Sense tallar", "mig": "Pel mig", "terc": "A un terç",
+        "mb_per": "Per fer-la a classe", "mb_per_l": [
+            "La van descriure August Möbius i Johann Listing, per separat, el 1858.",
+            "Amb una tira de paper: uneix-ne els extrems fent mitja volta a un. Passa el dit pel centre sense aixecar-lo i tornes al principi havent recorregut «les dues cares».",
+            "Tallant-la pel mig no es parteix en dues: en surt una sola banda, el doble de llarga i amb dues voltes senceres.",
+            "Tallant-la a un terç de la vora en surten dues bandes enllaçades: una de Möbius i una altra el doble de llarga.",
+            "Amb dues mitges voltes hi ha dues cares; amb tres, una altra vegada una, i tallar-la pel mig dona una banda nuada.",
+        ],
+        "vd": "El joc de la vida", "vd_sub": "quatre regles, comportament infinit",
+        "vd_desc": "Cèl·lules que neixen i moren segons quantes veïnes tenen. De quatre regles en surten planadors, canons i patrons que triguen mil generacions a calmar-se.",
+        "vd_p": "Dibuixa cèl·lules tocant la quadrícula o tria una figura, i prem «Juga».",
+        "juga": "Juga / Pausa", "pas": "Un pas", "netejar": "Buida", "figura": "Figura", "vel": "Velocitat", "gen": "Generació", "pob": "Cèl·lules vives", "tor": "Vores unides",
+        "figs": [("planador", "Planador"), ("nau", "Nau"), ("pulsar", "Púlsar"), ("canó", "Canó"), ("rpento", "R-pentominó"), ("acorn", "Gla"), ("atzar", "A l'atzar")],
+        "vd_per": "Les regles", "vd_per_l": [
+            "Cada casella és viva o morta i té vuit veïnes.",
+            "Una cèl·lula viva amb 2 o 3 veïnes vives sobreviu; si no, mor (de solitud o de superpoblació).",
+            "Una casella morta amb exactament 3 veïnes vives neix.",
+            "El va inventar John Conway el 1970 i el va donar a conèixer Martin Gardner a Scientific American. El canó de planadors (Bill Gosper, 1970) va ser el primer patró que creix sense límit.",
+            "L'R-pentominó, de només 5 cèl·lules, triga 1103 generacions a estabilitzar-se. Amb aquestes regles es pot construir un ordinador: el joc és Turing-complet.",
+            "Amb «Vores unides», el que surt per un costat entra pel contrari (com en un dònut).",
+        ],
+        "fr": "Fractals", "fr_sub": "Koch, Sierpinski i Mandelbrot",
+        "fr_desc": "Figures que es repeteixen dins de si mateixes: un floc de perímetre infinit i àrea finita, un triangle d'àrea zero i el conjunt de Mandelbrot.",
+        "fr_p": "Tria un fractal i puja les iteracions. A Mandelbrot, toca per apropar-t'hi.",
+        "koch": "Floc de Koch", "sierp": "Triangle de Sierpinski", "mandel": "Mandelbrot", "iter": "Iteracions", "allunya": "Allunya", "reinicia": "Torna a l'inici",
+        "fr_per": "Què tenen d'estrany", "fr_per_l": [
+            "Floc de Koch (Helge von Koch, 1904): a cada pas, cada costat es converteix en quatre d'un terç. El perímetre es multiplica per 4/3 cada vegada i creix sense límit, però l'àrea no passa de 8/5 de la del triangle inicial.",
+            "Triangle de Sierpinski (Wacław Sierpiński, 1915): es treu el triangle central i es repeteix als tres que queden. Cada pas deixa 3/4 de l'àrea: al final, l'àrea és zero.",
+            "La dimensió fractal mesura com creix la mida en ampliar: si en multiplicar per 3 l'escala en surten 4 còpies, la dimensió és log 4 / log 3 ≈ 1,26. Ni una línia (1) ni una superfície (2).",
+            "Conjunt de Mandelbrot: els nombres complexos c per als quals z → z² + c, començant a 0, no s'escapa a l'infinit. Els colors indiquen quant triga a escapar-se. La vora és infinitament complicada a qualsevol augment.",
+        ],
+        "cp": "Criptografia", "cp_sub": "el xifratge de Cèsar i com trencar-lo",
+        "cp_desc": "Xifra un missatge desplaçant l'alfabet i després desxifra'n un de secret sense saber-ne la clau, comptant quantes vegades hi surt cada lletra.",
+        "cp_p": "A dalt, xifra o desxifra amb la clau que triïs. A baix, descobreix la clau d'un missatge secret.",
+        "cesar": "Xifratge de Cèsar", "text": "Text", "clau": "Clau", "xifra": "Xifra", "desxifra": "Desxifra", "sortida": "Resultat",
+        "repte": "Un missatge secret", "prova": "Prova una clau", "freq_msg": "Lletres del missatge", "freq_idi": "Lletres del català", "nou_msg": "Un altre missatge", "auto": "Pista: busca per freqüències",
+        "text0": "Vine a l'aula de matemàtiques a les nou",
+        "cp_per": "Com funciona", "cp_per_l": [
+            "Segons Suetoni, Juli Cèsar canviava cada lletra per la que va tres posicions després a l'alfabet. Amb clau k, cada lletra avança k posicions; per desxifrar, retrocedeix k.",
+            "Només hi ha 26 claus possibles: es poden provar totes. Però hi ha un truc millor: en català la lletra més freqüent és la E, seguida de la A.",
+            "Comptar les lletres d'un missatge xifrat i comparar-ho amb les de l'idioma es diu anàlisi de freqüències. El va descriure el matemàtic àrab Al-Kindí al segle IX.",
+            "Abans de xifrar es treuen els accents (la ç passa a ser c), perquè l'alfabet té 26 lletres. Els espais i els signes no canvien.",
+        ],
+        "ts": "Tessel·lacions", "ts_sub": "mosaics a l'estil d'Escher",
+        "ts_desc": "Deforma la vora d'una rajola: el que treus d'un costat apareix al costat oposat, i el pla es continua omplint sense forats.",
+        "ts_p": "Arrossega els punts de la vora de la rajola del centre. El costat oposat es deforma igual i el mosaic continua tancant.",
+        "quadrat": "Quadrat", "hexagon": "Hexàgon", "atzar": "A l'atzar", "recta": "Vores rectes", "nets": "Amaga els punts", "forma": "Forma",
+        "ts_per": "La idea", "ts_per_l": [
+            "Només hi ha tres polígons regulars que omplen el pla tot sols: el triangle, el quadrat i l'hexàgon (els seus angles divideixen 360°).",
+            "Si una rajola es repeteix només per translacions, cada costat ha d'encaixar amb l'oposat. Per això, el que es treu d'un costat s'ha d'afegir al del davant.",
+            "M. C. Escher va fer servir aquesta idea (i girs i simetries) per convertir rajoles en ocells, peixos i sargantanes.",
+            "Amb el quadrat hi ha dues parelles de costats oposats; amb l'hexàgon, tres.",
+        ],
+        "dp": "El dilema del presoner", "dp_sub": "cooperar o trair",
+        "dp_desc": "Si tots dos cooperen, guanyen; si un traeix, guanya més. Què convé quan es juga moltes vegades? Juga contra estratègies i munta'ls un torneig.",
+        "dp_p": "A cada ronda tries cooperar o trair sense saber què farà l'altre. Després, enfronta totes les estratègies entre si.",
+        "coopera": "Coopera", "traeix": "Traeix", "rival": "Rival", "rondes": "Rondes", "nova": "Una altra partida",
+        "jugar": "Juga tu", "torneig": "Torneig", "fes_torneig": "Fes el torneig", "soroll": "Amb un 5 % d'errors", "evol": "Evolució", "fes_evol": "Mira l'evolució", "tria": "Estratègies",
+        "dp_per": "Les regles i la història", "dp_per_l": [
+            "Punts de cada ronda: si tots dos cooperen, 3 cadascú; si tots dos traeixen, 1; si un traeix i l'altre coopera, 5 per al que traeix i 0 per a l'altre.",
+            "En una sola ronda, trair sempre dona més, facis el que facis l'altre. Però si tots dos pensen així, treuen 1 en lloc de 3: aquest és el dilema.",
+            "El van plantejar Merrill Flood i Melvin Dresher el 1950 i Albert Tucker li va posar la història dels presoners.",
+            "El 1980 Robert Axelrod va organitzar tornejos entre programes. Va guanyar «Ull per ull» (Anatol Rapoport): cooperar la primera vegada i després copiar el que ha fet l'altre.",
+            "Al torneig d'aquí, cada estratègia juga 200 rondes contra totes (també contra ella mateixa). A l'evolució, les que treuen més punts tenen més descendència a la generació següent.",
+        ],
+        "sm": "La paradoxa de Simpson", "sm_sub": "guanya a cada grup i perd en el total",
+        "sm_desc": "Un tractament és millor en els casos lleus i en els greus, però pitjor en el total. No és un error de comptes: passa amb dades reals.",
+        "sm_p": "Compara les dues opcions a cada grup i en el total. A l'exemple propi pots canviar els nombres.",
+        "ex": "Exemple", "rinyo": "Càlculs renals", "bat": "Beisbol", "propi": "El teu",
+        "sm_per": "Per què passa", "sm_per_l": [
+            "El total no és la mitjana dels dos percentatges: cada grup pesa segons quants casos té.",
+            "Als càlculs renals, el tractament A es va fer servir sobretot en els casos difícils (càlculs grans), on l'èxit és menor amb qualsevol tractament. Per això el seu total surt pitjor encara que sigui millor a cada grup.",
+            "Moralitat: abans de comparar totals, cal mirar si hi ha una variable amagada (aquí, la mida del càlcul) que reparteix els casos de manera desigual.",
+            "Porta el nom d'Edward Simpson, que la va descriure el 1951, tot i que Udny Yule ja l'havia notada el 1903.",
+        ],
+        "rb": "El rattleback", "rb_sub": "la pedra celta que només gira cap a un costat",
+        "rb_desc": "Una peça corba que gira bé en un sentit; en l'altre es posa a capcinejar i fa mitja volta tota sola. I si li dones un copet a una punta, comença a girar.",
+        "rb_p": "Fes-lo girar cap a un costat o cap a l'altre, o dona-li un copet. Arrossega per mirar-lo des d'un altre costat.",
+        "tipus": "Model", "celta": "Celta", "tortuga": "Curt i ample", "doble": "Dels dos costats", "horari": "Gira ↻", "antihorari": "Gira ↺", "toc": "Cop a una punta", "costat": "Cop de costat", "atura": "Atura",
+        "rb_per": "Com ho fa", "rb_per_l": [
+            "La part de sota és com mig ou allargat. La clau és que la massa està una mica torta respecte d'aquesta forma: els eixos en què la massa està repartida no coincideixen amb els de la curvatura.",
+            "En girar en el sentit «dolent», aquesta torsió converteix el gir en capcineig (es balanceja de punta a punta). El capcineig, al seu torn, empeny el gir cap a l'altre costat. Al revés no passa: en el sentit «bo» el capcineig s'apaga.",
+            "No es crea energia: el gir passa a balanceig i el balanceig torna a ser gir. El fregament amb la taula és imprescindible (rodola sense lliscar).",
+            "Es diu pedra celta perquè els arqueòlegs van notar l'efecte en destrals de pedra antigues. Es ven amb molts noms (rattleback, celt, «Russian rattleback»…), sempre amb la mateixa idea.",
+            "La gràfica mostra el gir (amunt, sentit horari) i el balanceig. «Dels dos costats» és un disseny que canvia de sentit diverses vegades.",
+            "La simulació resol les equacions d'un sòlid que rodola sense lliscar, amb una mica de fregament de l'aire.",
+        ],
+        "tt": "La baldufa que es capgira", "tt_sub": "tippe top",
+        "tt_desc": "Una baldufa en forma de bola amb un pal. La llances amb el pal cap amunt i, al cap d'uns segons, es capgira tota sola i gira sobre el pal.",
+        "tt_p": "Tria la velocitat de gir i llança-la. Fixa't en l'alçada del centre de masses (el punt negre).",
+        "w": "Velocitat de gir", "llanca": "Llança", "sense": "Sense fregament",
+        "tt_per": "Per què es capgira", "tt_per_l": [
+            "El centre de masses (el punt negre) és una mica per sota del centre de la bola. En capgirar-se, puja: guanya energia potencial.",
+            "Aquesta energia surt del gir: el fregament de la bola en lliscar sobre la taula frena la rotació i, alhora, fa inclinar la baldufa cada vegada més.",
+            "Sense fregament no passa (prova-ho amb la casella). I si gira massa a poc a poc, tampoc: no té temps.",
+            "Hi ha una foto famosa de Niels Bohr i Wolfgang Pauli mirant-ne una amb molta atenció.",
+            "La simulació resol les equacions d'una bola rígida amb el centre de masses desplaçat i fregament de lliscament amb la taula.",
+        ],
+        "lv": "El levitró", "lv_sub": "una baldufa que sura sobre un imant",
+        "lv_desc": "Una baldufa imantada sura sobre una base imantada, però només si pesa el just i gira dins d'una finestra de velocitats. Ajusta'n el pes amb volanderes.",
+        "lv_p": "Tria quantes volanderes porta i a quina velocitat gira, i deixa-la anar. Si no sura, el missatge diu per què.",
+        "pes": "Pes", "gir": "Gir", "solta": "Deixa-la anar",
+        "lv_per": "Com sura", "lv_per_l": [
+            "Amb imants quiets no es pot surar de manera estable: ho va demostrar Samuel Earnshaw el 1842. Sense girar, la baldufa es capgira i s'enganxa a la base.",
+            "Girant, la baldufa es comporta com un giroscopi: no es capgira i el seu imant segueix la direcció del camp. Així la força magnètica l'empeny cap amunt.",
+            "Només hi ha una franja estreta d'alçades (en verd) on està subjecta alhora cap amunt i cap als costats. Per això el pes ha de ser just: amb més pes cau, amb menys se'n va per un costat.",
+            "La gràfica de sota és l'energia potencial al llarg de l'eix: la baldufa es queda al fons de la vall, si n'hi ha.",
+            "L'aire la va frenant i, quan baixa del gir mínim, cau. El va inventar Roy Harrigan (patent del 1983); Michael Berry en va explicar la física el 1996.",
+            "El camp de la base es calcula com el d'un imant en forma d'anell. Les xifres (alçades, finestra de gir) són de la simulació, no d'una joguina concreta.",
+        ],
+    },
+    "en": {
+        "fis": "Physics toys",
+        "qc": "Four colours", "qc_sub": "colour a map so no neighbours match",
+        "qc_desc": "Colour a map so that two neighbouring regions never share a colour. Four are always enough; three sometimes are not.",
+        "qc_p": "Tap a region to colour it, without two neighbours sharing a colour. Conflicting borders show in red.",
+        "regions": "Regions", "nou": "New map", "roda": "The wheel", "buida": "Clear colours", "quatre": "Solve with 4", "tres": "Are 3 enough?", "pinzell": "Colour", "esborra": "Erase",
+        "qc_per": "The theorem", "qc_per_l": [
+            "In 1852 Francis Guthrie, colouring a map of the counties of England, suspected that four colours were enough for any map. Two regions that only touch at a point do not count as neighbours.",
+            "That five are enough was proved in 1890 (Heawood) with a short argument. Four took more than a century.",
+            "Kenneth Appel and Wolfgang Haken proved it in 1976 by reducing the problem to almost 2000 configurations checked by a computer: it was the first major computer-assisted proof, and many people disputed it.",
+            "Robertson, Sanders, Seymour and Thomas simplified it in 1997, and in 2005 Georges Gonthier verified the whole proof with the Coq proof assistant.",
+            "Three are not always enough: in «The wheel», a region surrounded by a ring of five already forces four.",
+        ],
+        "mb": "The Möbius strip", "mb_sub": "a surface with only one side",
+        "mb_desc": "A strip with a half twist has only one side and one edge. Paint it and cut it down the middle or a third of the way in: the result is surprising.",
+        "mb_p": "Choose how many half twists the strip has. Drag to turn it, paint one side or cut it.",
+        "mitges": "Half twists", "pinta": "Paint one side", "tall": "Cut", "cap": "Uncut", "mig": "Down the middle", "terc": "At one third",
+        "mb_per": "To make one in class", "mb_per_l": [
+            "August Möbius and Johann Listing described it independently in 1858.",
+            "With a strip of paper: join the ends after giving one a half twist. Run your finger along the middle without lifting it and you come back to the start having covered «both sides».",
+            "Cut down the middle, it does not fall into two: you get a single band, twice as long, with two full twists.",
+            "Cut a third of the way from the edge, you get two linked bands: a Möbius strip and another twice as long.",
+            "With two half twists there are two sides; with three, one again, and cutting it down the middle gives a knotted band.",
+        ],
+        "vd": "The Game of Life", "vd_sub": "four rules, endless behaviour",
+        "vd_desc": "Cells that are born and die depending on how many neighbours they have. Four rules give gliders, guns and patterns that take a thousand generations to settle.",
+        "vd_p": "Draw cells by tapping the grid or choose a pattern, and press «Play».",
+        "juga": "Play / Pause", "pas": "One step", "netejar": "Clear", "figura": "Pattern", "vel": "Speed", "gen": "Generation", "pob": "Live cells", "tor": "Wrap edges",
+        "figs": [("planador", "Glider"), ("nau", "Spaceship"), ("pulsar", "Pulsar"), ("canó", "Glider gun"), ("rpento", "R-pentomino"), ("acorn", "Acorn"), ("atzar", "Random")],
+        "vd_per": "The rules", "vd_per_l": [
+            "Each square is alive or dead and has eight neighbours.",
+            "A live cell with 2 or 3 live neighbours survives; otherwise it dies (of loneliness or overcrowding).",
+            "A dead square with exactly 3 live neighbours comes to life.",
+            "John Conway invented it in 1970 and Martin Gardner made it famous in Scientific American. The glider gun (Bill Gosper, 1970) was the first pattern found that grows without limit.",
+            "The R-pentomino, only 5 cells, takes 1103 generations to settle. With these rules you can build a computer: the game is Turing complete.",
+            "With «Wrap edges», whatever leaves on one side comes back on the opposite one (as on a doughnut).",
+        ],
+        "fr": "Fractals", "fr_sub": "Koch, Sierpinski and Mandelbrot",
+        "fr_desc": "Shapes that repeat inside themselves: a snowflake with infinite perimeter and finite area, a triangle with zero area, and the Mandelbrot set.",
+        "fr_p": "Choose a fractal and raise the iterations. In Mandelbrot, tap to zoom in.",
+        "koch": "Koch snowflake", "sierp": "Sierpinski triangle", "mandel": "Mandelbrot", "iter": "Iterations", "allunya": "Zoom out", "reinicia": "Back to start",
+        "fr_per": "What is strange about them", "fr_per_l": [
+            "Koch snowflake (Helge von Koch, 1904): at each step every side becomes four sides a third as long. The perimeter is multiplied by 4/3 each time and grows without limit, but the area never exceeds 8/5 of the starting triangle.",
+            "Sierpinski triangle (Wacław Sierpiński, 1915): remove the middle triangle and repeat on the three that remain. Each step keeps 3/4 of the area: in the end the area is zero.",
+            "Fractal dimension measures how size grows when you scale up: if tripling the scale gives 4 copies, the dimension is log 4 / log 3 ≈ 1.26. Neither a line (1) nor a surface (2).",
+            "The Mandelbrot set: the complex numbers c for which z → z² + c, starting from 0, does not escape to infinity. The colours show how quickly it escapes. The boundary is infinitely intricate at any zoom.",
+        ],
+        "cp": "Cryptography", "cp_sub": "the Caesar cipher and how to break it",
+        "cp_desc": "Encrypt a message by shifting the alphabet, then crack a secret one without the key, by counting how often each letter appears.",
+        "cp_p": "At the top, encrypt or decrypt with the key you choose. Below, find the key of a secret message.",
+        "cesar": "Caesar cipher", "text": "Text", "clau": "Key", "xifra": "Encrypt", "desxifra": "Decrypt", "sortida": "Result",
+        "repte": "A secret message", "prova": "Try a key", "freq_msg": "Letters in the message", "freq_idi": "Letters in English", "nou_msg": "New message", "auto": "Hint: search by frequencies",
+        "text0": "Come to the maths classroom at nine",
+        "cp_per": "How it works", "cp_per_l": [
+            "According to Suetonius, Julius Caesar replaced each letter with the one three places later in the alphabet. With key k, each letter moves forward k places; to decrypt, move back k.",
+            "There are only 26 possible keys, so you can try them all. But there is a better trick: in English the most common letter is E, followed by T.",
+            "Counting the letters of an encrypted message and comparing them with those of the language is called frequency analysis. The Arab mathematician Al-Kindi described it in the 9th century.",
+            "Accents are removed before encrypting, because the alphabet has 26 letters. Spaces and punctuation do not change.",
+        ],
+        "ts": "Tessellations", "ts_sub": "Escher-style tilings",
+        "ts_desc": "Reshape the edge of a tile: whatever you take from one side appears on the opposite side, and the plane still fills with no gaps.",
+        "ts_p": "Drag the points on the edge of the central tile. The opposite side changes in the same way and the tiling still fits.",
+        "quadrat": "Square", "hexagon": "Hexagon", "atzar": "Random", "recta": "Straight edges", "nets": "Hide the points", "forma": "Shape",
+        "ts_per": "The idea", "ts_per_l": [
+            "Only three regular polygons fill the plane on their own: the triangle, the square and the hexagon (their angles divide 360°).",
+            "If a tile repeats only by translations, each side must fit its opposite. So whatever you remove from one side must be added to the side facing it.",
+            "M. C. Escher used this idea (plus rotations and reflections) to turn tiles into birds, fish and lizards.",
+            "The square has two pairs of opposite sides; the hexagon has three.",
+        ],
+        "dp": "The prisoner's dilemma", "dp_sub": "cooperate or defect",
+        "dp_desc": "If both cooperate, both win; if one defects, they win more. What pays when you play many times? Play against strategies and run a tournament.",
+        "dp_p": "Each round you choose to cooperate or defect without knowing what the other will do. Then pit all the strategies against each other.",
+        "coopera": "Cooperate", "traeix": "Defect", "rival": "Opponent", "rondes": "Rounds", "nova": "New game",
+        "jugar": "You play", "torneig": "Tournament", "fes_torneig": "Run the tournament", "soroll": "With 5 % mistakes", "evol": "Evolution", "fes_evol": "Show the evolution", "tria": "Strategies",
+        "dp_per": "Rules and history", "dp_per_l": [
+            "Points per round: if both cooperate, 3 each; if both defect, 1 each; if one defects and the other cooperates, 5 for the defector and 0 for the other.",
+            "In a single round, defecting always pays more, whatever the other does. But if both think that way, they get 1 instead of 3: that is the dilemma.",
+            "Merrill Flood and Melvin Dresher posed it in 1950, and Albert Tucker gave it the story of the prisoners.",
+            "In 1980 Robert Axelrod ran tournaments between computer programs. «Tit for tat» (Anatol Rapoport) won: cooperate first, then copy what the other did.",
+            "In the tournament here, each strategy plays 200 rounds against all the others (including itself). In the evolution, those that score more have more offspring in the next generation.",
+        ],
+        "sm": "Simpson's paradox", "sm_sub": "wins in every group, loses overall",
+        "sm_desc": "A treatment is better for mild cases and for severe ones, yet worse overall. It is not an arithmetic mistake: it happens with real data.",
+        "sm_p": "Compare the two options in each group and overall. In your own example you can change the numbers.",
+        "ex": "Example", "rinyo": "Kidney stones", "bat": "Baseball", "propi": "Your own",
+        "sm_per": "Why it happens", "sm_per_l": [
+            "The total is not the average of the two percentages: each group counts according to how many cases it has.",
+            "With the kidney stones, treatment A was used mostly on the hard cases (large stones), where any treatment succeeds less often. So its total comes out worse even though it is better in each group.",
+            "Moral: before comparing totals, check whether a hidden variable (here, the size of the stone) splits the cases unevenly.",
+            "It is named after Edward Simpson, who described it in 1951, although Udny Yule had already noticed it in 1903.",
+        ],
+        "rb": "The rattleback", "rb_sub": "the celt that only spins one way",
+        "rb_desc": "A curved piece that spins happily one way; the other way it starts to rock and reverses on its own. And if you tap one end, it starts to spin.",
+        "rb_p": "Spin it one way or the other, or give it a tap. Drag to look at it from another side.",
+        "tipus": "Model", "celta": "Celt", "tortuga": "Short and wide", "doble": "Both ways", "horari": "Spin ↻", "antihorari": "Spin ↺", "toc": "Tap one end", "costat": "Tap the side", "atura": "Stop",
+        "rb_per": "How it works", "rb_per_l": [
+            "The underside is like half an elongated egg. The key is that the mass is slightly skewed relative to that shape: the axes of the mass distribution do not line up with the axes of the curvature.",
+            "Spinning the «wrong» way, that skew turns spin into pitching (rocking end to end). The pitching in turn pushes the spin the other way. The reverse does not happen: spinning the «right» way, the pitching dies out.",
+            "No energy is created: spin turns into rocking and rocking back into spin. Friction with the table is essential (it rolls without slipping).",
+            "It is called a celt because archaeologists noticed the effect in ancient stone axes. It is sold under many names (rattleback, celt, «Russian rattleback»…), always with the same idea.",
+            "The graph shows the spin (up means clockwise) and the rocking. «Both ways» is a design that reverses several times.",
+            "The simulation solves the equations of a rigid body rolling without slipping, with a little air drag.",
+        ],
+        "tt": "The tippe top", "tt_sub": "a top that turns itself over",
+        "tt_desc": "A ball-shaped top with a stem. You spin it stem up and, after a few seconds, it turns itself over and spins on its stem.",
+        "tt_p": "Choose the spin speed and launch it. Watch the height of the centre of mass (the black dot).",
+        "w": "Spin speed", "llanca": "Launch", "sense": "No friction",
+        "tt_per": "Why it flips", "tt_per_l": [
+            "The centre of mass (the black dot) is slightly below the centre of the ball. As it flips, it rises: it gains potential energy.",
+            "That energy comes from the spin: friction as the ball slides on the table slows the rotation and, at the same time, tilts the top more and more.",
+            "Without friction it does not happen (try the checkbox). Nor if it spins too slowly: there is not enough time.",
+            "There is a famous photo of Niels Bohr and Wolfgang Pauli watching one very closely.",
+            "The simulation solves the equations of a rigid ball with an offset centre of mass and sliding friction on the table.",
+        ],
+        "lv": "The levitron", "lv_sub": "a top that floats over a magnet",
+        "lv_desc": "A magnetised top floats above a magnetised base, but only if its weight is just right and it spins within a window of speeds. Adjust the weight with washers.",
+        "lv_p": "Choose how many washers it carries and how fast it spins, then release it. If it does not float, the message says why.",
+        "pes": "Weight", "gir": "Spin", "solta": "Release",
+        "lv_per": "How it floats", "lv_per_l": [
+            "Static magnets cannot hold anything in stable levitation: Samuel Earnshaw proved it in 1842. Without spinning, the top flips over and sticks to the base.",
+            "Spinning, the top behaves like a gyroscope: it does not flip, and its magnet follows the direction of the field. So the magnetic force pushes it up.",
+            "There is only a narrow band of heights (in green) where it is held both vertically and sideways. That is why the weight must be just right: heavier and it falls, lighter and it slides off to one side.",
+            "The graph below is the potential energy along the axis: the top sits at the bottom of the valley, if there is one.",
+            "The air slows it down and, once it drops below the minimum spin, it falls. Roy Harrigan invented it (patented in 1983); Michael Berry explained the physics in 1996.",
+            "The field of the base is computed as that of a ring-shaped magnet. The numbers (heights, spin window) come from the simulation, not from any particular toy.",
+        ],
+    },
+}
+
+
+def _pag(lang, slug, k, cos, js):
+    w = W[lang]
+    return pagina(lang, f"/docencia/juegos/{slug}/", w[k], w[k + "_desc"], migues(lang), cos,
+                  extra_head=f'<script defer src="/assets/js/{js}.js?v={V}"></script>\n')
+
+
+def quatre_colors(lang):
+    w = W[lang]
+    pinz = "".join(f'<button type="button" class="qc-pz" data-pinzell="{i}" aria-label="{w["pinzell"]} {i + 1}"><i style="background:{c}"></i></button>'
+                   for i, c in enumerate(("#f4a261", "#2a9d8f", "#e9c46a", "#8ecae6")))
+    cos = capcalera(lang, w["qc"], w["qc_p"]) + f"""
+    <div id="quatre-colors" class="jc-app qc">
+      <div class="dn-eines">
+        <span class="dn-camp">{w["pinzell"]}</span>
+        <div class="dn-nivell" role="group" aria-label="{w["pinzell"]}">{pinz}<button type="button" data-pinzell="-1">{w["esborra"]}</button></div>
+        <span class="dn-camp">{w["regions"]}</span>
+        {seg("data-n", [(8, 8), (16, 16), (30, 30)], w["regions"])}
+      </div>
+      <canvas class="jc-cv" id="qc-mapa"></canvas>
+      <p class="qc-estat" id="qc-estat" aria-live="polite"></p>
+      <p class="kb-msg" id="qc-msg" role="status"></p>
+      <div class="dn-accions">
+        <button type="button" class="btn dn-primari" id="qc-tres">{w["tres"]}</button>
+        <button type="button" class="btn btn-secondary" id="qc-quatre">{w["quatre"]}</button>
+        <button type="button" class="btn btn-secondary" id="qc-buida">{w["buida"]}</button>
+        <button type="button" class="btn btn-secondary" id="qc-nou">{w["nou"]}</button>
+        <button type="button" class="btn btn-secondary" id="qc-roda">{w["roda"]}</button>
+      </div>
+    </div>
+""" + plec(w["qc_per"], w["qc_per_l"])
+    return _pag(lang, "cuatro-colores", "qc", cos, "quatre-colors")
+
+
+def mobius(lang):
+    w = W[lang]
+    cos = capcalera(lang, w["mb"], w["mb_p"]) + f"""
+    <div id="mobius" class="jc-app mb">
+      <div class="dn-eines">
+        <span class="dn-camp">{w["mitges"]}</span>
+        {seg("data-k", [(k, k) for k in (0, 1, 2, 3)], w["mitges"])}
+        <span class="dn-camp">{w["tall"]}</span>
+        {seg("data-tall", [("cap", w["cap"]), ("mig", w["mig"]), ("terc", w["terc"])], w["tall"])}
+      </div>
+      <canvas class="jc-cv jc-mou" id="mb-cv"></canvas>
+      <p class="qc-estat" id="mb-dades" aria-live="polite"></p>
+      <p class="kb-msg" id="mb-msg" role="status"></p>
+      <div class="dn-accions"><button type="button" class="btn dn-primari" id="mb-pinta">{w["pinta"]}</button></div>
+    </div>
+""" + plec(w["mb_per"], w["mb_per_l"])
+    return _pag(lang, "mobius", "mb", cos, "mobius")
+
+
+def vida(lang):
+    w = W[lang]
+    figs = "".join(f'<button type="button" data-fig="{k}">{n}</button>' for k, n in w["figs"])
+    cos = capcalera(lang, w["vd"], w["vd_p"]) + f"""
+    <div id="vida" class="jc-app vd">
+      <div class="dn-eines">
+        <span class="dn-camp">{w["figura"]}</span>
+        <div class="dn-nivell vd-figs" role="group" aria-label="{w["figura"]}">{figs}</div>
+      </div>
+      <canvas class="jc-cv jc-mou" id="vd-cv"></canvas>
+      <div class="dn-accions">
+        <button type="button" class="btn dn-primari" id="vd-juga">{w["juga"]}</button>
+        <button type="button" class="btn btn-secondary" id="vd-pas">{w["pas"]}</button>
+        <button type="button" class="btn btn-secondary" id="vd-buida">{w["netejar"]}</button>
+        <label class="dn-camp">{w["vel"]} <input type="range" id="vd-vel" min="1" max="30" value="8"> <b id="vd-vel-val">8</b></label>
+        <label class="dn-camp"><input type="checkbox" id="vd-tor" checked> {w["tor"]}</label>
+      </div>
+      <dl class="gl-dades"><div><dt>{w["gen"]}</dt><dd id="vd-gen">0</dd></div><div><dt>{w["pob"]}</dt><dd id="vd-pob">0</dd></div></dl>
+    </div>
+""" + plec(w["vd_per"], w["vd_per_l"])
+    return _pag(lang, "vida", "vd", cos, "vida")
+
+
+def fractals(lang):
+    w = W[lang]
+    cos = capcalera(lang, w["fr"], w["fr_p"]) + f"""
+    <div id="fractals" class="jc-app fr" data-tab="koch">
+      <div class="dn-eines">
+        {seg("data-tab", [("koch", w["koch"]), ("sierp", w["sierp"]), ("mandel", w["mandel"])], w["fr"])}
+        <label class="dn-camp fr-iter">{w["iter"]} <input type="range" id="fr-n" min="0" max="6" value="3"> <b id="fr-n-val">3</b></label>
+      </div>
+      <canvas class="jc-cv" id="fr-cv"></canvas>
+      <p class="qc-estat" id="fr-hint"></p>
+      <div class="dn-accions fr-mandel">
+        <button type="button" class="btn btn-secondary" id="fr-allunya">{w["allunya"]}</button>
+        <button type="button" class="btn btn-secondary" id="fr-reinicia">{w["reinicia"]}</button>
+      </div>
+      <dl class="gl-dades" id="fr-dades"></dl>
+    </div>
+""" + plec(w["fr_per"], w["fr_per_l"])
+    return _pag(lang, "fractales", "fr", cos, "fractals")
+
+
+def cripto(lang):
+    w = W[lang]
+    cos = capcalera(lang, w["cp"], w["cp_p"]) + f"""
+    <div id="cripto" class="jc-app cp">
+      <h2 class="jc-h2">{w["cesar"]}</h2>
+      <label class="cp-lab" for="cp-text">{w["text"]}</label>
+      <textarea id="cp-text" class="cp-text" rows="2" spellcheck="false">{w["text0"]}</textarea>
+      <div class="dn-eines">
+        <select id="cp-mode" aria-label="{w["xifra"]} / {w["desxifra"]}"><option value="xif">{w["xifra"]}</option><option value="des">{w["desxifra"]}</option></select>
+        <label class="dn-camp">{w["clau"]} <input type="range" id="cp-k" min="0" max="25" value="3"> <b id="cp-k-val">3</b></label>
+      </div>
+      <div class="cp-abc" id="cp-abc" aria-hidden="true"></div>
+      <p class="cp-lab">{w["sortida"]}</p>
+      <p class="cp-sortida" id="cp-sortida" aria-live="polite"></p>
+      <h2 class="jc-h2">{w["repte"]}</h2>
+      <p class="cp-secret" id="cp-secret" aria-live="polite"></p>
+      <div class="dn-eines">
+        <label class="dn-camp">{w["prova"]} <input type="range" id="cp-prova" min="0" max="25" value="0"> <b id="cp-prova-val"></b></label>
+      </div>
+      <p class="kb-msg" id="cp-msg" role="status"></p>
+      <div class="cp-freqs">
+        <div><p class="cp-lab">{w["freq_msg"]}</p><div class="cp-f" id="cp-f-msg"></div></div>
+        <div><p class="cp-lab">{w["freq_idi"]}</p><div class="cp-f" id="cp-f-idi"></div></div>
+      </div>
+      <p class="qc-estat" id="cp-ajuda"></p>
+      <div class="dn-accions">
+        <button type="button" class="btn btn-secondary" id="cp-auto">{w["auto"]}</button>
+        <button type="button" class="btn btn-secondary" id="cp-nou">{w["nou_msg"]}</button>
+      </div>
+    </div>
+""" + plec(w["cp_per"], w["cp_per_l"])
+    return _pag(lang, "criptografia", "cp", cos, "cripto")
+
+
+def tesseles(lang):
+    w = W[lang]
+    cos = capcalera(lang, w["ts"], w["ts_p"]) + f"""
+    <div id="tesseles" class="jc-app ts">
+      <div class="dn-eines">
+        {seg("data-forma", [("quadrat", w["quadrat"]), ("hexagon", w["hexagon"])], w["forma"])}
+        <label class="dn-camp"><input type="checkbox" id="ts-nets"> {w["nets"]}</label>
+      </div>
+      <canvas class="jc-cv jc-mou" id="ts-cv"></canvas>
+      <div class="dn-accions">
+        <button type="button" class="btn dn-primari" id="ts-atzar">{w["atzar"]}</button>
+        <button type="button" class="btn btn-secondary" id="ts-recta">{w["recta"]}</button>
+      </div>
+    </div>
+""" + plec(w["ts_per"], w["ts_per_l"])
+    return _pag(lang, "teselaciones", "ts", cos, "tesseles")
+
+
+def presoner(lang):
+    w = W[lang]
+    cos = capcalera(lang, w["dp"], w["dp_p"]) + f"""
+    <div id="presoner" class="jc-app pr-d">
+      <h2 class="jc-h2">{w["jugar"]}</h2>
+      <div class="dn-eines">
+        <span class="dn-camp">{w["rondes"]}</span>
+        {seg("data-n", [(5, 5), (10, 10), (20, 20)], w["rondes"])}
+        <span class="dn-espai"></span>
+        <button type="button" class="btn btn-secondary" id="pr-nova">{w["nova"]}</button>
+      </div>
+      <p class="kb-msg" id="pr-ronda" role="status"></p>
+      <div class="dn-accions">
+        <button type="button" class="btn dn-primari" id="pr-c">{w["coopera"]}</button>
+        <button type="button" class="btn btn-secondary" id="pr-d">{w["traeix"]}</button>
+      </div>
+      <div class="pr-hist-w"><table class="pr-hist" id="pr-hist"></table></div>
+      <dl class="gl-dades" id="pr-punts"></dl>
+      <h2 class="jc-h2">{w["torneig"]}</h2>
+      <p class="cp-lab">{w["tria"]}</p>
+      <div class="pr-tria" id="pr-tria"></div>
+      <div class="dn-accions">
+        <button type="button" class="btn dn-primari" id="pr-torneig">{w["fes_torneig"]}</button>
+        <button type="button" class="btn btn-secondary" id="pr-evol">{w["fes_evol"]}</button>
+        <label class="dn-camp"><input type="checkbox" id="pr-soroll"> {w["soroll"]}</label>
+      </div>
+      <div class="pr-hist-w"><table class="pr-taula" id="pr-taula"></table></div>
+      <canvas class="jc-cv pr-evo" id="pr-evo"></canvas>
+      <div class="pr-llegenda" id="pr-llegenda"></div>
+    </div>
+""" + plec(w["dp_per"], w["dp_per_l"])
+    return _pag(lang, "dilema-prisionero", "dp", cos, "presoner")
+
+
+def simpson(lang):
+    w = W[lang]
+    cos = capcalera(lang, w["sm"], w["sm_p"]) + f"""
+    <div id="simpson" class="jc-app sm">
+      <div class="dn-eines">
+        {seg("data-ex", [("rinyo", w["rinyo"]), ("bat", w["bat"]), ("propi", w["propi"])], w["ex"])}
+      </div>
+      <div class="pr-hist-w"><table class="sm-taula" id="sm-taula"></table></div>
+      <div class="sm-barres" id="sm-barres"></div>
+      <div class="sm-ll" id="sm-ll"></div>
+      <p class="kb-msg" id="sm-msg" role="status"></p>
+      <p class="qc-estat" id="sm-font"></p>
+    </div>
+""" + plec(w["sm_per"], w["sm_per_l"])
+    return _pag(lang, "simpson", "sm", cos, "simpson")
+
+
+def rattleback(lang):
+    w = W[lang]
+    cos = capcalera(lang, w["rb"], w["rb_p"]) + f"""
+    <div id="rattleback" class="jc-app rb">
+      <div class="dn-eines">
+        {seg("data-tipus", [("celta", w["celta"]), ("tortuga", w["tortuga"]), ("doble", w["doble"])], w["tipus"])}
+      </div>
+      <canvas class="jc-cv jc-mou" id="rb-cv" width="900" height="420"></canvas>
+      <p class="qc-estat" id="rb-estat" aria-live="polite"></p>
+      <p class="kb-msg ok" id="rb-msg" role="status"></p>
+      <div class="dn-accions">
+        <button type="button" class="btn dn-primari" id="rb-horari">{w["horari"]}</button>
+        <button type="button" class="btn dn-primari" id="rb-antihorari">{w["antihorari"]}</button>
+        <button type="button" class="btn btn-secondary" id="rb-toc">{w["toc"]}</button>
+        <button type="button" class="btn btn-secondary" id="rb-costat">{w["costat"]}</button>
+        <button type="button" class="btn btn-secondary" id="rb-atura">{w["atura"]}</button>
+      </div>
+      <canvas class="jc-cv jc-graf" id="rb-gr" width="900" height="220"></canvas>
+    </div>
+""" + plec(w["rb_per"], w["rb_per_l"])
+    return _pag(lang, "rattleback", "rb", cos, "rattleback")
+
+
+def tippe_top(lang):
+    w = W[lang]
+    cos = capcalera(lang, w["tt"], w["tt_p"]) + f"""
+    <div id="tippe-top" class="jc-app tt">
+      <div class="dn-eines">
+        <label class="dn-camp">{w["w"]} <input type="range" id="tt-w" min="30" max="200" step="5" value="150"> <b id="tt-w-val"></b></label>
+        <label class="dn-camp"><input type="checkbox" id="tt-sense"> {w["sense"]}</label>
+        <span class="dn-espai"></span>
+        <button type="button" class="btn dn-primari" id="tt-llanca">{w["llanca"]}</button>
+      </div>
+      <canvas class="jc-cv" id="tt-cv" width="900" height="380"></canvas>
+      <p class="kb-msg" id="tt-msg" role="status"></p>
+      <dl class="gl-dades" id="tt-dades"></dl>
+      <canvas class="jc-cv jc-graf" id="tt-gr" width="900" height="220"></canvas>
+    </div>
+""" + plec(w["tt_per"], w["tt_per_l"])
+    return _pag(lang, "tippe-top", "tt", cos, "tippe-top")
+
+
+def levitro(lang):
+    w = W[lang]
+    cos = capcalera(lang, w["lv"], w["lv_p"]) + f"""
+    <div id="levitron" class="jc-app lv">
+      <div class="dn-eines">
+        <label class="dn-camp">{w["pes"]} <input type="range" id="lv-pes" min="0" max="10" value="5"> <b id="lv-pes-val"></b></label>
+        <label class="dn-camp">{w["gir"]} <input type="range" id="lv-gir" min="5" max="50" value="30"> <b id="lv-gir-val"></b></label>
+        <span class="dn-espai"></span>
+        <button type="button" class="btn dn-primari" id="lv-solta">{w["solta"]}</button>
+      </div>
+      <canvas class="jc-cv" id="lv-cv" width="900" height="480"></canvas>
+      <p class="kb-msg" id="lv-msg" role="status"></p>
+      <dl class="gl-dades" id="lv-dades"></dl>
+      <canvas class="jc-cv jc-graf" id="lv-gr" width="900" height="220"></canvas>
+    </div>
+""" + plec(w["lv_per"], w["lv_per_l"])
+    return _pag(lang, "levitron", "lv", cos, "levitro")
+
+
+NOUS = (("cuatro-colores", quatre_colors), ("mobius", mobius), ("vida", vida), ("fractales", fractals),
+        ("criptografia", cripto), ("teselaciones", tesseles), ("dilema-prisionero", presoner), ("simpson", simpson),
+        ("rattleback", rattleback), ("tippe-top", tippe_top), ("levitron", levitro))
+
+
+
 # ─── Les targetes del racó (l'Àlex, 16/12/2026: «cambiar la vista a cards»).
 # Una sola llista per al hub i per al full de /docencia/ (build_docencia_index.py
 # la importa). Cada joc porta una icona de línia pròpia.
@@ -1103,19 +1755,34 @@ ICONES_JOCS = {
     "buffon": '<path d="M2 6h20M2 12h20M2 18h20M5 15l6-7M13 20l4-11M15 9l6 4"/>',
     "caos": '<path d="M12 3l9 17H3z"/><path d="M7.5 11.5h9M12 20l-4.5-8.5M12 20l4.5-8.5"/>',
     "collatz": '<path d="M3 18l3-9 3 4 3-9 3 7 3-3 3 10"/><circle cx="21" cy="18" r="1.2"/>',
+    "cuatro-colores": '<path d="M3 4h8v8H3zM11 4h10v6H11zM3 12h6v8H3zM9 12h12v8H9z"/><path d="M11 10v2"/>',
+    "mobius": '<path d="M3 12c0-4 4-6 9 0s9 4 9 0-4-6-9 0-9 4-9 0z"/>',
+    "vida": '<rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/><path d="M10.5 4.5h3v3h-3zM16.5 10.5h3v3h-3zM4.5 16.5h3v3h-3zM10.5 16.5h3v3h-3zM16.5 16.5h3v3h-3z" fill="currentColor" stroke="none"/>',
+    "fractales": '<path d="M12 3l9 16H3z"/><path d="M7.5 11h9M12 19l-4.5-8M12 19l4.5-8"/>',
+    "criptografia": '<rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11M12 15v2"/>',
+    "teselaciones": '<path d="M12 2.5l4.5 2.6v5.2L12 12.9l-4.5-2.6V5.1zM7.5 10.3v5.2L3 18.1M16.5 10.3v5.2l4.5 2.6M7.5 15.5L12 18.1l4.5-2.6M12 18.1v3.4"/>',
+    "dilema-prisionero": '<circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><path d="M2 20c0-3 2.2-5.5 5-5.5s5 2.5 5 5.5M12 20c0-3 2.2-5.5 5-5.5s5 2.5 5 5.5"/>',
+    "simpson": '<path d="M3 21h18M5 21v-9M8 21v-6M13 21v-12M16 21v-8"/><path d="M4 7l5 3 5-6 6 4"/>',
+    "rattleback": '<path d="M2.5 13c2-3.5 17-3.5 19 0-2 4-17 4-19 0z"/><path d="M8 6a6 3 0 0 1 8 0M16 6l-.5-1.8M16 6l-1.9.3"/>',
+    "tippe-top": '<circle cx="12" cy="14" r="6.5"/><path d="M12 7.5V3M8 9.5h8"/>',
+    "levitron": '<rect x="3" y="18" width="18" height="3" rx="1"/><path d="M6 10.5h12l-1.5 2h-9zM12 10.5V7M12 12.5v1.5"/><path d="M8 15.5h.01M12 15.5h.01M16 15.5h.01"/>',
 }
 
 
 def fitxes(lang):
     """[(títol de la secció, [(slug, nom, sub, desc)])]."""
-    t, x, y, z = T[lang], X[lang], Y[lang], Z[lang]
+    t, x, y, z, w = T[lang], X[lang], Y[lang], Z[lang], W[lang]
     e = lambda d, k: (d[k], d[k + "_sub"], d[k + "_desc"])
     return [
         (z["sec"], [("cifras", t["diana"], t["diana_sub"], t["diana_desc"])] + [(s, *e(z, k)) for s, k in (
             ("haz-24", "f24"), ("contrarreloj", "cr"), ("cadena", "cd"), ("estimacion", "es"), ("piramide", "pr"), ("ecuaciones", "eq"))]),
-        (t["jocs"], [("konigsberg", *e(x, "kb")), ("hanoi", *e(y, "hanoi")), ("nim", *e(y, "nim"))]),
+        (t["jocs"], [("konigsberg", *e(x, "kb")), ("hanoi", *e(y, "hanoi")), ("nim", *e(y, "nim")),
+                     ("cuatro-colores", *e(w, "qc")), ("criptografia", *e(w, "cp")), ("dilema-prisionero", *e(w, "dp"))]),
         (t["curios"], [("monty-hall", *e(x, "monty")), ("galton", *e(x, "galton")), ("cumpleanos", *e(y, "aniv")),
-                       ("buffon", *e(y, "buffon")), ("caos", *e(y, "caos")), ("collatz", *e(y, "collatz"))]),
+                       ("buffon", *e(y, "buffon")), ("caos", *e(y, "caos")), ("collatz", *e(y, "collatz")),
+                       ("mobius", *e(w, "mb")), ("vida", *e(w, "vd")), ("fractales", *e(w, "fr")),
+                       ("teselaciones", *e(w, "ts")), ("simpson", *e(w, "sm"))]),
+        (w["fis"], [("rattleback", *e(w, "rb")), ("tippe-top", *e(w, "tt")), ("levitron", *e(w, "lv"))]),
     ]
 
 
@@ -1309,7 +1976,7 @@ def main():
         (base / "cifras").mkdir(parents=True, exist_ok=True)
         (base / "index.html").write_text(hub(lang), encoding="utf-8")
         (base / "cifras/index.html").write_text(diana(lang), encoding="utf-8")
-        for slug, fn in (("monty-hall", monty), ("galton", galton), ("konigsberg", konigsberg), ("hanoi", hanoi), ("collatz", collatz), ("cumpleanos", aniversari), ("buffon", buffon), ("caos", caos), ("nim", nim), ("haz-24", fes24), ("contrarreloj", contrarrellotge), ("cadena", cadena), ("estimacion", estimacio), ("piramide", piramide), ("ecuaciones", equacions)):
+        for slug, fn in (("monty-hall", monty), ("galton", galton), ("konigsberg", konigsberg), ("hanoi", hanoi), ("collatz", collatz), ("cumpleanos", aniversari), ("buffon", buffon), ("caos", caos), ("nim", nim), ("haz-24", fes24), ("contrarreloj", contrarrellotge), ("cadena", cadena), ("estimacion", estimacio), ("piramide", piramide), ("ecuaciones", equacions)) + NOUS:
             (base / slug).mkdir(parents=True, exist_ok=True)
             (base / slug / "index.html").write_text(fn(lang), encoding="utf-8")
         print(f"  ✓ {base.relative_to(REPO)}/ (hub i cifras)")
