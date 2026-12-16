@@ -470,30 +470,30 @@ SUBJ_3ESO = {
         {"label_key": "year_picker_label", "value": "3r ESO"},
         {"label": {"es": "Grupo", "ca": "Grup", "en": "Group"}, "value": "C"},
         {"label": {"es": "Idioma", "ca": "Idioma", "en": "Language"}, "value": {"es":"Català","ca":"Català","en":"Catalan"}, "small": True},
-        {"label": {"es": "Unidades", "ca": "Unitats", "en": "Units"}, "value": "—"},
+        {"label": {"es": "Unidades", "ca": "Unitats", "en": "Units"}, "value": "8"},
     ],
     "year_current": "2026–27",
     "materia_filter": "eso-3",
     "units": [
-                # Els reptes de començament de curs són un repàs, no una unitat del
-                # temari: van com a 00 perquè la unitat 1 és la de nombres racionals.
-                {"num":"00","slug":"reptes","title":"Reptes matemàtics",
+                # Totes les matèries comencen a la unitat 1 (l'Àlex, 16/12/2026): els
+                # reptes de començament de curs són la 01, com a la programació d'Aunova.
+                {"num":"01","slug":"reptes","title":"Reptes matemàtics",
                  "desc_l":{"ca":"Revisem 2n d'ESO amb problemes de context: superfícies, volums, litres, percentatges i equacions.",
                            "es":"Repasamos 2.º de ESO con problemas de contexto: superficies, volúmenes, litros, porcentajes y ecuaciones.",
                            "en":"Revising 2nd ESO through real-context problems: areas, volumes, litres, percentages and equations."},
                  "apunts":"/aula/eso-3/apuntes/2627-u-reptes/",
                  "fitxes":"/aula/eso-3/ejercicios/2627-u-reptes/"},
-                {"num":"01","slug":"nombres-racionals","title":"Nombres racionals",
+                {"num":"02","slug":"nombres-racionals","title":"Nombres racionals",
                  "desc_l":{"ca":"Conjunts numèrics, fraccions i la seva representació a la recta, i nombres decimals exactes i periòdics.",
                            "es":"Conjuntos numéricos, fracciones y su representación en la recta, y números decimales exactos y periódicos.",
                            "en":"Number sets, fractions and how to place them on the number line, and terminating and recurring decimals."},
                  "apunts":"/aula/eso-3/apuntes/2627-u-nombres-racionals/"},
-                {"num":"02","slug":"polinomis","title":"Polinomis",
+                {"num":"03","slug":"polinomis","title":"Polinomis",
                  "desc_l":{"ca":"Monomis i polinomis, suma, resta, multiplicació i divisió, i productes notables.",
                            "es":"Monomios y polinomios, suma, resta, multiplicación y división, y productos notables.",
                            "en":"Monomials and polynomials, addition, subtraction, multiplication and division, and special products."},
                  "apunts":"/aula/eso-3/apuntes/2627-u-polinomis/"},
-                {"num":"03","slug":"equacions","title":"Equacions i sistemes",
+                {"num":"04","slug":"equacions","title":"Equacions i sistemes",
                  "desc_l":{"ca":"Equacions de primer i segon grau i sistemes d'equacions de primer grau.",
                            "es":"Ecuaciones de primer y segundo grado y sistemas de ecuaciones de primer grado.",
                            "en":"Linear and quadratic equations and systems of linear equations."},
@@ -525,7 +525,7 @@ SUBJ_4ESO = {
         {"label_key": "year_picker_label", "value": "4t ESO"},
         {"label": {"es": "Grupo", "ca": "Grup", "en": "Group"}, "value": "D"},
         {"label": {"es": "Idioma", "ca": "Idioma", "en": "Language"}, "value": {"es":"Català","ca":"Català","en":"Catalan"}, "small": True},
-        {"label": {"es": "Unidades", "ca": "Unitats", "en": "Units"}, "value": "—"},
+        {"label": {"es": "Unidades", "ca": "Unitats", "en": "Units"}, "value": "8"},
     ],
     "year_current": "2026–27",
     "materia_filter": "eso-4",
@@ -580,17 +580,6 @@ SUBJ_1BTL = {
     ],
     "year_current": "2026–27",
     "materia_filter": "ccss-1btl",
-    # Avís temporal (es mostra mentre `new Date() < expire_iso`).
-    # `expire_iso` és en hora local del navegador (sense Z), així que l'avís
-    # desapareix automàticament a les 00:00 del dia indicat (hora de Barcelona).
-    "notice": {
-        "text": {
-            "es": "<strong>Miércoles 16 de diciembre:</strong> ficha de repaso de <strong>sistemas no lineales y dominios</strong> para la clase. Las soluciones se abren a las 13:00. <a href=\"/aula/ccss-1btl/apuntes/2627-u-funcions/08-repas-16-des.html\" style=\"font-weight:600;color:var(--accent-ink,#047857);white-space:nowrap\">Abrir la ficha &rarr;</a>",
-            "ca": "<strong>Dimecres 16 de desembre:</strong> fitxa de repàs de <strong>sistemes no lineals i dominis</strong> per a la classe. Les solucions s'obren a les 13:00. <a href=\"/ca/aula/ccss-1btl/apuntes/2627-u-funcions/08-repas-16-des.html\" style=\"font-weight:600;color:var(--accent-ink,#047857);white-space:nowrap\">Obre la fitxa &rarr;</a>",
-            "en": "<strong>Wednesday 16 December:</strong> review sheet on <strong>non-linear systems and domains</strong> for the class. The solutions open at 13:00. <a href=\"/en/aula/ccss-1btl/apuntes/2627-u-funcions/08-repas-16-des.html\" style=\"font-weight:600;color:var(--accent-ink,#047857);white-space:nowrap\">Open the sheet &rarr;</a>",
-        },
-        "expire_iso": "2026-12-19T00:00:00",
-    },
     # Units in language of instruction (Catalan), descriptions per language.
     # Keep keys aligned with SUBJ_2ESO so the regular hub renderer can use them.
     # El temari del curs 2026–27 encara no està tancat: de moment només hi ha la
