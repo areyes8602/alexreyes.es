@@ -106,7 +106,10 @@
   const arrel = document.getElementById('elefant');
   if (!arrel) return;
   const $ = q => arrel.querySelector(q);
-  const cv = $('#el-cv'), cx = cv.getContext('2d'); const CW = cv.width = 900, CH = cv.height = 400;
+  const cv = $('#el-cv'), cx = cv.getContext('2d'); const CW = cv.width = 900; let CH = 400, S = 170, K = 1;
+  // En pantalles estretes el llenç es fa més alt i el caminant més gros, perquè es vegi.
+  function mida() { const m = (cv.clientWidth || 900) < 620; CH = cv.height = m ? 700 : 420; S = m ? 300 : 170; K = m ? 2 : 1; cv.style.aspectRatio = CW + ' / ' + CH; }
+  mida(); window.addEventListener('resize', () => { mida(); if (E) dibuixa(); });
   const gv = $('#el-gr'), gx = gv.getContext('2d'); const GW = gv.width = 900, GH = gv.height = 240;
   const f = (x, d) => x.toLocaleString(LOC, { maximumFractionDigits: d, minimumFractionDigits: d });
   const val = id => +$(id).value;
@@ -133,8 +136,8 @@
   function dibuixa() {
     const fosc = document.documentElement.dataset.theme === 'dark';
     cx.clearRect(0, 0, CW, CH);
-    const S = 150, g = E.P.gam, G = geom(), cam = G.H[0];
-    const P = ([x, y]) => { const X = (x - cam) * Math.cos(g) + y * Math.sin(g), Y = -(x - cam) * Math.sin(g) + y * Math.cos(g); return [CW / 2 + X * S, CH - 60 - Y * S]; };
+    const g = E.P.gam, G = geom(), cam = G.H[0];
+    const P = ([x, y]) => { const X = (x - cam) * Math.cos(g) + y * Math.sin(g), Y = -(x - cam) * Math.sin(g) + y * Math.cos(g); return [CW / 2 + X * S, CH - 50 * K - Y * S]; };
     // La rampa, amb ratlles per veure que avança.
     cx.fillStyle = fosc ? '#8a6a46' : '#e6cfa8'; const a = P([cam - 6, 0]), b = P([cam + 6, 0]);
     cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); cx.lineTo(b[0], CH); cx.lineTo(a[0], CH); cx.closePath(); cx.fill();
@@ -152,7 +155,7 @@
       return c;
     }
     // La pota solta (darrere del cos), el cos amb la seva pota i el maluc.
-    pota(G.tB, fosc ? '#9c7a52' : '#b8915f', 13);
+    pota(G.tB, fosc ? '#9c7a52' : '#b8915f', 13 * K);
     const ang = -g + G.tA, R = 0.42 * S;
     cx.save(); cx.translate(hip[0], hip[1]); cx.rotate(ang);
     cx.fillStyle = fosc ? '#d8bb8e' : '#e9d2a8'; cx.strokeStyle = fosc ? '#a98a5c' : '#c6a673'; cx.lineWidth = 2;
@@ -163,19 +166,19 @@
     cx.beginPath(); cx.moveTo(R * 1.5, -R * 0.4); cx.quadraticCurveTo(R * 1.85, R * 0.1, R * 1.6, R * 0.75); cx.lineTo(R * 1.45, R * 0.7); cx.quadraticCurveTo(R * 1.6, R * 0.15, R * 1.3, -R * 0.15); cx.closePath(); cx.fill(); cx.stroke();
     cx.fillStyle = '#222'; cx.beginPath(); cx.arc(R * 1.32, -R * 0.68, 3, 0, 2 * Math.PI); cx.fill();
     cx.restore();
-    pota(G.tA, fosc ? '#c7a679' : '#d6b282', 15);
-    cx.fillStyle = fosc ? '#eee' : '#333'; cx.beginPath(); cx.arc(hip[0], hip[1], 5, 0, 2 * Math.PI); cx.fill();
+    pota(G.tA, fosc ? '#c7a679' : '#d6b282', 15 * K);
+    cx.fillStyle = fosc ? '#eee' : '#333'; cx.beginPath(); cx.arc(hip[0], hip[1], 5 * K, 0, 2 * Math.PI); cx.fill();
     // El centre de curvatura del peu que recolza (creu blava) i el centre de masses (punt negre).
     const cc = P(G.C1), cm = P(G.cm);
-    cx.strokeStyle = '#2563eb'; cx.lineWidth = 1.2; cx.setLineDash([4, 4]); cx.beginPath(); cx.arc(cc[0], cc[1], G.r * S, 0, 2 * Math.PI); cx.stroke(); cx.setLineDash([]);
-    cx.lineWidth = 3; cx.beginPath(); cx.moveTo(cc[0] - 9, cc[1]); cx.lineTo(cc[0] + 9, cc[1]); cx.moveTo(cc[0], cc[1] - 9); cx.lineTo(cc[0], cc[1] + 9); cx.stroke();
-    cx.fillStyle = fosc ? '#fff' : '#111'; cx.strokeStyle = fosc ? '#111' : '#fff'; cx.lineWidth = 2.5;
-    cx.beginPath(); cx.arc(cm[0], cm[1], 7, 0, 2 * Math.PI); cx.fill(); cx.stroke();
-    cx.font = '13px system-ui, sans-serif'; cx.textAlign = 'left';
-    cx.fillStyle = '#2563eb'; cx.fillText(TX.cc, cc[0] + 13, cc[1] - 6);
-    cx.fillStyle = fosc ? '#eee' : '#111'; cx.fillText(TX.cm, cm[0] + 12, cm[1] + 16);
-    cx.fillStyle = fosc ? '#ddd' : '#555'; cx.font = '14px system-ui, sans-serif';
-    cx.fillText(`${TX.pend}: ${f(g * 180 / Math.PI, 1)}° (${f(Math.tan(g) * 100, 1)} %)`, 16, 24);
+    cx.strokeStyle = '#2563eb'; cx.lineWidth = 1.2 * K; cx.setLineDash([4 * K, 4 * K]); cx.beginPath(); cx.arc(cc[0], cc[1], G.r * S, 0, 2 * Math.PI); cx.stroke(); cx.setLineDash([]);
+    const k9 = 9 * K; cx.lineWidth = 3 * K; cx.beginPath(); cx.moveTo(cc[0] - k9, cc[1]); cx.lineTo(cc[0] + k9, cc[1]); cx.moveTo(cc[0], cc[1] - k9); cx.lineTo(cc[0], cc[1] + k9); cx.stroke();
+    cx.fillStyle = fosc ? '#fff' : '#111'; cx.strokeStyle = fosc ? '#111' : '#fff'; cx.lineWidth = 2.5 * K;
+    cx.beginPath(); cx.arc(cm[0], cm[1], 7 * K, 0, 2 * Math.PI); cx.fill(); cx.stroke();
+    cx.font = (13 * K) + 'px system-ui, sans-serif'; cx.textAlign = 'left';
+    cx.fillStyle = '#2563eb'; cx.fillText(TX.cc, cc[0] + 13 * K, cc[1] - 6 * K);
+    cx.fillStyle = fosc ? '#eee' : '#111'; cx.fillText(TX.cm, cm[0] + 12 * K, cm[1] + 16 * K);
+    cx.fillStyle = fosc ? '#ddd' : '#555'; cx.font = (14 * K) + 'px system-ui, sans-serif';
+    cx.fillText(`${TX.pend}: ${f(g * 180 / Math.PI, 1)}° (${f(Math.tan(g) * 100, 1)} %)`, 16 * K, 26 * K);
   }
   function grafica() {
     const fosc = document.documentElement.dataset.theme === 'dark';
