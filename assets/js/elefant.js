@@ -1,170 +1,266 @@
-// ─── L'ELEFANT QUE CAMINA RAMPA AVALL, al racó «Jocs i curiositats» (/docencia/juegos/elefante-rampa/).
-// Un caminant passiu: sense motor ni molla, només la gravetat i una rampa. Model del
-// «caminant més senzill» (Garcia, Chatterjee, Ruina i Coleman, 1998): una massa al maluc,
-// dues cames sense massa, la de suport fa de pèndol invertit i l'altra de pèndol; a cada
-// cop de taló es canvien els papers. Amb poca pendent fa passos iguals; amb més, alterna
-// passos llargs i curts, després es torna caòtic i acaba caient.
+// ─── EL CAMINANT DE LA RAMPA, al racó «Jocs i curiositats» (/docencia/juegos/elefante-rampa/).
+// Una joguina de fusta (l'elefant, però pot ser qualsevol figura) que baixa un pla inclinat
+// sense motor. Una pota va fixa al cos i l'altra penja d'un eix i es balanceja sola. Els peus
+// són arcs de circumferència que rodolen sense lliscar sobre la rampa: el que mana és on és
+// el centre de curvatura d'aquest arc respecte del centre de masses.
+// Model pla (de perfil): dues barres articulades al maluc; la del cos porta la massa del cos
+// (a a1 del maluc), la solta té massa m2 a a2. Fase de suport: el peu que recolza rodola;
+// cop de peu: es conserva el moment respecte del punt de contacte nou i es canvien els papers.
+// Equacions de Lagrange deduïdes amb sympy (cama = 1, g = 1, angles des de la normal a la rampa).
 (function () {
   'use strict';
   const L = (typeof document !== 'undefined' && document.documentElement.lang || 'es').slice(0, 2);
   const LOC = L === 'en' ? 'en-US' : L;
   const TT = {
-    es: { pend: 'Pendiente', passos: 'Pasos', llarg: 'Último paso', vel: 'Velocidad', igual: 'Anda con pasos iguales.', dos: 'Alterna un paso largo y uno corto.',
-      caos: 'Los pasos ya no se repiten: es caótico.', cau: 'Se ha caído. Prueba otra pendiente o suéltalo otra vez.', pla: 'En llano pierde energía en cada paso y se para.', pas: 'paso', ang: 'ángulo de cada paso',
-      diag: 'Ángulo de los pasos según la pendiente', calc: 'Calculando…' },
-    ca: { pend: 'Pendent', passos: 'Passos', llarg: 'Últim pas', vel: 'Velocitat', igual: 'Camina amb passos iguals.', dos: 'Alterna un pas llarg i un de curt.',
-      caos: 'Els passos ja no es repeteixen: és caòtic.', cau: 'Ha caigut. Prova un altre pendent o torna\'l a deixar anar.', pla: 'En pla perd energia a cada pas i s\'atura.', pas: 'pas', ang: 'angle de cada pas',
-      diag: 'Angle dels passos segons el pendent', calc: 'Calculant…' },
-    en: { pend: 'Slope', passos: 'Steps', llarg: 'Last step', vel: 'Speed', igual: 'It walks with equal steps.', dos: 'It alternates a long step and a short one.',
-      caos: 'The steps no longer repeat: it is chaotic.', cau: 'It has fallen over. Try another slope or let it go again.', pla: 'On the flat it loses energy at every step and stops.', pas: 'step', ang: 'angle of each step',
-      diag: 'Step angle against slope', calc: 'Calculating…' },
+    es: { nom: (d, sota) => `El centro de masas está ${d} cm ${sota ? 'por debajo' : 'por encima'} del centro de curvatura${sota ? ': aunque esté debajo, si el margen es pequeño o el paso no encaja, también puede caer' : ''}.`, pend: 'Pendiente', passos: 'Pasos', llarg: 'Último paso', vel: 'Velocidad', cm: 'centro de masas', cc: 'centro de curvatura', entre: 'entre patas',
+      igual: 'Anda con pasos iguales.', dos: 'Alterna un paso largo y uno corto: una pata es distinta de la otra.', caos: 'Los pasos ya no se repiten: es caótico.',
+      cau: 'Se ha caído. Prueba otros valores o suéltalo otra vez.', para: 'Se ha parado: pierde más energía en cada pisada de la que gana bajando.',
+      sota: d => `El centro de masas está ${d} cm por debajo del centro de curvatura: como un tentetieso, si lo inclinas vuelve.`,
+      sobre: d => `El centro de masas está ${d} cm por encima del centro de curvatura: es un péndulo invertido y se cae con facilidad.`,
+      pas: 'paso', ang: 'ángulo de cada paso', diag: 'Ángulo de los pasos según la pendiente (con los pies y el peso de ahora)', calc: 'Calculando…' },
+    ca: { nom: (d, sota) => `El centre de masses és ${d} cm ${sota ? 'per sota' : 'per sobre'} del centre de curvatura${sota ? ': encara que sigui a sota, si el marge és petit o el pas no encaixa, també pot caure' : ''}.`, pend: 'Pendent', passos: 'Passos', llarg: 'Últim pas', vel: 'Velocitat', cm: 'centre de masses', cc: 'centre de curvatura', entre: 'entre potes',
+      igual: 'Camina amb passos iguals.', dos: 'Alterna un pas llarg i un de curt: una pota és diferent de l\'altra.', caos: 'Els passos ja no es repeteixen: és caòtic.',
+      cau: 'Ha caigut. Prova altres valors o torna\'l a deixar anar.', para: 'S\'ha aturat: perd més energia a cada trepitjada de la que guanya baixant.',
+      sota: d => `El centre de masses és ${d} cm per sota del centre de curvatura: com un ninot que no cau, si l'inclines torna.`,
+      sobre: d => `El centre de masses és ${d} cm per sobre del centre de curvatura: és un pèndol invertit i cau amb facilitat.`,
+      pas: 'pas', ang: 'angle de cada pas', diag: 'Angle dels passos segons el pendent (amb els peus i el pes d\'ara)', calc: 'Calculant…' },
+    en: { nom: (d, sota) => `The centre of mass is ${d} cm ${sota ? 'below' : 'above'} the centre of curvature${sota ? ': even below it, if the margin is small or the step does not fit, it can still fall' : ''}.`, pend: 'Slope', passos: 'Steps', llarg: 'Last step', vel: 'Speed', cm: 'centre of mass', cc: 'centre of curvature', entre: 'between legs',
+      igual: 'It walks with equal steps.', dos: 'It alternates a long step and a short one: one leg is different from the other.', caos: 'The steps no longer repeat: it is chaotic.',
+      cau: 'It has fallen over. Try other values or let it go again.', para: 'It has stopped: each footfall loses more energy than going down gives it.',
+      sota: d => `The centre of mass is ${d} cm below the centre of curvature: like a roly-poly toy, if you tilt it, it comes back.`,
+      sobre: d => `The centre of mass is ${d} cm above the centre of curvature: it is an upside-down pendulum and falls over easily.`,
+      pas: 'step', ang: 'angle of each step', diag: 'Step angle against slope (with the current feet and weight)', calc: 'Calculating…' },
   };
   const TX = TT[L] || TT.es;
+  const CAMA = 6;   // cm: la llargada de la pota de la joguina
 
-  // ── Model adimensional (cama = 1, g = 1). s = [θ, θ', φ, φ']: θ, cama de suport respecte
-  // de la normal a la rampa; φ, angle entre les cames; γ, pendent (rad).
-  function deriv(s, g) { const [th, w, ph, v] = s, a = Math.sin(th - g); return [w, a, v, a + w * w * Math.sin(ph) - Math.cos(th - g) * Math.sin(ph)]; }
-  function rk(s, g, h) {
-    const k1 = deriv(s, g), k2 = deriv(s.map((x, i) => x + h / 2 * k1[i]), g), k3 = deriv(s.map((x, i) => x + h / 2 * k2[i]), g), k4 = deriv(s.map((x, i) => x + h * k3[i]), g);
+  // ── Paràmetres: rho (radi dels peus), a1 (centre de masses del cos sota el maluc), m2 (pota solta).
+  // legs[0] = el cos amb la seva pota, legs[1] = la pota solta: [massa, distància al maluc, inèrcia].
+  function params(rho, hcm, m2, gam) { return { rho, gam, legs: [[1, 1 - hcm, 0.02], [m2, 0.6, 0.01 * m2]] }; }
+  function coefs(s, P, st) {
+    const [t1, w1, t2, w2] = s, A = P.legs[st], B = P.legs[1 - st], r = P.rho, g = P.gam;
+    const m1 = A[0], a1 = A[1], I1 = A[2], m2 = B[0], a2 = B[1], I2 = B[2], q = 1 - r, S = Math.sin, C = Math.cos;
+    return { t1, w1, t2, w2, r, g, m1, a1, I1, m2, a2, I2, q, S, C };
+  }
+  function deriv(s, P, st) {
+    const { t1, w1, t2, w2, r, g, m1, a1, I1, m2, a2, I2, q, S, C } = coefs(s, P, st);
+    const M11 = I1 + m1 * ((a1 - q) ** 2 * S(t1) ** 2 + (-a1 * C(t1) + r + q * C(t1)) ** 2) + m2 * (q * q * S(t1) ** 2 + (r + q * C(t1)) ** 2);
+    const M12 = -a2 * m2 * (C(t1 - t2) + r * C(t2) - r * C(t1 - t2)), M22 = I2 + a2 * a2 * m2;
+    const f1 = -a1 * m1 * S(g + t1) - a1 * m1 * r * w1 * w1 * S(t1) + a2 * m2 * w2 * w2 * S(t1 - t2) - a2 * m2 * r * w2 * w2 * S(t2) - a2 * m2 * r * w2 * w2 * S(t1 - t2)
+      + (m1 + m2) * S(g + t1) + (m1 + m2) * r * S(g) - (m1 + m2) * r * S(g + t1) + (m1 + m2) * r * (1 - r) * w1 * w1 * S(t1);
+    const f2 = a2 * m2 * (-S(g + t2) - w1 * w1 * q * S(t1 - t2));
+    const det = M11 * M22 - M12 * M12;
+    return [w1, (f1 * M22 - f2 * M12) / det, w2, (M11 * f2 - M12 * f1) / det];
+  }
+  function rk(s, P, st, h) {
+    const k1 = deriv(s, P, st), k2 = deriv(s.map((x, i) => x + h / 2 * k1[i]), P, st), k3 = deriv(s.map((x, i) => x + h / 2 * k2[i]), P, st), k4 = deriv(s.map((x, i) => x + h * k3[i]), P, st);
     return s.map((x, i) => x + h / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]));
   }
-  const xoc = n => { const th = n[0], c = Math.cos(2 * th); return [-th, c * n[1], -2 * th, c * (1 - c) * n[1]]; };
-  const taló = (a, b) => a[0] < -0.05 && a[2] - 2 * a[0] < 0 && b[2] - 2 * b[0] >= 0;
-  // Avança h; si hi ha cop de taló dins de l'interval, el localitza per bisecció.
-  function avança(s, g, h) {
-    const n = rk(s, g, h);
-    if (!taló(s, n)) return { s: n, pas: false };
+  // Sistema lineal petit (eliminació de Gauss amb pivot).
+  function resol(A, b) {
+    const n = b.length, M = A.map((f, i) => f.concat([b[i]]));
+    for (let c = 0; c < n; c++) {
+      let p = c; for (let i = c + 1; i < n; i++) if (Math.abs(M[i][c]) > Math.abs(M[p][c])) p = i;
+      [M[c], M[p]] = [M[p], M[c]];
+      for (let i = c + 1; i < n; i++) { const k = M[i][c] / M[c][c]; for (let j = c; j <= n; j++) M[i][j] -= k * M[c][j]; }
+    }
+    const x = new Array(n).fill(0);
+    for (let i = n - 1; i >= 0; i--) { let s = M[i][n]; for (let j = i + 1; j < n; j++) s -= M[i][j] * x[j]; x[i] = s / M[i][i]; }
+    return x;
+  }
+  // Cop de peu: el peu que es balancejava toca a terra i es queda rodolant; es canvien els papers.
+  function impacte(s, P, st) {
+    const { t1, w1, t2, w2, r, m1, a1, I1, m2, a2, I2, q, S, C } = coefs(s, P, st), M = m1 + m2;
+    const Hv = [(r + q * C(t1)) * w1, -q * S(t1) * w1], qd = [Hv[0], Hv[1], w1, w2];
+    const De = [[M, 0, -a1 * m1 * C(t1), -a2 * m2 * C(t2)], [0, M, a1 * m1 * S(t1), a2 * m2 * S(t2)], [-a1 * m1 * C(t1), a1 * m1 * S(t1), I1 + a1 * a1 * m1, 0], [-a2 * m2 * C(t2), a2 * m2 * S(t2), 0, I2 + a2 * a2 * m2]];
+    const J = [[1, 0, 0, -r - q * C(t2)], [0, 1, 0, q * S(t2)]];
+    const K = [], b = [];
+    for (let i = 0; i < 4; i++) { K.push(De[i].concat([-J[0][i], -J[1][i]])); b.push(De[i].reduce((a, v, j) => a + v * qd[j], 0)); }
+    for (let i = 0; i < 2; i++) { K.push(J[i].concat([0, 0])); b.push(0); }
+    const x = resol(K, b);
+    return [t2, x[3], t1, x[2]];
+  }
+  const creua = (a, b) => b[0] > 0.02 && b[2] < -0.02 && (a[0] + a[2]) * (b[0] + b[2]) <= 0;
+  // Avança h; si hi ha cop de peu dins de l'interval, el troba per bisecció.
+  function avança(s, P, st, h) {
+    const n = rk(s, P, st, h);
+    if (!creua(s, n)) return { s: n, pas: false };
     let lo = 0, hi = h;
-    for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2, q = rk(s, g, m); if (q[2] - 2 * q[0] >= 0) hi = m; else lo = m; }
-    return { s: xoc(rk(s, g, hi)), pas: true, th: rk(s, g, hi)[0], resta: h - hi };
+    for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2, q = rk(s, P, st, m); if ((q[0] + q[2]) * (s[0] + s[2]) <= 0) hi = m; else lo = m; }
+    const p = rk(s, P, st, hi);
+    return { s: impacte(p, P, st), pas: true, pre: p, resta: h - hi };
   }
-  const caigut = s => Math.abs(s[0]) > 1.2 || (s[0] > 0.6 && s[1] > 0);
-  function passos(g, n, s) {   // per al diagrama: n passos i els angles
-    const out = []; s = s || [0.2, -0.2, 0.4, -0.2 * (1 - Math.cos(0.4))];
-    for (let k = 0; k < n; k++) { let t = 0, r; do { r = avança(s, g, 0.01); s = r.s; t += 0.01; if (caigut(s) || t > 30) return { out, s: null }; } while (!r.pas); out.push(s[0]); }
-    return { out, s };
+  const caigut = s => Math.abs(s[0]) > 1.2 || Math.abs(s[2] - s[0]) > 2.2;
+  const INICI = [-0.15, 0.15, 0.15, 0];
+  function passos(P, n, s0) {
+    const out = []; let s = (s0 || INICI).slice(), st = 0;
+    for (let k = 0; k < n; k++) {
+      let t = 0, r;
+      do { r = avança(s, P, st, 0.01); s = r.s; t += 0.01; if (caigut(s) || t > 25) return { out, s: null }; } while (!r.pas);
+      out.push(r.pre[0]); st = 1 - st;
+    }
+    return { out, s, st };
   }
-  function inici0(g) { let s = null; for (let gg = 0.004; gg < g; gg += 0.0005) { const r = passos(gg, 30, s && s.slice()); if (r.s) s = r.s; } return s; }
-  if (typeof module !== 'undefined') { module.exports = { avança, passos, caigut, inici0 }; return; }
+  if (typeof module !== 'undefined') { module.exports = { params, avança, passos, impacte, deriv }; return; }
 
   const arrel = document.getElementById('elefant');
   if (!arrel) return;
   const $ = q => arrel.querySelector(q);
-  const cv = $('#el-cv'), cx = cv.getContext('2d'); const CW = cv.width = 900, CH = cv.height = 380;
+  const cv = $('#el-cv'), cx = cv.getContext('2d'); const CW = cv.width = 900, CH = cv.height = 400;
   const gv = $('#el-gr'), gx = gv.getContext('2d'); const GW = gv.width = 900, GH = gv.height = 240;
   const f = (x, d) => x.toLocaleString(LOC, { maximumFractionDigits: d, minimumFractionDigits: d });
-  const gam = () => +$('#el-g').value / 10000;
-  // L'estat de partida: a prop del pas periòdic de cada pendent (s'acosta sol si és estable).
-  // Es puja el pendent a poc a poc des d'un pas conegut, i l'estat queda sobre el pas de γ.
-  const inici = g => {
-    let s = null;
-    for (let gg = 0.004; gg < g; gg += 0.0005) { const r = passos(gg, 30, s && s.slice()); if (r.s) s = r.s; }
-    return s || [0.2, -0.2, 0.4, -0.2 * (1 - Math.cos(0.4))];
-  };
+  const val = id => +$(id).value;
+  const llegeix = () => params(val('#el-r') / 100, val('#el-h') / 100, val('#el-m') / 100, val('#el-g') / 1000);
   let E;
-  function solta() { const g = gam(); E = { g, s: inici(g), peu: 0, t: 0, n: 0, hist: [], cau: false, mode: 'graf', diag: null }; }
+  function solta() { const P = llegeix(); E = { P, s: INICI.slice(), st: 0, x0: 0, t: 0, tp: 0, n: 0, hist: [], cau: false, para: false, mode: E ? E.mode : 'graf', diag: null, xi: null }; }
   solta();
-
+  function etiquetes() {
+    $('#el-g-val').textContent = f(val('#el-g') / 1000 * 180 / Math.PI, 1) + '°';
+    $('#el-r-val').textContent = f(val('#el-r') / 100 * CAMA, 1) + ' cm';
+    $('#el-h-val').textContent = f(val('#el-h') / 100 * CAMA, 1) + ' cm';
+    $('#el-m-val').textContent = f(val('#el-m'), 0) + ' %';
+  }
+  // Posicions (al marc de la rampa) a partir de l'estat.
+  function geom() {
+    const P = E.P, r = P.rho, q = 1 - r, [t1, , t2] = E.s;
+    const C1 = [E.x0 + r * t1, r], H = [C1[0] + q * Math.sin(t1), C1[1] + q * Math.cos(t1)];
+    const tA = E.st === 0 ? t1 : t2, tB = E.st === 0 ? t2 : t1;
+    const u = t => [Math.sin(t), Math.cos(t)];
+    const A = P.legs[0], B = P.legs[1], pA = [H[0] - A[1] * u(tA)[0], H[1] - A[1] * u(tA)[1]], pB = [H[0] - B[1] * u(tB)[0], H[1] - B[1] * u(tB)[1]];
+    const cm = [(A[0] * pA[0] + B[0] * pB[0]) / (A[0] + B[0]), (A[0] * pA[1] + B[0] * pB[1]) / (A[0] + B[0])];
+    return { H, C1, tA, tB, cm, r, q };
+  }
   function dibuixa() {
     const fosc = document.documentElement.dataset.theme === 'dark';
     cx.clearRect(0, 0, CW, CH);
-    const S = 120, g = E.g, [th, , ph] = E.s;
-    // Coordenades de la rampa (x avall per la rampa, y perpendicular) → pantalla.
-    const hipR = [E.peu - Math.sin(th), Math.cos(th)];
-    const cam = hipR[0];
-    const P = ([x, y]) => { const X = (x - cam) * Math.cos(g) + y * Math.sin(g), Y = -(x - cam) * Math.sin(g) + y * Math.cos(g); return [CW / 2 + X * S, CH - 70 - Y * S]; };
+    const S = 150, g = E.P.gam, G = geom(), cam = G.H[0];
+    const P = ([x, y]) => { const X = (x - cam) * Math.cos(g) + y * Math.sin(g), Y = -(x - cam) * Math.sin(g) + y * Math.cos(g); return [CW / 2 + X * S, CH - 60 - Y * S]; };
     // La rampa, amb ratlles per veure que avança.
-    cx.fillStyle = fosc ? '#8a6a46' : '#e6cfa8'; const a = P([cam - 5, 0]), b = P([cam + 5, 0]);
+    cx.fillStyle = fosc ? '#8a6a46' : '#e6cfa8'; const a = P([cam - 6, 0]), b = P([cam + 6, 0]);
     cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); cx.lineTo(b[0], CH); cx.lineTo(a[0], CH); cx.closePath(); cx.fill();
     cx.strokeStyle = fosc ? '#6b5236' : '#c9ad80'; cx.lineWidth = 1;
-    for (let k = Math.floor(cam - 5); k <= cam + 5; k += 0.5) { const p = P([k, 0]), q = P([k, -0.15]); cx.beginPath(); cx.moveTo(p[0], p[1]); cx.lineTo(q[0], q[1]); cx.stroke(); }
-    const hip = P(hipR), peuS = P([E.peu, 0]), peuL = P([hipR[0] + Math.sin(th - ph), hipR[1] - Math.cos(th - ph)]);
-    // Dues parelles de potes (davant i darrere): cada parella fa d'una cama del model.
-    const D = 0.3 * S;
-    const cama = (p, col) => { cx.strokeStyle = col; cx.lineWidth = 12; cx.lineCap = 'round'; for (const d of [-D, D]) { cx.beginPath(); cx.moveTo(hip[0] + d, hip[1]); cx.lineTo(p[0] + d, p[1]); cx.stroke(); } };
-    cama(peuL, fosc ? '#9c7a52' : '#c8a676');
-    // El cos: un disc de fusta amb l'orella, l'ull i la trompa (rodó com el de fusta).
-    const ang = -g, R = 0.62 * S, C = [hip[0], hip[1] - R * 0.35];
-    cx.save(); cx.translate(C[0], C[1]); cx.rotate(ang);
+    for (let k = Math.floor(cam - 6); k <= cam + 6; k += 0.5) { const p = P([k, 0]), q = P([k, -0.15]); cx.beginPath(); cx.moveTo(p[0], p[1]); cx.lineTo(q[0], q[1]); cx.stroke(); }
+    const u = t => [Math.sin(t), Math.cos(t)], hip = P(G.H);
+    // Una pota: barra del maluc al peu i el peu, un arc de radi rho al voltant del seu centre.
+    function pota(t, col, gruix) {
+      const c = [G.H[0] - G.q * u(t)[0], G.H[1] - G.q * u(t)[1]], peu = [c[0] - G.r * u(t)[0], c[1] - G.r * u(t)[1]];
+      cx.strokeStyle = col; cx.lineCap = 'round'; cx.lineWidth = gruix;
+      cx.beginPath(); cx.moveTo(hip[0], hip[1]); const pp = P(peu); cx.lineTo(pp[0], pp[1]); cx.stroke();
+      const da = Math.min(0.9, 0.32 / G.r); cx.lineWidth = gruix * 0.8; cx.beginPath();
+      for (let i = 0; i <= 24; i++) { const ang = t - da + 2 * da * i / 24, q = P([c[0] - G.r * Math.sin(ang), c[1] - G.r * Math.cos(ang)]); i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1]); }
+      cx.stroke();
+      return c;
+    }
+    // La pota solta (darrere del cos), el cos amb la seva pota i el maluc.
+    pota(G.tB, fosc ? '#9c7a52' : '#b8915f', 13);
+    const ang = -g + G.tA, R = 0.42 * S;
+    cx.save(); cx.translate(hip[0], hip[1]); cx.rotate(ang);
     cx.fillStyle = fosc ? '#d8bb8e' : '#e9d2a8'; cx.strokeStyle = fosc ? '#a98a5c' : '#c6a673'; cx.lineWidth = 2;
-    cx.beginPath(); cx.arc(0, 0, R, 0, 2 * Math.PI); cx.fill(); cx.stroke();
-    cx.fillStyle = fosc ? '#6e4b30' : '#7a5236'; cx.beginPath(); cx.ellipse(R * 0.12, -R * 0.1, R * 0.28, R * 0.5, 0.35, 0, 2 * Math.PI); cx.fill();
-    cx.fillStyle = fosc ? '#d8bb8e' : '#e9d2a8'; cx.beginPath(); cx.moveTo(R * 0.72, R * 0.1); cx.quadraticCurveTo(R * 1.05, R * 0.35, R * 0.92, R * 1.05); cx.lineTo(R * 0.78, R * 1.02); cx.quadraticCurveTo(R * 0.82, R * 0.5, R * 0.62, R * 0.42); cx.closePath(); cx.fill(); cx.stroke();
-    cx.fillStyle = '#222'; cx.beginPath(); cx.arc(R * 0.68, -R * 0.05, 3, 0, 2 * Math.PI); cx.fill();
-    cx.strokeStyle = fosc ? '#bba27a' : '#b39466'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(-R * 0.98, 0); cx.quadraticCurveTo(-R * 1.2, R * 0.2, -R * 1.15, R * 0.45); cx.stroke();
+    cx.beginPath(); cx.ellipse(0, -R * 0.15, R * 1.15, R * 0.78, 0, 0, 2 * Math.PI); cx.fill(); cx.stroke();
+    cx.beginPath(); cx.arc(R * 1.15, -R * 0.55, R * 0.5, 0, 2 * Math.PI); cx.fill(); cx.stroke();
+    cx.fillStyle = fosc ? '#6e4b30' : '#7a5236'; cx.beginPath(); cx.ellipse(R * 0.95, -R * 0.55, R * 0.22, R * 0.38, 0.3, 0, 2 * Math.PI); cx.fill();
+    cx.fillStyle = fosc ? '#d8bb8e' : '#e9d2a8'; cx.strokeStyle = fosc ? '#a98a5c' : '#c6a673';
+    cx.beginPath(); cx.moveTo(R * 1.5, -R * 0.4); cx.quadraticCurveTo(R * 1.85, R * 0.1, R * 1.6, R * 0.75); cx.lineTo(R * 1.45, R * 0.7); cx.quadraticCurveTo(R * 1.6, R * 0.15, R * 1.3, -R * 0.15); cx.closePath(); cx.fill(); cx.stroke();
+    cx.fillStyle = '#222'; cx.beginPath(); cx.arc(R * 1.32, -R * 0.68, 3, 0, 2 * Math.PI); cx.fill();
     cx.restore();
-    cama(peuS, fosc ? '#c7a679' : '#dcbb8a');
-    cx.fillStyle = fosc ? '#ddd' : '#555'; cx.font = '14px system-ui, sans-serif'; cx.textAlign = 'left';
-    cx.fillText(`${TX.pend}: ${f(g * 180 / Math.PI, 2)}° (${f(Math.tan(g) * 100, 2)} %)`, 16, 24);
+    pota(G.tA, fosc ? '#c7a679' : '#d6b282', 15);
+    cx.fillStyle = fosc ? '#eee' : '#333'; cx.beginPath(); cx.arc(hip[0], hip[1], 5, 0, 2 * Math.PI); cx.fill();
+    // El centre de curvatura del peu que recolza (creu blava) i el centre de masses (punt negre).
+    const cc = P(G.C1), cm = P(G.cm);
+    cx.strokeStyle = '#2563eb'; cx.lineWidth = 1.2; cx.setLineDash([4, 4]); cx.beginPath(); cx.arc(cc[0], cc[1], G.r * S, 0, 2 * Math.PI); cx.stroke(); cx.setLineDash([]);
+    cx.lineWidth = 3; cx.beginPath(); cx.moveTo(cc[0] - 9, cc[1]); cx.lineTo(cc[0] + 9, cc[1]); cx.moveTo(cc[0], cc[1] - 9); cx.lineTo(cc[0], cc[1] + 9); cx.stroke();
+    cx.fillStyle = fosc ? '#fff' : '#111'; cx.strokeStyle = fosc ? '#111' : '#fff'; cx.lineWidth = 2.5;
+    cx.beginPath(); cx.arc(cm[0], cm[1], 7, 0, 2 * Math.PI); cx.fill(); cx.stroke();
+    cx.font = '13px system-ui, sans-serif'; cx.textAlign = 'left';
+    cx.fillStyle = '#2563eb'; cx.fillText(TX.cc, cc[0] + 13, cc[1] - 6);
+    cx.fillStyle = fosc ? '#eee' : '#111'; cx.fillText(TX.cm, cm[0] + 12, cm[1] + 16);
+    cx.fillStyle = fosc ? '#ddd' : '#555'; cx.font = '14px system-ui, sans-serif';
+    cx.fillText(`${TX.pend}: ${f(g * 180 / Math.PI, 1)}° (${f(Math.tan(g) * 100, 1)} %)`, 16, 24);
   }
   function grafica() {
     const fosc = document.documentElement.dataset.theme === 'dark';
     gx.clearRect(0, 0, GW, GH);
-    const ml = 56, mr = 12, mt = 26, mb = 30, W = GW - ml - mr, Hh = GH - mt - mb;
+    const ml = 56, mr = 12, mt = 26, mb = 30, W = GW - ml - mr, Hh = GH - mt - mb, AM = 0.5;
     gx.font = '13px system-ui, sans-serif'; gx.strokeStyle = fosc ? '#555' : '#ddd'; gx.fillStyle = fosc ? '#bbb' : '#666'; gx.lineWidth = 1;
-    const Y = a => mt + Hh - (a - 0.1) / 0.18 * Hh;
-    gx.beginPath(); for (const a of [0.1, 0.15, 0.2, 0.25]) { gx.moveTo(ml, Y(a)); gx.lineTo(ml + W, Y(a)); } gx.stroke();
-    gx.textAlign = 'right'; for (const a of [0.1, 0.15, 0.2, 0.25]) gx.fillText(f(2 * a * 180 / Math.PI, 0) + '°', ml - 6, Y(a) + 4);
+    const Y = a => mt + Hh - a / AM * Hh, marques = [0, 0.1, 0.2, 0.3, 0.4, 0.5];
+    gx.beginPath(); for (const a of marques) { gx.moveTo(ml, Y(a)); gx.lineTo(ml + W, Y(a)); } gx.stroke();
+    gx.textAlign = 'right'; for (const a of marques) gx.fillText(f(2 * a * 180 / Math.PI, 0) + '°', ml - 6, Y(a) + 4);
     gx.textAlign = 'left';
     if (E.mode === 'diag') {
       gx.fillText(TX.diag, ml, 16);
-      const X = g => ml + g / 0.02 * W;
-      gx.textAlign = 'center'; for (const g of [0, 0.005, 0.01, 0.015, 0.02]) gx.fillText(f(g * 180 / Math.PI, 2) + '°', X(g), GH - 10);
+      const X = g => ml + g / 0.1 * W;
+      gx.textAlign = 'center'; for (const g of [0, 0.02, 0.04, 0.06, 0.08, 0.1]) gx.fillText(f(g * 180 / Math.PI, 1) + '°', X(g), GH - 10);
       if (!E.diag) { gx.fillText(TX.calc, ml + W / 2, mt + Hh / 2); return; }
       gx.fillStyle = fosc ? '#8fb3ff' : '#2a5bd7';
-      for (const [g, a] of E.diag) gx.fillRect(X(g) - 0.8, Y(a) - 0.8, 1.6, 1.6);
-      gx.strokeStyle = '#e76f51'; gx.lineWidth = 2; gx.beginPath(); gx.moveTo(X(E.g), mt); gx.lineTo(X(E.g), mt + Hh); gx.stroke();
+      for (const [g, a] of E.diag) if (a < AM) gx.fillRect(X(g) - 1, Y(a) - 1, 2, 2);
+      gx.strokeStyle = '#e76f51'; gx.lineWidth = 2; gx.beginPath(); gx.moveTo(X(E.P.gam), mt); gx.lineTo(X(E.P.gam), mt + Hh); gx.stroke();
       return;
     }
     gx.fillText(TX.ang, ml, 16);
     const h = E.hist.slice(-40), X = i => ml + (i + 0.5) / 40 * W;
     gx.fillStyle = fosc ? '#8fb3ff' : '#2a5bd7';
-    h.forEach((a, i) => { gx.beginPath(); gx.arc(X(i), Y(a), 4, 0, 2 * Math.PI); gx.fill(); });
+    h.forEach((a, i) => { gx.beginPath(); gx.arc(X(i), Y(Math.min(a, AM)), 4, 0, 2 * Math.PI); gx.fill(); });
     gx.fillStyle = fosc ? '#bbb' : '#666'; gx.textAlign = 'center'; gx.fillText(TX.pas, ml + W / 2, GH - 10);
   }
   function estat() {
-    const h = E.hist.slice(-12);
+    const h = E.hist.slice(-12), A = E.P.legs[0], B = E.P.legs[1];
     let m = '';
-    if (E.cau) m = E.g < 0.0005 ? TX.pla : TX.cau;
+    if (E.cau) m = TX.cau;
+    else if (E.para) m = TX.para;
     else if (h.length >= 12) {
-      const dif = k => h.slice(k).every((a, i) => Math.abs(a - h[i]) < 2e-3);
+      const dif = k => h.slice(k).every((a, i) => Math.abs(a - h[i]) < 3e-3);
       m = dif(1) ? TX.igual : dif(2) ? TX.dos : TX.caos;
     }
-    $('#el-msg').textContent = m;
-    // A escala del joguet: cama de 6 cm, unitat de temps √(l/g) ≈ 0,078 s.
-    const v = E.t > 0 ? E.peu * 6 / (E.t * Math.sqrt(0.06 / 9.81)) : 0;
-    $('#el-dades').innerHTML = `<div><dt>${TX.passos}</dt><dd>${E.n}</dd></div><div><dt>${TX.llarg}</dt><dd>${E.hist.length ? f(2 * E.hist[E.hist.length - 1] * 180 / Math.PI, 1) + '°' : '–'}<span>${L === 'en' ? 'between legs' : L === 'ca' ? 'entre cames' : 'entre piernas'}</span></dd></div><div><dt>${TX.vel}</dt><dd>${f(v, 1)}<span>cm/s</span></dd></div>`;
+    // Centre de masses dret (cames verticals) respecte del centre de curvatura, a l'altura rho.
+    const hc = (A[0] * (1 - A[1]) + B[0] * (1 - B[1])) / (A[0] + B[0]), d = (E.P.rho - hc) * CAMA;
+    const pos = E.cau ? TX.nom(f(Math.abs(d), 1), d >= 0) : (d >= 0 ? TX.sota : TX.sobre)(f(Math.abs(d), 1));
+    $('#el-msg').textContent = (m ? m + ' ' : '') + pos;
+    $('#el-msg').classList.toggle('ok', d >= 0 && !E.cau);
+    // A escala de la joguina: unitat de temps √(l/g).
+    const v = E.t > 0 ? (geom().H[0] - E.xi) * CAMA / (E.t * Math.sqrt(CAMA / 100 / 9.81)) : 0;
+    $('#el-dades').innerHTML = `<div><dt>${TX.passos}</dt><dd>${E.n}</dd></div><div><dt>${TX.llarg}</dt><dd>${E.hist.length ? f(2 * E.hist[E.hist.length - 1] * 180 / Math.PI, 1) + '°' : '–'}<span>${TX.entre}</span></dd></div><div><dt>${TX.vel}</dt><dd>${f(Math.max(0, v), 1)}<span>cm/s</span></dd></div>`;
   }
   function diagrama() {
     E.mode = 'diag'; E.diag = null; grafica();
+    const P0 = E.P;
     setTimeout(() => {
       const pts = []; let s = null;
-      for (let g = 0.0005; g <= 0.0195; g += 0.0001) {
-        const r = passos(g, 160, s && s.slice()); if (!r.s) { s = null; continue; }
-        s = r.s; r.out.slice(-48).forEach(a => pts.push([g, a]));
+      for (let g = 0; g <= 0.1; g += 0.001) {
+        const P = params(P0.rho, 1 - P0.legs[0][1], P0.legs[1][0], g);
+        const r = passos(P, 60, s); if (!r.s) { s = null; continue; }
+        s = r.st === 0 ? r.s : null; r.out.slice(-24).forEach(a => pts.push([g, a]));
       }
-      E.diag = pts;
+      E.diag = pts; grafica();
     }, 30);
   }
-  let darrer = null, corre = true;
+  let darrer = null;
   (function bucle(ara) {
-    if (!document.hidden && corre && !E.cau) {
-      const dt = darrer ? Math.min(0.05, (ara - darrer) / 1000) : 0.016, n = Math.max(1, Math.round(dt * 14 / 0.01));
+    if (!document.hidden && !E.cau && !E.para) {
+      if (E.xi === null) E.xi = geom().H[0];
+      const dt = darrer ? Math.min(0.05, (ara - darrer) / 1000) : 0.016, n = Math.max(1, Math.round(dt * 3 / 0.01));
       for (let i = 0; i < n; i++) {
-        const prev = E.s, r = avança(E.s, E.g, 0.01);
-        if (r.pas) { E.peu += -2 * Math.sin(r.th); E.n++; E.hist.push(-r.th); }
-        E.s = r.s; E.t += 0.01;
-        if (caigut(E.s) || (E.s[0] > 0 && E.s[1] > 0 && prev[1] <= 0)) { E.cau = true; break; }
+        const r = avança(E.s, E.P, E.st, 0.01);
+        if (r.pas) {
+          // El peu nou: el seu centre de curvatura passa a ser el de suport.
+          const [t1, , t2] = r.pre, q = 1 - E.P.rho, H = [E.x0 + E.P.rho * t1 + q * Math.sin(t1)], c2 = H[0] - q * Math.sin(t2);
+          E.x0 = c2 - E.P.rho * t2; E.st = 1 - E.st; E.n++; E.hist.push(r.pre[0]); E.tp = 0;
+        }
+        E.s = r.s; E.t += 0.01; E.tp += 0.01;
+        if (caigut(E.s)) { E.cau = true; break; }
+        if (E.tp > 25) { E.para = true; break; }
       }
       estat();
     }
     darrer = ara; dibuixa(); grafica();
     requestAnimationFrame(bucle);
   })();
-  $('#el-g').addEventListener('input', () => { E.g = gam(); $('#el-g-val').textContent = f(E.g * 180 / Math.PI, 2) + '°'; });
+  ['#el-g', '#el-r', '#el-h', '#el-m'].forEach(id => $(id).addEventListener('input', () => {
+    etiquetes();
+    if (id === '#el-g') { E.P = llegeix(); if (E.mode === 'diag') grafica(); }
+    else { const m = E.mode; solta(); E.mode = 'graf'; if (m === 'diag') diagrama(); estat(); }
+  }));
   $('#el-solta').addEventListener('click', () => { const m = E.mode, d = E.diag; solta(); E.mode = m; E.diag = d; estat(); });
-  $('#el-empeny').addEventListener('click', () => { if (!E.cau) E.s = [E.s[0], E.s[1] * 1.12, E.s[2], E.s[3]]; });
+  $('#el-empeny').addEventListener('click', () => { if (!E.cau) { E.para = false; E.tp = 0; E.s = [E.s[0], E.s[1] + 0.06, E.s[2], E.s[3]]; } });
   $('#el-diag').addEventListener('click', () => { if (E.mode === 'diag') E.mode = 'graf'; else if (E.diag) E.mode = 'diag'; else diagrama(); });
-  $('#el-g-val').textContent = f(gam() * 180 / Math.PI, 2) + '°';
-  estat();
+  etiquetes(); estat();
 })();

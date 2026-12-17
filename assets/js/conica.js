@@ -1,8 +1,9 @@
 // ─── LES CÒNIQUES, al racó «Jocs i curiositats» (/docencia/juegos/secciones-conicas/).
-// Un con de fusta tallat per un pla. Segons la inclinació del pla respecte de la
-// generatriu, el tall és una circumferència, una el·lipse, una paràbola o una hipèrbola.
-// Es pot separar el con en dues peces (com els models de fusta), veure el tall en
-// veritable magnitud i les esferes de Dandelin, que donen els focus.
+// El con d'Apol·loni: dos cons units pel vèrtex (les dues fulles) tallats per un pla.
+// Segons la inclinació del pla respecte de la generatriu, el tall és una circumferència,
+// una el·lipse, una paràbola o una hipèrbola; la hipèrbola talla les dues fulles i per
+// això té dues branques. Es poden separar les peces, veure el tall en veritable magnitud
+// i les esferes de Dandelin, que donen els focus.
 (function () {
   'use strict';
   const L = (typeof document !== 'undefined' && document.documentElement.lang || 'es').slice(0, 2);
@@ -28,29 +29,30 @@
     const n = [sb, 0, cb], O = [0, 0, z0], e1 = [cb, 0, -sb], e2 = [0, 1, 0];
     const uv = p => [(p[0] - O[0]) * e1[0] + (p[2] - O[2]) * e1[2], p[1]];
     // Punts del tall a la superfície lateral (0 < s ≤ 1) i a la base.
-    const corba = [];
-    for (let i = 0; i <= 720; i++) {
-      const t = i / 720 * 2 * Math.PI, d = H * cb - R * sb * Math.cos(t);
-      const s = d > 1e-9 ? (H - z0) * cb / d : -1;
-      corba.push(s > 0 && s <= 1 ? [s * R * Math.cos(t), s * R * Math.sin(t), H * (1 - s)] : null);
+    // Fulla de baix (f = 0): z = H(1 − s); fulla de dalt (f = 1): z = H(1 + s).
+    const fulles = [[], []], bases = [[], []];
+    for (let f = 0; f < 2; f++) for (let i = 0; i <= 720; i++) {
+      const t = i / 720 * 2 * Math.PI, sg = f ? -1 : 1, d = H * cb - sg * R * sb * Math.cos(t);
+      const s = Math.abs(d) > 1e-9 ? sg * (H - z0) * cb / d : -1;
+      fulles[f].push(s > 0 && s <= 1 ? [s * R * Math.cos(t), s * R * Math.sin(t), H * (1 - sg * s)] : null);
     }
-    const base = [];
-    if (sb > 1e-6) { const x = z0 * cb / sb; if (Math.abs(x) < R) { const y = Math.sqrt(R * R - x * x); base.push([x, -y, 0], [x, y, 0]); } }
+    if (sb > 1e-6) [0, 2 * H].forEach((zb, f) => { const x = (z0 - zb) * cb / sb; if (Math.abs(x) < R) { const y = Math.sqrt(R * R - x * x); bases[f].push([x, -y, zb], [x, y, zb]); } });
+    const corba = fulles[0].concat([null], fulles[1]), base = bases[0].concat(bases[1]);
     // Les esferes de Dandelin: centre a l'eix, tangents al con i al pla.
     const esf = [];
     const c1 = (H * SIN_C + z0 * cb) / (SIN_C + cb); esf.push([c1, (H - c1) * SIN_C]);
     if (Math.abs(cb - SIN_C) > 1e-6) { const c2 = (z0 * cb - H * SIN_C) / (cb - SIN_C); esf.push([c2, Math.abs(H - c2) * SIN_C]); }
     const focus = esf.map(([c]) => [-(c - z0) * sb, 0]);
-    return { b, sb, cb, n, O, e1, e2, uv, corba, base, esf, focus };
+    return { b, sb, cb, n, O, e1, e2, uv, corba, base, fulles, bases, esf, focus };
   }
   function tipus(bg) { if (bg < 0.25) return 0; if (Math.abs(bg - ALFA) < 0.25) return 2; return bg < ALFA ? 1 : 3; }
-  if (typeof module !== 'undefined') { module.exports = { geo, tipus, ALFA, H, R }; return; }
+  if (typeof module !== 'undefined') { module.exports = { geo, tipus, ALFA, H, R, SIN_C }; return; }
 
   const arrel = document.getElementById('coniques');
   if (!arrel) return;
   const $ = s => arrel.querySelector(s);
   const cv = $('#cn-cv'), cx = cv.getContext('2d'); const CW = cv.width = 900, CH = cv.height = 480;
-  const E = { b: 35, z0: 1.0, sep: 0, yaw: -0.9, pitch: 0.35, dand: false, fase: 0, gira: true };
+  const E = { b: 35, z0: 1.0, sep: 0.22, yaw: -0.9, pitch: 0.35, dand: false, fase: 0, gira: true };
 
   const ad = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], es = (k, a) => [k * a[0], k * a[1], k * a[2]];
   const pe = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -64,26 +66,30 @@
     }
     return [neg, pos];
   }
-  const N = 64, M = 20;
+  const N = 64, M = 16, ESC = 132;
   function cares(g) {
     const F = [];
-    const p = (s, t) => [s * R * Math.cos(t), s * R * Math.sin(t), H * (1 - s)];
-    for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) {
-      const t0 = i / N * 2 * Math.PI, t1 = (i + 1) / N * 2 * Math.PI, s0 = j / M, s1 = (j + 1) / M, tm = (t0 + t1) / 2;
-      const nn = [H * Math.cos(tm), H * Math.sin(tm), R], l = Math.hypot(...nn);
-      F.push({ P: [p(s0, t0), p(s1, t0), p(s1, t1), p(s0, t1)], n: es(1 / l, nn), k: 'lat' });
+    for (const sg of [1, -1]) {
+      const p = (s, t) => [s * R * Math.cos(t), s * R * Math.sin(t), H * (1 - sg * s)], zb = sg > 0 ? 0 : 2 * H;
+      for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) {
+        const t0 = i / N * 2 * Math.PI, t1 = (i + 1) / N * 2 * Math.PI, s0 = j / M, s1 = (j + 1) / M, tm = (t0 + t1) / 2;
+        const nn = [H * Math.cos(tm), H * Math.sin(tm), sg * R], l = Math.hypot(...nn);
+        F.push({ P: [p(s0, t0), p(s1, t0), p(s1, t1), p(s0, t1)], n: es(1 / l, nn), k: 'lat' });
+      }
+      for (let i = 0; i < N; i++) { const t0 = i / N * 2 * Math.PI, t1 = (i + 1) / N * 2 * Math.PI; F.push({ P: [[0, 0, zb], [R * Math.cos(t1), R * Math.sin(t1), zb], [R * Math.cos(t0), R * Math.sin(t0), zb]], n: [0, 0, -sg], k: 'lat' }); }
     }
-    for (let i = 0; i < N; i++) { const t0 = i / N * 2 * Math.PI, t1 = (i + 1) / N * 2 * Math.PI; F.push({ P: [[0, 0, 0], [R * Math.cos(t1), R * Math.sin(t1), 0], [R * Math.cos(t0), R * Math.sin(t0), 0]], n: [0, 0, -1], k: 'lat' }); }
     // Cada cara es parteix en la peça de la base (−) i la del vèrtex (+).
     const out = [];
     for (const f of F) { const [a, b] = retalla(f.P, g.n, g.O); if (a.length > 2) out.push({ ...f, P: a, pc: 0 }); if (b.length > 2) out.push({ ...f, P: b, pc: 1 }); }
-    // La cara del tall: punts del tall ordenats per l'angle al pla.
-    const tp = g.corba.filter(Boolean).concat(g.base);
+    // Les cares del tall (una per fulla): punts del tall ordenats per l'angle al pla.
+    for (let f = 0; f < 2; f++) {
+    const tp = g.fulles[f].filter(Boolean).concat(g.bases[f]);
     if (tp.length > 2) {
       const U = tp.map(g.uv), cu = U.reduce((s, q) => [s[0] + q[0] / U.length, s[1] + q[1] / U.length], [0, 0]);
       const ord = tp.map((q, i) => [Math.atan2(U[i][1] - cu[1], U[i][0] - cu[0]), q]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
       const C = ad(g.O, ad(es(cu[0], g.e1), es(cu[1], g.e2)));
       for (let i = 0; i < ord.length; i++) { const T = [C, ord[i], ord[(i + 1) % ord.length]]; out.push({ P: T, n: g.n, k: 'tall', pc: 0 }); out.push({ P: T, n: es(-1, g.n), k: 'tall', pc: 1 }); }
+    }
     }
     return out;
   }
@@ -92,10 +98,9 @@
 
   function proj(p) {
     const cy = Math.cos(E.yaw), sy = Math.sin(E.yaw), cp = Math.cos(E.pitch), sp = Math.sin(E.pitch);
-    const x = p[0], y = p[1], z = p[2] - H / 2;
+    const x = p[0], y = p[1], z = p[2] - H;
     const X = x * cy - y * sy, Y = x * sy + y * cy, Yr = Y * cp - z * sp, Zr = Y * sp + z * cp;
-    const S = 230;
-    return [280 + X * S, CH / 2 + 10 - Zr * S, Yr];
+    return [285 + X * ESC, CH / 2 - Zr * ESC, Yr];
   }
   const vdir = n => { const cy = Math.cos(E.yaw), sy = Math.sin(E.yaw), cp = Math.cos(E.pitch), sp = Math.sin(E.pitch); const Y = n[0] * sy + n[1] * cy; return Y * cp - n[2] * sp; };
   // La normal a l'espai de la vista (x a la dreta, y cap endins, z amunt) i una llum de dalt a l'esquerra.
@@ -111,7 +116,7 @@
       const llum = 0.42 + 0.68 * Math.max(0, pe(vista(f.n), LLUM));
       L3.push({ Q, z: Q.reduce((s, q) => s + q[2], 0) / Q.length, k: f.k, llum: Math.min(1.08, llum) });
     }
-    if (E.dand) for (const [c, r] of G.esf) { const C = proj([0, 0, c]); if (c - r > -0.6 && c + r < H + 1.2) L3.push({ esf: true, C, r: r * 230, z: C[2] }); }
+    if (E.dand) for (const [c, r] of G.esf) { const C = proj([0, 0, c]); if (c - r > -0.4 && c + r < 2 * H + 0.4) L3.push({ esf: true, C, r: r * ESC, z: C[2] }); }
     L3.sort((a, b) => b.z - a.z);
     for (const o of L3) {
       if (o.esf) {
@@ -119,16 +124,19 @@
         gr.addColorStop(0, 'rgba(180,210,255,0.95)'); gr.addColorStop(1, 'rgba(60,100,190,0.85)');
         cx.fillStyle = gr; cx.beginPath(); cx.arc(o.C[0], o.C[1], o.r, 0, 2 * Math.PI); cx.fill(); continue;
       }
-      const base = o.k === 'tall' ? [222, 178, 118] : [150, 88, 58], k = o.llum;
+      const base = o.k === 'tall' ? [238, 214, 160] : [128, 72, 44], k = o.k === 'tall' ? Math.max(0.92, o.llum) : o.llum;
       cx.globalAlpha = E.dand && o.k === 'lat' ? 0.38 : 1;
       cx.fillStyle = `rgb(${base.map(v => Math.min(255, Math.round(v * k))).join(',')})`; cx.strokeStyle = cx.fillStyle; cx.lineWidth = 0.6;
       cx.beginPath(); o.Q.forEach((q, i) => i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1])); cx.closePath(); cx.fill(); cx.stroke();
     }
     cx.globalAlpha = 1;
-    // La vora del tall, de color, a la peça de la base.
-    cx.strokeStyle = '#e76f51'; cx.lineWidth = 3; cx.beginPath(); let ini = false;
-    for (const q of G.corba) { if (!q) { ini = false; continue; } const s = proj(q); ini ? cx.lineTo(s[0], s[1]) : cx.moveTo(s[0], s[1]); ini = true; }
-    cx.stroke();
+    // La vora del tall, de color, a les dues peces.
+    cx.strokeStyle = '#e76f51'; cx.lineWidth = 3.5; cx.lineJoin = 'round';
+    for (const d of [[0, 0, 0], off]) {
+      cx.beginPath(); let ini = false;
+      for (const q of G.corba) { if (!q) { ini = false; continue; } const s = proj(ad(q, d)); ini ? cx.lineTo(s[0], s[1]) : cx.moveTo(s[0], s[1]); ini = true; }
+      cx.stroke();
+    }
     if (E.dand) for (const F of G.focus) { const p = ad(G.O, ad(es(F[0], G.e1), es(F[1], G.e2))), s = proj(p); cx.fillStyle = '#1d4ed8'; cx.beginPath(); cx.arc(s[0], s[1], 5, 0, 2 * Math.PI); cx.fill(); }
     vera(fosc);
   }
@@ -149,10 +157,14 @@
     // u cap avall (de dalt del con cap a la base), v cap a la dreta.
     const T = p => [x0 + W / 2 + (p[1] - (mny + mxy) / 2) * S, y0 + Hh / 2 + (p[0] - (mnx + mxx) / 2) * S];
     // Regió (ordenada per angle) i vora.
-    const cu = pts.reduce((s, q) => [s[0] + q[0] / pts.length, s[1] + q[1] / pts.length], [0, 0]);
-    const ord = pts.slice().sort((a, b) => Math.atan2(a[1] - cu[1], a[0] - cu[0]) - Math.atan2(b[1] - cu[1], b[0] - cu[0]));
     cx.fillStyle = fosc ? 'rgba(226,184,126,0.75)' : 'rgb(236,206,160)';
-    cx.beginPath(); ord.forEach((q, i) => { const s = T(q); i ? cx.lineTo(...s) : cx.moveTo(...s); }); cx.closePath(); cx.fill();
+    for (let fl = 0; fl < 2; fl++) {
+      const rp = G.fulles[fl].filter(Boolean).concat(G.bases[fl]).map(G.uv);
+      if (rp.length < 3) continue;
+      const cu = rp.reduce((s, q) => [s[0] + q[0] / rp.length, s[1] + q[1] / rp.length], [0, 0]);
+      const ord = rp.slice().sort((a, b) => Math.atan2(a[1] - cu[1], a[0] - cu[0]) - Math.atan2(b[1] - cu[1], b[0] - cu[0]));
+      cx.beginPath(); ord.forEach((q, i) => { const s = T(q); i ? cx.lineTo(...s) : cx.moveTo(...s); }); cx.closePath(); cx.fill();
+    }
     cx.strokeStyle = '#e76f51'; cx.lineWidth = 3; cx.beginPath(); let ini = false;
     for (const q of C) { if (!q) { ini = false; continue; } const s = T(q); ini ? cx.lineTo(...s) : cx.moveTo(...s); ini = true; }
     cx.stroke();
@@ -168,15 +180,16 @@
     if (tp === 0) { const O = [-(0) , 0]; const c0 = [G.focus[0][0], 0]; seg(c0); punt(c0, 'O'); txt = TX.ci(f(dist(P, c0), 2)); }
     else if (tp === 1) { seg(G.focus[0]); seg(G.focus[1]); punt(G.focus[0], 'F₁'); punt(G.focus[1], 'F₂'); txt = TX.el(f(dist(P, G.focus[0]) + dist(P, G.focus[1]), 2)); }
     else if (tp === 2) {
-      const D = H - E.z0, k = R / H, u0 = -D / (2 * G.sb), p = k * k * D * G.sb / 2, ud = u0 - p;
-      const Fp = [u0 + p, 0]; seg(Fp); punt(Fp, 'F');
+      // La directriu: on el pla talla el pla de la circumferència de tangència de l'esfera de Dandelin.
+      const [c] = G.esf[0], cos2 = 1 - SIN_C * SIN_C, zt = H + (c - H) * cos2, ud = (E.z0 - zt) / G.sb;
+      const Fp = G.focus[0]; seg(Fp); punt(Fp, 'F');
       const a = [x0, T([ud, 0])[1]], b = [x0 + W, a[1]]; cx.setLineDash([5, 4]); cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); cx.stroke();
       const pd = T([ud, P[1]]); cx.beginPath(); cx.moveTo(...sP); cx.lineTo(...pd); cx.stroke(); cx.setLineDash([]);
       cx.font = '13px system-ui, sans-serif'; cx.textAlign = 'left'; cx.fillText(TX.dir, a[0] + 6, a[1] + 14);
       txt = TX.pa(f(dist(P, Fp), 2), f(Math.abs(P[0] - ud), 2));
     } else {
       seg(G.focus[0]); punt(G.focus[0], 'F₁');
-      const F2 = G.focus[1]; txt = TX.hi(f(Math.abs(dist(P, G.focus[0]) - dist(P, F2)), 2));
+      const F2 = G.focus[1]; if (Math.abs(F2[0]) < 4) { seg(F2); punt(F2, 'F₂'); } txt = TX.hi(f(Math.abs(dist(P, G.focus[0]) - dist(P, F2)), 2));
     }
     cx.fillStyle = '#e76f51'; cx.beginPath(); cx.arc(sP[0], sP[1], 5.5, 0, 2 * Math.PI); cx.fill();
     cx.fillStyle = fosc ? '#ddd' : '#333'; cx.font = '600 13px system-ui, sans-serif'; cx.textAlign = 'left'; cx.fillText('P', sP[0] + 8, sP[1] + 14);
@@ -189,7 +202,7 @@
     arrel.querySelectorAll('[data-tipus]').forEach(b => { const on = +b.dataset.tipus === tp; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     $('#cn-b').value = E.b; $('#cn-z').value = E.z0; $('#cn-b-val').textContent = f(E.b, 1) + '°';
   }
-  const PRESETS = [[0, 0.75], [35, 1.0], [ALFA, 0.75], [84, 0.9]];
+  const PRESETS = [[0, 0.75], [35, 1.0], [ALFA, 0.75], [80, 0.7]];
   arrel.addEventListener('click', ev => { const b = ev.target.closest('[data-tipus]'); if (b) { [E.b, E.z0] = PRESETS[+b.dataset.tipus]; refes(); } });
   $('#cn-b').addEventListener('input', ev => { E.b = +ev.target.value; if (Math.abs(E.b - ALFA) < 0.6) E.b = ALFA; refes(); });
   $('#cn-z').addEventListener('input', ev => { E.z0 = +ev.target.value; refes(); });

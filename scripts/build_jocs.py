@@ -19,7 +19,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 PREFIX = {"es": "", "ca": "/ca", "en": "/en"}
 BASE = "https://alexreyes.es"
-V = "202612191800"
+V = "202612191930"
 
 T = {
     "es": {
@@ -4977,27 +4977,36 @@ V12 = {
             "Friedrich Pfeiffer lo estudió en los años ochenta como ejemplo de máquina con choques y rozamiento, y desde entonces es un problema clásico de la mecánica no lineal.",
             "La simulación es un modelo simplificado por fases (anillo atascado o suelto, golpe de pico), con valores parecidos a los de un juguete de unos 40 cm.",
         ],
-        "cn": "El cono de las cónicas", "cn_sub": "circunferencia, elipse, parábola e hipérbola",
-        "cn_desc": "Un cono de madera cortado por un plano. Según cómo esté inclinado el corte, sale una circunferencia, una elipse, una parábola o una hipérbola.",
-        "cn_p": "Inclina el plano o elige una cónica. Separa las dos piezas como en el modelo de madera y arrastra para girarlo. A la derecha está el corte de frente, con sus focos.",
+        "cn": "El cono de Apolonio", "cn_sub": "circunferencia, elipse, parábola e hipérbola",
+        "cn_desc": "El cono doble de Apolonio, dos conos unidos por el vértice, cortado por un plano. Según cómo esté inclinado el corte, sale una circunferencia, una elipse, una parábola o una hipérbola, que corta las dos hojas del cono.",
+        "cn_p": "Inclina el plano o elige una cónica. Separa las piezas para ver bien el corte y arrastra para girarlo. A la derecha está el corte de frente, con sus focos.",
         "inc": "Inclinación", "alt": "Altura del corte", "sep": "Separar las piezas", "dand": "Esferas de Dandelin", "tipus": ["Circunferencia", "Elipse", "Parábola", "Hipérbola"],
         "cn_per": "Por qué salen cuatro curvas", "cn_per_l": [
             "Lo que decide es comparar la inclinación del plano con la de la generatriz (el lado del cono). Plano horizontal: circunferencia. Menos inclinado que la generatriz: elipse. Igual de inclinado: parábola. Más: hipérbola.",
             "La excentricidad mide lo mismo con un número: 0 en la circunferencia, entre 0 y 1 en la elipse, exactamente 1 en la parábola y más de 1 en la hipérbola.",
             "Las esferas de Dandelin (1822) tocan a la vez el cono y el plano. Los puntos donde tocan el plano son los focos. Por eso, en la elipse, la suma de distancias de un punto a los dos focos no cambia; en la hipérbola no cambia la diferencia.",
             "Apolonio de Perga les puso nombre hace unos 2.200 años. Kepler descubrió que los planetas giran en elipses, una pelota lanzada describe una parábola y la luz de una lámpara con pantalla dibuja hipérbolas en la pared.",
-            "Con un cono entero (dos conos unidos por el vértice) la hipérbola tiene dos ramas; aquí solo se ve la del cono de abajo.",
+            "La hipérbola es la única cónica que corta las dos hojas del cono, la de abajo y la de arriba: por eso tiene dos ramas. Un cono de madera tiene una sola hoja y solo enseña una de las ramas.",
         ],
-        "ef": "El elefante que baja la rampa", "ef_sub": "andar sin motor",
-        "ef_desc": "Un elefante de madera que baja una rampa paso a paso, sin motor ni cuerda: solo la gravedad y el balanceo de las patas. En llano se para, y con demasiada pendiente se cae.",
-        "ef_p": "Elige la pendiente y suéltalo. Abajo ves el ángulo de cada paso; el diagrama muestra cómo cambian los pasos con la pendiente.",
-        "pend": "Pendiente", "solta": "Soltarlo", "empeny": "Empujoncito", "diag": "Diagrama según la pendiente",
-        "ef_per": "Cómo anda", "ef_per_l": [
-            "La pata que apoya hace de péndulo invertido: el cuerpo pasa por encima. La otra pata hace de péndulo normal y se va hacia delante sola. Cuando toca el suelo, cambian los papeles.",
-            "En cada pisada se pierde un poco de energía, y la bajada por la rampa la repone. Por eso en llano se para y en una rampa puede andar para siempre con pasos iguales.",
-            "Con más pendiente pasa algo sorprendente: alterna un paso largo y uno corto, después cuatro pasos distintos, y al final los pasos no se repiten nunca (caos), hasta que se cae. El diagrama lo muestra: es la misma cascada de duplicaciones que en la población de conejos o en un grifo que gotea.",
-            "Es el «caminante más sencillo» de Garcia, Chatterjee, Ruina y Coleman (1998), heredero de los caminantes pasivos de Tad McGeer (1990), de donde salieron robots que andan gastando muy poca energía.",
-            "En el modelo la rampa es muy suave (menos de un grado). El juguete aguanta más pendiente porque tiene los pies redondeados y se balancea de lado, que es lo que le levanta la pata para que no roce.",
+        "ef": "El caminante de la rampa",
+        "ef_sub": "pies curvos y una pata suelta",
+        "ef_desc": "Un juguete de madera (el elefante, aunque puede ser cualquier figura) baja un plano inclinado paso a paso, sin motor ni cuerda. Una pata va fija al cuerpo y la otra cuelga suelta, y los pies son curvos y ruedan.",
+        "ef_p": "Elige la pendiente, el radio de los pies, la altura del centro de masas y el peso de la pata suelta, y suéltalo. El punto negro es el centro de masas y la cruz azul, el centro de curvatura del pie que apoya.",
+        "pend": "Pendiente",
+        "rad": "Radio de los pies",
+        "hcm": "Altura del centro de masas",
+        "pes": "Peso de la pata suelta",
+        "solta": "Soltarlo",
+        "empeny": "Empujoncito",
+        "diag": "Diagrama según la pendiente",
+        "ef_per": "Cómo anda",
+        "ef_per_l": [
+            "El cuerpo va fijo a una pata y la otra cuelga de un eje y se balancea sola, como un péndulo. Mientras se apoya en una, la otra se va hacia delante; cuando toca el plano, cambian los papeles.",
+            "Los pies son arcos de circunferencia y ruedan sobre el plano como una mecedora. Lo que manda es dónde está el centro de curvatura de ese arco (la cruz azul) respecto del centro de masas (el punto negro). No tienen nada que ver entre sí: uno lo deciden los pies y el otro, cómo está repartido el peso.",
+            "Si el centro de masas queda por debajo del centro de curvatura, el juguete es como un tentetieso: si lo inclinas, vuelve. Por eso se aguanta de pie en la rampa y baja balanceándose sin caerse. Si queda por encima, es un péndulo invertido: o se cae o se para enseguida.",
+            "El peso cuenta. Con la pata suelta más pesada o con el centro de masas más alto cambia el ritmo del balanceo y el de la pata, y el paso deja de encajar. Como una pata es distinta de la otra, a menudo alterna un paso largo y uno corto.",
+            "En cada pisada se pierde un poco de energía y la bajada la repone: en llano se para, con poca pendiente encuentra un paso que se repite y con mucha los pasos se vuelven irregulares (caos) hasta que puede caerse. El diagrama lo enseña para los pies y el peso que hayas elegido.",
+            "La simulación es un modelo de perfil, con pies que ruedan sin resbalar, de la familia de los caminantes pasivos de Tad McGeer (1990). El juguete de verdad, además, se balancea de lado, y eso es lo que levanta la pata para que no roce el suelo; aquí la pata pasa sin rozar.",
         ],
     },
     "ca": {
@@ -5013,27 +5022,36 @@ V12 = {
             "Friedrich Pfeiffer el va estudiar als anys vuitanta com a exemple de màquina amb xocs i fregament, i des de llavors és un problema clàssic de la mecànica no lineal.",
             "La simulació és un model simplificat per fases (anell encallat o lliure, cop de bec), amb valors semblants als d'una joguina d'uns 40 cm.",
         ],
-        "cn": "El con de les còniques", "cn_sub": "circumferència, el·lipse, paràbola i hipèrbola",
-        "cn_desc": "Un con de fusta tallat per un pla. Segons com estigui inclinat el tall, surt una circumferència, una el·lipse, una paràbola o una hipèrbola.",
-        "cn_p": "Inclina el pla o tria una cònica. Separa les dues peces com al model de fusta i arrossega per girar-lo. A la dreta hi ha el tall de cara, amb els focus.",
+        "cn": "El con d'Apol·loni", "cn_sub": "circumferència, el·lipse, paràbola i hipèrbola",
+        "cn_desc": "El con doble d'Apol·loni, dos cons units pel vèrtex, tallat per un pla. Segons com estigui inclinat el tall, surt una circumferència, una el·lipse, una paràbola o una hipèrbola, que talla les dues fulles del con.",
+        "cn_p": "Inclina el pla o tria una cònica. Separa les peces per veure bé el tall i arrossega per girar-lo. A la dreta hi ha el tall de cara, amb els focus.",
         "inc": "Inclinació", "alt": "Alçada del tall", "sep": "Separar les peces", "dand": "Esferes de Dandelin", "tipus": ["Circumferència", "El·lipse", "Paràbola", "Hipèrbola"],
         "cn_per": "Per què surten quatre corbes", "cn_per_l": [
             "El que decideix és comparar la inclinació del pla amb la de la generatriu (el costat del con). Pla horitzontal: circumferència. Menys inclinat que la generatriu: el·lipse. Igual d'inclinat: paràbola. Més: hipèrbola.",
             "L'excentricitat mesura el mateix amb un nombre: 0 a la circumferència, entre 0 i 1 a l'el·lipse, exactament 1 a la paràbola i més d'1 a la hipèrbola.",
             "Les esferes de Dandelin (1822) toquen alhora el con i el pla. Els punts on toquen el pla són els focus. Per això, a l'el·lipse, la suma de distàncies d'un punt als dos focus no canvia; a la hipèrbola no canvia la diferència.",
             "Apol·loni de Perge els va posar nom fa uns 2.200 anys. Kepler va descobrir que els planetes giren en el·lipses, una pilota llançada descriu una paràbola i la llum d'un llum amb pantalla dibuixa hipèrboles a la paret.",
-            "Amb un con sencer (dos cons units pel vèrtex) la hipèrbola té dues branques; aquí només es veu la del con de baix.",
+            "La hipèrbola és l'única cònica que talla les dues fulles del con, la de baix i la de dalt: per això té dues branques. Un con de fusta només té una fulla i només n'ensenya una de les branques.",
         ],
-        "ef": "L'elefant que baixa la rampa", "ef_sub": "caminar sense motor",
-        "ef_desc": "Un elefant de fusta que baixa una rampa pas a pas, sense motor ni corda: només la gravetat i el balanceig de les potes. En pla s'atura, i amb massa pendent cau.",
-        "ef_p": "Tria el pendent i deixa'l anar. A sota veus l'angle de cada pas; el diagrama mostra com canvien els passos amb el pendent.",
-        "pend": "Pendent", "solta": "Deixar-lo anar", "empeny": "Empenteta", "diag": "Diagrama segons el pendent",
-        "ef_per": "Com camina", "ef_per_l": [
-            "La pota que recolza fa de pèndol invertit: el cos hi passa per sobre. L'altra fa de pèndol normal i se'n va cap endavant tota sola. Quan toca a terra, es canvien els papers.",
-            "A cada trepitjada es perd una mica d'energia, i la baixada per la rampa la torna. Per això en pla s'atura i en una rampa pot caminar per sempre amb passos iguals.",
-            "Amb més pendent passa una cosa sorprenent: alterna un pas llarg i un de curt, després quatre passos diferents, i al final els passos no es repeteixen mai (caos), fins que cau. El diagrama ho mostra: és la mateixa cascada de duplicacions que en la població de conills o en una aixeta que goteja.",
-            "És el «caminant més senzill» de Garcia, Chatterjee, Ruina i Coleman (1998), hereu dels caminants passius de Tad McGeer (1990), d'on van sortir robots que caminen gastant molt poca energia.",
-            "Al model la rampa és molt suau (menys d'un grau). La joguina aguanta més pendent perquè té els peus arrodonits i es balanceja de costat, que és el que li aixeca la pota perquè no fregui.",
+        "ef": "El caminant de la rampa",
+        "ef_sub": "peus corbats i una pota solta",
+        "ef_desc": "Una joguina de fusta (l'elefant, però pot ser qualsevol figura) baixa un pla inclinat pas a pas, sense motor ni corda. Una pota va fixa al cos i l'altra penja solta, i els peus són corbats i rodolen.",
+        "ef_p": "Tria el pendent, el radi dels peus, l'altura del centre de masses i el pes de la pota solta, i deixa'l anar. El punt negre és el centre de masses i la creu blava, el centre de curvatura del peu que recolza.",
+        "pend": "Pendent",
+        "rad": "Radi dels peus",
+        "hcm": "Altura del centre de masses",
+        "pes": "Pes de la pota solta",
+        "solta": "Deixar-lo anar",
+        "empeny": "Empenteta",
+        "diag": "Diagrama segons el pendent",
+        "ef_per": "Com camina",
+        "ef_per_l": [
+            "El cos va fix a una pota i l'altra penja d'un eix i es balanceja tota sola, com un pèndol. Mentre recolza en una, l'altra se'n va cap endavant; quan toca el pla, es canvien els papers.",
+            "Els peus són arcs de circumferència i rodolen sobre el pla com un balancí. El que mana és on és el centre de curvatura d'aquest arc (la creu blava) respecte del centre de masses (el punt negre). No tenen res a veure l'un amb l'altre: un el decideixen els peus i l'altre, com està repartit el pes.",
+            "Si el centre de masses queda per sota del centre de curvatura, la joguina és com un ninot que no cau: si l'inclines, torna. Per això s'aguanta dreta a la rampa i baixa balancejant-se sense caure. Si queda per sobre, és un pèndol invertit: o cau o s'atura de seguida.",
+            "El pes compta. Amb la pota solta més pesant o amb el centre de masses més alt canvia el ritme del balanceig i el de la pota, i el pas deixa d'encaixar. Com que una pota és diferent de l'altra, sovint alterna un pas llarg i un de curt.",
+            "A cada trepitjada es perd una mica d'energia i la baixada la torna: en pla s'atura, amb poc pendent troba un pas que es repeteix i amb molt els passos es tornen irregulars (caos) fins que pot caure. El diagrama ho ensenya per als peus i el pes que hagis triat.",
+            "La simulació és un model de perfil, amb peus que rodolen sense lliscar, de la família dels caminants passius de Tad McGeer (1990). La joguina de veritat, a més, es balanceja de costat, i això és el que aixeca la pota perquè no fregui el terra; aquí la pota passa sense fregar.",
         ],
     },
     "en": {
@@ -5049,27 +5067,36 @@ V12 = {
             "Friedrich Pfeiffer studied it in the 1980s as an example of a machine with impacts and friction, and it has been a classic problem in nonlinear mechanics ever since.",
             "The simulation is a simplified model in phases (sleeve jammed or loose, beak strike), with values similar to a toy about 40 cm tall.",
         ],
-        "cn": "The cone of conics", "cn_sub": "circle, ellipse, parabola and hyperbola",
-        "cn_desc": "A wooden cone cut by a plane. Depending on how the cut is tilted you get a circle, an ellipse, a parabola or a hyperbola.",
-        "cn_p": "Tilt the plane or choose a conic. Pull the two pieces apart as in the wooden model and drag to turn it. On the right is the cut face on, with its foci.",
+        "cn": "Apollonius' cone", "cn_sub": "circle, ellipse, parabola and hyperbola",
+        "cn_desc": "Apollonius' double cone, two cones joined at the tip, cut by a plane. Depending on how the cut is tilted you get a circle, an ellipse, a parabola or a hyperbola, which cuts both halves of the cone.",
+        "cn_p": "Tilt the plane or choose a conic. Pull the pieces apart to see the cut and drag to turn it. On the right is the cut face on, with its foci.",
         "inc": "Tilt", "alt": "Height of the cut", "sep": "Pull the pieces apart", "dand": "Dandelin spheres", "tipus": ["Circle", "Ellipse", "Parabola", "Hyperbola"],
         "cn_per": "Why four curves", "cn_per_l": [
             "What decides is how the tilt of the plane compares with the tilt of the slant side of the cone. Horizontal plane: circle. Less steep than the slant side: ellipse. Just as steep: parabola. Steeper: hyperbola.",
             "The eccentricity measures the same thing with a number: 0 for the circle, between 0 and 1 for the ellipse, exactly 1 for the parabola and more than 1 for the hyperbola.",
             "Dandelin spheres (1822) touch both the cone and the plane. The points where they touch the plane are the foci. That is why, on an ellipse, the sum of the distances from a point to the two foci stays the same; on a hyperbola the difference does.",
             "Apollonius of Perga named them about 2,200 years ago. Kepler found that the planets move in ellipses, a thrown ball follows a parabola and a lampshade casts hyperbolas on the wall.",
-            "With a whole double cone (two cones joined at the tip) the hyperbola has two branches; here you only see the one on the lower cone.",
+            "The hyperbola is the only conic that cuts both halves of the cone, the lower and the upper one: that is why it has two branches. A wooden cone has only one half and shows just one branch.",
         ],
-        "ef": "The elephant that walks down the ramp", "ef_sub": "walking without a motor",
-        "ef_desc": "A wooden elephant that walks down a ramp step by step, with no motor or spring: just gravity and the swing of its legs. On the flat it stops, and too steep a ramp makes it fall over.",
-        "ef_p": "Choose the slope and let it go. Below you see the angle of each step; the diagram shows how the steps change with the slope.",
-        "pend": "Slope", "solta": "Let it go", "empeny": "Little push", "diag": "Diagram against the slope",
-        "ef_per": "How it walks", "ef_per_l": [
-            "The leg on the ground works as an upside-down pendulum: the body vaults over it. The other leg is an ordinary pendulum and swings forward by itself. When it touches the ground, they swap roles.",
-            "Each footfall loses a little energy, and going down the ramp puts it back. That is why it stops on the flat but can walk forever with equal steps on a ramp.",
-            "With a steeper slope something surprising happens: it alternates a long step and a short one, then four different steps, and in the end the steps never repeat (chaos), until it falls. The diagram shows it: the same cascade of doublings as in a rabbit population or a dripping tap.",
-            "It is the “simplest walking model” of Garcia, Chatterjee, Ruina and Coleman (1998), descended from Tad McGeer's passive walkers (1990), which led to robots that walk using very little energy.",
-            "In the model the ramp is very gentle (less than one degree). The toy copes with steeper slopes because its feet are rounded and it rocks from side to side, which lifts the swinging leg off the ground.",
+        "ef": "The ramp walker",
+        "ef_sub": "curved feet and a loose leg",
+        "ef_desc": "A wooden toy (the elephant, though it could be any figure) walks down a slope step by step, with no motor or spring. One leg is fixed to the body and the other hangs loose, and the feet are curved and roll.",
+        "ef_p": "Choose the slope, the radius of the feet, the height of the centre of mass and the weight of the loose leg, and let it go. The black dot is the centre of mass and the blue cross, the centre of curvature of the foot on the ground.",
+        "pend": "Slope",
+        "rad": "Radius of the feet",
+        "hcm": "Height of the centre of mass",
+        "pes": "Weight of the loose leg",
+        "solta": "Let it go",
+        "empeny": "Little push",
+        "diag": "Diagram against the slope",
+        "ef_per": "How it walks",
+        "ef_per_l": [
+            "The body is fixed to one leg and the other hangs from an axle and swings by itself, like a pendulum. While it stands on one, the other swings forward; when it touches the slope, they swap roles.",
+            "The feet are arcs of a circle and roll on the slope like a rocking chair. What matters is where the centre of curvature of that arc (the blue cross) is compared with the centre of mass (the black dot). They have nothing to do with each other: the feet decide one and the way the weight is spread decides the other.",
+            "If the centre of mass is below the centre of curvature, the toy is like a roly-poly: tilt it and it comes back. That is why it stands on the ramp and rocks its way down without falling. If it is above, it is an upside-down pendulum: it falls over or stops straight away.",
+            "Weight matters. A heavier loose leg or a higher centre of mass changes the rhythm of the rocking and of the leg, and the step no longer fits. As one leg is different from the other, it often alternates a long step and a short one.",
+            "Each footfall loses a little energy and going down puts it back: on the flat it stops, on a gentle slope it finds a step that repeats and on a steep one the steps become irregular (chaos) until it may fall. The diagram shows it for the feet and weight you have chosen.",
+            "The simulation is a side-view model with feet that roll without slipping, from the family of Tad McGeer's passive walkers (1990). The real toy also rocks from side to side, which lifts the leg so it does not scrape the ground; here the leg passes without touching.",
         ],
     },
 }
@@ -5112,8 +5139,8 @@ def coniques_pag(lang):
       </div>
       <div class="dn-eines">
         <label class="dn-camp">{v["inc"]} <input type="range" id="cn-b" min="0" max="88" step="0.5" value="38"> <b id="cn-b-val"></b></label>
-        <label class="dn-camp">{v["alt"]} <input type="range" id="cn-z" min="0.15" max="1.4" step="0.01" value="0.8"></label>
-        <label class="dn-camp">{v["sep"]} <input type="range" id="cn-sep" min="0" max="60" value="0"></label>
+        <label class="dn-camp">{v["alt"]} <input type="range" id="cn-z" min="0.2" max="3" step="0.01" value="1"></label>
+        <label class="dn-camp">{v["sep"]} <input type="range" id="cn-sep" min="0" max="60" value="22"></label>
         <label class="dn-camp"><input type="checkbox" id="cn-dand"> {v["dand"]}</label>
       </div>
       <canvas class="jc-cv jc-mou" id="cn-cv" width="900" height="480"></canvas>
@@ -5129,9 +5156,12 @@ def elefant_pag(lang):
     cos = capcalera(lang, v["ef"], v["ef_p"]) + f"""
     <div id="elefant" class="jc-app ef">
       <div class="dn-eines">
-        <label class="dn-camp">{v["pend"]} <input type="range" id="el-g" min="0" max="200" value="90"> <b id="el-g-val"></b></label>
+        <label class="dn-camp">{v["pend"]} <input type="range" id="el-g" min="0" max="100" value="30"> <b id="el-g-val"></b></label>
+        <label class="dn-camp">{v["rad"]} <input type="range" id="el-r" min="40" max="160" value="120"> <b id="el-r-val"></b></label>
+        <label class="dn-camp">{v["hcm"]} <input type="range" id="el-h" min="20" max="90" value="50"> <b id="el-h-val"></b></label>
+        <label class="dn-camp">{v["pes"]} <input type="range" id="el-m" min="5" max="50" value="20"> <b id="el-m-val"></b></label>
       </div>
-      <canvas class="jc-cv" id="el-cv" width="900" height="380"></canvas>
+      <canvas class="jc-cv" id="el-cv" width="900" height="400"></canvas>
       <p class="kb-msg" id="el-msg" role="status"></p>
       <div class="dn-accions">
         <button type="button" class="btn dn-primari" id="el-solta">{v["solta"]}</button>
