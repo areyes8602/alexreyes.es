@@ -659,6 +659,16 @@ SUBJ_1BTL = {
                  "fitxes":"/aula/ccss-1btl/ejercicios/2627-u-funcions-2/",
                  "teoria":"/aula/ccss-1btl/apuntes/funcions-elementals-2/",
                  "teoria_titol":"Funcions elementals II"},
+                # Funcions III (l'Àlex, 17/12/2026): límits, indeterminacions sense
+                # L'Hôpital, asímptotes, derivades, regla de la cadena, monotonia,
+                # curvatura i optimització. De moment, només la teoria i el llistat.
+                {"num":"06","slug":"funcions-3","title":"Funcions III",
+                 "desc_l":{"ca":"Límits, límits laterals, indeterminacions, asímptotes, derivades, regla de la cadena, monotonia, curvatura i optimització.",
+                           "es":"Límites, límites laterales, indeterminaciones, asíntotas, derivadas, regla de la cadena, monotonía, curvatura y optimización.",
+                           "en":"Limits, one-sided limits, indeterminate forms, asymptotes, derivatives, the chain rule, monotonicity, concavity and optimisation."},
+                 "fitxes":"/aula/ccss-1btl/ejercicios/2627-u-funcions-3/",
+                 "teoria":"/aula/ccss-1btl/apuntes/limits-i-derivades/",
+                 "teoria_titol":"Límits i derivades"},
     ],
     # Cursos anteriores. Se sirven en /docencia/<code>/<slug>/ y se listan en el
     # selector de curso de la página viva. Su temario ya no cambia.

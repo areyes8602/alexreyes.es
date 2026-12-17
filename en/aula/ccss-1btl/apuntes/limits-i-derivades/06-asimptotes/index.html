@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en" data-versions="es=/aula/ccss-1btl/apuntes/limits-i-derivades/06-asimptotes/ ca=/ca/aula/ccss-1btl/apuntes/limits-i-derivades/06-asimptotes/ en=/en/aula/ccss-1btl/apuntes/limits-i-derivades/06-asimptotes/">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6. Asymptotes · Limits and derivatives · Applied Maths CCSS 1st BTL</title>
+<meta name="description" content="Limits and derivatives theory (1st BTL CCSS): the asymptotes of a function.">
+<meta name="robots" content="index, follow">
+<script>(function(){var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);else document.documentElement.setAttribute('data-theme','light');})();</script>
+<script src="/assets/js/lang-persist.js?v=202612102213"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous"></noscript>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="/style.css?v=202612102213">
+<link rel="stylesheet" href="/assets/css/aula.css?v=202612102213">
+<link rel="stylesheet" href="/assets/css/examenes.css?v=202612102213">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+/* Per ampliar: cada recurs amb la seva icona (vídeo o web interactiva). */
+.recursos ul { list-style: none; padding-left: 0; }
+.recursos li { display: grid; grid-template-columns: 1.6rem 1fr; column-gap: 0.4rem; align-items: start; margin: 0.45rem 0; }
+.recursos li a { font-weight: 500; }
+.rec-ic { width: 1.25rem; height: 1.25rem; margin-top: 0.1rem; color: var(--text-faint); grid-row: span 2; }
+.rec-video .rec-ic { color: #dc2626; }
+.rec-web .rec-ic { color: var(--ap-teoria); }
+.rec-meta { grid-column: 2; display: block; }
+/* Temari oficial, quadernet de fórmules i casos */
+.temario { font-size: 0.88rem; color: var(--text-soft); margin: -0.4rem 0 1.2rem; }
+.temario .tm { display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--ap-teoria); border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35rem; margin-right: 0.3rem; }
+.fb { font-size: 0.8rem; margin: -0.2rem 0 0.7rem; color: var(--text-soft); }
+.fb::before { display: inline-block; width: 1.1em; font-weight: 700; }
+.fb-si::before { content: "✓"; color: #15803d; }
+.fb-no::before { content: "!"; color: #b45309; }
+span.fb { display: inline; margin: 0 0 0 0.3rem; }
+td.fb-si, td.fb-no { font-weight: 600; white-space: nowrap; }
+td.fb-si { color: #15803d; } td.fb-no { color: #b45309; }
+h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+.caso-met { color: var(--text-soft); margin: 0.3rem 0 0.8rem; }
+.example-box h3 .tipo { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); margin-left: 0.4rem; }
+.formules-clau td:first-child { white-space: nowrap; }
+.ficha-prob .statement { margin-top: 0.6rem; }
+/* Mini-app d'intervals */
+.ch-mu { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-int { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-int.fora { stroke: #dc2626; }
+.ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
+.ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
+.ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
+/* Problemes d'examen: plegats com a targetes */
+.prob-card { border: 1px solid var(--border-strong); border-left: 4px solid #d97706; border-radius: 8px; margin: 0.8rem 0; background: var(--bg); }
+.prob-card > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.85rem 1rem; }
+.prob-card > summary::-webkit-details-marker { display: none; }
+.prob-card > summary::after { content: "▸"; grid-column: 2; grid-row: 1; color: var(--text-faint); transition: transform 0.15s; }
+.prob-card[open] > summary::after { transform: rotate(90deg); }
+.prob-card > summary:hover { background: var(--bg-hover); }
+.prob-card .pc-t { font-weight: 600; }
+.prob-card .pc-d { grid-column: 1; font-size: 0.88rem; color: var(--text-soft); }
+.prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
+.prob-card[open] > summary { border-bottom: 1px solid var(--border); }
+.prob-card > .statement { padding: 0.4rem 1rem 1rem; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
+p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
+.fb-comp::before { content: "+"; color: var(--text-faint); }
+td.fb-comp { color: var(--text-faint); font-weight: 600; white-space: nowrap; }
+/* Índex de la pàgina: una llista en dues columnes, sense caixes. */
+.dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
+.dist-index li { break-inside: avoid; margin: 0.15rem 0; }
+/* Per ampliar: llista d'enllaços amb el canal i la durada en gris. */
+.recursos { margin: 1.2rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
+.recursos h3 { font-size: 0.82rem; font-weight: 600; color: var(--text-soft); margin: 0 0 0.3rem; }
+.recursos ul { margin: 0; padding-left: 1.1rem; font-size: 0.92rem; }
+.recursos li { margin: 0.25rem 0; }
+.rec-meta { color: var(--text-faint); font-size: 0.84rem; }
+/* Mini-apps: un sol requadre neutre amb els controls, el gràfic i el resultat. */
+.mini-app { border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem 1rem 0.8rem; margin: 1rem 0 1.2rem; }
+.ma-ctls { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; align-items: center; margin-bottom: 0.4rem; font-size: 0.9rem; }
+.ma-ctl { display: flex; align-items: center; gap: 0.5rem; }
+.ma-ctl input[type=range] { width: 9rem; accent-color: var(--ap-teoria); }
+.ma-ctl input[type=text], .ma-ctl select, .ma-taula input { font: inherit; font-size: 0.9rem; padding: 0.2rem 0.4rem; border: 1px solid var(--border-strong); border-radius: 5px; background: var(--bg); color: var(--text); }
+.ma-lab { color: var(--text-soft); white-space: nowrap; }
+.ma-ctl { min-width: 0; max-width: 100%; }
+.ma-ctl select { min-width: 0; max-width: 100%; }
+.ma-lab b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ma-inv { margin-top: 0.3rem; }
+.ma-btn { padding: 0.25rem 0.8rem; font-size: 0.85rem; min-height: 0; height: auto; }
+.ma-svg { display: block; width: 100%; height: auto; max-height: 300px; }
+.ma-out { font-size: 0.9rem; color: var(--text-soft); line-height: 1.6; font-variant-numeric: tabular-nums; }
+.ma-out b { color: var(--ap-teoria-txt); }
+.ma-mal { color: var(--ap-compte-txt); }
+.ma-bien { color: var(--ap-exercici-txt); }
+.ma-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.5rem 1.5rem; }
+.ma-dos figure { margin: 0; }
+.ma-dos figcaption { font-size: 0.82rem; color: var(--text-faint); text-align: center; }
+.ma-taula { border-collapse: collapse; margin: 0 0 0.6rem; font-size: 0.9rem; display: block; max-width: 100%; overflow-x: auto; }
+.ma-taula th { text-align: left; padding: 0.2rem 0.6rem 0.2rem 0; color: var(--text-soft); font-weight: 500; white-space: nowrap; }
+.ma-taula td { padding: 0.15rem 0.2rem; }
+.ma-taula input { width: 3.6rem; text-align: center; }
+.ma-llegenda { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 2px; vertical-align: -1px; }
+.ma-ll-gris { background: var(--border-strong); }
+.ma-ll-on { background: var(--ap-teoria); opacity: 0.6; }
+/* SVG: colors del tema (gris neutre; índigo per al que es calcula). */
+.ch-eix { stroke: var(--text-faint); stroke-width: 1; }
+.ch-guia { stroke: var(--border); stroke-width: 1; }
+.ch-txt { fill: var(--text-faint); font-size: 11px; font-family: var(--font); }
+.ch-txt-on { fill: var(--ap-teoria-txt); }
+.ch-barra { fill: var(--border-strong); }
+.ch-barra.on { fill: var(--ap-teoria); }
+.ch-barra-clara { opacity: 0.8; }
+.ch-transp { opacity: 0.55; }
+.ch-corba { fill: none; stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-gris { stroke: var(--text-faint); stroke-dasharray: 4 3; }
+.ch-area { fill: var(--ap-teoria); opacity: 0.25; }
+.ch-mitjana { stroke: var(--ap-teoria); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-esgla { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-punt { fill: var(--ap-teoria); }
+.ch-punt-obert { fill: var(--bg); stroke: var(--ap-teoria); stroke-width: 1.5; }
+/* Taula de resum */
+.dist-taula-wrap { overflow-x: auto; }
+/* Una línia amb els passos de la CG50 dins d'una resolució */
+.cg-l { font-size: 0.9rem; color: var(--text-soft); }
+/* Una tecla de la CG50 */
+.cg { display: inline-block; font-family: var(--mono); font-size: 0.78em; padding: 0.05em 0.4em; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 4px; background: var(--bg); color: var(--text); white-space: nowrap; }
+.dist-taula { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.dist-taula th, .dist-taula td { padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+.dist-taula th { font-size: 0.82rem; color: var(--text-soft); font-weight: 600; }
+</style>
+<style>
+/* Gràfiques completes (SVG propi): colors com a les classes de l'Àlex. */
+/* Mini-apps de llenguatge algebraic */
+.al-tr-op { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0; }
+.al-tr-op .ma-btn.ok { background: #dcfce7; border-color: #16a34a; color: #166534; }
+.al-tr-op .ma-btn.ko { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+.al-enun { font-size: 1.05rem; margin: 0.4rem 0; }
+.ma-svg.al-fx { max-width: 520px; display: block; margin: 0 auto; }
+.al-fx .fx-x2 { fill: #c7d2fe; } .al-fx .fx-x { fill: #bbf7d0; } .al-fx .fx-1 { fill: #fde68a; }
+.al-fx rect { stroke: var(--text); stroke-width: 1; } .al-fx .fx-neg { fill: #fecaca; stroke: #dc2626; }
+.al-fx .fx-anul { opacity: 0.25; } .al-fx .fx-t { fill: #1f2937; font-size: 11px; font-weight: 600; }
+.ma-svg.al-ar { max-width: 460px; display: block; margin: 0 auto; }
+.al-ar rect { stroke: var(--text); stroke-width: 1; } .al-ar .ar-a { fill: #c7d2fe; } .al-ar .ar-b { fill: #bbf7d0; } .al-ar .ar-c { fill: #fde68a; }
+.al-ar .ar-t { fill: #1f2937; font-weight: 600; font-size: 12px; }
+.al-ar .ar-fig { fill: #e0e7ff; stroke: var(--ap-teoria); stroke-width: 2; } .al-ar .ar-forat { fill: var(--bg, #fff); stroke: var(--ap-teoria); stroke-width: 1.5; stroke-dasharray: 5 3; }
+.al-coef { color: #16a34a; } .al-lit { color: #ca8a04; }
+.al-pas { margin: 0.25rem 0; }
+.pl-rf-w { overflow-x: auto; margin: 0.4rem 0; }
+.pl-rf { border-collapse: collapse; margin: 0.3rem auto; font-variant-numeric: tabular-nums; }
+.pl-rf td { padding: 0.25em 0.6em; text-align: right; min-width: 2.4em; height: 1.6em; }
+.pl-rf td.rf-a { border-right: 1.5px solid currentColor; }
+.pl-rf tr.rf-sum td { border-top: 1.5px solid currentColor; }
+.pl-rf td.rf-nou { background: var(--ap-exemple-bg, #fef3c7); font-weight: 600; }
+.pl-rf td.rf-res { outline: 1.5px solid currentColor; outline-offset: -3px; }
+.pl-cand { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.4rem 0; }
+.pl-cand .ma-btn { min-width: 2.6rem; }
+.pl-cand .ma-btn.ok { background: #dcfce7; border-color: #16a34a; color: #166534; }
+.pl-cand .ma-btn.ko { background: #fee2e2; border-color: #dc2626; color: #991b1b; text-decoration: line-through; }
+.ma-svg.pl-nt { max-width: 440px; display: block; margin: 0 auto; }
+.pl-nt rect { stroke: var(--text); stroke-width: 1; }
+.pl-nt .nt-a { fill: #e0e7ff; } .pl-nt .nt-ab { fill: #fde68a; } .pl-nt .nt-b { fill: #bbf7d0; } .pl-nt .nt-off { fill: none; stroke-dasharray: 4 3; }
+.pl-nt .nt-t { fill: #1f2937; font-weight: 600; }
+/* Mini-apps d'equacions i sistemes */
+.ma-svg.eq-bal { max-width: 440px; display: block; margin: 0 auto; }
+.eq-peu { fill: var(--border-strong); }
+.eq-barra { stroke: var(--text-soft); stroke-width: 4; stroke-linecap: round; }
+.eq-fil { stroke: var(--text-faint); stroke-width: 1.5; }
+.eq-plat { fill: var(--ap-teoria-bg, #eef2ff); stroke: var(--ap-teoria); stroke-width: 1.5; }
+.eq-eix { fill: var(--text-soft); }
+.eq-hist { margin: 0.4rem 0; }
+.eq-pas { margin: 0.15rem 0; }
+.eq-op { display: inline-block; min-width: 3.2rem; font: 600 0.82rem/1 var(--font-mono, monospace); color: var(--ap-teoria-txt); }
+.eq-enun .math-block { margin: 0.3rem 0; }
+.eq-passos { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+.eq-passos li { margin: 0.2rem 0; }
+.ch-corba.eq-r1 { stroke: #db2777; } .ch-corba.eq-r2 { stroke: #2563eb; }
+.eq-punt-prova { fill: #dc2626; }
+.eq-fila { margin: 0 !important; }
+/* Passos d'un mètode, numerats com a les classes */
+.eq-metode { margin: 0.4rem 0; padding-left: 1.3rem; } .eq-metode li { margin: 0.25rem 0; }
+.eq-dues { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.2rem 1.4rem; }
+.fe-fig { margin: 1rem auto 1.2rem; text-align: center; }
+.fe-fig svg { max-width: 100%; height: auto; }
+.fe-fig figcaption { font-size: 0.85rem; color: var(--text-soft); margin-top: 0.35rem; }
+.fe-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.4rem 1.2rem; align-items: start; }
+.g-q { stroke: var(--border); stroke-width: 0.7; }
+.g-eix { stroke: var(--text-soft); stroke-width: 1.3; }
+.g-fl { fill: var(--text-soft); }
+.g-t { fill: var(--text-faint); font-size: 10px; font-family: var(--font, Inter, sans-serif); }
+.g-ti { font-style: italic; fill: var(--text-soft); font-size: 11px; }
+.g-tp { fill: var(--text); font-size: 10.5px; font-weight: 500; }
+.g-c { fill: none; stroke-width: 2.4; stroke-linejoin: round; }
+.g-rosa { stroke: #db2777; } .g-blau { stroke: #2563eb; } .g-verd { stroke: #16a34a; } .g-gris { stroke: var(--text-faint); stroke-dasharray: 5 4; stroke-width: 1.6; }
+.g-p { fill: #16a34a; } .g-po { fill: var(--bg, #fff); stroke: #16a34a; stroke-width: 1.8; }
+.g-asim { stroke: var(--text-faint); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.g-guia { stroke: #16a34a; stroke-width: 1.2; stroke-dasharray: 3 3; }
+.g-zona { stroke-width: 6; stroke-linecap: butt; opacity: 0.35; } .g-zona.g-pos { stroke: #16a34a; } .g-zona.g-neg { stroke: #dc2626; }
+/* Recta de signes i semirectes (el mètode de l'Àlex): numerador a dalt, denominador a sota en rosa. */
+.rs-l { stroke: currentColor; stroke-width: 1.5; } .rs-fl { fill: currentColor; }
+.rs-v { stroke: #db2777; stroke-dasharray: 4 3; }
+.rs-t { fill: currentColor; font-size: 13px; font-family: var(--font, Inter, sans-serif); }
+.rs-nom { fill: currentColor; font-size: 13px; font-style: italic; font-family: var(--font, Inter, sans-serif); }
+.rs-sg { fill: #16a34a; font-size: 20px; font-weight: 700; font-family: var(--font, Inter, sans-serif); }
+.rs-sg.rs-d { fill: #db2777; }
+.sr { stroke-width: 2.5; } .sr-verd { stroke: #16a34a; fill: #16a34a; } .sr-blau { stroke: #2563eb; fill: #2563eb; }
+.sr-f { stroke: none; } .sr-c { stroke-width: 2; } .sr-obert { fill: var(--bg, #fff); }
+.sr-t-verd { fill: #16a34a; font-style: italic; font-size: 12px; } .sr-t-blau { fill: #2563eb; font-style: italic; font-size: 12px; }
+/* Mini-apps d'aquesta unitat */
+.fe-punt { fill: var(--ap-teoria); } .fe-punt-v { fill: #16a34a; }
+.fe-asim { stroke: var(--text-faint); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.fe-vert { stroke: #dc2626; stroke-width: 1.5; stroke-dasharray: 5 3; }
+.fe-seg { stroke: var(--ap-teoria); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.fe-tri { stroke: #16a34a; stroke-width: 2; }
+.fe-rect { stroke: var(--ap-teoria); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.fe-eix-sim { stroke: var(--text-faint); stroke-width: 1; stroke-dasharray: 3 4; }
+.fe-c2 { stroke: #16a34a; }
+.fe-dash { stroke-dasharray: 6 5; opacity: 0.6; }
+.fe-fantasma { stroke: var(--text-faint); stroke-width: 1.3; stroke-dasharray: 4 4; }
+.fe-recta { max-height: 170px; }
+.fe-recta-l { stroke: currentColor; stroke-width: 1.5; } .fe-recta-v { stroke: #db2777; stroke-dasharray: 4 3; }
+.fe-recta-on { stroke: var(--ap-teoria); stroke-width: 6; opacity: 0.45; }
+.fe-recta-nom { font-style: italic; font-size: 12px; }
+.fe-signe { fill: #16a34a; font-size: 20px; font-weight: 700; } .fe-signe-d { fill: #db2777; }
+.fe-taula tr.on td { color: var(--ap-teoria-txt); font-weight: 600; }
+.fe-taula td, .fe-taula th { padding: 0.15rem 0.6rem 0.15rem 0; font-variant-numeric: tabular-nums; }
+/* Taules de la teoria */
+.fe-t { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 0.6rem 0; }
+.fe-t th, .fe-t td { padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+.fe-t th { font-size: 0.82rem; color: var(--text-soft); font-weight: 600; }
+.fe-t-wrap { overflow-x: auto; }
+.fe-t td svg { width: 120px; max-width: none; }
+@media (max-width: 640px) { .fe-t-res { min-width: 620px; } }
+/* El que és de Funcions elementals II: es veu, però apagat */
+.fe2 { display: inline-block; font: 600 0.68rem/1 var(--font-mono, monospace); padding: 0.18rem 0.4rem; border-radius: 4px; border: 1px solid var(--border-strong); color: var(--text-soft); vertical-align: 0.15em; margin-left: 0.25rem; }
+.fe2-fila td { color: var(--text-soft); }
+.fe-tv { border-collapse: collapse; margin: 0.6rem auto; font-size: 0.92rem; display: block; width: max-content; max-width: 100%; overflow-x: auto; }
+.fe-tv th, .fe-tv td { border: 1px solid var(--border-strong); padding: 0.3rem 0.7rem; text-align: center; font-variant-numeric: tabular-nums; }
+.fe-tv th { color: var(--text-soft); font-weight: 600; }
+/* Criteris del decret, plegats sota l'etiqueta */
+details.crit { font-size: 0.85rem; color: var(--text-soft); margin: -0.8rem 0 1.2rem; }
+details.crit summary { cursor: pointer; color: var(--text-faint); }
+details.crit ul { margin: 0.4rem 0 0.3rem; padding-left: 1.1rem; }
+.crit-font { font-size: 0.8rem; color: var(--text-faint); }
+.rec-int { font-size: 0.88rem; color: var(--text-soft); margin: 0 0 0.3rem; }
+.apart > details > summary .stmt { flex: 1; overflow-x: auto; overflow-y: hidden; padding-bottom: 0.6em; margin-bottom: -0.6em; }
+.apart-solution > :first-child { margin-top: 0.2rem; }
+</style>
+<style>
+/* Límits i derivades: taules, dibuixos i mini-apps. */
+.eq-taula { border-collapse: collapse; margin: 0.6rem 0; font-size: 0.95rem; }
+.eq-taula td, .eq-taula th { border: 1px solid var(--border); padding: 0.3rem 0.6rem; vertical-align: middle; text-align: center; font-variant-numeric: tabular-nums; }
+.eq-taula th { font-weight: 600; background: var(--bg-soft, transparent); }
+.fe-row { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; justify-content: center; align-items: center; }
+.fr-fig { margin: 0.8rem auto; text-align: center; }
+.fr-fig svg { max-width: 100%; height: auto; color: var(--text); }
+.fr-fig svg text { font-family: var(--font, Inter, sans-serif); fill: currentColor; }
+.fr-fig figcaption { font-size: 0.85rem; color: var(--text-soft); margin-top: 0.3rem; }
+.ll-h { font-size: 1.1rem; font-weight: 600; margin: 2.2rem 0 0.6rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--border); }
+.exercise-head .nivel { font-size: 0.7rem; font-weight: 600; padding: 0.05rem 0.45rem; border-radius: 999px; margin-left: 0.2rem; }
+.eq-metode { margin: 0.4rem 0; padding-left: 1.3rem; } .eq-metode li { margin: 0.25rem 0; }
+.ma-gran { font-size: 1.15rem; overflow-x: auto; overflow-y: hidden; padding: 0.45em 0.1em; line-height: 1.6; }
+.ma-nota { font-size: 0.88rem; color: var(--text-soft); }
+.ma-in { width: 5rem; padding: 0.25rem 0.4rem; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; }
+.ma-bien { color: #15803d; font-weight: 600; } .ma-mal { color: #b91c1c; font-weight: 600; }
+.ch-corba.f2-b { stroke: #2563eb; } .ch-corba.f2-v { stroke: #16a34a; } .ch-corba.f2-g { stroke: var(--text-faint); stroke-dasharray: 5 4; stroke-width: 1.6; }
+.ch-corba.f2-on { stroke-width: 3.4; }
+.f2-diag { stroke: var(--text-faint); stroke-width: 1.2; stroke-dasharray: 6 4; }
+.f2-mirall { stroke: #ea580c; stroke-width: 1.4; stroke-dasharray: 3 3; }
+.f2-salt { fill: var(--bg, #fff); stroke: #db2777; stroke-width: 2; }
+/* Les màquines de la composició (SVG propi) */
+.mq-caixa { fill: #e0e7ff; stroke: #4f46e5; stroke-width: 1.8; } .mq-caixa.mq-g { fill: #dcfce7; stroke: #16a34a; }
+.mq-fl { stroke: currentColor; stroke-width: 1.6; fill: none; } .mq-pt { fill: currentColor; }
+.mq-t { font: 600 14px var(--font, Inter, sans-serif); } .mq-v { font: 500 13px var(--font, Inter, sans-serif); }
+.mq-fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.3rem 0.5rem; margin: 0.6rem 0; font-size: 1.02rem; }
+.mq-box { border: 2px solid #4f46e5; background: #e0e7ff; color: #312e81; border-radius: 8px; padding: 0.25rem 0.7rem; font-weight: 600; }
+.mq-box.mq-g { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+.mq-val { padding: 0.2rem 0.5rem; border-radius: 6px; background: var(--bg-soft, #f4f4f5); font-variant-numeric: tabular-nums; }
+[data-theme="dark"] .mq-box { color: #1e1b4b; } [data-theme="dark"] .mq-box.mq-g { color: #052e16; }
+.rs-fx { font-size: 17px; }
+.ch-corba.f3-t { stroke: #ea580c; stroke-width: 2; } .ch-corba.f3-s { stroke: #16a34a; stroke-width: 1.8; stroke-dasharray: 6 4; }
+.ch-corba.f3-cx { stroke: #2563eb; stroke-width: 3; } .ch-corba.f3-cv { stroke: #db2777; stroke-width: 3; }
+.f3-mov { fill: #ea580c; } .f3-lim { stroke: #16a34a; stroke-width: 1.4; stroke-dasharray: 4 3; }
+.g-c.g-taronja { stroke: #ea580c; } .g-tang { stroke: #ea580c; stroke-width: 1.8; } .g-sec { stroke: #16a34a; stroke-width: 1.6; stroke-dasharray: 6 4; }
+.g-guia { stroke: var(--text-faint); stroke-width: 1; stroke-dasharray: 3 3; }
+.f3-caixa { fill: #e0e7ff; stroke: #4f46e5; stroke-width: 1.6; } .f3-tall { fill: #fde68a; stroke: #d97706; stroke-width: 1.2; }
+</style>
+<link rel="stylesheet" href="/assets/css/apunts.css?v=202612101907">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexreyes.es/en/aula/ccss-1btl/apuntes/limits-i-derivades/06-asimptotes/">
+<meta property="og:title" content="6. Asymptotes · Limits and derivatives · Applied Maths CCSS 1st BTL">
+<meta property="og:description" content="Limits and derivatives theory (1st BTL CCSS): the asymptotes of a function.">
+<meta property="og:image" content="https://alexreyes.es/og-image.jpg">
+<meta property="og:site_name" content="alexreyes.es">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="6. Asymptotes · Limits and derivatives · Applied Maths CCSS 1st BTL">
+<meta name="twitter:description" content="Limits and derivatives theory (1st BTL CCSS): the asymptotes of a function.">
+<meta name="twitter:image" content="https://alexreyes.es/og-image.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://alexreyes.es/en/"},{"@type":"ListItem","position":2,"name":"Teaching","item":"https://alexreyes.es/en/docencia/"},{"@type":"ListItem","position":3,"name":"Applied Maths CCSS 1st BTL","item":"https://alexreyes.es/en/docencia/ccss-1btl/"},{"@type":"ListItem","position":4,"name":"Limits and derivatives","item":"https://alexreyes.es/en/aula/ccss-1btl/apuntes/limits-i-derivades/"},{"@type":"ListItem","position":5,"name":"Asymptotes","item":"https://alexreyes.es/en/aula/ccss-1btl/apuntes/limits-i-derivades/06-asimptotes/"}]},{"@type":"LearningResource","name":"Asymptotes","url":"https://alexreyes.es/en/aula/ccss-1btl/apuntes/limits-i-derivades/06-asimptotes/","inLanguage":"en","learningResourceType":"Apuntes","isAccessibleForFree":true,"author":{"@type":"Person","name":"Àlex Reyes","url":"https://alexreyes.es/cv/"},"publisher":{"@type":"Person","name":"Àlex Reyes"},"description":"Limits and derivatives theory (1st BTL CCSS): the asymptotes of a function."}]}</script>
+<link rel="canonical" href="https://alexreyes.es/en/aula/ccss-1btl/apuntes/limits-i-derivades/06-asimptotes/">
+<link rel="alternate" hreflang="es" href="https://alexreyes.es/aula/ccss-1btl/apuntes/limits-i-derivades/06-asimptotes/">
+<link rel="alternate" hreflang="ca" href="https://alexreyes.es/ca/aula/ccss-1btl/apuntes/limits-i-derivades/06-asimptotes/">
+<link rel="alternate" hreflang="en" href="https://alexreyes.es/en/aula/ccss-1btl/apuntes/limits-i-derivades/06-asimptotes/">
+<link rel="alternate" hreflang="x-default" href="https://alexreyes.es/aula/ccss-1btl/apuntes/limits-i-derivades/06-asimptotes/">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-brand">alexreyes.es</a>
+    <div class="nav-links">
+      <a href="/en/docencia/" class="nav-active">Teaching</a>
+      <a href="/en/doctorado/">PhD</a>
+      <a href="/en/notas/">Outreach</a>
+      <a href="/en/cv/">CV</a>
+      <a href="/en/contacto/">Contact</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-sw"><a href="/aula/ccss-1btl/apuntes/limits-i-derivades/06-asimptotes/">ES</a><span class="lang-sep">&middot;</span><a href="/ca/aula/ccss-1btl/apuntes/limits-i-derivades/06-asimptotes/">CA</a><span class="lang-sep">&middot;</span><a href="/en/aula/ccss-1btl/apuntes/limits-i-derivades/06-asimptotes/" class="lang-active">EN</a></div>
+      <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="container" style="padding-top:1.5rem;padding-bottom:5rem">
+
+    <div class="breadcrumb">
+      <a href="/en/">Home</a><span class="sep">/</span><a href="/en/docencia/">Teaching</a><span class="sep">/</span><a href="/en/docencia/ccss-1btl/">Applied Maths CCSS 1st BTL</a><span class="sep">/</span><a id="bc-apunts" href="/en/docencia/ccss-1btl/#u06">Functions III</a><span class="sep">/</span><a href="/en/aula/ccss-1btl/apuntes/limits-i-derivades/">Limits and derivatives</a><span class="sep">/</span><span class="current">Asymptotes</span>
+    </div>
+
+    <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
+      <div class="apunt-meta-row">
+        <span class="section-label">1st BTL CCSS · U06 · Limits and derivatives</span>
+        <span class="tag tag-orange">AC 5.2 · AC 1.2 · Unit theory</span>
+      </div>
+      <h1 style="margin:0">6. Asymptotes</h1>
+      <p style="color:var(--text-soft);margin:0.5rem 0 0;font-size:0.95rem">Vertical, horizontal and oblique, and where the curve lies.</p>
+    </div>
+    <!-- pdf-toolbar: off -->
+
+    <article class="question-block" style="border:none;padding:0;background:none">
+
+      <section class="apunt-section">
+<p class="temario"><span class="tm" title="Assessment criterion 5.2">AC 5.2</span><span class="tm" title="Assessment criterion 1.2">AC 1.2</span> Find the vertical, horizontal and oblique asymptotes of a function using limits and use them to sketch and interpret it.</p>
+<details class="crit"><summary>The assessment criteria, as worded in the curriculum</summary><ul><li><b>5.2</b> Translate between different representations of the same mathematical concept, extracting information from one and applying it to the other.</li><li><b>1.2</b> Use tools and strategies that make it possible to solve problems or make creative proposals for the situations that have been modelled.</li></ul><p class="crit-font">Decree 171/2022 (Catalonia), Mathematics Applied to the Social Sciences I. English translation of the official Catalan text.</p></details>
+<div class="def-box">
+<h3>The three asymptotes</h3>
+<ul><li><strong>Vertical asymptote</strong> $x=a$: if $\displaystyle\lim_{x\to a^-}f(x)$ or $\displaystyle\lim_{x\to a^+}f(x)$ is $\pm\infty$. For quotients, look among the zeros of the denominator (where you get $\frac K0$); for logarithms, at the edge of the domain.</li>
+<li><strong>Horizontal asymptote</strong> $y=L$: if $\displaystyle\lim_{x\to+\infty}f(x)=L$ or $\displaystyle\lim_{x\to-\infty}f(x)=L$.</li>
+<li><strong>Oblique asymptote</strong> $y=mx+n$ ($m\ne0$): if the curve approaches that line at infinity. For a quotient of polynomials this happens when the top degree is <strong>one more</strong> than the bottom one, and it is found with</li></ul>
+<div class="math-block">$$m=\lim_{x\to\infty}\frac{f(x)}{x},\qquad n=\lim_{x\to\infty}\big(f(x)-mx\big)$$</div>
+<p>or by dividing the polynomials: the line is the <strong>quotient</strong>.</p>
+</div>
+<div class="fe-row"><figure class="fe-fig"><svg class="fe-graf" viewBox="0 0 300 300" width="300" role="img" aria-label="Hyperbola with asymptotes x equals 3 and y equals 2" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl36" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" class="g-fl"/></marker></defs><clipPath id="cl36"><rect x="22.0" y="22.0" width="256.0" height="256.0"/></clipPath><line x1="22.0" y1="278.0" x2="22.0" y2="22.0" class="g-q"/><line x1="54.0" y1="278.0" x2="54.0" y2="22.0" class="g-q"/><line x1="86.0" y1="278.0" x2="86.0" y2="22.0" class="g-q"/><line x1="118.0" y1="278.0" x2="118.0" y2="22.0" class="g-q"/><line x1="150.0" y1="278.0" x2="150.0" y2="22.0" class="g-q"/><line x1="182.0" y1="278.0" x2="182.0" y2="22.0" class="g-q"/><line x1="214.0" y1="278.0" x2="214.0" y2="22.0" class="g-q"/><line x1="246.0" y1="278.0" x2="246.0" y2="22.0" class="g-q"/><line x1="278.0" y1="278.0" x2="278.0" y2="22.0" class="g-q"/><line x1="22.0" y1="278.0" x2="278.0" y2="278.0" class="g-q"/><line x1="22.0" y1="246.0" x2="278.0" y2="246.0" class="g-q"/><line x1="22.0" y1="214.0" x2="278.0" y2="214.0" class="g-q"/><line x1="22.0" y1="182.0" x2="278.0" y2="182.0" class="g-q"/><line x1="22.0" y1="150.0" x2="278.0" y2="150.0" class="g-q"/><line x1="22.0" y1="118.0" x2="278.0" y2="118.0" class="g-q"/><line x1="22.0" y1="86.0" x2="278.0" y2="86.0" class="g-q"/><line x1="22.0" y1="54.0" x2="278.0" y2="54.0" class="g-q"/><line x1="22.0" y1="22.0" x2="278.0" y2="22.0" class="g-q"/><line x1="22.0" y1="182.0" x2="284.0" y2="182.0" class="g-eix" marker-end="url(#fl36)"/><line x1="118.0" y1="278.0" x2="118.0" y2="16.0" class="g-eix" marker-end="url(#fl36)"/><text x="282.0" y="176.0" class="g-t g-ti" text-anchor="end">x</text><text x="124.0" y="30.0" class="g-t g-ti">y</text><text x="22.0" y="195.0" class="g-t" text-anchor="middle">−6</text><text x="54.0" y="195.0" class="g-t" text-anchor="middle">−4</text><text x="86.0" y="195.0" class="g-t" text-anchor="middle">−2</text><text x="150.0" y="195.0" class="g-t" text-anchor="middle">2</text><text x="182.0" y="195.0" class="g-t" text-anchor="middle">4</text><text x="214.0" y="195.0" class="g-t" text-anchor="middle">6</text><text x="246.0" y="195.0" class="g-t" text-anchor="middle">8</text><text x="114.0" y="282.0" class="g-t" text-anchor="end">−6</text><text x="114.0" y="250.0" class="g-t" text-anchor="end">−4</text><text x="114.0" y="218.0" class="g-t" text-anchor="end">−2</text><text x="114.0" y="154.0" class="g-t" text-anchor="end">2</text><text x="114.0" y="122.0" class="g-t" text-anchor="end">4</text><text x="114.0" y="90.0" class="g-t" text-anchor="end">6</text><text x="114.0" y="58.0" class="g-t" text-anchor="end">8</text><line x1="166.0" y1="278.0" x2="166.0" y2="22.0" class="g-asim"/><line x1="22.0" y1="150.0" x2="278.0" y2="150.0" class="g-asim"/><path d="M22.0,162.4L22.4,162.5L22.9,162.5L23.3,162.6L23.7,162.6L24.1,162.6L24.6,162.7L25.0,162.7L25.4,162.7L25.8,162.8L26.3,162.8L26.7,162.9L27.1,162.9L27.5,162.9L28.0,163.0L28.4,163.0L28.8,163.1L29.3,163.1L29.7,163.1L30.1,163.2L30.5,163.2L31.0,163.3L31.4,163.3L31.8,163.4L32.2,163.4L32.7,163.4L33.1,163.5L33.5,163.5L33.9,163.6L34.4,163.6L34.8,163.7L35.2,163.7L35.7,163.7L36.1,163.8L36.5,163.8L36.9,163.9L37.4,163.9L37.8,164.0L38.2,164.0L38.6,164.1L39.1,164.1L39.5,164.2L39.9,164.2L40.3,164.3L40.8,164.3L41.2,164.4L41.6,164.4L42.1,164.5L42.5,164.5L42.9,164.6L43.3,164.6L43.8,164.7L44.2,164.7L44.6,164.8L45.0,164.8L45.5,164.9L45.9,164.9L46.3,165.0L46.7,165.0L47.2,165.1L47.6,165.1L48.0,165.2L48.5,165.2L48.9,165.3L49.3,165.4L49.7,165.4L50.2,165.5L50.6,165.5L51.0,165.6L51.4,165.6L51.9,165.7L52.3,165.8L52.7,165.8L53.1,165.9L53.6,165.9L54.0,166.0L54.4,166.1L54.9,166.1L55.3,166.2L55.7,166.2L56.1,166.3L56.6,166.4L57.0,166.4L57.4,166.5L57.8,166.6L58.3,166.6L58.7,166.7L59.1,166.8L59.5,166.8L60.0,166.9L60.4,167.0L60.8,167.0L61.3,167.1L61.7,167.2L62.1,167.2L62.5,167.3L63.0,167.4L63.4,167.5L63.8,167.5L64.2,167.6L64.7,167.7L65.1,167.8L65.5,167.8L65.9,167.9L66.4,168.0L66.8,168.1L67.2,168.1L67.7,168.2L68.1,168.3L68.5,168.4L68.9,168.5L69.4,168.5L69.8,168.6L70.2,168.7L70.6,168.8L71.1,168.9L71.5,169.0L71.9,169.0L72.3,169.1L72.8,169.2L73.2,169.3L73.6,169.4L74.1,169.5L74.5,169.6L74.9,169.7L75.3,169.8L75.8,169.9L76.2,170.0L76.6,170.0L77.0,170.1L77.5,170.2L77.9,170.3L78.3,170.4L78.7,170.5L79.2,170.6L79.6,170.7L80.0,170.8L80.5,170.9L80.9,171.1L81.3,171.2L81.7,171.3L82.2,171.4L82.6,171.5L83.0,171.6L83.4,171.7L83.9,171.8L84.3,171.9L84.7,172.0L85.1,172.2L85.6,172.3L86.0,172.4L86.4,172.5L86.9,172.6L87.3,172.8L87.7,172.9L88.1,173.0L88.6,173.1L89.0,173.3L89.4,173.4L89.8,173.5L90.3,173.7L90.7,173.8L91.1,173.9L91.5,174.1L92.0,174.2L92.4,174.3L92.8,174.5L93.3,174.6L93.7,174.8L94.1,174.9L94.5,175.1L95.0,175.2L95.4,175.4L95.8,175.5L96.2,175.7L96.7,175.8L97.1,176.0L97.5,176.2L97.9,176.3L98.4,176.5L98.8,176.7L99.2,176.8L99.7,177.0L100.1,177.2L100.5,177.4L100.9,177.5L101.4,177.7L101.8,177.9L102.2,178.1L102.6,178.3L103.1,178.5L103.5,178.7L103.9,178.9L104.3,179.1L104.8,179.3L105.2,179.5L105.6,179.7L106.1,179.9L106.5,180.1L106.9,180.3L107.3,180.5L107.8,180.8L108.2,181.0L108.6,181.2L109.0,181.5L109.5,181.7L109.9,181.9L110.3,182.2L110.7,182.4L111.2,182.7L111.6,182.9L112.0,183.2L112.5,183.5L112.9,183.7L113.3,184.0L113.7,184.3L114.2,184.6L114.6,184.9L115.0,185.1L115.4,185.4L115.9,185.7L116.3,186.1L116.7,186.4L117.1,186.7L117.6,187.0L118.0,187.3L118.4,187.7L118.9,188.0L119.3,188.4L119.7,188.7L120.1,189.1L120.6,189.4L121.0,189.8L121.4,190.2L121.8,190.6L122.3,191.0L122.7,191.4L123.1,191.8L123.5,192.2L124.0,192.6L124.4,193.1L124.8,193.5L125.3,194.0L125.7,194.4L126.1,194.9L126.5,195.4L127.0,195.9L127.4,196.4L127.8,196.9L128.2,197.5L128.7,198.0L129.1,198.6L129.5,199.1L129.9,199.7L130.4,200.3L130.8,200.9L131.2,201.5L131.7,202.2L132.1,202.8L132.5,203.5L132.9,204.2L133.4,204.9L133.8,205.6L134.2,206.4L134.6,207.1L135.1,207.9L135.5,208.7L135.9,209.6L136.3,210.4L136.8,211.3L137.2,212.2L137.6,213.2L138.1,214.1L138.5,215.1L138.9,216.1L139.3,217.2L139.8,218.3L140.2,219.4L140.6,220.6L141.0,221.8L141.5,223.0L141.9,224.3L142.3,225.7L142.7,227.1L143.2,228.5L143.6,230.0L144.0,231.6L144.5,233.2L144.9,234.8L145.3,236.6L145.7,238.4L146.2,240.3L146.6,242.3L147.0,244.4L147.4,246.6L147.9,248.8L148.3,251.2L148.7,253.7L149.1,256.3L149.6,259.1L150.0,262.0L150.4,265.1L150.9,268.3L151.3,271.7L151.7,275.4L152.1,279.2L152.6,283.3L153.0,287.7L153.4,292.4L153.8,297.4L154.3,302.7L154.7,308.5L155.1,314.7L155.5,321.4L156.0,328.7L156.4,336.7L156.8,345.3L157.3,354.9L157.7,365.4L158.1,377.0L158.5,390.0L159.0,404.5L159.4,421.0L159.8,439.7L160.2,461.1L160.7,486.0L161.1,515.2M170.9,-215.2L171.3,-186.0L171.8,-161.1L172.2,-139.7L172.6,-121.0L173.0,-104.5L173.5,-90.0L173.9,-77.0L174.3,-65.4L174.7,-54.9L175.2,-45.3L175.6,-36.7L176.0,-28.7L176.5,-21.4L176.9,-14.7L177.3,-8.5L177.7,-2.7L178.2,2.6L178.6,7.6L179.0,12.3L179.4,16.7L179.9,20.8L180.3,24.6L180.7,28.3L181.1,31.7L181.6,34.9L182.0,38.0L182.4,40.9L182.9,43.7L183.3,46.3L183.7,48.8L184.1,51.2L184.6,53.4L185.0,55.6L185.4,57.7L185.8,59.7L186.3,61.6L186.7,63.4L187.1,65.2L187.5,66.8L188.0,68.4L188.4,70.0L188.8,71.5L189.3,72.9L189.7,74.3L190.1,75.7L190.5,77.0L191.0,78.2L191.4,79.4L191.8,80.6L192.2,81.7L192.7,82.8L193.1,83.9L193.5,84.9L193.9,85.9L194.4,86.8L194.8,87.8L195.2,88.7L195.7,89.6L196.1,90.4L196.5,91.3L196.9,92.1L197.4,92.9L197.8,93.6L198.2,94.4L198.6,95.1L199.1,95.8L199.5,96.5L199.9,97.2L200.3,97.8L200.8,98.5L201.2,99.1L201.6,99.7L202.1,100.3L202.5,100.9L202.9,101.4L203.3,102.0L203.8,102.5L204.2,103.1L204.6,103.6L205.0,104.1L205.5,104.6L205.9,105.1L206.3,105.6L206.7,106.0L207.2,106.5L207.6,106.9L208.0,107.4L208.5,107.8L208.9,108.2L209.3,108.6L209.7,109.0L210.2,109.4L210.6,109.8L211.0,110.2L211.4,110.6L211.9,110.9L212.3,111.3L212.7,111.6L213.1,112.0L213.6,112.3L214.0,112.7L214.4,113.0L214.9,113.3L215.3,113.6L215.7,113.9L216.1,114.3L216.6,114.6L217.0,114.9L217.4,115.1L217.8,115.4L218.3,115.7L218.7,116.0L219.1,116.3L219.5,116.5L220.0,116.8L220.4,117.1L220.8,117.3L221.3,117.6L221.7,117.8L222.1,118.1L222.5,118.3L223.0,118.5L223.4,118.8L223.8,119.0L224.2,119.2L224.7,119.5L225.1,119.7L225.5,119.9L225.9,120.1L226.4,120.3L226.8,120.5L227.2,120.7L227.7,120.9L228.1,121.1L228.5,121.3L228.9,121.5L229.4,121.7L229.8,121.9L230.2,122.1L230.6,122.3L231.1,122.5L231.5,122.6L231.9,122.8L232.3,123.0L232.8,123.2L233.2,123.3L233.6,123.5L234.1,123.7L234.5,123.8L234.9,124.0L235.3,124.2L235.8,124.3L236.2,124.5L236.6,124.6L237.0,124.8L237.5,124.9L237.9,125.1L238.3,125.2L238.7,125.4L239.2,125.5L239.6,125.7L240.0,125.8L240.5,125.9L240.9,126.1L241.3,126.2L241.7,126.3L242.2,126.5L242.6,126.6L243.0,126.7L243.4,126.9L243.9,127.0L244.3,127.1L244.7,127.2L245.1,127.4L245.6,127.5L246.0,127.6L246.4,127.7L246.9,127.8L247.3,128.0L247.7,128.1L248.1,128.2L248.6,128.3L249.0,128.4L249.4,128.5L249.8,128.6L250.3,128.7L250.7,128.8L251.1,128.9L251.5,129.1L252.0,129.2L252.4,129.3L252.8,129.4L253.3,129.5L253.7,129.6L254.1,129.7L254.5,129.8L255.0,129.9L255.4,130.0L255.8,130.0L256.2,130.1L256.7,130.2L257.1,130.3L257.5,130.4L257.9,130.5L258.4,130.6L258.8,130.7L259.2,130.8L259.7,130.9L260.1,131.0L260.5,131.0L260.9,131.1L261.4,131.2L261.8,131.3L262.2,131.4L262.6,131.5L263.1,131.5L263.5,131.6L263.9,131.7L264.3,131.8L264.8,131.9L265.2,131.9L265.6,132.0L266.1,132.1L266.5,132.2L266.9,132.2L267.3,132.3L267.8,132.4L268.2,132.5L268.6,132.5L269.0,132.6L269.5,132.7L269.9,132.8L270.3,132.8L270.7,132.9L271.2,133.0L271.6,133.0L272.0,133.1L272.5,133.2L272.9,133.2L273.3,133.3L273.7,133.4L274.2,133.4L274.6,133.5L275.0,133.6L275.4,133.6L275.9,133.7L276.3,133.8L276.7,133.8L277.1,133.9L277.6,133.9L278.0,134.0" class="g-c g-blau" clip-path="url(#cl36)"/></svg><figcaption>$\dfrac{2x+1}{x-3}$: vertical $x=3$ and horizontal $y=2$.</figcaption></figure>
+<figure class="fe-fig"><svg class="fe-graf" viewBox="0 0 300 373" width="300" role="img" aria-label="Curve with an oblique asymptote" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl37" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" class="g-fl"/></marker></defs><clipPath id="cl37"><rect x="22.0" y="22.0" width="256.0" height="329.0"/></clipPath><line x1="22.0" y1="351.0" x2="22.0" y2="22.0" class="g-q"/><line x1="58.6" y1="351.0" x2="58.6" y2="22.0" class="g-q"/><line x1="95.1" y1="351.0" x2="95.1" y2="22.0" class="g-q"/><line x1="131.7" y1="351.0" x2="131.7" y2="22.0" class="g-q"/><line x1="168.3" y1="351.0" x2="168.3" y2="22.0" class="g-q"/><line x1="204.9" y1="351.0" x2="204.9" y2="22.0" class="g-q"/><line x1="241.4" y1="351.0" x2="241.4" y2="22.0" class="g-q"/><line x1="278.0" y1="351.0" x2="278.0" y2="22.0" class="g-q"/><line x1="22.0" y1="351.0" x2="278.0" y2="351.0" class="g-q"/><line x1="22.0" y1="314.4" x2="278.0" y2="314.4" class="g-q"/><line x1="22.0" y1="277.9" x2="278.0" y2="277.9" class="g-q"/><line x1="22.0" y1="241.3" x2="278.0" y2="241.3" class="g-q"/><line x1="22.0" y1="204.8" x2="278.0" y2="204.8" class="g-q"/><line x1="22.0" y1="168.2" x2="278.0" y2="168.2" class="g-q"/><line x1="22.0" y1="131.7" x2="278.0" y2="131.7" class="g-q"/><line x1="22.0" y1="95.1" x2="278.0" y2="95.1" class="g-q"/><line x1="22.0" y1="58.6" x2="278.0" y2="58.6" class="g-q"/><line x1="22.0" y1="22.0" x2="278.0" y2="22.0" class="g-q"/><line x1="22.0" y1="204.8" x2="284.0" y2="204.8" class="g-eix" marker-end="url(#fl37)"/><line x1="131.7" y1="351.0" x2="131.7" y2="16.0" class="g-eix" marker-end="url(#fl37)"/><text x="282.0" y="198.8" class="g-t g-ti" text-anchor="end">x</text><text x="137.7" y="30.0" class="g-t g-ti">y</text><text x="22.0" y="217.8" class="g-t" text-anchor="middle">−6</text><text x="58.6" y="217.8" class="g-t" text-anchor="middle">−4</text><text x="95.1" y="217.8" class="g-t" text-anchor="middle">−2</text><text x="168.3" y="217.8" class="g-t" text-anchor="middle">2</text><text x="204.9" y="217.8" class="g-t" text-anchor="middle">4</text><text x="241.4" y="217.8" class="g-t" text-anchor="middle">6</text><text x="127.7" y="355.0" class="g-t" text-anchor="end">−8</text><text x="127.7" y="318.4" class="g-t" text-anchor="end">−6</text><text x="127.7" y="281.9" class="g-t" text-anchor="end">−4</text><text x="127.7" y="245.3" class="g-t" text-anchor="end">−2</text><text x="127.7" y="172.2" class="g-t" text-anchor="end">2</text><text x="127.7" y="135.7" class="g-t" text-anchor="end">4</text><text x="127.7" y="99.1" class="g-t" text-anchor="end">6</text><text x="127.7" y="62.6" class="g-t" text-anchor="end">8</text><line x1="150.0" y1="351.0" x2="150.0" y2="22.0" class="g-asim"/><path d="M22.0,301.4L22.4,301.0L22.9,300.6L23.3,300.2L23.7,299.8L24.1,299.3L24.6,298.9L25.0,298.5L25.4,298.1L25.8,297.7L26.3,297.3L26.7,296.9L27.1,296.5L27.5,296.1L28.0,295.7L28.4,295.3L28.8,294.9L29.3,294.5L29.7,294.0L30.1,293.6L30.5,293.2L31.0,292.8L31.4,292.4L31.8,292.0L32.2,291.6L32.7,291.2L33.1,290.8L33.5,290.4L33.9,290.0L34.4,289.6L34.8,289.2L35.2,288.8L35.7,288.4L36.1,288.0L36.5,287.6L36.9,287.2L37.4,286.7L37.8,286.3L38.2,285.9L38.6,285.5L39.1,285.1L39.5,284.7L39.9,284.3L40.3,283.9L40.8,283.5L41.2,283.1L41.6,282.7L42.1,282.3L42.5,281.9L42.9,281.5L43.3,281.1L43.8,280.7L44.2,280.3L44.6,279.9L45.0,279.5L45.5,279.1L45.9,278.7L46.3,278.3L46.7,277.9L47.2,277.5L47.6,277.1L48.0,276.7L48.5,276.3L48.9,275.9L49.3,275.5L49.7,275.1L50.2,274.7L50.6,274.3L51.0,273.9L51.4,273.5L51.9,273.1L52.3,272.7L52.7,272.3L53.1,271.9L53.6,271.5L54.0,271.1L54.4,270.7L54.9,270.4L55.3,270.0L55.7,269.6L56.1,269.2L56.6,268.8L57.0,268.4L57.4,268.0L57.8,267.6L58.3,267.2L58.7,266.8L59.1,266.4L59.5,266.0L60.0,265.6L60.4,265.2L60.8,264.9L61.3,264.5L61.7,264.1L62.1,263.7L62.5,263.3L63.0,262.9L63.4,262.5L63.8,262.1L64.2,261.7L64.7,261.4L65.1,261.0L65.5,260.6L65.9,260.2L66.4,259.8L66.8,259.4L67.2,259.0L67.7,258.7L68.1,258.3L68.5,257.9L68.9,257.5L69.4,257.1L69.8,256.7L70.2,256.4L70.6,256.0L71.1,255.6L71.5,255.2L71.9,254.8L72.3,254.4L72.8,254.1L73.2,253.7L73.6,253.3L74.1,252.9L74.5,252.6L74.9,252.2L75.3,251.8L75.8,251.4L76.2,251.1L76.6,250.7L77.0,250.3L77.5,249.9L77.9,249.6L78.3,249.2L78.7,248.8L79.2,248.5L79.6,248.1L80.0,247.7L80.5,247.4L80.9,247.0L81.3,246.6L81.7,246.3L82.2,245.9L82.6,245.5L83.0,245.2L83.4,244.8L83.9,244.4L84.3,244.1L84.7,243.7L85.1,243.4L85.6,243.0L86.0,242.6L86.4,242.3L86.9,241.9L87.3,241.6L87.7,241.2L88.1,240.9L88.6,240.5L89.0,240.2L89.4,239.8L89.8,239.5L90.3,239.1L90.7,238.8L91.1,238.4L91.5,238.1L92.0,237.7L92.4,237.4L92.8,237.1L93.3,236.7L93.7,236.4L94.1,236.1L94.5,235.7L95.0,235.4L95.4,235.1L95.8,234.7L96.2,234.4L96.7,234.1L97.1,233.7L97.5,233.4L97.9,233.1L98.4,232.8L98.8,232.5L99.2,232.1L99.7,231.8L100.1,231.5L100.5,231.2L100.9,230.9L101.4,230.6L101.8,230.3L102.2,230.0L102.6,229.7L103.1,229.4L103.5,229.1L103.9,228.8L104.3,228.5L104.8,228.2L105.2,227.9L105.6,227.6L106.1,227.4L106.5,227.1L106.9,226.8L107.3,226.5L107.8,226.3L108.2,226.0L108.6,225.7L109.0,225.5L109.5,225.2L109.9,225.0L110.3,224.7L110.7,224.5L111.2,224.2L111.6,224.0L112.0,223.8L112.5,223.6L112.9,223.3L113.3,223.1L113.7,222.9L114.2,222.7L114.6,222.5L115.0,222.3L115.4,222.1L115.9,221.9L116.3,221.7L116.7,221.6L117.1,221.4L117.6,221.2L118.0,221.1L118.4,221.0L118.9,220.8L119.3,220.7L119.7,220.6L120.1,220.5L120.6,220.4L121.0,220.3L121.4,220.2L121.8,220.1L122.3,220.0L122.7,220.0L123.1,220.0L123.5,219.9L124.0,219.9L124.4,219.9L124.8,219.9L125.3,220.0L125.7,220.0L126.1,220.1L126.5,220.2L127.0,220.3L127.4,220.4L127.8,220.5L128.2,220.7L128.7,220.9L129.1,221.1L129.5,221.3L129.9,221.6L130.4,221.9L130.8,222.2L131.2,222.6L131.7,223.0L132.1,223.4L132.5,223.9L132.9,224.4L133.4,225.0L133.8,225.7L134.2,226.3L134.6,227.1L135.1,227.9L135.5,228.8L135.9,229.8L136.3,230.8L136.8,232.0L137.2,233.2L137.6,234.6L138.1,236.1L138.5,237.8L138.9,239.6L139.3,241.6L139.8,243.7L140.2,246.1L140.6,248.8L141.0,251.8L141.5,255.1L141.9,258.8L142.3,262.9L142.7,267.6L143.2,273.0L143.6,279.1L144.0,286.1L144.5,294.3L144.9,303.9L145.3,315.3L145.7,329.2L146.2,346.1L146.6,367.5L147.0,395.0L147.4,431.9L147.9,483.7L148.3,561.6M151.7,-225.2L152.1,-147.2L152.6,-95.4L153.0,-58.6L153.4,-31.0L153.8,-9.7L154.3,7.3L154.7,21.1L155.1,32.5L155.5,42.2L156.0,50.3L156.4,57.4L156.8,63.5L157.3,68.8L157.7,73.5L158.1,77.7L158.5,81.4L159.0,84.7L159.4,87.6L159.8,90.3L160.2,92.7L160.7,94.9L161.1,96.9L161.5,98.7L161.9,100.3L162.4,101.8L162.8,103.2L163.2,104.5L163.7,105.6L164.1,106.7L164.5,107.6L164.9,108.5L165.4,109.4L165.8,110.1L166.2,110.8L166.6,111.4L167.1,112.0L167.5,112.5L167.9,113.0L168.3,113.4L168.8,113.9L169.2,114.2L169.6,114.5L170.1,114.8L170.5,115.1L170.9,115.4L171.3,115.6L171.8,115.8L172.2,115.9L172.6,116.1L173.0,116.2L173.5,116.3L173.9,116.4L174.3,116.4L174.7,116.5L175.2,116.5L175.6,116.5L176.0,116.5L176.5,116.5L176.9,116.5L177.3,116.4L177.7,116.4L178.2,116.3L178.6,116.3L179.0,116.2L179.4,116.1L179.9,116.0L180.3,115.9L180.7,115.8L181.1,115.6L181.6,115.5L182.0,115.3L182.4,115.2L182.9,115.0L183.3,114.9L183.7,114.7L184.1,114.5L184.6,114.3L185.0,114.1L185.4,113.9L185.8,113.7L186.3,113.5L186.7,113.3L187.1,113.1L187.5,112.9L188.0,112.7L188.4,112.4L188.8,112.2L189.3,112.0L189.7,111.7L190.1,111.5L190.5,111.2L191.0,111.0L191.4,110.7L191.8,110.4L192.2,110.2L192.7,109.9L193.1,109.6L193.5,109.4L193.9,109.1L194.4,108.8L194.8,108.5L195.2,108.2L195.7,107.9L196.1,107.7L196.5,107.4L196.9,107.1L197.4,106.8L197.8,106.5L198.2,106.2L198.6,105.9L199.1,105.6L199.5,105.2L199.9,104.9L200.3,104.6L200.8,104.3L201.2,104.0L201.6,103.7L202.1,103.3L202.5,103.0L202.9,102.7L203.3,102.4L203.8,102.1L204.2,101.7L204.6,101.4L205.0,101.1L205.5,100.7L205.9,100.4L206.3,100.1L206.7,99.7L207.2,99.4L207.6,99.0L208.0,98.7L208.5,98.4L208.9,98.0L209.3,97.7L209.7,97.3L210.2,97.0L210.6,96.6L211.0,96.3L211.4,95.9L211.9,95.6L212.3,95.2L212.7,94.9L213.1,94.5L213.6,94.2L214.0,93.8L214.4,93.4L214.9,93.1L215.3,92.7L215.7,92.4L216.1,92.0L216.6,91.6L217.0,91.3L217.4,90.9L217.8,90.6L218.3,90.2L218.7,89.8L219.1,89.5L219.5,89.1L220.0,88.7L220.4,88.4L220.8,88.0L221.3,87.6L221.7,87.2L222.1,86.9L222.5,86.5L223.0,86.1L223.4,85.8L223.8,85.4L224.2,85.0L224.7,84.6L225.1,84.3L225.5,83.9L225.9,83.5L226.4,83.1L226.8,82.8L227.2,82.4L227.7,82.0L228.1,81.6L228.5,81.2L228.9,80.9L229.4,80.5L229.8,80.1L230.2,79.7L230.6,79.3L231.1,78.9L231.5,78.6L231.9,78.2L232.3,77.8L232.8,77.4L233.2,77.0L233.6,76.6L234.1,76.3L234.5,75.9L234.9,75.5L235.3,75.1L235.8,74.7L236.2,74.3L236.6,73.9L237.0,73.5L237.5,73.2L237.9,72.8L238.3,72.4L238.7,72.0L239.2,71.6L239.6,71.2L240.0,70.8L240.5,70.4L240.9,70.0L241.3,69.6L241.7,69.2L242.2,68.8L242.6,68.5L243.0,68.1L243.4,67.7L243.9,67.3L244.3,66.9L244.7,66.5L245.1,66.1L245.6,65.7L246.0,65.3L246.4,64.9L246.9,64.5L247.3,64.1L247.7,63.7L248.1,63.3L248.6,62.9L249.0,62.5L249.4,62.1L249.8,61.7L250.3,61.3L250.7,60.9L251.1,60.5L251.5,60.1L252.0,59.7L252.4,59.3L252.8,58.9L253.3,58.5L253.7,58.1L254.1,57.7L254.5,57.3L255.0,56.9L255.4,56.5L255.8,56.1L256.2,55.7L256.7,55.3L257.1,54.9L257.5,54.5L257.9,54.1L258.4,53.7L258.8,53.3L259.2,52.9L259.7,52.5L260.1,52.1L260.5,51.7L260.9,51.3L261.4,50.9L261.8,50.5L262.2,50.1L262.6,49.7L263.1,49.3L263.5,48.9L263.9,48.5L264.3,48.1L264.8,47.7L265.2,47.3L265.6,46.9L266.1,46.5L266.5,46.1L266.9,45.6L267.3,45.2L267.8,44.8L268.2,44.4L268.6,44.0L269.0,43.6L269.5,43.2L269.9,42.8L270.3,42.4L270.7,42.0L271.2,41.6L271.6,41.2L272.0,40.8L272.5,40.4L272.9,40.0L273.3,39.5L273.7,39.1L274.2,38.7L274.6,38.3L275.0,37.9L275.4,37.5L275.9,37.1L276.3,36.7L276.7,36.3L277.1,35.9L277.6,35.5L278.0,35.1" class="g-c g-rosa" clip-path="url(#cl37)"/><path d="M22.0,296.2L22.4,295.7L22.9,295.3L23.3,294.9L23.7,294.5L24.1,294.0L24.6,293.6L25.0,293.2L25.4,292.8L25.8,292.3L26.3,291.9L26.7,291.5L27.1,291.0L27.5,290.6L28.0,290.2L28.4,289.8L28.8,289.3L29.3,288.9L29.7,288.5L30.1,288.1L30.5,287.6L31.0,287.2L31.4,286.8L31.8,286.4L32.2,285.9L32.7,285.5L33.1,285.1L33.5,284.7L33.9,284.2L34.4,283.8L34.8,283.4L35.2,282.9L35.7,282.5L36.1,282.1L36.5,281.7L36.9,281.2L37.4,280.8L37.8,280.4L38.2,280.0L38.6,279.5L39.1,279.1L39.5,278.7L39.9,278.3L40.3,277.8L40.8,277.4L41.2,277.0L41.6,276.5L42.1,276.1L42.5,275.7L42.9,275.3L43.3,274.8L43.8,274.4L44.2,274.0L44.6,273.6L45.0,273.1L45.5,272.7L45.9,272.3L46.3,271.9L46.7,271.4L47.2,271.0L47.6,270.6L48.0,270.2L48.5,269.7L48.9,269.3L49.3,268.9L49.7,268.4L50.2,268.0L50.6,267.6L51.0,267.2L51.4,266.7L51.9,266.3L52.3,265.9L52.7,265.5L53.1,265.0L53.6,264.6L54.0,264.2L54.4,263.8L54.9,263.3L55.3,262.9L55.7,262.5L56.1,262.0L56.6,261.6L57.0,261.2L57.4,260.8L57.8,260.3L58.3,259.9L58.7,259.5L59.1,259.1L59.5,258.6L60.0,258.2L60.4,257.8L60.8,257.4L61.3,256.9L61.7,256.5L62.1,256.1L62.5,255.7L63.0,255.2L63.4,254.8L63.8,254.4L64.2,253.9L64.7,253.5L65.1,253.1L65.5,252.7L65.9,252.2L66.4,251.8L66.8,251.4L67.2,251.0L67.7,250.5L68.1,250.1L68.5,249.7L68.9,249.3L69.4,248.8L69.8,248.4L70.2,248.0L70.6,247.5L71.1,247.1L71.5,246.7L71.9,246.3L72.3,245.8L72.8,245.4L73.2,245.0L73.6,244.6L74.1,244.1L74.5,243.7L74.9,243.3L75.3,242.9L75.8,242.4L76.2,242.0L76.6,241.6L77.0,241.2L77.5,240.7L77.9,240.3L78.3,239.9L78.7,239.4L79.2,239.0L79.6,238.6L80.0,238.2L80.5,237.7L80.9,237.3L81.3,236.9L81.7,236.5L82.2,236.0L82.6,235.6L83.0,235.2L83.4,234.8L83.9,234.3L84.3,233.9L84.7,233.5L85.1,233.0L85.6,232.6L86.0,232.2L86.4,231.8L86.9,231.3L87.3,230.9L87.7,230.5L88.1,230.1L88.6,229.6L89.0,229.2L89.4,228.8L89.8,228.4L90.3,227.9L90.7,227.5L91.1,227.1L91.5,226.7L92.0,226.2L92.4,225.8L92.8,225.4L93.3,224.9L93.7,224.5L94.1,224.1L94.5,223.7L95.0,223.2L95.4,222.8L95.8,222.4L96.2,222.0L96.7,221.5L97.1,221.1L97.5,220.7L97.9,220.3L98.4,219.8L98.8,219.4L99.2,219.0L99.7,218.5L100.1,218.1L100.5,217.7L100.9,217.3L101.4,216.8L101.8,216.4L102.2,216.0L102.6,215.6L103.1,215.1L103.5,214.7L103.9,214.3L104.3,213.9L104.8,213.4L105.2,213.0L105.6,212.6L106.1,212.1L106.5,211.7L106.9,211.3L107.3,210.9L107.8,210.4L108.2,210.0L108.6,209.6L109.0,209.2L109.5,208.7L109.9,208.3L110.3,207.9L110.7,207.5L111.2,207.0L111.6,206.6L112.0,206.2L112.5,205.8L112.9,205.3L113.3,204.9L113.7,204.5L114.2,204.0L114.6,203.6L115.0,203.2L115.4,202.8L115.9,202.3L116.3,201.9L116.7,201.5L117.1,201.1L117.6,200.6L118.0,200.2L118.4,199.8L118.9,199.4L119.3,198.9L119.7,198.5L120.1,198.1L120.6,197.6L121.0,197.2L121.4,196.8L121.8,196.4L122.3,195.9L122.7,195.5L123.1,195.1L123.5,194.7L124.0,194.2L124.4,193.8L124.8,193.4L125.3,193.0L125.7,192.5L126.1,192.1L126.5,191.7L127.0,191.3L127.4,190.8L127.8,190.4L128.2,190.0L128.7,189.5L129.1,189.1L129.5,188.7L129.9,188.3L130.4,187.8L130.8,187.4L131.2,187.0L131.7,186.6L132.1,186.1L132.5,185.7L132.9,185.3L133.4,184.9L133.8,184.4L134.2,184.0L134.6,183.6L135.1,183.1L135.5,182.7L135.9,182.3L136.3,181.9L136.8,181.4L137.2,181.0L137.6,180.6L138.1,180.2L138.5,179.7L138.9,179.3L139.3,178.9L139.8,178.5L140.2,178.0L140.6,177.6L141.0,177.2L141.5,176.8L141.9,176.3L142.3,175.9L142.7,175.5L143.2,175.0L143.6,174.6L144.0,174.2L144.5,173.8L144.9,173.3L145.3,172.9L145.7,172.5L146.2,172.1L146.6,171.6L147.0,171.2L147.4,170.8L147.9,170.4L148.3,169.9L148.7,169.5L149.1,169.1L149.6,168.6L150.0,168.2L150.4,167.8L150.9,167.4L151.3,166.9L151.7,166.5L152.1,166.1L152.6,165.7L153.0,165.2L153.4,164.8L153.8,164.4L154.3,164.0L154.7,163.5L155.1,163.1L155.5,162.7L156.0,162.3L156.4,161.8L156.8,161.4L157.3,161.0L157.7,160.5L158.1,160.1L158.5,159.7L159.0,159.3L159.4,158.8L159.8,158.4L160.2,158.0L160.7,157.6L161.1,157.1L161.5,156.7L161.9,156.3L162.4,155.9L162.8,155.4L163.2,155.0L163.7,154.6L164.1,154.1L164.5,153.7L164.9,153.3L165.4,152.9L165.8,152.4L166.2,152.0L166.6,151.6L167.1,151.2L167.5,150.7L167.9,150.3L168.3,149.9L168.8,149.5L169.2,149.0L169.6,148.6L170.1,148.2L170.5,147.8L170.9,147.3L171.3,146.9L171.8,146.5L172.2,146.0L172.6,145.6L173.0,145.2L173.5,144.8L173.9,144.3L174.3,143.9L174.7,143.5L175.2,143.1L175.6,142.6L176.0,142.2L176.5,141.8L176.9,141.4L177.3,140.9L177.7,140.5L178.2,140.1L178.6,139.6L179.0,139.2L179.4,138.8L179.9,138.4L180.3,137.9L180.7,137.5L181.1,137.1L181.6,136.7L182.0,136.2L182.4,135.8L182.9,135.4L183.3,135.0L183.7,134.5L184.1,134.1L184.6,133.7L185.0,133.3L185.4,132.8L185.8,132.4L186.3,132.0L186.7,131.5L187.1,131.1L187.5,130.7L188.0,130.3L188.4,129.8L188.8,129.4L189.3,129.0L189.7,128.6L190.1,128.1L190.5,127.7L191.0,127.3L191.4,126.9L191.8,126.4L192.2,126.0L192.7,125.6L193.1,125.1L193.5,124.7L193.9,124.3L194.4,123.9L194.8,123.4L195.2,123.0L195.7,122.6L196.1,122.2L196.5,121.7L196.9,121.3L197.4,120.9L197.8,120.5L198.2,120.0L198.6,119.6L199.1,119.2L199.5,118.8L199.9,118.3L200.3,117.9L200.8,117.5L201.2,117.0L201.6,116.6L202.1,116.2L202.5,115.8L202.9,115.3L203.3,114.9L203.8,114.5L204.2,114.1L204.6,113.6L205.0,113.2L205.5,112.8L205.9,112.4L206.3,111.9L206.7,111.5L207.2,111.1L207.6,110.6L208.0,110.2L208.5,109.8L208.9,109.4L209.3,108.9L209.7,108.5L210.2,108.1L210.6,107.7L211.0,107.2L211.4,106.8L211.9,106.4L212.3,106.0L212.7,105.5L213.1,105.1L213.6,104.7L214.0,104.2L214.4,103.8L214.9,103.4L215.3,103.0L215.7,102.5L216.1,102.1L216.6,101.7L217.0,101.3L217.4,100.8L217.8,100.4L218.3,100.0L218.7,99.6L219.1,99.1L219.5,98.7L220.0,98.3L220.4,97.9L220.8,97.4L221.3,97.0L221.7,96.6L222.1,96.1L222.5,95.7L223.0,95.3L223.4,94.9L223.8,94.4L224.2,94.0L224.7,93.6L225.1,93.2L225.5,92.7L225.9,92.3L226.4,91.9L226.8,91.5L227.2,91.0L227.7,90.6L228.1,90.2L228.5,89.7L228.9,89.3L229.4,88.9L229.8,88.5L230.2,88.0L230.6,87.6L231.1,87.2L231.5,86.8L231.9,86.3L232.3,85.9L232.8,85.5L233.2,85.1L233.6,84.6L234.1,84.2L234.5,83.8L234.9,83.4L235.3,82.9L235.8,82.5L236.2,82.1L236.6,81.6L237.0,81.2L237.5,80.8L237.9,80.4L238.3,79.9L238.7,79.5L239.2,79.1L239.6,78.7L240.0,78.2L240.5,77.8L240.9,77.4L241.3,77.0L241.7,76.5L242.2,76.1L242.6,75.7L243.0,75.2L243.4,74.8L243.9,74.4L244.3,74.0L244.7,73.5L245.1,73.1L245.6,72.7L246.0,72.3L246.4,71.8L246.9,71.4L247.3,71.0L247.7,70.6L248.1,70.1L248.6,69.7L249.0,69.3L249.4,68.9L249.8,68.4L250.3,68.0L250.7,67.6L251.1,67.1L251.5,66.7L252.0,66.3L252.4,65.9L252.8,65.4L253.3,65.0L253.7,64.6L254.1,64.2L254.5,63.7L255.0,63.3L255.4,62.9L255.8,62.5L256.2,62.0L256.7,61.6L257.1,61.2L257.5,60.7L257.9,60.3L258.4,59.9L258.8,59.5L259.2,59.0L259.7,58.6L260.1,58.2L260.5,57.8L260.9,57.3L261.4,56.9L261.8,56.5L262.2,56.1L262.6,55.6L263.1,55.2L263.5,54.8L263.9,54.4L264.3,53.9L264.8,53.5L265.2,53.1L265.6,52.6L266.1,52.2L266.5,51.8L266.9,51.4L267.3,50.9L267.8,50.5L268.2,50.1L268.6,49.7L269.0,49.2L269.5,48.8L269.9,48.4L270.3,48.0L270.7,47.5L271.2,47.1L271.6,46.7L272.0,46.2L272.5,45.8L272.9,45.4L273.3,45.0L273.7,44.5L274.2,44.1L274.6,43.7L275.0,43.3L275.4,42.8L275.9,42.4L276.3,42.0L276.7,41.6L277.1,41.1L277.6,40.7L278.0,40.3" class="g-c g-gris" clip-path="url(#cl37)"/></svg><figcaption>$\dfrac{x^2+1}{x-1}$: vertical $x=1$ and oblique $y=x+1$ (grey).</figcaption></figure>
+</div>
+<div class="prop-box">
+<h3>Properties</h3>
+<ul><li>A (simplified) quotient of polynomials has a <strong>horizontal</strong> asymptote if the top degree is less than or equal to the bottom one, and an <strong>oblique</strong> one if it is one more. On the same side it cannot have both kinds.</li>
+<li>A function may have many vertical asymptotes, but at most two horizontal ones (one at $+\infty$ and one at $-\infty$).</li>
+<li>The <strong>one-sided limits</strong> at each vertical asymptote tell you whether the curve goes up or down next to it: that is what you need to sketch it.</li>
+<li>Exponentials have a horizontal asymptote on one side ($a^x\to0$); logarithms, a vertical one at the edge of the domain.</li></ul>
+</div>
+<p>Change the coefficients of $f(x)=\dfrac{ax^2+bx+c}{x-d}$ (with $a=0$ it is a hyperbola). The mini-app draws the function and its asymptotes.</p>
+<div class="mini-app" data-app="asimptotes"></div>
+<div class="tip-box invest">
+<h3>Explore with the mini-app</h3>
+<p>With the mini-app above:</p><ol><li>With $a=0$, which horizontal asymptote appears? And when $a\ne0$?</li><li>Find coefficients so that the numerator also vanishes at $x=d$. What happens to the vertical asymptote?</li></ol><p>With degree $2$ on top and $1$ below, the asymptote becomes oblique. And if the numerator also vanishes at $d$, the factor cancels: instead of an asymptote there is a hole.</p>
+</div>
+<p class="niveles">Each example shows its level: <b>level 1</b>, apply the definition or the method directly; <b>level 2</b>, combine two steps or go from a word problem to the expression; <b>level 3</b>, a problem in context with several steps, an unknown parameter or a decision. The solutions are folded: try it before you look.</p>
+<h3 class="caso">Case 1 · Vertical and horizontal</h3>
+<p class="caso-met">Vertical: zeros of the denominator that give $\frac K0$, with the one-sided limits. Horizontal: limits at $\pm\infty$.</p>
+<div class="example-box">
+<h3>Example 1 · A hyperbola <span class="tipo">maths context</span> <span class="nivel n1" title="Level 1 ">Level 1 ●○○</span></h3>
+<p>Find the asymptotes of $f(x)=\dfrac{2x+1}{x-3}$ and where the curve lies next to the vertical one.</p>
+<div class="apart"><details>
+<summary><span class="stmt">Show the solution</span></summary>
+<div class="apart-solution">
+<p>$x=3$: $\frac70$; $\displaystyle\lim_{x\to3^-}f=\frac{+}{-}=-\infty$, $\displaystyle\lim_{x\to3^+}f=+\infty$.</p><p>$\displaystyle\lim_{x\to\pm\infty}\frac{2x+1}{x-3}=2$.</p><p>Vertical $x=3$ (falls on the left, rises on the right) and horizontal $y=2$. It is the blue graph above.</p>
+<div class="final">VA $x=3$; HA $y=2$</div>
+</div>
+</details></div>
+</div>
+<div class="example-box">
+<h3>Example 2 · Two vertical ones <span class="tipo">maths context</span> <span class="nivel n2" title="Level 2 ">Level 2 ●●○</span></h3>
+<p>Find the asymptotes of $f(x)=\dfrac{3}{x^2-4}$ and the one-sided limits at the vertical ones.</p>
+<div class="apart"><details>
+<summary><span class="stmt">Show the solution</span></summary>
+<div class="apart-solution">
+<p>$x^2-4=(x+2)(x-2)=0$ at $x=\pm2$, and the numerator is $3$ there: two vertical asymptotes. Sign of the denominator:</p><figure class="fe-fig"><svg class="fe-recta-s" viewBox="0 0 300 150" width="300" role="img" aria-label="Sketch of the parabola and its sign" xmlns="http://www.w3.org/2000/svg"><line x1="10" y1="75" x2="290" y2="75" class="rs-l"/><polygon points="290,75 282,71 282,79" class="rs-fl"/><path d="M40,15 Q150,170 260,15" class="g-c g-rosa"/><circle cx="100" cy="75" r="3" class="g-p"/><text x="100" y="93" class="rs-t" text-anchor="middle">−2</text><circle cx="200" cy="75" r="3" class="g-p"/><text x="200" y="93" class="rs-t" text-anchor="middle">2</text><text x="55" y="67" class="rs-sg" text-anchor="middle">+</text><text x="150" y="105" class="rs-sg" text-anchor="middle">−</text><text x="245" y="67" class="rs-sg" text-anchor="middle">+</text></svg></figure>
+<p>$x=-2$: $\lim_{x\to-2^-}f=+\infty$, $\lim_{x\to-2^+}f=-\infty$. $x=2$: $\lim_{x\to2^-}f=-\infty$, $\lim_{x\to2^+}f=+\infty$.</p><p>Top degree $0$, bottom degree $2$: horizontal $y=0$.</p><figure class="fe-fig"><svg class="fe-graf" viewBox="0 0 280 241" width="280" role="img" aria-label="Graph" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl38" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" class="g-fl"/></marker></defs><clipPath id="cl38"><rect x="22.0" y="22.0" width="236.0" height="197.0"/></clipPath><line x1="22.0" y1="219.0" x2="22.0" y2="22.0" class="g-q"/><line x1="41.7" y1="219.0" x2="41.7" y2="22.0" class="g-q"/><line x1="61.3" y1="219.0" x2="61.3" y2="22.0" class="g-q"/><line x1="81.0" y1="219.0" x2="81.0" y2="22.0" class="g-q"/><line x1="100.7" y1="219.0" x2="100.7" y2="22.0" class="g-q"/><line x1="120.3" y1="219.0" x2="120.3" y2="22.0" class="g-q"/><line x1="140.0" y1="219.0" x2="140.0" y2="22.0" class="g-q"/><line x1="159.7" y1="219.0" x2="159.7" y2="22.0" class="g-q"/><line x1="179.3" y1="219.0" x2="179.3" y2="22.0" class="g-q"/><line x1="199.0" y1="219.0" x2="199.0" y2="22.0" class="g-q"/><line x1="218.7" y1="219.0" x2="218.7" y2="22.0" class="g-q"/><line x1="238.3" y1="219.0" x2="238.3" y2="22.0" class="g-q"/><line x1="258.0" y1="219.0" x2="258.0" y2="22.0" class="g-q"/><line x1="22.0" y1="219.0" x2="258.0" y2="219.0" class="g-q"/><line x1="22.0" y1="199.3" x2="258.0" y2="199.3" class="g-q"/><line x1="22.0" y1="179.6" x2="258.0" y2="179.6" class="g-q"/><line x1="22.0" y1="159.9" x2="258.0" y2="159.9" class="g-q"/><line x1="22.0" y1="140.2" x2="258.0" y2="140.2" class="g-q"/><line x1="22.0" y1="120.5" x2="258.0" y2="120.5" class="g-q"/><line x1="22.0" y1="100.8" x2="258.0" y2="100.8" class="g-q"/><line x1="22.0" y1="81.1" x2="258.0" y2="81.1" class="g-q"/><line x1="22.0" y1="61.4" x2="258.0" y2="61.4" class="g-q"/><line x1="22.0" y1="41.7" x2="258.0" y2="41.7" class="g-q"/><line x1="22.0" y1="22.0" x2="258.0" y2="22.0" class="g-q"/><line x1="22.0" y1="120.5" x2="264.0" y2="120.5" class="g-eix" marker-end="url(#fl38)"/><line x1="140.0" y1="219.0" x2="140.0" y2="16.0" class="g-eix" marker-end="url(#fl38)"/><text x="262.0" y="114.5" class="g-t g-ti" text-anchor="end">x</text><text x="146.0" y="30.0" class="g-t g-ti">y</text><text x="22.0" y="133.5" class="g-t" text-anchor="middle">−6</text><text x="41.7" y="133.5" class="g-t" text-anchor="middle">−5</text><text x="61.3" y="133.5" class="g-t" text-anchor="middle">−4</text><text x="81.0" y="133.5" class="g-t" text-anchor="middle">−3</text><text x="100.7" y="133.5" class="g-t" text-anchor="middle">−2</text><text x="120.3" y="133.5" class="g-t" text-anchor="middle">−1</text><text x="159.7" y="133.5" class="g-t" text-anchor="middle">1</text><text x="179.3" y="133.5" class="g-t" text-anchor="middle">2</text><text x="199.0" y="133.5" class="g-t" text-anchor="middle">3</text><text x="218.7" y="133.5" class="g-t" text-anchor="middle">4</text><text x="238.3" y="133.5" class="g-t" text-anchor="middle">5</text><text x="136.0" y="223.0" class="g-t" text-anchor="end">−5</text><text x="136.0" y="203.3" class="g-t" text-anchor="end">−4</text><text x="136.0" y="183.6" class="g-t" text-anchor="end">−3</text><text x="136.0" y="163.9" class="g-t" text-anchor="end">−2</text><text x="136.0" y="144.2" class="g-t" text-anchor="end">−1</text><text x="136.0" y="104.8" class="g-t" text-anchor="end">1</text><text x="136.0" y="85.1" class="g-t" text-anchor="end">2</text><text x="136.0" y="65.4" class="g-t" text-anchor="end">3</text><text x="136.0" y="45.7" class="g-t" text-anchor="end">4</text><line x1="100.7" y1="219.0" x2="100.7" y2="22.0" class="g-asim"/><line x1="179.3" y1="219.0" x2="179.3" y2="22.0" class="g-asim"/><line x1="22.0" y1="120.5" x2="258.0" y2="120.5" class="g-asim"/><path d="M22.0,118.7L22.4,118.6L22.8,118.6L23.2,118.6L23.6,118.6L24.0,118.6L24.4,118.6L24.8,118.6L25.1,118.5L25.5,118.5L25.9,118.5L26.3,118.5L26.7,118.5L27.1,118.5L27.5,118.4L27.9,118.4L28.3,118.4L28.7,118.4L29.1,118.4L29.5,118.4L29.9,118.3L30.3,118.3L30.7,118.3L31.0,118.3L31.4,118.3L31.8,118.2L32.2,118.2L32.6,118.2L33.0,118.2L33.4,118.2L33.8,118.2L34.2,118.1L34.6,118.1L35.0,118.1L35.4,118.1L35.8,118.0L36.2,118.0L36.6,118.0L36.9,118.0L37.3,118.0L37.7,117.9L38.1,117.9L38.5,117.9L38.9,117.9L39.3,117.8L39.7,117.8L40.1,117.8L40.5,117.8L40.9,117.7L41.3,117.7L41.7,117.7L42.1,117.7L42.5,117.6L42.8,117.6L43.2,117.6L43.6,117.5L44.0,117.5L44.4,117.5L44.8,117.5L45.2,117.4L45.6,117.4L46.0,117.4L46.4,117.3L46.8,117.3L47.2,117.3L47.6,117.2L48.0,117.2L48.4,117.2L48.7,117.1L49.1,117.1L49.5,117.1L49.9,117.0L50.3,117.0L50.7,116.9L51.1,116.9L51.5,116.9L51.9,116.8L52.3,116.8L52.7,116.7L53.1,116.7L53.5,116.7L53.9,116.6L54.3,116.6L54.6,116.5L55.0,116.5L55.4,116.4L55.8,116.4L56.2,116.3L56.6,116.3L57.0,116.2L57.4,116.2L57.8,116.1L58.2,116.1L58.6,116.0L59.0,115.9L59.4,115.9L59.8,115.8L60.2,115.8L60.5,115.7L60.9,115.6L61.3,115.6L61.7,115.5L62.1,115.4L62.5,115.4L62.9,115.3L63.3,115.2L63.7,115.2L64.1,115.1L64.5,115.0L64.9,114.9L65.3,114.8L65.7,114.8L66.1,114.7L66.4,114.6L66.8,114.5L67.2,114.4L67.6,114.3L68.0,114.2L68.4,114.1L68.8,114.0L69.2,113.9L69.6,113.8L70.0,113.7L70.4,113.6L70.8,113.5L71.2,113.3L71.6,113.2L72.0,113.1L72.3,113.0L72.7,112.8L73.1,112.7L73.5,112.5L73.9,112.4L74.3,112.2L74.7,112.1L75.1,111.9L75.5,111.8L75.9,111.6L76.3,111.4L76.7,111.2L77.1,111.0L77.5,110.8L77.9,110.6L78.2,110.4L78.6,110.2L79.0,110.0L79.4,109.7L79.8,109.5L80.2,109.2L80.6,109.0L81.0,108.7L81.4,108.4L81.8,108.1L82.2,107.8L82.6,107.4L83.0,107.1L83.4,106.7L83.8,106.4L84.1,106.0L84.5,105.5L84.9,105.1L85.3,104.6L85.7,104.2L86.1,103.7L86.5,103.1L86.9,102.5L87.3,101.9L87.7,101.3L88.1,100.6L88.5,99.9L88.9,99.1L89.3,98.3L89.7,97.4L90.0,96.4L90.4,95.4L90.8,94.2L91.2,93.0L91.6,91.7L92.0,90.2L92.4,88.7L92.8,86.9L93.2,85.0L93.6,82.8L94.0,80.4L94.4,77.7L94.8,74.7L95.2,71.2L95.6,67.1L95.9,62.4L96.3,56.8L96.7,50.1L97.1,42.0L97.5,31.7L97.9,18.5L98.3,1.0L98.7,-23.6L99.1,-60.6L99.5,-122.1M101.8,370.5L102.2,309.0L102.6,272.0L103.0,247.4L103.4,229.9L103.8,216.7L104.2,206.5L104.6,198.3L105.0,191.6L105.4,186.0L105.8,181.3L106.2,177.2L106.6,173.7L107.0,170.7L107.4,168.0L107.7,165.6L108.1,163.5L108.5,161.5L108.9,159.8L109.3,158.2L109.7,156.8L110.1,155.5L110.5,154.3L110.9,153.2L111.3,152.1L111.7,151.2L112.1,150.3L112.5,149.5L112.9,148.7L113.3,148.0L113.6,147.3L114.0,146.7L114.4,146.1L114.8,145.5L115.2,145.0L115.6,144.5L116.0,144.0L116.4,143.6L116.8,143.2L117.2,142.8L117.6,142.4L118.0,142.0L118.4,141.7L118.8,141.4L119.2,141.0L119.5,140.8L119.9,140.5L120.3,140.2L120.7,139.9L121.1,139.7L121.5,139.5L121.9,139.2L122.3,139.0L122.7,138.8L123.1,138.6L123.5,138.4L123.9,138.3L124.3,138.1L124.7,137.9L125.1,137.8L125.4,137.6L125.8,137.5L126.2,137.3L126.6,137.2L127.0,137.1L127.4,137.0L127.8,136.8L128.2,136.7L128.6,136.6L129.0,136.5L129.4,136.4L129.8,136.3L130.2,136.3L130.6,136.2L131.0,136.1L131.3,136.0L131.7,136.0L132.1,135.9L132.5,135.8L132.9,135.8L133.3,135.7L133.7,135.7L134.1,135.6L134.5,135.6L134.9,135.5L135.3,135.5L135.7,135.5L136.1,135.4L136.5,135.4L136.9,135.4L137.2,135.3L137.6,135.3L138.0,135.3L138.4,135.3L138.8,135.3L139.2,135.3L139.6,135.3L140.0,135.3L140.4,135.3L140.8,135.3L141.2,135.3L141.6,135.3L142.0,135.3L142.4,135.3L142.8,135.3L143.1,135.4L143.5,135.4L143.9,135.4L144.3,135.5L144.7,135.5L145.1,135.5L145.5,135.6L145.9,135.6L146.3,135.7L146.7,135.7L147.1,135.8L147.5,135.8L147.9,135.9L148.3,136.0L148.7,136.0L149.0,136.1L149.4,136.2L149.8,136.3L150.2,136.3L150.6,136.4L151.0,136.5L151.4,136.6L151.8,136.7L152.2,136.8L152.6,137.0L153.0,137.1L153.4,137.2L153.8,137.3L154.2,137.5L154.6,137.6L154.9,137.8L155.3,137.9L155.7,138.1L156.1,138.3L156.5,138.4L156.9,138.6L157.3,138.8L157.7,139.0L158.1,139.2L158.5,139.5L158.9,139.7L159.3,139.9L159.7,140.2L160.1,140.5L160.5,140.8L160.8,141.0L161.2,141.4L161.6,141.7L162.0,142.0L162.4,142.4L162.8,142.8L163.2,143.2L163.6,143.6L164.0,144.0L164.4,144.5L164.8,145.0L165.2,145.5L165.6,146.1L166.0,146.7L166.4,147.3L166.7,148.0L167.1,148.7L167.5,149.5L167.9,150.3L168.3,151.2L168.7,152.1L169.1,153.2L169.5,154.3L169.9,155.5L170.3,156.8L170.7,158.2L171.1,159.8L171.5,161.5L171.9,163.5L172.3,165.6L172.6,168.0L173.0,170.7L173.4,173.7L173.8,177.2L174.2,181.3L174.6,186.0L175.0,191.6L175.4,198.3L175.8,206.5L176.2,216.7L176.6,229.9L177.0,247.4L177.4,272.0L177.8,309.0L178.2,370.5M180.5,-122.1L180.9,-60.6L181.3,-23.6L181.7,1.0L182.1,18.5L182.5,31.7L182.9,42.0L183.3,50.1L183.7,56.8L184.1,62.4L184.4,67.1L184.8,71.2L185.2,74.7L185.6,77.7L186.0,80.4L186.4,82.8L186.8,85.0L187.2,86.9L187.6,88.7L188.0,90.2L188.4,91.7L188.8,93.0L189.2,94.2L189.6,95.4L190.0,96.4L190.3,97.4L190.7,98.3L191.1,99.1L191.5,99.9L191.9,100.6L192.3,101.3L192.7,101.9L193.1,102.5L193.5,103.1L193.9,103.7L194.3,104.2L194.7,104.6L195.1,105.1L195.5,105.5L195.9,106.0L196.2,106.4L196.6,106.7L197.0,107.1L197.4,107.4L197.8,107.8L198.2,108.1L198.6,108.4L199.0,108.7L199.4,109.0L199.8,109.2L200.2,109.5L200.6,109.7L201.0,110.0L201.4,110.2L201.8,110.4L202.1,110.6L202.5,110.8L202.9,111.0L203.3,111.2L203.7,111.4L204.1,111.6L204.5,111.8L204.9,111.9L205.3,112.1L205.7,112.2L206.1,112.4L206.5,112.5L206.9,112.7L207.3,112.8L207.7,113.0L208.0,113.1L208.4,113.2L208.8,113.3L209.2,113.5L209.6,113.6L210.0,113.7L210.4,113.8L210.8,113.9L211.2,114.0L211.6,114.1L212.0,114.2L212.4,114.3L212.8,114.4L213.2,114.5L213.6,114.6L213.9,114.7L214.3,114.8L214.7,114.8L215.1,114.9L215.5,115.0L215.9,115.1L216.3,115.2L216.7,115.2L217.1,115.3L217.5,115.4L217.9,115.4L218.3,115.5L218.7,115.6L219.1,115.6L219.5,115.7L219.8,115.8L220.2,115.8L220.6,115.9L221.0,115.9L221.4,116.0L221.8,116.1L222.2,116.1L222.6,116.2L223.0,116.2L223.4,116.3L223.8,116.3L224.2,116.4L224.6,116.4L225.0,116.5L225.4,116.5L225.7,116.6L226.1,116.6L226.5,116.7L226.9,116.7L227.3,116.7L227.7,116.8L228.1,116.8L228.5,116.9L228.9,116.9L229.3,116.9L229.7,117.0L230.1,117.0L230.5,117.1L230.9,117.1L231.3,117.1L231.6,117.2L232.0,117.2L232.4,117.2L232.8,117.3L233.2,117.3L233.6,117.3L234.0,117.4L234.4,117.4L234.8,117.4L235.2,117.5L235.6,117.5L236.0,117.5L236.4,117.5L236.8,117.6L237.2,117.6L237.5,117.6L237.9,117.7L238.3,117.7L238.7,117.7L239.1,117.7L239.5,117.8L239.9,117.8L240.3,117.8L240.7,117.8L241.1,117.9L241.5,117.9L241.9,117.9L242.3,117.9L242.7,118.0L243.1,118.0L243.4,118.0L243.8,118.0L244.2,118.0L244.6,118.1L245.0,118.1L245.4,118.1L245.8,118.1L246.2,118.2L246.6,118.2L247.0,118.2L247.4,118.2L247.8,118.2L248.2,118.2L248.6,118.3L249.0,118.3L249.3,118.3L249.7,118.3L250.1,118.3L250.5,118.4L250.9,118.4L251.3,118.4L251.7,118.4L252.1,118.4L252.5,118.4L252.9,118.5L253.3,118.5L253.7,118.5L254.1,118.5L254.5,118.5L254.9,118.5L255.2,118.6L255.6,118.6L256.0,118.6L256.4,118.6L256.8,118.6L257.2,118.6L257.6,118.6L258.0,118.7" class="g-c g-blau" clip-path="url(#cl38)"/></svg></figure>
+
+<div class="final">VA $x=-2$, $x=2$; HA $y=0$</div>
+</div>
+</details></div>
+</div>
+<div class="example-box">
+<h3>Example 3 · A vertical that is a hole <span class="tipo">maths context</span> <span class="nivel n2" title="Level 2 ">Level 2 ●●○</span></h3>
+<p>Find the asymptotes of $f(x)=\dfrac{x^2-x}{x^2-1}$.</p>
+<div class="apart"><details>
+<summary><span class="stmt">Show the solution</span></summary>
+<div class="apart-solution">
+<p>$f(x)=\dfrac{x(x-1)}{(x-1)(x+1)}=\dfrac{x}{x+1}$ ($x\ne1$).</p><p>At $x=1$ we get $\frac00$ and the limit is $\frac12$: it is a <strong>hole</strong>, not an asymptote. At $x=-1$ we get $\frac{-1}{0}$: a vertical asymptote. At infinity, same degree: $y=1$.</p>
+<div class="final">VA $x=-1$; HA $y=1$; hole at $(1,\tfrac12)$</div>
+</div>
+</details></div>
+</div>
+<h3 class="caso">Case 2 · Oblique</h3>
+<p class="caso-met">When the top degree is one more than the bottom one: by dividing the polynomials or with $m$ and $n$.</p>
+<div class="example-box">
+<h3>Example 4 · With $m$ and $n$ <span class="tipo">maths context</span> <span class="nivel n2" title="Level 2 ">Level 2 ●●○</span></h3>
+<p>Find the asymptotes of $f(x)=\dfrac{x^2+1}{x-1}$.</p>
+<div class="apart"><details>
+<summary><span class="stmt">Show the solution</span></summary>
+<div class="apart-solution">
+<p>Vertical: $x=1$ ($\frac20$). Degree $2$ over degree $1$: oblique.</p><p>$m=\displaystyle\lim_{x\to\infty}\frac{x^2+1}{x^2-x}=1$; $n=\displaystyle\lim_{x\to\infty}\left(\frac{x^2+1}{x-1}-x\right)=\lim_{x\to\infty}\frac{x+1}{x-1}=1$.</p><p>Oblique $y=x+1$. (Dividing: $x^2+1=(x-1)(x+1)+2$, the quotient is $x+1$.) It is the pink graph above.</p>
+<div class="final">VA $x=1$; OA $y=x+1$</div>
+</div>
+</details></div>
+</div>
+<div class="example-box">
+<h3>Example 5 · By division <span class="tipo">maths context</span> <span class="nivel n2" title="Level 2 ">Level 2 ●●○</span></h3>
+<p>Find the asymptotes of $f(x)=\dfrac{2x^2-3x}{x+2}$.</p>
+<div class="apart"><details>
+<summary><span class="stmt">Show the solution</span></summary>
+<div class="apart-solution">
+<p>Vertical $x=-2$ (we get $\frac{14}{0}$). By synthetic division: $2x^2-3x=(x+2)(2x-7)+14$, that is, $f(x)=2x-7+\dfrac{14}{x+2}$. Since $\frac{14}{x+2}\to0$, the curve approaches $y=2x-7$.</p>
+<div class="final">VA $x=-2$; OA $y=2x-7$</div>
+</div>
+</details></div>
+</div>
+<h3 class="caso">Case 3 · In context</h3>
+<p class="caso-met">Asymptotes tell you what happens at the extremes: with very little or very much time, very few or very many units, and so on.</p>
+<div class="example-box">
+<h3>Example 6 · Average cost <span class="tipo">social sciences context</span> <span class="nivel n3" title="Level 3 ">Level 3 ●●●</span></h3>
+<p>The average cost of making $x$ hundred units is $M(x)=\dfrac{2x^2+50}{x}$ (thousands of euros, $x&gt;0$). Find the asymptotes and interpret them.</p>
+<div class="apart"><details>
+<summary><span class="stmt">Show the solution</span></summary>
+<div class="apart-solution">
+<p>$\displaystyle\lim_{x\to0^+}M(x)=\frac{50}{0^+}=+\infty$; $M(x)=2x+\dfrac{50}{x}$.</p><p>Vertical $x=0$: if very few are made, each one is extremely expensive (the fixed costs are shared among few). Oblique $y=2x$: if many are made, the average cost rises again almost like $2x$. Between the two there is a minimum (section 9).</p><figure class="fe-fig"><svg class="fe-graf" viewBox="0 0 280 420" width="280" role="img" aria-label="Graph" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl39" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" class="g-fl"/></marker></defs><clipPath id="cl39"><rect x="22.0" y="22.0" width="236.0" height="376.0"/></clipPath><line x1="22.0" y1="398.0" x2="22.0" y2="22.0" class="g-q"/><line x1="45.6" y1="398.0" x2="45.6" y2="22.0" class="g-q"/><line x1="69.2" y1="398.0" x2="69.2" y2="22.0" class="g-q"/><line x1="92.8" y1="398.0" x2="92.8" y2="22.0" class="g-q"/><line x1="116.4" y1="398.0" x2="116.4" y2="22.0" class="g-q"/><line x1="140.0" y1="398.0" x2="140.0" y2="22.0" class="g-q"/><line x1="163.6" y1="398.0" x2="163.6" y2="22.0" class="g-q"/><line x1="187.2" y1="398.0" x2="187.2" y2="22.0" class="g-q"/><line x1="210.8" y1="398.0" x2="210.8" y2="22.0" class="g-q"/><line x1="234.4" y1="398.0" x2="234.4" y2="22.0" class="g-q"/><line x1="258.0" y1="398.0" x2="258.0" y2="22.0" class="g-q"/><line x1="22.0" y1="398.0" x2="258.0" y2="398.0" class="g-q"/><line x1="22.0" y1="351.0" x2="258.0" y2="351.0" class="g-q"/><line x1="22.0" y1="304.0" x2="258.0" y2="304.0" class="g-q"/><line x1="22.0" y1="257.0" x2="258.0" y2="257.0" class="g-q"/><line x1="22.0" y1="210.0" x2="258.0" y2="210.0" class="g-q"/><line x1="22.0" y1="163.0" x2="258.0" y2="163.0" class="g-q"/><line x1="22.0" y1="116.0" x2="258.0" y2="116.0" class="g-q"/><line x1="22.0" y1="69.0" x2="258.0" y2="69.0" class="g-q"/><line x1="22.0" y1="22.0" x2="258.0" y2="22.0" class="g-q"/><line x1="22.0" y1="398.0" x2="264.0" y2="398.0" class="g-eix" marker-end="url(#fl39)"/><line x1="22.0" y1="398.0" x2="22.0" y2="16.0" class="g-eix" marker-end="url(#fl39)"/><text x="262.0" y="392.0" class="g-t g-ti" text-anchor="end">x</text><text x="28.0" y="30.0" class="g-t g-ti">y</text><text x="69.2" y="411.0" class="g-t" text-anchor="middle">2</text><text x="116.4" y="411.0" class="g-t" text-anchor="middle">4</text><text x="163.6" y="411.0" class="g-t" text-anchor="middle">6</text><text x="210.8" y="411.0" class="g-t" text-anchor="middle">8</text><text x="18.0" y="355.0" class="g-t" text-anchor="end">5</text><text x="18.0" y="308.0" class="g-t" text-anchor="end">10</text><text x="18.0" y="261.0" class="g-t" text-anchor="end">15</text><text x="18.0" y="214.0" class="g-t" text-anchor="end">20</text><text x="18.0" y="167.0" class="g-t" text-anchor="end">25</text><text x="18.0" y="120.0" class="g-t" text-anchor="end">30</text><text x="18.0" y="73.0" class="g-t" text-anchor="end">35</text><line x1="22.0" y1="398.0" x2="22.0" y2="22.0" class="g-asim"/><path d="M37.1,-349.0L37.5,-331.2L37.9,-314.2L38.2,-298.1L38.6,-282.7L39.0,-268.0L39.4,-254.0L39.8,-240.6L40.1,-227.8L40.5,-215.5L40.9,-203.7L41.3,-192.4L41.7,-181.6L42.1,-171.1L42.4,-161.1L42.8,-151.5L43.2,-142.2L43.6,-133.2L44.0,-124.6L44.3,-116.3L44.7,-108.2L45.1,-100.5L45.5,-93.0L45.9,-85.7L46.2,-78.7L46.6,-72.0L47.0,-65.4L47.4,-59.0L47.8,-52.9L48.2,-46.9L48.5,-41.1L48.9,-35.5L49.3,-30.0L49.7,-24.7L50.1,-19.6L50.4,-14.6L50.8,-9.7L51.2,-5.0L51.6,-0.4L52.0,4.0L52.4,8.4L52.7,12.6L53.1,16.7L53.5,20.8L53.9,24.7L54.3,28.5L54.6,32.2L55.0,35.8L55.4,39.4L55.8,42.8L56.2,46.2L56.6,49.4L56.9,52.6L57.3,55.8L57.7,58.8L58.1,61.8L58.5,64.7L58.8,67.6L59.2,70.3L59.6,73.1L60.0,75.7L60.4,78.3L60.7,80.9L61.1,83.4L61.5,85.8L61.9,88.2L62.3,90.5L62.7,92.8L63.0,95.0L63.4,97.2L63.8,99.3L64.2,101.4L64.6,103.5L64.9,105.5L65.3,107.5L65.7,109.4L66.1,111.3L66.5,113.1L66.9,115.0L67.2,116.7L67.6,118.5L68.0,120.2L68.4,121.9L68.8,123.5L69.1,125.2L69.5,126.7L69.9,128.3L70.3,129.8L70.7,131.3L71.0,132.8L71.4,134.2L71.8,135.6L72.2,137.0L72.6,138.4L73.0,139.7L73.3,141.0L73.7,142.3L74.1,143.6L74.5,144.8L74.9,146.1L75.2,147.3L75.6,148.4L76.0,149.6L76.4,150.7L76.8,151.9L77.2,153.0L77.5,154.0L77.9,155.1L78.3,156.1L78.7,157.2L79.1,158.2L79.4,159.1L79.8,160.1L80.2,161.1L80.6,162.0L81.0,162.9L81.4,163.8L81.7,164.7L82.1,165.6L82.5,166.5L82.9,167.3L83.3,168.1L83.6,168.9L84.0,169.8L84.4,170.5L84.8,171.3L85.2,172.1L85.5,172.8L85.9,173.6L86.3,174.3L86.7,175.0L87.1,175.7L87.5,176.4L87.8,177.1L88.2,177.7L88.6,178.4L89.0,179.0L89.4,179.7L89.7,180.3L90.1,180.9L90.5,181.5L90.9,182.1L91.3,182.7L91.7,183.3L92.0,183.8L92.4,184.4L92.8,184.9L93.2,185.5L93.6,186.0L93.9,186.5L94.3,187.0L94.7,187.5L95.1,188.0L95.5,188.5L95.8,189.0L96.2,189.4L96.6,189.9L97.0,190.4L97.4,190.8L97.8,191.2L98.1,191.7L98.5,192.1L98.9,192.5L99.3,192.9L99.7,193.3L100.0,193.7L100.4,194.1L100.8,194.5L101.2,194.8L101.6,195.2L102.0,195.6L102.3,195.9L102.7,196.3L103.1,196.6L103.5,197.0L103.9,197.3L104.2,197.6L104.6,197.9L105.0,198.2L105.4,198.6L105.8,198.9L106.1,199.2L106.5,199.4L106.9,199.7L107.3,200.0L107.7,200.3L108.1,200.6L108.4,200.8L108.8,201.1L109.2,201.3L109.6,201.6L110.0,201.8L110.3,202.1L110.7,202.3L111.1,202.5L111.5,202.8L111.9,203.0L112.3,203.2L112.6,203.4L113.0,203.6L113.4,203.8L113.8,204.0L114.2,204.2L114.5,204.4L114.9,204.6L115.3,204.8L115.7,205.0L116.1,205.2L116.5,205.3L116.8,205.5L117.2,205.7L117.6,205.8L118.0,206.0L118.4,206.1L118.7,206.3L119.1,206.4L119.5,206.6L119.9,206.7L120.3,206.8L120.6,207.0L121.0,207.1L121.4,207.2L121.8,207.4L122.2,207.5L122.6,207.6L122.9,207.7L123.3,207.8L123.7,207.9L124.1,208.0L124.5,208.1L124.8,208.2L125.2,208.3L125.6,208.4L126.0,208.5L126.4,208.6L126.8,208.7L127.1,208.7L127.5,208.8L127.9,208.9L128.3,209.0L128.7,209.0L129.0,209.1L129.4,209.2L129.8,209.2L130.2,209.3L130.6,209.3L130.9,209.4L131.3,209.5L131.7,209.5L132.1,209.5L132.5,209.6L132.9,209.6L133.2,209.7L133.6,209.7L134.0,209.7L134.4,209.8L134.8,209.8L135.1,209.8L135.5,209.9L135.9,209.9L136.3,209.9L136.7,209.9L137.1,209.9L137.4,210.0L137.8,210.0L138.2,210.0L138.6,210.0L139.0,210.0L139.3,210.0L139.7,210.0L140.1,210.0L140.5,210.0L140.9,210.0L141.3,210.0L141.6,210.0L142.0,210.0L142.4,210.0L142.8,209.9L143.2,209.9L143.5,209.9L143.9,209.9L144.3,209.9L144.7,209.9L145.1,209.8L145.4,209.8L145.8,209.8L146.2,209.8L146.6,209.7L147.0,209.7L147.4,209.7L147.7,209.6L148.1,209.6L148.5,209.5L148.9,209.5L149.3,209.5L149.6,209.4L150.0,209.4L150.4,209.3L150.8,209.3L151.2,209.2L151.6,209.2L151.9,209.1L152.3,209.1L152.7,209.0L153.1,209.0L153.5,208.9L153.8,208.8L154.2,208.8L154.6,208.7L155.0,208.7L155.4,208.6L155.7,208.5L156.1,208.5L156.5,208.4L156.9,208.3L157.3,208.2L157.7,208.2L158.0,208.1L158.4,208.0L158.8,207.9L159.2,207.9L159.6,207.8L159.9,207.7L160.3,207.6L160.7,207.5L161.1,207.5L161.5,207.4L161.9,207.3L162.2,207.2L162.6,207.1L163.0,207.0L163.4,206.9L163.8,206.8L164.1,206.7L164.5,206.6L164.9,206.5L165.3,206.4L165.7,206.3L166.1,206.2L166.4,206.1L166.8,206.0L167.2,205.9L167.6,205.8L168.0,205.7L168.3,205.6L168.7,205.5L169.1,205.4L169.5,205.3L169.9,205.2L170.2,205.1L170.6,205.0L171.0,204.9L171.4,204.7L171.8,204.6L172.2,204.5L172.5,204.4L172.9,204.3L173.3,204.2L173.7,204.0L174.1,203.9L174.4,203.8L174.8,203.7L175.2,203.6L175.6,203.4L176.0,203.3L176.4,203.2L176.7,203.1L177.1,202.9L177.5,202.8L177.9,202.7L178.3,202.5L178.6,202.4L179.0,202.3L179.4,202.1L179.8,202.0L180.2,201.9L180.5,201.7L180.9,201.6L181.3,201.5L181.7,201.3L182.1,201.2L182.5,201.1L182.8,200.9L183.2,200.8L183.6,200.6L184.0,200.5L184.4,200.3L184.7,200.2L185.1,200.1L185.5,199.9L185.9,199.8L186.3,199.6L186.7,199.5L187.0,199.3L187.4,199.2L187.8,199.0L188.2,198.9L188.6,198.7L188.9,198.6L189.3,198.4L189.7,198.3L190.1,198.1L190.5,198.0L190.9,197.8L191.2,197.6L191.6,197.5L192.0,197.3L192.4,197.2L192.8,197.0L193.1,196.9L193.5,196.7L193.9,196.5L194.3,196.4L194.7,196.2L195.0,196.1L195.4,195.9L195.8,195.7L196.2,195.6L196.6,195.4L197.0,195.2L197.3,195.1L197.7,194.9L198.1,194.7L198.5,194.6L198.9,194.4L199.2,194.2L199.6,194.1L200.0,193.9L200.4,193.7L200.8,193.5L201.2,193.4L201.5,193.2L201.9,193.0L202.3,192.9L202.7,192.7L203.1,192.5L203.4,192.3L203.8,192.2L204.2,192.0L204.6,191.8L205.0,191.6L205.3,191.4L205.7,191.3L206.1,191.1L206.5,190.9L206.9,190.7L207.3,190.5L207.6,190.4L208.0,190.2L208.4,190.0L208.8,189.8L209.2,189.6L209.5,189.5L209.9,189.3L210.3,189.1L210.7,188.9L211.1,188.7L211.5,188.5L211.8,188.3L212.2,188.2L212.6,188.0L213.0,187.8L213.4,187.6L213.7,187.4L214.1,187.2L214.5,187.0L214.9,186.8L215.3,186.6L215.6,186.5L216.0,186.3L216.4,186.1L216.8,185.9L217.2,185.7L217.6,185.5L217.9,185.3L218.3,185.1L218.7,184.9L219.1,184.7L219.5,184.5L219.8,184.3L220.2,184.1L220.6,183.9L221.0,183.7L221.4,183.5L221.8,183.3L222.1,183.1L222.5,182.9L222.9,182.8L223.3,182.6L223.7,182.4L224.0,182.2L224.4,182.0L224.8,181.7L225.2,181.5L225.6,181.3L226.0,181.1L226.3,180.9L226.7,180.7L227.1,180.5L227.5,180.3L227.9,180.1L228.2,179.9L228.6,179.7L229.0,179.5L229.4,179.3L229.8,179.1L230.1,178.9L230.5,178.7L230.9,178.5L231.3,178.3L231.7,178.1L232.1,177.9L232.4,177.7L232.8,177.4L233.2,177.2L233.6,177.0L234.0,176.8L234.3,176.6L234.7,176.4L235.1,176.2L235.5,176.0L235.9,175.8L236.3,175.6L236.6,175.3L237.0,175.1L237.4,174.9L237.8,174.7L238.2,174.5L238.5,174.3L238.9,174.1L239.3,173.8L239.7,173.6L240.1,173.4L240.4,173.2L240.8,173.0L241.2,172.8L241.6,172.6L242.0,172.3L242.4,172.1L242.7,171.9L243.1,171.7L243.5,171.5L243.9,171.3L244.3,171.0L244.6,170.8L245.0,170.6L245.4,170.4L245.8,170.2L246.2,169.9L246.6,169.7L246.9,169.5L247.3,169.3L247.7,169.1L248.1,168.8L248.5,168.6L248.8,168.4L249.2,168.2L249.6,168.0L250.0,167.7L250.4,167.5L250.8,167.3L251.1,167.1L251.5,166.8L251.9,166.6L252.3,166.4L252.7,166.2L253.0,165.9L253.4,165.7L253.8,165.5L254.2,165.3L254.6,165.0L254.9,164.8L255.3,164.6L255.7,164.4L256.1,164.1L256.5,163.9L256.9,163.7L257.2,163.5L257.6,163.2L258.0,163.0" class="g-c g-blau" clip-path="url(#cl39)"/><path d="M22.0,398.0L22.4,397.7L22.8,397.4L23.2,397.1L23.6,396.7L24.0,396.4L24.4,396.1L24.8,395.8L25.1,395.5L25.5,395.2L25.9,394.9L26.3,394.6L26.7,394.2L27.1,393.9L27.5,393.6L27.9,393.3L28.3,393.0L28.7,392.7L29.1,392.4L29.5,392.0L29.9,391.7L30.3,391.4L30.7,391.1L31.0,390.8L31.4,390.5L31.8,390.2L32.2,389.9L32.6,389.5L33.0,389.2L33.4,388.9L33.8,388.6L34.2,388.3L34.6,388.0L35.0,387.7L35.4,387.3L35.8,387.0L36.2,386.7L36.6,386.4L36.9,386.1L37.3,385.8L37.7,385.5L38.1,385.2L38.5,384.8L38.9,384.5L39.3,384.2L39.7,383.9L40.1,383.6L40.5,383.3L40.9,383.0L41.3,382.6L41.7,382.3L42.1,382.0L42.5,381.7L42.8,381.4L43.2,381.1L43.6,380.8L44.0,380.5L44.4,380.1L44.8,379.8L45.2,379.5L45.6,379.2L46.0,378.9L46.4,378.6L46.8,378.3L47.2,377.9L47.6,377.6L48.0,377.3L48.4,377.0L48.7,376.7L49.1,376.4L49.5,376.1L49.9,375.8L50.3,375.4L50.7,375.1L51.1,374.8L51.5,374.5L51.9,374.2L52.3,373.9L52.7,373.6L53.1,373.2L53.5,372.9L53.9,372.6L54.3,372.3L54.6,372.0L55.0,371.7L55.4,371.4L55.8,371.1L56.2,370.7L56.6,370.4L57.0,370.1L57.4,369.8L57.8,369.5L58.2,369.2L58.6,368.9L59.0,368.5L59.4,368.2L59.8,367.9L60.2,367.6L60.5,367.3L60.9,367.0L61.3,366.7L61.7,366.4L62.1,366.0L62.5,365.7L62.9,365.4L63.3,365.1L63.7,364.8L64.1,364.5L64.5,364.2L64.9,363.8L65.3,363.5L65.7,363.2L66.1,362.9L66.4,362.6L66.8,362.3L67.2,362.0L67.6,361.7L68.0,361.3L68.4,361.0L68.8,360.7L69.2,360.4L69.6,360.1L70.0,359.8L70.4,359.5L70.8,359.1L71.2,358.8L71.6,358.5L72.0,358.2L72.3,357.9L72.7,357.6L73.1,357.3L73.5,357.0L73.9,356.6L74.3,356.3L74.7,356.0L75.1,355.7L75.5,355.4L75.9,355.1L76.3,354.8L76.7,354.4L77.1,354.1L77.5,353.8L77.9,353.5L78.2,353.2L78.6,352.9L79.0,352.6L79.4,352.3L79.8,351.9L80.2,351.6L80.6,351.3L81.0,351.0L81.4,350.7L81.8,350.4L82.2,350.1L82.6,349.7L83.0,349.4L83.4,349.1L83.8,348.8L84.1,348.5L84.5,348.2L84.9,347.9L85.3,347.6L85.7,347.2L86.1,346.9L86.5,346.6L86.9,346.3L87.3,346.0L87.7,345.7L88.1,345.4L88.5,345.0L88.9,344.7L89.3,344.4L89.7,344.1L90.0,343.8L90.4,343.5L90.8,343.2L91.2,342.9L91.6,342.5L92.0,342.2L92.4,341.9L92.8,341.6L93.2,341.3L93.6,341.0L94.0,340.7L94.4,340.3L94.8,340.0L95.2,339.7L95.6,339.4L95.9,339.1L96.3,338.8L96.7,338.5L97.1,338.2L97.5,337.8L97.9,337.5L98.3,337.2L98.7,336.9L99.1,336.6L99.5,336.3L99.9,336.0L100.3,335.6L100.7,335.3L101.1,335.0L101.5,334.7L101.8,334.4L102.2,334.1L102.6,333.8L103.0,333.5L103.4,333.1L103.8,332.8L104.2,332.5L104.6,332.2L105.0,331.9L105.4,331.6L105.8,331.3L106.2,330.9L106.6,330.6L107.0,330.3L107.4,330.0L107.7,329.7L108.1,329.4L108.5,329.1L108.9,328.8L109.3,328.4L109.7,328.1L110.1,327.8L110.5,327.5L110.9,327.2L111.3,326.9L111.7,326.6L112.1,326.2L112.5,325.9L112.9,325.6L113.3,325.3L113.6,325.0L114.0,324.7L114.4,324.4L114.8,324.1L115.2,323.7L115.6,323.4L116.0,323.1L116.4,322.8L116.8,322.5L117.2,322.2L117.6,321.9L118.0,321.5L118.4,321.2L118.8,320.9L119.2,320.6L119.5,320.3L119.9,320.0L120.3,319.7L120.7,319.4L121.1,319.0L121.5,318.7L121.9,318.4L122.3,318.1L122.7,317.8L123.1,317.5L123.5,317.2L123.9,316.8L124.3,316.5L124.7,316.2L125.1,315.9L125.4,315.6L125.8,315.3L126.2,315.0L126.6,314.7L127.0,314.3L127.4,314.0L127.8,313.7L128.2,313.4L128.6,313.1L129.0,312.8L129.4,312.5L129.8,312.1L130.2,311.8L130.6,311.5L131.0,311.2L131.3,310.9L131.7,310.6L132.1,310.3L132.5,310.0L132.9,309.6L133.3,309.3L133.7,309.0L134.1,308.7L134.5,308.4L134.9,308.1L135.3,307.8L135.7,307.4L136.1,307.1L136.5,306.8L136.9,306.5L137.2,306.2L137.6,305.9L138.0,305.6L138.4,305.3L138.8,304.9L139.2,304.6L139.6,304.3L140.0,304.0L140.4,303.7L140.8,303.4L141.2,303.1L141.6,302.7L142.0,302.4L142.4,302.1L142.8,301.8L143.1,301.5L143.5,301.2L143.9,300.9L144.3,300.6L144.7,300.2L145.1,299.9L145.5,299.6L145.9,299.3L146.3,299.0L146.7,298.7L147.1,298.4L147.5,298.0L147.9,297.7L148.3,297.4L148.7,297.1L149.0,296.8L149.4,296.5L149.8,296.2L150.2,295.9L150.6,295.5L151.0,295.2L151.4,294.9L151.8,294.6L152.2,294.3L152.6,294.0L153.0,293.7L153.4,293.3L153.8,293.0L154.2,292.7L154.6,292.4L154.9,292.1L155.3,291.8L155.7,291.5L156.1,291.2L156.5,290.8L156.9,290.5L157.3,290.2L157.7,289.9L158.1,289.6L158.5,289.3L158.9,289.0L159.3,288.6L159.7,288.3L160.1,288.0L160.5,287.7L160.8,287.4L161.2,287.1L161.6,286.8L162.0,286.5L162.4,286.1L162.8,285.8L163.2,285.5L163.6,285.2L164.0,284.9L164.4,284.6L164.8,284.3L165.2,283.9L165.6,283.6L166.0,283.3L166.4,283.0L166.7,282.7L167.1,282.4L167.5,282.1L167.9,281.8L168.3,281.4L168.7,281.1L169.1,280.8L169.5,280.5L169.9,280.2L170.3,279.9L170.7,279.6L171.1,279.2L171.5,278.9L171.9,278.6L172.3,278.3L172.6,278.0L173.0,277.7L173.4,277.4L173.8,277.1L174.2,276.7L174.6,276.4L175.0,276.1L175.4,275.8L175.8,275.5L176.2,275.2L176.6,274.9L177.0,274.5L177.4,274.2L177.8,273.9L178.2,273.6L178.5,273.3L178.9,273.0L179.3,272.7L179.7,272.4L180.1,272.0L180.5,271.7L180.9,271.4L181.3,271.1L181.7,270.8L182.1,270.5L182.5,270.2L182.9,269.8L183.3,269.5L183.7,269.2L184.1,268.9L184.4,268.6L184.8,268.3L185.2,268.0L185.6,267.7L186.0,267.3L186.4,267.0L186.8,266.7L187.2,266.4L187.6,266.1L188.0,265.8L188.4,265.5L188.8,265.1L189.2,264.8L189.6,264.5L190.0,264.2L190.3,263.9L190.7,263.6L191.1,263.3L191.5,263.0L191.9,262.6L192.3,262.3L192.7,262.0L193.1,261.7L193.5,261.4L193.9,261.1L194.3,260.8L194.7,260.4L195.1,260.1L195.5,259.8L195.9,259.5L196.2,259.2L196.6,258.9L197.0,258.6L197.4,258.3L197.8,257.9L198.2,257.6L198.6,257.3L199.0,257.0L199.4,256.7L199.8,256.4L200.2,256.1L200.6,255.7L201.0,255.4L201.4,255.1L201.8,254.8L202.1,254.5L202.5,254.2L202.9,253.9L203.3,253.6L203.7,253.2L204.1,252.9L204.5,252.6L204.9,252.3L205.3,252.0L205.7,251.7L206.1,251.4L206.5,251.0L206.9,250.7L207.3,250.4L207.7,250.1L208.0,249.8L208.4,249.5L208.8,249.2L209.2,248.9L209.6,248.5L210.0,248.2L210.4,247.9L210.8,247.6L211.2,247.3L211.6,247.0L212.0,246.7L212.4,246.3L212.8,246.0L213.2,245.7L213.6,245.4L213.9,245.1L214.3,244.8L214.7,244.5L215.1,244.2L215.5,243.8L215.9,243.5L216.3,243.2L216.7,242.9L217.1,242.6L217.5,242.3L217.9,242.0L218.3,241.6L218.7,241.3L219.1,241.0L219.5,240.7L219.8,240.4L220.2,240.1L220.6,239.8L221.0,239.5L221.4,239.1L221.8,238.8L222.2,238.5L222.6,238.2L223.0,237.9L223.4,237.6L223.8,237.3L224.2,236.9L224.6,236.6L225.0,236.3L225.4,236.0L225.7,235.7L226.1,235.4L226.5,235.1L226.9,234.8L227.3,234.4L227.7,234.1L228.1,233.8L228.5,233.5L228.9,233.2L229.3,232.9L229.7,232.6L230.1,232.2L230.5,231.9L230.9,231.6L231.3,231.3L231.6,231.0L232.0,230.7L232.4,230.4L232.8,230.1L233.2,229.7L233.6,229.4L234.0,229.1L234.4,228.8L234.8,228.5L235.2,228.2L235.6,227.9L236.0,227.5L236.4,227.2L236.8,226.9L237.2,226.6L237.5,226.3L237.9,226.0L238.3,225.7L238.7,225.4L239.1,225.0L239.5,224.7L239.9,224.4L240.3,224.1L240.7,223.8L241.1,223.5L241.5,223.2L241.9,222.8L242.3,222.5L242.7,222.2L243.1,221.9L243.4,221.6L243.8,221.3L244.2,221.0L244.6,220.7L245.0,220.3L245.4,220.0L245.8,219.7L246.2,219.4L246.6,219.1L247.0,218.8L247.4,218.5L247.8,218.1L248.2,217.8L248.6,217.5L249.0,217.2L249.3,216.9L249.7,216.6L250.1,216.3L250.5,216.0L250.9,215.6L251.3,215.3L251.7,215.0L252.1,214.7L252.5,214.4L252.9,214.1L253.3,213.8L253.7,213.4L254.1,213.1L254.5,212.8L254.9,212.5L255.2,212.2L255.6,211.9L256.0,211.6L256.4,211.3L256.8,210.9L257.2,210.6L257.6,210.3L258.0,210.0" class="g-c g-gris" clip-path="url(#cl39)"/></svg></figure>
+
+<div class="final">VA $x=0$; OA $y=2x$</div>
+</div>
+</details></div>
+</div>
+<div class="example-box">
+<h3>Example 7 · Exponentials and logarithms <span class="tipo">maths context</span> <span class="nivel n2" title="Level 2 ">Level 2 ●●○</span></h3>
+<p>Find the asymptotes of $f(x)=3+2e^{-x}$ and of $g(x)=\ln(x-2)$.</p>
+<div class="apart"><details>
+<summary><span class="stmt">Show the solution</span></summary>
+<div class="apart-solution">
+<p>$\displaystyle\lim_{x\to+\infty}(3+2e^{-x})=3$: horizontal $y=3$ (only at $+\infty$; at $-\infty$ it rises). $g$ has domain $(2,+\infty)$ and $\displaystyle\lim_{x\to2^+}\ln(x-2)=-\infty$: vertical $x=2$.</p>
+<div class="final">$f$: HA $y=3$; $g$: VA $x=2$</div>
+</div>
+</details></div>
+</div>
+<div class="warn-box">
+<h3>Careful</h3>
+<p>A zero of the denominator is not always an asymptote: if the numerator also vanishes there, simplify first (example 3). And a horizontal asymptote can be crossed; the one that is never crossed is the vertical one.</p>
+</div>
+
+      </section>
+
+      <nav class="exam-nav" id="apunt-nav" aria-label="Notes navigation" style="margin-top:2.5rem">
+        <a class="prev" href="/en/aula/ccss-1btl/apuntes/limits-i-derivades/05-indeterminacions-infinit/" title="5. The forms ∞/∞ and ∞−∞">&larr; 5. The forms ∞/∞ and ∞−∞</a>
+        <a class="index" href="/en/aula/ccss-1btl/apuntes/limits-i-derivades/">Index</a>
+        <a class="next" href="/en/aula/ccss-1btl/apuntes/limits-i-derivades/07-derivada/" title="7. The derivative">7. The derivative &rarr;</a>
+      </nav>
+
+    </article>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <span><strong>Àlex Reyes</strong> &middot; Mathematics, teaching and PhD</span>
+      <span>Barcelona &middot; &copy; 2026 Àlex Reyes &middot; <a href="/assets/NOTICES.txt" style="color:inherit">Licences</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){document.querySelector("nav").classList.toggle("open");}
+function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('theme',n);}
+</script>
+<script defer src="/assets/js/search.js?v=202612102213"></script>
+<script defer src="/aula/ccss-1btl/apuntes/limits-i-derivades/funcions3.js?v=202612172300"></script>
+<!-- diapos:start --><script defer src="/assets/js/diapositivas.js?v=202612172238" data-pdf="/en/aula/ccss-1btl/apuntes/limits-i-derivades/06-asimptotes/06-asimptotes-slides.pdf"></script><!-- diapos:end -->
+</body>
+</html>
