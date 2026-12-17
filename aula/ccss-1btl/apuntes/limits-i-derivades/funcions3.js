@@ -35,15 +35,29 @@
     var lab = el('span', { 'class': 'ma-lab' });
     var inp = el('input', { type: 'range', min: min, max: max, step: pas, value: val, 'aria-label': nom });
     w.appendChild(lab); w.appendChild(inp); pare.appendChild(w);
-    function llegeix() {
+    function valor() {
       var v = parseFloat(inp.value);
       if (salta0 && v === 0) { v = pas * 1; inp.value = v; }
-      lab.innerHTML = nom + ' = <b>' + fmt(v, 2) + '</b>';
       return v;
     }
-    inp.addEventListener('input', function () { llegeix(); cb(); });
+    function text(v) { return nom + ' = <b>' + fmt(v, 2) + '</b>'; }
+    // L'etiqueta té sempre l'amplada del valor més llarg: si canviés d'amplada mentre
+    // s'arrossega, el lliscador es mouria sota el cursor i el valor saltaria endavant i enrere.
+    lab.style.display = 'inline-block';
+    var mx = 0, mostres = [min, max, val, min + pas, max - pas, -Math.abs(max) - pas];
+    mostres.forEach(function (m) { lab.innerHTML = text(m); mx = Math.max(mx, lab.getBoundingClientRect().width); });
+    lab.style.minWidth = mx ? Math.ceil(mx + 2) + 'px' : (String(nom).replace(/<[^>]*>/g, '').length + 9) + 'ch';
+    function llegeix() { var v = valor(); lab.innerHTML = text(v); return v; }
+    // Un sol redibuix per fotograma: arrossegant de pressa arriben molts «input» seguits.
+    var pendent = false;
+    inp.addEventListener('input', function () {
+      llegeix();
+      if (pendent) return;
+      pendent = true;
+      requestAnimationFrame(function () { pendent = false; cb(); });
+    });
     llegeix();
-    return { get v() { return llegeix(); }, set: function (x) { inp.value = x; llegeix(); } };
+    return { get v() { return valor(); }, set: function (x) { inp.value = x; llegeix(); } };
   }
   function seleccio(pare, nom, opcions, cb) {
     var w = el('label', { 'class': 'ma-ctl' });
