@@ -19,7 +19,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 PREFIX = {"es": "", "ca": "/ca", "en": "/en"}
 BASE = "https://alexreyes.es"
-V = "202612191800"
+V = "202612192015"
 
 T = {
     "es": {
@@ -4960,6 +4960,225 @@ NOUS11 = (("codigo-secreto", codi_pag), ("sombreros", barrets_pag), ("mentirosos
 FITXES11 = (("codigo-secreto", "cs"), ("sombreros", "bt"), ("mentirosos", "mt"), ("einstein", "zb"), ("cubo", "cb"))
 
 
+# ─── Tres objectes de l'Àlex (17/12/2026): el picot que baixa per la barra, el con de
+# les còniques i l'elefant que camina rampa avall. Simulacions pròpies (picot.js,
+# conica.js, elefant.js).
+V12 = {
+    "es": {
+        "pc": "El pájaro carpintero", "pc_sub": "baja por la barra picoteando",
+        "pc_desc": "Un pájaro de madera con un muelle y un anillo que baila alrededor de una barra. Lo sueltas arriba y baja a golpes de pico, sin motor: es una oscilación que se alimenta sola.",
+        "pc_p": "Súbelo y suéltalo. Cambia la holgura del anillo y la dureza del muelle y mira cómo cambian el ritmo y la velocidad de bajada.",
+        "joc": "Holgura del anillo", "molla": "Muelle", "puja": "Subirlo y soltarlo", "pausa": "Pausa", "so": "Sonido",
+        "pc_per": "Cómo lo hace", "pc_per_l": [
+            "El agujero del anillo es un poco más ancho que la barra. Cuando el pájaro se balancea hacia fuera o hacia dentro, el anillo se inclina y se queda atascado: rozamiento estático.",
+            "Cuando el balanceo vuelve a pasar por el centro, el anillo se endereza, queda suelto y cae un trocito hasta que el pájaro se aleja otra vez del centro y lo vuelve a atascar.",
+            "En cada frenazo, parte de la energía de la caída pasa al balanceo, y por eso no se para: la gravedad alimenta la oscilación. Es una oscilación autoexcitada de tipo «se pega y resbala», la misma familia que el chirrido de una puerta o el arco de un violín.",
+            "El pico golpea la barra en cada vaivén: es el toc-toc. Con muy poca holgura el anillo no llega a soltarse y se queda quieto; con mucha, apenas frena.",
+            "Friedrich Pfeiffer lo estudió en los años ochenta como ejemplo de máquina con choques y rozamiento, y desde entonces es un problema clásico de la mecánica no lineal.",
+            "La simulación es un modelo simplificado por fases (anillo atascado o suelto, golpe de pico), con valores parecidos a los de un juguete de unos 40 cm.",
+        ],
+        "cn": "El cono de Apolonio", "cn_sub": "circunferencia, elipse, parábola e hipérbola",
+        "cn_desc": "El cono doble de Apolonio, dos conos unidos por el vértice, cortado por un plano. Según cómo esté inclinado el corte, sale una circunferencia, una elipse, una parábola o una hipérbola, que corta las dos hojas del cono.",
+        "cn_p": "Inclina el plano o elige una cónica. Separa las piezas para ver bien el corte y arrastra para girarlo. A la derecha está el corte de frente, con sus focos.",
+        "inc": "Inclinación", "alt": "Altura del corte", "sep": "Separar las piezas", "dand": "Esferas de Dandelin", "tipus": ["Circunferencia", "Elipse", "Parábola", "Hipérbola"],
+        "cn_per": "Por qué salen cuatro curvas", "cn_per_l": [
+            "Lo que decide es comparar la inclinación del plano con la de la generatriz (el lado del cono). Plano horizontal: circunferencia. Menos inclinado que la generatriz: elipse. Igual de inclinado: parábola. Más: hipérbola.",
+            "La excentricidad mide lo mismo con un número: 0 en la circunferencia, entre 0 y 1 en la elipse, exactamente 1 en la parábola y más de 1 en la hipérbola.",
+            "Las esferas de Dandelin (1822) tocan a la vez el cono y el plano. Los puntos donde tocan el plano son los focos. Por eso, en la elipse, la suma de distancias de un punto a los dos focos no cambia; en la hipérbola no cambia la diferencia.",
+            "Apolonio de Perga les puso nombre hace unos 2.200 años. Kepler descubrió que los planetas giran en elipses, una pelota lanzada describe una parábola y la luz de una lámpara con pantalla dibuja hipérbolas en la pared.",
+            "La hipérbola es la única cónica que corta las dos hojas del cono, la de abajo y la de arriba: por eso tiene dos ramas. Un cono de madera tiene una sola hoja y solo enseña una de las ramas.",
+        ],
+        "ef": "El caminante de la rampa",
+        "ef_sub": "pies curvos y una pata suelta",
+        "ef_desc": "Un juguete de madera (el elefante, aunque puede ser cualquier figura) baja un plano inclinado paso a paso, sin motor ni cuerda. Una pata va fija al cuerpo y la otra cuelga suelta, y los pies son curvos y ruedan.",
+        "ef_p": "Elige la pendiente, el radio de los pies, la altura del centro de masas y el peso de la pata suelta, y suéltalo. El punto negro es el centro de masas y la cruz azul, el centro de curvatura del pie que apoya.",
+        "pend": "Pendiente",
+        "rad": "Radio de los pies",
+        "hcm": "Altura del centro de masas",
+        "pes": "Peso de la pata suelta",
+        "solta": "Soltarlo",
+        "empeny": "Empujoncito",
+        "diag": "Diagrama según la pendiente",
+        "ef_per": "Cómo anda",
+        "ef_per_l": [
+            "El cuerpo va fijo a una pata y la otra cuelga de un eje y se balancea sola, como un péndulo. Mientras se apoya en una, la otra se va hacia delante; cuando toca el plano, cambian los papeles.",
+            "Los pies son arcos de circunferencia y ruedan sobre el plano como una mecedora. Lo que manda es dónde está el centro de curvatura de ese arco (la cruz azul) respecto del centro de masas (el punto negro). No tienen nada que ver entre sí: uno lo deciden los pies y el otro, cómo está repartido el peso.",
+            "Si el centro de masas queda por debajo del centro de curvatura, el juguete es como un tentetieso: si lo inclinas, vuelve. Por eso se aguanta de pie en la rampa y baja balanceándose sin caerse. Si queda por encima, es un péndulo invertido: o se cae o se para enseguida.",
+            "El peso cuenta. Con la pata suelta más pesada o con el centro de masas más alto cambia el ritmo del balanceo y el de la pata, y el paso deja de encajar. Como una pata es distinta de la otra, a menudo alterna un paso largo y uno corto.",
+            "En cada pisada se pierde un poco de energía y la bajada la repone: en llano se para, con poca pendiente encuentra un paso que se repite y con mucha los pasos se vuelven irregulares (caos) hasta que puede caerse. El diagrama lo enseña para los pies y el peso que hayas elegido.",
+            "La simulación es un modelo de perfil, con pies que ruedan sin resbalar, de la familia de los caminantes pasivos de Tad McGeer (1990). El juguete de verdad, además, se balancea de lado, y eso es lo que levanta la pata para que no roce el suelo; aquí la pata pasa sin rozar.",
+        ],
+    },
+    "ca": {
+        "pc": "El picot", "pc_sub": "baixa per la barra picant",
+        "pc_desc": "Un ocell de fusta amb una molla i un anell que balla al voltant d'una barra. El deixes anar a dalt i baixa a cops de bec, sense motor: és una oscil·lació que s'alimenta sola.",
+        "pc_p": "Puja'l i deixa'l anar. Canvia el joc de l'anell i la duresa de la molla i mira com canvien el ritme i la velocitat de baixada.",
+        "joc": "Joc de l'anell", "molla": "Molla", "puja": "Pujar-lo i deixar-lo anar", "pausa": "Pausa", "so": "So",
+        "pc_per": "Com ho fa", "pc_per_l": [
+            "El forat de l'anell és una mica més ample que la barra. Quan l'ocell es balanceja cap enfora o cap endins, l'anell s'inclina i s'encalla: fregament estàtic.",
+            "Quan el balanceig torna a passar pel mig, l'anell es redreça, queda lliure i cau un tros fins que l'ocell s'allunya un altre cop del mig i el torna a encallar.",
+            "A cada frenada, part de l'energia de la caiguda passa al balanceig, i per això no s'atura: la gravetat alimenta l'oscil·lació. És una oscil·lació autoexcitada del tipus «s'enganxa i rellisca», la mateixa família que el grinyol d'una porta o l'arc d'un violí.",
+            "El bec pica la barra a cada anada i tornada: és el toc-toc. Amb molt poc joc l'anell no s'arriba a deixar anar i es queda quiet; amb molt, gairebé no frena.",
+            "Friedrich Pfeiffer el va estudiar als anys vuitanta com a exemple de màquina amb xocs i fregament, i des de llavors és un problema clàssic de la mecànica no lineal.",
+            "La simulació és un model simplificat per fases (anell encallat o lliure, cop de bec), amb valors semblants als d'una joguina d'uns 40 cm.",
+        ],
+        "cn": "El con d'Apol·loni", "cn_sub": "circumferència, el·lipse, paràbola i hipèrbola",
+        "cn_desc": "El con doble d'Apol·loni, dos cons units pel vèrtex, tallat per un pla. Segons com estigui inclinat el tall, surt una circumferència, una el·lipse, una paràbola o una hipèrbola, que talla les dues fulles del con.",
+        "cn_p": "Inclina el pla o tria una cònica. Separa les peces per veure bé el tall i arrossega per girar-lo. A la dreta hi ha el tall de cara, amb els focus.",
+        "inc": "Inclinació", "alt": "Alçada del tall", "sep": "Separar les peces", "dand": "Esferes de Dandelin", "tipus": ["Circumferència", "El·lipse", "Paràbola", "Hipèrbola"],
+        "cn_per": "Per què surten quatre corbes", "cn_per_l": [
+            "El que decideix és comparar la inclinació del pla amb la de la generatriu (el costat del con). Pla horitzontal: circumferència. Menys inclinat que la generatriu: el·lipse. Igual d'inclinat: paràbola. Més: hipèrbola.",
+            "L'excentricitat mesura el mateix amb un nombre: 0 a la circumferència, entre 0 i 1 a l'el·lipse, exactament 1 a la paràbola i més d'1 a la hipèrbola.",
+            "Les esferes de Dandelin (1822) toquen alhora el con i el pla. Els punts on toquen el pla són els focus. Per això, a l'el·lipse, la suma de distàncies d'un punt als dos focus no canvia; a la hipèrbola no canvia la diferència.",
+            "Apol·loni de Perge els va posar nom fa uns 2.200 anys. Kepler va descobrir que els planetes giren en el·lipses, una pilota llançada descriu una paràbola i la llum d'un llum amb pantalla dibuixa hipèrboles a la paret.",
+            "La hipèrbola és l'única cònica que talla les dues fulles del con, la de baix i la de dalt: per això té dues branques. Un con de fusta només té una fulla i només n'ensenya una de les branques.",
+        ],
+        "ef": "El caminant de la rampa",
+        "ef_sub": "peus corbats i una pota solta",
+        "ef_desc": "Una joguina de fusta (l'elefant, però pot ser qualsevol figura) baixa un pla inclinat pas a pas, sense motor ni corda. Una pota va fixa al cos i l'altra penja solta, i els peus són corbats i rodolen.",
+        "ef_p": "Tria el pendent, el radi dels peus, l'altura del centre de masses i el pes de la pota solta, i deixa'l anar. El punt negre és el centre de masses i la creu blava, el centre de curvatura del peu que recolza.",
+        "pend": "Pendent",
+        "rad": "Radi dels peus",
+        "hcm": "Altura del centre de masses",
+        "pes": "Pes de la pota solta",
+        "solta": "Deixar-lo anar",
+        "empeny": "Empenteta",
+        "diag": "Diagrama segons el pendent",
+        "ef_per": "Com camina",
+        "ef_per_l": [
+            "El cos va fix a una pota i l'altra penja d'un eix i es balanceja tota sola, com un pèndol. Mentre recolza en una, l'altra se'n va cap endavant; quan toca el pla, es canvien els papers.",
+            "Els peus són arcs de circumferència i rodolen sobre el pla com un balancí. El que mana és on és el centre de curvatura d'aquest arc (la creu blava) respecte del centre de masses (el punt negre). No tenen res a veure l'un amb l'altre: un el decideixen els peus i l'altre, com està repartit el pes.",
+            "Si el centre de masses queda per sota del centre de curvatura, la joguina és com un ninot que no cau: si l'inclines, torna. Per això s'aguanta dreta a la rampa i baixa balancejant-se sense caure. Si queda per sobre, és un pèndol invertit: o cau o s'atura de seguida.",
+            "El pes compta. Amb la pota solta més pesant o amb el centre de masses més alt canvia el ritme del balanceig i el de la pota, i el pas deixa d'encaixar. Com que una pota és diferent de l'altra, sovint alterna un pas llarg i un de curt.",
+            "A cada trepitjada es perd una mica d'energia i la baixada la torna: en pla s'atura, amb poc pendent troba un pas que es repeteix i amb molt els passos es tornen irregulars (caos) fins que pot caure. El diagrama ho ensenya per als peus i el pes que hagis triat.",
+            "La simulació és un model de perfil, amb peus que rodolen sense lliscar, de la família dels caminants passius de Tad McGeer (1990). La joguina de veritat, a més, es balanceja de costat, i això és el que aixeca la pota perquè no fregui el terra; aquí la pota passa sense fregar.",
+        ],
+    },
+    "en": {
+        "pc": "The woodpecker", "pc_sub": "it pecks its way down the pole",
+        "pc_desc": "A wooden bird with a spring and a sleeve that wobbles round a pole. Let it go at the top and it pecks its way down, with no motor: an oscillation that feeds itself.",
+        "pc_p": "Lift it up and let it go. Change the play in the sleeve and the stiffness of the spring and watch the rhythm and the speed change.",
+        "joc": "Play in the sleeve", "molla": "Spring", "puja": "Lift it and let go", "pausa": "Pause", "so": "Sound",
+        "pc_per": "How it works", "pc_per_l": [
+            "The hole in the sleeve is slightly wider than the pole. When the bird rocks outwards or inwards, the sleeve tilts and jams: static friction.",
+            "When the rocking passes back through the middle, the sleeve straightens, comes loose and drops a little until the bird swings away from the middle again and jams it.",
+            "At every jam, part of the energy of the fall goes into the rocking, so it never stops: gravity feeds the oscillation. It is a self-excited stick-slip oscillation, the same family as a creaking door or a violin bow.",
+            "The beak hits the pole on every swing: that is the tap-tap. With very little play the sleeve never comes loose and it stays put; with a lot, it hardly brakes.",
+            "Friedrich Pfeiffer studied it in the 1980s as an example of a machine with impacts and friction, and it has been a classic problem in nonlinear mechanics ever since.",
+            "The simulation is a simplified model in phases (sleeve jammed or loose, beak strike), with values similar to a toy about 40 cm tall.",
+        ],
+        "cn": "Apollonius' cone", "cn_sub": "circle, ellipse, parabola and hyperbola",
+        "cn_desc": "Apollonius' double cone, two cones joined at the tip, cut by a plane. Depending on how the cut is tilted you get a circle, an ellipse, a parabola or a hyperbola, which cuts both halves of the cone.",
+        "cn_p": "Tilt the plane or choose a conic. Pull the pieces apart to see the cut and drag to turn it. On the right is the cut face on, with its foci.",
+        "inc": "Tilt", "alt": "Height of the cut", "sep": "Pull the pieces apart", "dand": "Dandelin spheres", "tipus": ["Circle", "Ellipse", "Parabola", "Hyperbola"],
+        "cn_per": "Why four curves", "cn_per_l": [
+            "What decides is how the tilt of the plane compares with the tilt of the slant side of the cone. Horizontal plane: circle. Less steep than the slant side: ellipse. Just as steep: parabola. Steeper: hyperbola.",
+            "The eccentricity measures the same thing with a number: 0 for the circle, between 0 and 1 for the ellipse, exactly 1 for the parabola and more than 1 for the hyperbola.",
+            "Dandelin spheres (1822) touch both the cone and the plane. The points where they touch the plane are the foci. That is why, on an ellipse, the sum of the distances from a point to the two foci stays the same; on a hyperbola the difference does.",
+            "Apollonius of Perga named them about 2,200 years ago. Kepler found that the planets move in ellipses, a thrown ball follows a parabola and a lampshade casts hyperbolas on the wall.",
+            "The hyperbola is the only conic that cuts both halves of the cone, the lower and the upper one: that is why it has two branches. A wooden cone has only one half and shows just one branch.",
+        ],
+        "ef": "The ramp walker",
+        "ef_sub": "curved feet and a loose leg",
+        "ef_desc": "A wooden toy (the elephant, though it could be any figure) walks down a slope step by step, with no motor or spring. One leg is fixed to the body and the other hangs loose, and the feet are curved and roll.",
+        "ef_p": "Choose the slope, the radius of the feet, the height of the centre of mass and the weight of the loose leg, and let it go. The black dot is the centre of mass and the blue cross, the centre of curvature of the foot on the ground.",
+        "pend": "Slope",
+        "rad": "Radius of the feet",
+        "hcm": "Height of the centre of mass",
+        "pes": "Weight of the loose leg",
+        "solta": "Let it go",
+        "empeny": "Little push",
+        "diag": "Diagram against the slope",
+        "ef_per": "How it walks",
+        "ef_per_l": [
+            "The body is fixed to one leg and the other hangs from an axle and swings by itself, like a pendulum. While it stands on one, the other swings forward; when it touches the slope, they swap roles.",
+            "The feet are arcs of a circle and roll on the slope like a rocking chair. What matters is where the centre of curvature of that arc (the blue cross) is compared with the centre of mass (the black dot). They have nothing to do with each other: the feet decide one and the way the weight is spread decides the other.",
+            "If the centre of mass is below the centre of curvature, the toy is like a roly-poly: tilt it and it comes back. That is why it stands on the ramp and rocks its way down without falling. If it is above, it is an upside-down pendulum: it falls over or stops straight away.",
+            "Weight matters. A heavier loose leg or a higher centre of mass changes the rhythm of the rocking and of the leg, and the step no longer fits. As one leg is different from the other, it often alternates a long step and a short one.",
+            "Each footfall loses a little energy and going down puts it back: on the flat it stops, on a gentle slope it finds a step that repeats and on a steep one the steps become irregular (chaos) until it may fall. The diagram shows it for the feet and weight you have chosen.",
+            "The simulation is a side-view model with feet that roll without slipping, from the family of Tad McGeer's passive walkers (1990). The real toy also rocks from side to side, which lifts the leg so it does not scrape the ground; here the leg passes without touching.",
+        ],
+    },
+}
+
+
+def _pag12(lang, slug, k, cos, js):
+    v = V12[lang]
+    return pagina(lang, f"/docencia/juegos/{slug}/", v[k], v[k + "_desc"], migues(lang), cos,
+                  extra_head=f'<script defer src="/assets/js/{js}.js?v={V}"></script>\n')
+
+
+def picot_pag(lang):
+    v = V12[lang]
+    cos = capcalera(lang, v["pc"], v["pc_p"]) + f"""
+    <div id="picot" class="jc-app pk">
+      <div class="dn-eines">
+        <label class="dn-camp">{v["joc"]} <input type="range" id="pk-joc" min="1" max="10" value="4"> <b id="pk-joc-val"></b></label>
+        <label class="dn-camp">{v["molla"]} <input type="range" id="pk-molla" min="3" max="8" step="0.5" value="5"> <b id="pk-molla-val"></b></label>
+        <label class="dn-camp"><input type="checkbox" id="pk-so"> {v["so"]}</label>
+      </div>
+      <canvas class="jc-cv" id="pk-cv" width="900" height="460"></canvas>
+      <p class="kb-msg" id="pk-msg" role="status"></p>
+      <div class="dn-accions">
+        <button type="button" class="btn dn-primari" id="pk-puja">{v["puja"]}</button>
+        <button type="button" class="btn btn-secondary" id="pk-pausa">{v["pausa"]}</button>
+      </div>
+      <dl class="gl-dades" id="pk-dades"></dl>
+      <canvas class="jc-cv jc-graf" id="pk-gr" width="900" height="220"></canvas>
+    </div>
+""" + plec(v["pc_per"], v["pc_per_l"])
+    return _pag12(lang, "pajaro-carpintero", "pc", cos, "picot")
+
+
+def coniques_pag(lang):
+    v = V12[lang]
+    cos = capcalera(lang, v["cn"], v["cn_p"]) + f"""
+    <div id="coniques" class="jc-app cn">
+      <div class="dn-eines">
+        {seg("data-tipus", list(enumerate(v["tipus"])), v["cn"])}
+      </div>
+      <div class="dn-eines">
+        <label class="dn-camp">{v["inc"]} <input type="range" id="cn-b" min="0" max="88" step="0.5" value="38"> <b id="cn-b-val"></b></label>
+        <label class="dn-camp">{v["alt"]} <input type="range" id="cn-z" min="0.2" max="3" step="0.01" value="1"></label>
+        <label class="dn-camp">{v["sep"]} <input type="range" id="cn-sep" min="0" max="60" value="22"></label>
+        <label class="dn-camp"><input type="checkbox" id="cn-dand"> {v["dand"]}</label>
+      </div>
+      <canvas class="jc-cv jc-mou" id="cn-cv" width="900" height="480"></canvas>
+      <p class="kb-msg ok" id="cn-msg" role="status"></p>
+      <dl class="gl-dades" id="cn-dades"></dl>
+    </div>
+""" + plec(v["cn_per"], v["cn_per_l"])
+    return _pag12(lang, "secciones-conicas", "cn", cos, "conica")
+
+
+def elefant_pag(lang):
+    v = V12[lang]
+    cos = capcalera(lang, v["ef"], v["ef_p"]) + f"""
+    <div id="elefant" class="jc-app ef">
+      <div class="dn-eines">
+        <label class="dn-camp">{v["pend"]} <input type="range" id="el-g" min="0" max="100" value="30"> <b id="el-g-val"></b></label>
+        <label class="dn-camp">{v["rad"]} <input type="range" id="el-r" min="40" max="160" value="120"> <b id="el-r-val"></b></label>
+        <label class="dn-camp">{v["hcm"]} <input type="range" id="el-h" min="20" max="90" value="50"> <b id="el-h-val"></b></label>
+        <label class="dn-camp">{v["pes"]} <input type="range" id="el-m" min="5" max="50" value="20"> <b id="el-m-val"></b></label>
+      </div>
+      <canvas class="jc-cv" id="el-cv" width="900" height="400"></canvas>
+      <p class="kb-msg" id="el-msg" role="status"></p>
+      <div class="dn-accions">
+        <button type="button" class="btn dn-primari" id="el-solta">{v["solta"]}</button>
+        <button type="button" class="btn btn-secondary" id="el-empeny">{v["empeny"]}</button>
+        <button type="button" class="btn btn-secondary" id="el-diag">{v["diag"]}</button>
+      </div>
+      <dl class="gl-dades" id="el-dades"></dl>
+      <canvas class="jc-cv jc-graf" id="el-gr" width="900" height="240"></canvas>
+    </div>
+""" + plec(v["ef_per"], v["ef_per_l"])
+    return _pag12(lang, "elefante-rampa", "ef", cos, "elefant")
+
+
+NOUS12 = (("pajaro-carpintero", picot_pag), ("secciones-conicas", coniques_pag), ("elefante-rampa", elefant_pag))
+FITXES12 = (("pajaro-carpintero", "pc"), ("secciones-conicas", "cn"), ("elefante-rampa", "ef"))
+
+
 # ─── Les targetes del racó (l'Àlex, 16/12/2026: «cambiar la vista a cards»).
 # Una sola llista per al hub i per al full de /docencia/ (build_docencia_index.py
 # la importa). Cada joc porta una icona de línia pròpia.
@@ -5046,6 +5265,9 @@ ICONES_JOCS = {
     "sombreros": '<path d="M3 15h8M5 15l1.5-6h3L11 15"/><path d="M13 15h8M15 15l1.5-6h3L21 15" fill="currentColor"/><circle cx="7" cy="18.5" r="2"/><circle cx="17" cy="18.5" r="2"/>',
     "mentirosos": '<rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/><circle cx="8" cy="12" r=".8" fill="currentColor"/><circle cx="16" cy="12" r=".8" fill="currentColor"/>',
     "einstein": '<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9.3h18M3 14.6h18M9 4v16M15 4v16"/><path d="M10.5 11.5l1.3 1.3 2-2.5"/>',
+    "pajaro-carpintero": '<path d="M17 3v18M14 9l3 1"/><ellipse cx="10.5" cy="13" rx="3" ry="5" transform="rotate(-20 10.5 13)"/><circle cx="11.5" cy="7.5" r="2.2"/><path d="M13.5 7l3-0.5"/>',
+    "secciones-conicas": '<path d="M12 2.5L4.5 20M12 2.5L19.5 20"/><ellipse cx="12" cy="20" rx="7.5" ry="1.8"/><path d="M6 15.5c3-1.8 8-3.2 12-3"/>',
+    "elefante-rampa": '<path d="M2.5 20.5L21.5 15"/><circle cx="11" cy="9" r="5.5"/><path d="M9 14.5l-1.5 4.5M13 14.5l2 3.5M16 9.5c1.5 1 1.6 3 1 4.5"/>',
     "cubo": '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5L12 12l8-4.5M12 12v9"/><path d="M6.7 9l8 4.5M9.3 4.5l8 4.5M4 12l8 4.5M8 19l0-9"/>',
     "levitron": '<rect x="3" y="18" width="18" height="3" rx="1"/><path d="M6 10.5h12l-1.5 2h-9zM12 10.5V7M12 12.5v1.5"/><path d="M8 15.5h.01M12 15.5h.01M16 15.5h.01"/>',
 }
@@ -5058,17 +5280,17 @@ SECCIONS = [
                "tres-casas", "cerillas", "cuadrados-magicos", "cuadrado-perdido", "viajante", "sombreros", "mentirosos", "einstein", "cubo"]),
     ("estr", ["codigo-secreto", "nim", "cuatro-colores", "dilema-prisionero", "monty-hall", "dados-efron", "secretaria"]),
     ("geo", ["reuleaux", "ruedas-cuadradas", "braquistocrona", "solidos-platonicos", "hipercubo", "lissajous", "penrose",
-             "superficies-minimas", "catenaria", "mobius", "fractales", "caos", "teselaciones", "vida", "problema-sofa"]),
+             "superficies-minimas", "catenaria", "secciones-conicas", "mobius", "fractales", "caos", "teselaciones", "vida", "problema-sofa"]),
     ("teo", ["pitagoras", "infinitos-primos", "formula-euler", "teorema-pick", "napoleon-morley", "recta-euler", "galeria-arte",
              "sumas-sin-palabras", "hotel-hilbert"]),
     ("num", ["pi", "numero-aureo", "triangulo-pascal", "kaprekar", "trucos-cifras", "numeros-grandes", "collatz", "benford",
              "cumpleanos", "galton", "buffon", "falsos-positivos", "simpson", "cromos", "votaciones", "criptografia", "rsa",
              "digitos-control", "red-neuronal"]),
     ("fis", ["rattleback", "tippe-top", "levitron", "pendulo-doble", "ola-pendulos", "efecto-dzhanibekov", "billares", "espejos",
-             "voladizo", "orbitas-kepler"]),
+             "voladizo", "orbitas-kepler", "pajaro-carpintero", "elefante-rampa"]),
 ]
 # El nivell de cada pàgina: el curs a partir del qual s'entén («tots», ESO o batxillerat).
-NIVELLS = {"cifras": "tots", "haz-24": "tots", "contrarreloj": "tots", "cadena": "tots", "estimacion": "tots", "piramide": "tots", "konigsberg": "tots", "hanoi": "tots", "puzzle-15": "tots", "lobo-cabra-col": "tots", "jarras": "tots", "cerillas": "tots", "cuadrados-magicos": "tots", "cubo": "tots", "codigo-secreto": "tots", "nim": "tots", "cuatro-colores": "tots", "mobius": "tots", "teselaciones": "tots", "vida": "tots", "kaprekar": "tots", "trucos-cifras": "tots", "collatz": "tots", "rattleback": "tots", "tippe-top": "tots", "ecuaciones": "eso", "ocho-reinas": "eso", "salto-caballo": "eso", "doce-monedas": "eso", "tres-casas": "eso", "cuadrado-perdido": "eso", "viajante": "eso", "mentirosos": "eso", "einstein": "eso", "dilema-prisionero": "eso", "monty-hall": "eso", "dados-efron": "eso", "reuleaux": "eso", "solidos-platonicos": "eso", "hipercubo": "eso", "penrose": "eso", "superficies-minimas": "eso", "fractales": "eso", "caos": "eso", "pitagoras": "eso", "infinitos-primos": "eso", "formula-euler": "eso", "teorema-pick": "eso", "napoleon-morley": "eso", "recta-euler": "eso", "galeria-arte": "eso", "sumas-sin-palabras": "eso", "pi": "eso", "numero-aureo": "eso", "triangulo-pascal": "eso", "numeros-grandes": "eso", "cumpleanos": "eso", "votaciones": "eso", "criptografia": "eso", "digitos-control": "eso", "levitron": "eso", "ola-pendulos": "eso", "billares": "eso", "espejos": "eso", "sombreros": "btl", "secretaria": "btl", "ruedas-cuadradas": "btl", "braquistocrona": "btl", "lissajous": "btl", "catenaria": "btl", "problema-sofa": "btl", "hotel-hilbert": "btl", "benford": "btl", "galton": "btl", "buffon": "btl", "falsos-positivos": "btl", "simpson": "btl", "cromos": "btl", "rsa": "btl", "red-neuronal": "btl", "pendulo-doble": "btl", "efecto-dzhanibekov": "btl", "voladizo": "btl", "orbitas-kepler": "btl"}
+NIVELLS = {"pajaro-carpintero": "tots", "elefante-rampa": "tots", "secciones-conicas": "eso", "cifras": "tots", "haz-24": "tots", "contrarreloj": "tots", "cadena": "tots", "estimacion": "tots", "piramide": "tots", "konigsberg": "tots", "hanoi": "tots", "puzzle-15": "tots", "lobo-cabra-col": "tots", "jarras": "tots", "cerillas": "tots", "cuadrados-magicos": "tots", "cubo": "tots", "codigo-secreto": "tots", "nim": "tots", "cuatro-colores": "tots", "mobius": "tots", "teselaciones": "tots", "vida": "tots", "kaprekar": "tots", "trucos-cifras": "tots", "collatz": "tots", "rattleback": "tots", "tippe-top": "tots", "ecuaciones": "eso", "ocho-reinas": "eso", "salto-caballo": "eso", "doce-monedas": "eso", "tres-casas": "eso", "cuadrado-perdido": "eso", "viajante": "eso", "mentirosos": "eso", "einstein": "eso", "dilema-prisionero": "eso", "monty-hall": "eso", "dados-efron": "eso", "reuleaux": "eso", "solidos-platonicos": "eso", "hipercubo": "eso", "penrose": "eso", "superficies-minimas": "eso", "fractales": "eso", "caos": "eso", "pitagoras": "eso", "infinitos-primos": "eso", "formula-euler": "eso", "teorema-pick": "eso", "napoleon-morley": "eso", "recta-euler": "eso", "galeria-arte": "eso", "sumas-sin-palabras": "eso", "pi": "eso", "numero-aureo": "eso", "triangulo-pascal": "eso", "numeros-grandes": "eso", "cumpleanos": "eso", "votaciones": "eso", "criptografia": "eso", "digitos-control": "eso", "levitron": "eso", "ola-pendulos": "eso", "billares": "eso", "espejos": "eso", "sombreros": "btl", "secretaria": "btl", "ruedas-cuadradas": "btl", "braquistocrona": "btl", "lissajous": "btl", "catenaria": "btl", "problema-sofa": "btl", "hotel-hilbert": "btl", "benford": "btl", "galton": "btl", "buffon": "btl", "falsos-positivos": "btl", "simpson": "btl", "cromos": "btl", "rsa": "btl", "red-neuronal": "btl", "pendulo-doble": "btl", "efecto-dzhanibekov": "btl", "voladizo": "btl", "orbitas-kepler": "btl"}
 NOMS_SECCIONS = {
     "es": {"niv": "Nivel", "niv_tot": "Cualquier nivel", "tots": "Para todos", "eso": "ESO", "btl": "Bachillerato", "calc": "Cálculo mental y ecuaciones", "acert": "Acertijos", "estr": "Juegos de estrategia", "geo": "Geometría y formas",
            "teo": "Grandes teoremas", "num": "Números y azar", "fis": "Física",
@@ -5099,7 +5321,7 @@ def _totes(lang):
               ("recta-euler", "re"), ("galeria-arte", "ga"), ("sumas-sin-palabras", "ss"), ("hotel-hilbert", "hh"))),
         (v8, (("puzzle-15", "qz"), ("lobo-cabra-col", "rc"), ("jarras", "gr"), ("ocho-reinas", "rn"), ("salto-caballo", "cv"),
               ("doce-monedas", "mn"), ("tres-casas", "cs"), ("cerillas", "cr"), ("cuadrados-magicos", "mg"), ("cuadrado-perdido", "pd"))),
-        (v9, FITXES9), (v10, FITXES10), (V11[lang], FITXES11)):
+        (v9, FITXES9), (v10, FITXES10), (V11[lang], FITXES11), (V12[lang], FITXES12)):
         for sl, k in parells:
             f[sl] = e(d, k)
     return f
@@ -5419,7 +5641,7 @@ def main():
         (base / "cifras").mkdir(parents=True, exist_ok=True)
         (base / "index.html").write_text(hub(lang), encoding="utf-8")
         (base / "cifras/index.html").write_text(diana(lang), encoding="utf-8")
-        for slug, fn in (("monty-hall", monty), ("galton", galton), ("konigsberg", konigsberg), ("hanoi", hanoi), ("collatz", collatz), ("cumpleanos", aniversari), ("buffon", buffon), ("caos", caos), ("nim", nim), ("haz-24", fes24), ("contrarreloj", contrarrellotge), ("cadena", cadena), ("estimacion", estimacio), ("piramide", piramide), ("ecuaciones", equacions)) + NOUS + NOUS6 + NOUS7 + NOUS8 + NOUS9 + NOUS10 + NOUS11:
+        for slug, fn in (("monty-hall", monty), ("galton", galton), ("konigsberg", konigsberg), ("hanoi", hanoi), ("collatz", collatz), ("cumpleanos", aniversari), ("buffon", buffon), ("caos", caos), ("nim", nim), ("haz-24", fes24), ("contrarreloj", contrarrellotge), ("cadena", cadena), ("estimacion", estimacio), ("piramide", piramide), ("ecuaciones", equacions)) + NOUS + NOUS6 + NOUS7 + NOUS8 + NOUS9 + NOUS10 + NOUS11 + NOUS12:
             (base / slug).mkdir(parents=True, exist_ok=True)
             (base / slug / "index.html").write_text(fn(lang), encoding="utf-8")
         posa_a_divulgacio(lang)
