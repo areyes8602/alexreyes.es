@@ -231,8 +231,8 @@
     const st = document.createElement('style'); st.id = 'mt-mat4-css';
     st.textContent = '.mt-mat4w{margin-top:1.6rem}.mt-mat4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}'
       + '.mt-mat4 .mt-m-t b{white-space:normal}.mt-m-ll{--mt-c:#0d9488}'
-      + '.mt-m-off{--mt-c:var(--border-strong);color:var(--text-faint);background:transparent;cursor:default}'
-      + '.mt-m-off:hover{background:transparent}.mt-m-off .mt-m-t b{color:var(--text-faint);font-weight:500}'
+      + '.mt-m-off{opacity:.45;cursor:default}'
+      + '.mt-m-off:hover{background:var(--bg);opacity:.45}'
       + '@media (max-width:900px){.mt-mat4{grid-template-columns:repeat(2,minmax(0,1fr))}}'
       + '@media (max-width:520px){.mt-mat4{grid-template-columns:1fr}}';
     document.head.appendChild(st);

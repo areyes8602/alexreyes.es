@@ -89,6 +89,9 @@ LABELS = {
         "desc_teoria": "lo esencial, igual cada curso",
         "desc_apunts": "las clases de este curso, a limpio",
         "desc_manuscrits": "las mismas clases, tal como las escribo",
+        "desc_fitxes": "los ejercicios de la unidad, para practicar",
+        "desc_examens": "los de este curso y los de años anteriores",
+        "desc_formulari": "las fórmulas de la unidad",
         "section_card_fitxes": "Lista de ejercicios",
         "section_card_solucions": "Soluciones",
         "section_card_formulari": "Formulario",
@@ -182,6 +185,9 @@ LABELS = {
         "desc_teoria": "l'essencial, igual cada curs",
         "desc_apunts": "les classes d'aquest curs, en net",
         "desc_manuscrits": "les mateixes classes, tal com les escric",
+        "desc_fitxes": "els exercicis de la unitat, per practicar",
+        "desc_examens": "els d'aquest curs i els d'anys anteriors",
+        "desc_formulari": "les fórmules de la unitat",
         "section_card_fitxes": "Llista d'exercicis",
         "section_card_solucions": "Solucions",
         "section_card_formulari": "Formulari",
@@ -275,6 +281,9 @@ LABELS = {
         "desc_teoria": "the essentials, the same every year",
         "desc_apunts": "this year's classes, written up",
         "desc_manuscrits": "the same classes, as I wrote them",
+        "desc_fitxes": "the unit's exercises, for practice",
+        "desc_examens": "this year's and previous years'",
+        "desc_formulari": "the unit's formulas",
         "section_card_fitxes": "Exercise list",
         "section_card_solucions": "Solutions",
         "section_card_formulari": "Formula sheet",
@@ -373,13 +382,17 @@ SUBJ_2ESO = {
                            "es":"Magnitudes proporcionales, regla de tres y porcentajes.",
                            "en":"Proportional magnitudes, rule of three and percentages."},
                  "apunts":"/aula/eso-2/apuntes/2627-u-proporcionalitat/",
-                 "manuscrits":"/aula/eso-2/manuscrits/2627-u-proporcionalitat/"},
+                 "manuscrits":"/aula/eso-2/manuscrits/2627-u-proporcionalitat/",
+                 "fitxes":"/aula/eso-2/ejercicios/2627-u-proporcionalitat/",
+                 "teoria":"/aula/eso-2/apuntes/proporcionalitat/",
+                 "teoria_titol":"Proporcionalitat"},
                 {"num":"05","slug":"algebra","title":"Llenguatge algebraic","llibre":"U6",
                  "desc_l":{"ca":"Expressions algebraiques, monomis i polinomis.",
                            "es":"Expresiones algebraicas, monomios y polinomios.",
                            "en":"Algebraic expressions, monomials and polynomials."},
                  "apunts":"/aula/eso-2/apuntes/2627-u-llenguatge-algebraic/",
                  "manuscrits":"/aula/eso-2/manuscrits/2627-u-llenguatge-algebraic/",
+                 "fitxes":"/aula/eso-2/ejercicios/2627-u-llenguatge-algebraic/",
                  # La teoria de la unitat (els apunts fixos de l'Àlex).
                  "teoria":"/aula/eso-2/apuntes/llenguatge-algebraic/",
                  "teoria_titol":"Llenguatge algebraic"},
@@ -1238,7 +1251,7 @@ function renderExamCard(col, ejs) {{
   return `<article class="exam-fila"><span class="exam-fila-d">${{escHtml(fmtFecha(col.fecha))}}</span><div class="exam-fila-c"><h3 class="exam-fila-t">${{escHtml(col.titulo||col.id)}}</h3><p class="exam-fila-m">${{col.grupo?`${{escHtml(col.grupo)}} &middot; `:''}}${{npreg}} ${{npreg===1?LABELS_JS.exam_question:LABELS_JS.exam_questions}} &middot; ${{ptos}} ${{LABELS_JS.exam_points}}</p></div><div class="exam-fila-a">${{idxBtn}}${{pdfBtn}}</div></article>`;
 }}
 // Els tres tipus d'apunts (te, ap, ms) porten el seu color i una línia que diu què són.
-const TIPUS_DESC = {{ te: 'desc_teoria', ap: 'desc_apunts', ms: 'desc_manuscrits' }};
+const TIPUS_DESC = {{ te: 'desc_teoria', ap: 'desc_apunts', ms: 'desc_manuscrits', ll: 'desc_fitxes', ex: 'desc_examens', fo: 'desc_formulari' }};
 function buildSectionCard(href, icon, label, tipus) {{
   const ico = (window.Materia && Materia.icEmoji(icon)) || '';
   const cls = tipus ? ` cs-tipus cs-${{tipus}}` : '';
@@ -1302,12 +1315,12 @@ function pintaUnitat(u) {{
   // apunts, apunts manuscrits, llista d'exercicis i exàmens. El que no hi és surt apagat.
   const nEx = exs.length + prev.length;
   const seccions = [
-    u.teoria ? buildSectionCard(u.teoria, '📘', LABELS_JS.section_card_teoria, 'te') : '',
+    buildSectionCard(u.teoria, '📘', LABELS_JS.section_card_teoria, 'te'),
     buildSectionCard(u.apunts, '📄', LABELS_JS.section_card_apunts, 'ap'),
     buildSectionCard(u.manuscrits, '✍️', LABELS_JS.section_card_manuscrits, 'ms'),
-    buildSectionCard(u.fitxes, '📝', LABELS_JS.section_card_fitxes),
-    nEx ? `<a href="#" class="chapter-section available" style="text-decoration:none" onclick="document.getElementById('arx-examens').scrollIntoView({{behavior:'smooth',block:'start'}});return false">${{(window.Materia && Materia.icEmoji('📋')) || ''}}<span>${{LABELS_JS.section_card_examens}}</span><span class="chapter-section-meta">${{nEx}}</span></a>` : buildSectionCard(null, '📋', LABELS_JS.section_card_examens),
-    u.formulari ? buildSectionCard(u.formulari, '📐', LABELS_JS.section_card_formulari) : '',
+    buildSectionCard(u.fitxes, '📝', LABELS_JS.section_card_fitxes, 'll'),
+    nEx ? `<a href="#" class="chapter-section available cs-tipus cs-ex" style="text-decoration:none" onclick="document.getElementById('arx-examens').scrollIntoView({{behavior:'smooth',block:'start'}});return false">${{(window.Materia && Materia.icEmoji('📋')) || ''}}<span class="cs-t"><b>${{LABELS_JS.section_card_examens}}</b><small>${{LABELS_JS.desc_examens || ''}}</small></span><span class="chapter-section-meta">${{nEx}}</span></a>` : buildSectionCard(null, '📋', LABELS_JS.section_card_examens, 'ex'),
+    u.formulari ? buildSectionCard(u.formulari, '📐', LABELS_JS.section_card_formulari, 'fo') : '',
   ].join('');
   const ap = apuntsDe(u);
   let apHtml = '';
@@ -1631,8 +1644,9 @@ function renderExamCard(col, ejs) {{
   // Una fila: la data, el títol amb les preguntes i els punts, i els enllaços (10/12/2026).
   return `<article class="exam-fila"><span class="exam-fila-d">${{escHtml(fmtFecha(col.fecha))}}</span><div class="exam-fila-c"><h3 class="exam-fila-t">${{escHtml(col.titulo||col.id)}}</h3><p class="exam-fila-m">${{col.grupo?`${{escHtml(col.grupo)}} &middot; `:''}}${{npreg}} ${{npreg===1?LABELS_JS.exam_question:LABELS_JS.exam_questions}} &middot; ${{ptos}} ${{LABELS_JS.exam_points}}</p></div><div class="exam-fila-a">${{idxBtn}}${{pdfBtn}}</div></article>`;
 }}
-// Els tres tipus d'apunts (te, ap, ms) porten el seu color i una línia que diu què són.
-const TIPUS_DESC = {{ te: 'desc_teoria', ap: 'desc_apunts', ms: 'desc_manuscrits' }};
+// Totes les targetes de material porten el seu color i una línia que diu què són (l'Àlex, 17/12/2026);
+// la que no hi és, igual però més transparent.
+const TIPUS_DESC = {{ te: 'desc_teoria', ap: 'desc_apunts', ms: 'desc_manuscrits', ll: 'desc_fitxes', ex: 'desc_examens', fo: 'desc_formulari' }};
 function buildSectionCard(href, icon, label, meta, tipus) {{
   const metaHtml = meta ? `<span class="chapter-section-meta">${{escHtml(meta)}}</span>` : '';
   const ico = (window.Materia && Materia.icEmoji(icon)) || '';
@@ -1738,11 +1752,11 @@ function pintaUnitat(u) {{
   // El material, igual i en el mateix ordre que a les altres matèries:
   // apunts, apunts manuscrits, llista d'exercicis i exàmens.
   const seccions = [
-    u.apuntes_fijos ? buildSectionCard(LP + u.apuntes_fijos, '📘', LABELS_JS.section_card_teoria, '', 'te') : '',
+    buildSectionCard(u.apuntes_fijos ? LP + u.apuntes_fijos : null, '📘', LABELS_JS.section_card_teoria, '', 'te'),
     buildSectionCard(ap.some(a => !a.fix) ? `${{LP}}/aula/ib-ai-hl/apuntes/#${{u.id}}` : null, '📄', LABELS_JS.section_card_apunts, '', 'ap'),
     buildSectionCard(u.manuscritos ? LP + u.manuscritos : null, '✍️', LABELS_JS.section_card_manuscrits, '', 'ms'),
-    buildSectionCard(fx[0] ? fx[0].url : null, '📝', LABELS_JS.section_card_fitxes, nFx ? `${{nFx}} ${{nFx === 1 ? LABELS_JS.meta_ejercicio : LABELS_JS.meta_ejercicios}}` : ''),
-    nEx ? `<a href="#" class="chapter-section available" style="text-decoration:none" onclick="document.getElementById('arx-examens').scrollIntoView({{behavior:'smooth',block:'start'}});return false">${{(window.Materia && Materia.icEmoji('📋')) || ''}}<span>${{LABELS_JS.section_card_examens}}</span><span class="chapter-section-meta">${{nEx}}</span></a>` : buildSectionCard(null, '📋', LABELS_JS.section_card_examens, ''),
+    buildSectionCard(fx[0] ? fx[0].url : null, '📝', LABELS_JS.section_card_fitxes, nFx ? `${{nFx}} ${{nFx === 1 ? LABELS_JS.meta_ejercicio : LABELS_JS.meta_ejercicios}}` : '', 'll'),
+    nEx ? `<a href="#" class="chapter-section available cs-tipus cs-ex" style="text-decoration:none" onclick="document.getElementById('arx-examens').scrollIntoView({{behavior:'smooth',block:'start'}});return false">${{(window.Materia && Materia.icEmoji('📋')) || ''}}<span class="cs-t"><b>${{LABELS_JS.section_card_examens}}</b><small>${{LABELS_JS.desc_examens || ''}}</small></span><span class="chapter-section-meta">${{nEx}}</span></a>` : buildSectionCard(null, '📋', LABELS_JS.section_card_examens, '', 'ex'),
   ].join('');
   // Els apunts fixos de la unitat (els de l'Àlex, que no canvien d'un curs a
   // l'altre) van primer i sempre; a sota, les classes del curs. De moment només
