@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ca" data-versions="es=/aula/ib-ai-hl/apuntes/u15-grafos/04-potencias-recorridos/ ca=/ca/aula/ib-ai-hl/apuntes/u15-grafos/04-potencias-recorridos/ en=/en/aula/ib-ai-hl/apuntes/u15-grafos/04-potencias-recorridos/">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Potències de la matriu i recorreguts · Xarxes i grafs · IB Math AI HL</title>
+<meta name="description" content="Apunts d&#x27;IB Math AI HL, xarxes i grafs: recorreguts de longitud k entre dos vèrtexs amb les potències de la matriu d&#x27;adjacència i la CG50.">
+<meta name="robots" content="index, follow">
+<script>(function(){var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);else document.documentElement.setAttribute('data-theme','light');})();</script>
+<script src="/assets/js/lang-persist.js?v=202612162107"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous"></noscript>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="/style.css?v=202612162107">
+<link rel="stylesheet" href="/assets/css/aula.css?v=202612162107">
+<link rel="stylesheet" href="/assets/css/examenes.css?v=202612162107">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+/* Per ampliar: cada recurs amb la seva icona (vídeo o web interactiva). */
+.recursos ul { list-style: none; padding-left: 0; }
+.recursos li { display: grid; grid-template-columns: 1.6rem 1fr; column-gap: 0.4rem; align-items: start; margin: 0.45rem 0; }
+.recursos li a { font-weight: 500; }
+.rec-ic { width: 1.25rem; height: 1.25rem; margin-top: 0.1rem; color: var(--text-faint); grid-row: span 2; }
+.rec-video .rec-ic { color: #dc2626; }
+.rec-web .rec-ic { color: var(--ap-teoria); }
+.rec-meta { grid-column: 2; display: block; }
+/* Temari oficial, quadernet de fórmules i casos */
+.temario { font-size: 0.88rem; color: var(--text-soft); margin: -0.4rem 0 1.2rem; }
+.temario .tm { display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--ap-teoria); border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35rem; margin-right: 0.3rem; }
+.fb { font-size: 0.8rem; margin: -0.2rem 0 0.7rem; color: var(--text-soft); }
+.fb::before { display: inline-block; width: 1.1em; font-weight: 700; }
+.fb-si::before { content: "✓"; color: #15803d; }
+.fb-no::before { content: "!"; color: #b45309; }
+span.fb { display: inline; margin: 0 0 0 0.3rem; }
+td.fb-si, td.fb-no { font-weight: 600; white-space: nowrap; }
+td.fb-si { color: #15803d; } td.fb-no { color: #b45309; }
+h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+.caso-met { color: var(--text-soft); margin: 0.3rem 0 0.8rem; }
+.example-box h3 .tipo { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); margin-left: 0.4rem; }
+.formules-clau td:first-child { white-space: nowrap; }
+.ficha-prob .statement { margin-top: 0.6rem; }
+/* Mini-app d'intervals */
+.ch-mu { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-int { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-int.fora { stroke: #dc2626; }
+.ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
+.ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
+.ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
+/* Problemes d'examen: plegats com a targetes */
+.prob-card { border: 1px solid var(--border-strong); border-left: 4px solid #d97706; border-radius: 8px; margin: 0.8rem 0; background: var(--bg); }
+.prob-card > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.85rem 1rem; }
+.prob-card > summary::-webkit-details-marker { display: none; }
+.prob-card > summary::after { content: "▸"; grid-column: 2; grid-row: 1; color: var(--text-faint); transition: transform 0.15s; }
+.prob-card[open] > summary::after { transform: rotate(90deg); }
+.prob-card > summary:hover { background: var(--bg-hover); }
+.prob-card .pc-t { font-weight: 600; }
+.prob-card .pc-d { grid-column: 1; font-size: 0.88rem; color: var(--text-soft); }
+.prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
+.prob-card[open] > summary { border-bottom: 1px solid var(--border); }
+.prob-card > .statement { padding: 0.4rem 1rem 1rem; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
+p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
+.fb-comp::before { content: "+"; color: var(--text-faint); }
+td.fb-comp { color: var(--text-faint); font-weight: 600; white-space: nowrap; }
+/* Índex de la pàgina: una llista en dues columnes, sense caixes. */
+.dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
+.dist-index li { break-inside: avoid; margin: 0.15rem 0; }
+/* Per ampliar: llista d'enllaços amb el canal i la durada en gris. */
+.recursos { margin: 1.2rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
+.recursos h3 { font-size: 0.82rem; font-weight: 600; color: var(--text-soft); margin: 0 0 0.3rem; }
+.recursos ul { margin: 0; padding-left: 1.1rem; font-size: 0.92rem; }
+.recursos li { margin: 0.25rem 0; }
+.rec-meta { color: var(--text-faint); font-size: 0.84rem; }
+/* Mini-apps: un sol requadre neutre amb els controls, el gràfic i el resultat. */
+.mini-app { border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem 1rem 0.8rem; margin: 1rem 0 1.2rem; }
+.ma-ctls { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; align-items: center; margin-bottom: 0.4rem; font-size: 0.9rem; }
+.ma-ctl { display: flex; align-items: center; gap: 0.5rem; }
+.ma-ctl input[type=range] { width: 9rem; accent-color: var(--ap-teoria); }
+.ma-ctl input[type=text], .ma-ctl select, .ma-taula input { font: inherit; font-size: 0.9rem; padding: 0.2rem 0.4rem; border: 1px solid var(--border-strong); border-radius: 5px; background: var(--bg); color: var(--text); }
+.ma-lab { color: var(--text-soft); white-space: nowrap; }
+.ma-ctl { min-width: 0; max-width: 100%; }
+.ma-ctl select { min-width: 0; max-width: 100%; }
+.ma-lab b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ma-inv { margin-top: 0.3rem; }
+.ma-btn { padding: 0.25rem 0.8rem; font-size: 0.85rem; min-height: 0; height: auto; }
+.ma-svg { display: block; width: 100%; height: auto; max-height: 300px; }
+.ma-out { font-size: 0.9rem; color: var(--text-soft); line-height: 1.6; font-variant-numeric: tabular-nums; }
+.ma-out b { color: var(--ap-teoria-txt); }
+.ma-mal { color: var(--ap-compte-txt); }
+.ma-bien { color: var(--ap-exercici-txt); }
+.ma-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.5rem 1.5rem; }
+.ma-dos figure { margin: 0; }
+.ma-dos figcaption { font-size: 0.82rem; color: var(--text-faint); text-align: center; }
+.ma-taula { border-collapse: collapse; margin: 0 0 0.6rem; font-size: 0.9rem; display: block; max-width: 100%; overflow-x: auto; }
+.ma-taula th { text-align: left; padding: 0.2rem 0.6rem 0.2rem 0; color: var(--text-soft); font-weight: 500; white-space: nowrap; }
+.ma-taula td { padding: 0.15rem 0.2rem; }
+.ma-taula input { width: 3.6rem; text-align: center; }
+.ma-llegenda { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 2px; vertical-align: -1px; }
+.ma-ll-gris { background: var(--border-strong); }
+.ma-ll-on { background: var(--ap-teoria); opacity: 0.6; }
+/* SVG: colors del tema (gris neutre; índigo per al que es calcula). */
+.ch-eix { stroke: var(--text-faint); stroke-width: 1; }
+.ch-guia { stroke: var(--border); stroke-width: 1; }
+.ch-txt { fill: var(--text-faint); font-size: 11px; font-family: var(--font); }
+.ch-txt-on { fill: var(--ap-teoria-txt); }
+.ch-barra { fill: var(--border-strong); }
+.ch-barra.on { fill: var(--ap-teoria); }
+.ch-barra-clara { opacity: 0.8; }
+.ch-transp { opacity: 0.55; }
+.ch-corba { fill: none; stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-gris { stroke: var(--text-faint); stroke-dasharray: 4 3; }
+.ch-area { fill: var(--ap-teoria); opacity: 0.25; }
+.ch-mitjana { stroke: var(--ap-teoria); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-esgla { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-punt { fill: var(--ap-teoria); }
+.ch-punt-obert { fill: var(--bg); stroke: var(--ap-teoria); stroke-width: 1.5; }
+/* Taula de resum */
+.dist-taula-wrap { overflow-x: auto; }
+/* Una línia amb els passos de la CG50 dins d'una resolució */
+.cg-l { font-size: 0.9rem; color: var(--text-soft); }
+/* Una tecla de la CG50 */
+.cg { display: inline-block; font-family: var(--mono); font-size: 0.78em; padding: 0.05em 0.4em; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 4px; background: var(--bg); color: var(--text); white-space: nowrap; }
+.dist-taula { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.dist-taula th, .dist-taula td { padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+.dist-taula th { font-size: 0.82rem; color: var(--text-soft); font-weight: 600; }
+</style>
+<style>.apart > details > summary .stmt { flex: 1; overflow-x: auto; }
+/* Una fracció sola sobresurt uns px per sota de la línia; sense això, l'overflow-x hi posa una barra de desplaçament vertical. */
+.apart > details > summary .stmt { overflow-y: hidden; padding-bottom: 0.6em; margin-bottom: -0.6em; }
+.apart-solution > :first-child { margin-top: 0.2rem; }
+</style>
+<link rel="stylesheet" href="/assets/css/apunts.css?v=202612101907">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexreyes.es/ca/aula/ib-ai-hl/apuntes/u15-grafos/04-potencias-recorridos/">
+<meta property="og:title" content="Potències de la matriu i recorreguts · Xarxes i grafs · IB Math AI HL">
+<meta property="og:description" content="Apunts d&#x27;IB Math AI HL, xarxes i grafs: recorreguts de longitud k entre dos vèrtexs amb les potències de la matriu d&#x27;adjacència i la CG50.">
+<meta property="og:image" content="https://alexreyes.es/og-image.jpg">
+<meta property="og:site_name" content="alexreyes.es">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Potències de la matriu i recorreguts · Xarxes i grafs · IB Math AI HL">
+<meta name="twitter:description" content="Apunts d&#x27;IB Math AI HL, xarxes i grafs: recorreguts de longitud k entre dos vèrtexs amb les potències de la matriu d&#x27;adjacència i la CG50.">
+<meta name="twitter:image" content="https://alexreyes.es/og-image.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inici", "item": "https://alexreyes.es/ca/"}, {"@type": "ListItem", "position": 2, "name": "Docència", "item": "https://alexreyes.es/ca/docencia/"}, {"@type": "ListItem", "position": 3, "name": "IB Math AI", "item": "https://alexreyes.es/ca/docencia/ib-ai/"}, {"@type": "ListItem", "position": 4, "name": "Xarxes i grafs", "item": "https://alexreyes.es/ca/aula/ib-ai-hl/apuntes/u15-grafos/"}, {"@type": "ListItem", "position": 5, "name": "Potències de la matriu i recorreguts", "item": "https://alexreyes.es/ca/aula/ib-ai-hl/apuntes/u15-grafos/04-potencias-recorridos/"}]}, {"@type": "LearningResource", "name": "Potències de la matriu i recorreguts", "url": "https://alexreyes.es/ca/aula/ib-ai-hl/apuntes/u15-grafos/04-potencias-recorridos/", "inLanguage": "ca", "learningResourceType": "Apuntes", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Àlex Reyes", "url": "https://alexreyes.es/cv/"}, "publisher": {"@type": "Person", "name": "Àlex Reyes"}, "description": "Apunts d'IB Math AI HL, xarxes i grafs: recorreguts de longitud k entre dos vèrtexs amb les potències de la matriu d'adjacència i la CG50."}]}</script>
+<link rel="canonical" href="https://alexreyes.es/ca/aula/ib-ai-hl/apuntes/u15-grafos/04-potencias-recorridos/">
+<link rel="alternate" hreflang="es" href="https://alexreyes.es/aula/ib-ai-hl/apuntes/u15-grafos/04-potencias-recorridos/">
+<link rel="alternate" hreflang="ca" href="https://alexreyes.es/ca/aula/ib-ai-hl/apuntes/u15-grafos/04-potencias-recorridos/">
+<link rel="alternate" hreflang="en" href="https://alexreyes.es/en/aula/ib-ai-hl/apuntes/u15-grafos/04-potencias-recorridos/">
+<link rel="alternate" hreflang="x-default" href="https://alexreyes.es/aula/ib-ai-hl/apuntes/u15-grafos/04-potencias-recorridos/">
+</head>
+<body>
+<a class="skip-link" href="#main">Salta al contingut</a>
+<nav>
+  <div class="nav-inner">
+    <a href="/ca/" class="nav-brand">alexreyes.es</a>
+    <div class="nav-links">
+      <a href="/ca/docencia/" class="nav-active">Docència</a>
+      <a href="/ca/doctorado/">Doctorat</a>
+      <a href="/ca/notas/">Divulgació</a>
+      <a href="/ca/cv/">CV</a>
+      <a href="/ca/contacto/">Contacte</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-sw"><a href="/aula/ib-ai-hl/apuntes/u15-grafos/04-potencias-recorridos/">ES</a><span class="lang-sep">&middot;</span><a href="/ca/aula/ib-ai-hl/apuntes/u15-grafos/04-potencias-recorridos/" class="lang-active">CA</a><span class="lang-sep">&middot;</span><a href="/en/aula/ib-ai-hl/apuntes/u15-grafos/04-potencias-recorridos/">EN</a></div>
+      <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="container" style="padding-top:1.5rem;padding-bottom:5rem">
+
+    <div class="breadcrumb">
+      <a href="/ca/">Inici</a><span class="sep">/</span>
+      <a href="/ca/docencia/">Docència</a><span class="sep">/</span>
+      <a href="/ca/docencia/ib-ai/">IB Math AI</a><span class="sep">/</span>
+      <a id="bc-apunts" href="/ca/aula/ib-ai-hl/apuntes/#u15-redes-grafos">Apunts</a><span class="sep">/</span>
+      <a href="/ca/aula/ib-ai-hl/apuntes/u15-grafos/">Xarxes i grafs</a><span class="sep">/</span>
+      <span class="current">Potències de la matriu i recorreguts</span>
+    </div>
+
+    <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
+      <div class="apunt-meta-row">
+        <span class="section-label">IB Math AI HL · U15 · Xarxes i grafs</span>
+        <span class="tag tag-orange">TANS 3.15 · Teoria de la unitat</span>
+      </div>
+      <h1 style="margin:0">Potències de la matriu i recorreguts</h1>
+      <p style="color:var(--text-soft);margin:0.5rem 0 0;font-size:0.95rem">Les potències de la matriu d'adjacència compten els recorreguts de longitud $k$, i la seva suma els de longitud com a molt $k$.</p>
+    </div>
+    <!-- pdf-toolbar: off -->
+
+    <article class="question-block" style="border:none;padding:0;background:none">
+
+      <section class="apunt-section">
+        <p class="temario"><span class="tm">TANS 3.15</span> Recorreguts. Nombre de recorreguts de longitud $k$ (o de longitud menor que $k$) entre dos vèrtexs.</p>
+
+        <div class="def-box">
+          <h3>Recorregut</h3>
+          <p>Un <b>recorregut</b> és una successió d'arestes en què cadascuna comença on acaba l'anterior. Es pot repetir tot: vèrtexs i arestes. La seva <b>longitud</b> és el nombre d'arestes. Per exemple, A–B–A–C és un recorregut de longitud $3$. (A l'apartat 6 es veuen els recorreguts amb restriccions: senders, camins, circuits i cicles.)</p>
+        </div>
+
+        <div class="prop-box">
+          <h3>Potències de $M$</h3>
+          <ul><li>La casella $(i,j)$ de $M^k$ és el <b>nombre de recorreguts de longitud $k$</b> del vèrtex $i$ al vèrtex $j$.</li><li>La casella $(i,j)$ de $M+M^2+\dots+M^k$ és el nombre de recorreguts de longitud <b>com a molt $k$</b> (d'$1$ a $k$ arestes).</li></ul><p>Per què funciona, amb $k=2$: $(M^2)_{ij}=\sum_m M_{im}M_{mj}$ suma, per a cada vèrtex intermedi $m$, les maneres d'anar d'$i$ a $m$ per les d'anar de $m$ a $j$.</p>
+        </div>
+
+        <div class="tip-box">
+          <h3>Amb la CG50</h3>
+          <ol><li><span class="cg">MENU</span> 1 (RUN-MAT) → <span class="cg">F1</span> ►MAT. Tria Mat A, dona la dimensió ($n\times n$) i escriu la matriu.</li><li>Torna amb <span class="cg">EXIT</span> a la pantalla de càlcul. Mat s'escriu amb <span class="cg">SHIFT</span> <span class="cg">2</span>: Mat A ^ 3 <span class="cg">EXE</span> dona $M^3$.</li><li>Recorreguts de longitud $\le 3$: Mat A + Mat A^2 + Mat A^3 <span class="cg">EXE</span>.</li></ol><p class="fb fb-no">No és al quadernet, però és del temari: $(M^k)_{ij}$ compta els recorreguts de longitud $k$.</p>
+        </div>
+        <div class="mini-app" data-app="grafo" data-modo="adyacencia" data-g='{"v":[["A",8,20],["B",40,5],["C",40,70],["D",72,25],["E",72,90],["F",96,45]],"e":[["A","B"],["A","C"],["B","C"],["B","D"],["C","E"],["D","E"],["D","F"]]}'></div>
+
+        <div class="tip-box invest">
+          <h3>Investiga amb la mini-app</h3>
+          <ul><li>Tria la potència $3$ i toca la casella (A, D): la mini-app escriu els $2$ recorreguts que compta i els ressalta.</li><li>Mira la diagonal de $M^2$: quin nombre surt a cada vèrtex? Compara'l amb el seu grau.</li><li>Marca «suma de potències» i puja $k$ fins que no quedi cap zero fora de la diagonal. Què et diu aquesta $k$ sobre el graf?</li></ul>
+        </div>
+
+        <div class="tip-box">
+          <h3>Consells d'examen</h3>
+          <ul><li>«Exactament $k$» → $M^k$; «com a molt $k$» o «menys de $k+1$» → $M+M^2+\dots+M^k$. Llegeix bé quin demanen.</li><li>Si el graf és dirigit, la fila és l'origen: el recorregut d'A a D és a la fila A, columna D.</li><li>Escriu la matriu que fas servir i la potència que calcules (M1), encara que el nombre surti de la CG50 (A1).</li></ul>
+        </div>
+
+        <p class="niveles">Cada exemple porta el seu nivell, mesurat com les preguntes de l'IB: <b>nivell 1</b>, un pas directe (llegir un grau, escriure una matriu, 1–2 punts); <b>nivell 2</b>, aplicar un algorisme sencer o justificar una propietat (3–4 punts); <b>nivell 3</b>, diversos passos encadenats, una dada desconeguda o una decisió en el context (5 punts o més, tipus Prova 2).</p>
+
+        <h3 class="caso">Cas 1 · Recorreguts de longitud exacta</h3>
+        <p class="caso-met">Una casella de $M^k$. Si són pocs, es poden escriure per comprovar-ho.</p>
+
+        <div class="example-box">
+          <h3>Exemple 1 · Missatges d'amic en amic <span class="nivel n1" title="Nivell 1">Nivell 1 ●○○</span></h3>
+          <p>Al grup d'amics de l'apartat 1, un missatge passa d'una persona a un amic a cada pas (pot tornar enrere).<svg class="gr-svg gr-fig" viewBox="0 0 600 300" style="max-width:420px;margin:0.6rem auto" role="img" aria-label="graf"><path d="M82.8 70.0Q156.5 54.0 230.1 38.0" class="gr-aresta"/><path d="M80.3 82.0Q156.5 137.2 232.7 192.4" class="gr-aresta"/><path d="M244.8 49.8Q244.8 118.0 244.8 216.2" class="gr-aresta"/><path d="M259.2 39.0Q333.1 60.4 407.0 81.8" class="gr-aresta"/><path d="M259.2 205.4Q333.1 226.8 407.0 248.2" class="gr-aresta"/><path d="M421.4 101.0Q421.4 169.2 421.4 267.4" class="gr-aresta"/><path d="M435.4 91.4Q487.7 111.6 539.9 131.8" class="gr-aresta"/><circle cx="68.2" cy="73.2" r="15" class="gr-vertex"/><text x="68.2" y="73.2" class="gr-nom" text-anchor="middle" dominant-baseline="central">A</text><circle cx="244.8" cy="34.8" r="15" class="gr-vertex"/><text x="244.8" y="34.8" class="gr-nom" text-anchor="middle" dominant-baseline="central">B</text><circle cx="244.8" cy="201.2" r="15" class="gr-vertex"/><text x="244.8" y="201.2" class="gr-nom" text-anchor="middle" dominant-baseline="central">C</text><circle cx="421.4" cy="86.0" r="15" class="gr-vertex"/><text x="421.4" y="86.0" class="gr-nom" text-anchor="middle" dominant-baseline="central">D</text><circle cx="421.4" cy="252.4" r="15" class="gr-vertex"/><text x="421.4" y="252.4" class="gr-nom" text-anchor="middle" dominant-baseline="central">E</text><circle cx="553.9" cy="137.2" r="15" class="gr-vertex"/><text x="553.9" y="137.2" class="gr-nom" text-anchor="middle" dominant-baseline="central">F</text></svg>a) Troba $M^3$. b) De quantes maneres pot anar un missatge d'A a D en exactament $3$ passos? Escriu-les.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> Amb la CG50, Mat A ^ 3:</p>$$M^3=\begin{array}{c|cccccc} & A & B & C & D & E & F\\ \hline A & 2 & 4 & 4 & 2 & 2 & 1 \\ B & 4 & 2 & 6 & 6 & 1 & 0 \\ C & 4 & 6 & 2 & 1 & 5 & 2 \\ D & 2 & 6 & 1 & 0 & 5 & 3 \\ E & 2 & 1 & 5 & 5 & 0 & 0 \\ F & 1 & 0 & 2 & 3 & 0 & 0\end{array}$$<p><b>b)</b> Casella (A, D): $2$. Són A–C–B–D i A–C–E–D.</p>
+              <div class="final">$2$: A–C–B–D i A–C–E–D</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Exemple 2 · Passades en un partit <span class="nivel n2" title="Nivell 2">Nivell 2 ●●○</span></h3>
+          <p>Un entrenador analitza les passades entre quatre jugadors. Una fletxa X→Y indica que X passa la pilota a Y a les jugades assajades.<svg class="gr-svg gr-fig" viewBox="0 0 600 300" style="max-width:420px;margin:0.6rem auto" role="img" aria-label="graf"><defs><marker id="grfa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="gr-fletxa"/></marker></defs><path d="M92.1 142.3Q175.8 92.4 259.5 42.5" class="gr-aresta" marker-end="url(#grfa)"/><path d="M92.1 157.7Q175.8 207.6 259.5 257.5" class="gr-aresta" marker-end="url(#grfa)"/><path d="M274.6 49.6Q289.4 150.0 274.6 250.4" class="gr-aresta" marker-end="url(#grfa)"/><path d="M270.2 250.4Q255.4 150.0 270.2 49.6" class="gr-aresta" marker-end="url(#grfa)"/><path d="M286.0 41.1Q396.6 92.4 507.2 143.7" class="gr-aresta" marker-end="url(#grfa)"/><path d="M286.0 258.9Q396.6 207.6 507.2 156.3" class="gr-aresta" marker-end="url(#grfa)"/><path d="M505.8 150.0Q300.0 150.0 94.2 150.0" class="gr-aresta" marker-end="url(#grfa)"/><circle cx="79.2" cy="150.0" r="15" class="gr-vertex"/><text x="79.2" y="150.0" class="gr-nom" text-anchor="middle" dominant-baseline="central">A</text><circle cx="272.4" cy="34.8" r="15" class="gr-vertex"/><text x="272.4" y="34.8" class="gr-nom" text-anchor="middle" dominant-baseline="central">B</text><circle cx="272.4" cy="265.2" r="15" class="gr-vertex"/><text x="272.4" y="265.2" class="gr-nom" text-anchor="middle" dominant-baseline="central">C</text><circle cx="520.8" cy="150.0" r="15" class="gr-vertex"/><text x="520.8" y="150.0" class="gr-nom" text-anchor="middle" dominant-baseline="central">D</text></svg>a) Escriu la matriu d'adjacència $M$. b) De quantes maneres pot arribar la pilota d'A a D amb exactament $3$ passades? c) I amb $3$ passades com a molt? d) De quantes maneres pot tornar la pilota a A en $3$ passades?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> Fila = qui passa, columna = qui rep:</p>$$M=\begin{array}{c|cccc} & A & B & C & D\\ \hline A & 0 & 1 & 1 & 0 \\ B & 0 & 0 & 1 & 1 \\ C & 0 & 1 & 0 & 1 \\ D & 1 & 0 & 0 & 0\end{array}$$<p><b>b)</b> $$M^2=\begin{array}{c|cccc} & A & B & C & D\\ \hline A & 0 & 1 & 1 & 2 \\ B & 1 & 1 & 0 & 1 \\ C & 1 & 0 & 1 & 1 \\ D & 0 & 1 & 1 & 0\end{array}\qquad M^3=\begin{array}{c|cccc} & A & B & C & D\\ \hline A & 2 & 1 & 1 & 2 \\ B & 1 & 1 & 2 & 1 \\ C & 1 & 2 & 1 & 1 \\ D & 0 & 1 & 1 & 2\end{array}$$ Casella (A, D) de $M^3$: $2$ (A→B→C→D i A→C→B→D).</p><p><b>c)</b> $M_{AD}+(M^2)_{AD}+(M^3)_{AD}=0+2+2=4$.</p><p><b>d)</b> $(M^3)_{AA}=2$: A→B→D→A i A→C→D→A.</p>
+              <div class="final">b) $2$; c) $4$; d) $2$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Cas 2 · Recorreguts de longitud com a molt $k$</h3>
+        <p class="caso-met">La suma $M+M^2+\dots+M^k$. Si una casella és $0$, no s'hi pot arribar en $k$ passos o menys.</p>
+
+        <div class="example-box">
+          <h3>Exemple 3 · Quants reenviaments calen? <span class="nivel n3" title="Nivell 3">Nivell 3 ●●●</span></h3>
+          <p>Al mateix grup d'amics, cada persona només reenvia missatges als seus amics. a) Calcula $M+M^2$. Quines parelles no es poden comunicar en $2$ reenviaments o menys? b) Quina és la $k$ més petita tal que qualsevol persona pot fer arribar un missatge a qualsevol altra en $k$ reenviaments o menys? c) Quants recorreguts de longitud com a molt $3$ hi ha d'A a F?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              $$M+M^2=\begin{array}{c|cccccc} & A & B & C & D & E & F\\ \hline A & 2 & 2 & 2 & 1 & 1 & 0 \\ B & 2 & 3 & 2 & 1 & 2 & 1 \\ C & 2 & 2 & 3 & 2 & 1 & 0 \\ D & 1 & 1 & 2 & 3 & 1 & 1 \\ E & 1 & 2 & 1 & 1 & 2 & 1 \\ F & 0 & 1 & 0 & 1 & 1 & 1\end{array}$$<p><b>a)</b> Els zeros fora de la diagonal: A–F i C–F. Entre ells cal passar per B i D (o E i D): $3$ passos.</p><p><b>b)</b> A $M+M^2+M^3$ ja no queda cap zero, així que $k=3$.</p><p><b>c)</b> $0+0+1=1$: només A–B–D–F.</p>
+              <div class="final">a) A–F i C–F; b) $k=3$; c) $1$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="recursos">
+          <h3>Per ampliar</h3>
+          <ul>
+            <li class="rec-web"><svg class="rec-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 20h6M12 16v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10.5 8.2l4 2.3-4 2.3z" fill="currentColor"/></svg><a href="https://ca.wikipedia.org/wiki/Matriu_d%27adjac%C3%A8ncia" target="_blank" rel="noopener">Matriu d'adjacència i les seves potències</a><span class="rec-meta">Viquipèdia</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <nav class="exam-nav" id="apunt-nav" aria-label="Navegació dels apunts" style="margin-top:2.5rem">
+        <a class="prev" href="/ca/aula/ib-ai-hl/apuntes/u15-grafos/03-matriz-adyacencia/" title="3. Matriu d'adjacència i taula ponderada">&larr; 3. Matriu d'adjacència i taula ponderada</a>
+        <a class="index" href="/ca/aula/ib-ai-hl/apuntes/u15-grafos/">Índex</a>
+        <a class="next" href="/ca/aula/ib-ai-hl/apuntes/u15-grafos/05-matriz-transicion/" title="5. Matriu de transició i passeig aleatori">5. Matriu de transició i passeig aleatori &rarr;</a>
+      </nav>
+
+    </article>
+
+  </div>
+
+  <aside class="ibo-disclaimer">
+  <p><strong>Aviso · Notice:</strong> Este material ha sido desarrollado de forma independiente y no está aprobado, patrocinado ni endorsado por la International Baccalaureate Organization. <em>This work has been developed independently from and is not endorsed by the International Baccalaureate Organization.</em></p>
+  <p class="ibo-disclaimer-marks">"International Baccalaureate®", "IB Diploma Programme®", "Bachillerato Internacional®" y "IB®" son marcas registradas de la International Baccalaureate Organization.</p>
+</aside>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <span><strong>Àlex Reyes</strong> &middot; Matemàtiques, docència i doctorat</span>
+      <span>Barcelona &middot; &copy; 2026 Àlex Reyes &middot; <a href="/assets/NOTICES.txt" style="color:inherit">Llicències</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){document.querySelector("nav").classList.toggle("open");}
+function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('theme',n);}
+</script>
+<script defer src="/assets/js/search.js?v=202612162107"></script>
+
+<script>
+// Si s'hi ha arribat des d'una unitat concreta, les migues hi tornen.
+(function(){var f=new URLSearchParams(location.search).get('from');if(!f)return;var a=document.getElementById('bc-apunts');if(a)a.href=a.href.split('#')[0]+'#'+encodeURIComponent(f);})();
+</script>
+<script defer src="/aula/ib-ai-hl/apuntes/u15-grafos/grafos.js?v=202612172200"></script>
+<!-- diapos:start --><script defer src="/assets/js/diapositivas.js?v=202612171907" data-pdf="/ca/aula/ib-ai-hl/apuntes/u15-grafos/04-potencias-recorridos/04-potencias-recorridos-diapositives.pdf"></script><!-- diapos:end -->
+</body>
+</html>

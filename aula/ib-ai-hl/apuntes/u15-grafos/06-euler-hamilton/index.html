@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es" data-versions="es=/aula/ib-ai-hl/apuntes/u15-grafos/06-euler-hamilton/ ca=/ca/aula/ib-ai-hl/apuntes/u15-grafos/06-euler-hamilton/ en=/en/aula/ib-ai-hl/apuntes/u15-grafos/06-euler-hamilton/">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Senderos eulerianos y ciclos hamiltonianos · Redes y grafos · IB Math AI HL</title>
+<meta name="description" content="Apuntes de IB Math AI HL, redes y grafos: recorrido, sendero, camino, circuito y ciclo; senderos y circuitos eulerianos; caminos y ciclos hamiltonianos, con una mini-app para trazarlos.">
+<meta name="robots" content="index, follow">
+<script>(function(){var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);else document.documentElement.setAttribute('data-theme','light');})();</script>
+<script src="/assets/js/lang-persist.js?v=202612162107"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous"></noscript>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="/style.css?v=202612162107">
+<link rel="stylesheet" href="/assets/css/aula.css?v=202612162107">
+<link rel="stylesheet" href="/assets/css/examenes.css?v=202612162107">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+/* Per ampliar: cada recurs amb la seva icona (vídeo o web interactiva). */
+.recursos ul { list-style: none; padding-left: 0; }
+.recursos li { display: grid; grid-template-columns: 1.6rem 1fr; column-gap: 0.4rem; align-items: start; margin: 0.45rem 0; }
+.recursos li a { font-weight: 500; }
+.rec-ic { width: 1.25rem; height: 1.25rem; margin-top: 0.1rem; color: var(--text-faint); grid-row: span 2; }
+.rec-video .rec-ic { color: #dc2626; }
+.rec-web .rec-ic { color: var(--ap-teoria); }
+.rec-meta { grid-column: 2; display: block; }
+/* Temari oficial, quadernet de fórmules i casos */
+.temario { font-size: 0.88rem; color: var(--text-soft); margin: -0.4rem 0 1.2rem; }
+.temario .tm { display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--ap-teoria); border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35rem; margin-right: 0.3rem; }
+.fb { font-size: 0.8rem; margin: -0.2rem 0 0.7rem; color: var(--text-soft); }
+.fb::before { display: inline-block; width: 1.1em; font-weight: 700; }
+.fb-si::before { content: "✓"; color: #15803d; }
+.fb-no::before { content: "!"; color: #b45309; }
+span.fb { display: inline; margin: 0 0 0 0.3rem; }
+td.fb-si, td.fb-no { font-weight: 600; white-space: nowrap; }
+td.fb-si { color: #15803d; } td.fb-no { color: #b45309; }
+h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+.caso-met { color: var(--text-soft); margin: 0.3rem 0 0.8rem; }
+.example-box h3 .tipo { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); margin-left: 0.4rem; }
+.formules-clau td:first-child { white-space: nowrap; }
+.ficha-prob .statement { margin-top: 0.6rem; }
+/* Mini-app d'intervals */
+.ch-mu { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-int { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-int.fora { stroke: #dc2626; }
+.ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
+.ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
+.ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
+/* Problemes d'examen: plegats com a targetes */
+.prob-card { border: 1px solid var(--border-strong); border-left: 4px solid #d97706; border-radius: 8px; margin: 0.8rem 0; background: var(--bg); }
+.prob-card > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.85rem 1rem; }
+.prob-card > summary::-webkit-details-marker { display: none; }
+.prob-card > summary::after { content: "▸"; grid-column: 2; grid-row: 1; color: var(--text-faint); transition: transform 0.15s; }
+.prob-card[open] > summary::after { transform: rotate(90deg); }
+.prob-card > summary:hover { background: var(--bg-hover); }
+.prob-card .pc-t { font-weight: 600; }
+.prob-card .pc-d { grid-column: 1; font-size: 0.88rem; color: var(--text-soft); }
+.prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
+.prob-card[open] > summary { border-bottom: 1px solid var(--border); }
+.prob-card > .statement { padding: 0.4rem 1rem 1rem; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
+p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
+.fb-comp::before { content: "+"; color: var(--text-faint); }
+td.fb-comp { color: var(--text-faint); font-weight: 600; white-space: nowrap; }
+/* Índex de la pàgina: una llista en dues columnes, sense caixes. */
+.dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
+.dist-index li { break-inside: avoid; margin: 0.15rem 0; }
+/* Per ampliar: llista d'enllaços amb el canal i la durada en gris. */
+.recursos { margin: 1.2rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
+.recursos h3 { font-size: 0.82rem; font-weight: 600; color: var(--text-soft); margin: 0 0 0.3rem; }
+.recursos ul { margin: 0; padding-left: 1.1rem; font-size: 0.92rem; }
+.recursos li { margin: 0.25rem 0; }
+.rec-meta { color: var(--text-faint); font-size: 0.84rem; }
+/* Mini-apps: un sol requadre neutre amb els controls, el gràfic i el resultat. */
+.mini-app { border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem 1rem 0.8rem; margin: 1rem 0 1.2rem; }
+.ma-ctls { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; align-items: center; margin-bottom: 0.4rem; font-size: 0.9rem; }
+.ma-ctl { display: flex; align-items: center; gap: 0.5rem; }
+.ma-ctl input[type=range] { width: 9rem; accent-color: var(--ap-teoria); }
+.ma-ctl input[type=text], .ma-ctl select, .ma-taula input { font: inherit; font-size: 0.9rem; padding: 0.2rem 0.4rem; border: 1px solid var(--border-strong); border-radius: 5px; background: var(--bg); color: var(--text); }
+.ma-lab { color: var(--text-soft); white-space: nowrap; }
+.ma-ctl { min-width: 0; max-width: 100%; }
+.ma-ctl select { min-width: 0; max-width: 100%; }
+.ma-lab b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ma-inv { margin-top: 0.3rem; }
+.ma-btn { padding: 0.25rem 0.8rem; font-size: 0.85rem; min-height: 0; height: auto; }
+.ma-svg { display: block; width: 100%; height: auto; max-height: 300px; }
+.ma-out { font-size: 0.9rem; color: var(--text-soft); line-height: 1.6; font-variant-numeric: tabular-nums; }
+.ma-out b { color: var(--ap-teoria-txt); }
+.ma-mal { color: var(--ap-compte-txt); }
+.ma-bien { color: var(--ap-exercici-txt); }
+.ma-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.5rem 1.5rem; }
+.ma-dos figure { margin: 0; }
+.ma-dos figcaption { font-size: 0.82rem; color: var(--text-faint); text-align: center; }
+.ma-taula { border-collapse: collapse; margin: 0 0 0.6rem; font-size: 0.9rem; display: block; max-width: 100%; overflow-x: auto; }
+.ma-taula th { text-align: left; padding: 0.2rem 0.6rem 0.2rem 0; color: var(--text-soft); font-weight: 500; white-space: nowrap; }
+.ma-taula td { padding: 0.15rem 0.2rem; }
+.ma-taula input { width: 3.6rem; text-align: center; }
+.ma-llegenda { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 2px; vertical-align: -1px; }
+.ma-ll-gris { background: var(--border-strong); }
+.ma-ll-on { background: var(--ap-teoria); opacity: 0.6; }
+/* SVG: colors del tema (gris neutre; índigo per al que es calcula). */
+.ch-eix { stroke: var(--text-faint); stroke-width: 1; }
+.ch-guia { stroke: var(--border); stroke-width: 1; }
+.ch-txt { fill: var(--text-faint); font-size: 11px; font-family: var(--font); }
+.ch-txt-on { fill: var(--ap-teoria-txt); }
+.ch-barra { fill: var(--border-strong); }
+.ch-barra.on { fill: var(--ap-teoria); }
+.ch-barra-clara { opacity: 0.8; }
+.ch-transp { opacity: 0.55; }
+.ch-corba { fill: none; stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-gris { stroke: var(--text-faint); stroke-dasharray: 4 3; }
+.ch-area { fill: var(--ap-teoria); opacity: 0.25; }
+.ch-mitjana { stroke: var(--ap-teoria); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-esgla { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-punt { fill: var(--ap-teoria); }
+.ch-punt-obert { fill: var(--bg); stroke: var(--ap-teoria); stroke-width: 1.5; }
+/* Taula de resum */
+.dist-taula-wrap { overflow-x: auto; }
+/* Una línia amb els passos de la CG50 dins d'una resolució */
+.cg-l { font-size: 0.9rem; color: var(--text-soft); }
+/* Una tecla de la CG50 */
+.cg { display: inline-block; font-family: var(--mono); font-size: 0.78em; padding: 0.05em 0.4em; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 4px; background: var(--bg); color: var(--text); white-space: nowrap; }
+.dist-taula { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.dist-taula th, .dist-taula td { padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+.dist-taula th { font-size: 0.82rem; color: var(--text-soft); font-weight: 600; }
+</style>
+<style>.apart > details > summary .stmt { flex: 1; overflow-x: auto; }
+/* Una fracció sola sobresurt uns px per sota de la línia; sense això, l'overflow-x hi posa una barra de desplaçament vertical. */
+.apart > details > summary .stmt { overflow-y: hidden; padding-bottom: 0.6em; margin-bottom: -0.6em; }
+.apart-solution > :first-child { margin-top: 0.2rem; }
+</style>
+<link rel="stylesheet" href="/assets/css/apunts.css?v=202612101907">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexreyes.es/aula/ib-ai-hl/apuntes/u15-grafos/06-euler-hamilton/">
+<meta property="og:title" content="Senderos eulerianos y ciclos hamiltonianos · Redes y grafos · IB Math AI HL">
+<meta property="og:description" content="Apuntes de IB Math AI HL, redes y grafos: recorrido, sendero, camino, circuito y ciclo; senderos y circuitos eulerianos; caminos y ciclos hamiltonianos, con una mini-app para trazarlos.">
+<meta property="og:image" content="https://alexreyes.es/og-image.jpg">
+<meta property="og:site_name" content="alexreyes.es">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Senderos eulerianos y ciclos hamiltonianos · Redes y grafos · IB Math AI HL">
+<meta name="twitter:description" content="Apuntes de IB Math AI HL, redes y grafos: recorrido, sendero, camino, circuito y ciclo; senderos y circuitos eulerianos; caminos y ciclos hamiltonianos, con una mini-app para trazarlos.">
+<meta name="twitter:image" content="https://alexreyes.es/og-image.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://alexreyes.es/"}, {"@type": "ListItem", "position": 2, "name": "Docencia", "item": "https://alexreyes.es/docencia/"}, {"@type": "ListItem", "position": 3, "name": "IB Math AI", "item": "https://alexreyes.es/docencia/ib-ai/"}, {"@type": "ListItem", "position": 4, "name": "Redes y grafos", "item": "https://alexreyes.es/aula/ib-ai-hl/apuntes/u15-grafos/"}, {"@type": "ListItem", "position": 5, "name": "Senderos eulerianos y ciclos hamiltonianos", "item": "https://alexreyes.es/aula/ib-ai-hl/apuntes/u15-grafos/06-euler-hamilton/"}]}, {"@type": "LearningResource", "name": "Senderos eulerianos y ciclos hamiltonianos", "url": "https://alexreyes.es/aula/ib-ai-hl/apuntes/u15-grafos/06-euler-hamilton/", "inLanguage": "es", "learningResourceType": "Apuntes", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Àlex Reyes", "url": "https://alexreyes.es/cv/"}, "publisher": {"@type": "Person", "name": "Àlex Reyes"}, "description": "Apuntes de IB Math AI HL, redes y grafos: recorrido, sendero, camino, circuito y ciclo; senderos y circuitos eulerianos; caminos y ciclos hamiltonianos, con una mini-app para trazarlos."}]}</script>
+<link rel="canonical" href="https://alexreyes.es/aula/ib-ai-hl/apuntes/u15-grafos/06-euler-hamilton/">
+<link rel="alternate" hreflang="es" href="https://alexreyes.es/aula/ib-ai-hl/apuntes/u15-grafos/06-euler-hamilton/">
+<link rel="alternate" hreflang="ca" href="https://alexreyes.es/ca/aula/ib-ai-hl/apuntes/u15-grafos/06-euler-hamilton/">
+<link rel="alternate" hreflang="en" href="https://alexreyes.es/en/aula/ib-ai-hl/apuntes/u15-grafos/06-euler-hamilton/">
+<link rel="alternate" hreflang="x-default" href="https://alexreyes.es/aula/ib-ai-hl/apuntes/u15-grafos/06-euler-hamilton/">
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-brand">alexreyes.es</a>
+    <div class="nav-links">
+      <a href="/docencia/" class="nav-active">Docencia</a>
+      <a href="/doctorado/">Doctorado</a>
+      <a href="/notas/">Divulgación</a>
+      <a href="/cv/">CV</a>
+      <a href="/contacto/">Contacto</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-sw"><a href="/aula/ib-ai-hl/apuntes/u15-grafos/06-euler-hamilton/" class="lang-active">ES</a><span class="lang-sep">&middot;</span><a href="/ca/aula/ib-ai-hl/apuntes/u15-grafos/06-euler-hamilton/">CA</a><span class="lang-sep">&middot;</span><a href="/en/aula/ib-ai-hl/apuntes/u15-grafos/06-euler-hamilton/">EN</a></div>
+      <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="container" style="padding-top:1.5rem;padding-bottom:5rem">
+
+    <div class="breadcrumb">
+      <a href="/">Inicio</a><span class="sep">/</span>
+      <a href="/docencia/">Docencia</a><span class="sep">/</span>
+      <a href="/docencia/ib-ai/">IB Math AI</a><span class="sep">/</span>
+      <a id="bc-apunts" href="/aula/ib-ai-hl/apuntes/#u15-redes-grafos">Apuntes</a><span class="sep">/</span>
+      <a href="/aula/ib-ai-hl/apuntes/u15-grafos/">Redes y grafos</a><span class="sep">/</span>
+      <span class="current">Senderos eulerianos y ciclos hamiltonianos</span>
+    </div>
+
+    <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
+      <div class="apunt-meta-row">
+        <span class="section-label">IB Math AI HL · U15 · Redes y grafos</span>
+        <span class="tag tag-orange">TANS 3.16 · Teoría de la unidad</span>
+      </div>
+      <h1 style="margin:0">Senderos eulerianos y ciclos hamiltonianos</h1>
+      <p style="color:var(--text-soft);margin:0.5rem 0 0;font-size:0.95rem">Recorrido, sendero, camino, circuito y ciclo. Pasar por todas las aristas una vez (Euler) o por todos los vértices una vez (Hamilton).</p>
+    </div>
+    <!-- pdf-toolbar: off -->
+
+    <article class="question-block" style="border:none;padding:0;background:none">
+
+      <section class="apunt-section">
+        <p class="temario"><span class="tm">TANS 3.16</span> Recorridos, senderos, caminos, circuitos y ciclos. Senderos y circuitos eulerianos. Caminos y ciclos hamiltonianos.</p>
+
+        <div class="def-box">
+          <h3>Cinco formas de recorrer un grafo</h3>
+          <p>Cada una es más exigente que la anterior. Los nombres son los del IB en español (entre paréntesis, en inglés):</p><table class="dist-taula" style="margin:0.6rem 0"><thead><tr><th>Nombre</th><th>¿Repite aristas?</th><th>¿Repite vértices?</th><th>¿Cerrado?</th></tr></thead><tbody><tr><td><b>Recorrido</b> (walk)</td><td>puede</td><td>puede</td><td>puede</td></tr><tr><td><b>Sendero</b> (trail)</td><td>no</td><td>puede</td><td>no</td></tr><tr><td><b>Camino</b> (path)</td><td>no</td><td>no</td><td>no</td></tr><tr><td><b>Circuito</b> (circuit)</td><td>no</td><td>puede</td><td>sí</td></tr><tr><td><b>Ciclo</b> (cycle)</td><td>no</td><td>no (solo el inicio = final)</td><td>sí</td></tr></tbody></table>
+        </div>
+
+        <div class="prop-box">
+          <h3>Euler: todas las aristas una vez</h3>
+          <p>Un <b>sendero euleriano</b> pasa por <i>todas las aristas</i> exactamente una vez; si acaba donde empieza, es un <b>circuito euleriano</b>. En un grafo conexo:</p><ul><li>Todos los vértices pares $\Rightarrow$ hay circuito euleriano (se puede empezar en cualquier vértice).</li><li>Exactamente dos vértices impares $\Rightarrow$ hay sendero euleriano, que empieza en uno de ellos y acaba en el otro (pero no circuito).</li><li>Más de dos impares $\Rightarrow$ no hay ninguno.</li></ul><p>La razón: cada vez que el sendero pasa por un vértice, entra por una arista y sale por otra, y gasta $2$ del grado. Solo el inicio y el final pueden quedarse con una arista suelta.</p>
+        </div>
+
+        <div class="prop-box">
+          <h3>Hamilton: todos los vértices una vez</h3>
+          <p>Un <b>camino hamiltoniano</b> pasa por <i>todos los vértices</i> exactamente una vez; si vuelve al inicio, es un <b>ciclo hamiltoniano</b>. No hay una regla sencilla para saber si existe: se busca probando. Dos pistas:</p><ul><li>Un vértice de grado $1$ impide que haya ciclo hamiltoniano (para entrar y salir hacen falta dos aristas).</li><li>Un grafo completo $K_n$ con $n\ge3$ siempre tiene ciclos hamiltonianos: $\dfrac{(n-1)!}{2}$ distintos. Es la base del problema del viajante (apartado 10).</li></ul>
+        </div>
+        <div class="mini-app" data-app="grafo" data-modo="euler" data-g='{"v":[["A",5,40],["B",30,5],["C",30,90],["D",65,5],["E",65,90],["F",95,45]],"e":[["A","B"],["A","C"],["B","C"],["B","D"],["C","E"],["D","E"],["D","F"],["E","F"],["B","E"]]}'></div>
+
+        <div class="tip-box invest">
+          <h3>Investiga con la mini-app</h3>
+          <ul><li>Toca aristas seguidas para trazar un recorrido; la mini-app no deja repetir una arista. Intenta pasar por todas: tendrás que empezar en un vértice impar (en amarillo).</li><li>Con «Añadir arista», une los dos vértices impares: ahora todos son pares y el recorrido puede volver a donde empezó.</li><li>La mini-app también busca un ciclo hamiltoniano. Borra la arista B–E: ¿sigue habiendo uno?</li></ul>
+        </div>
+
+        <div class="tip-box">
+          <h3>Consejos de examen</h3>
+          <ul><li>Para justificar si hay sendero o circuito euleriano, escribe los grados (o cuántos son impares): es la razón que piden (R1).</li><li>Para justificar que hay un ciclo hamiltoniano, basta con escribir uno. Para justificar que no hay, da una razón (un vértice de grado $1$, un vértice por el que hay que pasar dos veces…).</li><li>No confundas: <b>Euler = aristas</b> (calles, el cartero), <b>Hamilton = vértices</b> (lugares que visitar, el viajante).</li></ul>
+        </div>
+
+        <p class="niveles">Cada ejemplo lleva su nivel, medido como las preguntas del IB: <b>nivel 1</b>, un paso directo (leer un grado, escribir una matriz, 1–2 puntos); <b>nivel 2</b>, aplicar un algoritmo entero o justificar una propiedad (3–4 puntos); <b>nivel 3</b>, varios pasos encadenados, un dato desconocido o una decisión en el contexto (5 puntos o más, tipo Prueba 2).</p>
+
+        <h3 class="caso">Caso 1 · Qué tipo de recorrido es</h3>
+        <p class="caso-met">¿Repite aristas? ¿Repite vértices? ¿Acaba donde empieza?</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 1 · Paseos por el parque <span class="nivel n1" title="Nivel 1">Nivel 1 ●○○</span></h3>
+          <p>El grafo representa los caminos de un parque entre seis puntos.<svg class="gr-svg gr-fig" viewBox="0 0 600 300" style="max-width:420px;margin:0.6rem auto" role="img" aria-label="graf"><path d="M64.2 116.2Q120.6 79.6 177.0 43.0" class="gr-aresta"/><path d="M62.6 134.6Q120.6 188.4 178.6 242.2" class="gr-aresta"/><path d="M189.6 49.8Q189.6 143.6 189.6 267.4" class="gr-aresta"/><path d="M204.6 34.8Q286.2 34.8 367.8 34.8" class="gr-aresta"/><path d="M204.6 252.4Q286.2 252.4 367.8 252.4" class="gr-aresta"/><path d="M382.8 49.8Q382.8 143.6 382.8 267.4" class="gr-aresta"/><path d="M395.6 42.7Q465.6 86.0 535.6 129.3" class="gr-aresta"/><path d="M395.1 243.8Q465.6 194.8 536.1 145.8" class="gr-aresta"/><path d="M199.6 46.0Q286.2 143.6 372.8 241.2" class="gr-aresta"/><circle cx="51.6" cy="124.4" r="15" class="gr-vertex"/><text x="51.6" y="124.4" class="gr-nom" text-anchor="middle" dominant-baseline="central">A</text><circle cx="189.6" cy="34.8" r="15" class="gr-vertex"/><text x="189.6" y="34.8" class="gr-nom" text-anchor="middle" dominant-baseline="central">B</text><circle cx="189.6" cy="252.4" r="15" class="gr-vertex"/><text x="189.6" y="252.4" class="gr-nom" text-anchor="middle" dominant-baseline="central">C</text><circle cx="382.8" cy="34.8" r="15" class="gr-vertex"/><text x="382.8" y="34.8" class="gr-nom" text-anchor="middle" dominant-baseline="central">D</text><circle cx="382.8" cy="252.4" r="15" class="gr-vertex"/><text x="382.8" y="252.4" class="gr-nom" text-anchor="middle" dominant-baseline="central">E</text><circle cx="548.4" cy="137.2" r="15" class="gr-vertex"/><text x="548.4" y="137.2" class="gr-nom" text-anchor="middle" dominant-baseline="central">F</text></svg>Di qué tipo es cada uno (el más exigente que cumpla): a) A–B–C–A–B; b) A–B–E–C–B–D; c) A–B–D–F–E; d) B–C–E–B; e) A–B–E–D–B–C–A.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> Repite la arista AB: solo <b>recorrido</b>. <b>b)</b> No repite aristas, pero pasa dos veces por B: <b>sendero</b>. <b>c)</b> No repite ni aristas ni vértices: <b>camino</b>. <b>d)</b> Cerrado y sin repetir vértices: <b>ciclo</b>. <b>e)</b> Cerrado, sin repetir aristas, pero pasa dos veces por B: <b>circuito</b> (no ciclo).</p>
+              <div class="final">recorrido, sendero, camino, ciclo, circuito</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Caso 2 · Euler: pasar por todas las aristas</h3>
+        <p class="caso-met">Cuenta los vértices impares: $0$ → circuito; $2$ → sendero de uno al otro; más → ninguno.</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 2 · Revisar todos los caminos <span class="nivel n2" title="Nivel 2">Nivel 2 ●●○</span></h3>
+          <p>Un jardinero tiene que revisar todos los caminos del parque del ejemplo 1 pasando por cada uno una sola vez. a) ¿Es posible? ¿Dónde tiene que empezar y dónde acabará? Da una ruta. b) ¿Podría empezar y acabar en el mismo punto?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> Grados: A $2$, B $4$, C $3$, D $3$, E $4$, F $2$. El grafo es conexo y tiene exactamente dos vértices impares, C y D: hay sendero euleriano, que empieza en C y acaba en D (o al revés). Por ejemplo C–A–B–C–E–B–D–E–F–D: usa las $9$ aristas una vez.</p><p><b>b)</b> No: para un circuito euleriano todos los grados tendrían que ser pares. Si quiere volver al punto de salida tendrá que repetir algún camino; cuál conviene repetir es el problema del cartero chino (apartado 9).</p>
+              <div class="final">sí, de C a D (C–A–B–C–E–B–D–E–F–D); no puede volver</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Ejemplo 3 · Un camino nuevo <span class="nivel n2" title="Nivel 2">Nivel 2 ●●○</span></h3>
+          <p>El ayuntamiento quiere construir un camino nuevo en el parque para que se pueda pasear por todos los caminos una sola vez y volver al punto de partida. ¿Entre qué dos puntos debe construirlo? ¿Serviría cualquier otro?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <p>Hay que conseguir que todos los grados sean pares. Una arista nueva suma $1$ al grado de sus dos extremos, así que tiene que unir los dos impares: <b>C y D</b>. Cualquier otra dejaría impares a C y D y haría impares otros dos vértices.</p>
+              <div class="final">entre C y D</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Caso 3 · Hamilton: pasar por todos los vértices</h3>
+        <p class="caso-met">Se busca probando. Un vértice de grado $1$ lo impide.</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 4 · Visitar todos los puntos <span class="nivel n2" title="Nivel 2">Nivel 2 ●●○</span></h3>
+          <p>a) Una guía quiere enseñar los seis puntos del parque del ejemplo 1 sin pasar dos veces por el mismo y volver al inicio. Da una ruta. b) En el grupo de amigos del apartado 1, ¿hay un ciclo hamiltoniano? ¿Y un camino hamiltoniano?<svg class="gr-svg gr-fig" viewBox="0 0 600 300" style="max-width:420px;margin:0.6rem auto" role="img" aria-label="graf"><path d="M82.8 70.0Q156.5 54.0 230.1 38.0" class="gr-aresta"/><path d="M80.3 82.0Q156.5 137.2 232.7 192.4" class="gr-aresta"/><path d="M244.8 49.8Q244.8 118.0 244.8 216.2" class="gr-aresta"/><path d="M259.2 39.0Q333.1 60.4 407.0 81.8" class="gr-aresta"/><path d="M259.2 205.4Q333.1 226.8 407.0 248.2" class="gr-aresta"/><path d="M421.4 101.0Q421.4 169.2 421.4 267.4" class="gr-aresta"/><path d="M435.4 91.4Q487.7 111.6 539.9 131.8" class="gr-aresta"/><circle cx="68.2" cy="73.2" r="15" class="gr-vertex"/><text x="68.2" y="73.2" class="gr-nom" text-anchor="middle" dominant-baseline="central">A</text><circle cx="244.8" cy="34.8" r="15" class="gr-vertex"/><text x="244.8" y="34.8" class="gr-nom" text-anchor="middle" dominant-baseline="central">B</text><circle cx="244.8" cy="201.2" r="15" class="gr-vertex"/><text x="244.8" y="201.2" class="gr-nom" text-anchor="middle" dominant-baseline="central">C</text><circle cx="421.4" cy="86.0" r="15" class="gr-vertex"/><text x="421.4" y="86.0" class="gr-nom" text-anchor="middle" dominant-baseline="central">D</text><circle cx="421.4" cy="252.4" r="15" class="gr-vertex"/><text x="421.4" y="252.4" class="gr-nom" text-anchor="middle" dominant-baseline="central">E</text><circle cx="553.9" cy="137.2" r="15" class="gr-vertex"/><text x="553.9" y="137.2" class="gr-nom" text-anchor="middle" dominant-baseline="central">F</text></svg></p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> Un ciclo hamiltoniano, por ejemplo A–B–D–F–E–C–A:</p><svg class="gr-svg gr-fig" viewBox="0 0 600 300" style="max-width:420px;margin:0.6rem auto" role="img" aria-label="graf"><path d="M64.2 116.2Q120.6 79.6 177.0 43.0" class="gr-aresta on"/><path d="M62.6 134.6Q120.6 188.4 178.6 242.2" class="gr-aresta on"/><path d="M189.6 49.8Q189.6 143.6 189.6 267.4" class="gr-aresta"/><path d="M204.6 34.8Q286.2 34.8 367.8 34.8" class="gr-aresta on"/><path d="M204.6 252.4Q286.2 252.4 367.8 252.4" class="gr-aresta on"/><path d="M382.8 49.8Q382.8 143.6 382.8 267.4" class="gr-aresta"/><path d="M395.6 42.7Q465.6 86.0 535.6 129.3" class="gr-aresta on"/><path d="M395.1 243.8Q465.6 194.8 536.1 145.8" class="gr-aresta on"/><path d="M199.6 46.0Q286.2 143.6 372.8 241.2" class="gr-aresta"/><circle cx="51.6" cy="124.4" r="15" class="gr-vertex"/><text x="51.6" y="124.4" class="gr-nom" text-anchor="middle" dominant-baseline="central">A</text><circle cx="189.6" cy="34.8" r="15" class="gr-vertex"/><text x="189.6" y="34.8" class="gr-nom" text-anchor="middle" dominant-baseline="central">B</text><circle cx="189.6" cy="252.4" r="15" class="gr-vertex"/><text x="189.6" y="252.4" class="gr-nom" text-anchor="middle" dominant-baseline="central">C</text><circle cx="382.8" cy="34.8" r="15" class="gr-vertex"/><text x="382.8" y="34.8" class="gr-nom" text-anchor="middle" dominant-baseline="central">D</text><circle cx="382.8" cy="252.4" r="15" class="gr-vertex"/><text x="382.8" y="252.4" class="gr-nom" text-anchor="middle" dominant-baseline="central">E</text><circle cx="548.4" cy="137.2" r="15" class="gr-vertex"/><text x="548.4" y="137.2" class="gr-nom" text-anchor="middle" dominant-baseline="central">F</text></svg><p><b>b)</b> Ciclo no: F tiene grado $1$, así que se podría llegar a F pero no salir por otra arista. Camino sí, empezando (o acabando) en F: F–D–E–C–A–B.</p>
+              <div class="final">a) A–B–D–F–E–C–A; b) ciclo no, camino F–D–E–C–A–B</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Ejemplo 5 · Euler no es Hamilton <span class="nivel n3" title="Nivel 3">Nivel 3 ●●●</span></h3>
+          <p>Para cada grafo, di si tiene circuito euleriano y si tiene ciclo hamiltoniano, y justifícalo.<div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center"><div>G₁<svg class="gr-svg gr-fig" viewBox="0 0 600 300" style="max-width:300px;margin:0.6rem auto" role="img" aria-label="graf"><path d="M68.2 62.6Q68.2 150.0 68.2 267.4" class="gr-aresta"/><path d="M81.9 53.7Q184.1 98.8 286.3 143.9" class="gr-aresta"/><path d="M81.9 246.3Q184.1 201.2 286.3 156.1" class="gr-aresta"/><path d="M313.7 143.9Q415.9 98.8 518.1 53.7" class="gr-aresta"/><path d="M313.7 156.1Q415.9 201.2 518.1 246.3" class="gr-aresta"/><path d="M531.8 62.6Q531.8 150.0 531.8 267.4" class="gr-aresta"/><circle cx="68.2" cy="47.6" r="15" class="gr-vertex"/><text x="68.2" y="47.6" class="gr-nom" text-anchor="middle" dominant-baseline="central">A</text><circle cx="68.2" cy="252.4" r="15" class="gr-vertex"/><text x="68.2" y="252.4" class="gr-nom" text-anchor="middle" dominant-baseline="central">B</text><circle cx="300.0" cy="150.0" r="15" class="gr-vertex"/><text x="300.0" y="150.0" class="gr-nom" text-anchor="middle" dominant-baseline="central">C</text><circle cx="531.8" cy="47.6" r="15" class="gr-vertex"/><text x="531.8" y="47.6" class="gr-nom" text-anchor="middle" dominant-baseline="central">D</text><circle cx="531.8" cy="252.4" r="15" class="gr-vertex"/><text x="531.8" y="252.4" class="gr-nom" text-anchor="middle" dominant-baseline="central">E</text></svg></div><div>G₂<svg class="gr-svg gr-fig" viewBox="0 0 600 300" style="max-width:300px;margin:0.6rem auto" role="img" aria-label="graf"><path d="M149.4 47.6Q300.0 47.6 450.6 47.6" class="gr-aresta"/><path d="M147.2 55.5Q300.0 150.0 452.8 244.5" class="gr-aresta"/><path d="M134.4 62.6Q134.4 150.0 134.4 267.4" class="gr-aresta"/><path d="M465.6 62.6Q465.6 150.0 465.6 267.4" class="gr-aresta"/><path d="M452.8 55.5Q300.0 150.0 147.2 244.5" class="gr-aresta"/><path d="M450.6 252.4Q300.0 252.4 149.4 252.4" class="gr-aresta"/><circle cx="134.4" cy="47.6" r="15" class="gr-vertex"/><text x="134.4" y="47.6" class="gr-nom" text-anchor="middle" dominant-baseline="central">A</text><circle cx="465.6" cy="47.6" r="15" class="gr-vertex"/><text x="465.6" y="47.6" class="gr-nom" text-anchor="middle" dominant-baseline="central">B</text><circle cx="465.6" cy="252.4" r="15" class="gr-vertex"/><text x="465.6" y="252.4" class="gr-nom" text-anchor="middle" dominant-baseline="central">C</text><circle cx="134.4" cy="252.4" r="15" class="gr-vertex"/><text x="134.4" y="252.4" class="gr-nom" text-anchor="middle" dominant-baseline="central">D</text></svg></div></div>Luego explica qué problema de la vida real corresponde a cada propiedad.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <p><b>G₁</b>: grados A $2$, B $2$, C $4$, D $2$, E $2$, todos pares: <b>tiene circuito euleriano</b> (A–B–C–D–E–C–A). Pero <b>no tiene ciclo hamiltoniano</b>: para ir del triángulo de la izquierda al de la derecha y volver hay que pasar dos veces por C.</p><p><b>G₂</b> ($K_4$): todos los grados son $3$, impares: <b>no tiene circuito</b> (ni sendero) euleriano. Pero <b>sí tiene ciclo hamiltoniano</b>: A–B–C–D–A.</p><p>Las dos propiedades son independientes. Euler responde a «recorrer todas las calles» (barrer, repartir el correo, inspeccionar tuberías); Hamilton, a «visitar todos los lugares» (repartir paquetes en varias tiendas, una ruta turística).</p>
+              <div class="final">G₁: Euler sí, Hamilton no; G₂: Euler no, Hamilton sí</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="recursos">
+          <h3>Para ampliar</h3>
+          <ul>
+            <li class="rec-web"><svg class="rec-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 20h6M12 16v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10.5 8.2l4 2.3-4 2.3z" fill="currentColor"/></svg><a href="https://es.wikipedia.org/wiki/Problema_de_los_puentes_de_K%C3%B6nigsberg" target="_blank" rel="noopener">Los puentes de Königsberg</a><span class="rec-meta">Wikipedia · el problema con el que empezó Euler</span></li>
+            <li class="rec-web"><svg class="rec-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 20h6M12 16v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10.5 8.2l4 2.3-4 2.3z" fill="currentColor"/></svg><a href="https://es.wikipedia.org/wiki/Camino_hamiltoniano" target="_blank" rel="noopener">Camino hamiltoniano</a><span class="rec-meta">Wikipedia</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <nav class="exam-nav" id="apunt-nav" aria-label="Navegación de los apuntes" style="margin-top:2.5rem">
+        <a class="prev" href="/aula/ib-ai-hl/apuntes/u15-grafos/05-matriz-transicion/" title="5. Matriz de transición y paseo aleatorio">&larr; 5. Matriz de transición y paseo aleatorio</a>
+        <a class="index" href="/aula/ib-ai-hl/apuntes/u15-grafos/">Índice</a>
+        <a class="next" href="/aula/ib-ai-hl/apuntes/u15-grafos/07-kruskal/" title="7. Árbol generador minimal: Kruskal">7. Árbol generador minimal: Kruskal &rarr;</a>
+      </nav>
+
+    </article>
+
+  </div>
+
+  <aside class="ibo-disclaimer">
+  <p><strong>Aviso · Notice:</strong> Este material ha sido desarrollado de forma independiente y no está aprobado, patrocinado ni endorsado por la International Baccalaureate Organization. <em>This work has been developed independently from and is not endorsed by the International Baccalaureate Organization.</em></p>
+  <p class="ibo-disclaimer-marks">"International Baccalaureate®", "IB Diploma Programme®", "Bachillerato Internacional®" y "IB®" son marcas registradas de la International Baccalaureate Organization.</p>
+</aside>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <span><strong>Àlex Reyes</strong> &middot; Matemáticas, docencia y doctorado</span>
+      <span>Barcelona &middot; &copy; 2026 Àlex Reyes &middot; <a href="/assets/NOTICES.txt" style="color:inherit">Licencias</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){document.querySelector("nav").classList.toggle("open");}
+function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('theme',n);}
+</script>
+<script defer src="/assets/js/search.js?v=202612162107"></script>
+
+<script>
+// Si s'hi ha arribat des d'una unitat concreta, les migues hi tornen.
+(function(){var f=new URLSearchParams(location.search).get('from');if(!f)return;var a=document.getElementById('bc-apunts');if(a)a.href=a.href.split('#')[0]+'#'+encodeURIComponent(f);})();
+</script>
+<script defer src="/aula/ib-ai-hl/apuntes/u15-grafos/grafos.js?v=202612172200"></script>
+<!-- diapos:start --><script defer src="/assets/js/diapositivas.js?v=202612171907" data-pdf="/aula/ib-ai-hl/apuntes/u15-grafos/06-euler-hamilton/06-euler-hamilton-diapositivas.pdf"></script><!-- diapos:end -->
+</body>
+</html>

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en" data-versions="es=/aula/ib-ai-hl/apuntes/u15-grafos/05-matriz-transicion/ ca=/ca/aula/ib-ai-hl/apuntes/u15-grafos/05-matriz-transicion/ en=/en/aula/ib-ai-hl/apuntes/u15-grafos/05-matriz-transicion/">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transition matrix and random walks · Networks and graphs · IB Math AI HL</title>
+<meta name="description" content="IB Math AI HL notes, networks and graphs: transition matrix of a graph, random walk, state after n steps and steady state on the CG50; Markov chains.">
+<meta name="robots" content="index, follow">
+<script>(function(){var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);else document.documentElement.setAttribute('data-theme','light');})();</script>
+<script src="/assets/js/lang-persist.js?v=202612162107"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous"></noscript>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="/style.css?v=202612162107">
+<link rel="stylesheet" href="/assets/css/aula.css?v=202612162107">
+<link rel="stylesheet" href="/assets/css/examenes.css?v=202612162107">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+/* Per ampliar: cada recurs amb la seva icona (vídeo o web interactiva). */
+.recursos ul { list-style: none; padding-left: 0; }
+.recursos li { display: grid; grid-template-columns: 1.6rem 1fr; column-gap: 0.4rem; align-items: start; margin: 0.45rem 0; }
+.recursos li a { font-weight: 500; }
+.rec-ic { width: 1.25rem; height: 1.25rem; margin-top: 0.1rem; color: var(--text-faint); grid-row: span 2; }
+.rec-video .rec-ic { color: #dc2626; }
+.rec-web .rec-ic { color: var(--ap-teoria); }
+.rec-meta { grid-column: 2; display: block; }
+/* Temari oficial, quadernet de fórmules i casos */
+.temario { font-size: 0.88rem; color: var(--text-soft); margin: -0.4rem 0 1.2rem; }
+.temario .tm { display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--ap-teoria); border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35rem; margin-right: 0.3rem; }
+.fb { font-size: 0.8rem; margin: -0.2rem 0 0.7rem; color: var(--text-soft); }
+.fb::before { display: inline-block; width: 1.1em; font-weight: 700; }
+.fb-si::before { content: "✓"; color: #15803d; }
+.fb-no::before { content: "!"; color: #b45309; }
+span.fb { display: inline; margin: 0 0 0 0.3rem; }
+td.fb-si, td.fb-no { font-weight: 600; white-space: nowrap; }
+td.fb-si { color: #15803d; } td.fb-no { color: #b45309; }
+h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+.caso-met { color: var(--text-soft); margin: 0.3rem 0 0.8rem; }
+.example-box h3 .tipo { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); margin-left: 0.4rem; }
+.formules-clau td:first-child { white-space: nowrap; }
+.ficha-prob .statement { margin-top: 0.6rem; }
+/* Mini-app d'intervals */
+.ch-mu { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-int { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-int.fora { stroke: #dc2626; }
+.ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
+.ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
+.ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
+/* Problemes d'examen: plegats com a targetes */
+.prob-card { border: 1px solid var(--border-strong); border-left: 4px solid #d97706; border-radius: 8px; margin: 0.8rem 0; background: var(--bg); }
+.prob-card > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.85rem 1rem; }
+.prob-card > summary::-webkit-details-marker { display: none; }
+.prob-card > summary::after { content: "▸"; grid-column: 2; grid-row: 1; color: var(--text-faint); transition: transform 0.15s; }
+.prob-card[open] > summary::after { transform: rotate(90deg); }
+.prob-card > summary:hover { background: var(--bg-hover); }
+.prob-card .pc-t { font-weight: 600; }
+.prob-card .pc-d { grid-column: 1; font-size: 0.88rem; color: var(--text-soft); }
+.prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
+.prob-card[open] > summary { border-bottom: 1px solid var(--border); }
+.prob-card > .statement { padding: 0.4rem 1rem 1rem; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
+p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
+.fb-comp::before { content: "+"; color: var(--text-faint); }
+td.fb-comp { color: var(--text-faint); font-weight: 600; white-space: nowrap; }
+/* Índex de la pàgina: una llista en dues columnes, sense caixes. */
+.dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
+.dist-index li { break-inside: avoid; margin: 0.15rem 0; }
+/* Per ampliar: llista d'enllaços amb el canal i la durada en gris. */
+.recursos { margin: 1.2rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
+.recursos h3 { font-size: 0.82rem; font-weight: 600; color: var(--text-soft); margin: 0 0 0.3rem; }
+.recursos ul { margin: 0; padding-left: 1.1rem; font-size: 0.92rem; }
+.recursos li { margin: 0.25rem 0; }
+.rec-meta { color: var(--text-faint); font-size: 0.84rem; }
+/* Mini-apps: un sol requadre neutre amb els controls, el gràfic i el resultat. */
+.mini-app { border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem 1rem 0.8rem; margin: 1rem 0 1.2rem; }
+.ma-ctls { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; align-items: center; margin-bottom: 0.4rem; font-size: 0.9rem; }
+.ma-ctl { display: flex; align-items: center; gap: 0.5rem; }
+.ma-ctl input[type=range] { width: 9rem; accent-color: var(--ap-teoria); }
+.ma-ctl input[type=text], .ma-ctl select, .ma-taula input { font: inherit; font-size: 0.9rem; padding: 0.2rem 0.4rem; border: 1px solid var(--border-strong); border-radius: 5px; background: var(--bg); color: var(--text); }
+.ma-lab { color: var(--text-soft); white-space: nowrap; }
+.ma-ctl { min-width: 0; max-width: 100%; }
+.ma-ctl select { min-width: 0; max-width: 100%; }
+.ma-lab b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ma-inv { margin-top: 0.3rem; }
+.ma-btn { padding: 0.25rem 0.8rem; font-size: 0.85rem; min-height: 0; height: auto; }
+.ma-svg { display: block; width: 100%; height: auto; max-height: 300px; }
+.ma-out { font-size: 0.9rem; color: var(--text-soft); line-height: 1.6; font-variant-numeric: tabular-nums; }
+.ma-out b { color: var(--ap-teoria-txt); }
+.ma-mal { color: var(--ap-compte-txt); }
+.ma-bien { color: var(--ap-exercici-txt); }
+.ma-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.5rem 1.5rem; }
+.ma-dos figure { margin: 0; }
+.ma-dos figcaption { font-size: 0.82rem; color: var(--text-faint); text-align: center; }
+.ma-taula { border-collapse: collapse; margin: 0 0 0.6rem; font-size: 0.9rem; display: block; max-width: 100%; overflow-x: auto; }
+.ma-taula th { text-align: left; padding: 0.2rem 0.6rem 0.2rem 0; color: var(--text-soft); font-weight: 500; white-space: nowrap; }
+.ma-taula td { padding: 0.15rem 0.2rem; }
+.ma-taula input { width: 3.6rem; text-align: center; }
+.ma-llegenda { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 2px; vertical-align: -1px; }
+.ma-ll-gris { background: var(--border-strong); }
+.ma-ll-on { background: var(--ap-teoria); opacity: 0.6; }
+/* SVG: colors del tema (gris neutre; índigo per al que es calcula). */
+.ch-eix { stroke: var(--text-faint); stroke-width: 1; }
+.ch-guia { stroke: var(--border); stroke-width: 1; }
+.ch-txt { fill: var(--text-faint); font-size: 11px; font-family: var(--font); }
+.ch-txt-on { fill: var(--ap-teoria-txt); }
+.ch-barra { fill: var(--border-strong); }
+.ch-barra.on { fill: var(--ap-teoria); }
+.ch-barra-clara { opacity: 0.8; }
+.ch-transp { opacity: 0.55; }
+.ch-corba { fill: none; stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-gris { stroke: var(--text-faint); stroke-dasharray: 4 3; }
+.ch-area { fill: var(--ap-teoria); opacity: 0.25; }
+.ch-mitjana { stroke: var(--ap-teoria); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-esgla { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-punt { fill: var(--ap-teoria); }
+.ch-punt-obert { fill: var(--bg); stroke: var(--ap-teoria); stroke-width: 1.5; }
+/* Taula de resum */
+.dist-taula-wrap { overflow-x: auto; }
+/* Una línia amb els passos de la CG50 dins d'una resolució */
+.cg-l { font-size: 0.9rem; color: var(--text-soft); }
+/* Una tecla de la CG50 */
+.cg { display: inline-block; font-family: var(--mono); font-size: 0.78em; padding: 0.05em 0.4em; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 4px; background: var(--bg); color: var(--text); white-space: nowrap; }
+.dist-taula { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.dist-taula th, .dist-taula td { padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+.dist-taula th { font-size: 0.82rem; color: var(--text-soft); font-weight: 600; }
+</style>
+<style>.apart > details > summary .stmt { flex: 1; overflow-x: auto; }
+/* Una fracció sola sobresurt uns px per sota de la línia; sense això, l'overflow-x hi posa una barra de desplaçament vertical. */
+.apart > details > summary .stmt { overflow-y: hidden; padding-bottom: 0.6em; margin-bottom: -0.6em; }
+.apart-solution > :first-child { margin-top: 0.2rem; }
+</style>
+<link rel="stylesheet" href="/assets/css/apunts.css?v=202612101907">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexreyes.es/en/aula/ib-ai-hl/apuntes/u15-grafos/05-matriz-transicion/">
+<meta property="og:title" content="Transition matrix and random walks · Networks and graphs · IB Math AI HL">
+<meta property="og:description" content="IB Math AI HL notes, networks and graphs: transition matrix of a graph, random walk, state after n steps and steady state on the CG50; Markov chains.">
+<meta property="og:image" content="https://alexreyes.es/og-image.jpg">
+<meta property="og:site_name" content="alexreyes.es">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Transition matrix and random walks · Networks and graphs · IB Math AI HL">
+<meta name="twitter:description" content="IB Math AI HL notes, networks and graphs: transition matrix of a graph, random walk, state after n steps and steady state on the CG50; Markov chains.">
+<meta name="twitter:image" content="https://alexreyes.es/og-image.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://alexreyes.es/en/"}, {"@type": "ListItem", "position": 2, "name": "Teaching", "item": "https://alexreyes.es/en/docencia/"}, {"@type": "ListItem", "position": 3, "name": "IB Math AI", "item": "https://alexreyes.es/en/docencia/ib-ai/"}, {"@type": "ListItem", "position": 4, "name": "Networks and graphs", "item": "https://alexreyes.es/en/aula/ib-ai-hl/apuntes/u15-grafos/"}, {"@type": "ListItem", "position": 5, "name": "Transition matrix and random walks", "item": "https://alexreyes.es/en/aula/ib-ai-hl/apuntes/u15-grafos/05-matriz-transicion/"}]}, {"@type": "LearningResource", "name": "Transition matrix and random walks", "url": "https://alexreyes.es/en/aula/ib-ai-hl/apuntes/u15-grafos/05-matriz-transicion/", "inLanguage": "en", "learningResourceType": "Apuntes", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Àlex Reyes", "url": "https://alexreyes.es/cv/"}, "publisher": {"@type": "Person", "name": "Àlex Reyes"}, "description": "IB Math AI HL notes, networks and graphs: transition matrix of a graph, random walk, state after n steps and steady state on the CG50; Markov chains."}]}</script>
+<link rel="canonical" href="https://alexreyes.es/en/aula/ib-ai-hl/apuntes/u15-grafos/05-matriz-transicion/">
+<link rel="alternate" hreflang="es" href="https://alexreyes.es/aula/ib-ai-hl/apuntes/u15-grafos/05-matriz-transicion/">
+<link rel="alternate" hreflang="ca" href="https://alexreyes.es/ca/aula/ib-ai-hl/apuntes/u15-grafos/05-matriz-transicion/">
+<link rel="alternate" hreflang="en" href="https://alexreyes.es/en/aula/ib-ai-hl/apuntes/u15-grafos/05-matriz-transicion/">
+<link rel="alternate" hreflang="x-default" href="https://alexreyes.es/aula/ib-ai-hl/apuntes/u15-grafos/05-matriz-transicion/">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav>
+  <div class="nav-inner">
+    <a href="/en/" class="nav-brand">alexreyes.es</a>
+    <div class="nav-links">
+      <a href="/en/docencia/" class="nav-active">Teaching</a>
+      <a href="/en/doctorado/">PhD</a>
+      <a href="/en/notas/">Outreach</a>
+      <a href="/en/cv/">CV</a>
+      <a href="/en/contacto/">Contact</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-sw"><a href="/aula/ib-ai-hl/apuntes/u15-grafos/05-matriz-transicion/">ES</a><span class="lang-sep">&middot;</span><a href="/ca/aula/ib-ai-hl/apuntes/u15-grafos/05-matriz-transicion/">CA</a><span class="lang-sep">&middot;</span><a href="/en/aula/ib-ai-hl/apuntes/u15-grafos/05-matriz-transicion/" class="lang-active">EN</a></div>
+      <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="container" style="padding-top:1.5rem;padding-bottom:5rem">
+
+    <div class="breadcrumb">
+      <a href="/en/">Home</a><span class="sep">/</span>
+      <a href="/en/docencia/">Teaching</a><span class="sep">/</span>
+      <a href="/en/docencia/ib-ai/">IB Math AI</a><span class="sep">/</span>
+      <a id="bc-apunts" href="/en/aula/ib-ai-hl/apuntes/#u15-redes-grafos">Notes</a><span class="sep">/</span>
+      <a href="/en/aula/ib-ai-hl/apuntes/u15-grafos/">Networks and graphs</a><span class="sep">/</span>
+      <span class="current">Transition matrix and random walks</span>
+    </div>
+
+    <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
+      <div class="apunt-meta-row">
+        <span class="section-label">IB Math AI HL · U15 · Networks and graphs</span>
+        <span class="tag tag-orange">AHL 3.15 · AHL 4.19 · Unit theory</span>
+      </div>
+      <h1 style="margin:0">Transition matrix and random walks</h1>
+      <p style="color:var(--text-soft);margin:0.5rem 0 0;font-size:0.95rem">Moving at random around a graph: the transition matrix, where you are after $n$ steps and the steady state. It is the start of a Markov chain.</p>
+    </div>
+    <!-- pdf-toolbar: off -->
+
+    <article class="question-block" style="border:none;padding:0;background:none">
+
+      <section class="apunt-section">
+        <p class="temario"><span class="tm">AHL 3.15</span> <span class="tm">AHL 4.19</span> Transition matrix for a strongly connected, undirected or directed graph. Transition matrices, initial state and steady state.</p>
+
+        <div class="def-box">
+          <h3>Random walk and transition matrix</h3>
+          <p>A <b>random walk</b> on a graph: you are at a vertex and at each step you choose <i>at random</i>, with equal probability, one of the edges leaving it. If the vertex has degree $d$, each edge has probability $\frac1d$.</p><p>The <b>transition matrix</b> $T$ holds these probabilities: the entry in row $i$ and column $j$ is the probability of going <b>from $j$ to $i$</b> in one step. Each <b>column</b> is a vertex you leave from and sums to $1$.</p><p>The graph must be <b>strongly connected</b> (or connected, if undirected): otherwise some vertices cannot be left or cannot be reached.</p>
+        </div>
+
+        <div class="prop-box">
+          <h3>After $n$ steps and in the long run</h3>
+          <ul><li>If $s_0$ is the <b>initial state</b> (a column with the probability of starting at each vertex), the state after $n$ steps is $$s_n=T^n s_0.$$</li><li>The <b>steady state</b> $s$ is the one that no longer changes: $Ts=s$, with $s_1+\dots+s_n=1$. It gives the <b>proportion of time</b> the walk spends at each vertex in the long run, wherever it starts.</li><li>In an undirected graph there is a simple rule: each vertex’s proportion is its degree divided by the sum of degrees, $\dfrac{\deg V}{2m}$.</li></ul>
+        </div>
+
+        <div class="tip-box">
+          <h3>With the CG50</h3>
+          <ul><li><b>After $n$ steps:</b> put $T$ in Mat A and the initial state $s_0$ (a column) in Mat B. Mat A ^ n × Mat B <span class="cg">EXE</span> gives $s_n=T^n s_0$.</li><li><b>Steady state, by powers:</b> Mat A ^ 50 <span class="cg">EXE</span>. If every column comes out the same, any of them is the steady state.</li><li><b>Steady state, with a system:</b> write $Ts=s$, drop one of the equations (one is redundant), add $s_1+\dots+s_n=1$ and solve it with <span class="cg">MENU</span> EQUA → <span class="cg">F1</span> SIMUL.</li></ul><p class="fb fb-si">$T^n s_0=s_n$ is in the booklet (4.19). That the column is “from” and the row “to” is not: you must know it.</p>
+        </div>
+
+        <div class="warn-box">
+          <h3>Watch out</h3>
+          The transition matrix goes <b>by columns</b> (column = from, row = to), the opposite way round from the adjacency matrix of a directed graph. Always check that each column sums to $1$. Some books write it by rows; if the question does, multiply on the left ($s_0T^n$).
+        </div>
+        <div class="mini-app" data-app="grafo" data-modo="transicion" data-g='{"v":[["A",8,20],["B",42,5],["C",42,85],["D",75,45],["E",96,90]],"e":[["A","B"],["A","C"],["B","C"],["B","D"],["C","D"],["D","E"]]}'></div>
+
+        <div class="tip-box invest">
+          <h3>Explore with the mini-app</h3>
+          <ul><li>Press “Walk”: a visitor moves at random and the mini-app counts what proportion of the time they spend in each room. Leave it running: the proportions approach the steady state.</li><li>Check the degree rule: B, C and D have degree $3$ and give $0.25$; E has degree $1$ and gives $\frac1{12}\approx0.0833$.</li><li>Add a door between A and E. Which room gains visits? Which loses?</li></ul>
+        </div>
+
+        <div class="tip-box">
+          <h3>Exam hints</h3>
+          <ul><li>Write the vertex names above the columns (“from”) and to the left of the rows (“to”).</li><li>For “starts at A”, the initial state is the column with $1$ at A and $0$ elsewhere: $s_n$ is then column A of $T^n$.</li><li>Interpret the steady state in context: “in the long run, the visitor spends $25\%$ of the time in room B”.</li></ul>
+        </div>
+
+        <p class="niveles">Each example shows its level, measured like IB questions: <b>level 1</b>, one direct step (reading a degree, writing a matrix, 1–2 marks); <b>level 2</b>, carrying out a whole algorithm or justifying a property (3–4 marks); <b>level 3</b>, several chained steps, an unknown value or a decision in context (5 marks or more, Paper 2 style).</p>
+
+        <h3 class="caso">Case 1 · Random walk on a graph</h3>
+        <p class="caso-met">Each column: $\frac1{\deg}$ at the neighbours. Then $T^n s_0$ or the steady state.</p>
+
+        <div class="example-box">
+          <h3>Example 1 · An aimless visitor <span class="nivel n1" title="Level 1">Level 1 ●○○</span></h3>
+          <p>A museum has five rooms. The graph shows the doors between them. In each room, a visitor leaves through one of its doors at random.<svg class="gr-svg gr-fig" viewBox="0 0 600 300" style="max-width:420px;margin:0.6rem auto" role="img" aria-label="graf"><path d="M82.9 70.2Q162.0 54.0 241.1 37.8" class="gr-aresta"/><path d="M79.4 83.2Q162.0 156.4 244.6 229.6" class="gr-aresta"/><path d="M255.8 49.8Q255.8 137.2 255.8 254.6" class="gr-aresta"/><path d="M268.9 42.2Q346.9 86.0 424.9 129.8" class="gr-aresta"/><path d="M268.9 232.2Q346.9 188.4 424.9 144.6" class="gr-aresta"/><path d="M448.6 147.8Q496.0 194.8 543.3 241.8" class="gr-aresta"/><circle cx="68.2" cy="73.2" r="15" class="gr-vertex"/><text x="68.2" y="73.2" class="gr-nom" text-anchor="middle" dominant-baseline="central">A</text><circle cx="255.8" cy="34.8" r="15" class="gr-vertex"/><text x="255.8" y="34.8" class="gr-nom" text-anchor="middle" dominant-baseline="central">B</text><circle cx="255.8" cy="239.6" r="15" class="gr-vertex"/><text x="255.8" y="239.6" class="gr-nom" text-anchor="middle" dominant-baseline="central">C</text><circle cx="438.0" cy="137.2" r="15" class="gr-vertex"/><text x="438.0" y="137.2" class="gr-nom" text-anchor="middle" dominant-baseline="central">D</text><circle cx="553.9" cy="252.4" r="15" class="gr-vertex"/><text x="553.9" y="252.4" class="gr-nom" text-anchor="middle" dominant-baseline="central">E</text></svg>Write down the transition matrix $T$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p>Column = room being left. A has $2$ doors (to B and C): $\frac12$ each. B, C and D have $3$: $\frac13$. E only has the door to D: $1$.</p>$$T=\begin{array}{c|ccccc} & A & B & C & D & E\\ \hline A & 0 & \tfrac{1}{3} & \tfrac{1}{3} & 0 & 0 \\ B & \tfrac{1}{2} & 0 & \tfrac{1}{3} & \tfrac{1}{3} & 0 \\ C & \tfrac{1}{2} & \tfrac{1}{3} & 0 & \tfrac{1}{3} & 0 \\ D & 0 & \tfrac{1}{3} & \tfrac{1}{3} & 0 & 1 \\ E & 0 & 0 & 0 & \tfrac{1}{3} & 0\end{array}$$<p>Each column sums to $1$.</p>
+              <div class="final">columns $\frac12$ (A), $\frac13$ (B, C, D), $1$ (E)</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Example 2 · Where will they be? <span class="nivel n2" title="Level 2">Level 2 ●●○</span></h3>
+          <p>The visitor of example 1 enters through room A. a) Find the probability that they are in room D after changing room $2$ times. b) And that they are in room E after $3$ changes?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p>$s_0=(1,0,0,0,0)^T$ (starts at A).</p><p><b>a)</b> $s_2=T^2s_0=\left(\tfrac13,\ \tfrac16,\ \tfrac16,\ \tfrac13,\ 0\right)^T$. $P(D)=\tfrac13\approx0.333$. Check by hand: A→B→D has probability $\tfrac12\cdot\tfrac13$ and so does A→C→D: $\tfrac16+\tfrac16=\tfrac13$.</p><p><b>b)</b> $s_3=T^3s_0=\left(\tfrac19,\ \tfrac13,\ \tfrac13,\ \tfrac19,\ \tfrac19\right)^T$. $P(E)=\tfrac19\approx0.111$.</p>
+              <div class="final">a) $\tfrac13$; b) $\tfrac19$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Example 3 · Where should the guard go? <span class="nivel n2" title="Level 2">Level 2 ●●○</span></h3>
+          <p>Many visitors move around the museum like this all day. a) Find the steady state. b) The museum has only one fixed guard. In which rooms is it best placed? Which room gets the fewest visits?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> CG50: Mat A ^ 50 gives equal columns, $(0.1667,\ 0.25,\ 0.25,\ 0.25,\ 0.0833)$. It agrees with the degree rule: degrees $2,3,3,3,1$, sum $12$, so $s=\left(\tfrac2{12},\tfrac3{12},\tfrac3{12},\tfrac3{12},\tfrac1{12}\right)$.</p><p><b>b)</b> B, C and D each get $25\%$ of the visitors’ time: any of them. Room E, with only one door, gets $8.3\%$.</p>
+              <div class="final">$s=\left(\tfrac16,\tfrac14,\tfrac14,\tfrac14,\tfrac1{12}\right)$; E, the least visited</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Case 2 · Directed graphs: ranking web pages</h3>
+        <p class="caso-met">On each page a link is followed at random. The steady state says which pages are more “important”.</p>
+
+        <div class="example-box">
+          <h3>Example 4 · A miniature search engine <span class="nivel n3" title="Level 3">Level 3 ●●●</span></h3>
+          <p>Four web pages link to each other as in the graph (A→B: there is a link on A leading to B). On each page a surfer follows one of its links at random.<svg class="gr-svg gr-fig" viewBox="0 0 600 300" style="max-width:420px;margin:0.6rem auto" role="img" aria-label="graf"><defs><marker id="grfa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="gr-fletxa"/></marker></defs><path d="M94.2 72.0Q244.8 60.4 395.4 48.8" class="gr-aresta" marker-end="url(#grfa)"/><path d="M91.2 82.2Q174.0 144.4 235.9 227.6" class="gr-aresta" marker-end="url(#grfa)"/><path d="M400.6 59.0Q327.6 143.6 254.6 228.2" class="gr-aresta" marker-end="url(#grfa)"/><path d="M232.8 230.6Q150.0 168.4 88.1 85.2" class="gr-aresta" marker-end="url(#grfa)"/><path d="M419.2 59.7Q471.1 130.8 523.0 201.9" class="gr-aresta" marker-end="url(#grfa)"/><path d="M516.8 213.6Q386.8 209.9 259.5 236.5" class="gr-aresta" marker-end="url(#grfa)"/><path d="M259.8 240.0Q389.8 243.7 517.2 217.1" class="gr-aresta" marker-end="url(#grfa)"/><circle cx="79.2" cy="73.2" r="15" class="gr-vertex"/><text x="79.2" y="73.2" class="gr-nom" text-anchor="middle" dominant-baseline="central">A</text><circle cx="410.4" cy="47.6" r="15" class="gr-vertex"/><text x="410.4" y="47.6" class="gr-nom" text-anchor="middle" dominant-baseline="central">B</text><circle cx="244.8" cy="239.6" r="15" class="gr-vertex"/><text x="244.8" y="239.6" class="gr-nom" text-anchor="middle" dominant-baseline="central">C</text><circle cx="531.8" cy="214.0" r="15" class="gr-vertex"/><text x="531.8" y="214.0" class="gr-nom" text-anchor="middle" dominant-baseline="central">D</text></svg>a) Is it strongly connected? b) Write down the transition matrix. c) Find the steady state and rank the pages from most to least visited. d) Does the ranking match the number of links each page receives?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> Yes: A→B→D→C→A visits every page and returns, so every page can be reached from every other.</p><p><b>b)</b> $$T=\begin{array}{c|cccc} & A & B & C & D\\ \hline A & 0 & 0 & \tfrac{1}{2} & 0 \\ B & \tfrac{1}{2} & 0 & 0 & 0 \\ C & \tfrac{1}{2} & \tfrac{1}{2} & 0 & 1 \\ D & 0 & \tfrac{1}{2} & \tfrac{1}{2} & 0\end{array}$$</p><p><b>c)</b> CG50, Mat A ^ 50: $s=(0.211,\ 0.105,\ 0.421,\ 0.263)$, which is $\left(\tfrac4{19},\tfrac2{19},\tfrac8{19},\tfrac5{19}\right)$. Ranking: C, D, A, B.</p><p><b>d)</b> Links received (in-degree): A $1$, B $1$, C $3$, D $2$. C and D come first, as in the steady state, but A and B receive one link each and yet A scores twice as much as B: A’s link comes from C, the most visited page, and B’s from A. Counting links is not enough: it matters where they come from. That is the idea of the PageRank algorithm.</p>
+              <div class="final">$s=\left(\tfrac4{19},\tfrac2{19},\tfrac8{19},\tfrac5{19}\right)$; ranking C, D, A, B</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Case 3 · Markov chains with given probabilities</h3>
+        <p class="caso-met">The same, but the probabilities come from data rather than from the graph. It is covered in more detail in the Matrices unit.</p>
+
+        <div class="example-box">
+          <h3>Example 5 · Bikes between stations <span class="nivel n2" title="Level 2">Level 2 ●●○</span></h3>
+          <p>A bike-sharing scheme has $600$ bikes spread over three stations, A, B and C. Each day a bike at one station ends up at another (or the same one) according to the transition matrix (column = from)$$T=\begin{array}{c|ccc} & A & B & C\\ \hline A & 0.6 & 0.2 & 0.1\\ B & 0.3 & 0.5 & 0.2\\ C & 0.1 & 0.3 & 0.7\end{array}$$ Today there are $200$ bikes at each station. a) How many will there be at each tomorrow? And the day after? b) How many will there be at each station in the long run? c) Station C has $230$ docks. Is that enough?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> $s_0=(200,200,200)^T$. $s_1=Ts_0=(180,\ 200,\ 220)^T$ and $s_2=T^2s_0=(170,\ 198,\ 232)^T$.</p><p><b>b)</b> Steady state: $Ts=s$ with $a+b+c=1$. EQUA (or Mat A ^ 50): $s=\left(\tfrac9{34},\tfrac{11}{34},\tfrac{14}{34}\right)\approx(0.265,\ 0.324,\ 0.412)$. With $600$ bikes: about $159$ at A, $194$ at B and $247$ at C.</p><p><b>c)</b> No: the day after tomorrow there would already be $232$ bikes at C and in the long run about $247$, more than the $230$ docks. Bikes will need moving from C to A every so often (or more docks added).</p>
+              <div class="final">a) $(180,200,220)$, $(170,198,232)$; b) $159$, $194$, $247$; c) no</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="recursos">
+          <h3>Further reading</h3>
+          <ul>
+            <li class="rec-web"><svg class="rec-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 20h6M12 16v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10.5 8.2l4 2.3-4 2.3z" fill="currentColor"/></svg><a href="https://en.wikipedia.org/wiki/Markov_chain" target="_blank" rel="noopener">Markov chain</a><span class="rec-meta">Wikipedia</span></li>
+            <li class="rec-web"><svg class="rec-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 20h6M12 16v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10.5 8.2l4 2.3-4 2.3z" fill="currentColor"/></svg><a href="https://en.wikipedia.org/wiki/PageRank" target="_blank" rel="noopener">PageRank</a><span class="rec-meta">Wikipedia · how Google ranked pages</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <nav class="exam-nav" id="apunt-nav" aria-label="Notes navigation" style="margin-top:2.5rem">
+        <a class="prev" href="/en/aula/ib-ai-hl/apuntes/u15-grafos/04-potencias-recorridos/" title="4. Matrix powers and walks">&larr; 4. Matrix powers and walks</a>
+        <a class="index" href="/en/aula/ib-ai-hl/apuntes/u15-grafos/">Contents</a>
+        <a class="next" href="/en/aula/ib-ai-hl/apuntes/u15-grafos/06-euler-hamilton/" title="6. Eulerian trails and Hamiltonian cycles">6. Eulerian trails and Hamiltonian cycles &rarr;</a>
+      </nav>
+
+    </article>
+
+  </div>
+
+  <aside class="ibo-disclaimer">
+  <p><strong>Aviso · Notice:</strong> Este material ha sido desarrollado de forma independiente y no está aprobado, patrocinado ni endorsado por la International Baccalaureate Organization. <em>This work has been developed independently from and is not endorsed by the International Baccalaureate Organization.</em></p>
+  <p class="ibo-disclaimer-marks">"International Baccalaureate®", "IB Diploma Programme®", "Bachillerato Internacional®" y "IB®" son marcas registradas de la International Baccalaureate Organization.</p>
+</aside>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <span><strong>Àlex Reyes</strong> &middot; Mathematics, teaching and PhD</span>
+      <span>Barcelona &middot; &copy; 2026 Àlex Reyes &middot; <a href="/assets/NOTICES.txt" style="color:inherit">Licences</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){document.querySelector("nav").classList.toggle("open");}
+function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('theme',n);}
+</script>
+<script defer src="/assets/js/search.js?v=202612162107"></script>
+
+<script>
+// Si s'hi ha arribat des d'una unitat concreta, les migues hi tornen.
+(function(){var f=new URLSearchParams(location.search).get('from');if(!f)return;var a=document.getElementById('bc-apunts');if(a)a.href=a.href.split('#')[0]+'#'+encodeURIComponent(f);})();
+</script>
+<script defer src="/aula/ib-ai-hl/apuntes/u15-grafos/grafos.js?v=202612172200"></script>
+<!-- diapos:start --><script defer src="/assets/js/diapositivas.js?v=202612171907" data-pdf="/en/aula/ib-ai-hl/apuntes/u15-grafos/05-matriz-transicion/05-matriz-transicion-slides.pdf"></script><!-- diapos:end -->
+</body>
+</html>
