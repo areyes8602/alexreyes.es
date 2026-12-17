@@ -169,6 +169,13 @@ propias en `distribuciones.js` y enlaces «Para ampliar» a vídeos comprobados.
   de la ficha tipo Prueba 2 de la unidad; nunca preguntas oficiales del IB.
 - No llevan barra de PDF (`<!-- pdf-toolbar: off -->`): son interactivos.
 
+## IB: HL y SL son dos materias (Àlex, 17/12/2026)
+
+- Cada nivel tiene sus unidades (`unidades_hl` y `unidades_sl` en `assets/data/ib-unidades.json`) y su unidad actual (`unidad_actual` y `unidad_actual_sl`). El SL solo lleva contenidos NM.
+- Conmutador HL / SL en la cabecera del hub (`.hub-niv`) y en el resumen de /docencia/ (`.dc-niv`). El nivel va en la URL (`?nivel=sl`) y se recuerda en `localStorage['ib-ai-nivel']`, compartido por las dos páginas.
+- En SL, «Inicio» usa las unidades SL y la agenda `ib-ai-sl` (vacía: no salen las clases ni los deberes del HL); las fichas y los exámenes solo cuentan si todos sus ejercicios son NM o de `ib-ai-sl` (`esNM`/`delNivell` en el hub).
+- `build_agenda.py` escribe también `ib-ai-sl` en `docencia-unitats.json`. `UNIDAD_ACTUAL_SL` está escrita a mano en los 3 hubs de la promoción (como `UNIDAD_ACTUAL`): al cambiar de unidad, cambiarla en el JSON y en los hubs. La plantilla del hub de `build_active_subjects.py` no lleva este cambio (ya estaba desfasada).
+
 ## Vista de diapositivas de los apuntes
 
 Àlex (14/12/2026): los apuntes (Teoría de la unidad y Apuntes de clase) se pueden ver
