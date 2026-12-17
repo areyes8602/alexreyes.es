@@ -655,7 +655,10 @@ SUBJ_1BTL = {
                            "es":"Función exponencial y logarítmica, función inversa, composición y funciones a trozos.",
                            "en":"Exponential and logarithmic functions, inverse functions, composition and piecewise functions."},
                  "apunts":"/aula/ccss-1btl/apuntes/2627-u-funcions-2/",
-                 "manuscrits":"/aula/ccss-1btl/manuscrits/2627-u-funcions-2/"},
+                 "manuscrits":"/aula/ccss-1btl/manuscrits/2627-u-funcions-2/",
+                 "fitxes":"/aula/ccss-1btl/ejercicios/2627-u-funcions-2/",
+                 "teoria":"/aula/ccss-1btl/apuntes/funcions-elementals-2/",
+                 "teoria_titol":"Funcions elementals II"},
     ],
     # Cursos anteriores. Se sirven en /docencia/<code>/<slug>/ y se listan en el
     # selector de curso de la página viva. Su temario ya no cambia.
