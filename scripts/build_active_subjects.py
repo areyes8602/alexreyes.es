@@ -2020,6 +2020,17 @@ def escriu_unitats_docencia():
              "manuscrits": u.get("manuscritos"), "ara": u["id"] == ara}
             for u in sorted(IB_UNIDADES_HL, key=lambda x: x.get("orden", 999))
         ]
+        # I les de l'SL, que és una matèria a part, amb unitats pròpies i només
+        # continguts NM (l'Àlex, 17/12/2026): el resum de /docencia/ en SL.
+        ara_sl = ibu.get("unidad_actual_sl") or ""
+        out["ib-ai-sl"] = [
+            {"num": str(u.get("orden", "")).zfill(2), "title": u["title"],
+             "ruta": f'{viva["promo"]}/#{u["id"]}', "n_apunts": n_apunts(u),
+             "desc": u.get("intro", {}), "trimestre": u.get("trimestre"),
+             "teoria": u.get("apuntes_fijos"), "apunts": ("/aula/ib-ai-hl/apuntes/#" + u["id"]) if u.get("apuntes_fijos") else None,
+             "manuscrits": u.get("manuscritos"), "ara": u["id"] == ara_sl}
+            for u in sorted(IB_UNIDADES_SL, key=lambda x: x.get("orden", 999))
+        ]
     dest = REPO / "assets" / "data" / "docencia-unitats.json"
     dest.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"  ✓ {dest.relative_to(REPO)}")
