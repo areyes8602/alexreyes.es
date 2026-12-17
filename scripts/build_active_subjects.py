@@ -425,9 +425,12 @@ SUBJ_2ESO = {
                  "teoria":"/aula/eso-2/apuntes/poliedres/",
                  "teoria_titol":"Poliedres"},
                 {"num":"10","slug":"cossos-revolucio","title":"Cossos de revolució","llibre":"U13",
-                 "desc_l":{"ca":"Cilindre, con i esfera. Àrees i volums.",
-                           "es":"Cilindro, cono y esfera. Áreas y volúmenes.",
-                           "en":"Cylinder, cone and sphere. Areas and volumes."}},
+                 "desc_l":{"ca":"Cossos de revolució, cilindre, con i esfera (elements, desenvolupament, àrea i volum), Arquimedes i problemes.",
+                           "es":"Cuerpos de revolución, cilindro, cono y esfera (elementos, desarrollo, área y volumen), Arquímedes y problemas.",
+                           "en":"Solids of revolution, cylinder, cone and sphere (parts, nets, surface area and volume), Archimedes and problems."},
+                 "fitxes":"/aula/eso-2/ejercicios/2627-u-cossos-revolucio/",
+                 "teoria":"/aula/eso-2/apuntes/cossos-revolucio/",
+                 "teoria_titol":"Cossos de revolució"},
     ],
     # Cursos anteriores. Se sirven en /docencia/<code>/<slug>/ y se listan en el
     # selector de curso de la página viva. Su temario ya no cambia.
