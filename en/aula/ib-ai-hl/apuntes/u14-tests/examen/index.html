@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en" data-versions="es=/aula/ib-ai-hl/apuntes/u14-tests/examen/ ca=/ca/aula/ib-ai-hl/apuntes/u14-tests/examen/ en=/en/aula/ib-ai-hl/apuntes/u14-tests/examen/">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exam level · Statistical tests · IB Math AI HL</title>
+<meta name="description" content="IB Math AI HL notes, statistical tests: solved Paper 2 style problems.">
+<meta name="robots" content="index, follow">
+<script>(function(){var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);else document.documentElement.setAttribute('data-theme','light');})();</script>
+<script src="/assets/js/lang-persist.js?v=202612162107"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous"></noscript>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="/style.css?v=202612162107">
+<link rel="stylesheet" href="/assets/css/aula.css?v=202612162107">
+<link rel="stylesheet" href="/assets/css/examenes.css?v=202612162107">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+/* Per ampliar: cada recurs amb la seva icona (vídeo o web interactiva). */
+.recursos ul { list-style: none; padding-left: 0; }
+.recursos li { display: grid; grid-template-columns: 1.6rem 1fr; column-gap: 0.4rem; align-items: start; margin: 0.45rem 0; }
+.recursos li a { font-weight: 500; }
+.rec-ic { width: 1.25rem; height: 1.25rem; margin-top: 0.1rem; color: var(--text-faint); grid-row: span 2; }
+.rec-video .rec-ic { color: #dc2626; }
+.rec-web .rec-ic { color: var(--ap-teoria); }
+.rec-meta { grid-column: 2; display: block; }
+/* Temari oficial, quadernet de fórmules i casos */
+.temario { font-size: 0.88rem; color: var(--text-soft); margin: -0.4rem 0 1.2rem; }
+.temario .tm { display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--ap-teoria); border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35rem; margin-right: 0.3rem; }
+.fb { font-size: 0.8rem; margin: -0.2rem 0 0.7rem; color: var(--text-soft); }
+.fb::before { display: inline-block; width: 1.1em; font-weight: 700; }
+.fb-si::before { content: "✓"; color: #15803d; }
+.fb-no::before { content: "!"; color: #b45309; }
+span.fb { display: inline; margin: 0 0 0 0.3rem; }
+td.fb-si, td.fb-no { font-weight: 600; white-space: nowrap; }
+td.fb-si { color: #15803d; } td.fb-no { color: #b45309; }
+h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+.caso-met { color: var(--text-soft); margin: 0.3rem 0 0.8rem; }
+.example-box h3 .tipo { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); margin-left: 0.4rem; }
+.formules-clau td:first-child { white-space: nowrap; }
+.ficha-prob .statement { margin-top: 0.6rem; }
+/* Mini-app d'intervals */
+.ch-mu { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-int { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-int.fora { stroke: #dc2626; }
+.ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
+.ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
+.ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
+/* Problemes d'examen: plegats com a targetes */
+.prob-card { border: 1px solid var(--border-strong); border-left: 4px solid #d97706; border-radius: 8px; margin: 0.8rem 0; background: var(--bg); }
+.prob-card > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.85rem 1rem; }
+.prob-card > summary::-webkit-details-marker { display: none; }
+.prob-card > summary::after { content: "▸"; grid-column: 2; grid-row: 1; color: var(--text-faint); transition: transform 0.15s; }
+.prob-card[open] > summary::after { transform: rotate(90deg); }
+.prob-card > summary:hover { background: var(--bg-hover); }
+.prob-card .pc-t { font-weight: 600; }
+.prob-card .pc-d { grid-column: 1; font-size: 0.88rem; color: var(--text-soft); }
+.prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
+.prob-card[open] > summary { border-bottom: 1px solid var(--border); }
+.prob-card > .statement { padding: 0.4rem 1rem 1rem; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
+p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
+.fb-comp::before { content: "+"; color: var(--text-faint); }
+td.fb-comp { color: var(--text-faint); font-weight: 600; white-space: nowrap; }
+/* Índex de la pàgina: una llista en dues columnes, sense caixes. */
+.dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
+.dist-index li { break-inside: avoid; margin: 0.15rem 0; }
+/* Per ampliar: llista d'enllaços amb el canal i la durada en gris. */
+.recursos { margin: 1.2rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
+.recursos h3 { font-size: 0.82rem; font-weight: 600; color: var(--text-soft); margin: 0 0 0.3rem; }
+.recursos ul { margin: 0; padding-left: 1.1rem; font-size: 0.92rem; }
+.recursos li { margin: 0.25rem 0; }
+.rec-meta { color: var(--text-faint); font-size: 0.84rem; }
+/* Mini-apps: un sol requadre neutre amb els controls, el gràfic i el resultat. */
+.mini-app { border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem 1rem 0.8rem; margin: 1rem 0 1.2rem; }
+.ma-ctls { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; align-items: center; margin-bottom: 0.4rem; font-size: 0.9rem; }
+.ma-ctl { display: flex; align-items: center; gap: 0.5rem; }
+.ma-ctl input[type=range] { width: 9rem; accent-color: var(--ap-teoria); }
+.ma-ctl input[type=text], .ma-ctl select, .ma-taula input { font: inherit; font-size: 0.9rem; padding: 0.2rem 0.4rem; border: 1px solid var(--border-strong); border-radius: 5px; background: var(--bg); color: var(--text); }
+.ma-lab { color: var(--text-soft); white-space: nowrap; }
+.ma-ctl { min-width: 0; max-width: 100%; }
+.ma-ctl select { min-width: 0; max-width: 100%; }
+.ma-lab b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ma-inv { margin-top: 0.3rem; }
+.ma-btn { padding: 0.25rem 0.8rem; font-size: 0.85rem; min-height: 0; height: auto; }
+.ma-svg { display: block; width: 100%; height: auto; max-height: 300px; }
+.ma-out { font-size: 0.9rem; color: var(--text-soft); line-height: 1.6; font-variant-numeric: tabular-nums; }
+.ma-out b { color: var(--ap-teoria-txt); }
+.ma-mal { color: var(--ap-compte-txt); }
+.ma-bien { color: var(--ap-exercici-txt); }
+.ma-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.5rem 1.5rem; }
+.ma-dos figure { margin: 0; }
+.ma-dos figcaption { font-size: 0.82rem; color: var(--text-faint); text-align: center; }
+.ma-taula { border-collapse: collapse; margin: 0 0 0.6rem; font-size: 0.9rem; display: block; max-width: 100%; overflow-x: auto; }
+.ma-taula th { text-align: left; padding: 0.2rem 0.6rem 0.2rem 0; color: var(--text-soft); font-weight: 500; white-space: nowrap; }
+.ma-taula td { padding: 0.15rem 0.2rem; }
+.ma-taula input { width: 3.6rem; text-align: center; }
+.ma-llegenda { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 2px; vertical-align: -1px; }
+.ma-ll-gris { background: var(--border-strong); }
+.ma-ll-on { background: var(--ap-teoria); opacity: 0.6; }
+/* SVG: colors del tema (gris neutre; índigo per al que es calcula). */
+.ch-eix { stroke: var(--text-faint); stroke-width: 1; }
+.ch-guia { stroke: var(--border); stroke-width: 1; }
+.ch-txt { fill: var(--text-faint); font-size: 11px; font-family: var(--font); }
+.ch-txt-on { fill: var(--ap-teoria-txt); }
+.ch-barra { fill: var(--border-strong); }
+.ch-barra.on { fill: var(--ap-teoria); }
+.ch-barra-clara { opacity: 0.8; }
+.ch-transp { opacity: 0.55; }
+.ch-corba { fill: none; stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-gris { stroke: var(--text-faint); stroke-dasharray: 4 3; }
+.ch-area { fill: var(--ap-teoria); opacity: 0.25; }
+.ch-mitjana { stroke: var(--ap-teoria); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-esgla { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-punt { fill: var(--ap-teoria); }
+.ch-punt-obert { fill: var(--bg); stroke: var(--ap-teoria); stroke-width: 1.5; }
+/* Taula de resum */
+.dist-taula-wrap { overflow-x: auto; }
+/* Una línia amb els passos de la CG50 dins d'una resolució */
+.cg-l { font-size: 0.9rem; color: var(--text-soft); }
+/* Una tecla de la CG50 */
+.cg { display: inline-block; font-family: var(--mono); font-size: 0.78em; padding: 0.05em 0.4em; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 4px; background: var(--bg); color: var(--text); white-space: nowrap; }
+.dist-taula { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.dist-taula th, .dist-taula td { padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+.dist-taula th { font-size: 0.82rem; color: var(--text-soft); font-weight: 600; }
+</style>
+<style>.apart > details > summary .stmt { flex: 1; overflow-x: auto; }
+/* Una fracció sola sobresurt uns px per sota de la línia; sense això, l'overflow-x hi posa una barra de desplaçament vertical. */
+.apart > details > summary .stmt { overflow-y: hidden; padding-bottom: 0.6em; margin-bottom: -0.6em; }
+.apart-solution > :first-child { margin-top: 0.2rem; }
+</style>
+<link rel="stylesheet" href="/assets/css/apunts.css?v=202612101907">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexreyes.es/en/aula/ib-ai-hl/apuntes/u14-tests/examen/">
+<meta property="og:title" content="Exam level · Statistical tests · IB Math AI HL">
+<meta property="og:description" content="IB Math AI HL notes, statistical tests: solved Paper 2 style problems.">
+<meta property="og:image" content="https://alexreyes.es/og-image.jpg">
+<meta property="og:site_name" content="alexreyes.es">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Exam level · Statistical tests · IB Math AI HL">
+<meta name="twitter:description" content="IB Math AI HL notes, statistical tests: solved Paper 2 style problems.">
+<meta name="twitter:image" content="https://alexreyes.es/og-image.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://alexreyes.es/en/"}, {"@type": "ListItem", "position": 2, "name": "Teaching", "item": "https://alexreyes.es/en/docencia/"}, {"@type": "ListItem", "position": 3, "name": "IB Math AI", "item": "https://alexreyes.es/en/docencia/ib-ai/"}, {"@type": "ListItem", "position": 4, "name": "Statistical tests", "item": "https://alexreyes.es/en/aula/ib-ai-hl/apuntes/u14-tests/"}, {"@type": "ListItem", "position": 5, "name": "Exam level", "item": "https://alexreyes.es/en/aula/ib-ai-hl/apuntes/u14-tests/examen/"}]}, {"@type": "LearningResource", "name": "Exam level", "url": "https://alexreyes.es/en/aula/ib-ai-hl/apuntes/u14-tests/examen/", "inLanguage": "en", "learningResourceType": "Apuntes", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Àlex Reyes", "url": "https://alexreyes.es/cv/"}, "publisher": {"@type": "Person", "name": "Àlex Reyes"}, "description": "IB Math AI HL notes, statistical tests: solved Paper 2 style problems."}]}</script>
+<link rel="canonical" href="https://alexreyes.es/en/aula/ib-ai-hl/apuntes/u14-tests/examen/">
+<link rel="alternate" hreflang="es" href="https://alexreyes.es/aula/ib-ai-hl/apuntes/u14-tests/examen/">
+<link rel="alternate" hreflang="ca" href="https://alexreyes.es/ca/aula/ib-ai-hl/apuntes/u14-tests/examen/">
+<link rel="alternate" hreflang="en" href="https://alexreyes.es/en/aula/ib-ai-hl/apuntes/u14-tests/examen/">
+<link rel="alternate" hreflang="x-default" href="https://alexreyes.es/aula/ib-ai-hl/apuntes/u14-tests/examen/">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav>
+  <div class="nav-inner">
+    <a href="/en/" class="nav-brand">alexreyes.es</a>
+    <div class="nav-links">
+      <a href="/en/docencia/" class="nav-active">Teaching</a>
+      <a href="/en/doctorado/">PhD</a>
+      <a href="/en/notas/">Outreach</a>
+      <a href="/en/cv/">CV</a>
+      <a href="/en/contacto/">Contact</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-sw"><a href="/aula/ib-ai-hl/apuntes/u14-tests/examen/">ES</a><span class="lang-sep">&middot;</span><a href="/ca/aula/ib-ai-hl/apuntes/u14-tests/examen/">CA</a><span class="lang-sep">&middot;</span><a href="/en/aula/ib-ai-hl/apuntes/u14-tests/examen/" class="lang-active">EN</a></div>
+      <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="container" style="padding-top:1.5rem;padding-bottom:5rem">
+
+    <div class="breadcrumb">
+      <a href="/en/">Home</a><span class="sep">/</span>
+      <a href="/en/docencia/">Teaching</a><span class="sep">/</span>
+      <a href="/en/docencia/ib-ai/">IB Math AI</a><span class="sep">/</span>
+      <a id="bc-apunts" href="/en/aula/ib-ai-hl/apuntes/#u14-tests-estadisticos">Notes</a><span class="sep">/</span>
+      <a href="/en/aula/ib-ai-hl/apuntes/u14-tests/">Statistical tests</a><span class="sep">/</span>
+      <span class="current">Exam level</span>
+    </div>
+
+    <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
+      <div class="apunt-meta-row">
+        <span class="section-label">IB Math AI HL · U14 · Statistical tests</span>
+        <span class="tag tag-orange">Unit theory</span>
+      </div>
+      <h1 style="margin:0">Exam level</h1>
+      <p style="color:var(--text-soft);margin:0.5rem 0 0;font-size:0.95rem">Four Paper 2 style problems, with every solution and markscheme marks.</p>
+    </div>
+    <!-- pdf-toolbar: off -->
+
+    <article class="question-block" style="border:none;padding:0;background:none">
+
+      <section class="apunt-section">
+
+        <p class="note">Four original Paper 2 style problems with the solution to each part and marks as in an IB markscheme (M: method, A: answer, R: reasoning). Round to $3$ significant figures, but carry unrounded values. Last year's exam for this unit is in <a href="/en/aula/ib-ai-hl/examenes/2426-ib2-u14/">Exams</a>.</p>
+
+
+        <details class="prob-card">
+          <summary><span class="pc-t">Problem 1 · Bike sharing <span class="nivel n3" title="Level 3">Level 3 ●●●</span></span><span class="pc-d">$\chi^2$ for independence and goodness of fit</span><span class="pc-p">Maximum mark · 17 marks</span></summary>
+          <div class="statement">
+        <div class="context">
+          <p>A city council wants to know whether use of its bike-sharing scheme depends on age. It asks $230$ randomly chosen residents and obtains the following table.</p>
+          <p><table class="scale-table" style="margin:0.8rem auto;width:auto"><thead><tr><th></th><th>Frequent</th><th>Occasional</th><th>Never</th><th>Total</th></tr></thead><tbody><tr><td>18–30</td><td>38</td><td>22</td><td>10</td><td>70</td></tr><tr><td>31–50</td><td>30</td><td>35</td><td>25</td><td>90</td></tr><tr><td>Over 50</td><td>12</td><td>23</td><td>35</td><td>70</td></tr><tr><td>Total</td><td>80</td><td>80</td><td>70</td><td>230</td></tr></tbody></table></p>
+        </div>
+        <ol class="apartados">
+          <li>Write down the hypotheses for a $\chi^2$ test for independence. <span class="apartado-puntos">2 marks</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Show the solution</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$H_0$: bike use is independent of age</div><span class="ms-mark">A1</span></div>
+                <div class="ms-line"><div>$H_1$: bike use is not independent of age</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Answer:</strong> independence against dependence, in context</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Show that the expected frequency of frequent users aged 18–30 is $24.3$, to three significant figures. <span class="apartado-puntos">2 marks</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Show the solution</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$f_e=\dfrac{70\times 80}{230}$</div><span class="ms-mark">M1</span></div>
+                <div class="ms-line"><div>$=24.347\ldots\approx 24.3$</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Answer:</strong> $24.3$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Write down the number of degrees of freedom. <span class="apartado-puntos">1 marks</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Show the solution</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$\nu=(3-1)(3-1)=4$</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Answer:</strong> $4$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Find the value of $\chi^2_{calc}$ and the $p$-value. <span class="apartado-puntos">2 marks</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Show the solution</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>CG50: STAT → TEST → CHI → 2WAY, with the observed table in Mat A</div><span class="ms-mark">(M1)</span></div>
+                <div class="ms-line"><div>$\chi^2_{calc}=29.7$</div><span class="ms-mark">A1</span></div>
+                <div class="ms-line"><div>$p=5.58\times10^{-6}$</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Answer:</strong> $\chi^2_{calc}=29.7$, $p=5.58\times10^{-6}$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>State the conclusion of the test at the $5\%$ significance level. Justify your answer. <span class="apartado-puntos">2 marks</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Show the solution</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$p=5.58\times10^{-6}&lt;0.05$ (or $29.7&gt;9.49$)</div><span class="ms-mark">R1</span></div>
+                <div class="ms-line"><div>Reject $H_0$: bike use depends on age</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Answer:</strong> there is evidence that use depends on age</div>
+              </div>
+            </details></div>
+          </li>
+        </ol>
+        <p>At a station in the centre, the rentals in a randomly chosen week are counted.</p>
+        <table class="scale-table" style="margin:0.8rem auto;width:auto"><thead><tr><th>Day</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr></thead><tbody><tr><td>Rentals</td><td>52</td><td>41</td><td>38</td><td>45</td><td>64</td></tr></tbody></table>
+        <p>The scheme’s technician believes rentals are spread equally over the five days.</p>
+        <ol class="apartados" style="counter-reset: apartado 5">
+          <li>Carry out a goodness of fit test at the $5\%$ level to check whether the technician is right. <span class="apartado-puntos">6 marks</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Show the solution</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$H_0$: rentals are spread equally over the five days; $H_1$: they are not</div><span class="ms-mark">A1</span></div>
+                <div class="ms-line"><div>Expected frequencies: $240\div 5=48$ each day</div><span class="ms-mark">M1</span></div>
+                <div class="ms-line"><div>$\nu=5-1=4$</div><span class="ms-mark">A1</span></div>
+                <div class="ms-line"><div>$\chi^2_{calc}=8.96$, $p=0.0621$</div><span class="ms-mark">A1A1</span></div>
+                <div class="ms-line"><div>$0.0621&gt;0.05$: do not reject $H_0$; there is not enough evidence that rentals depend on the day</div><span class="ms-mark">R1</span></div>
+                <div class="math-block"><strong>Answer:</strong> $p=0.0621$: the technician may be right</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Friday looks like a busier day. Explain why the result of the previous part does not contradict this. <span class="apartado-puntos">2 marks</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Show the solution</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>Not rejecting $H_0$ does not prove $H_0$ is true</div><span class="ms-mark">R1</span></div>
+                <div class="ms-line"><div>with a single week ($240$ rentals) the difference may be due to chance; more data are needed</div><span class="ms-mark">R1</span></div>
+                <div class="math-block"><strong>Answer:</strong> the data are not enough to claim it</div>
+              </div>
+            </details></div>
+          </li>
+        </ol>
+
+          </div>
+        </details>
+
+        <details class="prob-card">
+          <summary><span class="pc-t">Problem 2 · Home delivery <span class="nivel n3" title="Level 3">Level 3 ●●●</span></span><span class="pc-d">$t$-test, confidence interval and paired $t$-test</span><span class="pc-p">Maximum mark · 17 marks</span></summary>
+          <div class="statement">
+        <div class="context">
+          <p>A home delivery company advertises that its orders arrive in $30$ minutes on average. A consumer group suspects it takes longer and records the time, in minutes, of $12$ randomly chosen orders:</p>
+          <p>$$31.5\quad 28.2\quad 34.0\quad 33.1\quad 29.8\quad 35.6\quad 32.4\quad 30.9\quad 36.2\quad 31.1\quad 33.8\quad 32.7$$</p>
+          <p>Delivery time is assumed to be normally distributed.</p>
+        </div>
+        <ol class="apartados">
+          <li>Find the sample mean and an unbiased estimate of the population variance. <span class="apartado-puntos">3 marks</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Show the solution</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$\bar x=32.4$ min</div><span class="ms-mark">A1</span></div>
+                <div class="ms-line"><div>$s_{n-1}=2.314\ldots$</div><span class="ms-mark">(M1)</span></div>
+                <div class="ms-line"><div>$s_{n-1}^2=5.36$</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Answer:</strong> $\bar x=32.4$, $s_{n-1}^2=5.36$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Explain why a $t$-test is used rather than a $z$-test. <span class="apartado-puntos">1 marks</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Show the solution</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>The population variance is unknown (it is estimated from the sample)</div><span class="ms-mark">R1</span></div>
+                <div class="math-block"><strong>Answer:</strong> $\sigma$ unknown</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Carry out the test at the $1\%$ significance level. State the hypotheses, the $p$-value and the conclusion in context. <span class="apartado-puntos">5 marks</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Show the solution</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$H_0:\ \mu=30$; $H_1:\ \mu&gt;30$</div><span class="ms-mark">A1A1</span></div>
+                <div class="ms-line"><div>CG50: t 1-SAMPLE, μ&gt;μ0, from the list</div><span class="ms-mark">(M1)</span></div>
+                <div class="ms-line"><div>$t=3.65$, $p=0.00189$</div><span class="ms-mark">A1</span></div>
+                <div class="ms-line"><div>$0.00189&lt;0.01$: reject $H_0$; there is evidence that delivery takes more than $30$ minutes on average</div><span class="ms-mark">R1</span></div>
+                <div class="math-block"><strong>Answer:</strong> $p=0.00189$: the consumer group is right</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Find a $95\%$ confidence interval for the mean delivery time. <span class="apartado-puntos">2 marks</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Show the solution</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>CG50: INTR → t → 1-SAMPLE, C-Level $0.95$</div><span class="ms-mark">(M1)</span></div>
+                <div class="ms-line"><div>$(31.0;\ 33.9)$</div><span class="ms-mark">A1A1</span></div>
+                <div class="math-block"><strong>Answer:</strong> $31.0&lt;\mu&lt;33.9$</div>
+              </div>
+            </details></div>
+          </li>
+        </ol>
+        <p>The company trials a new routing system. Eight riders make the same test delivery with the old route and with the new one; the times, in minutes, are:</p>
+        <table class="scale-table" style="margin:0.8rem auto;width:auto"><thead><tr><th>Rider</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th></tr></thead><tbody><tr><td>Old route</td><td>$34.1$</td><td>$31.0$</td><td>$36.5$</td><td>$29.8$</td><td>$33.2$</td><td>$35.0$</td><td>$32.6$</td><td>$30.4$</td></tr><tr><td>New route</td><td>$31.8$</td><td>$30.2$</td><td>$33.9$</td><td>$29.9$</td><td>$31.0$</td><td>$33.4$</td><td>$31.9$</td><td>$28.7$</td></tr></tbody></table>
+        <ol class="apartados" style="counter-reset: apartado 4">
+          <li>Explain why a paired $t$-test is appropriate. <span class="apartado-puntos">1 marks</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Show the solution</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>Each rider does both routes: the two measurements come from the same individuals</div><span class="ms-mark">R1</span></div>
+                <div class="math-block"><strong>Answer:</strong> paired data</div>
+              </div>
+            </details></div>
+          </li>
+          <li>With $d=\text{old}-\text{new}$, test at the $5\%$ level whether the new route reduces the mean time. <span class="apartado-puntos">5 marks</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Show the solution</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$H_0:\ \mu_d=0$; $H_1:\ \mu_d&gt;0$</div><span class="ms-mark">A1A1</span></div>
+                <div class="ms-line"><div>Differences in a list; t 1-SAMPLE, μ&gt;0</div><span class="ms-mark">(M1)</span></div>
+                <div class="ms-line"><div>$\bar d=1.475$, $t=4.48$, $p=0.00144$</div><span class="ms-mark">A1</span></div>
+                <div class="ms-line"><div>$0.00144&lt;0.05$: reject $H_0$; the new route reduces the mean time</div><span class="ms-mark">R1</span></div>
+                <div class="math-block"><strong>Answer:</strong> $p=0.00144$: the new route is faster</div>
+              </div>
+            </details></div>
+          </li>
+        </ol>
+
+          </div>
+        </details>
+
+        <details class="prob-card">
+          <summary><span class="pc-t">Problem 3 · Faulty bulbs <span class="nivel n3" title="Level 3">Level 3 ●●●</span></span><span class="pc-d">Binomial test, critical region, type II error and Poisson test</span><span class="pc-p">Maximum mark · 17 marks</span></summary>
+          <div class="statement">
+        <div class="context">
+          <p>An LED bulb factory claims that $5\%$ of its bulbs are faulty. A distributor believes the percentage is higher and, to check, examines a random sample of $60$ bulbs. Let $X$ be the number of faulty bulbs in the sample.</p>
+        </div>
+        <ol class="apartados">
+          <li>Write down the hypotheses and the distribution of $X$ if $H_0$ is true. <span class="apartado-puntos">3 marks</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Show the solution</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$H_0:\ p=0.05$; $H_1:\ p&gt;0.05$</div><span class="ms-mark">A1A1</span></div>
+                <div class="ms-line"><div>$X\sim B(60;\ 0.05)$</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Answer:</strong> $X\sim B(60;\ 0.05)$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Find the critical region for a test at the $5\%$ level. <span class="apartado-puntos">3 marks</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Show the solution</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$P(X\ge 6)=0.0787&gt;0.05$</div><span class="ms-mark">(M1)</span></div>
+                <div class="ms-line"><div>$P(X\ge 7)=0.0297&lt;0.05$</div><span class="ms-mark">A1</span></div>
+                <div class="ms-line"><div>$X\ge 7$</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Answer:</strong> $X\ge 7$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Write down the actual significance level of the test. <span class="apartado-puntos">1 marks</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Show the solution</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$P(X\ge 7\mid p=0.05)=0.0297$</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Answer:</strong> $2.97\,\%$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>There are $6$ faulty bulbs in the sample. State the conclusion of the test in context. <span class="apartado-puntos">2 marks</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Show the solution</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$6$ is not in the critical region</div><span class="ms-mark">R1</span></div>
+                <div class="ms-line"><div>Do not reject $H_0$: there is not enough evidence that more than $5\%$ are faulty</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Answer:</strong> the factory's claim is not rejected</div>
+              </div>
+            </details></div>
+          </li>
+          <li>In fact, $10\%$ of the bulbs are faulty. Find the probability of making a type II error with this test. <span class="apartado-puntos">3 marks</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Show the solution</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>Type II: not rejecting $H_0$ when it is false, $X\le 6$</div><span class="ms-mark">(M1)</span></div>
+                <div class="ms-line"><div>$X\sim B(60;\ 0.1)$</div><span class="ms-mark">(M1)</span></div>
+                <div class="ms-line"><div>$P(X\le 6)=0.606$</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Answer:</strong> $0.606$</div>
+              </div>
+            </details></div>
+          </li>
+        </ol>
+        <p>The factory receives $3$ complaints per week on average. After changing supplier it receives $19$ complaints in the following $4$ weeks.</p>
+        <ol class="apartados" style="counter-reset: apartado 5">
+          <li>Test at the $5\%$ level whether the mean number of complaints has increased. State your assumption. <span class="apartado-puntos">5 marks</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Show the solution</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>Complaints arrive independently at a constant rate (Poisson model)</div><span class="ms-mark">R1</span></div>
+                <div class="ms-line"><div>$Y$ = complaints in 4 weeks; $H_0:\ m=12$; $H_1:\ m&gt;12$</div><span class="ms-mark">A1</span></div>
+                <div class="ms-line"><div>$P(Y\ge 19\mid m=12)=1-P(Y\le 18)$</div><span class="ms-mark">(M1)</span></div>
+                <div class="ms-line"><div>$=0.0374$</div><span class="ms-mark">A1</span></div>
+                <div class="ms-line"><div>$0.0374&lt;0.05$: reject $H_0$; there is evidence that complaints have increased</div><span class="ms-mark">R1</span></div>
+                <div class="math-block"><strong>Answer:</strong> $p=0.0374$: they have increased</div>
+              </div>
+            </details></div>
+          </li>
+        </ol>
+
+          </div>
+        </details>
+
+        <details class="prob-card">
+          <summary><span class="pc-t">Problem 4 · Traffic and pollution <span class="nivel n3" title="Level 3">Level 3 ●●●</span></span><span class="pc-d">Spearman, Pearson, correlation test and causation</span><span class="pc-p">Maximum mark · 12 marks</span></summary>
+          <div class="statement">
+        <div class="context">
+          <p>A group of students measures traffic and nitrogen dioxide concentration in eight streets of their neighbourhood, at the same time of day.</p>
+          <p><table class="scale-table" style="margin:0.8rem auto;width:auto"><thead><tr><th>Street</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th></tr></thead><tbody><tr><td>Vehicles per hour, $v$</td><td>120</td><td>340</td><td>560</td><td>210</td><td>890</td><td>450</td><td>700</td><td>280</td></tr><tr><td>NO$_2$ ($\mu$g/m³), $c$</td><td>18</td><td>29</td><td>41</td><td>26</td><td>58</td><td>30</td><td>47</td><td>31</td></tr></tbody></table></p>
+        </div>
+        <ol class="apartados">
+          <li>Find Spearman's rank correlation coefficient, $r_s$. <span class="apartado-puntos">3 marks</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Show the solution</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>Ranks of $v$: $1,4,6,2,8,5,7,3$; ranks of $c$: $1,3,6,2,8,4,7,5$</div><span class="ms-mark">M1A1</span></div>
+                <div class="ms-line"><div>$r_s=0.929$</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Answer:</strong> $r_s=0.929$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Interpret the value of $r_s$ in context. <span class="apartado-puntos">1 marks</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Show the solution</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>Very strong increasing association: streets with more traffic tend to have more NO$_2$</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Answer:</strong> very strong increasing monotonic relationship</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Find the Pearson product-moment correlation coefficient, $r$. <span class="apartado-puntos">1 marks</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Show the solution</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$r=0.976$</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Answer:</strong> $r=0.976$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Test at the $1\%$ level whether there is positive correlation between traffic and NO$_2$. State your assumption. <span class="apartado-puntos">5 marks</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Show the solution</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>The data come from a bivariate normal distribution</div><span class="ms-mark">R1</span></div>
+                <div class="ms-line"><div>$H_0:\ \rho=0$; $H_1:\ \rho&gt;0$</div><span class="ms-mark">A1</span></div>
+                <div class="ms-line"><div>CG50: TEST → t → REG, β&amp;ρ &gt;0</div><span class="ms-mark">(M1)</span></div>
+                <div class="ms-line"><div>$p=1.61\times10^{-5}$</div><span class="ms-mark">A1</span></div>
+                <div class="ms-line"><div>$p&lt;0.01$: reject $H_0$; there is positive correlation between traffic and NO$_2$</div><span class="ms-mark">R1</span></div>
+                <div class="math-block"><strong>Answer:</strong> $p=1.61\times10^{-5}$: positive correlation</div>
+              </div>
+            </details></div>
+          </li>
+          <li>A resident concludes that “traffic causes the neighbourhood’s NO$_2$”. Comment on this claim. <span class="apartado-puntos">2 marks</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Show the solution</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>Correlation does not imply causation: the test only shows association</div><span class="ms-mark">R1</span></div>
+                <div class="ms-line"><div>There are other factors (heating, wind, narrow streets) and only eight streets measured once</div><span class="ms-mark">R1</span></div>
+                <div class="math-block"><strong>Answer:</strong> it is plausible, but the test does not prove it</div>
+              </div>
+            </details></div>
+          </li>
+        </ol>
+
+          </div>
+        </details>
+      </section>
+
+      <nav class="exam-nav" id="apunt-nav" aria-label="Notes navigation" style="margin-top:2.5rem">
+        <a class="prev" href="/en/aula/ib-ai-hl/apuntes/u14-tests/resumen/" title="Summary">&larr; Summary</a>
+        <a class="index" href="/en/aula/ib-ai-hl/apuntes/u14-tests/">Contents</a>
+      </nav>
+
+    </article>
+
+  </div>
+
+  <aside class="ibo-disclaimer">
+  <p><strong>Aviso · Notice:</strong> Este material ha sido desarrollado de forma independiente y no está aprobado, patrocinado ni endorsado por la International Baccalaureate Organization. <em>This work has been developed independently from and is not endorsed by the International Baccalaureate Organization.</em></p>
+  <p class="ibo-disclaimer-marks">"International Baccalaureate®", "IB Diploma Programme®", "Bachillerato Internacional®" y "IB®" son marcas registradas de la International Baccalaureate Organization.</p>
+</aside>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <span><strong>Àlex Reyes</strong> &middot; Mathematics, teaching and PhD</span>
+      <span>Barcelona &middot; &copy; 2026 Àlex Reyes &middot; <a href="/assets/NOTICES.txt" style="color:inherit">Licences</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){document.querySelector("nav").classList.toggle("open");}
+function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('theme',n);}
+</script>
+<script defer src="/assets/js/search.js?v=202612162107"></script>
+
+<script>
+// Si s'hi ha arribat des d'una unitat concreta, les migues hi tornen.
+(function(){var f=new URLSearchParams(location.search).get('from');if(!f)return;var a=document.getElementById('bc-apunts');if(a)a.href=a.href.split('#')[0]+'#'+encodeURIComponent(f);})();
+</script>
+<script defer src="/aula/ib-ai-hl/apuntes/u14-tests/tests.js?v=202612171900"></script>
+<!-- diapos:start --><script defer src="/assets/js/diapositivas.js?v=202612171751" data-pdf="/en/aula/ib-ai-hl/apuntes/u14-tests/examen/examen-slides.pdf"></script><!-- diapos:end -->
+</body>
+</html>
