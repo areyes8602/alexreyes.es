@@ -518,6 +518,9 @@ salida es un error, como un enlace roto.
   final, notas de «Comprobación» y trucos que citan el apartado.
 - **No** se pliegan los ejemplos de teoría («Ejemplo resuelto», «Exemple
   guiat»): son parte de la explicación.
+  Excepción: en la «Teoría de la unidad» (apuntes fijos, `apuntes_fijos` / `teoria`)
+  la resolución de cada ejemplo va plegada, porque Àlex lo pidió así (13/12/2026)
+  para que el alumno lo intente antes de mirar.
 - Deberes pendientes: la solución puede publicarse ya, siempre plegada.
 
 Comprobación antes de subir (devuelve 1 si hay alguna solución a la vista o
