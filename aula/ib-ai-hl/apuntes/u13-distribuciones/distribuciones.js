@@ -229,7 +229,14 @@
     var r = el('input', { type: 'range', min: min, max: max, step: pas, value: val });
     lab.appendChild(s); lab.appendChild(r); cont.appendChild(lab);
     var b = s.querySelector('b');
-    var pinta = function () { b.textContent = fmt(Number(r.value), dec === undefined ? 2 : dec); };
+    var d = dec === undefined ? 2 : dec;
+    var pinta = function () { b.textContent = fmt(Number(r.value), d); };
+    // L'etiqueta té sempre l'amplada del valor més llarg: si canviés mentre s'arrossega, el
+    // lliscador es mouria sota el cursor i el valor saltaria endavant i enrere.
+    s.style.display = 'inline-block';
+    var mx = 0;
+    [min, max, val, Number(min) + Number(pas), Number(max) - Number(pas)].forEach(function (m) { b.textContent = fmt(Number(m), d); mx = Math.max(mx, s.getBoundingClientRect().width); });
+    s.style.minWidth = mx ? Math.ceil(mx + 2) + 'px' : (String(etiqueta).replace(/<[^>]*>/g, '').length + 9) + 'ch';
     r.addEventListener('input', pinta); pinta();
     return { el: r, get v() { return Number(r.value); } };
   }

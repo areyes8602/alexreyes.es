@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es" data-versions="es=/aula/ccss-1btl/apuntes/funcions-elementals-2/03-creixement-exponencial/ ca=/ca/aula/ccss-1btl/apuntes/funcions-elementals-2/03-creixement-exponencial/ en=/en/aula/ccss-1btl/apuntes/funcions-elementals-2/03-creixement-exponencial/">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3. Crecimiento y decrecimiento exponencial · Funciones elementales II · Mat. Aplicadas CCSS 1.º BTL</title>
+<meta name="description" content="Teoría de Funciones elementales II (1.º BTL CCSS): el crecimiento y el decrecimiento exponencial.">
+<meta name="robots" content="index, follow">
+<script>(function(){var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);else document.documentElement.setAttribute('data-theme','light');})();</script>
+<script src="/assets/js/lang-persist.js?v=202612102213"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous"></noscript>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="/style.css?v=202612102213">
+<link rel="stylesheet" href="/assets/css/aula.css?v=202612102213">
+<link rel="stylesheet" href="/assets/css/examenes.css?v=202612102213">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+/* Per ampliar: cada recurs amb la seva icona (vídeo o web interactiva). */
+.recursos ul { list-style: none; padding-left: 0; }
+.recursos li { display: grid; grid-template-columns: 1.6rem 1fr; column-gap: 0.4rem; align-items: start; margin: 0.45rem 0; }
+.recursos li a { font-weight: 500; }
+.rec-ic { width: 1.25rem; height: 1.25rem; margin-top: 0.1rem; color: var(--text-faint); grid-row: span 2; }
+.rec-video .rec-ic { color: #dc2626; }
+.rec-web .rec-ic { color: var(--ap-teoria); }
+.rec-meta { grid-column: 2; display: block; }
+/* Temari oficial, quadernet de fórmules i casos */
+.temario { font-size: 0.88rem; color: var(--text-soft); margin: -0.4rem 0 1.2rem; }
+.temario .tm { display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--ap-teoria); border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35rem; margin-right: 0.3rem; }
+.fb { font-size: 0.8rem; margin: -0.2rem 0 0.7rem; color: var(--text-soft); }
+.fb::before { display: inline-block; width: 1.1em; font-weight: 700; }
+.fb-si::before { content: "✓"; color: #15803d; }
+.fb-no::before { content: "!"; color: #b45309; }
+span.fb { display: inline; margin: 0 0 0 0.3rem; }
+td.fb-si, td.fb-no { font-weight: 600; white-space: nowrap; }
+td.fb-si { color: #15803d; } td.fb-no { color: #b45309; }
+h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+.caso-met { color: var(--text-soft); margin: 0.3rem 0 0.8rem; }
+.example-box h3 .tipo { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); margin-left: 0.4rem; }
+.formules-clau td:first-child { white-space: nowrap; }
+.ficha-prob .statement { margin-top: 0.6rem; }
+/* Mini-app d'intervals */
+.ch-mu { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-int { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-int.fora { stroke: #dc2626; }
+.ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
+.ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
+.ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
+/* Problemes d'examen: plegats com a targetes */
+.prob-card { border: 1px solid var(--border-strong); border-left: 4px solid #d97706; border-radius: 8px; margin: 0.8rem 0; background: var(--bg); }
+.prob-card > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.85rem 1rem; }
+.prob-card > summary::-webkit-details-marker { display: none; }
+.prob-card > summary::after { content: "▸"; grid-column: 2; grid-row: 1; color: var(--text-faint); transition: transform 0.15s; }
+.prob-card[open] > summary::after { transform: rotate(90deg); }
+.prob-card > summary:hover { background: var(--bg-hover); }
+.prob-card .pc-t { font-weight: 600; }
+.prob-card .pc-d { grid-column: 1; font-size: 0.88rem; color: var(--text-soft); }
+.prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
+.prob-card[open] > summary { border-bottom: 1px solid var(--border); }
+.prob-card > .statement { padding: 0.4rem 1rem 1rem; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
+p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
+.fb-comp::before { content: "+"; color: var(--text-faint); }
+td.fb-comp { color: var(--text-faint); font-weight: 600; white-space: nowrap; }
+/* Índex de la pàgina: una llista en dues columnes, sense caixes. */
+.dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
+.dist-index li { break-inside: avoid; margin: 0.15rem 0; }
+/* Per ampliar: llista d'enllaços amb el canal i la durada en gris. */
+.recursos { margin: 1.2rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
+.recursos h3 { font-size: 0.82rem; font-weight: 600; color: var(--text-soft); margin: 0 0 0.3rem; }
+.recursos ul { margin: 0; padding-left: 1.1rem; font-size: 0.92rem; }
+.recursos li { margin: 0.25rem 0; }
+.rec-meta { color: var(--text-faint); font-size: 0.84rem; }
+/* Mini-apps: un sol requadre neutre amb els controls, el gràfic i el resultat. */
+.mini-app { border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem 1rem 0.8rem; margin: 1rem 0 1.2rem; }
+.ma-ctls { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; align-items: center; margin-bottom: 0.4rem; font-size: 0.9rem; }
+.ma-ctl { display: flex; align-items: center; gap: 0.5rem; }
+.ma-ctl input[type=range] { width: 9rem; accent-color: var(--ap-teoria); }
+.ma-ctl input[type=text], .ma-ctl select, .ma-taula input { font: inherit; font-size: 0.9rem; padding: 0.2rem 0.4rem; border: 1px solid var(--border-strong); border-radius: 5px; background: var(--bg); color: var(--text); }
+.ma-lab { color: var(--text-soft); white-space: nowrap; }
+.ma-ctl { min-width: 0; max-width: 100%; }
+.ma-ctl select { min-width: 0; max-width: 100%; }
+.ma-lab b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ma-inv { margin-top: 0.3rem; }
+.ma-btn { padding: 0.25rem 0.8rem; font-size: 0.85rem; min-height: 0; height: auto; }
+.ma-svg { display: block; width: 100%; height: auto; max-height: 300px; }
+.ma-out { font-size: 0.9rem; color: var(--text-soft); line-height: 1.6; font-variant-numeric: tabular-nums; }
+.ma-out b { color: var(--ap-teoria-txt); }
+.ma-mal { color: var(--ap-compte-txt); }
+.ma-bien { color: var(--ap-exercici-txt); }
+.ma-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.5rem 1.5rem; }
+.ma-dos figure { margin: 0; }
+.ma-dos figcaption { font-size: 0.82rem; color: var(--text-faint); text-align: center; }
+.ma-taula { border-collapse: collapse; margin: 0 0 0.6rem; font-size: 0.9rem; display: block; max-width: 100%; overflow-x: auto; }
+.ma-taula th { text-align: left; padding: 0.2rem 0.6rem 0.2rem 0; color: var(--text-soft); font-weight: 500; white-space: nowrap; }
+.ma-taula td { padding: 0.15rem 0.2rem; }
+.ma-taula input { width: 3.6rem; text-align: center; }
+.ma-llegenda { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 2px; vertical-align: -1px; }
+.ma-ll-gris { background: var(--border-strong); }
+.ma-ll-on { background: var(--ap-teoria); opacity: 0.6; }
+/* SVG: colors del tema (gris neutre; índigo per al que es calcula). */
+.ch-eix { stroke: var(--text-faint); stroke-width: 1; }
+.ch-guia { stroke: var(--border); stroke-width: 1; }
+.ch-txt { fill: var(--text-faint); font-size: 11px; font-family: var(--font); }
+.ch-txt-on { fill: var(--ap-teoria-txt); }
+.ch-barra { fill: var(--border-strong); }
+.ch-barra.on { fill: var(--ap-teoria); }
+.ch-barra-clara { opacity: 0.8; }
+.ch-transp { opacity: 0.55; }
+.ch-corba { fill: none; stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-gris { stroke: var(--text-faint); stroke-dasharray: 4 3; }
+.ch-area { fill: var(--ap-teoria); opacity: 0.25; }
+.ch-mitjana { stroke: var(--ap-teoria); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-esgla { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-punt { fill: var(--ap-teoria); }
+.ch-punt-obert { fill: var(--bg); stroke: var(--ap-teoria); stroke-width: 1.5; }
+/* Taula de resum */
+.dist-taula-wrap { overflow-x: auto; }
+/* Una línia amb els passos de la CG50 dins d'una resolució */
+.cg-l { font-size: 0.9rem; color: var(--text-soft); }
+/* Una tecla de la CG50 */
+.cg { display: inline-block; font-family: var(--mono); font-size: 0.78em; padding: 0.05em 0.4em; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 4px; background: var(--bg); color: var(--text); white-space: nowrap; }
+.dist-taula { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.dist-taula th, .dist-taula td { padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+.dist-taula th { font-size: 0.82rem; color: var(--text-soft); font-weight: 600; }
+</style>
+<style>
+/* Gràfiques completes (SVG propi): colors com a les classes de l'Àlex. */
+/* Mini-apps de llenguatge algebraic */
+.al-tr-op { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0; }
+.al-tr-op .ma-btn.ok { background: #dcfce7; border-color: #16a34a; color: #166534; }
+.al-tr-op .ma-btn.ko { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+.al-enun { font-size: 1.05rem; margin: 0.4rem 0; }
+.ma-svg.al-fx { max-width: 520px; display: block; margin: 0 auto; }
+.al-fx .fx-x2 { fill: #c7d2fe; } .al-fx .fx-x { fill: #bbf7d0; } .al-fx .fx-1 { fill: #fde68a; }
+.al-fx rect { stroke: var(--text); stroke-width: 1; } .al-fx .fx-neg { fill: #fecaca; stroke: #dc2626; }
+.al-fx .fx-anul { opacity: 0.25; } .al-fx .fx-t { fill: #1f2937; font-size: 11px; font-weight: 600; }
+.ma-svg.al-ar { max-width: 460px; display: block; margin: 0 auto; }
+.al-ar rect { stroke: var(--text); stroke-width: 1; } .al-ar .ar-a { fill: #c7d2fe; } .al-ar .ar-b { fill: #bbf7d0; } .al-ar .ar-c { fill: #fde68a; }
+.al-ar .ar-t { fill: #1f2937; font-weight: 600; font-size: 12px; }
+.al-ar .ar-fig { fill: #e0e7ff; stroke: var(--ap-teoria); stroke-width: 2; } .al-ar .ar-forat { fill: var(--bg, #fff); stroke: var(--ap-teoria); stroke-width: 1.5; stroke-dasharray: 5 3; }
+.al-coef { color: #16a34a; } .al-lit { color: #ca8a04; }
+.al-pas { margin: 0.25rem 0; }
+.pl-rf-w { overflow-x: auto; margin: 0.4rem 0; }
+.pl-rf { border-collapse: collapse; margin: 0.3rem auto; font-variant-numeric: tabular-nums; }
+.pl-rf td { padding: 0.25em 0.6em; text-align: right; min-width: 2.4em; height: 1.6em; }
+.pl-rf td.rf-a { border-right: 1.5px solid currentColor; }
+.pl-rf tr.rf-sum td { border-top: 1.5px solid currentColor; }
+.pl-rf td.rf-nou { background: var(--ap-exemple-bg, #fef3c7); font-weight: 600; }
+.pl-rf td.rf-res { outline: 1.5px solid currentColor; outline-offset: -3px; }
+.pl-cand { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.4rem 0; }
+.pl-cand .ma-btn { min-width: 2.6rem; }
+.pl-cand .ma-btn.ok { background: #dcfce7; border-color: #16a34a; color: #166534; }
+.pl-cand .ma-btn.ko { background: #fee2e2; border-color: #dc2626; color: #991b1b; text-decoration: line-through; }
+.ma-svg.pl-nt { max-width: 440px; display: block; margin: 0 auto; }
+.pl-nt rect { stroke: var(--text); stroke-width: 1; }
+.pl-nt .nt-a { fill: #e0e7ff; } .pl-nt .nt-ab { fill: #fde68a; } .pl-nt .nt-b { fill: #bbf7d0; } .pl-nt .nt-off { fill: none; stroke-dasharray: 4 3; }
+.pl-nt .nt-t { fill: #1f2937; font-weight: 600; }
+/* Mini-apps d'equacions i sistemes */
+.ma-svg.eq-bal { max-width: 440px; display: block; margin: 0 auto; }
+.eq-peu { fill: var(--border-strong); }
+.eq-barra { stroke: var(--text-soft); stroke-width: 4; stroke-linecap: round; }
+.eq-fil { stroke: var(--text-faint); stroke-width: 1.5; }
+.eq-plat { fill: var(--ap-teoria-bg, #eef2ff); stroke: var(--ap-teoria); stroke-width: 1.5; }
+.eq-eix { fill: var(--text-soft); }
+.eq-hist { margin: 0.4rem 0; }
+.eq-pas { margin: 0.15rem 0; }
+.eq-op { display: inline-block; min-width: 3.2rem; font: 600 0.82rem/1 var(--font-mono, monospace); color: var(--ap-teoria-txt); }
+.eq-enun .math-block { margin: 0.3rem 0; }
+.eq-passos { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+.eq-passos li { margin: 0.2rem 0; }
+.ch-corba.eq-r1 { stroke: #db2777; } .ch-corba.eq-r2 { stroke: #2563eb; }
+.eq-punt-prova { fill: #dc2626; }
+.eq-fila { margin: 0 !important; }
+/* Passos d'un mètode, numerats com a les classes */
+.eq-metode { margin: 0.4rem 0; padding-left: 1.3rem; } .eq-metode li { margin: 0.25rem 0; }
+.eq-dues { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.2rem 1.4rem; }
+.fe-fig { margin: 1rem auto 1.2rem; text-align: center; }
+.fe-fig svg { max-width: 100%; height: auto; }
+.fe-fig figcaption { font-size: 0.85rem; color: var(--text-soft); margin-top: 0.35rem; }
+.fe-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.4rem 1.2rem; align-items: start; }
+.g-q { stroke: var(--border); stroke-width: 0.7; }
+.g-eix { stroke: var(--text-soft); stroke-width: 1.3; }
+.g-fl { fill: var(--text-soft); }
+.g-t { fill: var(--text-faint); font-size: 10px; font-family: var(--font, Inter, sans-serif); }
+.g-ti { font-style: italic; fill: var(--text-soft); font-size: 11px; }
+.g-tp { fill: var(--text); font-size: 10.5px; font-weight: 500; }
+.g-c { fill: none; stroke-width: 2.4; stroke-linejoin: round; }
+.g-rosa { stroke: #db2777; } .g-blau { stroke: #2563eb; } .g-verd { stroke: #16a34a; } .g-gris { stroke: var(--text-faint); stroke-dasharray: 5 4; stroke-width: 1.6; }
+.g-p { fill: #16a34a; } .g-po { fill: var(--bg, #fff); stroke: #16a34a; stroke-width: 1.8; }
+.g-asim { stroke: var(--text-faint); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.g-guia { stroke: #16a34a; stroke-width: 1.2; stroke-dasharray: 3 3; }
+.g-zona { stroke-width: 6; stroke-linecap: butt; opacity: 0.35; } .g-zona.g-pos { stroke: #16a34a; } .g-zona.g-neg { stroke: #dc2626; }
+/* Recta de signes i semirectes (el mètode de l'Àlex): numerador a dalt, denominador a sota en rosa. */
+.rs-l { stroke: currentColor; stroke-width: 1.5; } .rs-fl { fill: currentColor; }
+.rs-v { stroke: #db2777; stroke-dasharray: 4 3; }
+.rs-t { fill: currentColor; font-size: 13px; font-family: var(--font, Inter, sans-serif); }
+.rs-nom { fill: currentColor; font-size: 13px; font-style: italic; font-family: var(--font, Inter, sans-serif); }
+.rs-sg { fill: #16a34a; font-size: 20px; font-weight: 700; font-family: var(--font, Inter, sans-serif); }
+.rs-sg.rs-d { fill: #db2777; }
+.sr { stroke-width: 2.5; } .sr-verd { stroke: #16a34a; fill: #16a34a; } .sr-blau { stroke: #2563eb; fill: #2563eb; }
+.sr-f { stroke: none; } .sr-c { stroke-width: 2; } .sr-obert { fill: var(--bg, #fff); }
+.sr-t-verd { fill: #16a34a; font-style: italic; font-size: 12px; } .sr-t-blau { fill: #2563eb; font-style: italic; font-size: 12px; }
+/* Mini-apps d'aquesta unitat */
+.fe-punt { fill: var(--ap-teoria); } .fe-punt-v { fill: #16a34a; }
+.fe-asim { stroke: var(--text-faint); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.fe-vert { stroke: #dc2626; stroke-width: 1.5; stroke-dasharray: 5 3; }
+.fe-seg { stroke: var(--ap-teoria); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.fe-tri { stroke: #16a34a; stroke-width: 2; }
+.fe-rect { stroke: var(--ap-teoria); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.fe-eix-sim { stroke: var(--text-faint); stroke-width: 1; stroke-dasharray: 3 4; }
+.fe-c2 { stroke: #16a34a; }
+.fe-dash { stroke-dasharray: 6 5; opacity: 0.6; }
+.fe-fantasma { stroke: var(--text-faint); stroke-width: 1.3; stroke-dasharray: 4 4; }
+.fe-recta { max-height: 170px; }
+.fe-recta-l { stroke: currentColor; stroke-width: 1.5; } .fe-recta-v { stroke: #db2777; stroke-dasharray: 4 3; }
+.fe-recta-on { stroke: var(--ap-teoria); stroke-width: 6; opacity: 0.45; }
+.fe-recta-nom { font-style: italic; font-size: 12px; }
+.fe-signe { fill: #16a34a; font-size: 20px; font-weight: 700; } .fe-signe-d { fill: #db2777; }
+.fe-taula tr.on td { color: var(--ap-teoria-txt); font-weight: 600; }
+.fe-taula td, .fe-taula th { padding: 0.15rem 0.6rem 0.15rem 0; font-variant-numeric: tabular-nums; }
+/* Taules de la teoria */
+.fe-t { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 0.6rem 0; }
+.fe-t th, .fe-t td { padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+.fe-t th { font-size: 0.82rem; color: var(--text-soft); font-weight: 600; }
+.fe-t-wrap { overflow-x: auto; }
+.fe-t td svg { width: 120px; max-width: none; }
+@media (max-width: 640px) { .fe-t-res { min-width: 620px; } }
+/* El que és de Funcions elementals II: es veu, però apagat */
+.fe2 { display: inline-block; font: 600 0.68rem/1 var(--font-mono, monospace); padding: 0.18rem 0.4rem; border-radius: 4px; border: 1px solid var(--border-strong); color: var(--text-soft); vertical-align: 0.15em; margin-left: 0.25rem; }
+.fe2-fila td { color: var(--text-soft); }
+.fe-tv { border-collapse: collapse; margin: 0.6rem auto; font-size: 0.92rem; display: block; width: max-content; max-width: 100%; overflow-x: auto; }
+.fe-tv th, .fe-tv td { border: 1px solid var(--border-strong); padding: 0.3rem 0.7rem; text-align: center; font-variant-numeric: tabular-nums; }
+.fe-tv th { color: var(--text-soft); font-weight: 600; }
+/* Criteris del decret, plegats sota l'etiqueta */
+details.crit { font-size: 0.85rem; color: var(--text-soft); margin: -0.8rem 0 1.2rem; }
+details.crit summary { cursor: pointer; color: var(--text-faint); }
+details.crit ul { margin: 0.4rem 0 0.3rem; padding-left: 1.1rem; }
+.crit-font { font-size: 0.8rem; color: var(--text-faint); }
+.rec-int { font-size: 0.88rem; color: var(--text-soft); margin: 0 0 0.3rem; }
+.apart > details > summary .stmt { flex: 1; overflow-x: auto; overflow-y: hidden; padding-bottom: 0.6em; margin-bottom: -0.6em; }
+.apart-solution > :first-child { margin-top: 0.2rem; }
+</style>
+<style>
+/* Funcions elementals II: taules, dibuixos i mini-apps. */
+.eq-taula { border-collapse: collapse; margin: 0.6rem 0; font-size: 0.95rem; }
+.eq-taula td, .eq-taula th { border: 1px solid var(--border); padding: 0.3rem 0.6rem; vertical-align: middle; text-align: center; font-variant-numeric: tabular-nums; }
+.eq-taula th { font-weight: 600; background: var(--bg-soft, transparent); }
+.fe-row { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; justify-content: center; align-items: center; }
+.fr-fig { margin: 0.8rem auto; text-align: center; }
+.fr-fig svg { max-width: 100%; height: auto; color: var(--text); }
+.fr-fig svg text { font-family: var(--font, Inter, sans-serif); fill: currentColor; }
+.fr-fig figcaption { font-size: 0.85rem; color: var(--text-soft); margin-top: 0.3rem; }
+.ll-h { font-size: 1.1rem; font-weight: 600; margin: 2.2rem 0 0.6rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--border); }
+.exercise-head .nivel { font-size: 0.7rem; font-weight: 600; padding: 0.05rem 0.45rem; border-radius: 999px; margin-left: 0.2rem; }
+.eq-metode { margin: 0.4rem 0; padding-left: 1.3rem; } .eq-metode li { margin: 0.25rem 0; }
+.ma-gran { font-size: 1.15rem; overflow-x: auto; overflow-y: hidden; padding: 0.45em 0.1em; line-height: 1.6; }
+.ma-nota { font-size: 0.88rem; color: var(--text-soft); }
+.ma-in { width: 5rem; padding: 0.25rem 0.4rem; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; }
+.ma-bien { color: #15803d; font-weight: 600; } .ma-mal { color: #b91c1c; font-weight: 600; }
+.ch-corba.f2-b { stroke: #2563eb; } .ch-corba.f2-v { stroke: #16a34a; } .ch-corba.f2-g { stroke: var(--text-faint); stroke-dasharray: 5 4; stroke-width: 1.6; }
+.ch-corba.f2-on { stroke-width: 3.4; }
+.f2-diag { stroke: var(--text-faint); stroke-width: 1.2; stroke-dasharray: 6 4; }
+.f2-mirall { stroke: #ea580c; stroke-width: 1.4; stroke-dasharray: 3 3; }
+.f2-salt { fill: var(--bg, #fff); stroke: #db2777; stroke-width: 2; }
+/* Les màquines de la composició (SVG propi) */
+.mq-caixa { fill: #e0e7ff; stroke: #4f46e5; stroke-width: 1.8; } .mq-caixa.mq-g { fill: #dcfce7; stroke: #16a34a; }
+.mq-fl { stroke: currentColor; stroke-width: 1.6; fill: none; } .mq-pt { fill: currentColor; }
+.mq-t { font: 600 14px var(--font, Inter, sans-serif); } .mq-v { font: 500 13px var(--font, Inter, sans-serif); }
+.mq-fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.3rem 0.5rem; margin: 0.6rem 0; font-size: 1.02rem; }
+.mq-box { border: 2px solid #4f46e5; background: #e0e7ff; color: #312e81; border-radius: 8px; padding: 0.25rem 0.7rem; font-weight: 600; }
+.mq-box.mq-g { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+.mq-val { padding: 0.2rem 0.5rem; border-radius: 6px; background: var(--bg-soft, #f4f4f5); font-variant-numeric: tabular-nums; }
+[data-theme="dark"] .mq-box { color: #1e1b4b; } [data-theme="dark"] .mq-box.mq-g { color: #052e16; }
+</style>
+<link rel="stylesheet" href="/assets/css/apunts.css?v=202612101907">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexreyes.es/aula/ccss-1btl/apuntes/funcions-elementals-2/03-creixement-exponencial/">
+<meta property="og:title" content="3. Crecimiento y decrecimiento exponencial · Funciones elementales II · Mat. Aplicadas CCSS 1.º BTL">
+<meta property="og:description" content="Teoría de Funciones elementales II (1.º BTL CCSS): el crecimiento y el decrecimiento exponencial.">
+<meta property="og:image" content="https://alexreyes.es/og-image.jpg">
+<meta property="og:site_name" content="alexreyes.es">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="3. Crecimiento y decrecimiento exponencial · Funciones elementales II · Mat. Aplicadas CCSS 1.º BTL">
+<meta name="twitter:description" content="Teoría de Funciones elementales II (1.º BTL CCSS): el crecimiento y el decrecimiento exponencial.">
+<meta name="twitter:image" content="https://alexreyes.es/og-image.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://alexreyes.es/"},{"@type":"ListItem","position":2,"name":"Docencia","item":"https://alexreyes.es/docencia/"},{"@type":"ListItem","position":3,"name":"Mat. Aplicadas CCSS 1.º BTL","item":"https://alexreyes.es/docencia/ccss-1btl/"},{"@type":"ListItem","position":4,"name":"Funciones elementales II","item":"https://alexreyes.es/aula/ccss-1btl/apuntes/funcions-elementals-2/"},{"@type":"ListItem","position":5,"name":"Crecimiento y decrecimiento exponencial","item":"https://alexreyes.es/aula/ccss-1btl/apuntes/funcions-elementals-2/03-creixement-exponencial/"}]},{"@type":"LearningResource","name":"Crecimiento y decrecimiento exponencial","url":"https://alexreyes.es/aula/ccss-1btl/apuntes/funcions-elementals-2/03-creixement-exponencial/","inLanguage":"es","learningResourceType":"Apuntes","isAccessibleForFree":true,"author":{"@type":"Person","name":"Àlex Reyes","url":"https://alexreyes.es/cv/"},"publisher":{"@type":"Person","name":"Àlex Reyes"},"description":"Teoría de Funciones elementales II (1.º BTL CCSS): el crecimiento y el decrecimiento exponencial."}]}</script>
+<link rel="canonical" href="https://alexreyes.es/aula/ccss-1btl/apuntes/funcions-elementals-2/03-creixement-exponencial/">
+<link rel="alternate" hreflang="es" href="https://alexreyes.es/aula/ccss-1btl/apuntes/funcions-elementals-2/03-creixement-exponencial/">
+<link rel="alternate" hreflang="ca" href="https://alexreyes.es/ca/aula/ccss-1btl/apuntes/funcions-elementals-2/03-creixement-exponencial/">
+<link rel="alternate" hreflang="en" href="https://alexreyes.es/en/aula/ccss-1btl/apuntes/funcions-elementals-2/03-creixement-exponencial/">
+<link rel="alternate" hreflang="x-default" href="https://alexreyes.es/aula/ccss-1btl/apuntes/funcions-elementals-2/03-creixement-exponencial/">
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-brand">alexreyes.es</a>
+    <div class="nav-links">
+      <a href="/docencia/" class="nav-active">Docencia</a>
+      <a href="/doctorado/">Doctorado</a>
+      <a href="/notas/">Divulgación</a>
+      <a href="/cv/">CV</a>
+      <a href="/contacto/">Contacto</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-sw"><a href="/aula/ccss-1btl/apuntes/funcions-elementals-2/03-creixement-exponencial/" class="lang-active">ES</a><span class="lang-sep">&middot;</span><a href="/ca/aula/ccss-1btl/apuntes/funcions-elementals-2/03-creixement-exponencial/">CA</a><span class="lang-sep">&middot;</span><a href="/en/aula/ccss-1btl/apuntes/funcions-elementals-2/03-creixement-exponencial/">EN</a></div>
+      <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="container" style="padding-top:1.5rem;padding-bottom:5rem">
+
+    <div class="breadcrumb">
+      <a href="/">Inicio</a><span class="sep">/</span><a href="/docencia/">Docencia</a><span class="sep">/</span><a href="/docencia/ccss-1btl/">Mat. Aplicadas CCSS 1.º BTL</a><span class="sep">/</span><a id="bc-apunts" href="/docencia/ccss-1btl/#u05">Funciones II</a><span class="sep">/</span><a href="/aula/ccss-1btl/apuntes/funcions-elementals-2/">Funciones elementales II</a><span class="sep">/</span><span class="current">Crecimiento y decrecimiento exponencial</span>
+    </div>
+
+    <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
+      <div class="apunt-meta-row">
+        <span class="section-label">1.º BTL CCSS · U05 · Funciones elementales II</span>
+        <span class="tag tag-orange">CE 1.1 · CE 6.1 · CE 2.2 · Teoría de la unidad</span>
+      </div>
+      <h1 style="margin:0">3. Crecimiento y decrecimiento exponencial</h1>
+      <p style="color:var(--text-soft);margin:0.5rem 0 0;font-size:0.95rem">Interés compuesto, poblaciones, depreciación y precios.</p>
+    </div>
+    <!-- pdf-toolbar: off -->
+
+    <article class="question-block" style="border:none;padding:0;background:none">
+
+      <section class="apunt-section">
+<p class="temario"><span class="tm" title="Criterio de evaluación 1.1">CE 1.1</span><span class="tm" title="Criterio de evaluación 6.1">CE 6.1</span><span class="tm" title="Criterio de evaluación 2.2">CE 2.2</span> Modelizar situaciones de ciencias sociales con funciones exponenciales (interés compuesto, población, depreciación, precios) e interpretar sus resultados.</p>
+<details class="crit"><summary>Los criterios de evaluación, tal como los dice el decreto</summary><ul><li><b>1.1</b> Generar modelos a partir de situaciones planteadas en contextos diversos, tanto de la vida cotidiana como de su ámbito académico, que permitan convertir las situaciones en retos o problemas matemáticos.</li><li><b>6.1</b> Reconocer y utilizar las matemáticas presentes en la vida cotidiana usando los procesos inherentes a la investigación científica y matemática: inferir, medir, comunicar, clasificar, predecir, etc., en situaciones susceptibles de ser abordadas en términos matemáticos.</li><li><b>2.2</b> Construir y expresar con coherencia científica textos con argumentos matemáticos que permitan hacer juicios críticos o tomar decisiones tecnológicas, sociales, artísticas y culturales en un contexto sostenible, ético y respetuoso con el medio ambiente, en relación con la situación o con el problema planteado.</li></ul><p class="crit-font">Decret 171/2022 (Cataluña), Matemáticas aplicadas a las ciencias sociales I. Traducción al castellano del texto oficial en catalán.</p></details>
+<div class="def-box">
+<h3>Crecimiento y decrecimiento exponencial</h3>
+<p>Una cantidad que <strong>cada periodo</strong> cambia el mismo <strong>porcentaje</strong> $r$ (en tanto por uno) sigue una función exponencial:</p>
+<div class="math-block">$$C(t)=C_0\cdot(1+r)^t\ \ \text{(crece)}\qquad C(t)=C_0\cdot(1-r)^t\ \ \text{(decrece)}$$</div>
+<p>$C_0$ es el <strong>valor inicial</strong> ($t=0$), $t$ el número de periodos y $1\pm r$ el <strong>índice de variación</strong>, el mismo que en los porcentajes: aumentar un $5\,\%$ es multiplicar por $1{,}05$; bajar un $15\,\%$, por $0{,}85$.</p>
+</div>
+<div class="prop-box">
+<h3>Interés compuesto</h3>
+<p>El <strong>interés compuesto</strong>: un capital $C_0$ al $r\,\%$ anual, con los intereses que se suman al capital cada año, se convierte en</p>
+<div class="math-block">$$C_t=C_0\left(1+\frac{r}{100}\right)^{t}.$$</div>
+<p>Si los intereses se suman $n$ veces al año (mensual, $n=12$; trimestral, $n=4$):</p>
+<div class="math-block">$$C_t=C_0\left(1+\frac{r}{100\,n}\right)^{n\,t}.$$</div>
+<p>En el <strong>interés simple</strong> los intereses no generan más intereses: $C_t=C_0\left(1+\frac{r}{100}\,t\right)$, una función <strong>afín</strong>. A la larga, el compuesto siempre gana.</p>
+</div>
+<figure class="fe-fig"><svg class="fe-graf" viewBox="0 0 380 420" width="380" role="img" aria-label="Interés compuesto y simple" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl31" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" class="g-fl"/></marker></defs><clipPath id="cl31"><rect x="22.0" y="22.0" width="336.0" height="376.0"/></clipPath><line x1="22.0" y1="398.0" x2="22.0" y2="22.0" class="g-q"/><line x1="55.6" y1="398.0" x2="55.6" y2="22.0" class="g-q"/><line x1="89.2" y1="398.0" x2="89.2" y2="22.0" class="g-q"/><line x1="122.8" y1="398.0" x2="122.8" y2="22.0" class="g-q"/><line x1="156.4" y1="398.0" x2="156.4" y2="22.0" class="g-q"/><line x1="190.0" y1="398.0" x2="190.0" y2="22.0" class="g-q"/><line x1="223.6" y1="398.0" x2="223.6" y2="22.0" class="g-q"/><line x1="257.2" y1="398.0" x2="257.2" y2="22.0" class="g-q"/><line x1="290.8" y1="398.0" x2="290.8" y2="22.0" class="g-q"/><line x1="324.4" y1="398.0" x2="324.4" y2="22.0" class="g-q"/><line x1="358.0" y1="398.0" x2="358.0" y2="22.0" class="g-q"/><line x1="22.0" y1="398.0" x2="358.0" y2="398.0" class="g-q"/><line x1="22.0" y1="344.3" x2="358.0" y2="344.3" class="g-q"/><line x1="22.0" y1="290.6" x2="358.0" y2="290.6" class="g-q"/><line x1="22.0" y1="236.9" x2="358.0" y2="236.9" class="g-q"/><line x1="22.0" y1="183.1" x2="358.0" y2="183.1" class="g-q"/><line x1="22.0" y1="129.4" x2="358.0" y2="129.4" class="g-q"/><line x1="22.0" y1="75.7" x2="358.0" y2="75.7" class="g-q"/><line x1="22.0" y1="22.0" x2="358.0" y2="22.0" class="g-q"/><line x1="22.0" y1="398.0" x2="364.0" y2="398.0" class="g-eix" marker-end="url(#fl31)"/><line x1="22.0" y1="398.0" x2="22.0" y2="16.0" class="g-eix" marker-end="url(#fl31)"/><text x="362.0" y="392.0" class="g-t g-ti" text-anchor="end">años</text><text x="28.0" y="30.0" class="g-t g-ti">€</text><text x="89.2" y="411.0" class="g-t" text-anchor="middle">4</text><text x="156.4" y="411.0" class="g-t" text-anchor="middle">8</text><text x="223.6" y="411.0" class="g-t" text-anchor="middle">12</text><text x="290.8" y="411.0" class="g-t" text-anchor="middle">16</text><text x="18.0" y="348.3" class="g-t" text-anchor="end">1000</text><text x="18.0" y="294.6" class="g-t" text-anchor="end">2000</text><text x="18.0" y="240.9" class="g-t" text-anchor="end">3000</text><text x="18.0" y="187.1" class="g-t" text-anchor="end">4000</text><text x="18.0" y="133.4" class="g-t" text-anchor="end">5000</text><text x="18.0" y="79.7" class="g-t" text-anchor="end">6000</text><path d="M22.0,344.3L22.6,344.1L23.1,343.9L23.7,343.8L24.2,343.6L24.8,343.4L25.4,343.3L25.9,343.1L26.5,342.9L27.0,342.7L27.6,342.6L28.2,342.4L28.7,342.2L29.3,342.0L29.8,341.8L30.4,341.7L31.0,341.5L31.5,341.3L32.1,341.1L32.6,340.9L33.2,340.8L33.8,340.6L34.3,340.4L34.9,340.2L35.4,340.0L36.0,339.8L36.6,339.7L37.1,339.5L37.7,339.3L38.2,339.1L38.8,338.9L39.4,338.7L39.9,338.5L40.5,338.3L41.0,338.2L41.6,338.0L42.2,337.8L42.7,337.6L43.3,337.4L43.8,337.2L44.4,337.0L45.0,336.8L45.5,336.6L46.1,336.4L46.6,336.2L47.2,336.0L47.8,335.8L48.3,335.6L48.9,335.4L49.4,335.2L50.0,335.0L50.6,334.8L51.1,334.6L51.7,334.4L52.2,334.2L52.8,334.0L53.4,333.8L53.9,333.6L54.5,333.4L55.0,333.2L55.6,333.0L56.2,332.8L56.7,332.6L57.3,332.4L57.8,332.2L58.4,332.0L59.0,331.8L59.5,331.5L60.1,331.3L60.6,331.1L61.2,330.9L61.8,330.7L62.3,330.5L62.9,330.3L63.4,330.0L64.0,329.8L64.6,329.6L65.1,329.4L65.7,329.2L66.2,329.0L66.8,328.7L67.4,328.5L67.9,328.3L68.5,328.1L69.0,327.9L69.6,327.6L70.2,327.4L70.7,327.2L71.3,327.0L71.8,326.7L72.4,326.5L73.0,326.3L73.5,326.1L74.1,325.8L74.6,325.6L75.2,325.4L75.8,325.1L76.3,324.9L76.9,324.7L77.4,324.4L78.0,324.2L78.6,324.0L79.1,323.7L79.7,323.5L80.2,323.3L80.8,323.0L81.4,322.8L81.9,322.5L82.5,322.3L83.0,322.1L83.6,321.8L84.2,321.6L84.7,321.3L85.3,321.1L85.8,320.8L86.4,320.6L87.0,320.3L87.5,320.1L88.1,319.9L88.6,319.6L89.2,319.4L89.8,319.1L90.3,318.9L90.9,318.6L91.4,318.4L92.0,318.1L92.6,317.8L93.1,317.6L93.7,317.3L94.2,317.1L94.8,316.8L95.4,316.6L95.9,316.3L96.5,316.0L97.0,315.8L97.6,315.5L98.2,315.3L98.7,315.0L99.3,314.7L99.8,314.5L100.4,314.2L101.0,313.9L101.5,313.7L102.1,313.4L102.6,313.1L103.2,312.9L103.8,312.6L104.3,312.3L104.9,312.0L105.4,311.8L106.0,311.5L106.6,311.2L107.1,310.9L107.7,310.7L108.2,310.4L108.8,310.1L109.4,309.8L109.9,309.5L110.5,309.3L111.0,309.0L111.6,308.7L112.2,308.4L112.7,308.1L113.3,307.8L113.8,307.6L114.4,307.3L115.0,307.0L115.5,306.7L116.1,306.4L116.6,306.1L117.2,305.8L117.8,305.5L118.3,305.2L118.9,304.9L119.4,304.6L120.0,304.3L120.6,304.0L121.1,303.7L121.7,303.4L122.2,303.1L122.8,302.8L123.4,302.5L123.9,302.2L124.5,301.9L125.0,301.6L125.6,301.3L126.2,301.0L126.7,300.7L127.3,300.4L127.8,300.1L128.4,299.8L129.0,299.5L129.5,299.1L130.1,298.8L130.6,298.5L131.2,298.2L131.8,297.9L132.3,297.6L132.9,297.2L133.4,296.9L134.0,296.6L134.6,296.3L135.1,296.0L135.7,295.6L136.2,295.3L136.8,295.0L137.4,294.6L137.9,294.3L138.5,294.0L139.0,293.7L139.6,293.3L140.2,293.0L140.7,292.7L141.3,292.3L141.8,292.0L142.4,291.7L143.0,291.3L143.5,291.0L144.1,290.6L144.6,290.3L145.2,289.9L145.8,289.6L146.3,289.3L146.9,288.9L147.4,288.6L148.0,288.2L148.6,287.9L149.1,287.5L149.7,287.2L150.2,286.8L150.8,286.5L151.4,286.1L151.9,285.7L152.5,285.4L153.0,285.0L153.6,284.7L154.2,284.3L154.7,284.0L155.3,283.6L155.8,283.2L156.4,282.9L157.0,282.5L157.5,282.1L158.1,281.8L158.6,281.4L159.2,281.0L159.8,280.6L160.3,280.3L160.9,279.9L161.4,279.5L162.0,279.1L162.6,278.8L163.1,278.4L163.7,278.0L164.2,277.6L164.8,277.2L165.4,276.9L165.9,276.5L166.5,276.1L167.0,275.7L167.6,275.3L168.2,274.9L168.7,274.5L169.3,274.1L169.8,273.7L170.4,273.3L171.0,272.9L171.5,272.5L172.1,272.1L172.6,271.7L173.2,271.3L173.8,270.9L174.3,270.5L174.9,270.1L175.4,269.7L176.0,269.3L176.6,268.9L177.1,268.5L177.7,268.1L178.2,267.7L178.8,267.3L179.4,266.8L179.9,266.4L180.5,266.0L181.0,265.6L181.6,265.2L182.2,264.7L182.7,264.3L183.3,263.9L183.8,263.5L184.4,263.0L185.0,262.6L185.5,262.2L186.1,261.7L186.6,261.3L187.2,260.9L187.8,260.4L188.3,260.0L188.9,259.6L189.4,259.1L190.0,258.7L190.6,258.2L191.1,257.8L191.7,257.3L192.2,256.9L192.8,256.4L193.4,256.0L193.9,255.5L194.5,255.1L195.0,254.6L195.6,254.2L196.2,253.7L196.7,253.3L197.3,252.8L197.8,252.3L198.4,251.9L199.0,251.4L199.5,250.9L200.1,250.5L200.6,250.0L201.2,249.5L201.8,249.1L202.3,248.6L202.9,248.1L203.4,247.6L204.0,247.2L204.6,246.7L205.1,246.2L205.7,245.7L206.2,245.2L206.8,244.7L207.4,244.3L207.9,243.8L208.5,243.3L209.0,242.8L209.6,242.3L210.2,241.8L210.7,241.3L211.3,240.8L211.8,240.3L212.4,239.8L213.0,239.3L213.5,238.8L214.1,238.3L214.6,237.8L215.2,237.3L215.8,236.8L216.3,236.2L216.9,235.7L217.4,235.2L218.0,234.7L218.6,234.2L219.1,233.7L219.7,233.1L220.2,232.6L220.8,232.1L221.4,231.6L221.9,231.0L222.5,230.5L223.0,230.0L223.6,229.4L224.2,228.9L224.7,228.3L225.3,227.8L225.8,227.3L226.4,226.7L227.0,226.2L227.5,225.6L228.1,225.1L228.6,224.5L229.2,224.0L229.8,223.4L230.3,222.9L230.9,222.3L231.4,221.8L232.0,221.2L232.6,220.6L233.1,220.1L233.7,219.5L234.2,218.9L234.8,218.4L235.4,217.8L235.9,217.2L236.5,216.6L237.0,216.1L237.6,215.5L238.2,214.9L238.7,214.3L239.3,213.7L239.8,213.2L240.4,212.6L241.0,212.0L241.5,211.4L242.1,210.8L242.6,210.2L243.2,209.6L243.8,209.0L244.3,208.4L244.9,207.8L245.4,207.2L246.0,206.6L246.6,206.0L247.1,205.4L247.7,204.7L248.2,204.1L248.8,203.5L249.4,202.9L249.9,202.3L250.5,201.7L251.0,201.0L251.6,200.4L252.2,199.8L252.7,199.1L253.3,198.5L253.8,197.9L254.4,197.2L255.0,196.6L255.5,196.0L256.1,195.3L256.6,194.7L257.2,194.0L257.8,193.4L258.3,192.7L258.9,192.1L259.4,191.4L260.0,190.8L260.6,190.1L261.1,189.4L261.7,188.8L262.2,188.1L262.8,187.4L263.4,186.8L263.9,186.1L264.5,185.4L265.0,184.7L265.6,184.1L266.2,183.4L266.7,182.7L267.3,182.0L267.8,181.3L268.4,180.6L269.0,179.9L269.5,179.3L270.1,178.6L270.6,177.9L271.2,177.2L271.8,176.5L272.3,175.8L272.9,175.0L273.4,174.3L274.0,173.6L274.6,172.9L275.1,172.2L275.7,171.5L276.2,170.8L276.8,170.0L277.4,169.3L277.9,168.6L278.5,167.8L279.0,167.1L279.6,166.4L280.2,165.6L280.7,164.9L281.3,164.2L281.8,163.4L282.4,162.7L283.0,161.9L283.5,161.2L284.1,160.4L284.6,159.7L285.2,158.9L285.8,158.1L286.3,157.4L286.9,156.6L287.4,155.8L288.0,155.1L288.6,154.3L289.1,153.5L289.7,152.7L290.2,152.0L290.8,151.2L291.4,150.4L291.9,149.6L292.5,148.8L293.0,148.0L293.6,147.2L294.2,146.4L294.7,145.6L295.3,144.8L295.8,144.0L296.4,143.2L297.0,142.4L297.5,141.6L298.1,140.8L298.6,140.0L299.2,139.1L299.8,138.3L300.3,137.5L300.9,136.7L301.4,135.8L302.0,135.0L302.6,134.2L303.1,133.3L303.7,132.5L304.2,131.6L304.8,130.8L305.4,129.9L305.9,129.1L306.5,128.2L307.0,127.4L307.6,126.5L308.2,125.6L308.7,124.8L309.3,123.9L309.8,123.0L310.4,122.2L311.0,121.3L311.5,120.4L312.1,119.5L312.6,118.6L313.2,117.7L313.8,116.8L314.3,116.0L314.9,115.1L315.4,114.2L316.0,113.3L316.6,112.3L317.1,111.4L317.7,110.5L318.2,109.6L318.8,108.7L319.4,107.8L319.9,106.8L320.5,105.9L321.0,105.0L321.6,104.1L322.2,103.1L322.7,102.2L323.3,101.2L323.8,100.3L324.4,99.4L325.0,98.4L325.5,97.4L326.1,96.5L326.6,95.5L327.2,94.6L327.8,93.6L328.3,92.6L328.9,91.7L329.4,90.7L330.0,89.7L330.6,88.7L331.1,87.7L331.7,86.8L332.2,85.8L332.8,84.8L333.4,83.8L333.9,82.8L334.5,81.8L335.0,80.8L335.6,79.8L336.2,78.7L336.7,77.7L337.3,76.7L337.8,75.7L338.4,74.7L339.0,73.6L339.5,72.6L340.1,71.6L340.6,70.5L341.2,69.5L341.8,68.4L342.3,67.4L342.9,66.3L343.4,65.3L344.0,64.2L344.6,63.2L345.1,62.1L345.7,61.0L346.2,60.0L346.8,58.9L347.4,57.8L347.9,56.7L348.5,55.6L349.0,54.5L349.6,53.5L350.2,52.4L350.7,51.3L351.3,50.2L351.8,49.0L352.4,47.9L353.0,46.8L353.5,45.7L354.1,44.6L354.6,43.5L355.2,42.3L355.8,41.2L356.3,40.1L356.9,38.9L357.4,37.8L358.0,36.6" class="g-c g-rosa" clip-path="url(#cl31)"/><path d="M22.0,344.3L22.6,344.1L23.1,343.9L23.7,343.7L24.2,343.6L24.8,343.4L25.4,343.2L25.9,343.0L26.5,342.9L27.0,342.7L27.6,342.5L28.2,342.3L28.7,342.1L29.3,342.0L29.8,341.8L30.4,341.6L31.0,341.4L31.5,341.2L32.1,341.1L32.6,340.9L33.2,340.7L33.8,340.5L34.3,340.3L34.9,340.2L35.4,340.0L36.0,339.8L36.6,339.6L37.1,339.5L37.7,339.3L38.2,339.1L38.8,338.9L39.4,338.7L39.9,338.6L40.5,338.4L41.0,338.2L41.6,338.0L42.2,337.8L42.7,337.7L43.3,337.5L43.8,337.3L44.4,337.1L45.0,336.9L45.5,336.8L46.1,336.6L46.6,336.4L47.2,336.2L47.8,336.0L48.3,335.9L48.9,335.7L49.4,335.5L50.0,335.3L50.6,335.2L51.1,335.0L51.7,334.8L52.2,334.6L52.8,334.4L53.4,334.3L53.9,334.1L54.5,333.9L55.0,333.7L55.6,333.5L56.2,333.4L56.7,333.2L57.3,333.0L57.8,332.8L58.4,332.6L59.0,332.5L59.5,332.3L60.1,332.1L60.6,331.9L61.2,331.8L61.8,331.6L62.3,331.4L62.9,331.2L63.4,331.0L64.0,330.9L64.6,330.7L65.1,330.5L65.7,330.3L66.2,330.1L66.8,330.0L67.4,329.8L67.9,329.6L68.5,329.4L69.0,329.2L69.6,329.1L70.2,328.9L70.7,328.7L71.3,328.5L71.8,328.4L72.4,328.2L73.0,328.0L73.5,327.8L74.1,327.6L74.6,327.5L75.2,327.3L75.8,327.1L76.3,326.9L76.9,326.7L77.4,326.6L78.0,326.4L78.6,326.2L79.1,326.0L79.7,325.8L80.2,325.7L80.8,325.5L81.4,325.3L81.9,325.1L82.5,324.9L83.0,324.8L83.6,324.6L84.2,324.4L84.7,324.2L85.3,324.1L85.8,323.9L86.4,323.7L87.0,323.5L87.5,323.3L88.1,323.2L88.6,323.0L89.2,322.8L89.8,322.6L90.3,322.4L90.9,322.3L91.4,322.1L92.0,321.9L92.6,321.7L93.1,321.5L93.7,321.4L94.2,321.2L94.8,321.0L95.4,320.8L95.9,320.7L96.5,320.5L97.0,320.3L97.6,320.1L98.2,319.9L98.7,319.8L99.3,319.6L99.8,319.4L100.4,319.2L101.0,319.0L101.5,318.9L102.1,318.7L102.6,318.5L103.2,318.3L103.8,318.1L104.3,318.0L104.9,317.8L105.4,317.6L106.0,317.4L106.6,317.2L107.1,317.1L107.7,316.9L108.2,316.7L108.8,316.5L109.4,316.4L109.9,316.2L110.5,316.0L111.0,315.8L111.6,315.6L112.2,315.5L112.7,315.3L113.3,315.1L113.8,314.9L114.4,314.7L115.0,314.6L115.5,314.4L116.1,314.2L116.6,314.0L117.2,313.8L117.8,313.7L118.3,313.5L118.9,313.3L119.4,313.1L120.0,313.0L120.6,312.8L121.1,312.6L121.7,312.4L122.2,312.2L122.8,312.1L123.4,311.9L123.9,311.7L124.5,311.5L125.0,311.3L125.6,311.2L126.2,311.0L126.7,310.8L127.3,310.6L127.8,310.4L128.4,310.3L129.0,310.1L129.5,309.9L130.1,309.7L130.6,309.6L131.2,309.4L131.8,309.2L132.3,309.0L132.9,308.8L133.4,308.7L134.0,308.5L134.6,308.3L135.1,308.1L135.7,307.9L136.2,307.8L136.8,307.6L137.4,307.4L137.9,307.2L138.5,307.0L139.0,306.9L139.6,306.7L140.2,306.5L140.7,306.3L141.3,306.1L141.8,306.0L142.4,305.8L143.0,305.6L143.5,305.4L144.1,305.3L144.6,305.1L145.2,304.9L145.8,304.7L146.3,304.5L146.9,304.4L147.4,304.2L148.0,304.0L148.6,303.8L149.1,303.6L149.7,303.5L150.2,303.3L150.8,303.1L151.4,302.9L151.9,302.7L152.5,302.6L153.0,302.4L153.6,302.2L154.2,302.0L154.7,301.9L155.3,301.7L155.8,301.5L156.4,301.3L157.0,301.1L157.5,301.0L158.1,300.8L158.6,300.6L159.2,300.4L159.8,300.2L160.3,300.1L160.9,299.9L161.4,299.7L162.0,299.5L162.6,299.3L163.1,299.2L163.7,299.0L164.2,298.8L164.8,298.6L165.4,298.4L165.9,298.3L166.5,298.1L167.0,297.9L167.6,297.7L168.2,297.6L168.7,297.4L169.3,297.2L169.8,297.0L170.4,296.8L171.0,296.7L171.5,296.5L172.1,296.3L172.6,296.1L173.2,295.9L173.8,295.8L174.3,295.6L174.9,295.4L175.4,295.2L176.0,295.0L176.6,294.9L177.1,294.7L177.7,294.5L178.2,294.3L178.8,294.2L179.4,294.0L179.9,293.8L180.5,293.6L181.0,293.4L181.6,293.3L182.2,293.1L182.7,292.9L183.3,292.7L183.8,292.5L184.4,292.4L185.0,292.2L185.5,292.0L186.1,291.8L186.6,291.6L187.2,291.5L187.8,291.3L188.3,291.1L188.9,290.9L189.4,290.8L190.0,290.6L190.6,290.4L191.1,290.2L191.7,290.0L192.2,289.9L192.8,289.7L193.4,289.5L193.9,289.3L194.5,289.1L195.0,289.0L195.6,288.8L196.2,288.6L196.7,288.4L197.3,288.2L197.8,288.1L198.4,287.9L199.0,287.7L199.5,287.5L200.1,287.3L200.6,287.2L201.2,287.0L201.8,286.8L202.3,286.6L202.9,286.5L203.4,286.3L204.0,286.1L204.6,285.9L205.1,285.7L205.7,285.6L206.2,285.4L206.8,285.2L207.4,285.0L207.9,284.8L208.5,284.7L209.0,284.5L209.6,284.3L210.2,284.1L210.7,283.9L211.3,283.8L211.8,283.6L212.4,283.4L213.0,283.2L213.5,283.1L214.1,282.9L214.6,282.7L215.2,282.5L215.8,282.3L216.3,282.2L216.9,282.0L217.4,281.8L218.0,281.6L218.6,281.4L219.1,281.3L219.7,281.1L220.2,280.9L220.8,280.7L221.4,280.5L221.9,280.4L222.5,280.2L223.0,280.0L223.6,279.8L224.2,279.6L224.7,279.5L225.3,279.3L225.8,279.1L226.4,278.9L227.0,278.8L227.5,278.6L228.1,278.4L228.6,278.2L229.2,278.0L229.8,277.9L230.3,277.7L230.9,277.5L231.4,277.3L232.0,277.1L232.6,277.0L233.1,276.8L233.7,276.6L234.2,276.4L234.8,276.2L235.4,276.1L235.9,275.9L236.5,275.7L237.0,275.5L237.6,275.4L238.2,275.2L238.7,275.0L239.3,274.8L239.8,274.6L240.4,274.5L241.0,274.3L241.5,274.1L242.1,273.9L242.6,273.7L243.2,273.6L243.8,273.4L244.3,273.2L244.9,273.0L245.4,272.8L246.0,272.7L246.6,272.5L247.1,272.3L247.7,272.1L248.2,272.0L248.8,271.8L249.4,271.6L249.9,271.4L250.5,271.2L251.0,271.1L251.6,270.9L252.2,270.7L252.7,270.5L253.3,270.3L253.8,270.2L254.4,270.0L255.0,269.8L255.5,269.6L256.1,269.4L256.6,269.3L257.2,269.1L257.8,268.9L258.3,268.7L258.9,268.5L259.4,268.4L260.0,268.2L260.6,268.0L261.1,267.8L261.7,267.7L262.2,267.5L262.8,267.3L263.4,267.1L263.9,266.9L264.5,266.8L265.0,266.6L265.6,266.4L266.2,266.2L266.7,266.0L267.3,265.9L267.8,265.7L268.4,265.5L269.0,265.3L269.5,265.1L270.1,265.0L270.6,264.8L271.2,264.6L271.8,264.4L272.3,264.3L272.9,264.1L273.4,263.9L274.0,263.7L274.6,263.5L275.1,263.4L275.7,263.2L276.2,263.0L276.8,262.8L277.4,262.6L277.9,262.5L278.5,262.3L279.0,262.1L279.6,261.9L280.2,261.7L280.7,261.6L281.3,261.4L281.8,261.2L282.4,261.0L283.0,260.8L283.5,260.7L284.1,260.5L284.6,260.3L285.2,260.1L285.8,260.0L286.3,259.8L286.9,259.6L287.4,259.4L288.0,259.2L288.6,259.1L289.1,258.9L289.7,258.7L290.2,258.5L290.8,258.3L291.4,258.2L291.9,258.0L292.5,257.8L293.0,257.6L293.6,257.4L294.2,257.3L294.7,257.1L295.3,256.9L295.8,256.7L296.4,256.6L297.0,256.4L297.5,256.2L298.1,256.0L298.6,255.8L299.2,255.7L299.8,255.5L300.3,255.3L300.9,255.1L301.4,254.9L302.0,254.8L302.6,254.6L303.1,254.4L303.7,254.2L304.2,254.0L304.8,253.9L305.4,253.7L305.9,253.5L306.5,253.3L307.0,253.2L307.6,253.0L308.2,252.8L308.7,252.6L309.3,252.4L309.8,252.3L310.4,252.1L311.0,251.9L311.5,251.7L312.1,251.5L312.6,251.4L313.2,251.2L313.8,251.0L314.3,250.8L314.9,250.6L315.4,250.5L316.0,250.3L316.6,250.1L317.1,249.9L317.7,249.7L318.2,249.6L318.8,249.4L319.4,249.2L319.9,249.0L320.5,248.9L321.0,248.7L321.6,248.5L322.2,248.3L322.7,248.1L323.3,248.0L323.8,247.8L324.4,247.6L325.0,247.4L325.5,247.2L326.1,247.1L326.6,246.9L327.2,246.7L327.8,246.5L328.3,246.3L328.9,246.2L329.4,246.0L330.0,245.8L330.6,245.6L331.1,245.5L331.7,245.3L332.2,245.1L332.8,244.9L333.4,244.7L333.9,244.6L334.5,244.4L335.0,244.2L335.6,244.0L336.2,243.8L336.7,243.7L337.3,243.5L337.8,243.3L338.4,243.1L339.0,242.9L339.5,242.8L340.1,242.6L340.6,242.4L341.2,242.2L341.8,242.0L342.3,241.9L342.9,241.7L343.4,241.5L344.0,241.3L344.6,241.2L345.1,241.0L345.7,240.8L346.2,240.6L346.8,240.4L347.4,240.3L347.9,240.1L348.5,239.9L349.0,239.7L349.6,239.5L350.2,239.4L350.7,239.2L351.3,239.0L351.8,238.8L352.4,238.6L353.0,238.5L353.5,238.3L354.1,238.1L354.6,237.9L355.2,237.8L355.8,237.6L356.3,237.4L356.9,237.2L357.4,237.0L358.0,236.9" class="g-c g-blau" clip-path="url(#cl31)"/></svg><figcaption>$1\,000$ € al $10\,\%$: interés compuesto (rosa, exponencial) y simple (azul, una recta). Al principio casi coinciden; a los $20$ años, $6\,727{,}50$ € contra $3\,000$ €.</figcaption></figure>
+<p>Elige el capital, el tipo de interés y los años, y compara el interés compuesto con el simple.</p>
+<div class="mini-app" data-app="interes"></div>
+<div class="tip-box invest">
+<h3>Investiga con la mini-app</h3>
+<p>Con la mini-app de arriba:</p><ol><li>Con el $5\,\%$, ¿cuántos años hacen falta para que el capital se duplique con interés compuesto? ¿Y con el simple?</li><li>Si doblas el tipo de interés, ¿se dobla el tiempo de duplicación o se reduce a la mitad?</li></ol><p>Con el compuesto, unos $14{,}2$ años; con el simple, $20$. Doblar el tipo reduce el tiempo aproximadamente a la mitad (la «regla del $72$»: $72:r$ años).</p>
+</div>
+<p class="niveles">Cada ejemplo lleva su nivel: <b>nivel 1</b>, aplicar directamente la definición o el método; <b>nivel 2</b>, combinar dos pasos o pasar de un enunciado a la expresión; <b>nivel 3</b>, un problema de contexto con varios pasos, un parámetro desconocido o una decisión. Las resoluciones están plegadas: inténtalo antes de mirar.</p>
+<h3 class="caso">Caso 1 · Interés compuesto</h3>
+<p class="caso-met">Se identifica $C_0$, el tipo por periodo y el número de periodos, y se sustituye en la fórmula.</p>
+<div class="example-box">
+<h3>Ejemplo 1 · Un depósito a 10 años <span class="tipo">contexto de ciencias sociales</span> <span class="nivel n1" title="Nivel 1 ">Nivel 1 ●○○</span></h3>
+<p>Se dejan $5\,000$ € al $3\,\%$ de interés compuesto anual. ¿Cuánto dinero habrá al cabo de $10$ años? ¿Cuánto son intereses?</p>
+<div class="apart"><details>
+<summary><span class="stmt">Ver la resolución</span></summary>
+<div class="apart-solution">
+<p>$C_{10}=5\,000\cdot1{,}03^{10}\approx6\,719{,}58$ €. Intereses: $6\,719{,}58-5\,000=1\,719{,}58$ €.</p>
+<div class="final">$6\,719{,}58$ €; $1\,719{,}58$ €</div>
+</div>
+</details></div>
+</div>
+<div class="example-box">
+<h3>Ejemplo 2 · Capitalización mensual <span class="tipo">contexto de ciencias sociales</span> <span class="nivel n2" title="Nivel 2 ">Nivel 2 ●●○</span></h3>
+<p>Un banco ofrece el $4\,\%$ anual con los intereses sumados cada mes. ¿Cuánto valen $10\,000$ € al cabo de $3$ años?</p>
+<div class="apart"><details>
+<summary><span class="stmt">Ver la resolución</span></summary>
+<div class="apart-solution">
+<p>$n=12$ periodos al año, $12\cdot3=36$ periodos: $C=10\,000\left(1+\tfrac{0{,}04}{12}\right)^{36}\approx11\,272{,}72$ €. (Con capitalización anual serían $10\,000\cdot1{,}04^3=11\,248{,}64$ €.)</p>
+<div class="final">$11\,272{,}72$ €</div>
+</div>
+</details></div>
+</div>
+<div class="example-box">
+<h3>Ejemplo 3 · ¿Qué tipo de interés? <span class="tipo">contexto de ciencias sociales</span> <span class="nivel n2" title="Nivel 2 ">Nivel 2 ●●○</span></h3>
+<p>Unos ahorros pasan de $2\,000$ € a $2\,662$ € en $3$ años con interés compuesto. ¿Cuál es el tipo anual?</p>
+<div class="apart"><details>
+<summary><span class="stmt">Ver la resolución</span></summary>
+<div class="apart-solution">
+<p>$2\,000(1+r)^3=2\,662\Rightarrow(1+r)^3=1{,}331\Rightarrow1+r=\sqrt[3]{1{,}331}=1{,}1\Rightarrow r=0{,}1$: el $10\,\%$ anual.</p>
+<div class="final">$10\,\%$</div>
+</div>
+</details></div>
+</div>
+<h3 class="caso">Caso 2 · Poblaciones y precios</h3>
+<p class="caso-met">El mismo modelo con otro contexto: el porcentaje anual es el índice de variación.</p>
+<div class="example-box">
+<h3>Ejemplo 4 · Una ciudad que crece <span class="tipo">contexto de ciencias sociales</span> <span class="nivel n1" title="Nivel 1 ">Nivel 1 ●○○</span></h3>
+<p>Una ciudad tiene $120\,000$ habitantes y crece un $2\,\%$ cada año. Escribe la función y calcula la población dentro de $10$ años.</p>
+<div class="apart"><details>
+<summary><span class="stmt">Ver la resolución</span></summary>
+<div class="apart-solution">
+<p>$P(t)=120\,000\cdot1{,}02^t$. $P(10)=120\,000\cdot1{,}02^{10}\approx146\,279$ habitantes.</p>
+<div class="final">$146\,279$ habitantes</div>
+</div>
+</details></div>
+</div>
+<div class="example-box">
+<h3>Ejemplo 5 · La inflación <span class="tipo">contexto de ciencias sociales</span> <span class="nivel n2" title="Nivel 2 ">Nivel 2 ●●○</span></h3>
+<p>Una cesta de la compra cuesta $40$ €. Si los precios suben un $3{,}5\,\%$ cada año, ¿cuánto costará dentro de $4$ años? ¿En qué porcentaje habrá subido en total?</p>
+<div class="apart"><details>
+<summary><span class="stmt">Ver la resolución</span></summary>
+<div class="apart-solution">
+<p>$40\cdot1{,}035^4\approx45{,}90$ €. El índice total es $1{,}035^4\approx1{,}1475$: ha subido un $14{,}75\,\%$, no un $4\cdot3{,}5=14\,\%$ (los aumentos se encadenan multiplicando).</p>
+<div class="final">$45{,}90$ €; $14{,}75\,\%$</div>
+</div>
+</details></div>
+</div>
+<h3 class="caso">Caso 3 · Decrecimiento: depreciación y vida media</h3>
+<p class="caso-met">Si baja un porcentaje fijo, el índice es $1-r&lt;1$ y la función decrece hacia $0$ sin llegar.</p>
+<div class="example-box">
+<h3>Ejemplo 6 · Un coche que se deprecia <span class="tipo">contexto de ciencias sociales</span> <span class="nivel n1" title="Nivel 1 ">Nivel 1 ●○○</span></h3>
+<p>Un coche cuesta $24\,000$ € y pierde un $15\,\%$ de su valor cada año. ¿Cuánto valdrá al cabo de $5$ años?</p>
+<div class="apart"><details>
+<summary><span class="stmt">Ver la resolución</span></summary>
+<div class="apart-solution">
+<p>Índice $1-0{,}15=0{,}85$: $V(5)=24\,000\cdot0{,}85^5\approx10\,648{,}93$ €. Ha perdido más de la mitad del valor.</p>
+<div class="final">$10\,648{,}93$ €</div>
+</div>
+</details></div>
+</div>
+<div class="example-box">
+<h3>Ejemplo 7 · Bacterias y vida media <span class="tipo">contexto de ciencias sociales</span> <span class="nivel n2" title="Nivel 2 ">Nivel 2 ●●○</span></h3>
+<p>a) Un cultivo de $500$ bacterias se duplica cada $20$ minutos. ¿Cuántas habrá al cabo de $2$ horas? b) Un medicamento se reduce a la mitad en la sangre cada $6$ horas. Si se toman $400$ mg, ¿cuánto queda al cabo de un día?</p>
+<div class="apart"><details>
+<summary><span class="stmt">Ver la resolución</span></summary>
+<div class="apart-solution">
+<p>a) El periodo es de $20$ min: $N(t)=500\cdot2^{t/20}$ ($t$ en minutos). $2$ h $=120$ min, $6$ periodos: $N(120)=500\cdot2^6=32\,000$ bacterias.</p>
+<p>b) $Q(t)=400\cdot\left(\tfrac12\right)^{t/6}$ ($t$ en horas). Un día son $4$ periodos: $Q(24)=400\cdot\tfrac1{16}=25$ mg.</p>
+<div class="final">$32\,000$ bacterias; $25$ mg</div>
+</div>
+</details></div>
+</div>
+<div class="tip-box">
+<h3>¿Y cuándo?</h3>
+<p>Para saber <strong>cuándo</strong> se llega a un valor (cuándo se duplica un capital, cuándo un coche vale menos de $5\,000$ €) la incógnita queda en el exponente: se resuelve con <strong>logaritmos</strong>, en el apartado 4.</p>
+</div>
+<div class="warn-box">
+<h3>Cuidado</h3>
+<p>El tipo se pone en tanto por uno y por periodo: el $3\,\%$ anual con capitalización mensual es $\tfrac{0{,}03}{12}=0{,}0025$ por mes, y el tiempo se cuenta en meses.</p>
+</div>
+
+      </section>
+
+      <nav class="exam-nav" id="apunt-nav" aria-label="Navegación de los apuntes" style="margin-top:2.5rem">
+        <a class="prev" href="/aula/ccss-1btl/apuntes/funcions-elementals-2/02-transformacions/" title="2. Transformaciones">&larr; 2. Transformaciones</a>
+        <a class="index" href="/aula/ccss-1btl/apuntes/funcions-elementals-2/">Índice</a>
+        <a class="next" href="/aula/ccss-1btl/apuntes/funcions-elementals-2/04-logaritmes/" title="4. Logaritmos">4. Logaritmos &rarr;</a>
+      </nav>
+
+    </article>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <span><strong>Àlex Reyes</strong> &middot; Matemáticas, docencia y doctorado</span>
+      <span>Barcelona &middot; &copy; 2026 Àlex Reyes &middot; <a href="/assets/NOTICES.txt" style="color:inherit">Licencias</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){document.querySelector("nav").classList.toggle("open");}
+function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('theme',n);}
+</script>
+<script defer src="/assets/js/search.js?v=202612102213"></script>
+<script defer src="/aula/ccss-1btl/apuntes/funcions-elementals-2/funcions2.js?v=202612180045"></script>
+<!-- diapos:start --><script defer src="/assets/js/diapositivas.js?v=202612171918" data-pdf="/aula/ccss-1btl/apuntes/funcions-elementals-2/03-creixement-exponencial/03-creixement-exponencial-diapositivas.pdf"></script><!-- diapos:end -->
+</body>
+</html>
