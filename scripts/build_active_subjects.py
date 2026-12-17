@@ -638,7 +638,7 @@ SUBJ_1BTL = {
                            "en":"Equations, non-linear systems and inequalities."},
                  "apunts":"/aula/ccss-1btl/apuntes/2627-u-equacions-sistemes-inequacions/",
                  "manuscrits":"/aula/ccss-1btl/manuscrits/2627-u-equacions-sistemes-inequacions/"},
-                {"num":"04","slug":"funcions","title":"Funcions",
+                {"num":"04","slug":"funcions","title":"Funcions I",
                  "desc_l":{"ca":"Concepte de funció, domini i recorregut.",
                            "es":"Concepto de función, dominio y recorrido.",
                            "en":"The idea of a function, domain and range."},
@@ -648,6 +648,14 @@ SUBJ_1BTL = {
                  # canvien d'un curs a l'altre): de moment, Funcions elementals I.
                  "teoria":"/aula/ccss-1btl/apuntes/funcions-elementals-1/",
                  "teoria_titol":"Funcions elementals I"},
+                # Funcions II (l'Àlex, 17/12/2026): exponencial, logarítmica,
+                # inversa, composició i funcions a trossos. Més endavant, Funcions III.
+                {"num":"05","slug":"funcions-2","title":"Funcions II",
+                 "desc_l":{"ca":"Funció exponencial i logarítmica, funció inversa, composició i funcions a trossos.",
+                           "es":"Función exponencial y logarítmica, función inversa, composición y funciones a trozos.",
+                           "en":"Exponential and logarithmic functions, inverse functions, composition and piecewise functions."},
+                 "apunts":"/aula/ccss-1btl/apuntes/2627-u-funcions-2/",
+                 "manuscrits":"/aula/ccss-1btl/manuscrits/2627-u-funcions-2/"},
     ],
     # Cursos anteriores. Se sirven en /docencia/<code>/<slug>/ y se listan en el
     # selector de curso de la página viva. Su temario ya no cambia.
