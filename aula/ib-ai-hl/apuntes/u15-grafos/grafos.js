@@ -312,9 +312,98 @@
     }
     return { d: d, prev: prev, passos: passos, cami: function (b) { if (!isFinite(d[b])) return []; var c = [b]; while (prev[c[0]] >= 0) c.unshift(prev[c[0]]); return c; } };
   }
+  // ─── Geometria del dibuix (la fan servir les mini-apps i les figures fixes) ──
+  // P: [[x, y]] en píxels; E: [[i, j, pes]]; op: { pesos, etiq: { i: text } }.
+  // Torna el traç de cada aresta, on va el pes, on va l'etiqueta de cada vèrtex i la caixa que ho conté tot.
+  var RV = 16;
+  function angleDe(a, b) { return Math.atan2(b[1] - a[1], b[0] - a[0]); }
+  function normA(a) { a %= 2 * Math.PI; return a < 0 ? a + 2 * Math.PI : a; }
+  function distA(a, b) { var d = Math.abs(normA(a) - normA(b)); return Math.min(d, 2 * Math.PI - d); }
+  // Bisectriu del buit angular més gran; entre buits gairebé iguals, el més proper a «pref».
+  function forat(angs, pref) {
+    if (!angs.length) return pref;
+    var s = angs.map(normA).sort(function (a, b) { return a - b; }), bu = [], mx = 0;
+    for (var k = 0; k < s.length; k++) { var g = (k + 1 < s.length ? s[k + 1] : s[0] + 2 * Math.PI) - s[k]; bu.push([s[k] + g / 2, g]); if (g > mx) mx = g; }
+    var millor = null;
+    bu.forEach(function (b) { if (b[1] >= mx - 0.3 && (!millor || distA(b[0], pref) < distA(millor[0], pref))) millor = b; });
+    return millor[0];
+  }
+  function geometria(P, E, op) {
+    op = op || {};
+    var inc = P.map(function () { return []; }), grups = {}, cp = {}, th = {}, res = { arestes: [], etiq: {}, caixa: null };
+    E.forEach(function (a, k) { if (a[0] === a[1]) return; var key = Math.min(a[0], a[1]) + '-' + Math.max(a[0], a[1]); (grups[key] = grups[key] || []).push(k); });
+    E.forEach(function (a, k) {
+      if (a[0] === a[1]) return;
+      var lo = Math.min(a[0], a[1]), hi = Math.max(a[0], a[1]), grup = grups[lo + '-' + hi], n = grup.length;
+      var p = P[lo], q = P[hi], dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy) || 1;
+      var off = (grup.indexOf(k) - (n - 1) / 2) * 64;
+      cp[k] = [(p[0] + q[0]) / 2 - dy / L * off, (p[1] + q[1]) / 2 + dx / L * off, off];
+      inc[a[0]].push(angleDe(P[a[0]], off ? cp[k] : P[a[1]]));
+      inc[a[1]].push(angleDe(P[a[1]], off ? cp[k] : P[a[0]]));
+    });
+    // Els bucles van cap al buit més gran que deixen les arestes del vèrtex.
+    E.forEach(function (a, k) { if (a[0] !== a[1]) return; var t = forat(inc[a[0]], -Math.PI / 2); th[k] = t; inc[a[0]].push(t, t - 0.5, t + 0.5); });
+    var mostres = [], traç = [];
+    E.forEach(function (a, k) {
+      var p = P[a[0]], q = P[a[1]], d, B;
+      if (a[0] === a[1]) {
+        var t = th[k], c = Math.cos, s = Math.sin, r = RV, D = 70;
+        var p0 = [p[0] + r * c(t - 0.42), p[1] + r * s(t - 0.42)], p3 = [p[0] + r * c(t + 0.42), p[1] + r * s(t + 0.42)];
+        var c1 = [p[0] + D * c(t - 0.78), p[1] + D * s(t - 0.78)], c2 = [p[0] + D * c(t + 0.78), p[1] + D * s(t + 0.78)];
+        d = 'M' + p0[0].toFixed(1) + ' ' + p0[1].toFixed(1) + 'C' + c1[0].toFixed(1) + ' ' + c1[1].toFixed(1) + ' ' + c2[0].toFixed(1) + ' ' + c2[1].toFixed(1) + ' ' + p3[0].toFixed(1) + ' ' + p3[1].toFixed(1);
+        B = function (u) { var v = 1 - u; return [v * v * v * p0[0] + 3 * v * v * u * c1[0] + 3 * v * u * u * c2[0] + u * u * u * p3[0], v * v * v * p0[1] + 3 * v * v * u * c1[1] + 3 * v * u * u * c2[1] + u * u * u * p3[1]]; };
+        traç.push({ d: d, B: B, bucle: t });
+      } else {
+        var C = cp[k], off = C[2], dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy) || 1, sx, sy, ex, ey;
+        if (off) { var l1 = Math.hypot(C[0] - p[0], C[1] - p[1]) || 1, l2 = Math.hypot(C[0] - q[0], C[1] - q[1]) || 1; sx = p[0] + (C[0] - p[0]) / l1 * RV; sy = p[1] + (C[1] - p[1]) / l1 * RV; ex = q[0] + (C[0] - q[0]) / l2 * RV; ey = q[1] + (C[1] - q[1]) / l2 * RV; }
+        else { sx = p[0] + dx / L * RV; sy = p[1] + dy / L * RV; ex = q[0] - dx / L * RV; ey = q[1] - dy / L * RV; }
+        d = 'M' + sx.toFixed(1) + ' ' + sy.toFixed(1) + 'Q' + C[0].toFixed(1) + ' ' + C[1].toFixed(1) + ' ' + ex.toFixed(1) + ' ' + ey.toFixed(1);
+        B = function (u) { var v = 1 - u; return [v * v * p[0] + 2 * u * v * C[0] + u * u * q[0], v * v * p[1] + 2 * u * v * C[1] + u * u * q[1]]; };
+        traç.push({ d: d, B: B });
+      }
+      var m = []; for (var i = 1; i < 24; i++) m.push(B(i / 24)); mostres.push(m);
+    });
+    // Caixes ocupades: vèrtexs i pesos ja posats.
+    var caixes = P.map(function (p) { return [p[0] - RV - 3, p[1] - RV - 3, p[0] + RV + 3, p[1] + RV + 3]; });
+    function xoca(b, c) { return b[0] < c[2] && c[0] < b[2] && b[1] < c[3] && c[1] < b[3]; }
+    var bx = [Infinity, Infinity, -Infinity, -Infinity];
+    function amplia(b) { bx[0] = Math.min(bx[0], b[0]); bx[1] = Math.min(bx[1], b[1]); bx[2] = Math.max(bx[2], b[2]); bx[3] = Math.max(bx[3], b[3]); }
+    caixes.forEach(amplia);
+    E.forEach(function (a, k) {
+      var r = { d: traç[k].d, pes: null };
+      mostres[k].forEach(function (m) { amplia([m[0] - 3, m[1] - 3, m[0] + 3, m[1] + 3]); });
+      if (op.pesos && a[2] !== undefined && a[2] !== null) {
+        var t = String(op.fmt ? op.fmt(a[2]) : a[2]), w = 8 + 7.2 * t.length, h = 20, millor = null;
+        var cand = traç[k].bucle !== undefined ? [0.5] : [0.5, 0.42, 0.58, 0.34, 0.66, 0.27, 0.73];
+        cand.forEach(function (u) {
+          var c = traç[k].B(u);
+          if (traç[k].bucle !== undefined) c = [P[a[0]][0] + 56 * Math.cos(traç[k].bucle), P[a[0]][1] + 56 * Math.sin(traç[k].bucle)];
+          var b = [c[0] - w / 2, c[1] - h / 2, c[0] + w / 2, c[1] + h / 2], pen = Math.abs(u - 0.5) * 40;
+          caixes.forEach(function (o) { if (xoca(b, o)) pen += 1000; });
+          mostres.forEach(function (ms, j) { if (j === k) return; ms.forEach(function (m) { if (m[0] > b[0] - 2 && m[0] < b[2] + 2 && m[1] > b[1] - 2 && m[1] < b[3] + 2) pen += 25; }); });
+          if (!millor || pen < millor.pen) millor = { pen: pen, c: c, b: b };
+        });
+        caixes.push(millor.b); amplia(millor.b);
+        r.pes = { x: millor.c[0], y: millor.c[1], w: w, text: t };
+      }
+      res.arestes.push(r);
+    });
+    // Etiquetes dels vèrtexs (grau, distància…): al buit més gran, millor a dalt a la dreta.
+    Object.keys(op.etiq || {}).forEach(function (i) {
+      var p = P[i]; if (!p) return;
+      var t = forat(inc[i], -Math.PI / 4), c = Math.cos(t), s = Math.sin(t), x = p[0] + 24 * c, y = p[1] + 24 * s;
+      var anc = c > 0.35 ? 'start' : c < -0.35 ? 'end' : 'middle', w = 7.5 * String(op.etiq[i]).length + 4;
+      if (anc === 'start') x = p[0] + 20 * c; if (anc === 'end') x = p[0] + 20 * c;
+      res.etiq[i] = { x: x, y: y, anc: anc };
+      var x0 = anc === 'start' ? x : anc === 'end' ? x - w : x - w / 2;
+      amplia([x0, y - 9, x0 + w, y + 9]);
+    });
+    res.caixa = [bx[0] - 6, bx[1] - 6, bx[2] - bx[0] + 12, bx[3] - bx[1] + 12];
+    return res;
+  }
   var ALG = { adjacencia: adjacencia, potencia: potencia, graus: graus, connex: connex, recorreguts: recorreguts, transicio: transicio,
     estacionari: estacionari, kruskal: kruskal, prim: prim, distancies: distancies, carter: carter, veiProper: veiProper,
-    vertexEsborrat: vertexEsborrat, viatjantOptim: viatjantOptim, hamiltonia: hamiltonia, dijkstra: dijkstra, fortConnex: fortConnex };
+    vertexEsborrat: vertexEsborrat, viatjantOptim: viatjantOptim, hamiltonia: hamiltonia, dijkstra: dijkstra, fortConnex: fortConnex, geometria: geometria };
   if (typeof module !== 'undefined' && module.exports) { module.exports = ALG; return; }
 
   // ─── Dibuix ───────────────────────────────────────────────────────────────
@@ -371,6 +460,14 @@
     var W = 600, H = 300, eina = 'mou', sel = -1, pesSel = -1, ressalta = { e: {}, v: {}, ecol: {} }, extra = null;
     var X = function (x) { return 24 + x / 100 * (W - 48); }, Y = function (y) { return 22 + y / 100 * (H - 44); };
     var IX = function (px) { return (px - 24) / (W - 48) * 100; }, IY = function (py) { return (py - 22) / (H - 44) * 100; };
+    // La caixa del dibuix: la del graf inicial (amb lloc per a les etiquetes); no es mou mentre s'arrossega.
+    var vb = null;
+    function unio(a, b) { var x0 = Math.min(a[0], b[0]), y0 = Math.min(a[1], b[1]); return [x0, y0, Math.max(a[0] + a[2], b[0] + b[2]) - x0, Math.max(a[1] + a[3], b[1] + b[3]) - y0]; }
+    var base = null;
+    function caixaBase() {
+      if (!base) { var et = {}; S.V.forEach(function (v, i) { et[i] = '00/00'; }); base = geometria(S.V.map(function (v) { return [X(v[1]), Y(v[2])]; }), S.E, { pesos: ambPesos, fmt: fmt, etiq: et }).caixa; }
+      return base;
+    }
 
     // Barra d'edició
     var ajuda = el('span', { 'class': 'ma-lab gr-ajuda' });
@@ -423,7 +520,7 @@
       S.V[arrossega][1] = Math.max(0, Math.min(100, IX(p[0]))); S.V[arrossega][2] = Math.max(0, Math.min(100, IY(p[1])));
       pinta();
     });
-    ['pointerup', 'pointercancel'].forEach(function (t) { svg.addEventListener(t, function () { arrossega = -1; }); });
+    ['pointerup', 'pointercancel'].forEach(function (t) { svg.addEventListener(t, function () { if (arrossega >= 0) { arrossega = -1; pinta(); } }); });
     svg.style.touchAction = 'none';
     function obrePes() {
       if (pesSel < 0 || !S.E[pesSel]) { pesBox.style.display = 'none'; return; }
@@ -436,49 +533,33 @@
     function text(x, y, t, cls, a) { var e = add('text', Object.assign({ x: x, y: y, 'class': cls, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, a || {})); e.textContent = t; return e; }
 
     function pinta() {
-      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
       svg.innerHTML = '';
       var defs = add('defs', {});
       ['', 'on', 'ii', 'no'].forEach(function (c) {
         var m = add('marker', { id: 'gr-f' + c + uid, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, defs);
         add('path', { d: 'M0 0L10 5L0 10z', 'class': 'gr-fletxa' + (c ? ' ' + c : '') }, m);
       });
-      // Arestes paral·leles: es corben per separar-les.
-      var parells = {};
-      S.E.forEach(function (a, k) { var key = Math.min(a[0], a[1]) + '-' + Math.max(a[0], a[1]); (parells[key] = parells[key] || []).push(k); });
+      var P = S.V.map(function (v) { return [X(v[1]), Y(v[2])]; });
+      var geo = geometria(P, S.E, { pesos: ambPesos, fmt: fmt, etiq: extra && extra.etiq ? extra.etiq : {} });
+      if (arrossega < 0 || !vb) vb = unio(caixaBase(), geo.caixa);
+      svg.setAttribute('viewBox', vb.map(function (x) { return x.toFixed(1); }).join(' '));
+      svg.style.maxWidth = Math.round(vb[2] * 1.12) + 'px';
       S.E.forEach(function (a, k) {
-        var p = S.V[a[0]], q = S.V[a[1]], x1 = X(p[1]), y1 = Y(p[2]), x2 = X(q[1]), y2 = Y(q[2]);
-        var cls = 'gr-aresta' + (ressalta.ecol[k] ? ' ' + ressalta.ecol[k] : (ressalta.e[k] ? ' on' : ''));
-        var key = Math.min(a[0], a[1]) + '-' + Math.max(a[0], a[1]), grup = parells[key], idx = grup.indexOf(k), nG = grup.length;
-        var d, mx, my;
-        if (a[0] === a[1]) { // bucle
-          d = 'M' + (x1 - 8) + ' ' + (y1 - 12) + 'C' + (x1 - 30) + ' ' + (y1 - 55) + ' ' + (x1 + 30) + ' ' + (y1 - 55) + ' ' + (x1 + 8) + ' ' + (y1 - 12);
-          mx = x1; my = y1 - 46;
-        } else {
-          var off = (idx - (nG - 1) / 2) * 34, dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1;
-          if (a[0] > a[1]) off = -off;
-          var cx = (x1 + x2) / 2 - dy / L * off, cy = (y1 + y2) / 2 + dx / L * off;
-          var r = 15, ux, uy, sx = x1, sy = y1, ex = x2, ey = y2;
-          // retalla els extrems al cercle del vèrtex (si hi ha fletxa)
-          ux = cx - x1; uy = cy - y1; var l1 = Math.hypot(ux, uy) || 1; if (off) { sx = x1 + ux / l1 * r; sy = y1 + uy / l1 * r; } else { sx = x1 + dx / L * r; sy = y1 + dy / L * r; }
-          ux = cx - x2; uy = cy - y2; var l2 = Math.hypot(ux, uy) || 1; if (off) { ex = x2 + ux / l2 * r; ey = y2 + uy / l2 * r; } else { ex = x2 - dx / L * r; ey = y2 - dy / L * r; }
-          d = 'M' + sx.toFixed(1) + ' ' + sy.toFixed(1) + 'Q' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + ex.toFixed(1) + ' ' + ey.toFixed(1);
-          mx = 0.25 * x1 + 0.5 * cx + 0.25 * x2; my = 0.25 * y1 + 0.5 * cy + 0.25 * y2;
-        }
-        add('path', { d: d, 'class': 'gr-toc', 'data-e': k });
-        var pth = add('path', { d: d, 'class': cls, 'data-e': k });
+        var cls = 'gr-aresta' + (ressalta.ecol[k] ? ' ' + ressalta.ecol[k] : (ressalta.e[k] ? ' on' : '')), r = geo.arestes[k];
+        add('path', { d: r.d, 'class': 'gr-toc', 'data-e': k });
+        var pth = add('path', { d: r.d, 'class': cls, 'data-e': k });
         if (dir) pth.setAttribute('marker-end', 'url(#gr-f' + (ressalta.ecol[k] || (ressalta.e[k] ? 'on' : '')) + uid + ')');
-        if (ambPesos) {
-          var t = fmt(a[2]), w = 8 + 7.2 * t.length;
-          add('rect', { x: mx - w / 2, y: my - 10, width: w, height: 20, rx: 5, 'class': 'gr-pesfons' + (k === pesSel ? ' sel' : ''), 'data-p': k });
-          text(mx, my, t, 'gr-pestxt', { 'data-p': k });
+        if (r.pes) {
+          add('rect', { x: r.pes.x - r.pes.w / 2, y: r.pes.y - 10, width: r.pes.w, height: 20, rx: 5, 'class': 'gr-pesfons' + (k === pesSel ? ' sel' : ''), 'data-p': k });
+          text(r.pes.x, r.pes.y, r.pes.text, 'gr-pestxt', { 'data-p': k });
         }
       });
       S.V.forEach(function (v, i) {
         var c = 'gr-vertex' + (i === sel ? ' sel' : '') + (ressalta.v[i] ? ' ' + ressalta.v[i] : '');
-        add('circle', { cx: X(v[1]), cy: Y(v[2]), r: 15, 'class': c, 'data-v': i, style: eina === 'mou' ? 'cursor:grab' : 'cursor:pointer' });
-        text(X(v[1]), Y(v[2]), v[0], 'gr-nom', { 'data-v': i, style: 'pointer-events:none' });
-        if (extra && extra.etiq && extra.etiq[i] !== undefined) text(X(v[1]) + 22, Y(v[2]) - 18, extra.etiq[i], 'gr-etiq');
+        add('circle', { cx: P[i][0], cy: P[i][1], r: RV, 'class': c, 'data-v': i, style: eina === 'mou' ? 'cursor:grab' : 'cursor:pointer' });
+        text(P[i][0], P[i][1], v[0], 'gr-nom', { 'data-v': i, style: 'pointer-events:none' });
+        var et = geo.etiq[i];
+        if (et && extra.etiq[i] !== '') text(et.x, et.y, extra.etiq[i], 'gr-etiq', { 'text-anchor': et.anc });
       });
       Object.keys(botons).forEach(function (k) { botons[k].classList.toggle('on', k === eina); });
       ajuda.textContent = !edita ? T('Arrastra los vértices.') : eina === 'aresta' ? T('Toca dos vértices para unirlos.') : eina === 'esborra' ? T('Toca un vértice o una arista para borrarlo.') : eina === 'vertex' ? T('Toca un espacio vacío para añadir un vértice.') : (ambPesos ? T('Arrastra los vértices; toca un peso para cambiarlo.') : T('Arrastra los vértices.'));
@@ -791,7 +872,7 @@
     reinicia();
   }
 
-  var CSS = '.gr-app{position:relative}.gr-svg{display:block;width:100%;height:auto;max-height:360px;margin:.3rem 0;user-select:none;-webkit-user-select:none}'
+  var CSS = '.gr-app{position:relative}.gr-svg{display:block;width:100%;height:auto;margin:.4rem auto;user-select:none;-webkit-user-select:none}'
     + '.gr-aresta{fill:none;stroke:var(--text-faint);stroke-width:2.2}.gr-aresta.on{stroke:var(--ap-teoria);stroke-width:4}.gr-aresta.ii{stroke:#d97706;stroke-width:4}.gr-aresta.no{stroke:#dc2626;stroke-dasharray:5 4;stroke-width:2.2}'
     + '.gr-toc{fill:none;stroke:transparent;stroke-width:16;cursor:pointer}.gr-fletxa{fill:var(--text-faint)}.gr-fletxa.on{fill:var(--ap-teoria)}.gr-fletxa.ii{fill:#d97706}.gr-fletxa.no{fill:#dc2626}'
     + '.gr-vertex{fill:var(--bg);stroke:var(--text);stroke-width:2}.gr-vertex.sel{stroke:var(--ap-teoria);stroke-width:3.5}.gr-vertex.on{fill:var(--ap-teoria);stroke:var(--ap-teoria)}.gr-vertex.senar{fill:#fde68a;stroke:#d97706}'
