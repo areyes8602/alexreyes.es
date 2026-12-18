@@ -638,7 +638,7 @@ SUBJ_1BTL = {
                            "en":"Equations, non-linear systems and inequalities."},
                  "apunts":"/aula/ccss-1btl/apuntes/2627-u-equacions-sistemes-inequacions/",
                  "manuscrits":"/aula/ccss-1btl/manuscrits/2627-u-equacions-sistemes-inequacions/"},
-                {"num":"04","slug":"funcions","title":"Funcions",
+                {"num":"04","slug":"funcions","title":"Funcions I",
                  "desc_l":{"ca":"Concepte de funció, domini i recorregut.",
                            "es":"Concepto de función, dominio y recorrido.",
                            "en":"The idea of a function, domain and range."},
@@ -648,6 +648,27 @@ SUBJ_1BTL = {
                  # canvien d'un curs a l'altre): de moment, Funcions elementals I.
                  "teoria":"/aula/ccss-1btl/apuntes/funcions-elementals-1/",
                  "teoria_titol":"Funcions elementals I"},
+                # Funcions II (l'Àlex, 17/12/2026): exponencial, logarítmica,
+                # inversa, composició i funcions a trossos. Més endavant, Funcions III.
+                {"num":"05","slug":"funcions-2","title":"Funcions II",
+                 "desc_l":{"ca":"Funció exponencial i logarítmica, funció inversa, composició i funcions a trossos.",
+                           "es":"Función exponencial y logarítmica, función inversa, composición y funciones a trozos.",
+                           "en":"Exponential and logarithmic functions, inverse functions, composition and piecewise functions."},
+                 "apunts":"/aula/ccss-1btl/apuntes/2627-u-funcions-2/",
+                 "manuscrits":"/aula/ccss-1btl/manuscrits/2627-u-funcions-2/",
+                 "fitxes":"/aula/ccss-1btl/ejercicios/2627-u-funcions-2/",
+                 "teoria":"/aula/ccss-1btl/apuntes/funcions-elementals-2/",
+                 "teoria_titol":"Funcions elementals II"},
+                # Funcions III (l'Àlex, 17/12/2026): límits, indeterminacions sense
+                # L'Hôpital, asímptotes, derivades, regla de la cadena, monotonia,
+                # curvatura i optimització. De moment, només la teoria i el llistat.
+                {"num":"06","slug":"funcions-3","title":"Funcions III",
+                 "desc_l":{"ca":"Límits, límits laterals, indeterminacions, asímptotes, derivades, regla de la cadena, monotonia, curvatura i optimització.",
+                           "es":"Límites, límites laterales, indeterminaciones, asíntotas, derivadas, regla de la cadena, monotonía, curvatura y optimización.",
+                           "en":"Limits, one-sided limits, indeterminate forms, asymptotes, derivatives, the chain rule, monotonicity, concavity and optimisation."},
+                 "fitxes":"/aula/ccss-1btl/ejercicios/2627-u-funcions-3/",
+                 "teoria":"/aula/ccss-1btl/apuntes/limits-i-derivades/",
+                 "teoria_titol":"Límits i derivades"},
     ],
     # Cursos anteriores. Se sirven en /docencia/<code>/<slug>/ y se listan en el
     # selector de curso de la página viva. Su temario ya no cambia.
@@ -2019,6 +2040,17 @@ def escriu_unitats_docencia():
              "teoria": u.get("apuntes_fijos"), "apunts": ("/aula/ib-ai-hl/apuntes/#" + u["id"]) if u.get("apuntes_fijos") else None,
              "manuscrits": u.get("manuscritos"), "ara": u["id"] == ara}
             for u in sorted(IB_UNIDADES_HL, key=lambda x: x.get("orden", 999))
+        ]
+        # I les de l'SL, que és una matèria a part, amb unitats pròpies i només
+        # continguts NM (l'Àlex, 17/12/2026): el resum de /docencia/ en SL.
+        ara_sl = ibu.get("unidad_actual_sl") or ""
+        out["ib-ai-sl"] = [
+            {"num": str(u.get("orden", "")).zfill(2), "title": u["title"],
+             "ruta": f'{viva["promo"]}/#{u["id"]}', "n_apunts": n_apunts(u),
+             "desc": u.get("intro", {}), "trimestre": u.get("trimestre"),
+             "teoria": u.get("apuntes_fijos"), "apunts": ("/aula/ib-ai-hl/apuntes/#" + u["id"]) if u.get("apuntes_fijos") else None,
+             "manuscrits": u.get("manuscritos"), "ara": u["id"] == ara_sl}
+            for u in sorted(IB_UNIDADES_SL, key=lambda x: x.get("orden", 999))
         ]
     dest = REPO / "assets" / "data" / "docencia-unitats.json"
     dest.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

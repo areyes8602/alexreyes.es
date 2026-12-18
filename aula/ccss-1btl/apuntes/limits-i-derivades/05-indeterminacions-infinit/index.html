@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es" data-versions="es=/aula/ccss-1btl/apuntes/limits-i-derivades/05-indeterminacions-infinit/ ca=/ca/aula/ccss-1btl/apuntes/limits-i-derivades/05-indeterminacions-infinit/ en=/en/aula/ccss-1btl/apuntes/limits-i-derivades/05-indeterminacions-infinit/">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5. Indeterminaciones ∞/∞ y ∞−∞ · Límites y derivadas · Mat. Aplicadas CCSS 1.º BTL</title>
+<meta name="description" content="Teoría de Límites y derivadas (1.º BTL CCSS): las indeterminaciones ∞/∞ y ∞−∞.">
+<meta name="robots" content="index, follow">
+<script>(function(){var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);else document.documentElement.setAttribute('data-theme','light');})();</script>
+<script src="/assets/js/lang-persist.js?v=202612102213"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous"></noscript>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="/style.css?v=202612102213">
+<link rel="stylesheet" href="/assets/css/aula.css?v=202612102213">
+<link rel="stylesheet" href="/assets/css/examenes.css?v=202612102213">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+/* Per ampliar: cada recurs amb la seva icona (vídeo o web interactiva). */
+.recursos ul { list-style: none; padding-left: 0; }
+.recursos li { display: grid; grid-template-columns: 1.6rem 1fr; column-gap: 0.4rem; align-items: start; margin: 0.45rem 0; }
+.recursos li a { font-weight: 500; }
+.rec-ic { width: 1.25rem; height: 1.25rem; margin-top: 0.1rem; color: var(--text-faint); grid-row: span 2; }
+.rec-video .rec-ic { color: #dc2626; }
+.rec-web .rec-ic { color: var(--ap-teoria); }
+.rec-meta { grid-column: 2; display: block; }
+/* Temari oficial, quadernet de fórmules i casos */
+.temario { font-size: 0.88rem; color: var(--text-soft); margin: -0.4rem 0 1.2rem; }
+.temario .tm { display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--ap-teoria); border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35rem; margin-right: 0.3rem; }
+.fb { font-size: 0.8rem; margin: -0.2rem 0 0.7rem; color: var(--text-soft); }
+.fb::before { display: inline-block; width: 1.1em; font-weight: 700; }
+.fb-si::before { content: "✓"; color: #15803d; }
+.fb-no::before { content: "!"; color: #b45309; }
+span.fb { display: inline; margin: 0 0 0 0.3rem; }
+td.fb-si, td.fb-no { font-weight: 600; white-space: nowrap; }
+td.fb-si { color: #15803d; } td.fb-no { color: #b45309; }
+h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+.caso-met { color: var(--text-soft); margin: 0.3rem 0 0.8rem; }
+.example-box h3 .tipo { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); margin-left: 0.4rem; }
+.formules-clau td:first-child { white-space: nowrap; }
+.ficha-prob .statement { margin-top: 0.6rem; }
+/* Mini-app d'intervals */
+.ch-mu { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-int { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-int.fora { stroke: #dc2626; }
+.ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
+.ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
+.ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
+/* Problemes d'examen: plegats com a targetes */
+.prob-card { border: 1px solid var(--border-strong); border-left: 4px solid #d97706; border-radius: 8px; margin: 0.8rem 0; background: var(--bg); }
+.prob-card > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.85rem 1rem; }
+.prob-card > summary::-webkit-details-marker { display: none; }
+.prob-card > summary::after { content: "▸"; grid-column: 2; grid-row: 1; color: var(--text-faint); transition: transform 0.15s; }
+.prob-card[open] > summary::after { transform: rotate(90deg); }
+.prob-card > summary:hover { background: var(--bg-hover); }
+.prob-card .pc-t { font-weight: 600; }
+.prob-card .pc-d { grid-column: 1; font-size: 0.88rem; color: var(--text-soft); }
+.prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
+.prob-card[open] > summary { border-bottom: 1px solid var(--border); }
+.prob-card > .statement { padding: 0.4rem 1rem 1rem; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
+p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
+.fb-comp::before { content: "+"; color: var(--text-faint); }
+td.fb-comp { color: var(--text-faint); font-weight: 600; white-space: nowrap; }
+/* Índex de la pàgina: una llista en dues columnes, sense caixes. */
+.dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
+.dist-index li { break-inside: avoid; margin: 0.15rem 0; }
+/* Per ampliar: llista d'enllaços amb el canal i la durada en gris. */
+.recursos { margin: 1.2rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
+.recursos h3 { font-size: 0.82rem; font-weight: 600; color: var(--text-soft); margin: 0 0 0.3rem; }
+.recursos ul { margin: 0; padding-left: 1.1rem; font-size: 0.92rem; }
+.recursos li { margin: 0.25rem 0; }
+.rec-meta { color: var(--text-faint); font-size: 0.84rem; }
+/* Mini-apps: un sol requadre neutre amb els controls, el gràfic i el resultat. */
+.mini-app { border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem 1rem 0.8rem; margin: 1rem 0 1.2rem; }
+.ma-ctls { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; align-items: center; margin-bottom: 0.4rem; font-size: 0.9rem; }
+.ma-ctl { display: flex; align-items: center; gap: 0.5rem; }
+.ma-ctl input[type=range] { width: 9rem; accent-color: var(--ap-teoria); }
+.ma-ctl input[type=text], .ma-ctl select, .ma-taula input { font: inherit; font-size: 0.9rem; padding: 0.2rem 0.4rem; border: 1px solid var(--border-strong); border-radius: 5px; background: var(--bg); color: var(--text); }
+.ma-lab { color: var(--text-soft); white-space: nowrap; }
+.ma-ctl { min-width: 0; max-width: 100%; }
+.ma-ctl select { min-width: 0; max-width: 100%; }
+.ma-lab b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ma-inv { margin-top: 0.3rem; }
+.ma-btn { padding: 0.25rem 0.8rem; font-size: 0.85rem; min-height: 0; height: auto; }
+.ma-svg { display: block; width: 100%; height: auto; max-height: 300px; }
+.ma-out { font-size: 0.9rem; color: var(--text-soft); line-height: 1.6; font-variant-numeric: tabular-nums; }
+.ma-out b { color: var(--ap-teoria-txt); }
+.ma-mal { color: var(--ap-compte-txt); }
+.ma-bien { color: var(--ap-exercici-txt); }
+.ma-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.5rem 1.5rem; }
+.ma-dos figure { margin: 0; }
+.ma-dos figcaption { font-size: 0.82rem; color: var(--text-faint); text-align: center; }
+.ma-taula { border-collapse: collapse; margin: 0 0 0.6rem; font-size: 0.9rem; display: block; max-width: 100%; overflow-x: auto; }
+.ma-taula th { text-align: left; padding: 0.2rem 0.6rem 0.2rem 0; color: var(--text-soft); font-weight: 500; white-space: nowrap; }
+.ma-taula td { padding: 0.15rem 0.2rem; }
+.ma-taula input { width: 3.6rem; text-align: center; }
+.ma-llegenda { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 2px; vertical-align: -1px; }
+.ma-ll-gris { background: var(--border-strong); }
+.ma-ll-on { background: var(--ap-teoria); opacity: 0.6; }
+/* SVG: colors del tema (gris neutre; índigo per al que es calcula). */
+.ch-eix { stroke: var(--text-faint); stroke-width: 1; }
+.ch-guia { stroke: var(--border); stroke-width: 1; }
+.ch-txt { fill: var(--text-faint); font-size: 11px; font-family: var(--font); }
+.ch-txt-on { fill: var(--ap-teoria-txt); }
+.ch-barra { fill: var(--border-strong); }
+.ch-barra.on { fill: var(--ap-teoria); }
+.ch-barra-clara { opacity: 0.8; }
+.ch-transp { opacity: 0.55; }
+.ch-corba { fill: none; stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-gris { stroke: var(--text-faint); stroke-dasharray: 4 3; }
+.ch-area { fill: var(--ap-teoria); opacity: 0.25; }
+.ch-mitjana { stroke: var(--ap-teoria); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-esgla { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-punt { fill: var(--ap-teoria); }
+.ch-punt-obert { fill: var(--bg); stroke: var(--ap-teoria); stroke-width: 1.5; }
+/* Taula de resum */
+.dist-taula-wrap { overflow-x: auto; }
+/* Una línia amb els passos de la CG50 dins d'una resolució */
+.cg-l { font-size: 0.9rem; color: var(--text-soft); }
+/* Una tecla de la CG50 */
+.cg { display: inline-block; font-family: var(--mono); font-size: 0.78em; padding: 0.05em 0.4em; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 4px; background: var(--bg); color: var(--text); white-space: nowrap; }
+.dist-taula { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.dist-taula th, .dist-taula td { padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+.dist-taula th { font-size: 0.82rem; color: var(--text-soft); font-weight: 600; }
+</style>
+<style>
+/* Gràfiques completes (SVG propi): colors com a les classes de l'Àlex. */
+/* Mini-apps de llenguatge algebraic */
+.al-tr-op { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0; }
+.al-tr-op .ma-btn.ok { background: #dcfce7; border-color: #16a34a; color: #166534; }
+.al-tr-op .ma-btn.ko { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+.al-enun { font-size: 1.05rem; margin: 0.4rem 0; }
+.ma-svg.al-fx { max-width: 520px; display: block; margin: 0 auto; }
+.al-fx .fx-x2 { fill: #c7d2fe; } .al-fx .fx-x { fill: #bbf7d0; } .al-fx .fx-1 { fill: #fde68a; }
+.al-fx rect { stroke: var(--text); stroke-width: 1; } .al-fx .fx-neg { fill: #fecaca; stroke: #dc2626; }
+.al-fx .fx-anul { opacity: 0.25; } .al-fx .fx-t { fill: #1f2937; font-size: 11px; font-weight: 600; }
+.ma-svg.al-ar { max-width: 460px; display: block; margin: 0 auto; }
+.al-ar rect { stroke: var(--text); stroke-width: 1; } .al-ar .ar-a { fill: #c7d2fe; } .al-ar .ar-b { fill: #bbf7d0; } .al-ar .ar-c { fill: #fde68a; }
+.al-ar .ar-t { fill: #1f2937; font-weight: 600; font-size: 12px; }
+.al-ar .ar-fig { fill: #e0e7ff; stroke: var(--ap-teoria); stroke-width: 2; } .al-ar .ar-forat { fill: var(--bg, #fff); stroke: var(--ap-teoria); stroke-width: 1.5; stroke-dasharray: 5 3; }
+.al-coef { color: #16a34a; } .al-lit { color: #ca8a04; }
+.al-pas { margin: 0.25rem 0; }
+.pl-rf-w { overflow-x: auto; margin: 0.4rem 0; }
+.pl-rf { border-collapse: collapse; margin: 0.3rem auto; font-variant-numeric: tabular-nums; }
+.pl-rf td { padding: 0.25em 0.6em; text-align: right; min-width: 2.4em; height: 1.6em; }
+.pl-rf td.rf-a { border-right: 1.5px solid currentColor; }
+.pl-rf tr.rf-sum td { border-top: 1.5px solid currentColor; }
+.pl-rf td.rf-nou { background: var(--ap-exemple-bg, #fef3c7); font-weight: 600; }
+.pl-rf td.rf-res { outline: 1.5px solid currentColor; outline-offset: -3px; }
+.pl-cand { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.4rem 0; }
+.pl-cand .ma-btn { min-width: 2.6rem; }
+.pl-cand .ma-btn.ok { background: #dcfce7; border-color: #16a34a; color: #166534; }
+.pl-cand .ma-btn.ko { background: #fee2e2; border-color: #dc2626; color: #991b1b; text-decoration: line-through; }
+.ma-svg.pl-nt { max-width: 440px; display: block; margin: 0 auto; }
+.pl-nt rect { stroke: var(--text); stroke-width: 1; }
+.pl-nt .nt-a { fill: #e0e7ff; } .pl-nt .nt-ab { fill: #fde68a; } .pl-nt .nt-b { fill: #bbf7d0; } .pl-nt .nt-off { fill: none; stroke-dasharray: 4 3; }
+.pl-nt .nt-t { fill: #1f2937; font-weight: 600; }
+/* Mini-apps d'equacions i sistemes */
+.ma-svg.eq-bal { max-width: 440px; display: block; margin: 0 auto; }
+.eq-peu { fill: var(--border-strong); }
+.eq-barra { stroke: var(--text-soft); stroke-width: 4; stroke-linecap: round; }
+.eq-fil { stroke: var(--text-faint); stroke-width: 1.5; }
+.eq-plat { fill: var(--ap-teoria-bg, #eef2ff); stroke: var(--ap-teoria); stroke-width: 1.5; }
+.eq-eix { fill: var(--text-soft); }
+.eq-hist { margin: 0.4rem 0; }
+.eq-pas { margin: 0.15rem 0; }
+.eq-op { display: inline-block; min-width: 3.2rem; font: 600 0.82rem/1 var(--font-mono, monospace); color: var(--ap-teoria-txt); }
+.eq-enun .math-block { margin: 0.3rem 0; }
+.eq-passos { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+.eq-passos li { margin: 0.2rem 0; }
+.ch-corba.eq-r1 { stroke: #db2777; } .ch-corba.eq-r2 { stroke: #2563eb; }
+.eq-punt-prova { fill: #dc2626; }
+.eq-fila { margin: 0 !important; }
+/* Passos d'un mètode, numerats com a les classes */
+.eq-metode { margin: 0.4rem 0; padding-left: 1.3rem; } .eq-metode li { margin: 0.25rem 0; }
+.eq-dues { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.2rem 1.4rem; }
+.fe-fig { margin: 1rem auto 1.2rem; text-align: center; }
+.fe-fig svg { max-width: 100%; height: auto; }
+.fe-fig figcaption { font-size: 0.85rem; color: var(--text-soft); margin-top: 0.35rem; }
+.fe-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.4rem 1.2rem; align-items: start; }
+.g-q { stroke: var(--border); stroke-width: 0.7; }
+.g-eix { stroke: var(--text-soft); stroke-width: 1.3; }
+.g-fl { fill: var(--text-soft); }
+.g-t { fill: var(--text-faint); font-size: 10px; font-family: var(--font, Inter, sans-serif); }
+.g-ti { font-style: italic; fill: var(--text-soft); font-size: 11px; }
+.g-tp { fill: var(--text); font-size: 10.5px; font-weight: 500; }
+.g-c { fill: none; stroke-width: 2.4; stroke-linejoin: round; }
+.g-rosa { stroke: #db2777; } .g-blau { stroke: #2563eb; } .g-verd { stroke: #16a34a; } .g-gris { stroke: var(--text-faint); stroke-dasharray: 5 4; stroke-width: 1.6; }
+.g-p { fill: #16a34a; } .g-po { fill: var(--bg, #fff); stroke: #16a34a; stroke-width: 1.8; }
+.g-asim { stroke: var(--text-faint); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.g-guia { stroke: #16a34a; stroke-width: 1.2; stroke-dasharray: 3 3; }
+.g-zona { stroke-width: 6; stroke-linecap: butt; opacity: 0.35; } .g-zona.g-pos { stroke: #16a34a; } .g-zona.g-neg { stroke: #dc2626; }
+/* Recta de signes i semirectes (el mètode de l'Àlex): numerador a dalt, denominador a sota en rosa. */
+.rs-l { stroke: currentColor; stroke-width: 1.5; } .rs-fl { fill: currentColor; }
+.rs-v { stroke: #db2777; stroke-dasharray: 4 3; }
+.rs-t { fill: currentColor; font-size: 13px; font-family: var(--font, Inter, sans-serif); }
+.rs-nom { fill: currentColor; font-size: 13px; font-style: italic; font-family: var(--font, Inter, sans-serif); }
+.rs-sg { fill: #16a34a; font-size: 20px; font-weight: 700; font-family: var(--font, Inter, sans-serif); }
+.rs-sg.rs-d { fill: #db2777; }
+.sr { stroke-width: 2.5; } .sr-verd { stroke: #16a34a; fill: #16a34a; } .sr-blau { stroke: #2563eb; fill: #2563eb; }
+.sr-f { stroke: none; } .sr-c { stroke-width: 2; } .sr-obert { fill: var(--bg, #fff); }
+.sr-t-verd { fill: #16a34a; font-style: italic; font-size: 12px; } .sr-t-blau { fill: #2563eb; font-style: italic; font-size: 12px; }
+/* Mini-apps d'aquesta unitat */
+.fe-punt { fill: var(--ap-teoria); } .fe-punt-v { fill: #16a34a; }
+.fe-asim { stroke: var(--text-faint); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.fe-vert { stroke: #dc2626; stroke-width: 1.5; stroke-dasharray: 5 3; }
+.fe-seg { stroke: var(--ap-teoria); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.fe-tri { stroke: #16a34a; stroke-width: 2; }
+.fe-rect { stroke: var(--ap-teoria); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.fe-eix-sim { stroke: var(--text-faint); stroke-width: 1; stroke-dasharray: 3 4; }
+.fe-c2 { stroke: #16a34a; }
+.fe-dash { stroke-dasharray: 6 5; opacity: 0.6; }
+.fe-fantasma { stroke: var(--text-faint); stroke-width: 1.3; stroke-dasharray: 4 4; }
+.fe-recta { max-height: 170px; }
+.fe-recta-l { stroke: currentColor; stroke-width: 1.5; } .fe-recta-v { stroke: #db2777; stroke-dasharray: 4 3; }
+.fe-recta-on { stroke: var(--ap-teoria); stroke-width: 6; opacity: 0.45; }
+.fe-recta-nom { font-style: italic; font-size: 12px; }
+.fe-signe { fill: #16a34a; font-size: 20px; font-weight: 700; } .fe-signe-d { fill: #db2777; }
+.fe-taula tr.on td { color: var(--ap-teoria-txt); font-weight: 600; }
+.fe-taula td, .fe-taula th { padding: 0.15rem 0.6rem 0.15rem 0; font-variant-numeric: tabular-nums; }
+/* Taules de la teoria */
+.fe-t { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 0.6rem 0; }
+.fe-t th, .fe-t td { padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+.fe-t th { font-size: 0.82rem; color: var(--text-soft); font-weight: 600; }
+.fe-t-wrap { overflow-x: auto; }
+.fe-t td svg { width: 120px; max-width: none; }
+@media (max-width: 640px) { .fe-t-res { min-width: 620px; } }
+/* El que és de Funcions elementals II: es veu, però apagat */
+.fe2 { display: inline-block; font: 600 0.68rem/1 var(--font-mono, monospace); padding: 0.18rem 0.4rem; border-radius: 4px; border: 1px solid var(--border-strong); color: var(--text-soft); vertical-align: 0.15em; margin-left: 0.25rem; }
+.fe2-fila td { color: var(--text-soft); }
+.fe-tv { border-collapse: collapse; margin: 0.6rem auto; font-size: 0.92rem; display: block; width: max-content; max-width: 100%; overflow-x: auto; }
+.fe-tv th, .fe-tv td { border: 1px solid var(--border-strong); padding: 0.3rem 0.7rem; text-align: center; font-variant-numeric: tabular-nums; }
+.fe-tv th { color: var(--text-soft); font-weight: 600; }
+/* Criteris del decret, plegats sota l'etiqueta */
+details.crit { font-size: 0.85rem; color: var(--text-soft); margin: -0.8rem 0 1.2rem; }
+details.crit summary { cursor: pointer; color: var(--text-faint); }
+details.crit ul { margin: 0.4rem 0 0.3rem; padding-left: 1.1rem; }
+.crit-font { font-size: 0.8rem; color: var(--text-faint); }
+.rec-int { font-size: 0.88rem; color: var(--text-soft); margin: 0 0 0.3rem; }
+.apart > details > summary .stmt { flex: 1; overflow-x: auto; overflow-y: hidden; padding-bottom: 0.6em; margin-bottom: -0.6em; }
+.apart-solution > :first-child { margin-top: 0.2rem; }
+</style>
+<style>
+/* Límits i derivades: taules, dibuixos i mini-apps. */
+.eq-taula { border-collapse: collapse; margin: 0.6rem 0; font-size: 0.95rem; }
+.eq-taula td, .eq-taula th { border: 1px solid var(--border); padding: 0.3rem 0.6rem; vertical-align: middle; text-align: center; font-variant-numeric: tabular-nums; }
+.eq-taula th { font-weight: 600; background: var(--bg-soft, transparent); }
+.fe-row { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; justify-content: center; align-items: center; }
+.fr-fig { margin: 0.8rem auto; text-align: center; }
+.fr-fig svg { max-width: 100%; height: auto; color: var(--text); }
+.fr-fig svg text { font-family: var(--font, Inter, sans-serif); fill: currentColor; }
+.fr-fig figcaption { font-size: 0.85rem; color: var(--text-soft); margin-top: 0.3rem; }
+.ll-h { font-size: 1.1rem; font-weight: 600; margin: 2.2rem 0 0.6rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--border); }
+.exercise-head .nivel { font-size: 0.7rem; font-weight: 600; padding: 0.05rem 0.45rem; border-radius: 999px; margin-left: 0.2rem; }
+.eq-metode { margin: 0.4rem 0; padding-left: 1.3rem; } .eq-metode li { margin: 0.25rem 0; }
+.ma-gran { font-size: 1.15rem; overflow-x: auto; overflow-y: hidden; padding: 0.45em 0.1em; line-height: 1.6; }
+.ma-nota { font-size: 0.88rem; color: var(--text-soft); }
+.ma-in { width: 5rem; padding: 0.25rem 0.4rem; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; }
+.ma-bien { color: #15803d; font-weight: 600; } .ma-mal { color: #b91c1c; font-weight: 600; }
+.ch-corba.f2-b { stroke: #2563eb; } .ch-corba.f2-v { stroke: #16a34a; } .ch-corba.f2-g { stroke: var(--text-faint); stroke-dasharray: 5 4; stroke-width: 1.6; }
+.ch-corba.f2-on { stroke-width: 3.4; }
+.f2-diag { stroke: var(--text-faint); stroke-width: 1.2; stroke-dasharray: 6 4; }
+.f2-mirall { stroke: #ea580c; stroke-width: 1.4; stroke-dasharray: 3 3; }
+.f2-salt { fill: var(--bg, #fff); stroke: #db2777; stroke-width: 2; }
+/* Les màquines de la composició (SVG propi) */
+.mq-caixa { fill: #e0e7ff; stroke: #4f46e5; stroke-width: 1.8; } .mq-caixa.mq-g { fill: #dcfce7; stroke: #16a34a; }
+.mq-fl { stroke: currentColor; stroke-width: 1.6; fill: none; } .mq-pt { fill: currentColor; }
+.mq-t { font: 600 14px var(--font, Inter, sans-serif); } .mq-v { font: 500 13px var(--font, Inter, sans-serif); }
+.mq-fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.3rem 0.5rem; margin: 0.6rem 0; font-size: 1.02rem; }
+.mq-box { border: 2px solid #4f46e5; background: #e0e7ff; color: #312e81; border-radius: 8px; padding: 0.25rem 0.7rem; font-weight: 600; }
+.mq-box.mq-g { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+.mq-val { padding: 0.2rem 0.5rem; border-radius: 6px; background: var(--bg-soft, #f4f4f5); font-variant-numeric: tabular-nums; }
+[data-theme="dark"] .mq-box { color: #1e1b4b; } [data-theme="dark"] .mq-box.mq-g { color: #052e16; }
+.rs-fx { font-size: 17px; }
+.ch-corba.f3-t { stroke: #ea580c; stroke-width: 2; } .ch-corba.f3-s { stroke: #16a34a; stroke-width: 1.8; stroke-dasharray: 6 4; }
+.ch-corba.f3-cx { stroke: #2563eb; stroke-width: 3; } .ch-corba.f3-cv { stroke: #db2777; stroke-width: 3; }
+.f3-mov { fill: #ea580c; } .f3-lim { stroke: #16a34a; stroke-width: 1.4; stroke-dasharray: 4 3; }
+.g-c.g-taronja { stroke: #ea580c; } .g-tang { stroke: #ea580c; stroke-width: 1.8; } .g-sec { stroke: #16a34a; stroke-width: 1.6; stroke-dasharray: 6 4; }
+.g-guia { stroke: var(--text-faint); stroke-width: 1; stroke-dasharray: 3 3; }
+.f3-caixa { fill: #e0e7ff; stroke: #4f46e5; stroke-width: 1.6; } .f3-tall { fill: #fde68a; stroke: #d97706; stroke-width: 1.2; }
+</style>
+<link rel="stylesheet" href="/assets/css/apunts.css?v=202612101907">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexreyes.es/aula/ccss-1btl/apuntes/limits-i-derivades/05-indeterminacions-infinit/">
+<meta property="og:title" content="5. Indeterminaciones ∞/∞ y ∞−∞ · Límites y derivadas · Mat. Aplicadas CCSS 1.º BTL">
+<meta property="og:description" content="Teoría de Límites y derivadas (1.º BTL CCSS): las indeterminaciones ∞/∞ y ∞−∞.">
+<meta property="og:image" content="https://alexreyes.es/og-image.jpg">
+<meta property="og:site_name" content="alexreyes.es">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="5. Indeterminaciones ∞/∞ y ∞−∞ · Límites y derivadas · Mat. Aplicadas CCSS 1.º BTL">
+<meta name="twitter:description" content="Teoría de Límites y derivadas (1.º BTL CCSS): las indeterminaciones ∞/∞ y ∞−∞.">
+<meta name="twitter:image" content="https://alexreyes.es/og-image.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://alexreyes.es/"},{"@type":"ListItem","position":2,"name":"Docencia","item":"https://alexreyes.es/docencia/"},{"@type":"ListItem","position":3,"name":"Mat. Aplicadas CCSS 1.º BTL","item":"https://alexreyes.es/docencia/ccss-1btl/"},{"@type":"ListItem","position":4,"name":"Límites y derivadas","item":"https://alexreyes.es/aula/ccss-1btl/apuntes/limits-i-derivades/"},{"@type":"ListItem","position":5,"name":"Indeterminaciones ∞/∞ y ∞−∞","item":"https://alexreyes.es/aula/ccss-1btl/apuntes/limits-i-derivades/05-indeterminacions-infinit/"}]},{"@type":"LearningResource","name":"Indeterminaciones ∞/∞ y ∞−∞","url":"https://alexreyes.es/aula/ccss-1btl/apuntes/limits-i-derivades/05-indeterminacions-infinit/","inLanguage":"es","learningResourceType":"Apuntes","isAccessibleForFree":true,"author":{"@type":"Person","name":"Àlex Reyes","url":"https://alexreyes.es/cv/"},"publisher":{"@type":"Person","name":"Àlex Reyes"},"description":"Teoría de Límites y derivadas (1.º BTL CCSS): las indeterminaciones ∞/∞ y ∞−∞."}]}</script>
+<link rel="canonical" href="https://alexreyes.es/aula/ccss-1btl/apuntes/limits-i-derivades/05-indeterminacions-infinit/">
+<link rel="alternate" hreflang="es" href="https://alexreyes.es/aula/ccss-1btl/apuntes/limits-i-derivades/05-indeterminacions-infinit/">
+<link rel="alternate" hreflang="ca" href="https://alexreyes.es/ca/aula/ccss-1btl/apuntes/limits-i-derivades/05-indeterminacions-infinit/">
+<link rel="alternate" hreflang="en" href="https://alexreyes.es/en/aula/ccss-1btl/apuntes/limits-i-derivades/05-indeterminacions-infinit/">
+<link rel="alternate" hreflang="x-default" href="https://alexreyes.es/aula/ccss-1btl/apuntes/limits-i-derivades/05-indeterminacions-infinit/">
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-brand">alexreyes.es</a>
+    <div class="nav-links">
+      <a href="/docencia/" class="nav-active">Docencia</a>
+      <a href="/doctorado/">Doctorado</a>
+      <a href="/notas/">Divulgación</a>
+      <a href="/cv/">CV</a>
+      <a href="/contacto/">Contacto</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-sw"><a href="/aula/ccss-1btl/apuntes/limits-i-derivades/05-indeterminacions-infinit/" class="lang-active">ES</a><span class="lang-sep">&middot;</span><a href="/ca/aula/ccss-1btl/apuntes/limits-i-derivades/05-indeterminacions-infinit/">CA</a><span class="lang-sep">&middot;</span><a href="/en/aula/ccss-1btl/apuntes/limits-i-derivades/05-indeterminacions-infinit/">EN</a></div>
+      <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="container" style="padding-top:1.5rem;padding-bottom:5rem">
+
+    <div class="breadcrumb">
+      <a href="/">Inicio</a><span class="sep">/</span><a href="/docencia/">Docencia</a><span class="sep">/</span><a href="/docencia/ccss-1btl/">Mat. Aplicadas CCSS 1.º BTL</a><span class="sep">/</span><a id="bc-apunts" href="/docencia/ccss-1btl/#u06">Funciones III</a><span class="sep">/</span><a href="/aula/ccss-1btl/apuntes/limits-i-derivades/">Límites y derivadas</a><span class="sep">/</span><span class="current">Indeterminaciones ∞/∞ y ∞−∞</span>
+    </div>
+
+    <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
+      <div class="apunt-meta-row">
+        <span class="section-label">1.º BTL CCSS · U06 · Límites y derivadas</span>
+        <span class="tag tag-orange">CE 7.2 · CE 5.1 · Teoría de la unidad</span>
+      </div>
+      <h1 style="margin:0">5. Indeterminaciones ∞/∞ y ∞−∞</h1>
+      <p style="color:var(--text-soft);margin:0.5rem 0 0;font-size:0.95rem">Comparar grados; operar las fracciones o multiplicar por el conjugado.</p>
+    </div>
+    <!-- pdf-toolbar: off -->
+
+    <article class="question-block" style="border:none;padding:0;background:none">
+
+      <section class="apunt-section">
+<p class="temario"><span class="tm" title="Criterio de evaluación 7.2">CE 7.2</span><span class="tm" title="Criterio de evaluación 5.1">CE 5.1</span> Resolver las indeterminaciones $\frac{\infty}{\infty}$ (comparando grados) e $\infty-\infty$ (operando fracciones o con el conjugado) e interpretarlas a largo plazo.</p>
+<details class="crit"><summary>Los criterios de evaluación, tal como los dice el decreto</summary><ul><li><b>7.2</b> Usar la terminología, la simbología y el rigor matemático en la comunicación y la representación de las matemáticas.</li><li><b>5.1</b> Identificar vínculos entre diferentes modelos matemáticos para disponer de más herramientas a la hora de abordar un reto.</li></ul><p class="crit-font">Decret 171/2022 (Cataluña), Matemáticas aplicadas a las ciencias sociales I. Traducción al castellano del texto oficial en catalán.</p></details>
+<div class="def-box">
+<h3>$\dfrac{\infty}{\infty}$ e $\infty-\infty$</h3>
+<p><strong>$\dfrac{\infty}{\infty}$ con polinomios.</strong> En el infinito, cada polinomio hace lo que hace su término de mayor grado. Por eso se comparan los grados de $P(x)$ (arriba) y $Q(x)$ (abajo):</p><table class="eq-taula"><tr><th>Grados</th><td>grado $P$ &lt; grado $Q$</td><td>grado $P$ = grado $Q$</td><td>grado $P$ &gt; grado $Q$</td></tr><tr><th>Límite</th><td>$0$</td><td>$\dfrac{\text{coef. principal de }P}{\text{coef. principal de }Q}$</td><td>$\pm\infty$ (el signo, con los términos principales)</td></tr></table><p>Es lo mismo que dividir arriba y abajo por la potencia mayor de $x$: los términos $\frac{K}{x^n}$ tienden a $0$. Con raíces, $\sqrt{ax^2+\ldots}$ se comporta como $\sqrt a\,x$ cuando $x\to+\infty$.</p>
+<p><strong>$\infty-\infty$.</strong> Si son fracciones, se hace la resta (denominador común) y sale un $\frac{\infty}{\infty}$. Si hay raíces, se multiplica y se divide por el <strong>conjugado</strong>.</p>
+</div>
+<div class="fe-row"><figure class="fe-fig"><svg class="fe-graf" viewBox="0 0 300 108" width="300" role="img" aria-label="Gráfica que se acerca a y igual a 3" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl34" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" class="g-fl"/></marker></defs><clipPath id="cl34"><rect x="22.0" y="22.0" width="256.0" height="64.0"/></clipPath><line x1="22.0" y1="86.0" x2="22.0" y2="22.0" class="g-q"/><line x1="47.6" y1="86.0" x2="47.6" y2="22.0" class="g-q"/><line x1="73.2" y1="86.0" x2="73.2" y2="22.0" class="g-q"/><line x1="98.8" y1="86.0" x2="98.8" y2="22.0" class="g-q"/><line x1="124.4" y1="86.0" x2="124.4" y2="22.0" class="g-q"/><line x1="150.0" y1="86.0" x2="150.0" y2="22.0" class="g-q"/><line x1="175.6" y1="86.0" x2="175.6" y2="22.0" class="g-q"/><line x1="201.2" y1="86.0" x2="201.2" y2="22.0" class="g-q"/><line x1="226.8" y1="86.0" x2="226.8" y2="22.0" class="g-q"/><line x1="252.4" y1="86.0" x2="252.4" y2="22.0" class="g-q"/><line x1="278.0" y1="86.0" x2="278.0" y2="22.0" class="g-q"/><line x1="22.0" y1="86.0" x2="278.0" y2="86.0" class="g-q"/><line x1="22.0" y1="73.2" x2="278.0" y2="73.2" class="g-q"/><line x1="22.0" y1="60.4" x2="278.0" y2="60.4" class="g-q"/><line x1="22.0" y1="47.6" x2="278.0" y2="47.6" class="g-q"/><line x1="22.0" y1="34.8" x2="278.0" y2="34.8" class="g-q"/><line x1="22.0" y1="22.0" x2="278.0" y2="22.0" class="g-q"/><line x1="22.0" y1="73.2" x2="284.0" y2="73.2" class="g-eix" marker-end="url(#fl34)"/><line x1="150.0" y1="86.0" x2="150.0" y2="16.0" class="g-eix" marker-end="url(#fl34)"/><text x="282.0" y="67.2" class="g-t g-ti" text-anchor="end">x</text><text x="156.0" y="30.0" class="g-t g-ti">y</text><text x="47.6" y="86.2" class="g-t" text-anchor="middle">−8</text><text x="98.8" y="86.2" class="g-t" text-anchor="middle">−4</text><text x="201.2" y="86.2" class="g-t" text-anchor="middle">4</text><text x="252.4" y="86.2" class="g-t" text-anchor="middle">8</text><text x="146.0" y="90.0" class="g-t" text-anchor="end">−1</text><text x="146.0" y="64.4" class="g-t" text-anchor="end">1</text><text x="146.0" y="51.6" class="g-t" text-anchor="end">2</text><text x="146.0" y="38.8" class="g-t" text-anchor="end">3</text><line x1="22.0" y1="34.8" x2="278.0" y2="34.8" class="g-asim"/><path d="M22.0,35.4L22.4,35.4L22.9,35.4L23.3,35.4L23.7,35.4L24.1,35.5L24.6,35.5L25.0,35.5L25.4,35.5L25.8,35.5L26.3,35.5L26.7,35.5L27.1,35.5L27.5,35.5L28.0,35.5L28.4,35.5L28.8,35.5L29.3,35.6L29.7,35.6L30.1,35.6L30.5,35.6L31.0,35.6L31.4,35.6L31.8,35.6L32.2,35.6L32.7,35.6L33.1,35.6L33.5,35.7L33.9,35.7L34.4,35.7L34.8,35.7L35.2,35.7L35.7,35.7L36.1,35.7L36.5,35.7L36.9,35.8L37.4,35.8L37.8,35.8L38.2,35.8L38.6,35.8L39.1,35.8L39.5,35.8L39.9,35.8L40.3,35.9L40.8,35.9L41.2,35.9L41.6,35.9L42.1,35.9L42.5,35.9L42.9,35.9L43.3,35.9L43.8,36.0L44.2,36.0L44.6,36.0L45.0,36.0L45.5,36.0L45.9,36.0L46.3,36.1L46.7,36.1L47.2,36.1L47.6,36.1L48.0,36.1L48.5,36.1L48.9,36.1L49.3,36.2L49.7,36.2L50.2,36.2L50.6,36.2L51.0,36.2L51.4,36.3L51.9,36.3L52.3,36.3L52.7,36.3L53.1,36.3L53.6,36.3L54.0,36.4L54.4,36.4L54.9,36.4L55.3,36.4L55.7,36.4L56.1,36.5L56.6,36.5L57.0,36.5L57.4,36.5L57.8,36.6L58.3,36.6L58.7,36.6L59.1,36.6L59.5,36.6L60.0,36.7L60.4,36.7L60.8,36.7L61.3,36.7L61.7,36.8L62.1,36.8L62.5,36.8L63.0,36.8L63.4,36.9L63.8,36.9L64.2,36.9L64.7,37.0L65.1,37.0L65.5,37.0L65.9,37.0L66.4,37.1L66.8,37.1L67.2,37.1L67.7,37.2L68.1,37.2L68.5,37.2L68.9,37.3L69.4,37.3L69.8,37.3L70.2,37.4L70.6,37.4L71.1,37.4L71.5,37.5L71.9,37.5L72.3,37.5L72.8,37.6L73.2,37.6L73.6,37.6L74.1,37.7L74.5,37.7L74.9,37.8L75.3,37.8L75.8,37.8L76.2,37.9L76.6,37.9L77.0,38.0L77.5,38.0L77.9,38.1L78.3,38.1L78.7,38.2L79.2,38.2L79.6,38.2L80.0,38.3L80.5,38.3L80.9,38.4L81.3,38.4L81.7,38.5L82.2,38.6L82.6,38.6L83.0,38.7L83.4,38.7L83.9,38.8L84.3,38.8L84.7,38.9L85.1,38.9L85.6,39.0L86.0,39.1L86.4,39.1L86.9,39.2L87.3,39.3L87.7,39.3L88.1,39.4L88.6,39.5L89.0,39.5L89.4,39.6L89.8,39.7L90.3,39.7L90.7,39.8L91.1,39.9L91.5,40.0L92.0,40.0L92.4,40.1L92.8,40.2L93.3,40.3L93.7,40.4L94.1,40.5L94.5,40.5L95.0,40.6L95.4,40.7L95.8,40.8L96.2,40.9L96.7,41.0L97.1,41.1L97.5,41.2L97.9,41.3L98.4,41.4L98.8,41.5L99.2,41.6L99.7,41.7L100.1,41.8L100.5,41.9L100.9,42.1L101.4,42.2L101.8,42.3L102.2,42.4L102.6,42.5L103.1,42.7L103.5,42.8L103.9,42.9L104.3,43.1L104.8,43.2L105.2,43.3L105.6,43.5L106.1,43.6L106.5,43.8L106.9,43.9L107.3,44.1L107.8,44.2L108.2,44.4L108.6,44.5L109.0,44.7L109.5,44.9L109.9,45.1L110.3,45.2L110.7,45.4L111.2,45.6L111.6,45.8L112.0,46.0L112.5,46.2L112.9,46.3L113.3,46.5L113.7,46.8L114.2,47.0L114.6,47.2L115.0,47.4L115.4,47.6L115.9,47.8L116.3,48.1L116.7,48.3L117.1,48.5L117.6,48.8L118.0,49.0L118.4,49.3L118.9,49.5L119.3,49.8L119.7,50.1L120.1,50.3L120.6,50.6L121.0,50.9L121.4,51.2L121.8,51.5L122.3,51.7L122.7,52.0L123.1,52.3L123.5,52.7L124.0,53.0L124.4,53.3L124.8,53.6L125.3,53.9L125.7,54.3L126.1,54.6L126.5,55.0L127.0,55.3L127.4,55.7L127.8,56.0L128.2,56.4L128.7,56.7L129.1,57.1L129.5,57.5L129.9,57.9L130.4,58.2L130.8,58.6L131.2,59.0L131.7,59.4L132.1,59.8L132.5,60.2L132.9,60.6L133.4,61.0L133.8,61.4L134.2,61.8L134.6,62.2L135.1,62.6L135.5,63.0L135.9,63.5L136.3,63.9L136.8,64.3L137.2,64.7L137.6,65.1L138.1,65.5L138.5,65.9L138.9,66.3L139.3,66.6L139.8,67.0L140.2,67.4L140.6,67.8L141.0,68.1L141.5,68.5L141.9,68.8L142.3,69.2L142.7,69.5L143.2,69.8L143.6,70.2L144.0,70.5L144.5,70.7L144.9,71.0L145.3,71.3L145.7,71.5L146.2,71.8L146.6,72.0L147.0,72.2L147.4,72.4L147.9,72.6L148.3,72.7L148.7,72.9L149.1,73.0L149.6,73.1L150.0,73.2L150.4,73.3L150.9,73.3L151.3,73.4L151.7,73.4L152.1,73.4L152.6,73.4L153.0,73.4L153.4,73.3L153.8,73.3L154.3,73.2L154.7,73.1L155.1,73.0L155.5,72.9L156.0,72.7L156.4,72.6L156.8,72.4L157.3,72.2L157.7,72.1L158.1,71.8L158.5,71.6L159.0,71.4L159.4,71.2L159.8,70.9L160.2,70.7L160.7,70.4L161.1,70.1L161.5,69.8L161.9,69.5L162.4,69.2L162.8,68.9L163.2,68.6L163.7,68.3L164.1,68.0L164.5,67.7L164.9,67.3L165.4,67.0L165.8,66.7L166.2,66.3L166.6,66.0L167.1,65.6L167.5,65.3L167.9,65.0L168.3,64.6L168.8,64.3L169.2,63.9L169.6,63.6L170.1,63.2L170.5,62.9L170.9,62.6L171.3,62.2L171.8,61.9L172.2,61.6L172.6,61.2L173.0,60.9L173.5,60.6L173.9,60.2L174.3,59.9L174.7,59.6L175.2,59.3L175.6,59.0L176.0,58.7L176.5,58.4L176.9,58.1L177.3,57.8L177.7,57.5L178.2,57.2L178.6,56.9L179.0,56.6L179.4,56.3L179.9,56.0L180.3,55.8L180.7,55.5L181.1,55.2L181.6,55.0L182.0,54.7L182.4,54.5L182.9,54.2L183.3,54.0L183.7,53.7L184.1,53.5L184.6,53.2L185.0,53.0L185.4,52.8L185.8,52.5L186.3,52.3L186.7,52.1L187.1,51.9L187.5,51.7L188.0,51.5L188.4,51.3L188.8,51.1L189.3,50.9L189.7,50.7L190.1,50.5L190.5,50.3L191.0,50.1L191.4,49.9L191.8,49.7L192.2,49.5L192.7,49.4L193.1,49.2L193.5,49.0L193.9,48.9L194.4,48.7L194.8,48.5L195.2,48.4L195.7,48.2L196.1,48.1L196.5,47.9L196.9,47.8L197.4,47.6L197.8,47.5L198.2,47.3L198.6,47.2L199.1,47.0L199.5,46.9L199.9,46.8L200.3,46.6L200.8,46.5L201.2,46.4L201.6,46.3L202.1,46.1L202.5,46.0L202.9,45.9L203.3,45.8L203.8,45.7L204.2,45.5L204.6,45.4L205.0,45.3L205.5,45.2L205.9,45.1L206.3,45.0L206.7,44.9L207.2,44.8L207.6,44.7L208.0,44.6L208.5,44.5L208.9,44.4L209.3,44.3L209.7,44.2L210.2,44.1L210.6,44.0L211.0,43.9L211.4,43.8L211.9,43.8L212.3,43.7L212.7,43.6L213.1,43.5L213.6,43.4L214.0,43.3L214.4,43.3L214.9,43.2L215.3,43.1L215.7,43.0L216.1,42.9L216.6,42.9L217.0,42.8L217.4,42.7L217.8,42.7L218.3,42.6L218.7,42.5L219.1,42.4L219.5,42.4L220.0,42.3L220.4,42.2L220.8,42.2L221.3,42.1L221.7,42.1L222.1,42.0L222.5,41.9L223.0,41.9L223.4,41.8L223.8,41.7L224.2,41.7L224.7,41.6L225.1,41.6L225.5,41.5L225.9,41.5L226.4,41.4L226.8,41.4L227.2,41.3L227.7,41.3L228.1,41.2L228.5,41.1L228.9,41.1L229.4,41.0L229.8,41.0L230.2,40.9L230.6,40.9L231.1,40.9L231.5,40.8L231.9,40.8L232.3,40.7L232.8,40.7L233.2,40.6L233.6,40.6L234.1,40.5L234.5,40.5L234.9,40.5L235.3,40.4L235.8,40.4L236.2,40.3L236.6,40.3L237.0,40.2L237.5,40.2L237.9,40.2L238.3,40.1L238.7,40.1L239.2,40.1L239.6,40.0L240.0,40.0L240.5,39.9L240.9,39.9L241.3,39.9L241.7,39.8L242.2,39.8L242.6,39.8L243.0,39.7L243.4,39.7L243.9,39.7L244.3,39.6L244.7,39.6L245.1,39.6L245.6,39.5L246.0,39.5L246.4,39.5L246.9,39.4L247.3,39.4L247.7,39.4L248.1,39.3L248.6,39.3L249.0,39.3L249.4,39.3L249.8,39.2L250.3,39.2L250.7,39.2L251.1,39.1L251.5,39.1L252.0,39.1L252.4,39.1L252.8,39.0L253.3,39.0L253.7,39.0L254.1,39.0L254.5,38.9L255.0,38.9L255.4,38.9L255.8,38.9L256.2,38.8L256.7,38.8L257.1,38.8L257.5,38.8L257.9,38.7L258.4,38.7L258.8,38.7L259.2,38.7L259.7,38.6L260.1,38.6L260.5,38.6L260.9,38.6L261.4,38.6L261.8,38.5L262.2,38.5L262.6,38.5L263.1,38.5L263.5,38.5L263.9,38.4L264.3,38.4L264.8,38.4L265.2,38.4L265.6,38.4L266.1,38.3L266.5,38.3L266.9,38.3L267.3,38.3L267.8,38.3L268.2,38.2L268.6,38.2L269.0,38.2L269.5,38.2L269.9,38.2L270.3,38.1L270.7,38.1L271.2,38.1L271.6,38.1L272.0,38.1L272.5,38.1L272.9,38.0L273.3,38.0L273.7,38.0L274.2,38.0L274.6,38.0L275.0,38.0L275.4,37.9L275.9,37.9L276.3,37.9L276.7,37.9L277.1,37.9L277.6,37.9L278.0,37.8" class="g-c g-blau" clip-path="url(#cl34)"/></svg><figcaption>$\dfrac{3x^2-x}{x^2+5}\to3$: mismo grado.</figcaption></figure>
+<figure class="fe-fig"><svg class="fe-graf" viewBox="0 0 300 82" width="300" role="img" aria-label="Gráfica que se acerca a y igual a 0" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl35" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" class="g-fl"/></marker></defs><clipPath id="cl35"><rect x="22.0" y="22.0" width="256.0" height="38.0"/></clipPath><line x1="22.0" y1="60.0" x2="22.0" y2="22.0" class="g-q"/><line x1="47.6" y1="60.0" x2="47.6" y2="22.0" class="g-q"/><line x1="73.2" y1="60.0" x2="73.2" y2="22.0" class="g-q"/><line x1="98.8" y1="60.0" x2="98.8" y2="22.0" class="g-q"/><line x1="124.4" y1="60.0" x2="124.4" y2="22.0" class="g-q"/><line x1="150.0" y1="60.0" x2="150.0" y2="22.0" class="g-q"/><line x1="175.6" y1="60.0" x2="175.6" y2="22.0" class="g-q"/><line x1="201.2" y1="60.0" x2="201.2" y2="22.0" class="g-q"/><line x1="226.8" y1="60.0" x2="226.8" y2="22.0" class="g-q"/><line x1="252.4" y1="60.0" x2="252.4" y2="22.0" class="g-q"/><line x1="278.0" y1="60.0" x2="278.0" y2="22.0" class="g-q"/><line x1="22.0" y1="60.0" x2="278.0" y2="60.0" class="g-q"/><line x1="22.0" y1="53.7" x2="278.0" y2="53.7" class="g-q"/><line x1="22.0" y1="47.3" x2="278.0" y2="47.3" class="g-q"/><line x1="22.0" y1="41.0" x2="278.0" y2="41.0" class="g-q"/><line x1="22.0" y1="34.7" x2="278.0" y2="34.7" class="g-q"/><line x1="22.0" y1="28.3" x2="278.0" y2="28.3" class="g-q"/><line x1="22.0" y1="22.0" x2="278.0" y2="22.0" class="g-q"/><line x1="22.0" y1="47.3" x2="284.0" y2="47.3" class="g-eix" marker-end="url(#fl35)"/><line x1="150.0" y1="60.0" x2="150.0" y2="16.0" class="g-eix" marker-end="url(#fl35)"/><text x="282.0" y="41.3" class="g-t g-ti" text-anchor="end">x</text><text x="156.0" y="30.0" class="g-t g-ti">y</text><text x="47.6" y="60.3" class="g-t" text-anchor="middle">−8</text><text x="98.8" y="60.3" class="g-t" text-anchor="middle">−4</text><text x="201.2" y="60.3" class="g-t" text-anchor="middle">4</text><text x="252.4" y="60.3" class="g-t" text-anchor="middle">8</text><text x="146.0" y="64.0" class="g-t" text-anchor="end">−1</text><text x="146.0" y="57.7" class="g-t" text-anchor="end">−0,5</text><text x="146.0" y="45.0" class="g-t" text-anchor="end">0,5</text><text x="146.0" y="38.7" class="g-t" text-anchor="end">1</text><text x="146.0" y="32.3" class="g-t" text-anchor="end">1,5</text><line x1="22.0" y1="47.3" x2="278.0" y2="47.3" class="g-asim"/><path d="M22.0,49.7L22.4,49.7L22.9,49.7L23.3,49.7L23.7,49.7L24.1,49.7L24.6,49.7L25.0,49.7L25.4,49.7L25.8,49.7L26.3,49.7L26.7,49.7L27.1,49.8L27.5,49.8L28.0,49.8L28.4,49.8L28.8,49.8L29.3,49.8L29.7,49.8L30.1,49.8L30.5,49.8L31.0,49.8L31.4,49.8L31.8,49.8L32.2,49.8L32.7,49.9L33.1,49.9L33.5,49.9L33.9,49.9L34.4,49.9L34.8,49.9L35.2,49.9L35.7,49.9L36.1,49.9L36.5,49.9L36.9,49.9L37.4,49.9L37.8,50.0L38.2,50.0L38.6,50.0L39.1,50.0L39.5,50.0L39.9,50.0L40.3,50.0L40.8,50.0L41.2,50.0L41.6,50.0L42.1,50.0L42.5,50.1L42.9,50.1L43.3,50.1L43.8,50.1L44.2,50.1L44.6,50.1L45.0,50.1L45.5,50.1L45.9,50.1L46.3,50.1L46.7,50.1L47.2,50.2L47.6,50.2L48.0,50.2L48.5,50.2L48.9,50.2L49.3,50.2L49.7,50.2L50.2,50.2L50.6,50.2L51.0,50.3L51.4,50.3L51.9,50.3L52.3,50.3L52.7,50.3L53.1,50.3L53.6,50.3L54.0,50.3L54.4,50.3L54.9,50.3L55.3,50.4L55.7,50.4L56.1,50.4L56.6,50.4L57.0,50.4L57.4,50.4L57.8,50.4L58.3,50.4L58.7,50.5L59.1,50.5L59.5,50.5L60.0,50.5L60.4,50.5L60.8,50.5L61.3,50.5L61.7,50.5L62.1,50.5L62.5,50.6L63.0,50.6L63.4,50.6L63.8,50.6L64.2,50.6L64.7,50.6L65.1,50.6L65.5,50.7L65.9,50.7L66.4,50.7L66.8,50.7L67.2,50.7L67.7,50.7L68.1,50.7L68.5,50.7L68.9,50.8L69.4,50.8L69.8,50.8L70.2,50.8L70.6,50.8L71.1,50.8L71.5,50.8L71.9,50.9L72.3,50.9L72.8,50.9L73.2,50.9L73.6,50.9L74.1,50.9L74.5,51.0L74.9,51.0L75.3,51.0L75.8,51.0L76.2,51.0L76.6,51.0L77.0,51.0L77.5,51.1L77.9,51.1L78.3,51.1L78.7,51.1L79.2,51.1L79.6,51.1L80.0,51.2L80.5,51.2L80.9,51.2L81.3,51.2L81.7,51.2L82.2,51.2L82.6,51.3L83.0,51.3L83.4,51.3L83.9,51.3L84.3,51.3L84.7,51.4L85.1,51.4L85.6,51.4L86.0,51.4L86.4,51.4L86.9,51.4L87.3,51.5L87.7,51.5L88.1,51.5L88.6,51.5L89.0,51.5L89.4,51.6L89.8,51.6L90.3,51.6L90.7,51.6L91.1,51.6L91.5,51.7L92.0,51.7L92.4,51.7L92.8,51.7L93.3,51.7L93.7,51.8L94.1,51.8L94.5,51.8L95.0,51.8L95.4,51.8L95.8,51.9L96.2,51.9L96.7,51.9L97.1,51.9L97.5,51.9L97.9,52.0L98.4,52.0L98.8,52.0L99.2,52.0L99.7,52.0L100.1,52.1L100.5,52.1L100.9,52.1L101.4,52.1L101.8,52.1L102.2,52.2L102.6,52.2L103.1,52.2L103.5,52.2L103.9,52.3L104.3,52.3L104.8,52.3L105.2,52.3L105.6,52.3L106.1,52.4L106.5,52.4L106.9,52.4L107.3,52.4L107.8,52.4L108.2,52.5L108.6,52.5L109.0,52.5L109.5,52.5L109.9,52.5L110.3,52.6L110.7,52.6L111.2,52.6L111.6,52.6L112.0,52.6L112.5,52.6L112.9,52.7L113.3,52.7L113.7,52.7L114.2,52.7L114.6,52.7L115.0,52.7L115.4,52.7L115.9,52.8L116.3,52.8L116.7,52.8L117.1,52.8L117.6,52.8L118.0,52.8L118.4,52.8L118.9,52.8L119.3,52.8L119.7,52.8L120.1,52.8L120.6,52.8L121.0,52.8L121.4,52.8L121.8,52.8L122.3,52.8L122.7,52.8L123.1,52.8L123.5,52.8L124.0,52.8L124.4,52.8L124.8,52.7L125.3,52.7L125.7,52.7L126.1,52.7L126.5,52.6L127.0,52.6L127.4,52.6L127.8,52.5L128.2,52.5L128.7,52.4L129.1,52.4L129.5,52.3L129.9,52.3L130.4,52.2L130.8,52.2L131.2,52.1L131.7,52.0L132.1,51.9L132.5,51.8L132.9,51.8L133.4,51.7L133.8,51.6L134.2,51.4L134.6,51.3L135.1,51.2L135.5,51.1L135.9,50.9L136.3,50.8L136.8,50.7L137.2,50.5L137.6,50.3L138.1,50.2L138.5,50.0L138.9,49.8L139.3,49.6L139.8,49.4L140.2,49.2L140.6,49.0L141.0,48.8L141.5,48.6L141.9,48.3L142.3,48.1L142.7,47.8L143.2,47.6L143.6,47.3L144.0,47.1L144.5,46.8L144.9,46.5L145.3,46.3L145.7,46.0L146.2,45.7L146.6,45.4L147.0,45.1L147.4,44.8L147.9,44.5L148.3,44.3L148.7,44.0L149.1,43.7L149.6,43.4L150.0,43.1L150.4,42.8L150.9,42.6L151.3,42.3L151.7,42.0L152.1,41.8L152.6,41.5L153.0,41.3L153.4,41.0L153.8,40.8L154.3,40.5L154.7,40.3L155.1,40.1L155.5,39.9L156.0,39.7L156.4,39.5L156.8,39.4L157.3,39.2L157.7,39.0L158.1,38.9L158.5,38.8L159.0,38.6L159.4,38.5L159.8,38.4L160.2,38.3L160.7,38.2L161.1,38.1L161.5,38.0L161.9,38.0L162.4,37.9L162.8,37.8L163.2,37.8L163.7,37.7L164.1,37.7L164.5,37.7L164.9,37.7L165.4,37.6L165.8,37.6L166.2,37.6L166.6,37.6L167.1,37.6L167.5,37.6L167.9,37.6L168.3,37.6L168.8,37.7L169.2,37.7L169.6,37.7L170.1,37.7L170.5,37.8L170.9,37.8L171.3,37.8L171.8,37.9L172.2,37.9L172.6,38.0L173.0,38.0L173.5,38.0L173.9,38.1L174.3,38.1L174.7,38.2L175.2,38.2L175.6,38.3L176.0,38.3L176.5,38.4L176.9,38.4L177.3,38.5L177.7,38.6L178.2,38.6L178.6,38.7L179.0,38.7L179.4,38.8L179.9,38.8L180.3,38.9L180.7,38.9L181.1,39.0L181.6,39.1L182.0,39.1L182.4,39.2L182.9,39.2L183.3,39.3L183.7,39.3L184.1,39.4L184.6,39.5L185.0,39.5L185.4,39.6L185.8,39.6L186.3,39.7L186.7,39.7L187.1,39.8L187.5,39.8L188.0,39.9L188.4,39.9L188.8,40.0L189.3,40.0L189.7,40.1L190.1,40.2L190.5,40.2L191.0,40.3L191.4,40.3L191.8,40.4L192.2,40.4L192.7,40.5L193.1,40.5L193.5,40.5L193.9,40.6L194.4,40.6L194.8,40.7L195.2,40.7L195.7,40.8L196.1,40.8L196.5,40.9L196.9,40.9L197.4,41.0L197.8,41.0L198.2,41.0L198.6,41.1L199.1,41.1L199.5,41.2L199.9,41.2L200.3,41.3L200.8,41.3L201.2,41.3L201.6,41.4L202.1,41.4L202.5,41.5L202.9,41.5L203.3,41.5L203.8,41.6L204.2,41.6L204.6,41.6L205.0,41.7L205.5,41.7L205.9,41.7L206.3,41.8L206.7,41.8L207.2,41.9L207.6,41.9L208.0,41.9L208.5,42.0L208.9,42.0L209.3,42.0L209.7,42.1L210.2,42.1L210.6,42.1L211.0,42.1L211.4,42.2L211.9,42.2L212.3,42.2L212.7,42.3L213.1,42.3L213.6,42.3L214.0,42.4L214.4,42.4L214.9,42.4L215.3,42.4L215.7,42.5L216.1,42.5L216.6,42.5L217.0,42.6L217.4,42.6L217.8,42.6L218.3,42.6L218.7,42.7L219.1,42.7L219.5,42.7L220.0,42.7L220.4,42.8L220.8,42.8L221.3,42.8L221.7,42.8L222.1,42.9L222.5,42.9L223.0,42.9L223.4,42.9L223.8,43.0L224.2,43.0L224.7,43.0L225.1,43.0L225.5,43.0L225.9,43.1L226.4,43.1L226.8,43.1L227.2,43.1L227.7,43.2L228.1,43.2L228.5,43.2L228.9,43.2L229.4,43.2L229.8,43.3L230.2,43.3L230.6,43.3L231.1,43.3L231.5,43.3L231.9,43.4L232.3,43.4L232.8,43.4L233.2,43.4L233.6,43.4L234.1,43.5L234.5,43.5L234.9,43.5L235.3,43.5L235.8,43.5L236.2,43.5L236.6,43.6L237.0,43.6L237.5,43.6L237.9,43.6L238.3,43.6L238.7,43.6L239.2,43.7L239.6,43.7L240.0,43.7L240.5,43.7L240.9,43.7L241.3,43.7L241.7,43.8L242.2,43.8L242.6,43.8L243.0,43.8L243.4,43.8L243.9,43.8L244.3,43.9L244.7,43.9L245.1,43.9L245.6,43.9L246.0,43.9L246.4,43.9L246.9,43.9L247.3,44.0L247.7,44.0L248.1,44.0L248.6,44.0L249.0,44.0L249.4,44.0L249.8,44.0L250.3,44.1L250.7,44.1L251.1,44.1L251.5,44.1L252.0,44.1L252.4,44.1L252.8,44.1L253.3,44.1L253.7,44.2L254.1,44.2L254.5,44.2L255.0,44.2L255.4,44.2L255.8,44.2L256.2,44.2L256.7,44.2L257.1,44.3L257.5,44.3L257.9,44.3L258.4,44.3L258.8,44.3L259.2,44.3L259.7,44.3L260.1,44.3L260.5,44.3L260.9,44.4L261.4,44.4L261.8,44.4L262.2,44.4L262.6,44.4L263.1,44.4L263.5,44.4L263.9,44.4L264.3,44.4L264.8,44.5L265.2,44.5L265.6,44.5L266.1,44.5L266.5,44.5L266.9,44.5L267.3,44.5L267.8,44.5L268.2,44.5L268.6,44.5L269.0,44.6L269.5,44.6L269.9,44.6L270.3,44.6L270.7,44.6L271.2,44.6L271.6,44.6L272.0,44.6L272.5,44.6L272.9,44.6L273.3,44.7L273.7,44.7L274.2,44.7L274.6,44.7L275.0,44.7L275.4,44.7L275.9,44.7L276.3,44.7L276.7,44.7L277.1,44.7L277.6,44.7L278.0,44.8" class="g-c g-verd" clip-path="url(#cl35)"/></svg><figcaption>$\dfrac{2x+1}{x^2+3}\to0$: grado de arriba menor.</figcaption></figure>
+</div>
+<div class="tip-box">
+<h3>El signo</h3>
+<p>Antes de comparar grados, comprueba que de verdad sale $\frac{\infty}{\infty}$. Y para el signo, cuando el grado de arriba es mayor, escribe solo los términos principales: $\dfrac{-2x^3}{x^2}=-2x$, y mira qué hace $-2x$ en $+\infty$ y en $-\infty$.</p>
+</div>
+<p>Elige el grado y el coeficiente principal de arriba y de abajo. La mini-app dibuja el cociente y dice el límite en $+\infty$ y en $-\infty$.</p>
+<div class="mini-app" data-app="graus"></div>
+<div class="tip-box invest">
+<h3>Investiga con la mini-app</h3>
+<p>Con la mini-app de arriba:</p><ol><li>Pon el mismo grado arriba y abajo. ¿De qué depende el límite?</li><li>Pon grado $3$ arriba y $2$ abajo. ¿Por qué los límites en $+\infty$ y en $-\infty$ tienen signos distintos?</li></ol><p>Con el mismo grado, el límite es el cociente de los coeficientes principales. Si arriba hay un grado más, el cociente se comporta como una recta ($kx$), que baja por un lado y sube por el otro.</p>
+</div>
+<p class="niveles">Cada ejemplo lleva su nivel: <b>nivel 1</b>, aplicar directamente la definición o el método; <b>nivel 2</b>, combinar dos pasos o pasar de un enunciado a la expresión; <b>nivel 3</b>, un problema de contexto con varios pasos, un parámetro desconocido o una decisión. Las resoluciones están plegadas: inténtalo antes de mirar.</p>
+<h3 class="caso">Caso 1 · $\dfrac{\infty}{\infty}$: comparar grados</h3>
+<p class="caso-met">Se mira el grado de arriba y el de abajo y se aplica la tabla.</p>
+<div class="example-box">
+<h3>Ejemplo 1 · Los tres casos <span class="tipo">contexto matemático</span> <span class="nivel n1" title="Nivel 1 ">Nivel 1 ●○○</span></h3>
+<p>a) $\displaystyle\lim_{x\to+\infty}\frac{3x^2-x}{x^2+5}$ &nbsp; b) $\displaystyle\lim_{x\to+\infty}\frac{2x+1}{x^2-3}$ &nbsp; c) $\displaystyle\lim_{x\to+\infty}\frac{x^3-2}{4x+1}$</p>
+<div class="apart"><details>
+<summary><span class="stmt">Ver la resolución</span></summary>
+<div class="apart-solution">
+<p>a) Mismo grado: $\frac31=3$. b) Grado de arriba menor: $0$. c) Grado de arriba mayor: $\frac{x^3}{4x}=\frac{x^2}{4}\to+\infty$.</p>
+<div class="final">$3$; $0$; $+\infty$</div>
+</div>
+</details></div>
+</div>
+<div class="example-box">
+<h3>Ejemplo 2 · Hacia menos infinito <span class="tipo">contexto matemático</span> <span class="nivel n2" title="Nivel 2 ">Nivel 2 ●●○</span></h3>
+<p>$\displaystyle\lim_{x\to-\infty}\frac{-2x^3+x}{x^2+1}$</p>
+<div class="apart"><details>
+<summary><span class="stmt">Ver la resolución</span></summary>
+<div class="apart-solution">
+<p>Grado de arriba mayor. Términos principales: $\dfrac{-2x^3}{x^2}=-2x$. Cuando $x\to-\infty$, $-2x\to+\infty$.</p>
+<div class="final">$+\infty$</div>
+</div>
+</details></div>
+</div>
+<div class="example-box">
+<h3>Ejemplo 3 · Con una raíz <span class="tipo">contexto matemático</span> <span class="nivel n2" title="Nivel 2 ">Nivel 2 ●●○</span></h3>
+<p>a) $\displaystyle\lim_{x\to+\infty}\frac{\sqrt{4x^2+1}}{x+3}$ &nbsp; b) $\displaystyle\lim_{x\to+\infty}\frac{3x-1}{\sqrt{x^2+5}}$</p>
+<div class="apart"><details>
+<summary><span class="stmt">Ver la resolución</span></summary>
+<div class="apart-solution">
+<p>a) $\sqrt{4x^2+1}$ se comporta como $\sqrt{4x^2}=2x$: $\dfrac{2x}{x}\to2$. b) $\sqrt{x^2+5}$ se comporta como $x$: $\dfrac{3x}{x}\to3$.</p>
+<div class="final">$2$; $3$</div>
+</div>
+</details></div>
+</div>
+<h3 class="caso">Caso 2 · A largo plazo</h3>
+<p class="caso-met">El límite en $+\infty$ dice hacia dónde va la magnitud cuando crece mucho la variable.</p>
+<div class="example-box">
+<h3>Ejemplo 4 · El coste por unidad <span class="tipo">contexto de ciencias sociales</span> <span class="nivel n2" title="Nivel 2 ">Nivel 2 ●●○</span></h3>
+<p>Fabricar $x$ unidades cuesta $C(x)=5\,000+20x$ euros. El coste medio por unidad es $M(x)=\dfrac{5\,000+20x}{x}$. Calcula $M(100)$, $M(1\,000)$ y $\displaystyle\lim_{x\to+\infty}M(x)$. ¿Qué quiere decir?</p>
+<div class="apart"><details>
+<summary><span class="stmt">Ver la resolución</span></summary>
+<div class="apart-solution">
+<p>$M(100)=\dfrac{7\,000}{100}=70$ €; $M(1\,000)=\dfrac{25\,000}{1\,000}=25$ €; $\displaystyle\lim_{x\to+\infty}\frac{20x+5\,000}{x}=20$ €.</p><p>Cuantas más unidades, más se reparten los $5\,000$ € fijos: el coste por unidad baja hacia $20$ €, lo que cuesta cada unidad de material, pero nunca llega.</p>
+<div class="final">$70$ €; $25$ €; $20$ €</div>
+</div>
+</details></div>
+</div>
+<div class="example-box">
+<h3>Ejemplo 5 · Aprender una tarea <span class="tipo">contexto de ciencias sociales</span> <span class="nivel n2" title="Nivel 2 ">Nivel 2 ●●○</span></h3>
+<p>El porcentaje de piezas bien hechas por un aprendiz después de $t$ días es $A(t)=\dfrac{90t}{t+4}$. ¿Qué porcentaje tiene al cabo de una semana? ¿Y a largo plazo?</p>
+<div class="apart"><details>
+<summary><span class="stmt">Ver la resolución</span></summary>
+<div class="apart-solution">
+<p>$A(7)=\dfrac{630}{11}\approx57{,}3\,\%$; $\displaystyle\lim_{t\to+\infty}\frac{90t}{t+4}=90\,\%$.</p><p>Mejora deprisa al principio y a largo plazo se acerca al $90\,\%$ sin superarlo.</p>
+<div class="final">$\approx57{,}3\,\%$; $90\,\%$</div>
+</div>
+</details></div>
+</div>
+<h3 class="caso">Caso 3 · $\infty-\infty$</h3>
+<p class="caso-met">Con fracciones, se resta con denominador común. Con raíces, el conjugado.</p>
+<div class="example-box">
+<h3>Ejemplo 6 · Restar fracciones <span class="tipo">contexto matemático</span> <span class="nivel n2" title="Nivel 2 ">Nivel 2 ●●○</span></h3>
+<p>a) $\displaystyle\lim_{x\to+\infty}\left(\frac{x^2}{x-1}-x\right)$ &nbsp; b) $\displaystyle\lim_{x\to+\infty}\left(\frac{2x^2+1}{x+1}-2x\right)$</p>
+<div class="apart"><details>
+<summary><span class="stmt">Ver la resolución</span></summary>
+<div class="apart-solution">
+<p>a) $\dfrac{x^2-x(x-1)}{x-1}=\dfrac{x}{x-1}\to1$. b) $\dfrac{2x^2+1-2x(x+1)}{x+1}=\dfrac{1-2x}{x+1}\to-2$.</p>
+<div class="final">$1$; $-2$</div>
+</div>
+</details></div>
+</div>
+<div class="example-box">
+<h3>Ejemplo 7 · Con el conjugado <span class="tipo">contexto matemático</span> <span class="nivel n3" title="Nivel 3 ">Nivel 3 ●●●</span></h3>
+<p>a) $\displaystyle\lim_{x\to+\infty}\left(\sqrt{x^2+6x}-x\right)$ &nbsp; b) $\displaystyle\lim_{x\to+\infty}\left(\sqrt{x+5}-\sqrt x\right)$</p>
+<div class="apart"><details>
+<summary><span class="stmt">Ver la resolución</span></summary>
+<div class="apart-solution">
+<p>a) $\dfrac{(\sqrt{x^2+6x}-x)(\sqrt{x^2+6x}+x)}{\sqrt{x^2+6x}+x}=\dfrac{6x}{\sqrt{x^2+6x}+x}\to\dfrac{6x}{x+x}=3$.</p><p>b) $\dfrac{(x+5)-x}{\sqrt{x+5}+\sqrt x}=\dfrac{5}{\sqrt{x+5}+\sqrt x}\to\dfrac{5}{+\infty}=0$.</p>
+<div class="final">$3$; $0$</div>
+</div>
+</details></div>
+</div>
+<div class="warn-box">
+<h3>Cuidado</h3>
+<p>Una resta de polinomios no es una indeterminación de verdad: $\displaystyle\lim_{x\to+\infty}(x^2-3x)=+\infty$ porque manda $x^2$. El $\infty-\infty$ que hay que trabajar es el de fracciones o raíces.</p>
+</div>
+
+      </section>
+
+      <nav class="exam-nav" id="apunt-nav" aria-label="Navegación de los apuntes" style="margin-top:2.5rem">
+        <a class="prev" href="/aula/ccss-1btl/apuntes/limits-i-derivades/04-indeterminacio-0-0/" title="4. Indeterminaciones K/0 y 0/0">&larr; 4. Indeterminaciones K/0 y 0/0</a>
+        <a class="index" href="/aula/ccss-1btl/apuntes/limits-i-derivades/">Índice</a>
+        <a class="next" href="/aula/ccss-1btl/apuntes/limits-i-derivades/06-asimptotes/" title="6. Asíntotas">6. Asíntotas &rarr;</a>
+      </nav>
+
+    </article>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <span><strong>Àlex Reyes</strong> &middot; Matemáticas, docencia y doctorado</span>
+      <span>Barcelona &middot; &copy; 2026 Àlex Reyes &middot; <a href="/assets/NOTICES.txt" style="color:inherit">Licencias</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){document.querySelector("nav").classList.toggle("open");}
+function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('theme',n);}
+</script>
+<script defer src="/assets/js/search.js?v=202612102213"></script>
+<script defer src="/aula/ccss-1btl/apuntes/limits-i-derivades/funcions3.js?v=202612180045"></script>
+<!-- diapos:start --><script defer src="/assets/js/diapositivas.js?v=202612172238" data-pdf="/aula/ccss-1btl/apuntes/limits-i-derivades/05-indeterminacions-infinit/05-indeterminacions-infinit-diapositivas.pdf"></script><!-- diapos:end -->
+</body>
+</html>
