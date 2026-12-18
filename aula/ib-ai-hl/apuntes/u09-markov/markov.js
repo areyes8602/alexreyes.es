@@ -18,7 +18,7 @@
     ca: {
       'Matriz de transición': 'Matriu de transició', 'desde': 'des de', 'hacia': 'cap a', 'Estado inicial': 'Estat inicial',
       'Pasos': 'Passos', 'Estado estacionario': 'Estat estacionari', 'Suma de la columna': 'Suma de la columna',
-      'Cada columna tiene que sumar 1.': 'Cada columna ha de sumar 1.', 'El estado inicial tiene que sumar 1.': "L'estat inicial ha de sumar 1.",
+      'Cada columna tiene que sumar 1.': 'Cada columna ha de sumar 1.', 'El estado inicial tiene que sumar 1.': "L'estat inicial ha de sumar 1.", 'El estado inicial no puede tener valores negativos.': "L'estat inicial no pot tenir valors negatius.",
       'Estado después de': 'Estat després de', 'pasos': 'passos', 'paso': 'pas', 'Evolución de cada estado': 'Evolució de cada estat',
       'La cadena es regular: tiende al estado estacionario sea cual sea el inicio.': "La cadena és regular: tendeix a l'estat estacionari sigui quin sigui l'inici.",
       'La cadena no es regular: puede no estabilizarse o depender del inicio.': "La cadena no és regular: pot no estabilitzar-se o dependre de l'inici.",
@@ -36,7 +36,7 @@
     en: {
       'Matriz de transición': 'Transition matrix', 'desde': 'from', 'hacia': 'to', 'Estado inicial': 'Initial state',
       'Pasos': 'Steps', 'Estado estacionario': 'Steady state', 'Suma de la columna': 'Column sum',
-      'Cada columna tiene que sumar 1.': 'Every column must add up to 1.', 'El estado inicial tiene que sumar 1.': 'The initial state must add up to 1.',
+      'Cada columna tiene que sumar 1.': 'Every column must add up to 1.', 'El estado inicial tiene que sumar 1.': 'The initial state must add up to 1.', 'El estado inicial no puede tener valores negativos.': 'The initial state cannot have negative values.',
       'Estado después de': 'State after', 'pasos': 'steps', 'paso': 'step', 'Evolución de cada estado': 'How each state evolves',
       'La cadena es regular: tiende al estado estacionario sea cual sea el inicio.': 'The chain is regular: it tends to the steady state whatever the start.',
       'La cadena no es regular: puede no estabilizarse o depender del inicio.': 'The chain is not regular: it may not settle, or may depend on the start.',
@@ -269,6 +269,7 @@
       var sumS = s0.reduce(function (a, b) { return a + b; }, 0);
       diagrama(svgD, noms, Tm, c.pos);
       if (!ok) { out.innerHTML = '<span class="ma-mal">' + T('Cada columna tiene que sumar 1.') + '</span>'; svgB.innerHTML = ''; svgL.innerHTML = ''; return; }
+      if (s0.some(function (x) { return x < 0; })) { out.innerHTML = '<span class="ma-mal">' + T('El estado inicial no puede tener valores negativos.') + '</span>'; svgB.innerHTML = ''; svgL.innerHTML = ''; return; }
       if (!total && Math.abs(sumS - 1) > 1e-6) { out.innerHTML = '<span class="ma-mal">' + T('El estado inicial tiene que sumar 1.') + '</span>'; svgB.innerHTML = ''; svgL.innerHTML = ''; return; }
       var NM = Math.max(c.nmax || 20, N), hist = [s0];
       for (var k = 1; k <= NM; k++) hist.push(mulv(Tm, hist[k - 1]));
