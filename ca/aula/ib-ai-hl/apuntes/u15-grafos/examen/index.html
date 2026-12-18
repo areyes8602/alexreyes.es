@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ca" data-versions="es=/aula/ib-ai-hl/apuntes/u15-grafos/examen/ ca=/ca/aula/ib-ai-hl/apuntes/u15-grafos/examen/ en=/en/aula/ib-ai-hl/apuntes/u15-grafos/examen/">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Al nivell de l'examen · Xarxes i grafs · IB Math AI HL</title>
+<meta name="description" content="Apunts d&#x27;IB Math AI HL, xarxes i grafs: problemes tipus Prova 2 resolts.">
+<meta name="robots" content="index, follow">
+<script>(function(){var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);else document.documentElement.setAttribute('data-theme','light');})();</script>
+<script src="/assets/js/lang-persist.js?v=202612162107"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous"></noscript>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="/style.css?v=202612162107">
+<link rel="stylesheet" href="/assets/css/aula.css?v=202612162107">
+<link rel="stylesheet" href="/assets/css/examenes.css?v=202612162107">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+/* Per ampliar: cada recurs amb la seva icona (vídeo o web interactiva). */
+.recursos ul { list-style: none; padding-left: 0; }
+.recursos li { display: grid; grid-template-columns: 1.6rem 1fr; column-gap: 0.4rem; align-items: start; margin: 0.45rem 0; }
+.recursos li a { font-weight: 500; }
+.rec-ic { width: 1.25rem; height: 1.25rem; margin-top: 0.1rem; color: var(--text-faint); grid-row: span 2; }
+.rec-video .rec-ic { color: #dc2626; }
+.rec-web .rec-ic { color: var(--ap-teoria); }
+.rec-meta { grid-column: 2; display: block; }
+/* Temari oficial, quadernet de fórmules i casos */
+.temario { font-size: 0.88rem; color: var(--text-soft); margin: -0.4rem 0 1.2rem; }
+.temario .tm { display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--ap-teoria); border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35rem; margin-right: 0.3rem; }
+.fb { font-size: 0.8rem; margin: -0.2rem 0 0.7rem; color: var(--text-soft); }
+.fb::before { display: inline-block; width: 1.1em; font-weight: 700; }
+.fb-si::before { content: "✓"; color: #15803d; }
+.fb-no::before { content: "!"; color: #b45309; }
+span.fb { display: inline; margin: 0 0 0 0.3rem; }
+td.fb-si, td.fb-no { font-weight: 600; white-space: nowrap; }
+td.fb-si { color: #15803d; } td.fb-no { color: #b45309; }
+h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+.caso-met { color: var(--text-soft); margin: 0.3rem 0 0.8rem; }
+.example-box h3 .tipo { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); margin-left: 0.4rem; }
+.formules-clau td:first-child { white-space: nowrap; }
+.ficha-prob .statement { margin-top: 0.6rem; }
+/* Mini-app d'intervals */
+.ch-mu { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-int { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-int.fora { stroke: #dc2626; }
+.ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
+.ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
+.ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
+/* Problemes d'examen: plegats com a targetes */
+.prob-card { border: 1px solid var(--border-strong); border-left: 4px solid #d97706; border-radius: 8px; margin: 0.8rem 0; background: var(--bg); }
+.prob-card > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.85rem 1rem; }
+.prob-card > summary::-webkit-details-marker { display: none; }
+.prob-card > summary::after { content: "▸"; grid-column: 2; grid-row: 1; color: var(--text-faint); transition: transform 0.15s; }
+.prob-card[open] > summary::after { transform: rotate(90deg); }
+.prob-card > summary:hover { background: var(--bg-hover); }
+.prob-card .pc-t { font-weight: 600; }
+.prob-card .pc-d { grid-column: 1; font-size: 0.88rem; color: var(--text-soft); }
+.prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
+.prob-card[open] > summary { border-bottom: 1px solid var(--border); }
+.prob-card > .statement { padding: 0.4rem 1rem 1rem; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
+p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
+.fb-comp::before { content: "+"; color: var(--text-faint); }
+td.fb-comp { color: var(--text-faint); font-weight: 600; white-space: nowrap; }
+/* Índex de la pàgina: una llista en dues columnes, sense caixes. */
+.dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
+.dist-index li { break-inside: avoid; margin: 0.15rem 0; }
+/* Per ampliar: llista d'enllaços amb el canal i la durada en gris. */
+.recursos { margin: 1.2rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
+.recursos h3 { font-size: 0.82rem; font-weight: 600; color: var(--text-soft); margin: 0 0 0.3rem; }
+.recursos ul { margin: 0; padding-left: 1.1rem; font-size: 0.92rem; }
+.recursos li { margin: 0.25rem 0; }
+.rec-meta { color: var(--text-faint); font-size: 0.84rem; }
+/* Mini-apps: un sol requadre neutre amb els controls, el gràfic i el resultat. */
+.mini-app { border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem 1rem 0.8rem; margin: 1rem 0 1.2rem; }
+.ma-ctls { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; align-items: center; margin-bottom: 0.4rem; font-size: 0.9rem; }
+.ma-ctl { display: flex; align-items: center; gap: 0.5rem; }
+.ma-ctl input[type=range] { width: 9rem; accent-color: var(--ap-teoria); }
+.ma-ctl input[type=text], .ma-ctl select, .ma-taula input { font: inherit; font-size: 0.9rem; padding: 0.2rem 0.4rem; border: 1px solid var(--border-strong); border-radius: 5px; background: var(--bg); color: var(--text); }
+.ma-lab { color: var(--text-soft); white-space: nowrap; }
+.ma-ctl { min-width: 0; max-width: 100%; }
+.ma-ctl select { min-width: 0; max-width: 100%; }
+.ma-lab b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ma-inv { margin-top: 0.3rem; }
+.ma-btn { padding: 0.25rem 0.8rem; font-size: 0.85rem; min-height: 0; height: auto; }
+.ma-svg { display: block; width: 100%; height: auto; max-height: 300px; }
+.ma-out { font-size: 0.9rem; color: var(--text-soft); line-height: 1.6; font-variant-numeric: tabular-nums; }
+.ma-out b { color: var(--ap-teoria-txt); }
+.ma-mal { color: var(--ap-compte-txt); }
+.ma-bien { color: var(--ap-exercici-txt); }
+.ma-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.5rem 1.5rem; }
+.ma-dos figure { margin: 0; }
+.ma-dos figcaption { font-size: 0.82rem; color: var(--text-faint); text-align: center; }
+.ma-taula { border-collapse: collapse; margin: 0 0 0.6rem; font-size: 0.9rem; display: block; max-width: 100%; overflow-x: auto; }
+.ma-taula th { text-align: left; padding: 0.2rem 0.6rem 0.2rem 0; color: var(--text-soft); font-weight: 500; white-space: nowrap; }
+.ma-taula td { padding: 0.15rem 0.2rem; }
+.ma-taula input { width: 3.6rem; text-align: center; }
+.ma-llegenda { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 2px; vertical-align: -1px; }
+.ma-ll-gris { background: var(--border-strong); }
+.ma-ll-on { background: var(--ap-teoria); opacity: 0.6; }
+/* SVG: colors del tema (gris neutre; índigo per al que es calcula). */
+.ch-eix { stroke: var(--text-faint); stroke-width: 1; }
+.ch-guia { stroke: var(--border); stroke-width: 1; }
+.ch-txt { fill: var(--text-faint); font-size: 11px; font-family: var(--font); }
+.ch-txt-on { fill: var(--ap-teoria-txt); }
+.ch-barra { fill: var(--border-strong); }
+.ch-barra.on { fill: var(--ap-teoria); }
+.ch-barra-clara { opacity: 0.8; }
+.ch-transp { opacity: 0.55; }
+.ch-corba { fill: none; stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-gris { stroke: var(--text-faint); stroke-dasharray: 4 3; }
+.ch-area { fill: var(--ap-teoria); opacity: 0.25; }
+.ch-mitjana { stroke: var(--ap-teoria); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-esgla { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-punt { fill: var(--ap-teoria); }
+.ch-punt-obert { fill: var(--bg); stroke: var(--ap-teoria); stroke-width: 1.5; }
+/* Taula de resum */
+.dist-taula-wrap { overflow-x: auto; }
+/* Una línia amb els passos de la CG50 dins d'una resolució */
+.cg-l { font-size: 0.9rem; color: var(--text-soft); }
+/* Una tecla de la CG50 */
+.cg { display: inline-block; font-family: var(--mono); font-size: 0.78em; padding: 0.05em 0.4em; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 4px; background: var(--bg); color: var(--text); white-space: nowrap; }
+.dist-taula { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.dist-taula th, .dist-taula td { padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+.dist-taula th { font-size: 0.82rem; color: var(--text-soft); font-weight: 600; }
+</style>
+<style>.apart > details > summary .stmt { flex: 1; overflow-x: auto; }
+/* Una fracció sola sobresurt uns px per sota de la línia; sense això, l'overflow-x hi posa una barra de desplaçament vertical. */
+.apart > details > summary .stmt { overflow-y: hidden; padding-bottom: 0.6em; margin-bottom: -0.6em; }
+.apart-solution > :first-child { margin-top: 0.2rem; }
+</style>
+<link rel="stylesheet" href="/assets/css/apunts.css?v=202612101907">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexreyes.es/ca/aula/ib-ai-hl/apuntes/u15-grafos/examen/">
+<meta property="og:title" content="Al nivell de l&#x27;examen · Xarxes i grafs · IB Math AI HL">
+<meta property="og:description" content="Apunts d&#x27;IB Math AI HL, xarxes i grafs: problemes tipus Prova 2 resolts.">
+<meta property="og:image" content="https://alexreyes.es/og-image.jpg">
+<meta property="og:site_name" content="alexreyes.es">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Al nivell de l&#x27;examen · Xarxes i grafs · IB Math AI HL">
+<meta name="twitter:description" content="Apunts d&#x27;IB Math AI HL, xarxes i grafs: problemes tipus Prova 2 resolts.">
+<meta name="twitter:image" content="https://alexreyes.es/og-image.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inici", "item": "https://alexreyes.es/ca/"}, {"@type": "ListItem", "position": 2, "name": "Docència", "item": "https://alexreyes.es/ca/docencia/"}, {"@type": "ListItem", "position": 3, "name": "IB Math AI", "item": "https://alexreyes.es/ca/docencia/ib-ai/"}, {"@type": "ListItem", "position": 4, "name": "Xarxes i grafs", "item": "https://alexreyes.es/ca/aula/ib-ai-hl/apuntes/u15-grafos/"}, {"@type": "ListItem", "position": 5, "name": "Al nivell de l'examen", "item": "https://alexreyes.es/ca/aula/ib-ai-hl/apuntes/u15-grafos/examen/"}]}, {"@type": "LearningResource", "name": "Al nivell de l'examen", "url": "https://alexreyes.es/ca/aula/ib-ai-hl/apuntes/u15-grafos/examen/", "inLanguage": "ca", "learningResourceType": "Apuntes", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Àlex Reyes", "url": "https://alexreyes.es/cv/"}, "publisher": {"@type": "Person", "name": "Àlex Reyes"}, "description": "Apunts d'IB Math AI HL, xarxes i grafs: problemes tipus Prova 2 resolts."}]}</script>
+<link rel="canonical" href="https://alexreyes.es/ca/aula/ib-ai-hl/apuntes/u15-grafos/examen/">
+<link rel="alternate" hreflang="es" href="https://alexreyes.es/aula/ib-ai-hl/apuntes/u15-grafos/examen/">
+<link rel="alternate" hreflang="ca" href="https://alexreyes.es/ca/aula/ib-ai-hl/apuntes/u15-grafos/examen/">
+<link rel="alternate" hreflang="en" href="https://alexreyes.es/en/aula/ib-ai-hl/apuntes/u15-grafos/examen/">
+<link rel="alternate" hreflang="x-default" href="https://alexreyes.es/aula/ib-ai-hl/apuntes/u15-grafos/examen/">
+</head>
+<body>
+<a class="skip-link" href="#main">Salta al contingut</a>
+<nav>
+  <div class="nav-inner">
+    <a href="/ca/" class="nav-brand">alexreyes.es</a>
+    <div class="nav-links">
+      <a href="/ca/docencia/" class="nav-active">Docència</a>
+      <a href="/ca/doctorado/">Doctorat</a>
+      <a href="/ca/notas/">Divulgació</a>
+      <a href="/ca/cv/">CV</a>
+      <a href="/ca/contacto/">Contacte</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-sw"><a href="/aula/ib-ai-hl/apuntes/u15-grafos/examen/">ES</a><span class="lang-sep">&middot;</span><a href="/ca/aula/ib-ai-hl/apuntes/u15-grafos/examen/" class="lang-active">CA</a><span class="lang-sep">&middot;</span><a href="/en/aula/ib-ai-hl/apuntes/u15-grafos/examen/">EN</a></div>
+      <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="container" style="padding-top:1.5rem;padding-bottom:5rem">
+
+    <div class="breadcrumb">
+      <a href="/ca/">Inici</a><span class="sep">/</span>
+      <a href="/ca/docencia/">Docència</a><span class="sep">/</span>
+      <a href="/ca/docencia/ib-ai/">IB Math AI</a><span class="sep">/</span>
+      <a id="bc-apunts" href="/ca/aula/ib-ai-hl/apuntes/#u15-redes-grafos">Apunts</a><span class="sep">/</span>
+      <a href="/ca/aula/ib-ai-hl/apuntes/u15-grafos/">Xarxes i grafs</a><span class="sep">/</span>
+      <span class="current">Al nivell de l'examen</span>
+    </div>
+
+    <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
+      <div class="apunt-meta-row">
+        <span class="section-label">IB Math AI HL · U15 · Xarxes i grafs</span>
+        <span class="tag tag-orange">Teoria de la unitat</span>
+      </div>
+      <h1 style="margin:0">Al nivell de l'examen</h1>
+      <p style="color:var(--text-soft);margin:0.5rem 0 0;font-size:0.95rem">Sis problemes tipus Prova 2, amb totes les resolucions i les marques de l'esquema de qualificació.</p>
+    </div>
+    <!-- pdf-toolbar: off -->
+
+    <article class="question-block" style="border:none;padding:0;background:none">
+
+      <section class="apunt-section">
+
+        <p class="note">Sis problemes propis tipus Prova 2 amb la solució de cada apartat i les marques com en un esquema de qualificació de l'IB (M: mètode, A: resultat, R: raonament). L'examen d'aquesta unitat del curs passat és a <a href="/ca/aula/ib-ai-hl/examenes/2426-ib2-u15/">Exàmens</a>.</p>
+
+
+        <details class="prob-card">
+          <summary><span class="pc-t">Problema 1 · Carrils bici <span class="nivel n3" title="Nivell 3">Nivell 3 ●●●</span></span><span class="pc-d">Kruskal, Prim amb la taula i carter xinès amb quatre senars</span><span class="pc-p">Puntuació màxima · 17 punts</span></summary>
+          <div class="statement">
+        <div class="context">
+          <p>Un ajuntament estudia una xarxa de carrils bici entre sis barris, A, B, C, D, E i F. El graf mostra els trams possibles i la seva longitud en km.</p>
+          <p><svg class="gr-svg gr-fig" viewBox="26.6 9.8 546.8 280.4" style="max-width:492px;margin:0.6rem auto" role="img" aria-label="graf"><path d="M66.5 93.0Q134.4 66.8 202.3 40.6" class="gr-aresta"/><rect x="126.8" y="56.8" width="15.2" height="20" rx="5" class="gr-pesfons"/><text x="134.4" y="66.8" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">6</text><path d="M233.2 35.9Q313.8 41.2 394.4 46.5" class="gr-aresta"/><rect x="306.2" y="31.2" width="15.2" height="20" rx="5" class="gr-pesfons"/><text x="313.8" y="41.2" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">9</text><path d="M423.8 56.3Q479.4 92.4 535.0 128.5" class="gr-aresta"/><rect x="471.8" y="82.4" width="15.2" height="20" rx="5" class="gr-pesfons"/><text x="479.4" y="92.4" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">7</text><path d="M535.1 146.0Q451.8 201.2 368.5 256.4" class="gr-aresta"/><rect x="444.2" y="191.2" width="15.2" height="20" rx="5" class="gr-pesfons"/><text x="451.8" y="201.2" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">8</text><path d="M339.3 263.4Q244.8 252.4 150.3 241.4" class="gr-aresta"/><rect x="233.6" y="242.4" width="22.4" height="20" rx="5" class="gr-pesfons"/><text x="244.8" y="252.4" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">10</text><path d="M126.3 225.8Q93.0 169.2 59.7 112.6" class="gr-aresta"/><rect x="85.4" y="159.2" width="15.2" height="20" rx="5" class="gr-pesfons"/><text x="93.0" y="169.2" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">5</text><path d="M211.2 49.6Q175.8 137.2 140.4 224.8" class="gr-aresta"/><rect x="168.2" y="127.2" width="15.2" height="20" rx="5" class="gr-pesfons"/><text x="175.8" y="137.2" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">4</text><path d="M406.5 63.1Q382.8 156.4 359.1 249.7" class="gr-aresta"/><rect x="375.2" y="146.4" width="15.2" height="20" rx="5" class="gr-pesfons"/><text x="382.8" y="156.4" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">3</text><circle cx="51.6" cy="98.8" r="16" class="gr-vertex"/><text x="51.6" y="98.8" class="gr-nom" text-anchor="middle" dominant-baseline="central">A</text><circle cx="217.2" cy="34.8" r="16" class="gr-vertex"/><text x="217.2" y="34.8" class="gr-nom" text-anchor="middle" dominant-baseline="central">B</text><circle cx="410.4" cy="47.6" r="16" class="gr-vertex"/><text x="410.4" y="47.6" class="gr-nom" text-anchor="middle" dominant-baseline="central">C</text><circle cx="548.4" cy="137.2" r="16" class="gr-vertex"/><text x="548.4" y="137.2" class="gr-nom" text-anchor="middle" dominant-baseline="central">D</text><circle cx="355.2" cy="265.2" r="16" class="gr-vertex"/><text x="355.2" y="265.2" class="gr-nom" text-anchor="middle" dominant-baseline="central">E</text><circle cx="134.4" cy="239.6" r="16" class="gr-vertex"/><text x="134.4" y="239.6" class="gr-nom" text-anchor="middle" dominant-baseline="central">F</text></svg></p>
+        </div>
+        <ol class="apartados">
+          <li>Faci servir l'algorisme de Kruskal per trobar l'arbre generador minimal. Indiqui l'ordre en què tria les arestes. <span class="apartado-puntos">4 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>CE $3$, BF $4$, FA $5$</div><span class="ms-mark">M1</span></div>
+                <div class="ms-line"><div>AB $6$ es descarta (cicle ABF); CD $7$; DE $8$ es descarta (cicle CDE); BC $9$</div><span class="ms-mark">A1A1</span></div>
+                <div class="ms-line"><div>Pes total $28$ km</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> CE, BF, FA, CD, BC: $28$ km</div>
+              </div>
+            </details></div>
+          </li>
+          <li>La taula d'adjacència ponderada de la xarxa és $$\begin{array}{c|cccccc} & A & B & C & D & E & F\\ \hline A & – & 6 & – & – & – & 5 \\ B & 6 & – & 9 & – & – & 4 \\ C & – & 9 & – & 7 & 3 & – \\ D & – & – & 7 & – & 8 & – \\ E & – & – & 3 & 8 & – & 10 \\ F & 5 & 4 & – & – & 10 & –\end{array}$$ Faci servir el mètode de la taula de l'algorisme de Prim, començant per D, i escrigui l'ordre en què es connecten els barris. <span class="apartado-puntos">3 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>Columna D: $7$ (C); columnes D, C: $3$ (E); després $9$ (B), $4$ (F), $5$ (A)</div><span class="ms-mark">M1A1</span></div>
+                <div class="ms-line"><div>Ordre D, C, E, B, F, A; el mateix arbre, $28$ km</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> D, C, E, B, F, A</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Una tècnica ha de revisar el ferm de tots els trams possibles, sortint d'A i tornant a A. Trobi la longitud mínima de la seva ruta. Justifiqui la resposta. <span class="apartado-puntos">6 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>Senars: B, C, E, F (grau $3$)</div><span class="ms-mark">A1</span></div>
+                <div class="ms-line"><div>BC + EF $=9+10=19$; BE + CF $=12+13=25$ (BE per C, CF per E o per B); BF + CE $=4+3=7$</div><span class="ms-mark">M1A1A1</span></div>
+                <div class="ms-line"><div>Suma dels trams $52$; es repeteixen BF i CE</div><span class="ms-mark">M1</span></div>
+                <div class="ms-line"><div>$52+7=59$ km</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> $59$ km</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Si la tècnica pogués començar i acabar en barris diferents, on començaria i acabaria? Trobi la longitud de la ruta. <span class="apartado-puntos">3 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>Es repeteix només la parella més curta, CE ($3$)</div><span class="ms-mark">M1</span></div>
+                <div class="ms-line"><div>Comença a B i acaba a F (o al revés)</div><span class="ms-mark">A1</span></div>
+                <div class="ms-line"><div>$52+3=55$ km</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> de B a F, $55$ km</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Escrigui un cicle hamiltonià de la xarxa i digui què vol dir en el context. <span class="apartado-puntos">1 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>A–B–C–D–E–F–A: una ruta que passa un cop per cada barri i torna</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> A–B–C–D–E–F–A</div>
+              </div>
+            </details></div>
+          </li>
+        </ol>
+
+          </div>
+        </details>
+
+        <details class="prob-card">
+          <summary><span class="pc-t">Problema 2 · El tècnic d'ascensors <span class="nivel n3" title="Nivell 3">Nivell 3 ●●●</span></span><span class="pc-d">Viatjant pràctic: distàncies mínimes i límits</span><span class="pc-p">Puntuació màxima · 15 punts</span></summary>
+          <div class="statement">
+        <div class="context">
+          <p>Un tècnic d'ascensors ha de revisar sis edificis, A, B, C, D, E i F, sortint de l'empresa, a A, i tornant-hi. El graf dona els temps de trajecte en minuts pels carrers que els uneixen.</p>
+          <p><svg class="gr-svg gr-fig" viewBox="26.6 9.8 557.8 280.4" style="max-width:502px;margin:0.6rem auto" role="img" aria-label="graf"><path d="M63.9 139.7Q120.6 92.4 177.3 45.1" class="gr-aresta"/><rect x="113.0" y="82.4" width="15.2" height="20" rx="5" class="gr-pesfons"/><text x="120.6" y="92.4" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">8</text><path d="M63.9 160.3Q120.6 207.6 177.3 254.9" class="gr-aresta"/><rect x="113.0" y="197.6" width="15.2" height="20" rx="5" class="gr-pesfons"/><text x="120.6" y="207.6" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">6</text><path d="M189.6 50.8Q189.6 150.0 189.6 249.2" class="gr-aresta"/><rect x="182.0" y="140.0" width="15.2" height="20" rx="5" class="gr-pesfons"/><text x="189.6" y="150.0" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">5</text><path d="M205.5 36.6Q300.0 47.6 394.5 58.6" class="gr-aresta"/><rect x="292.4" y="37.6" width="15.2" height="20" rx="5" class="gr-pesfons"/><text x="300.0" y="47.6" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">9</text><path d="M205.5 263.4Q300.0 252.4 394.5 241.4" class="gr-aresta"/><rect x="288.8" y="242.4" width="22.4" height="20" rx="5" class="gr-pesfons"/><text x="300.0" y="252.4" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">11</text><path d="M410.4 76.4Q410.4 150.0 410.4 223.6" class="gr-aresta"/><rect x="402.8" y="140.0" width="15.2" height="20" rx="5" class="gr-pesfons"/><text x="410.4" y="150.0" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">4</text><path d="M424.1 68.6Q484.9 105.2 545.7 141.8" class="gr-aresta"/><rect x="477.3" y="95.2" width="15.2" height="20" rx="5" class="gr-pesfons"/><text x="484.9" y="105.2" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">7</text><path d="M424.1 231.4Q484.9 194.8 545.7 158.2" class="gr-aresta"/><rect x="477.3" y="184.8" width="15.2" height="20" rx="5" class="gr-pesfons"/><text x="484.9" y="194.8" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">6</text><path d="M201.3 45.7Q300.0 137.2 398.7 228.7" class="gr-aresta"/><rect x="288.8" y="127.2" width="22.4" height="20" rx="5" class="gr-pesfons"/><text x="300.0" y="137.2" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">10</text><circle cx="51.6" cy="150.0" r="16" class="gr-vertex"/><text x="51.6" y="150.0" class="gr-nom" text-anchor="middle" dominant-baseline="central">A</text><circle cx="189.6" cy="34.8" r="16" class="gr-vertex"/><text x="189.6" y="34.8" class="gr-nom" text-anchor="middle" dominant-baseline="central">B</text><circle cx="189.6" cy="265.2" r="16" class="gr-vertex"/><text x="189.6" y="265.2" class="gr-nom" text-anchor="middle" dominant-baseline="central">C</text><circle cx="410.4" cy="60.4" r="16" class="gr-vertex"/><text x="410.4" y="60.4" class="gr-nom" text-anchor="middle" dominant-baseline="central">D</text><circle cx="410.4" cy="239.6" r="16" class="gr-vertex"/><text x="410.4" y="239.6" class="gr-nom" text-anchor="middle" dominant-baseline="central">E</text><circle cx="559.4" cy="150.0" r="16" class="gr-vertex"/><text x="559.4" y="150.0" class="gr-nom" text-anchor="middle" dominant-baseline="central">F</text></svg></p>
+        </div>
+        <ol class="apartados">
+          <li>Expliqui per què no és un problema clàssic del viatjant. <span class="apartado-puntos">1 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>El graf no és complet (per exemple, no hi ha carrer A–D)</div><span class="ms-mark">R1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> no és complet</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Completi la taula de distàncies mínimes. <span class="apartado-puntos">3 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>AD $=17$ (A–B–D), AE $=17$ (A–C–E), AF $=23$ (A–C–E–F)</div><span class="ms-mark">A1</span></div>
+                <div class="ms-line"><div>BF $=16$ (B–D–F), CD $=14$ (C–B–D), CF $=17$ (C–E–F)</div><span class="ms-mark">A1A1</span></div>
+                <div class="ms-line"><div>$$\begin{array}{c|cccccc} & A & B & C & D & E & F\\ \hline A & – & 8 & 6 & 17 & 17 & 23 \\ B & 8 & – & 5 & 9 & 10 & 16 \\ C & 6 & 5 & – & 14 & 11 & 17 \\ D & 17 & 9 & 14 & – & 4 & 7 \\ E & 17 & 10 & 11 & 4 & – & 6 \\ F & 23 & 16 & 17 & 7 & 6 & –\end{array}$$</div><span class="ms-mark"></span></div>
+                <div class="math-block"><strong>Resposta:</strong> la taula de l'esquerra</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Faci servir l'algorisme del veí més proper, començant per A, per trobar un límit superior del temps mínim. Escrigui la ruta que faria el tècnic pels carrers. <span class="apartado-puntos">4 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>A–C–B–D–E–F–A</div><span class="ms-mark">M1A1</span></div>
+                <div class="ms-line"><div>$6+5+9+4+6+23=53$ min</div><span class="ms-mark">A1</span></div>
+                <div class="ms-line"><div>El tram F–A és F–E–C–A: ruta real A–C–B–D–E–F–E–C–A</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> $53$ min</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Esborrant el vèrtex A, trobi un límit inferior del temps mínim. <span class="apartado-puntos">4 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>Arbre generador minimal de B–F: BC $5$, DE $4$, EF $6$, BD $9$</div><span class="ms-mark">M1A1</span></div>
+                <div class="ms-line"><div>Pes $24$; dues més lleugeres d'A: AC $6$, AB $8$</div><span class="ms-mark">M1</span></div>
+                <div class="ms-line"><div>$24+6+8=38$ min</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> $38$ min</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Esborrant B s'obté un límit inferior de $40$ minuts. El tècnic troba la ruta A–B–D–F–E–C–A. Escrigui el millor interval per al temps mínim i digui si pot assegurar que la seva ruta és l'òptima. <span class="apartado-puntos">3 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>Límits: $40\le T_{\min}\le53$</div><span class="ms-mark">A1</span></div>
+                <div class="ms-line"><div>A–B–D–F–E–C–A $=8+9+7+6+11+6=47$ min: millora el superior, $40\le T_{\min}\le47$</div><span class="ms-mark">A1</span></div>
+                <div class="ms-line"><div>No ho pot assegurar: $47$ no coincideix amb el límit inferior $40$</div><span class="ms-mark">R1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> $40\le T\le47$ amb la seva ruta; no es pot assegurar</div>
+              </div>
+            </details></div>
+          </li>
+        </ol>
+
+          </div>
+        </details>
+
+        <details class="prob-card">
+          <summary><span class="pc-t">Problema 3 · Joc d'escapada <span class="nivel n3" title="Nivell 3">Nivell 3 ●●●</span></span><span class="pc-d">Matriu d'adjacència, recorreguts i matriu de transició</span><span class="pc-p">Puntuació màxima · 14 punts</span></summary>
+          <div class="statement">
+        <div class="context">
+          <p>Un joc d'escapada té quatre sales, A, B, C i D. Les portes només s'obren en un sentit, com indiquen les fletxes. Un jugador, a cada sala, tria a l'atzar una de les portes per les quals pot sortir.</p>
+          <p><svg class="gr-svg gr-fig" viewBox="98.4 -3.0 403.3 306.0" style="max-width:363px;margin:0.6rem auto" role="img" aria-label="graf"><defs><marker id="grfa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="gr-fletxa"/></marker></defs><path d="M132.4 264.8Q211.7 150.0 290.9 35.2" class="gr-aresta" marker-end="url(#grfa)"/><path d="M300.0 38.0Q300.0 101.4 300.0 164.7" class="gr-aresta" marker-end="url(#grfa)"/><path d="M284.3 183.8Q196.2 201.3 134.4 266.4" class="gr-aresta" marker-end="url(#grfa)"/><path d="M314.0 188.4Q388.3 229.4 462.6 270.3" class="gr-aresta" marker-end="url(#grfa)"/><path d="M460.6 278.0Q300.0 278.0 139.4 278.0" class="gr-aresta" marker-end="url(#grfa)"/><path d="M309.1 35.2Q388.3 150.0 467.6 264.8" class="gr-aresta" marker-end="url(#grfa)"/><path d="M139.1 274.9Q227.1 257.4 289.0 192.3" class="gr-aresta" marker-end="url(#grfa)"/><circle cx="123.4" cy="278.0" r="16" class="gr-vertex"/><text x="123.4" y="278.0" class="gr-nom" text-anchor="middle" dominant-baseline="central">A</text><circle cx="300.0" cy="22.0" r="16" class="gr-vertex"/><text x="300.0" y="22.0" class="gr-nom" text-anchor="middle" dominant-baseline="central">B</text><circle cx="300.0" cy="180.7" r="16" class="gr-vertex"/><text x="300.0" y="180.7" class="gr-nom" text-anchor="middle" dominant-baseline="central">C</text><circle cx="476.6" cy="278.0" r="16" class="gr-vertex"/><text x="476.6" y="278.0" class="gr-nom" text-anchor="middle" dominant-baseline="central">D</text></svg></p>
+        </div>
+        <ol class="apartados">
+          <li>Escrigui la matriu d'adjacència $M$ (fila = des de). <span class="apartado-puntos">2 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$$M=\begin{array}{c|cccc} & A & B & C & D\\ \hline A & 0 & 1 & 1 & 0 \\ B & 0 & 0 & 1 & 1 \\ C & 1 & 0 & 0 & 1 \\ D & 1 & 0 & 0 & 0\end{array}$$</div><span class="ms-mark">A2</span></div>
+                <div class="math-block"><strong>Resposta:</strong> $M$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Trobi el nombre de recorreguts de longitud $3$ d'A a D i el nombre de recorreguts de longitud com a molt $3$ de B a A. <span class="apartado-puntos">3 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$(M^3)_{AD}=1$ (A–B–C–D)</div><span class="ms-mark">A1</span></div>
+                <div class="ms-line"><div>$M_{BA}+(M^2)_{BA}+(M^3)_{BA}=0+2+1$</div><span class="ms-mark">M1</span></div>
+                <div class="ms-line"><div>$=3$</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> $1$; $3$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Justifiqui que el graf és fortament connex. <span class="apartado-puntos">1 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>A→B→C→D→A passa per totes les sales i torna: de qualsevol s'arriba a qualsevol</div><span class="ms-mark">R1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> hi ha un cicle que passa per totes</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Escrigui la matriu de transició $T$ (columna = des de). <span class="apartado-puntos">2 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$$T=\begin{array}{c|cccc} & A & B & C & D\\ \hline A & 0 & 0 & \tfrac{1}{2} & 1 \\ B & \tfrac{1}{2} & 0 & 0 & 0 \\ C & \tfrac{1}{2} & \tfrac{1}{2} & 0 & 0 \\ D & 0 & \tfrac{1}{2} & \tfrac{1}{2} & 0\end{array}$$</div><span class="ms-mark">A2</span></div>
+                <div class="math-block"><strong>Resposta:</strong> $T$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>El jugador comença a A. Trobi la probabilitat que sigui a D després de creuar $2$ portes. <span class="apartado-puntos">2 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$s_2=T^2(1,0,0,0)^T$</div><span class="ms-mark">M1</span></div>
+                <div class="ms-line"><div>$P(D)=\tfrac12\cdot\tfrac12+\tfrac12\cdot\tfrac12=\tfrac12$ (A→B→D i A→C→D)</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> $\tfrac12$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Trobi l'estat estacionari i digui a quina sala passen els jugadors més temps a la llarga. <span class="apartado-puntos">4 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$Ts=s$, $a+b+c+d=1$ (CG50: EQUA o Mat A ^ 50)</div><span class="ms-mark">M1</span></div>
+                <div class="ms-line"><div>$s=\left(\tfrac8{23},\tfrac4{23},\tfrac6{23},\tfrac5{23}\right)\approx(0{,}348;\ 0{,}174;\ 0{,}261;\ 0{,}217)$</div><span class="ms-mark">A2</span></div>
+                <div class="ms-line"><div>A la sala A, al voltant del $35\,\%$ del temps</div><span class="ms-mark">R1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> sala A ($0{,}348$)</div>
+              </div>
+            </details></div>
+          </li>
+        </ol>
+
+          </div>
+        </details>
+
+        <details class="prob-card">
+          <summary><span class="pc-t">Problema 4 · Rutes pel nucli antic <span class="nivel n2" title="Nivell 2">Nivell 2 ●●○</span></span><span class="pc-d">Graus, sender eulerià, matriu d'adjacència i arbres</span><span class="pc-p">Puntuació màxima · 15 punts</span></summary>
+          <div class="statement">
+        <div class="context">
+          <p>Una guia turística prepara rutes a peu pel nucli antic. El graf mostra sis places, A, B, C, D, E i F, i els carrers que les uneixen.</p>
+          <p><svg class="gr-svg gr-fig" viewBox="26.6 9.8 546.8 280.4" style="max-width:492px;margin:0.6rem auto" role="img" aria-label="graf"><path d="M63.9 139.7Q120.6 92.4 177.3 45.1" class="gr-aresta"/><path d="M63.9 160.3Q120.6 207.6 177.3 254.9" class="gr-aresta"/><path d="M189.6 50.8Q189.6 150.0 189.6 249.2" class="gr-aresta"/><path d="M205.6 34.8Q286.2 34.8 366.8 34.8" class="gr-aresta"/><path d="M205.6 265.2Q286.2 265.2 366.8 265.2" class="gr-aresta"/><path d="M382.8 50.8Q382.8 150.0 382.8 249.2" class="gr-aresta"/><path d="M395.9 43.9Q465.6 92.4 535.3 140.9" class="gr-aresta"/><path d="M395.9 256.1Q465.6 207.6 535.3 159.1" class="gr-aresta"/><path d="M199.9 252.9Q286.2 150.0 372.5 47.1" class="gr-aresta"/><circle cx="51.6" cy="150.0" r="16" class="gr-vertex"/><text x="51.6" y="150.0" class="gr-nom" text-anchor="middle" dominant-baseline="central">A</text><circle cx="189.6" cy="34.8" r="16" class="gr-vertex"/><text x="189.6" y="34.8" class="gr-nom" text-anchor="middle" dominant-baseline="central">B</text><circle cx="189.6" cy="265.2" r="16" class="gr-vertex"/><text x="189.6" y="265.2" class="gr-nom" text-anchor="middle" dominant-baseline="central">C</text><circle cx="382.8" cy="34.8" r="16" class="gr-vertex"/><text x="382.8" y="34.8" class="gr-nom" text-anchor="middle" dominant-baseline="central">D</text><circle cx="382.8" cy="265.2" r="16" class="gr-vertex"/><text x="382.8" y="265.2" class="gr-nom" text-anchor="middle" dominant-baseline="central">E</text><circle cx="548.4" cy="150.0" r="16" class="gr-vertex"/><text x="548.4" y="150.0" class="gr-nom" text-anchor="middle" dominant-baseline="central">F</text></svg></p>
+        </div>
+        <ol class="apartados">
+          <li>Escrigui el grau de cada plaça i comprovi que la suma dels graus és el doble del nombre de carrers. <span class="apartado-puntos">2 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>A $2$, B $3$, C $4$, D $4$, E $3$, F $2$</div><span class="ms-mark">A1</span></div>
+                <div class="ms-line"><div>Suma $18=2\cdot9$ carrers</div><span class="ms-mark">R1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> suma $18$, $9$ carrers</div>
+              </div>
+            </details></div>
+          </li>
+          <li>La guia vol passar per tots els carrers exactament un cop. Justifiqui que és possible, digui a quines places ha de començar i acabar, i escrigui una ruta. <span class="apartado-puntos">4 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>El graf és connex i té exactament dos vèrtexs senars, B i E: hi ha un sender eulerià</div><span class="ms-mark">R1</span></div>
+                <div class="ms-line"><div>Comença a B i acaba a E (o al revés)</div><span class="ms-mark">A1</span></div>
+                <div class="ms-line"><div>Per exemple B–A–C–B–D–C–E–D–F–E: fa servir els $9$ carrers un cop</div><span class="ms-mark">M1A1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> B–A–C–B–D–C–E–D–F–E</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Pot la ruta començar i acabar a la mateixa plaça? Quin carrer nou ho permetria? <span class="apartado-puntos">2 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>No: per a un circuit eulerià tots els graus han de ser parells, i B i E són senars</div><span class="ms-mark">R1</span></div>
+                <div class="ms-line"><div>Un carrer B–E deixa tots els graus parells</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> no; un carrer B–E</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Escrigui la matriu d'adjacència $M$ del graf. <span class="apartado-puntos">2 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$$M=\begin{array}{c|cccccc} & A & B & C & D & E & F\\ \hline A & 0 & 1 & 1 & 0 & 0 & 0 \\ B & 1 & 0 & 1 & 1 & 0 & 0 \\ C & 1 & 1 & 0 & 1 & 1 & 0 \\ D & 0 & 1 & 1 & 0 & 1 & 1 \\ E & 0 & 0 & 1 & 1 & 0 & 1 \\ F & 0 & 0 & 0 & 1 & 1 & 0\end{array}$$</div><span class="ms-mark">A2</span></div>
+                <div class="math-block"><strong>Resposta:</strong> $M$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Trobi el nombre de recorreguts de longitud $3$ d'A a F i escrigui'ls. <span class="apartado-puntos">3 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$(M^3)_{AF}=3$ (CG50: Mat A ^ 3)</div><span class="ms-mark">M1A1</span></div>
+                <div class="ms-line"><div>A–B–D–F, A–C–D–F, A–C–E–F</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> $3$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>L'ajuntament vol deixar oberts al trànsit només alguns carrers, de manera que es pugui anar en cotxe de qualsevol plaça a qualsevol altra i no hi hagi circuits. Quants carrers quedaran oberts? Quants se'n tanquen? <span class="apartado-puntos">2 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>És un arbre generador: amb $6$ vèrtexs té $6-1=5$ arestes</div><span class="ms-mark">R1</span></div>
+                <div class="ms-line"><div>En queden $5$ d'obertes i se'n tanquen $9-5=4$</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> $5$ oberts, $4$ tancats</div>
+              </div>
+            </details></div>
+          </li>
+        </ol>
+
+          </div>
+        </details>
+
+        <details class="prob-card">
+          <summary><span class="pc-t">Problema 5 · El parc eòlic <span class="nivel n3" title="Nivell 3">Nivell 3 ●●●</span></span><span class="pc-d">Prim, una aresta de pes desconegut i carter xinès</span><span class="pc-p">Puntuació màxima · 14 punts</span></summary>
+          <div class="statement">
+        <div class="context">
+          <p>Un parc eòlic té sis aerogeneradors, A, B, C, D, E i F, units per pistes de servei. El graf dona la longitud de cada pista en km; la pista d'E a F encara no s'ha mesurat i té una longitud de $x$ km.</p>
+          <p><svg class="gr-svg gr-fig" viewBox="26.6 9.8 546.8 280.4" style="max-width:492px;margin:0.6rem auto" role="img" aria-label="graf"><path d="M64.7 140.9Q134.4 92.4 204.1 43.9" class="gr-aresta"/><rect x="126.8" y="82.4" width="15.2" height="20" rx="5" class="gr-pesfons"/><text x="134.4" y="92.4" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">7</text><path d="M64.7 159.1Q134.4 207.6 204.1 256.1" class="gr-aresta"/><rect x="126.8" y="197.6" width="15.2" height="20" rx="5" class="gr-pesfons"/><text x="134.4" y="207.6" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">4</text><path d="M217.2 50.8Q217.2 150.0 217.2 249.2" class="gr-aresta"/><rect x="209.6" y="140.0" width="15.2" height="20" rx="5" class="gr-pesfons"/><text x="217.2" y="150.0" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">6</text><path d="M231.3 42.4Q300.0 79.6 368.7 116.8" class="gr-aresta"/><rect x="292.4" y="69.6" width="15.2" height="20" rx="5" class="gr-pesfons"/><text x="300.0" y="79.6" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">5</text><path d="M229.4 254.8Q300.0 194.8 370.6 134.8" class="gr-aresta"/><rect x="292.4" y="184.8" width="15.2" height="20" rx="5" class="gr-pesfons"/><text x="300.0" y="194.8" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">9</text><path d="M233.2 265.2Q300.0 265.2 366.8 265.2" class="gr-aresta"/><rect x="292.4" y="255.2" width="15.2" height="20" rx="5" class="gr-pesfons"/><text x="300.0" y="265.2" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">8</text><path d="M382.8 140.4Q382.8 194.8 382.8 249.2" class="gr-aresta"/><rect x="375.2" y="184.8" width="15.2" height="20" rx="5" class="gr-pesfons"/><text x="382.8" y="194.8" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">3</text><path d="M398.1 129.1Q465.6 150.0 533.1 170.9" class="gr-aresta"/><rect x="458.0" y="140.0" width="15.2" height="20" rx="5" class="gr-pesfons"/><text x="465.6" y="150.0" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">6</text><path d="M396.9 257.6Q465.6 220.4 534.3 183.2" class="gr-aresta"/><rect x="458.0" y="210.4" width="15.2" height="20" rx="5" class="gr-pesfons"/><text x="465.6" y="220.4" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">x</text><circle cx="51.6" cy="150.0" r="16" class="gr-vertex"/><text x="51.6" y="150.0" class="gr-nom" text-anchor="middle" dominant-baseline="central">A</text><circle cx="217.2" cy="34.8" r="16" class="gr-vertex"/><text x="217.2" y="34.8" class="gr-nom" text-anchor="middle" dominant-baseline="central">B</text><circle cx="217.2" cy="265.2" r="16" class="gr-vertex"/><text x="217.2" y="265.2" class="gr-nom" text-anchor="middle" dominant-baseline="central">C</text><circle cx="382.8" cy="124.4" r="16" class="gr-vertex"/><text x="382.8" y="124.4" class="gr-nom" text-anchor="middle" dominant-baseline="central">D</text><circle cx="382.8" cy="265.2" r="16" class="gr-vertex"/><text x="382.8" y="265.2" class="gr-nom" text-anchor="middle" dominant-baseline="central">E</text><circle cx="548.4" cy="175.6" r="16" class="gr-vertex"/><text x="548.4" y="175.6" class="gr-nom" text-anchor="middle" dominant-baseline="central">F</text></svg></p>
+        </div>
+        <ol class="apartados">
+          <li>Suposi que $x=10$. Faci servir l'algorisme de Prim, començant per A, per trobar l'arbre generador minimal. Indiqui l'ordre en què afegeix les arestes i el pes total. <span class="apartado-puntos">4 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>AC $4$; des de {A, C}: BC $6$ (AB $7$, CE $8$, CD $9$)</div><span class="ms-mark">M1A1</span></div>
+                <div class="ms-line"><div>BD $5$, DE $3$, DF $6$</div><span class="ms-mark">A1</span></div>
+                <div class="ms-line"><div>Pes total $24$ km</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> AC, BC, BD, DE, DF: $24$ km</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Trobi els valors de $x$ per als quals la pista EF forma part de l'arbre generador minimal. <span class="apartado-puntos">2 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>Amb EF es forma el cicle D–E–F; hi entra EF si és més curta que la més llarga del cicle a l'arbre, DF $6$</div><span class="ms-mark">M1</span></div>
+                <div class="ms-line"><div>$x<6$ (amb $x=6$ hi ha dos arbres minimals)</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> $x<6$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Una tècnica ha de recórrer totes les pistes per revisar-les, sortint d'A i tornant a A. Demostri que la longitud mínima de la seva ruta és $56+x$ km. <span class="apartado-puntos">4 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>Senars: B i E (grau $3$)</div><span class="ms-mark">A1</span></div>
+                <div class="ms-line"><div>Camí més curt de B a E: B–D–E $=5+3=8$ (B–C–E $=14$)</div><span class="ms-mark">M1A1</span></div>
+                <div class="ms-line"><div>Suma de les pistes $48+x$; total $48+x+8=56+x$</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> $56+x$ km</div>
+              </div>
+            </details></div>
+          </li>
+          <li>La ruta de la tècnica va mesurar $63$ km. Trobi $x$. <span class="apartado-puntos">2 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$56+x=63$</div><span class="ms-mark">M1</span></div>
+                <div class="ms-line"><div>$x=7$</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> $x=7$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Un altre dia la tècnica pot començar i acabar on vulgui. Amb $x=7$, digui on comença i acaba i trobi la longitud de la ruta més curta. <span class="apartado-puntos">2 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>Comença a B i acaba a E (o al revés): no repeteix cap pista</div><span class="ms-mark">A1</span></div>
+                <div class="ms-line"><div>$48+7=55$ km</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> de B a E, $55$ km</div>
+              </div>
+            </details></div>
+          </li>
+        </ol>
+
+          </div>
+        </details>
+
+        <details class="prob-card">
+          <summary><span class="pc-t">Problema 6 · Els miradors <span class="nivel n2" title="Nivell 2">Nivell 2 ●●○</span></span><span class="pc-d">Passejada aleatòria per un graf: matriu de transició i estat estacionari</span><span class="pc-p">Puntuació màxima · 13 punts</span></summary>
+          <div class="statement">
+        <div class="context">
+          <p>En un parc natural hi ha cinc miradors, A, B, C, D i E, units per senders. A cada mirador, un turista tria a l'atzar un dels senders que en surten, tots amb la mateixa probabilitat.</p>
+          <p><svg class="gr-svg gr-fig" viewBox="26.6 9.8 557.8 280.4" style="max-width:502px;margin:0.6rem auto" role="img" aria-label="graf"><path d="M64.7 140.9Q134.4 92.4 204.1 43.9" class="gr-aresta"/><path d="M64.7 159.1Q134.4 207.6 204.1 256.1" class="gr-aresta"/><path d="M217.2 50.8Q217.2 150.0 217.2 249.2" class="gr-aresta"/><path d="M230.9 43.0Q313.8 92.4 396.7 141.8" class="gr-aresta"/><path d="M230.9 257.0Q313.8 207.6 396.7 158.2" class="gr-aresta"/><path d="M426.4 150.0Q484.9 150.0 543.4 150.0" class="gr-aresta"/><circle cx="51.6" cy="150.0" r="16" class="gr-vertex"/><text x="51.6" y="150.0" class="gr-nom" text-anchor="middle" dominant-baseline="central">A</text><circle cx="217.2" cy="34.8" r="16" class="gr-vertex"/><text x="217.2" y="34.8" class="gr-nom" text-anchor="middle" dominant-baseline="central">B</text><circle cx="217.2" cy="265.2" r="16" class="gr-vertex"/><text x="217.2" y="265.2" class="gr-nom" text-anchor="middle" dominant-baseline="central">C</text><circle cx="410.4" cy="150.0" r="16" class="gr-vertex"/><text x="410.4" y="150.0" class="gr-nom" text-anchor="middle" dominant-baseline="central">D</text><circle cx="559.4" cy="150.0" r="16" class="gr-vertex"/><text x="559.4" y="150.0" class="gr-nom" text-anchor="middle" dominant-baseline="central">E</text></svg></p>
+        </div>
+        <ol class="apartados">
+          <li>Escrigui la matriu de transició $T$ (columna = des de). <span class="apartado-puntos">2 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$$T=\begin{array}{c|ccccc} & A & B & C & D & E\\ \hline A & 0 & \tfrac{1}{3} & \tfrac{1}{3} & 0 & 0 \\ B & \tfrac{1}{2} & 0 & \tfrac{1}{3} & \tfrac{1}{3} & 0 \\ C & \tfrac{1}{2} & \tfrac{1}{3} & 0 & \tfrac{1}{3} & 0 \\ D & 0 & \tfrac{1}{3} & \tfrac{1}{3} & 0 & 1 \\ E & 0 & 0 & 0 & \tfrac{1}{3} & 0\end{array}$$</div><span class="ms-mark">A2</span></div>
+                <div class="math-block"><strong>Resposta:</strong> $T$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Un turista comença a A. Trobi la probabilitat que sigui a D després de recórrer $2$ senders. <span class="apartado-puntos">2 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>A–B–D o A–C–D: $\tfrac12\cdot\tfrac13+\tfrac12\cdot\tfrac13$</div><span class="ms-mark">M1</span></div>
+                <div class="ms-line"><div>$=\tfrac13$</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> $\tfrac13$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Trobi el vector d'estat $s_3$ després de $3$ senders. <span class="apartado-puntos">2 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$s_3=T^3(1,0,0,0,0)^T$ (CG50)</div><span class="ms-mark">M1</span></div>
+                <div class="ms-line"><div>$s_3=\left(\tfrac19,\tfrac13,\tfrac13,\tfrac19,\tfrac19\right)$</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> $\left(\tfrac19,\tfrac13,\tfrac13,\tfrac19,\tfrac19\right)$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Trobi l'estat estacionari. <span class="apartado-puntos">3 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$Ts=s$ amb $a+b+c+d+e=1$ (CG50: EQUA, o $T^{50}$)</div><span class="ms-mark">M1</span></div>
+                <div class="ms-line"><div>$s=\left(\tfrac16,\tfrac14,\tfrac14,\tfrac14,\tfrac1{12}\right)$</div><span class="ms-mark">A2</span></div>
+                <div class="math-block"><strong>Resposta:</strong> $\left(\tfrac16,\tfrac14,\tfrac14,\tfrac14,\tfrac1{12}\right)$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Un dia passegen $240$ turistes pel parc. Quants se n'espera que n'hi hagi, a la llarga, al mirador E? <span class="apartado-puntos">2 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$240\cdot\tfrac1{12}$</div><span class="ms-mark">M1</span></div>
+                <div class="ms-line"><div>$=20$</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> $20$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Expliqui, a partir del graf, per què E és el mirador menys visitat i A el segon menys visitat. <span class="apartado-puntos">2 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>Cada component és el grau del mirador entre la suma dels graus: $\tfrac{2}{12},\tfrac{3}{12},\tfrac{3}{12},\tfrac{3}{12},\tfrac{1}{12}$</div><span class="ms-mark">R1</span></div>
+                <div class="ms-line"><div>A E només hi arriba un sender (grau $1$) i a A, dos (grau $2$)</div><span class="ms-mark">R1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> hi arriben menys senders</div>
+              </div>
+            </details></div>
+          </li>
+        </ol>
+
+          </div>
+        </details>
+      </section>
+
+      <nav class="exam-nav" id="apunt-nav" aria-label="Navegació dels apunts" style="margin-top:2.5rem">
+        <a class="prev" href="/ca/aula/ib-ai-hl/apuntes/u15-grafos/resumen/" title="Resum">&larr; Resum</a>
+        <a class="index" href="/ca/aula/ib-ai-hl/apuntes/u15-grafos/">Índex</a>
+      </nav>
+
+    </article>
+
+  </div>
+
+  <aside class="ibo-disclaimer">
+  <p><strong>Aviso · Notice:</strong> Este material ha sido desarrollado de forma independiente y no está aprobado, patrocinado ni endorsado por la International Baccalaureate Organization. <em>This work has been developed independently from and is not endorsed by the International Baccalaureate Organization.</em></p>
+  <p class="ibo-disclaimer-marks">"International Baccalaureate®", "IB Diploma Programme®", "Bachillerato Internacional®" y "IB®" son marcas registradas de la International Baccalaureate Organization.</p>
+</aside>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <span><strong>Àlex Reyes</strong> &middot; Matemàtiques, docència i doctorat</span>
+      <span>Barcelona &middot; &copy; 2026 Àlex Reyes &middot; <a href="/assets/NOTICES.txt" style="color:inherit">Llicències</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){document.querySelector("nav").classList.toggle("open");}
+function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('theme',n);}
+</script>
+<script defer src="/assets/js/search.js?v=202612162107"></script>
+
+<script>
+// Si s'hi ha arribat des d'una unitat concreta, les migues hi tornen.
+(function(){var f=new URLSearchParams(location.search).get('from');if(!f)return;var a=document.getElementById('bc-apunts');if(a)a.href=a.href.split('#')[0]+'#'+encodeURIComponent(f);})();
+</script>
+<script defer src="/aula/ib-ai-hl/apuntes/u15-grafos/grafos.js?v=202612172330"></script>
+<!-- diapos:start --><script defer src="/assets/js/diapositivas.js?v=202612172358" data-pdf="/ca/aula/ib-ai-hl/apuntes/u15-grafos/examen/examen-diapositives.pdf"></script><!-- diapos:end -->
+</body>
+</html>
