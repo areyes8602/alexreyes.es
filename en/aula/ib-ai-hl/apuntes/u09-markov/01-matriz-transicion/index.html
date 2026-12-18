@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en" data-versions="es=/aula/ib-ai-hl/apuntes/u09-markov/01-matriz-transicion/ ca=/ca/aula/ib-ai-hl/apuntes/u09-markov/01-matriz-transicion/ en=/en/aula/ib-ai-hl/apuntes/u09-markov/01-matriz-transicion/">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transition matrix and state vector · Markov chains and eigenvalues · IB Math AI HL</title>
+<meta name="description" content="IB Math AI HL notes, Markov chains and eigenvalues: Markov chain, transition diagram and matrix (column = from), state vector with probabilities or amounts, with a mini-app.">
+<meta name="robots" content="index, follow">
+<script>(function(){var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);else document.documentElement.setAttribute('data-theme','light');})();</script>
+<script src="/assets/js/lang-persist.js?v=202612162107"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous"></noscript>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="/style.css?v=202612162107">
+<link rel="stylesheet" href="/assets/css/aula.css?v=202612162107">
+<link rel="stylesheet" href="/assets/css/examenes.css?v=202612162107">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+/* Per ampliar: cada recurs amb la seva icona (vídeo o web interactiva). */
+.recursos ul { list-style: none; padding-left: 0; }
+.recursos li { display: grid; grid-template-columns: 1.6rem 1fr; column-gap: 0.4rem; align-items: start; margin: 0.45rem 0; }
+.recursos li a { font-weight: 500; }
+.rec-ic { width: 1.25rem; height: 1.25rem; margin-top: 0.1rem; color: var(--text-faint); grid-row: span 2; }
+.rec-video .rec-ic { color: #dc2626; }
+.rec-web .rec-ic { color: var(--ap-teoria); }
+.rec-meta { grid-column: 2; display: block; }
+/* Temari oficial, quadernet de fórmules i casos */
+.temario { font-size: 0.88rem; color: var(--text-soft); margin: -0.4rem 0 1.2rem; }
+.temario .tm { display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--ap-teoria); border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35rem; margin-right: 0.3rem; }
+.fb { font-size: 0.8rem; margin: -0.2rem 0 0.7rem; color: var(--text-soft); }
+.fb::before { display: inline-block; width: 1.1em; font-weight: 700; }
+.fb-si::before { content: "✓"; color: #15803d; }
+.fb-no::before { content: "!"; color: #b45309; }
+span.fb { display: inline; margin: 0 0 0 0.3rem; }
+td.fb-si, td.fb-no { font-weight: 600; white-space: nowrap; }
+td.fb-si { color: #15803d; } td.fb-no { color: #b45309; }
+h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+.caso-met { color: var(--text-soft); margin: 0.3rem 0 0.8rem; }
+.example-box h3 .tipo { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); margin-left: 0.4rem; }
+.formules-clau td:first-child { white-space: nowrap; }
+.ficha-prob .statement { margin-top: 0.6rem; }
+/* Mini-app d'intervals */
+.ch-mu { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-int { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-int.fora { stroke: #dc2626; }
+.ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
+.ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
+.ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
+/* Problemes d'examen: plegats com a targetes */
+.prob-card { border: 1px solid var(--border-strong); border-left: 4px solid #d97706; border-radius: 8px; margin: 0.8rem 0; background: var(--bg); }
+.prob-card > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.85rem 1rem; }
+.prob-card > summary::-webkit-details-marker { display: none; }
+.prob-card > summary::after { content: "▸"; grid-column: 2; grid-row: 1; color: var(--text-faint); transition: transform 0.15s; }
+.prob-card[open] > summary::after { transform: rotate(90deg); }
+.prob-card > summary:hover { background: var(--bg-hover); }
+.prob-card .pc-t { font-weight: 600; }
+.prob-card .pc-d { grid-column: 1; font-size: 0.88rem; color: var(--text-soft); }
+.prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
+.prob-card[open] > summary { border-bottom: 1px solid var(--border); }
+.prob-card > .statement { padding: 0.4rem 1rem 1rem; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
+p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
+.fb-comp::before { content: "+"; color: var(--text-faint); }
+td.fb-comp { color: var(--text-faint); font-weight: 600; white-space: nowrap; }
+/* Índex de la pàgina: una llista en dues columnes, sense caixes. */
+.dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
+.dist-index li { break-inside: avoid; margin: 0.15rem 0; }
+/* Per ampliar: llista d'enllaços amb el canal i la durada en gris. */
+.recursos { margin: 1.2rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
+.recursos h3 { font-size: 0.82rem; font-weight: 600; color: var(--text-soft); margin: 0 0 0.3rem; }
+.recursos ul { margin: 0; padding-left: 1.1rem; font-size: 0.92rem; }
+.recursos li { margin: 0.25rem 0; }
+.rec-meta { color: var(--text-faint); font-size: 0.84rem; }
+/* Mini-apps: un sol requadre neutre amb els controls, el gràfic i el resultat. */
+.mini-app { border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem 1rem 0.8rem; margin: 1rem 0 1.2rem; }
+.ma-ctls { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; align-items: center; margin-bottom: 0.4rem; font-size: 0.9rem; }
+.ma-ctl { display: flex; align-items: center; gap: 0.5rem; }
+.ma-ctl input[type=range] { width: 9rem; accent-color: var(--ap-teoria); }
+.ma-ctl input[type=text], .ma-ctl select, .ma-taula input { font: inherit; font-size: 0.9rem; padding: 0.2rem 0.4rem; border: 1px solid var(--border-strong); border-radius: 5px; background: var(--bg); color: var(--text); }
+.ma-lab { color: var(--text-soft); white-space: nowrap; }
+.ma-ctl { min-width: 0; max-width: 100%; }
+.ma-ctl select { min-width: 0; max-width: 100%; }
+.ma-lab b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ma-inv { margin-top: 0.3rem; }
+.ma-btn { padding: 0.25rem 0.8rem; font-size: 0.85rem; min-height: 0; height: auto; }
+.ma-svg { display: block; width: 100%; height: auto; max-height: 300px; }
+.ma-out { font-size: 0.9rem; color: var(--text-soft); line-height: 1.6; font-variant-numeric: tabular-nums; }
+.ma-out b { color: var(--ap-teoria-txt); }
+.ma-mal { color: var(--ap-compte-txt); }
+.ma-bien { color: var(--ap-exercici-txt); }
+.ma-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.5rem 1.5rem; }
+.ma-dos figure { margin: 0; }
+.ma-dos figcaption { font-size: 0.82rem; color: var(--text-faint); text-align: center; }
+.ma-taula { border-collapse: collapse; margin: 0 0 0.6rem; font-size: 0.9rem; display: block; max-width: 100%; overflow-x: auto; }
+.ma-taula th { text-align: left; padding: 0.2rem 0.6rem 0.2rem 0; color: var(--text-soft); font-weight: 500; white-space: nowrap; }
+.ma-taula td { padding: 0.15rem 0.2rem; }
+.ma-taula input { width: 3.6rem; text-align: center; }
+.ma-llegenda { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 2px; vertical-align: -1px; }
+.ma-ll-gris { background: var(--border-strong); }
+.ma-ll-on { background: var(--ap-teoria); opacity: 0.6; }
+/* SVG: colors del tema (gris neutre; índigo per al que es calcula). */
+.ch-eix { stroke: var(--text-faint); stroke-width: 1; }
+.ch-guia { stroke: var(--border); stroke-width: 1; }
+.ch-txt { fill: var(--text-faint); font-size: 11px; font-family: var(--font); }
+.ch-txt-on { fill: var(--ap-teoria-txt); }
+.ch-barra { fill: var(--border-strong); }
+.ch-barra.on { fill: var(--ap-teoria); }
+.ch-barra-clara { opacity: 0.8; }
+.ch-transp { opacity: 0.55; }
+.ch-corba { fill: none; stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-gris { stroke: var(--text-faint); stroke-dasharray: 4 3; }
+.ch-area { fill: var(--ap-teoria); opacity: 0.25; }
+.ch-mitjana { stroke: var(--ap-teoria); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-esgla { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-punt { fill: var(--ap-teoria); }
+.ch-punt-obert { fill: var(--bg); stroke: var(--ap-teoria); stroke-width: 1.5; }
+/* Taula de resum */
+.dist-taula-wrap { overflow-x: auto; }
+/* Una línia amb els passos de la CG50 dins d'una resolució */
+.cg-l { font-size: 0.9rem; color: var(--text-soft); }
+/* Una tecla de la CG50 */
+.cg { display: inline-block; font-family: var(--mono); font-size: 0.78em; padding: 0.05em 0.4em; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 4px; background: var(--bg); color: var(--text); white-space: nowrap; }
+.dist-taula { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.dist-taula th, .dist-taula td { padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+.dist-taula th { font-size: 0.82rem; color: var(--text-soft); font-weight: 600; }
+</style>
+<style>.apart > details > summary .stmt { flex: 1; overflow-x: auto; }
+/* Una fracció sola sobresurt uns px per sota de la línia; sense això, l'overflow-x hi posa una barra de desplaçament vertical. */
+.apart > details > summary .stmt { overflow-y: hidden; padding-bottom: 0.6em; margin-bottom: -0.6em; }
+.apart-solution > :first-child { margin-top: 0.2rem; }
+</style>
+<link rel="stylesheet" href="/assets/css/apunts.css?v=202612101907">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexreyes.es/en/aula/ib-ai-hl/apuntes/u09-markov/01-matriz-transicion/">
+<meta property="og:title" content="Transition matrix and state vector · Markov chains and eigenvalues · IB Math AI HL">
+<meta property="og:description" content="IB Math AI HL notes, Markov chains and eigenvalues: Markov chain, transition diagram and matrix (column = from), state vector with probabilities or amounts, with a mini-app.">
+<meta property="og:image" content="https://alexreyes.es/og-image.jpg">
+<meta property="og:site_name" content="alexreyes.es">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Transition matrix and state vector · Markov chains and eigenvalues · IB Math AI HL">
+<meta name="twitter:description" content="IB Math AI HL notes, Markov chains and eigenvalues: Markov chain, transition diagram and matrix (column = from), state vector with probabilities or amounts, with a mini-app.">
+<meta name="twitter:image" content="https://alexreyes.es/og-image.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://alexreyes.es/en/"}, {"@type": "ListItem", "position": 2, "name": "Teaching", "item": "https://alexreyes.es/en/docencia/"}, {"@type": "ListItem", "position": 3, "name": "IB Math AI", "item": "https://alexreyes.es/en/docencia/ib-ai/"}, {"@type": "ListItem", "position": 4, "name": "Markov chains and eigenvalues", "item": "https://alexreyes.es/en/aula/ib-ai-hl/apuntes/u09-markov/"}, {"@type": "ListItem", "position": 5, "name": "Transition matrix and state vector", "item": "https://alexreyes.es/en/aula/ib-ai-hl/apuntes/u09-markov/01-matriz-transicion/"}]}, {"@type": "LearningResource", "name": "Transition matrix and state vector", "url": "https://alexreyes.es/en/aula/ib-ai-hl/apuntes/u09-markov/01-matriz-transicion/", "inLanguage": "en", "learningResourceType": "Apuntes", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Àlex Reyes", "url": "https://alexreyes.es/cv/"}, "publisher": {"@type": "Person", "name": "Àlex Reyes"}, "description": "IB Math AI HL notes, Markov chains and eigenvalues: Markov chain, transition diagram and matrix (column = from), state vector with probabilities or amounts, with a mini-app."}]}</script>
+<link rel="canonical" href="https://alexreyes.es/en/aula/ib-ai-hl/apuntes/u09-markov/01-matriz-transicion/">
+<link rel="alternate" hreflang="es" href="https://alexreyes.es/aula/ib-ai-hl/apuntes/u09-markov/01-matriz-transicion/">
+<link rel="alternate" hreflang="ca" href="https://alexreyes.es/ca/aula/ib-ai-hl/apuntes/u09-markov/01-matriz-transicion/">
+<link rel="alternate" hreflang="en" href="https://alexreyes.es/en/aula/ib-ai-hl/apuntes/u09-markov/01-matriz-transicion/">
+<link rel="alternate" hreflang="x-default" href="https://alexreyes.es/aula/ib-ai-hl/apuntes/u09-markov/01-matriz-transicion/">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav>
+  <div class="nav-inner">
+    <a href="/en/" class="nav-brand">alexreyes.es</a>
+    <div class="nav-links">
+      <a href="/en/docencia/" class="nav-active">Teaching</a>
+      <a href="/en/doctorado/">PhD</a>
+      <a href="/en/notas/">Outreach</a>
+      <a href="/en/cv/">CV</a>
+      <a href="/en/contacto/">Contact</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-sw"><a href="/aula/ib-ai-hl/apuntes/u09-markov/01-matriz-transicion/">ES</a><span class="lang-sep">&middot;</span><a href="/ca/aula/ib-ai-hl/apuntes/u09-markov/01-matriz-transicion/">CA</a><span class="lang-sep">&middot;</span><a href="/en/aula/ib-ai-hl/apuntes/u09-markov/01-matriz-transicion/" class="lang-active">EN</a></div>
+      <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="container" style="padding-top:1.5rem;padding-bottom:5rem">
+
+    <div class="breadcrumb">
+      <a href="/en/">Home</a><span class="sep">/</span>
+      <a href="/en/docencia/">Teaching</a><span class="sep">/</span>
+      <a href="/en/docencia/ib-ai/">IB Math AI</a><span class="sep">/</span>
+      <a id="bc-apunts" href="/en/aula/ib-ai-hl/apuntes/#u09-matrices">Notes</a><span class="sep">/</span>
+      <a href="/en/aula/ib-ai-hl/apuntes/u09-markov/">Markov chains and eigenvalues</a><span class="sep">/</span>
+      <span class="current">Transition matrix and state vector</span>
+    </div>
+
+    <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
+      <div class="apunt-meta-row">
+        <span class="section-label">IB Math AI HL · U09 · Markov chains and eigenvalues</span>
+        <span class="tag tag-orange">AHL 4.19 · Unit theory</span>
+      </div>
+      <h1 style="margin:0">Transition matrix and state vector</h1>
+      <p style="color:var(--text-soft);margin:0.5rem 0 0;font-size:0.95rem">A system that changes state at random, step by step: the transition diagram, the matrix that stores it and the vector that says where it is.</p>
+    </div>
+    <!-- pdf-toolbar: off -->
+
+    <article class="question-block" style="border:none;padding:0;background:none">
+
+      <section class="apunt-section">
+        <p class="temario"><span class="tm">AHL 4.19</span> Transition matrices. Initial state probability matrices.</p>
+
+        <div class="def-box">
+          <h3>Markov chain</h3>
+          <p>A system is always in one of several <b>states</b> (going to the gym or not, the phone company, the weather) and at each <b>step</b> (a day, a week, a year) it changes state at random. It is a <b>Markov chain</b> if the probability of moving to each state depends <b>only on the current state</b>, not on earlier ones, and is the same at every step.</p><p>It is drawn as a <b>transition diagram</b>: one vertex per state and an arrow from $j$ to $i$ with the probability of moving from $j$ to $i$ (a loop means staying).</p>
+        </div>
+
+        <div class="def-box">
+          <h3>Transition matrix</h3>
+          <p>$T$ is square, with one row and one column per state: $$t_{ij}=P(\text{moving to state } i\mid \text{being in state } j)$$ <b>Column = from, row = to</b>. Every entry is between $0$ and $1$ and <b>each column adds up to $1$</b>: from each state, the system goes somewhere.</p>
+        </div>
+
+        <div class="def-box">
+          <h3>State vector</h3>
+          <p>$s_n$ is a column with what is in each state after $n$ steps; $s_0$ is the <b>initial state</b>. It can hold <b>probabilities</b> (adding up to $1$: “the person is in A with probability $0.5$”) or <b>amounts</b> (adding up to the total: “$5000$ customers in A”). With amounts we assume the total does not change.</p><p>After one step, $$s_1=Ts_0$$ because each row of $T$ collects what arrives in that state from all the others.</p>
+        </div>
+
+        <div class="warn-box">
+          <h3>Rows or columns</h3>
+          <p>The IB (and the booklet, with $T^ns_0=s_n$) puts the probabilities <b>in columns</b>. Some books and websites put them in rows and multiply $s_0T$: that is the transpose. If in a question the rows add up to $1$ and the columns do not, the matrix is by rows: transpose it before using $T^ns_0$.</p>
+        </div>
+        <div class="mini-app" data-app="cadena" data-c='{"estados":["A","N"],"T":[[0.8,0.3],[0.2,0.7]],"s0":[0.5,0.5],"n":1,"nmax":12}'></div>
+
+        <div class="tip-box invest">
+          <h3>Explore with the mini-app</h3>
+          <ul><li>A = goes to the gym this week, N = does not. Change $0.8$ to $0.9$: what happens to the column sum? Fix it by changing the $0.2$.</li><li>With $n=1$, check by hand that $s_1=Ts_0$: the first component is $0.8\cdot0.5+0.3\cdot0.5$.</li><li>Set $s_0=(1,\ 0)$: $s_1$ is exactly the first column of $T$. Why?</li></ul>
+        </div>
+
+        <div class="tip-box">
+          <h3>Exam hints</h3>
+          <ul><li>Write the states in the same order in the rows, the columns and the vector, and label them above the matrix.</li><li>Always check that each column adds up to $1$: if a value is missing, that is where it comes from.</li><li>Translate each percentage with the sentence “of those in $j$, …% move to $i$”: it goes in column $j$, row $i$.</li></ul>
+        </div>
+
+        <p class="niveles">Each example shows its level, measured like IB questions: <b>level 1</b>, one direct step (writing the matrix, reading off a probability, 1–2 marks); <b>level 2</b>, a complete calculation with the CG50 or by hand (a future state, the steady state, the eigenvalues; 3–4 marks); <b>level 3</b>, several chained steps, an unknown value or a decision in context (5 marks or more, Paper 2 style).</p>
+
+        <h3 class="caso">Case 1 · From the text to the matrix</h3>
+        <p class="caso-met">Each value is a conditional probability “from → to”; what is missing in each column is what stays or what leaves.</p>
+
+        <div class="example-box">
+          <h3>Example 1 · The gym <span class="nivel n1" title="Level 1">Level 1 ●○○</span></h3>
+          <p>A gym finds that $80\%$ of the members who go one week go again the next week, and that $30\%$ of those who do not go one week do go the next. Draw the transition diagram and write the transition matrix with states A (goes) and N (does not go).</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <svg class="gr-svg gr-fig" viewBox="68.6 118.0 462.7 64.0" style="max-width:416px;margin:0.6rem auto" role="img" aria-label="graf"><defs><marker id="grfa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="gr-fletxa"/></marker></defs><path d="M130.8 156.5C95.7 199.2 95.7 100.8 130.8 143.5" class="gr-aresta" marker-end="url(#grfa)"/><rect x="74.6" y="140.0" width="29.6" height="20" rx="5" class="gr-pesfons"/><text x="89.4" y="150.0" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">0.8</text><path d="M161.1 146.8Q300.0 118.0 438.9 146.8" class="gr-aresta" marker-end="url(#grfa)"/><rect x="285.2" y="124.0" width="29.6" height="20" rx="5" class="gr-pesfons"/><text x="300.0" y="134.0" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">0.2</text><path d="M438.9 153.2Q300.0 182.0 161.1 153.2" class="gr-aresta" marker-end="url(#grfa)"/><rect x="285.2" y="156.0" width="29.6" height="20" rx="5" class="gr-pesfons"/><text x="300.0" y="166.0" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">0.3</text><path d="M469.2 143.5C504.3 100.8 504.3 199.2 469.2 156.5" class="gr-aresta" marker-end="url(#grfa)"/><rect x="495.8" y="140.0" width="29.6" height="20" rx="5" class="gr-pesfons"/><text x="510.6" y="150.0" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">0.7</text><circle cx="145.4" cy="150.0" r="16" class="gr-vertex"/><text x="145.4" y="150.0" class="gr-nom" text-anchor="middle" dominant-baseline="central">A</text><circle cx="454.6" cy="150.0" r="16" class="gr-vertex"/><text x="454.6" y="150.0" class="gr-nom" text-anchor="middle" dominant-baseline="central">N</text></svg><p>From A: $0.8$ stay and $0.2$ move to N. From N: $0.3$ move to A and $0.7$ stay.</p>$$T=\begin{array}{c|cc} & \text{A} & \text{N}\\ \hline \text{A} & 0.8 & 0.3 \\ \text{N} & 0.2 & 0.7\end{array}$$<p>Each column adds up to $1$.</p>
+              <div class="final">$T=\begin{pmatrix}0.8 & 0.3\\0.2 & 0.7\end{pmatrix}$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Example 2 · Three phone companies <span class="nivel n2" title="Level 2">Level 2 ●●○</span></h3>
+          <p>A city has three mobile phone companies, A, B and C. Each year, A keeps $85\%$ of its customers and loses $10\%$ to B; B loses $15\%$ to A and $10\%$ to C; C loses $20\%$ to A and another $20\%$ to B. a) Write the transition matrix. b) What does the entry in row C, column A mean?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> What is not stated comes from each column adding up to $1$: A loses $100-85-10=5\%$ to C; B keeps $100-15-10=75\%$; C keeps $100-20-20=60\%$.</p>$$T=\begin{array}{c|ccc} & \text{A} & \text{B} & \text{C}\\ \hline \text{A} & 0.85 & 0.15 & 0.2 \\ \text{B} & 0.1 & 0.75 & 0.2 \\ \text{C} & 0.05 & 0.1 & 0.6\end{array}$$<p><b>b)</b> $t_{CA}=0.05$: of A’s customers one year, $5\%$ are with C the next year.</p>
+              <div class="final">b) $5\%$ of A’s customers move to C</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Case 2 · From the diagram</h3>
+        <p class="caso-met">The arrows <b>leaving</b> a state make up its column; with the loop, they add up to $1$.</p>
+
+        <div class="example-box">
+          <h3>Example 3 · The weather in a village <span class="nivel n1" title="Level 1">Level 1 ●○○</span></h3>
+          <p>The diagram models the weather from one day to the next: S (sunny), N (cloudy), L (rain). <svg class="gr-svg gr-fig" viewBox="26.1 -39.8 555.0 347.7" style="max-width:499px;margin:0.6rem auto" role="img" aria-label="graf"><defs><marker id="grfa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="gr-fletxa"/></marker></defs><path d="M293.5 17.6C250.8 -17.5 349.2 -17.5 306.5 17.6" class="gr-aresta" marker-end="url(#grfa)"/><rect x="285.2" y="-33.8" width="29.6" height="20" rx="5" class="gr-pesfons"/><text x="300.0" y="-23.8" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">0.6</text><path d="M291.9 46.1Q219.0 171.3 103.0 258.2" class="gr-aresta" marker-end="url(#grfa)"/><rect x="192.3" y="150.6" width="29.6" height="20" rx="5" class="gr-pesfons"/><text x="207.1" y="160.6" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">0.3</text><path d="M312.8 41.8Q428.8 128.7 501.7 253.9" class="gr-aresta" marker-end="url(#grfa)"/><rect x="402.0" y="129.4" width="29.6" height="20" rx="5" class="gr-pesfons"/><text x="416.8" y="139.4" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">0.1</text><path d="M98.3 253.9Q171.2 128.7 287.2 41.8" class="gr-aresta" marker-end="url(#grfa)"/><rect x="168.4" y="129.4" width="29.6" height="20" rx="5" class="gr-pesfons"/><text x="183.2" y="139.4" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">0.4</text><path d="M79.9 279.9C66.6 333.6 24.1 244.8 74.2 268.2" class="gr-aresta" marker-end="url(#grfa)"/><rect x="32.1" y="281.9" width="15.2" height="20" rx="5" class="gr-pesfons"/><text x="39.7" y="291.9" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">x</text><path d="M106.1 265.3Q300.0 235.8 493.9 265.3" class="gr-aresta" marker-end="url(#grfa)"/><rect x="285.2" y="241.8" width="29.6" height="20" rx="5" class="gr-pesfons"/><text x="300.0" y="251.8" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">0.3</text><path d="M497.0 258.2Q381.0 171.3 308.1 46.1" class="gr-aresta" marker-end="url(#grfa)"/><rect x="378.1" y="150.6" width="29.6" height="20" rx="5" class="gr-pesfons"/><text x="392.9" y="160.6" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">0.2</text><path d="M493.9 270.2Q300.0 299.8 106.1 270.2" class="gr-aresta" marker-end="url(#grfa)"/><rect x="285.2" y="273.8" width="29.6" height="20" rx="5" class="gr-pesfons"/><text x="300.0" y="283.8" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">0.4</text><path d="M525.8 268.2C575.9 244.8 533.4 333.6 520.1 279.9" class="gr-aresta" marker-end="url(#grfa)"/><rect x="545.5" y="281.9" width="29.6" height="20" rx="5" class="gr-pesfons"/><text x="560.3" y="291.9" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">0.4</text><circle cx="300.0" cy="32.2" r="16" class="gr-vertex"/><text x="300.0" y="32.2" class="gr-nom" text-anchor="middle" dominant-baseline="central">S</text><circle cx="90.2" cy="267.8" r="16" class="gr-vertex"/><text x="90.2" y="267.8" class="gr-nom" text-anchor="middle" dominant-baseline="central">N</text><circle cx="509.8" cy="267.8" r="16" class="gr-vertex"/><text x="509.8" y="267.8" class="gr-nom" text-anchor="middle" dominant-baseline="central">L</text></svg> a) Find $x$. b) Write down the transition matrix.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> From N there are $0.4$ to S, $0.3$ to L and the loop $x$: $x=1-0.4-0.3=0.3$.</p><p><b>b)</b> Column = from:</p>$$T=\begin{array}{c|ccc} & \text{S} & \text{N} & \text{L}\\ \hline \text{S} & 0.6 & 0.4 & 0.2 \\ \text{N} & 0.3 & 0.3 & 0.4 \\ \text{L} & 0.1 & 0.3 & 0.4\end{array}$$
+              <div class="final">$x=0.3$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Case 3 · One step: $s_1=Ts_0$</h3>
+        <p class="caso-met">With amounts, each component of $s_1$ adds up what arrives from each state.</p>
+
+        <div class="example-box">
+          <h3>Example 4 · Customers in a year <span class="nivel n2" title="Level 2">Level 2 ●●○</span></h3>
+          <p>With the companies of example 2, this year A has $5000$ customers, B $3000$ and C $2000$. How many will each have next year? Check that the total is kept.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              $$s_1=Ts_0=\begin{pmatrix}0.85 & 0.15 & 0.2\\0.1 & 0.75 & 0.2\\0.05 & 0.1 & 0.6\end{pmatrix}\begin{pmatrix}5000\\3000\\2000\end{pmatrix}=\begin{pmatrix}5100\\3150\\1750\end{pmatrix}$$<p>For example, A: $0.85\cdot5000+0.15\cdot3000+0.20\cdot2000=5100$. Total $5100+3150+1750=10\,000$.</p><p class="cg-l">CG50: MENU Run-Matrix → MATRIX; Mat A = $T$ ($3\times3$), Mat B = $s_0$ ($3\times1$); Mat A × Mat B <span class="cg">EXE</span>.</p>
+              <div class="final">A $5100$, B $3150$, C $1750$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Example 5 · Is it a transition matrix? <span class="nivel n2" title="Level 2">Level 2 ●●○</span></h3>
+          <p>A classmate models the gym with $$Q=\begin{pmatrix}0.8 & 0.2\\0.3 & 0.7\end{pmatrix}$$ with the states in the order A, N. a) Is it a transition matrix in the IB sense? b) What have they done and how is it fixed?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> No: its columns add up to $1.1$ and $0.9$. (Its rows do add up to $1$.)</p><p><b>b)</b> They have put each starting state in a row: it is $T$ by rows. The IB matrix is the transpose, $T=Q^{\mathsf T}=\begin{pmatrix}0.8 & 0.3\\0.2 & 0.7\end{pmatrix}$, the one in example 1.</p>
+              <div class="final">no; $T=Q^{\mathsf T}$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="recursos">
+          <h3>Further reading</h3>
+          <ul>
+            <li class="rec-web"><svg class="rec-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 20h6M12 16v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10.5 8.2l4 2.3-4 2.3z" fill="currentColor"/></svg><a href="https://en.wikipedia.org/wiki/Markov_chain" target="_blank" rel="noopener">Markov chain</a><span class="rec-meta">Wikipedia</span></li>
+            <li class="rec-web"><svg class="rec-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 20h6M12 16v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10.5 8.2l4 2.3-4 2.3z" fill="currentColor"/></svg><a href="https://setosa.io/ev/markov-chains/" target="_blank" rel="noopener">Markov Chains, explained visually</a><span class="rec-meta">Setosa</span></li>
+            <li class="rec-web"><svg class="rec-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 20h6M12 16v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10.5 8.2l4 2.3-4 2.3z" fill="currentColor"/></svg><a href="https://www.savemyexams.com/dp/maths_hl/ib/ai/21/revision-notes/statistics-and-probability/transition-matrices-and-markov-chains/markov-chains" target="_blank" rel="noopener">Markov chains, AI HL</a><span class="rec-meta">Save My Exams</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <nav class="exam-nav" id="apunt-nav" aria-label="Notes navigation" style="margin-top:2.5rem">
+        <span class="disabled prev">&larr; Previous section</span>
+        <a class="index" href="/en/aula/ib-ai-hl/apuntes/u09-markov/">Contents</a>
+        <a class="next" href="/en/aula/ib-ai-hl/apuntes/u09-markov/02-estados-futuros/" title="2. Future states: powers of the matrix">2. Future states: powers of the matrix &rarr;</a>
+      </nav>
+
+    </article>
+
+  </div>
+
+  <aside class="ibo-disclaimer">
+  <p><strong>Aviso · Notice:</strong> Este material ha sido desarrollado de forma independiente y no está aprobado, patrocinado ni endorsado por la International Baccalaureate Organization. <em>This work has been developed independently from and is not endorsed by the International Baccalaureate Organization.</em></p>
+  <p class="ibo-disclaimer-marks">"International Baccalaureate®", "IB Diploma Programme®", "Bachillerato Internacional®" y "IB®" son marcas registradas de la International Baccalaureate Organization.</p>
+</aside>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <span><strong>Àlex Reyes</strong> &middot; Mathematics, teaching and PhD</span>
+      <span>Barcelona &middot; &copy; 2026 Àlex Reyes &middot; <a href="/assets/NOTICES.txt" style="color:inherit">Licences</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){document.querySelector("nav").classList.toggle("open");}
+function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('theme',n);}
+</script>
+<script defer src="/assets/js/search.js?v=202612162107"></script>
+
+<script>
+// Si s'hi ha arribat des d'una unitat concreta, les migues hi tornen.
+(function(){var f=new URLSearchParams(location.search).get('from');if(!f)return;var a=document.getElementById('bc-apunts');if(a)a.href=a.href.split('#')[0]+'#'+encodeURIComponent(f);})();
+</script>
+<script defer src="/aula/ib-ai-hl/apuntes/u15-grafos/grafos.js?v=202612180930"></script>
+<script defer src="/aula/ib-ai-hl/apuntes/u09-markov/markov.js?v=202612180930"></script>
+<!-- diapos:start --><script defer src="/assets/js/diapositivas.js?v=202612180722" data-pdf="/en/aula/ib-ai-hl/apuntes/u09-markov/01-matriz-transicion/01-matriz-transicion-slides.pdf"></script><!-- diapos:end -->
+</body>
+</html>

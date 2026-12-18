@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es" data-versions="es=/aula/ib-ai-hl/apuntes/u09-markov/05-diagonalizacion/ ca=/ca/aula/ib-ai-hl/apuntes/u09-markov/05-diagonalizacion/ en=/en/aula/ib-ai-hl/apuntes/u09-markov/05-diagonalizacion/">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagonalización y potencias · Cadenas de Markov y valores propios · IB Math AI HL</title>
+<meta name="description" content="Apuntes de IB Math AI HL, cadenas de Markov y valores propios: diagonalización de matrices 2×2, M = PDP⁻¹, potencias Mⁿ = PDⁿP⁻¹, fórmula general, modelos de población y crecimiento a largo plazo, con mini-app.">
+<meta name="robots" content="index, follow">
+<script>(function(){var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);else document.documentElement.setAttribute('data-theme','light');})();</script>
+<script src="/assets/js/lang-persist.js?v=202612162107"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous"></noscript>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="/style.css?v=202612162107">
+<link rel="stylesheet" href="/assets/css/aula.css?v=202612162107">
+<link rel="stylesheet" href="/assets/css/examenes.css?v=202612162107">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+/* Per ampliar: cada recurs amb la seva icona (vídeo o web interactiva). */
+.recursos ul { list-style: none; padding-left: 0; }
+.recursos li { display: grid; grid-template-columns: 1.6rem 1fr; column-gap: 0.4rem; align-items: start; margin: 0.45rem 0; }
+.recursos li a { font-weight: 500; }
+.rec-ic { width: 1.25rem; height: 1.25rem; margin-top: 0.1rem; color: var(--text-faint); grid-row: span 2; }
+.rec-video .rec-ic { color: #dc2626; }
+.rec-web .rec-ic { color: var(--ap-teoria); }
+.rec-meta { grid-column: 2; display: block; }
+/* Temari oficial, quadernet de fórmules i casos */
+.temario { font-size: 0.88rem; color: var(--text-soft); margin: -0.4rem 0 1.2rem; }
+.temario .tm { display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--ap-teoria); border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35rem; margin-right: 0.3rem; }
+.fb { font-size: 0.8rem; margin: -0.2rem 0 0.7rem; color: var(--text-soft); }
+.fb::before { display: inline-block; width: 1.1em; font-weight: 700; }
+.fb-si::before { content: "✓"; color: #15803d; }
+.fb-no::before { content: "!"; color: #b45309; }
+span.fb { display: inline; margin: 0 0 0 0.3rem; }
+td.fb-si, td.fb-no { font-weight: 600; white-space: nowrap; }
+td.fb-si { color: #15803d; } td.fb-no { color: #b45309; }
+h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+.caso-met { color: var(--text-soft); margin: 0.3rem 0 0.8rem; }
+.example-box h3 .tipo { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); margin-left: 0.4rem; }
+.formules-clau td:first-child { white-space: nowrap; }
+.ficha-prob .statement { margin-top: 0.6rem; }
+/* Mini-app d'intervals */
+.ch-mu { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-int { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-int.fora { stroke: #dc2626; }
+.ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
+.ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
+.ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
+/* Problemes d'examen: plegats com a targetes */
+.prob-card { border: 1px solid var(--border-strong); border-left: 4px solid #d97706; border-radius: 8px; margin: 0.8rem 0; background: var(--bg); }
+.prob-card > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.85rem 1rem; }
+.prob-card > summary::-webkit-details-marker { display: none; }
+.prob-card > summary::after { content: "▸"; grid-column: 2; grid-row: 1; color: var(--text-faint); transition: transform 0.15s; }
+.prob-card[open] > summary::after { transform: rotate(90deg); }
+.prob-card > summary:hover { background: var(--bg-hover); }
+.prob-card .pc-t { font-weight: 600; }
+.prob-card .pc-d { grid-column: 1; font-size: 0.88rem; color: var(--text-soft); }
+.prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
+.prob-card[open] > summary { border-bottom: 1px solid var(--border); }
+.prob-card > .statement { padding: 0.4rem 1rem 1rem; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
+p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
+.fb-comp::before { content: "+"; color: var(--text-faint); }
+td.fb-comp { color: var(--text-faint); font-weight: 600; white-space: nowrap; }
+/* Índex de la pàgina: una llista en dues columnes, sense caixes. */
+.dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
+.dist-index li { break-inside: avoid; margin: 0.15rem 0; }
+/* Per ampliar: llista d'enllaços amb el canal i la durada en gris. */
+.recursos { margin: 1.2rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
+.recursos h3 { font-size: 0.82rem; font-weight: 600; color: var(--text-soft); margin: 0 0 0.3rem; }
+.recursos ul { margin: 0; padding-left: 1.1rem; font-size: 0.92rem; }
+.recursos li { margin: 0.25rem 0; }
+.rec-meta { color: var(--text-faint); font-size: 0.84rem; }
+/* Mini-apps: un sol requadre neutre amb els controls, el gràfic i el resultat. */
+.mini-app { border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem 1rem 0.8rem; margin: 1rem 0 1.2rem; }
+.ma-ctls { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; align-items: center; margin-bottom: 0.4rem; font-size: 0.9rem; }
+.ma-ctl { display: flex; align-items: center; gap: 0.5rem; }
+.ma-ctl input[type=range] { width: 9rem; accent-color: var(--ap-teoria); }
+.ma-ctl input[type=text], .ma-ctl select, .ma-taula input { font: inherit; font-size: 0.9rem; padding: 0.2rem 0.4rem; border: 1px solid var(--border-strong); border-radius: 5px; background: var(--bg); color: var(--text); }
+.ma-lab { color: var(--text-soft); white-space: nowrap; }
+.ma-ctl { min-width: 0; max-width: 100%; }
+.ma-ctl select { min-width: 0; max-width: 100%; }
+.ma-lab b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ma-inv { margin-top: 0.3rem; }
+.ma-btn { padding: 0.25rem 0.8rem; font-size: 0.85rem; min-height: 0; height: auto; }
+.ma-svg { display: block; width: 100%; height: auto; max-height: 300px; }
+.ma-out { font-size: 0.9rem; color: var(--text-soft); line-height: 1.6; font-variant-numeric: tabular-nums; }
+.ma-out b { color: var(--ap-teoria-txt); }
+.ma-mal { color: var(--ap-compte-txt); }
+.ma-bien { color: var(--ap-exercici-txt); }
+.ma-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.5rem 1.5rem; }
+.ma-dos figure { margin: 0; }
+.ma-dos figcaption { font-size: 0.82rem; color: var(--text-faint); text-align: center; }
+.ma-taula { border-collapse: collapse; margin: 0 0 0.6rem; font-size: 0.9rem; display: block; max-width: 100%; overflow-x: auto; }
+.ma-taula th { text-align: left; padding: 0.2rem 0.6rem 0.2rem 0; color: var(--text-soft); font-weight: 500; white-space: nowrap; }
+.ma-taula td { padding: 0.15rem 0.2rem; }
+.ma-taula input { width: 3.6rem; text-align: center; }
+.ma-llegenda { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 2px; vertical-align: -1px; }
+.ma-ll-gris { background: var(--border-strong); }
+.ma-ll-on { background: var(--ap-teoria); opacity: 0.6; }
+/* SVG: colors del tema (gris neutre; índigo per al que es calcula). */
+.ch-eix { stroke: var(--text-faint); stroke-width: 1; }
+.ch-guia { stroke: var(--border); stroke-width: 1; }
+.ch-txt { fill: var(--text-faint); font-size: 11px; font-family: var(--font); }
+.ch-txt-on { fill: var(--ap-teoria-txt); }
+.ch-barra { fill: var(--border-strong); }
+.ch-barra.on { fill: var(--ap-teoria); }
+.ch-barra-clara { opacity: 0.8; }
+.ch-transp { opacity: 0.55; }
+.ch-corba { fill: none; stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-gris { stroke: var(--text-faint); stroke-dasharray: 4 3; }
+.ch-area { fill: var(--ap-teoria); opacity: 0.25; }
+.ch-mitjana { stroke: var(--ap-teoria); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-esgla { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-punt { fill: var(--ap-teoria); }
+.ch-punt-obert { fill: var(--bg); stroke: var(--ap-teoria); stroke-width: 1.5; }
+/* Taula de resum */
+.dist-taula-wrap { overflow-x: auto; }
+/* Una línia amb els passos de la CG50 dins d'una resolució */
+.cg-l { font-size: 0.9rem; color: var(--text-soft); }
+/* Una tecla de la CG50 */
+.cg { display: inline-block; font-family: var(--mono); font-size: 0.78em; padding: 0.05em 0.4em; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 4px; background: var(--bg); color: var(--text); white-space: nowrap; }
+.dist-taula { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.dist-taula th, .dist-taula td { padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+.dist-taula th { font-size: 0.82rem; color: var(--text-soft); font-weight: 600; }
+</style>
+<style>.apart > details > summary .stmt { flex: 1; overflow-x: auto; }
+/* Una fracció sola sobresurt uns px per sota de la línia; sense això, l'overflow-x hi posa una barra de desplaçament vertical. */
+.apart > details > summary .stmt { overflow-y: hidden; padding-bottom: 0.6em; margin-bottom: -0.6em; }
+.apart-solution > :first-child { margin-top: 0.2rem; }
+</style>
+<link rel="stylesheet" href="/assets/css/apunts.css?v=202612101907">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexreyes.es/aula/ib-ai-hl/apuntes/u09-markov/05-diagonalizacion/">
+<meta property="og:title" content="Diagonalización y potencias · Cadenas de Markov y valores propios · IB Math AI HL">
+<meta property="og:description" content="Apuntes de IB Math AI HL, cadenas de Markov y valores propios: diagonalización de matrices 2×2, M = PDP⁻¹, potencias Mⁿ = PDⁿP⁻¹, fórmula general, modelos de población y crecimiento a largo plazo, con mini-app.">
+<meta property="og:image" content="https://alexreyes.es/og-image.jpg">
+<meta property="og:site_name" content="alexreyes.es">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Diagonalización y potencias · Cadenas de Markov y valores propios · IB Math AI HL">
+<meta name="twitter:description" content="Apuntes de IB Math AI HL, cadenas de Markov y valores propios: diagonalización de matrices 2×2, M = PDP⁻¹, potencias Mⁿ = PDⁿP⁻¹, fórmula general, modelos de población y crecimiento a largo plazo, con mini-app.">
+<meta name="twitter:image" content="https://alexreyes.es/og-image.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://alexreyes.es/"}, {"@type": "ListItem", "position": 2, "name": "Docencia", "item": "https://alexreyes.es/docencia/"}, {"@type": "ListItem", "position": 3, "name": "IB Math AI", "item": "https://alexreyes.es/docencia/ib-ai/"}, {"@type": "ListItem", "position": 4, "name": "Cadenas de Markov y valores propios", "item": "https://alexreyes.es/aula/ib-ai-hl/apuntes/u09-markov/"}, {"@type": "ListItem", "position": 5, "name": "Diagonalización y potencias", "item": "https://alexreyes.es/aula/ib-ai-hl/apuntes/u09-markov/05-diagonalizacion/"}]}, {"@type": "LearningResource", "name": "Diagonalización y potencias", "url": "https://alexreyes.es/aula/ib-ai-hl/apuntes/u09-markov/05-diagonalizacion/", "inLanguage": "es", "learningResourceType": "Apuntes", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Àlex Reyes", "url": "https://alexreyes.es/cv/"}, "publisher": {"@type": "Person", "name": "Àlex Reyes"}, "description": "Apuntes de IB Math AI HL, cadenas de Markov y valores propios: diagonalización de matrices 2×2, M = PDP⁻¹, potencias Mⁿ = PDⁿP⁻¹, fórmula general, modelos de población y crecimiento a largo plazo, con mini-app."}]}</script>
+<link rel="canonical" href="https://alexreyes.es/aula/ib-ai-hl/apuntes/u09-markov/05-diagonalizacion/">
+<link rel="alternate" hreflang="es" href="https://alexreyes.es/aula/ib-ai-hl/apuntes/u09-markov/05-diagonalizacion/">
+<link rel="alternate" hreflang="ca" href="https://alexreyes.es/ca/aula/ib-ai-hl/apuntes/u09-markov/05-diagonalizacion/">
+<link rel="alternate" hreflang="en" href="https://alexreyes.es/en/aula/ib-ai-hl/apuntes/u09-markov/05-diagonalizacion/">
+<link rel="alternate" hreflang="x-default" href="https://alexreyes.es/aula/ib-ai-hl/apuntes/u09-markov/05-diagonalizacion/">
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-brand">alexreyes.es</a>
+    <div class="nav-links">
+      <a href="/docencia/" class="nav-active">Docencia</a>
+      <a href="/doctorado/">Doctorado</a>
+      <a href="/notas/">Divulgación</a>
+      <a href="/cv/">CV</a>
+      <a href="/contacto/">Contacto</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-sw"><a href="/aula/ib-ai-hl/apuntes/u09-markov/05-diagonalizacion/" class="lang-active">ES</a><span class="lang-sep">&middot;</span><a href="/ca/aula/ib-ai-hl/apuntes/u09-markov/05-diagonalizacion/">CA</a><span class="lang-sep">&middot;</span><a href="/en/aula/ib-ai-hl/apuntes/u09-markov/05-diagonalizacion/">EN</a></div>
+      <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="container" style="padding-top:1.5rem;padding-bottom:5rem">
+
+    <div class="breadcrumb">
+      <a href="/">Inicio</a><span class="sep">/</span>
+      <a href="/docencia/">Docencia</a><span class="sep">/</span>
+      <a href="/docencia/ib-ai/">IB Math AI</a><span class="sep">/</span>
+      <a id="bc-apunts" href="/aula/ib-ai-hl/apuntes/#u09-matrices">Apuntes</a><span class="sep">/</span>
+      <a href="/aula/ib-ai-hl/apuntes/u09-markov/">Cadenas de Markov y valores propios</a><span class="sep">/</span>
+      <span class="current">Diagonalización y potencias</span>
+    </div>
+
+    <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
+      <div class="apunt-meta-row">
+        <span class="section-label">IB Math AI HL · U09 · Cadenas de Markov y valores propios</span>
+        <span class="tag tag-orange">TANS 1.15 · Teoría de la unidad</span>
+      </div>
+      <h1 style="margin:0">Diagonalización y potencias</h1>
+      <p style="color:var(--text-soft);margin:0.5rem 0 0;font-size:0.95rem">Con los vectores propios como columnas de $P$ y los valores propios en $D$, $M=PDP^{-1}$ y $M^n=PD^nP^{-1}$: una fórmula para cualquier $n$.</p>
+    </div>
+    <!-- pdf-toolbar: off -->
+
+    <article class="question-block" style="border:none;padding:0;background:none">
+
+      <section class="apunt-section">
+        <p class="temario"><span class="tm">TANS 1.15</span> Diagonalización de matrices $2\times2$ (solo con valores propios reales distintos). Aplicación a las potencias de matrices $2\times2$.</p>
+
+        <div class="def-box">
+          <h3>Diagonalizar</h3>
+          <p>Si $M$ tiene dos valores propios reales distintos $\lambda_1$, $\lambda_2$ con vectores propios $v_1$, $v_2$:</p>$$M=PDP^{-1},\qquad P=\big(v_1\ \ v_2\big),\qquad D=\begin{pmatrix}\lambda_1 & 0\\0 & \lambda_2\end{pmatrix}$$<p>Las columnas de $P$ son los vectores propios, en el <b>mismo orden</b> que los valores propios en $D$. Por qué funciona: $MP=(\lambda_1v_1\ \ \lambda_2v_2)=PD$.</p>
+        </div>
+
+        <div class="prop-box">
+          <h3>Potencias</h3>
+          $$M^n=PD^nP^{-1},\qquad D^n=\begin{pmatrix}\lambda_1^n & 0\\0 & \lambda_2^n\end{pmatrix}$$<p>En $M^n=PDP^{-1}\,PDP^{-1}\cdots PDP^{-1}$ cada $P^{-1}P$ se anula. Elevar una diagonal es elevar sus elementos: sale una <b>fórmula en $n$</b>, que dice cómo crece o se apaga cada término.</p><p class="fb fb-si">Está en el cuadernillo (1.15): $M^n=PD^nP^{-1}$.</p>
+        </div>
+
+        <div class="prop-box">
+          <h3>Un estado en la base propia</h3>
+          <p>Si $s_0=c_1v_1+c_2v_2$ (los coeficientes son $c=P^{-1}s_0$), entonces $$s_n=M^ns_0=c_1\lambda_1^n\,v_1+c_2\lambda_2^n\,v_2$$ A la larga manda el valor propio de mayor $|\lambda|$: crece un factor $\lambda_1$ por paso y se acerca a la dirección de $v_1$.</p>
+        </div>
+
+        <div class="tip-box">
+          <h3>Con la CG50</h3>
+          <p>Mat A = $P$, Mat B = $D$; Mat A × Mat B × Mat A <span class="cg">x⁻¹</span> <span class="cg">EXE</span> tiene que dar $M$. Para un $n$ concreto, Mat M ^ $n$ es más rápido; la diagonalización sirve cuando piden una <b>expresión general</b> en $n$ o el comportamiento a largo plazo.</p>
+        </div>
+        <div class="mini-app" data-app="potencias" data-c='{"M":[[0,1.4],[0.6,0.5]],"s0":[100,45],"estados":["J","A"],"n":3,"nmax":15,"dec":3}'></div>
+
+        <div class="tip-box invest">
+          <h3>Investiga con la mini-app</h3>
+          <ul><li>Es el modelo de población del ejemplo 3 (J juveniles, A adultos). Mueve $n$: $D^n$ solo eleva los dos valores propios, $1{,}2^n$ y $(-0{,}7)^n$.</li><li>El término con $-0{,}7$ cambia de signo en cada paso y se apaga; el de $1{,}2$ crece un $20\,\%$ por año. Por eso las curvas acaban creciendo juntas.</li><li>Divide J entre A para $n=15$: se acerca a $7/6$, la proporción de $v_1=(7;\ 6)$.</li></ul>
+        </div>
+
+        <div class="tip-box">
+          <h3>Consejos de examen</h3>
+          <ul><li>Escribe $P$ y $D$ con el mismo orden y dilo: «$P=(v_1\ v_2)$, $D=\mathrm{diag}(\lambda_1,\lambda_2)$». Cambiar el orden en solo una de las dos es el error típico.</li><li>$P^{-1}$ de una $2\times2$: $\dfrac{1}{ad-bc}\begin{pmatrix}d & -b\\-c & a\end{pmatrix}$ (cuadernillo, 1.14), o con la CG50.</li><li>Si piden «muestre que $M^n=\dots$», comprueba la fórmula para $n=1$: tiene que dar $M$.</li></ul>
+        </div>
+
+        <p class="niveles">Cada ejemplo lleva su nivel, medido como las preguntas del IB: <b>nivel 1</b>, un paso directo (escribir la matriz, leer una probabilidad, 1–2 puntos); <b>nivel 2</b>, un cálculo completo con la CG50 o a mano (un estado futuro, el estado estacionario, los valores propios; 3–4 puntos); <b>nivel 3</b>, varios pasos encadenados, un dato desconocido o una decisión en el contexto (5 puntos o más, tipo Prueba 2).</p>
+
+        <h3 class="caso">Caso 1 · Diagonalizar</h3>
+        <p class="caso-met">Valores y vectores propios → $P$, $D$, $P^{-1}$ → comprobar.</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 1 · $M=PDP^{-1}$ <span class="nivel n2" title="Nivel 2">Nivel 2 ●●○</span></h3>
+          <p>Escribe $M=\begin{pmatrix}3 & 2\\1 & 4\end{pmatrix}$ en la forma $PDP^{-1}$ (sus valores y vectores propios están en el ejemplo 2 del apartado 4).</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <p>$\lambda_1=5$, $v_1=(1;\ 1)$; $\lambda_2=2$, $v_2=(2;\ -1)$.</p>$$P=\begin{pmatrix}1 & 2\\1 & -1\end{pmatrix},\quad D=\begin{pmatrix}5 & 0\\0 & 2\end{pmatrix},\quad P^{-1}=\frac{1}{-3}\begin{pmatrix}-1 & -2\\-1 & 1\end{pmatrix}=\begin{pmatrix}\tfrac13 & \tfrac23\\\tfrac13 & -\tfrac13\end{pmatrix}$$<p>Comprobación: $PDP^{-1}=\begin{pmatrix}3 & 2\\1 & 4\end{pmatrix}$.</p>
+              <div class="final">$P=\begin{pmatrix}1 & 2\\1 & -1\end{pmatrix}$, $D=\begin{pmatrix}5 & 0\\0 & 2\end{pmatrix}$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Caso 2 · Una fórmula para $M^n$</h3>
+        <p class="caso-met">$PD^nP^{-1}$ con $\lambda^n$ en lugar de números.</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 2 · Cualquier potencia <span class="nivel n2" title="Nivel 2">Nivel 2 ●●○</span></h3>
+          <p>Con el ejemplo 1, halla una expresión de $M^n$ y úsala para calcular $M^4$. Compruébalo con la CG50.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              $$M^n=\begin{pmatrix}1 & 2\\1 & -1\end{pmatrix}\begin{pmatrix}5^n & 0\\0 & 2^n\end{pmatrix}\begin{pmatrix}\tfrac13 & \tfrac23\\\tfrac13 & -\tfrac13\end{pmatrix}=\frac13\begin{pmatrix}5^n+2\cdot2^n & 2\cdot5^n-2\cdot2^n\\5^n-2^n & 2\cdot5^n+2^n\end{pmatrix}$$<p>Con $n=1$: $\tfrac13(9;\ 6;\ 3;\ 12)$ da $M$. Con $n=4$: $\tfrac13\begin{pmatrix}657 & 1218\\609 & 1266\end{pmatrix}=\begin{pmatrix}219 & 406\\203 & 422\end{pmatrix}$, igual que Mat A ^ 4.</p>
+              <div class="final">$M^4=\begin{pmatrix}219 & 406\\203 & 422\end{pmatrix}$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Caso 3 · Un modelo de población</h3>
+        <p class="caso-met">$s_n=c_1\lambda_1^nv_1+c_2\lambda_2^nv_2$: el valor propio mayor da el crecimiento y $v_1$ la proporción.</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 3 · Juveniles y adultos <span class="nivel n3" title="Nivel 3">Nivel 3 ●●●</span></h3>
+          <p>En una reserva hay $100$ aves juveniles y $45$ adultas. Cada año, cada adulta cría de media $1{,}4$ juveniles, el $60\,\%$ de los juveniles llega a adulto y el $50\,\%$ de las adultas sobrevive: $$\begin{pmatrix}J_{n+1}\\A_{n+1}\end{pmatrix}=M\begin{pmatrix}J_n\\A_n\end{pmatrix},\qquad M=\begin{pmatrix}0 & 1{,}4\\0{,}6 & 0{,}5\end{pmatrix}$$ a) Halla los valores propios y un vector propio de cada uno. b) Escribe $s_0$ en la base de vectores propios y da una fórmula de $s_n$. c) ¿Cuántas aves habrá dentro de $10$ años? d) Describe la población a largo plazo.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> $\lambda^2-0{,}5\lambda-0{,}84=0$: $\lambda_1=1{,}2$, $\lambda_2=-0{,}7$. $\lambda=1{,}2$: $-1{,}2x+1{,}4y=0$: $v_1=(7;\ 6)$. $\lambda=-0{,}7$: $0{,}7x+1{,}4y=0$: $v_2=(2;\ -1)$.</p><p><b>b)</b> $(100;\ 45)=c_1(7;\ 6)+c_2(2;\ -1)$: $c_1=10$, $c_2=15$. $$s_n=10\cdot1{,}2^n\begin{pmatrix}7\\6\end{pmatrix}+15\cdot(-0{,}7)^n\begin{pmatrix}2\\-1\end{pmatrix}$$</p><p><b>c)</b> $s_{10}\approx(434{,}3;\ 371{,}1)$: unas $805$ aves (Mat A ^ 10 × Mat B da lo mismo).</p><p><b>d)</b> $(-0{,}7)^n\to0$: la población crece un $20\,\%$ al año y la proporción juveniles : adultas tiende a $7:6$.</p>
+              <div class="final">c) unas $805$; d) $+20\,\%$ al año, $7:6$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Ejemplo 4 · Colonias que se reproducen <span class="nivel n3" title="Nivel 3">Nivel 3 ●●●</span></h3>
+          <p>En un laboratorio, cada colonia madura genera cada día dos colonias nuevas, y una colonia nueva tarda un día en madurar. Ninguna muere. El día $0$ hay una colonia madura. Con $m_n$ maduras y $w_n$ nuevas: $m_{n+1}=m_n+w_n$, $w_{n+1}=2m_n$. a) Escribe la matriz $M$ del modelo y diagonalízala. b) Halla una fórmula del total de colonias el día $n$. c) ¿Qué día se superan las $10\,000$ colonias?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> $M=\begin{pmatrix}1 & 1\\2 & 0\end{pmatrix}$; $\lambda^2-\lambda-2=0$: $\lambda=2$ con $(1;\ 1)$ y $\lambda=-1$ con $(1;\ -2)$. $P=\begin{pmatrix}1 & 1\\1 & -2\end{pmatrix}$, $D=\begin{pmatrix}2 & 0\\0 & -1\end{pmatrix}$.</p><p><b>b)</b> $(1;\ 0)=\tfrac23(1;\ 1)+\tfrac13(1;\ -2)$, así que $s_n=\tfrac23\cdot2^n(1;\ 1)+\tfrac13(-1)^n(1;\ -2)$ y el total es $$m_n+w_n=\frac{4\cdot2^n-(-1)^n}{3}$$ (días $0,1,2,3$: $1, 3, 5, 11$).</p><p><b>c)</b> $n=12$: $\tfrac{16384-1}{3}=5461$; $n=13$: $\tfrac{32768+1}{3}=10\,923$. El día $13$.</p>
+              <div class="final">total $\tfrac{4\cdot2^n-(-1)^n}{3}$; el día $13$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Caso 4 · Cuándo no se puede</h3>
+        <p class="caso-met">Con un valor propio doble puede faltar un segundo vector propio.</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 5 · Una cizalla <span class="nivel n2" title="Nivel 2">Nivel 2 ●●○</span></h3>
+          <p>¿Se puede diagonalizar $M=\begin{pmatrix}1 & 1\\0 & 1\end{pmatrix}$?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <p>$(1-\lambda)^2=0$: un solo valor propio, $\lambda=1$ (doble). $(M-I)v=0$ da $y=0$: todos los vectores propios son múltiplos de $(1;\ 0)$. No hay dos columnas independientes para $P$, así que <b>no</b> se puede. (En el IB solo se diagonaliza con dos valores propios reales distintos.)</p>
+              <div class="final">no</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="recursos">
+          <h3>Para ampliar</h3>
+          <ul>
+            <li class="rec-web"><svg class="rec-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 20h6M12 16v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10.5 8.2l4 2.3-4 2.3z" fill="currentColor"/></svg><a href="https://es.wikipedia.org/wiki/Matriz_diagonalizable" target="_blank" rel="noopener">Matriz diagonalizable</a><span class="rec-meta">Wikipedia</span></li>
+            <li class="rec-web"><svg class="rec-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 20h6M12 16v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10.5 8.2l4 2.3-4 2.3z" fill="currentColor"/></svg><a href="https://www.savemyexams.com/dp/maths_hl/ib/ai/21/revision-notes/number-and-algebra/eigenvalues-and-eigenvectors/applications-of-matrices" target="_blank" rel="noopener">Applications of matrices (diagonalización y potencias), en inglés</a><span class="rec-meta">Save My Exams</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <nav class="exam-nav" id="apunt-nav" aria-label="Navegación de los apuntes" style="margin-top:2.5rem">
+        <a class="prev" href="/aula/ib-ai-hl/apuntes/u09-markov/04-valores-propios/" title="4. Valores y vectores propios">&larr; 4. Valores y vectores propios</a>
+        <a class="index" href="/aula/ib-ai-hl/apuntes/u09-markov/">Índice</a>
+        <a class="next" href="/aula/ib-ai-hl/apuntes/u09-markov/06-markov-valores-propios/" title="6. Markov con valores propios">6. Markov con valores propios &rarr;</a>
+      </nav>
+
+    </article>
+
+  </div>
+
+  <aside class="ibo-disclaimer">
+  <p><strong>Aviso · Notice:</strong> Este material ha sido desarrollado de forma independiente y no está aprobado, patrocinado ni endorsado por la International Baccalaureate Organization. <em>This work has been developed independently from and is not endorsed by the International Baccalaureate Organization.</em></p>
+  <p class="ibo-disclaimer-marks">"International Baccalaureate®", "IB Diploma Programme®", "Bachillerato Internacional®" y "IB®" son marcas registradas de la International Baccalaureate Organization.</p>
+</aside>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <span><strong>Àlex Reyes</strong> &middot; Matemáticas, docencia y doctorado</span>
+      <span>Barcelona &middot; &copy; 2026 Àlex Reyes &middot; <a href="/assets/NOTICES.txt" style="color:inherit">Licencias</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){document.querySelector("nav").classList.toggle("open");}
+function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('theme',n);}
+</script>
+<script defer src="/assets/js/search.js?v=202612162107"></script>
+
+<script>
+// Si s'hi ha arribat des d'una unitat concreta, les migues hi tornen.
+(function(){var f=new URLSearchParams(location.search).get('from');if(!f)return;var a=document.getElementById('bc-apunts');if(a)a.href=a.href.split('#')[0]+'#'+encodeURIComponent(f);})();
+</script>
+<script defer src="/aula/ib-ai-hl/apuntes/u15-grafos/grafos.js?v=202612180930"></script>
+<script defer src="/aula/ib-ai-hl/apuntes/u09-markov/markov.js?v=202612180930"></script>
+<!-- diapos:start --><script defer src="/assets/js/diapositivas.js?v=202612180722" data-pdf="/aula/ib-ai-hl/apuntes/u09-markov/05-diagonalizacion/05-diagonalizacion-diapositivas.pdf"></script><!-- diapos:end -->
+</body>
+</html>

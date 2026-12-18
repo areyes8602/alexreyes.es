@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ca" data-versions="es=/aula/ib-ai-hl/apuntes/u09-markov/examen/ ca=/ca/aula/ib-ai-hl/apuntes/u09-markov/examen/ en=/en/aula/ib-ai-hl/apuntes/u09-markov/examen/">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Al nivell de l'examen · Cadenes de Màrkov i valors propis · IB Math AI HL</title>
+<meta name="description" content="Apunts d&#x27;IB Math AI HL, cadenes de Màrkov i valors propis: problemes tipus Prova 2 resolts.">
+<meta name="robots" content="index, follow">
+<script>(function(){var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);else document.documentElement.setAttribute('data-theme','light');})();</script>
+<script src="/assets/js/lang-persist.js?v=202612162107"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous"></noscript>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="/style.css?v=202612162107">
+<link rel="stylesheet" href="/assets/css/aula.css?v=202612162107">
+<link rel="stylesheet" href="/assets/css/examenes.css?v=202612162107">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+/* Per ampliar: cada recurs amb la seva icona (vídeo o web interactiva). */
+.recursos ul { list-style: none; padding-left: 0; }
+.recursos li { display: grid; grid-template-columns: 1.6rem 1fr; column-gap: 0.4rem; align-items: start; margin: 0.45rem 0; }
+.recursos li a { font-weight: 500; }
+.rec-ic { width: 1.25rem; height: 1.25rem; margin-top: 0.1rem; color: var(--text-faint); grid-row: span 2; }
+.rec-video .rec-ic { color: #dc2626; }
+.rec-web .rec-ic { color: var(--ap-teoria); }
+.rec-meta { grid-column: 2; display: block; }
+/* Temari oficial, quadernet de fórmules i casos */
+.temario { font-size: 0.88rem; color: var(--text-soft); margin: -0.4rem 0 1.2rem; }
+.temario .tm { display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--ap-teoria); border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35rem; margin-right: 0.3rem; }
+.fb { font-size: 0.8rem; margin: -0.2rem 0 0.7rem; color: var(--text-soft); }
+.fb::before { display: inline-block; width: 1.1em; font-weight: 700; }
+.fb-si::before { content: "✓"; color: #15803d; }
+.fb-no::before { content: "!"; color: #b45309; }
+span.fb { display: inline; margin: 0 0 0 0.3rem; }
+td.fb-si, td.fb-no { font-weight: 600; white-space: nowrap; }
+td.fb-si { color: #15803d; } td.fb-no { color: #b45309; }
+h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+.caso-met { color: var(--text-soft); margin: 0.3rem 0 0.8rem; }
+.example-box h3 .tipo { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); margin-left: 0.4rem; }
+.formules-clau td:first-child { white-space: nowrap; }
+.ficha-prob .statement { margin-top: 0.6rem; }
+/* Mini-app d'intervals */
+.ch-mu { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-int { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-int.fora { stroke: #dc2626; }
+.ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
+.ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
+.ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
+/* Problemes d'examen: plegats com a targetes */
+.prob-card { border: 1px solid var(--border-strong); border-left: 4px solid #d97706; border-radius: 8px; margin: 0.8rem 0; background: var(--bg); }
+.prob-card > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.85rem 1rem; }
+.prob-card > summary::-webkit-details-marker { display: none; }
+.prob-card > summary::after { content: "▸"; grid-column: 2; grid-row: 1; color: var(--text-faint); transition: transform 0.15s; }
+.prob-card[open] > summary::after { transform: rotate(90deg); }
+.prob-card > summary:hover { background: var(--bg-hover); }
+.prob-card .pc-t { font-weight: 600; }
+.prob-card .pc-d { grid-column: 1; font-size: 0.88rem; color: var(--text-soft); }
+.prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
+.prob-card[open] > summary { border-bottom: 1px solid var(--border); }
+.prob-card > .statement { padding: 0.4rem 1rem 1rem; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
+p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
+.fb-comp::before { content: "+"; color: var(--text-faint); }
+td.fb-comp { color: var(--text-faint); font-weight: 600; white-space: nowrap; }
+/* Índex de la pàgina: una llista en dues columnes, sense caixes. */
+.dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
+.dist-index li { break-inside: avoid; margin: 0.15rem 0; }
+/* Per ampliar: llista d'enllaços amb el canal i la durada en gris. */
+.recursos { margin: 1.2rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
+.recursos h3 { font-size: 0.82rem; font-weight: 600; color: var(--text-soft); margin: 0 0 0.3rem; }
+.recursos ul { margin: 0; padding-left: 1.1rem; font-size: 0.92rem; }
+.recursos li { margin: 0.25rem 0; }
+.rec-meta { color: var(--text-faint); font-size: 0.84rem; }
+/* Mini-apps: un sol requadre neutre amb els controls, el gràfic i el resultat. */
+.mini-app { border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem 1rem 0.8rem; margin: 1rem 0 1.2rem; }
+.ma-ctls { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; align-items: center; margin-bottom: 0.4rem; font-size: 0.9rem; }
+.ma-ctl { display: flex; align-items: center; gap: 0.5rem; }
+.ma-ctl input[type=range] { width: 9rem; accent-color: var(--ap-teoria); }
+.ma-ctl input[type=text], .ma-ctl select, .ma-taula input { font: inherit; font-size: 0.9rem; padding: 0.2rem 0.4rem; border: 1px solid var(--border-strong); border-radius: 5px; background: var(--bg); color: var(--text); }
+.ma-lab { color: var(--text-soft); white-space: nowrap; }
+.ma-ctl { min-width: 0; max-width: 100%; }
+.ma-ctl select { min-width: 0; max-width: 100%; }
+.ma-lab b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ma-inv { margin-top: 0.3rem; }
+.ma-btn { padding: 0.25rem 0.8rem; font-size: 0.85rem; min-height: 0; height: auto; }
+.ma-svg { display: block; width: 100%; height: auto; max-height: 300px; }
+.ma-out { font-size: 0.9rem; color: var(--text-soft); line-height: 1.6; font-variant-numeric: tabular-nums; }
+.ma-out b { color: var(--ap-teoria-txt); }
+.ma-mal { color: var(--ap-compte-txt); }
+.ma-bien { color: var(--ap-exercici-txt); }
+.ma-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.5rem 1.5rem; }
+.ma-dos figure { margin: 0; }
+.ma-dos figcaption { font-size: 0.82rem; color: var(--text-faint); text-align: center; }
+.ma-taula { border-collapse: collapse; margin: 0 0 0.6rem; font-size: 0.9rem; display: block; max-width: 100%; overflow-x: auto; }
+.ma-taula th { text-align: left; padding: 0.2rem 0.6rem 0.2rem 0; color: var(--text-soft); font-weight: 500; white-space: nowrap; }
+.ma-taula td { padding: 0.15rem 0.2rem; }
+.ma-taula input { width: 3.6rem; text-align: center; }
+.ma-llegenda { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 2px; vertical-align: -1px; }
+.ma-ll-gris { background: var(--border-strong); }
+.ma-ll-on { background: var(--ap-teoria); opacity: 0.6; }
+/* SVG: colors del tema (gris neutre; índigo per al que es calcula). */
+.ch-eix { stroke: var(--text-faint); stroke-width: 1; }
+.ch-guia { stroke: var(--border); stroke-width: 1; }
+.ch-txt { fill: var(--text-faint); font-size: 11px; font-family: var(--font); }
+.ch-txt-on { fill: var(--ap-teoria-txt); }
+.ch-barra { fill: var(--border-strong); }
+.ch-barra.on { fill: var(--ap-teoria); }
+.ch-barra-clara { opacity: 0.8; }
+.ch-transp { opacity: 0.55; }
+.ch-corba { fill: none; stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-gris { stroke: var(--text-faint); stroke-dasharray: 4 3; }
+.ch-area { fill: var(--ap-teoria); opacity: 0.25; }
+.ch-mitjana { stroke: var(--ap-teoria); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-esgla { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-punt { fill: var(--ap-teoria); }
+.ch-punt-obert { fill: var(--bg); stroke: var(--ap-teoria); stroke-width: 1.5; }
+/* Taula de resum */
+.dist-taula-wrap { overflow-x: auto; }
+/* Una línia amb els passos de la CG50 dins d'una resolució */
+.cg-l { font-size: 0.9rem; color: var(--text-soft); }
+/* Una tecla de la CG50 */
+.cg { display: inline-block; font-family: var(--mono); font-size: 0.78em; padding: 0.05em 0.4em; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 4px; background: var(--bg); color: var(--text); white-space: nowrap; }
+.dist-taula { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.dist-taula th, .dist-taula td { padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+.dist-taula th { font-size: 0.82rem; color: var(--text-soft); font-weight: 600; }
+</style>
+<style>.apart > details > summary .stmt { flex: 1; overflow-x: auto; }
+/* Una fracció sola sobresurt uns px per sota de la línia; sense això, l'overflow-x hi posa una barra de desplaçament vertical. */
+.apart > details > summary .stmt { overflow-y: hidden; padding-bottom: 0.6em; margin-bottom: -0.6em; }
+.apart-solution > :first-child { margin-top: 0.2rem; }
+</style>
+<link rel="stylesheet" href="/assets/css/apunts.css?v=202612101907">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexreyes.es/ca/aula/ib-ai-hl/apuntes/u09-markov/examen/">
+<meta property="og:title" content="Al nivell de l&#x27;examen · Cadenes de Màrkov i valors propis · IB Math AI HL">
+<meta property="og:description" content="Apunts d&#x27;IB Math AI HL, cadenes de Màrkov i valors propis: problemes tipus Prova 2 resolts.">
+<meta property="og:image" content="https://alexreyes.es/og-image.jpg">
+<meta property="og:site_name" content="alexreyes.es">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Al nivell de l&#x27;examen · Cadenes de Màrkov i valors propis · IB Math AI HL">
+<meta name="twitter:description" content="Apunts d&#x27;IB Math AI HL, cadenes de Màrkov i valors propis: problemes tipus Prova 2 resolts.">
+<meta name="twitter:image" content="https://alexreyes.es/og-image.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inici", "item": "https://alexreyes.es/ca/"}, {"@type": "ListItem", "position": 2, "name": "Docència", "item": "https://alexreyes.es/ca/docencia/"}, {"@type": "ListItem", "position": 3, "name": "IB Math AI", "item": "https://alexreyes.es/ca/docencia/ib-ai/"}, {"@type": "ListItem", "position": 4, "name": "Cadenes de Màrkov i valors propis", "item": "https://alexreyes.es/ca/aula/ib-ai-hl/apuntes/u09-markov/"}, {"@type": "ListItem", "position": 5, "name": "Al nivell de l'examen", "item": "https://alexreyes.es/ca/aula/ib-ai-hl/apuntes/u09-markov/examen/"}]}, {"@type": "LearningResource", "name": "Al nivell de l'examen", "url": "https://alexreyes.es/ca/aula/ib-ai-hl/apuntes/u09-markov/examen/", "inLanguage": "ca", "learningResourceType": "Apuntes", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Àlex Reyes", "url": "https://alexreyes.es/cv/"}, "publisher": {"@type": "Person", "name": "Àlex Reyes"}, "description": "Apunts d'IB Math AI HL, cadenes de Màrkov i valors propis: problemes tipus Prova 2 resolts."}]}</script>
+<link rel="canonical" href="https://alexreyes.es/ca/aula/ib-ai-hl/apuntes/u09-markov/examen/">
+<link rel="alternate" hreflang="es" href="https://alexreyes.es/aula/ib-ai-hl/apuntes/u09-markov/examen/">
+<link rel="alternate" hreflang="ca" href="https://alexreyes.es/ca/aula/ib-ai-hl/apuntes/u09-markov/examen/">
+<link rel="alternate" hreflang="en" href="https://alexreyes.es/en/aula/ib-ai-hl/apuntes/u09-markov/examen/">
+<link rel="alternate" hreflang="x-default" href="https://alexreyes.es/aula/ib-ai-hl/apuntes/u09-markov/examen/">
+</head>
+<body>
+<a class="skip-link" href="#main">Salta al contingut</a>
+<nav>
+  <div class="nav-inner">
+    <a href="/ca/" class="nav-brand">alexreyes.es</a>
+    <div class="nav-links">
+      <a href="/ca/docencia/" class="nav-active">Docència</a>
+      <a href="/ca/doctorado/">Doctorat</a>
+      <a href="/ca/notas/">Divulgació</a>
+      <a href="/ca/cv/">CV</a>
+      <a href="/ca/contacto/">Contacte</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-sw"><a href="/aula/ib-ai-hl/apuntes/u09-markov/examen/">ES</a><span class="lang-sep">&middot;</span><a href="/ca/aula/ib-ai-hl/apuntes/u09-markov/examen/" class="lang-active">CA</a><span class="lang-sep">&middot;</span><a href="/en/aula/ib-ai-hl/apuntes/u09-markov/examen/">EN</a></div>
+      <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="container" style="padding-top:1.5rem;padding-bottom:5rem">
+
+    <div class="breadcrumb">
+      <a href="/ca/">Inici</a><span class="sep">/</span>
+      <a href="/ca/docencia/">Docència</a><span class="sep">/</span>
+      <a href="/ca/docencia/ib-ai/">IB Math AI</a><span class="sep">/</span>
+      <a id="bc-apunts" href="/ca/aula/ib-ai-hl/apuntes/#u09-matrices">Apunts</a><span class="sep">/</span>
+      <a href="/ca/aula/ib-ai-hl/apuntes/u09-markov/">Cadenes de Màrkov i valors propis</a><span class="sep">/</span>
+      <span class="current">Al nivell de l'examen</span>
+    </div>
+
+    <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
+      <div class="apunt-meta-row">
+        <span class="section-label">IB Math AI HL · U09 · Cadenes de Màrkov i valors propis</span>
+        <span class="tag tag-orange">Teoria de la unitat</span>
+      </div>
+      <h1 style="margin:0">Al nivell de l'examen</h1>
+      <p style="color:var(--text-soft);margin:0.5rem 0 0;font-size:0.95rem">Quatre problemes tipus Prova 2, amb totes les resolucions i les marques de l'esquema de qualificació.</p>
+    </div>
+    <!-- pdf-toolbar: off -->
+
+    <article class="question-block" style="border:none;padding:0;background:none">
+
+      <section class="apunt-section">
+
+        <p class="note">Quatre problemes propis tipus Prova 2 amb la solució de cada apartat i les marques com en un esquema de qualificació de l'IB (M: mètode, A: resultat, R: raonament, AG: resultat donat). L'examen de Matrius del curs passat, que també té Màrkov i valors propis, és a <a href="/ca/aula/ib-ai-hl/examenes/2426-ib2-u9/">Exàmens</a>.</p>
+
+
+        <details class="prob-card">
+          <summary><span class="pc-t">Problema 1 · Cotxes de lloguer <span class="nivel n3" title="Nivell 3">Nivell 3 ●●●</span></span><span class="pc-d">Matriu de transició $3\times3$ amb quantitats, potències i estat estacionari</span><span class="pc-p">Puntuació màxima · 14 punts</span></summary>
+          <div class="statement">
+        <div class="context">
+          <p>Una empresa de lloguer de cotxes té $300$ cotxes i oficines a Barcelona (B), Girona (G) i Tarragona (T). Els cotxes es lloguen per un dia i es retornen a qualsevol oficina. Dels cotxes llogats a B, el $70\,\%$ es retorna a B, el $20\,\%$ a G i la resta a T. Dels llogats a G, el $30\,\%$ es retorna a B i el $60\,\%$ a G. Dels llogats a T, el $40\,\%$ es retorna a B i el $10\,\%$ a G. Dilluns al matí hi ha $100$ cotxes a cada oficina, i cada dia es lloguen tots.</p>
+        </div>
+        <ol class="apartados">
+          <li>Escrigui la matriu de transició $T$ (columna = oficina de lloguer). <span class="apartado-puntos">3 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>El que falta a cada columna: B→T $0{,}1$, G→T $0{,}1$, T→T $0{,}5$</div><span class="ms-mark">A1</span></div>
+                <div class="ms-line"><div>$$T=\begin{array}{c|ccc} & \text{B} & \text{G} & \text{T}\\ \hline \text{B} & 0{,}7 & 0{,}3 & 0{,}4 \\ \text{G} & 0{,}2 & 0{,}6 & 0{,}1 \\ \text{T} & 0{,}1 & 0{,}1 & 0{,}5\end{array}$$</div><span class="ms-mark">A2</span></div>
+                <div class="math-block"><strong>Resposta:</strong> $T$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Trobi quants cotxes hi haurà a cada oficina dimarts al matí i dijous al matí. <span class="apartado-puntos">3 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$s_1=Ts_0=(140;\ 90;\ 70)$</div><span class="ms-mark">A1</span></div>
+                <div class="ms-line"><div>Dijous és $s_3=T^3s_0$</div><span class="ms-mark">M1</span></div>
+                <div class="ms-line"><div>$s_3=(157;\ 89{,}8;\ 53{,}2)\approx(157;\ 90;\ 53)$</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> dimarts $(140;\ 90;\ 70)$; dijous $\approx(157;\ 90;\ 53)$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Un cotxe és a G. Trobi la probabilitat que sigui a T després de dos lloguers. <span class="apartado-puntos">2 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$(T^2)_{TG}$</div><span class="ms-mark">M1</span></div>
+                <div class="ms-line"><div>$=0{,}3\cdot0{,}1+0{,}6\cdot0{,}1+0{,}1\cdot0{,}5=0{,}14$</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> $0{,}14$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Expliqui per què la distribució de cotxes s'estabilitza, sigui quina sigui la de dilluns. <span class="apartado-puntos">1 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>Tots els elements de $T$ són positius: la cadena és regular</div><span class="ms-mark">R1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> la cadena és regular</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Trobi l'estat estacionari. L'oficina de Tarragona té $80$ places d'aparcament i la de Barcelona, $150$. Són suficients a llarg termini? <span class="apartado-puntos">5 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$Ts=s$ i $x+y+z=1$ (o Mat A ^ 50)</div><span class="ms-mark">M1</span></div>
+                <div class="ms-line"><div>$s=\left(\tfrac{19}{36};\ \tfrac{11}{36};\ \tfrac16\right)\approx(0{,}528;\ 0{,}306;\ 0{,}167)$</div><span class="ms-mark">A1</span></div>
+                <div class="ms-line"><div>Per $300$: uns $158$ a B, $92$ a G i $50$ a T</div><span class="ms-mark">A1</span></div>
+                <div class="ms-line"><div>T: $50&lt;80$, li sobren places; B: $158&gt;150$, li'n falten unes $8$</div><span class="ms-mark">R1R1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> $(158;\ 92;\ 50)$; T sí, B no</div>
+              </div>
+            </details></div>
+          </li>
+        </ol>
+
+          </div>
+        </details>
+
+        <details class="prob-card">
+          <summary><span class="pc-t">Problema 2 · La revista digital <span class="nivel n3" title="Nivell 3">Nivell 3 ●●●</span></span><span class="pc-d">Cadena de dos estats amb valors propis i diagonalització</span><span class="pc-p">Puntuació màxima · 17 punts</span></summary>
+          <div class="statement">
+        <div class="context">
+          <p>Una revista digital modelitza cada mes els lectors d'una ciutat: subscrits (S) o no subscrits (N). $$\begin{pmatrix}S_{n+1}\\N_{n+1}\end{pmatrix}=M\begin{pmatrix}S_n\\N_n\end{pmatrix},\qquad M=\begin{pmatrix}0{,}9 & b\\0{,}1 & 0{,}7\end{pmatrix}$$ on $S_n$ i $N_n$ són les proporcions de lectors després de $n$ mesos. En començar, $S_0=0{,}2$.</p>
+        </div>
+        <ol class="apartados">
+          <li>Trobi $b$ i digui què representa en el context. <span class="apartado-puntos">2 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>La columna N suma $1$: $b=0{,}3$</div><span class="ms-mark">A1</span></div>
+                <div class="ms-line"><div>Proporció de no subscrits que se subscriuen el mes següent</div><span class="ms-mark">R1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> $b=0{,}3$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Trobi els valors propis de $M$. <span class="apartado-puntos">3 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$(0{,}9-\lambda)(0{,}7-\lambda)-0{,}03=0$</div><span class="ms-mark">M1</span></div>
+                <div class="ms-line"><div>$\lambda^2-1{,}6\lambda+0{,}6=0$</div><span class="ms-mark">A1</span></div>
+                <div class="ms-line"><div>$\lambda_1=1$, $\lambda_2=0{,}6$</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> $1$ i $0{,}6$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Trobi un vector propi de cada valor propi. <span class="apartado-puntos">3 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$\lambda=1$: $-0{,}1x+0{,}3y=0$, $v_1=(3;\ 1)$</div><span class="ms-mark">M1A1</span></div>
+                <div class="ms-line"><div>$\lambda=0{,}6$: $0{,}3x+0{,}3y=0$, $v_2=(1;\ -1)$</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> $(3;\ 1)$ i $(1;\ -1)$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Escrigui $M$ en la forma $PDP^{-1}$. <span class="apartado-puntos">2 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$P=\begin{pmatrix}3 & 1\\1 & -1\end{pmatrix}$, $D=\begin{pmatrix}1 & 0\\0 & 0{,}6\end{pmatrix}$</div><span class="ms-mark">A1</span></div>
+                <div class="ms-line"><div>$P^{-1}=\begin{pmatrix}0{,}25 & 0{,}25\\0{,}25 & -0{,}75\end{pmatrix}$</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> $M=PDP^{-1}$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Mostri que $S_n=0{,}75-0{,}55\cdot0{,}6^n$. <span class="apartado-puntos">3 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$(0{,}2;\ 0{,}8)=\alpha(3;\ 1)+\beta(1;\ -1)$</div><span class="ms-mark">M1A1</span></div>
+                <div class="ms-line"><div>$\alpha=0{,}25$, $\beta=-0{,}55$</div><span class="ms-mark">A1</span></div>
+                <div class="ms-line"><div>$s_n=0{,}25\cdot1^n(3;\ 1)-0{,}55\cdot0{,}6^n(1;\ -1)$, primera component $S_n=0{,}75-0{,}55\cdot0{,}6^n$</div><span class="ms-mark">AG</span></div>
+                <div class="math-block"><strong>Resposta:</strong> demostrat</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Trobi la proporció de subscrits a llarg termini i el primer mes en què supera el $70\,\%$. <span class="apartado-puntos">4 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$0{,}6^n\to0$, així que $S_n\to0{,}75$</div><span class="ms-mark">R1A1</span></div>
+                <div class="ms-line"><div>$0{,}55\cdot0{,}6^n&lt;0{,}05\iff n&gt;\dfrac{\ln 11}{\ln(1/0{,}6)}\approx4{,}69$</div><span class="ms-mark">M1</span></div>
+                <div class="ms-line"><div>El mes $5$ ($S_4\approx0{,}679$, $S_5\approx0{,}707$)</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> $75\,\%$; el mes $5$</div>
+              </div>
+            </details></div>
+          </li>
+        </ol>
+
+          </div>
+        </details>
+
+        <details class="prob-card">
+          <summary><span class="pc-t">Problema 3 · Tortugues <span class="nivel n3" title="Nivell 3">Nivell 3 ●●●</span></span><span class="pc-d">Model de població: valors propis, fórmula de $s_n$ i llarg termini</span><span class="pc-p">Puntuació màxima · 17 punts</span></summary>
+          <div class="statement">
+        <div class="context">
+          <p>Un biòleg estudia una població de tortugues per edats: cries (C) i adultes (A). Cada any, cada adulta deixa de mitjana $1{,}1$ cries que sobreviuen al primer hivern, el $40\,\%$ de les cries arriba a adulta i el $70\,\%$ de les adultes sobreviu. Avui hi ha $190$ cries i $340$ adultes. $$\begin{pmatrix}C_{n+1}\\A_{n+1}\end{pmatrix}=M\begin{pmatrix}C_n\\A_n\end{pmatrix}$$</p>
+        </div>
+        <ol class="apartados">
+          <li>Escrigui la matriu $M$. <span class="apartado-puntos">2 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$M=\begin{pmatrix}0 & 1{,}1\\0{,}4 & 0{,}7\end{pmatrix}$</div><span class="ms-mark">A2</span></div>
+                <div class="math-block"><strong>Resposta:</strong> $M$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Trobi els valors propis de $M$ i un vector propi de cadascun. <span class="apartado-puntos">5 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$\lambda^2-0{,}7\lambda-0{,}44=0$</div><span class="ms-mark">M1A1</span></div>
+                <div class="ms-line"><div>$\lambda_1=1{,}1$, $\lambda_2=-0{,}4$</div><span class="ms-mark">A1</span></div>
+                <div class="ms-line"><div>$v_1=(1;\ 1)$, $v_2=(11;\ -4)$</div><span class="ms-mark">A1A1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> $1{,}1$ amb $(1;\ 1)$; $-0{,}4$ amb $(11;\ -4)$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Escrigui l'estat inicial com a combinació dels vectors propis i doni una expressió per a $s_n$. <span class="apartado-puntos">3 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$(190;\ 340)=300(1;\ 1)-10(11;\ -4)$</div><span class="ms-mark">M1A1</span></div>
+                <div class="ms-line"><div>$s_n=300\cdot1{,}1^n(1;\ 1)-10\cdot(-0{,}4)^n(11;\ -4)$</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> $s_n$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Trobi el nombre total de tortugues d'aquí a $10$ anys. <span class="apartado-puntos">2 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$s_{10}\approx(778{,}1;\ 778{,}1)$</div><span class="ms-mark">M1</span></div>
+                <div class="ms-line"><div>Unes $1556$ tortugues</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> $1556$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Descrigui la població a llarg termini. <span class="apartado-puntos">2 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$(-0{,}4)^n\to0$: creix un $10\,\%$ l'any</div><span class="ms-mark">R1</span></div>
+                <div class="ms-line"><div>amb tantes cries com adultes ($v_1=(1;\ 1)$)</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> $+10\,\%$ l'any, $1:1$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Una malaltia podria baixar la supervivència de les adultes. Trobi la supervivència per sota de la qual la població començaria a disminuir. <span class="apartado-puntos">3 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>Amb supervivència $d$, la població es manté si $\lambda_1=1$: $\det(M-I)=0$</div><span class="ms-mark">M1</span></div>
+                <div class="ms-line"><div>$(-1)(d-1)-1{,}1\cdot0{,}4=0\Rightarrow d=0{,}56$</div><span class="ms-mark">A1</span></div>
+                <div class="ms-line"><div>Per sota del $56\,\%$, $\lambda_1&lt;1$ i disminueix</div><span class="ms-mark">R1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> $56\,\%$</div>
+              </div>
+            </details></div>
+          </li>
+        </ol>
+
+          </div>
+        </details>
+
+        <details class="prob-card">
+          <summary><span class="pc-t">Problema 4 · Anar a la feina <span class="nivel n3" title="Nivell 3">Nivell 3 ●●●</span></span><span class="pc-d">Diagrama de transició, camins concrets i estat estacionari</span><span class="pc-p">Puntuació màxima · 13 punts</span></summary>
+          <div class="statement">
+        <div class="context">
+          <p>Un ajuntament estudia com van a la feina els veïns cada dia: amb cotxe (C), amb autobús (B) o amb bici (K). El diagrama dona les probabilitats de canviar d'un dia al següent.</p>
+          <p><svg class="gr-svg gr-fig" viewBox="18.9 -39.8 562.2 347.7" style="max-width:506px;margin:0.6rem auto" role="img" aria-label="graf"><defs><marker id="grfa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="gr-fletxa"/></marker></defs><path d="M293.5 17.6C250.8 -17.5 349.2 -17.5 306.5 17.6" class="gr-aresta" marker-end="url(#grfa)"/><rect x="285.2" y="-33.8" width="29.6" height="20" rx="5" class="gr-pesfons"/><text x="300.0" y="-23.8" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">0,7</text><path d="M291.9 46.1Q219.0 171.3 103.0 258.2" class="gr-aresta" marker-end="url(#grfa)"/><rect x="192.3" y="150.6" width="29.6" height="20" rx="5" class="gr-pesfons"/><text x="207.1" y="160.6" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">0,2</text><path d="M312.8 41.8Q428.8 128.7 501.7 253.9" class="gr-aresta" marker-end="url(#grfa)"/><rect x="402.0" y="129.4" width="29.6" height="20" rx="5" class="gr-pesfons"/><text x="416.8" y="139.4" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">0,1</text><path d="M98.3 253.9Q171.2 128.7 287.2 41.8" class="gr-aresta" marker-end="url(#grfa)"/><rect x="168.4" y="129.4" width="29.6" height="20" rx="5" class="gr-pesfons"/><text x="183.2" y="139.4" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">0,2</text><path d="M79.9 279.9C66.6 333.6 24.1 244.8 74.2 268.2" class="gr-aresta" marker-end="url(#grfa)"/><rect x="24.9" y="281.9" width="29.6" height="20" rx="5" class="gr-pesfons"/><text x="39.7" y="291.9" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">0,6</text><path d="M106.1 265.3Q300.0 235.8 493.9 265.3" class="gr-aresta" marker-end="url(#grfa)"/><rect x="285.2" y="241.8" width="29.6" height="20" rx="5" class="gr-pesfons"/><text x="300.0" y="251.8" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">0,2</text><path d="M497.0 258.2Q381.0 171.3 308.1 46.1" class="gr-aresta" marker-end="url(#grfa)"/><rect x="378.1" y="150.6" width="29.6" height="20" rx="5" class="gr-pesfons"/><text x="392.9" y="160.6" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">0,1</text><path d="M493.9 270.2Q300.0 299.8 106.1 270.2" class="gr-aresta" marker-end="url(#grfa)"/><rect x="285.2" y="273.8" width="29.6" height="20" rx="5" class="gr-pesfons"/><text x="300.0" y="283.8" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">0,3</text><path d="M525.8 268.2C575.9 244.8 533.4 333.6 520.1 279.9" class="gr-aresta" marker-end="url(#grfa)"/><rect x="545.5" y="281.9" width="29.6" height="20" rx="5" class="gr-pesfons"/><text x="560.3" y="291.9" class="gr-pestxt" text-anchor="middle" dominant-baseline="central">0,6</text><circle cx="300.0" cy="32.2" r="16" class="gr-vertex"/><text x="300.0" y="32.2" class="gr-nom" text-anchor="middle" dominant-baseline="central">C</text><circle cx="90.2" cy="267.8" r="16" class="gr-vertex"/><text x="90.2" y="267.8" class="gr-nom" text-anchor="middle" dominant-baseline="central">B</text><circle cx="509.8" cy="267.8" r="16" class="gr-vertex"/><text x="509.8" y="267.8" class="gr-nom" text-anchor="middle" dominant-baseline="central">K</text></svg></p>
+        </div>
+        <ol class="apartados">
+          <li>Escrigui la matriu de transició. <span class="apartado-puntos">2 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$$T=\begin{array}{c|ccc} & \text{C} & \text{B} & \text{K}\\ \hline \text{C} & 0{,}7 & 0{,}2 & 0{,}1 \\ \text{B} & 0{,}2 & 0{,}6 & 0{,}3 \\ \text{K} & 0{,}1 & 0{,}2 & 0{,}6\end{array}$$</div><span class="ms-mark">A2</span></div>
+                <div class="math-block"><strong>Resposta:</strong> $T$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>L'Anna va amb cotxe dilluns. Trobi la probabilitat que vagi amb autobús dimecres. <span class="apartado-puntos">2 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$(T^2)_{BC}$</div><span class="ms-mark">M1</span></div>
+                <div class="ms-line"><div>$=0{,}7\cdot0{,}2+0{,}2\cdot0{,}6+0{,}1\cdot0{,}3=0{,}29$</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> $0{,}29$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Trobi la probabilitat que l'Anna vagi amb cotxe dimarts i també dimecres. <span class="apartado-puntos">2 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>Camí C→C→C</div><span class="ms-mark">M1</span></div>
+                <div class="ms-line"><div>$0{,}7\cdot0{,}7=0{,}49$</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> $0{,}49$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Trobi l'estat estacionari. <span class="apartado-puntos">3 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$Ts=s$ amb $x+y+z=1$</div><span class="ms-mark">M1</span></div>
+                <div class="ms-line"><div>$s=\left(\tfrac{10}{29};\ \tfrac{11}{29};\ \tfrac{8}{29}\right)\approx(0{,}345;\ 0{,}379;\ 0{,}276)$</div><span class="ms-mark">A2</span></div>
+                <div class="math-block"><strong>Resposta:</strong> $(0{,}345;\ 0{,}379;\ 0{,}276)$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>Un veí treballa $200$ dies l'any. Estimi quants dies hi anirà amb bici a llarg termini. <span class="apartado-puntos">2 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>$200\cdot\tfrac{8}{29}$</div><span class="ms-mark">M1</span></div>
+                <div class="ms-line"><div>$\approx55$ dies</div><span class="ms-mark">A1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> $55$</div>
+              </div>
+            </details></div>
+          </li>
+          <li>L'ajuntament volia que, a la llarga, almenys el $30\,\%$ dels desplaçaments fos amb bici. Ho aconsegueix? Expliqui què hauria de canviar en el model per aconseguir-ho. <span class="apartado-puntos">2 p</span>
+            <div class="apart"><details>
+              <summary><span class="stmt">Mostra la solució</span></summary>
+              <div class="apart-solution">
+                <div class="ms-line"><div>No: $27{,}6\,\%&lt;30\,\%$</div><span class="ms-mark">A1</span></div>
+                <div class="ms-line"><div>Més pas a la bici (per exemple, C→K o B→K) o més ciclistes que repeteixen (K→K)</div><span class="ms-mark">R1</span></div>
+                <div class="math-block"><strong>Resposta:</strong> no ($27{,}6\,\%$)</div>
+              </div>
+            </details></div>
+          </li>
+        </ol>
+
+          </div>
+        </details>
+      </section>
+
+      <nav class="exam-nav" id="apunt-nav" aria-label="Navegació dels apunts" style="margin-top:2.5rem">
+        <a class="prev" href="/ca/aula/ib-ai-hl/apuntes/u09-markov/resumen/" title="Resum de la unitat">&larr; Resum de la unitat</a>
+        <a class="index" href="/ca/aula/ib-ai-hl/apuntes/u09-markov/">Índex</a>
+      </nav>
+
+    </article>
+
+  </div>
+
+  <aside class="ibo-disclaimer">
+  <p><strong>Aviso · Notice:</strong> Este material ha sido desarrollado de forma independiente y no está aprobado, patrocinado ni endorsado por la International Baccalaureate Organization. <em>This work has been developed independently from and is not endorsed by the International Baccalaureate Organization.</em></p>
+  <p class="ibo-disclaimer-marks">"International Baccalaureate®", "IB Diploma Programme®", "Bachillerato Internacional®" y "IB®" son marcas registradas de la International Baccalaureate Organization.</p>
+</aside>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <span><strong>Àlex Reyes</strong> &middot; Matemàtiques, docència i doctorat</span>
+      <span>Barcelona &middot; &copy; 2026 Àlex Reyes &middot; <a href="/assets/NOTICES.txt" style="color:inherit">Llicències</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){document.querySelector("nav").classList.toggle("open");}
+function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('theme',n);}
+</script>
+<script defer src="/assets/js/search.js?v=202612162107"></script>
+
+<script>
+// Si s'hi ha arribat des d'una unitat concreta, les migues hi tornen.
+(function(){var f=new URLSearchParams(location.search).get('from');if(!f)return;var a=document.getElementById('bc-apunts');if(a)a.href=a.href.split('#')[0]+'#'+encodeURIComponent(f);})();
+</script>
+<script defer src="/aula/ib-ai-hl/apuntes/u15-grafos/grafos.js?v=202612180930"></script>
+<script defer src="/aula/ib-ai-hl/apuntes/u09-markov/markov.js?v=202612180930"></script>
+<!-- diapos:start --><script defer src="/assets/js/diapositivas.js?v=202612180722" data-pdf="/ca/aula/ib-ai-hl/apuntes/u09-markov/examen/examen-diapositives.pdf"></script><!-- diapos:end -->
+</body>
+</html>

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en" data-versions="es=/aula/ib-ai-hl/apuntes/u09-markov/03-estado-estacionario/ ca=/ca/aula/ib-ai-hl/apuntes/u09-markov/03-estado-estacionario/ en=/en/aula/ib-ai-hl/apuntes/u09-markov/03-estado-estacionario/">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Steady state and the long run · Markov chains and eigenvalues · IB Math AI HL</title>
+<meta name="description" content="IB Math AI HL notes, Markov chains and eigenvalues: steady state Ts = s, regular chains, finding it by powers or by a system with the CG50, long-run interpretation and chains that do not settle, with a mini-app.">
+<meta name="robots" content="index, follow">
+<script>(function(){var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);else document.documentElement.setAttribute('data-theme','light');})();</script>
+<script src="/assets/js/lang-persist.js?v=202612162107"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous"></noscript>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="/style.css?v=202612162107">
+<link rel="stylesheet" href="/assets/css/aula.css?v=202612162107">
+<link rel="stylesheet" href="/assets/css/examenes.css?v=202612162107">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+/* Per ampliar: cada recurs amb la seva icona (vídeo o web interactiva). */
+.recursos ul { list-style: none; padding-left: 0; }
+.recursos li { display: grid; grid-template-columns: 1.6rem 1fr; column-gap: 0.4rem; align-items: start; margin: 0.45rem 0; }
+.recursos li a { font-weight: 500; }
+.rec-ic { width: 1.25rem; height: 1.25rem; margin-top: 0.1rem; color: var(--text-faint); grid-row: span 2; }
+.rec-video .rec-ic { color: #dc2626; }
+.rec-web .rec-ic { color: var(--ap-teoria); }
+.rec-meta { grid-column: 2; display: block; }
+/* Temari oficial, quadernet de fórmules i casos */
+.temario { font-size: 0.88rem; color: var(--text-soft); margin: -0.4rem 0 1.2rem; }
+.temario .tm { display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--ap-teoria); border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35rem; margin-right: 0.3rem; }
+.fb { font-size: 0.8rem; margin: -0.2rem 0 0.7rem; color: var(--text-soft); }
+.fb::before { display: inline-block; width: 1.1em; font-weight: 700; }
+.fb-si::before { content: "✓"; color: #15803d; }
+.fb-no::before { content: "!"; color: #b45309; }
+span.fb { display: inline; margin: 0 0 0 0.3rem; }
+td.fb-si, td.fb-no { font-weight: 600; white-space: nowrap; }
+td.fb-si { color: #15803d; } td.fb-no { color: #b45309; }
+h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+.caso-met { color: var(--text-soft); margin: 0.3rem 0 0.8rem; }
+.example-box h3 .tipo { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); margin-left: 0.4rem; }
+.formules-clau td:first-child { white-space: nowrap; }
+.ficha-prob .statement { margin-top: 0.6rem; }
+/* Mini-app d'intervals */
+.ch-mu { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-int { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-int.fora { stroke: #dc2626; }
+.ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
+.ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
+.ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
+/* Problemes d'examen: plegats com a targetes */
+.prob-card { border: 1px solid var(--border-strong); border-left: 4px solid #d97706; border-radius: 8px; margin: 0.8rem 0; background: var(--bg); }
+.prob-card > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.85rem 1rem; }
+.prob-card > summary::-webkit-details-marker { display: none; }
+.prob-card > summary::after { content: "▸"; grid-column: 2; grid-row: 1; color: var(--text-faint); transition: transform 0.15s; }
+.prob-card[open] > summary::after { transform: rotate(90deg); }
+.prob-card > summary:hover { background: var(--bg-hover); }
+.prob-card .pc-t { font-weight: 600; }
+.prob-card .pc-d { grid-column: 1; font-size: 0.88rem; color: var(--text-soft); }
+.prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
+.prob-card[open] > summary { border-bottom: 1px solid var(--border); }
+.prob-card > .statement { padding: 0.4rem 1rem 1rem; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
+p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
+.fb-comp::before { content: "+"; color: var(--text-faint); }
+td.fb-comp { color: var(--text-faint); font-weight: 600; white-space: nowrap; }
+/* Índex de la pàgina: una llista en dues columnes, sense caixes. */
+.dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
+.dist-index li { break-inside: avoid; margin: 0.15rem 0; }
+/* Per ampliar: llista d'enllaços amb el canal i la durada en gris. */
+.recursos { margin: 1.2rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
+.recursos h3 { font-size: 0.82rem; font-weight: 600; color: var(--text-soft); margin: 0 0 0.3rem; }
+.recursos ul { margin: 0; padding-left: 1.1rem; font-size: 0.92rem; }
+.recursos li { margin: 0.25rem 0; }
+.rec-meta { color: var(--text-faint); font-size: 0.84rem; }
+/* Mini-apps: un sol requadre neutre amb els controls, el gràfic i el resultat. */
+.mini-app { border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem 1rem 0.8rem; margin: 1rem 0 1.2rem; }
+.ma-ctls { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; align-items: center; margin-bottom: 0.4rem; font-size: 0.9rem; }
+.ma-ctl { display: flex; align-items: center; gap: 0.5rem; }
+.ma-ctl input[type=range] { width: 9rem; accent-color: var(--ap-teoria); }
+.ma-ctl input[type=text], .ma-ctl select, .ma-taula input { font: inherit; font-size: 0.9rem; padding: 0.2rem 0.4rem; border: 1px solid var(--border-strong); border-radius: 5px; background: var(--bg); color: var(--text); }
+.ma-lab { color: var(--text-soft); white-space: nowrap; }
+.ma-ctl { min-width: 0; max-width: 100%; }
+.ma-ctl select { min-width: 0; max-width: 100%; }
+.ma-lab b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ma-inv { margin-top: 0.3rem; }
+.ma-btn { padding: 0.25rem 0.8rem; font-size: 0.85rem; min-height: 0; height: auto; }
+.ma-svg { display: block; width: 100%; height: auto; max-height: 300px; }
+.ma-out { font-size: 0.9rem; color: var(--text-soft); line-height: 1.6; font-variant-numeric: tabular-nums; }
+.ma-out b { color: var(--ap-teoria-txt); }
+.ma-mal { color: var(--ap-compte-txt); }
+.ma-bien { color: var(--ap-exercici-txt); }
+.ma-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.5rem 1.5rem; }
+.ma-dos figure { margin: 0; }
+.ma-dos figcaption { font-size: 0.82rem; color: var(--text-faint); text-align: center; }
+.ma-taula { border-collapse: collapse; margin: 0 0 0.6rem; font-size: 0.9rem; display: block; max-width: 100%; overflow-x: auto; }
+.ma-taula th { text-align: left; padding: 0.2rem 0.6rem 0.2rem 0; color: var(--text-soft); font-weight: 500; white-space: nowrap; }
+.ma-taula td { padding: 0.15rem 0.2rem; }
+.ma-taula input { width: 3.6rem; text-align: center; }
+.ma-llegenda { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 2px; vertical-align: -1px; }
+.ma-ll-gris { background: var(--border-strong); }
+.ma-ll-on { background: var(--ap-teoria); opacity: 0.6; }
+/* SVG: colors del tema (gris neutre; índigo per al que es calcula). */
+.ch-eix { stroke: var(--text-faint); stroke-width: 1; }
+.ch-guia { stroke: var(--border); stroke-width: 1; }
+.ch-txt { fill: var(--text-faint); font-size: 11px; font-family: var(--font); }
+.ch-txt-on { fill: var(--ap-teoria-txt); }
+.ch-barra { fill: var(--border-strong); }
+.ch-barra.on { fill: var(--ap-teoria); }
+.ch-barra-clara { opacity: 0.8; }
+.ch-transp { opacity: 0.55; }
+.ch-corba { fill: none; stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-gris { stroke: var(--text-faint); stroke-dasharray: 4 3; }
+.ch-area { fill: var(--ap-teoria); opacity: 0.25; }
+.ch-mitjana { stroke: var(--ap-teoria); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-esgla { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-punt { fill: var(--ap-teoria); }
+.ch-punt-obert { fill: var(--bg); stroke: var(--ap-teoria); stroke-width: 1.5; }
+/* Taula de resum */
+.dist-taula-wrap { overflow-x: auto; }
+/* Una línia amb els passos de la CG50 dins d'una resolució */
+.cg-l { font-size: 0.9rem; color: var(--text-soft); }
+/* Una tecla de la CG50 */
+.cg { display: inline-block; font-family: var(--mono); font-size: 0.78em; padding: 0.05em 0.4em; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 4px; background: var(--bg); color: var(--text); white-space: nowrap; }
+.dist-taula { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.dist-taula th, .dist-taula td { padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+.dist-taula th { font-size: 0.82rem; color: var(--text-soft); font-weight: 600; }
+</style>
+<style>.apart > details > summary .stmt { flex: 1; overflow-x: auto; }
+/* Una fracció sola sobresurt uns px per sota de la línia; sense això, l'overflow-x hi posa una barra de desplaçament vertical. */
+.apart > details > summary .stmt { overflow-y: hidden; padding-bottom: 0.6em; margin-bottom: -0.6em; }
+.apart-solution > :first-child { margin-top: 0.2rem; }
+</style>
+<link rel="stylesheet" href="/assets/css/apunts.css?v=202612101907">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexreyes.es/en/aula/ib-ai-hl/apuntes/u09-markov/03-estado-estacionario/">
+<meta property="og:title" content="Steady state and the long run · Markov chains and eigenvalues · IB Math AI HL">
+<meta property="og:description" content="IB Math AI HL notes, Markov chains and eigenvalues: steady state Ts = s, regular chains, finding it by powers or by a system with the CG50, long-run interpretation and chains that do not settle, with a mini-app.">
+<meta property="og:image" content="https://alexreyes.es/og-image.jpg">
+<meta property="og:site_name" content="alexreyes.es">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Steady state and the long run · Markov chains and eigenvalues · IB Math AI HL">
+<meta name="twitter:description" content="IB Math AI HL notes, Markov chains and eigenvalues: steady state Ts = s, regular chains, finding it by powers or by a system with the CG50, long-run interpretation and chains that do not settle, with a mini-app.">
+<meta name="twitter:image" content="https://alexreyes.es/og-image.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://alexreyes.es/en/"}, {"@type": "ListItem", "position": 2, "name": "Teaching", "item": "https://alexreyes.es/en/docencia/"}, {"@type": "ListItem", "position": 3, "name": "IB Math AI", "item": "https://alexreyes.es/en/docencia/ib-ai/"}, {"@type": "ListItem", "position": 4, "name": "Markov chains and eigenvalues", "item": "https://alexreyes.es/en/aula/ib-ai-hl/apuntes/u09-markov/"}, {"@type": "ListItem", "position": 5, "name": "Steady state and the long run", "item": "https://alexreyes.es/en/aula/ib-ai-hl/apuntes/u09-markov/03-estado-estacionario/"}]}, {"@type": "LearningResource", "name": "Steady state and the long run", "url": "https://alexreyes.es/en/aula/ib-ai-hl/apuntes/u09-markov/03-estado-estacionario/", "inLanguage": "en", "learningResourceType": "Apuntes", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Àlex Reyes", "url": "https://alexreyes.es/cv/"}, "publisher": {"@type": "Person", "name": "Àlex Reyes"}, "description": "IB Math AI HL notes, Markov chains and eigenvalues: steady state Ts = s, regular chains, finding it by powers or by a system with the CG50, long-run interpretation and chains that do not settle, with a mini-app."}]}</script>
+<link rel="canonical" href="https://alexreyes.es/en/aula/ib-ai-hl/apuntes/u09-markov/03-estado-estacionario/">
+<link rel="alternate" hreflang="es" href="https://alexreyes.es/aula/ib-ai-hl/apuntes/u09-markov/03-estado-estacionario/">
+<link rel="alternate" hreflang="ca" href="https://alexreyes.es/ca/aula/ib-ai-hl/apuntes/u09-markov/03-estado-estacionario/">
+<link rel="alternate" hreflang="en" href="https://alexreyes.es/en/aula/ib-ai-hl/apuntes/u09-markov/03-estado-estacionario/">
+<link rel="alternate" hreflang="x-default" href="https://alexreyes.es/aula/ib-ai-hl/apuntes/u09-markov/03-estado-estacionario/">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav>
+  <div class="nav-inner">
+    <a href="/en/" class="nav-brand">alexreyes.es</a>
+    <div class="nav-links">
+      <a href="/en/docencia/" class="nav-active">Teaching</a>
+      <a href="/en/doctorado/">PhD</a>
+      <a href="/en/notas/">Outreach</a>
+      <a href="/en/cv/">CV</a>
+      <a href="/en/contacto/">Contact</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-sw"><a href="/aula/ib-ai-hl/apuntes/u09-markov/03-estado-estacionario/">ES</a><span class="lang-sep">&middot;</span><a href="/ca/aula/ib-ai-hl/apuntes/u09-markov/03-estado-estacionario/">CA</a><span class="lang-sep">&middot;</span><a href="/en/aula/ib-ai-hl/apuntes/u09-markov/03-estado-estacionario/" class="lang-active">EN</a></div>
+      <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="container" style="padding-top:1.5rem;padding-bottom:5rem">
+
+    <div class="breadcrumb">
+      <a href="/en/">Home</a><span class="sep">/</span>
+      <a href="/en/docencia/">Teaching</a><span class="sep">/</span>
+      <a href="/en/docencia/ib-ai/">IB Math AI</a><span class="sep">/</span>
+      <a id="bc-apunts" href="/en/aula/ib-ai-hl/apuntes/#u09-matrices">Notes</a><span class="sep">/</span>
+      <a href="/en/aula/ib-ai-hl/apuntes/u09-markov/">Markov chains and eigenvalues</a><span class="sep">/</span>
+      <span class="current">Steady state and the long run</span>
+    </div>
+
+    <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
+      <div class="apunt-meta-row">
+        <span class="section-label">IB Math AI HL · U09 · Markov chains and eigenvalues</span>
+        <span class="tag tag-orange">AHL 4.19 · Unit theory</span>
+      </div>
+      <h1 style="margin:0">Steady state and the long run</h1>
+      <p style="color:var(--text-soft);margin:0.5rem 0 0;font-size:0.95rem">If the chain is regular, $s_n$ approaches a state $s$ that no longer changes, $Ts=s$, whatever the start. It is found with powers or with a system.</p>
+    </div>
+    <!-- pdf-toolbar: off -->
+
+    <article class="question-block" style="border:none;padding:0;background:none">
+
+      <section class="apunt-section">
+        <p class="temario"><span class="tm">AHL 4.19</span> Regular Markov chains. Calculation of steady state and long-term probabilities by repeated multiplication of the transition matrix or by solving a system of linear equations.</p>
+
+        <div class="def-box">
+          <h3>Steady state</h3>
+          <p>A probability vector $s$ is a <b>steady state</b> if $$Ts=s,\qquad s_1+s_2+\dots=1$$ If the system is in $s$, at the next step it is still in $s$: what flows into and out of each state balances.</p>
+        </div>
+
+        <div class="prop-box">
+          <h3>Regular chains</h3>
+          <p>A chain is <b>regular</b> if some power $T^k$ has <b>all</b> entries positive (any state can be reached from any state in $k$ steps). Then:</p><ul><li>there is a unique steady state $s$;</li><li>$s_n\to s$ whatever $s_0$;</li><li>every column of $T^n$ approaches $s$.</li></ul><p>That is why $s$ gives the <b>long-term probabilities</b> and the <b>proportion of time</b> spent in each state.</p><p class="fb fb-no">It is not in the booklet; it is in the syllabus.</p>
+        </div>
+
+        <div class="tip-box">
+          <h3>Two ways with the CG50</h3>
+          <ol><li><b>Powers:</b> Mat A = $T$; Mat A <span class="cg">^</span> $50$ <span class="cg">EXE</span>. If every column is the same, each one is $s$.</li><li><b>System:</b> write $Ts=s$ equation by equation, drop one (there is always one too many) and put $s_1+s_2+\dots=1$ in its place. MENU EQUA → Simultaneous, with as many unknowns as states.</li></ol><p>With amounts, multiply $s$ by the total.</p>
+        </div>
+        <div class="mini-app" data-app="cadena" data-c='{"estados":["A","B","C"],"T":[[0.85,0.15,0.2],[0.1,0.75,0.2],[0.05,0.1,0.6]],"s0":[5000,3000,2000],"n":10,"nmax":25,"total":1}'></div>
+
+        <div class="tip-box invest">
+          <h3>Explore with the mini-app</h3>
+          <ul><li>These are the three companies, with $10\,000$ customers. Raise $n$ to $25$: the bars fill the dashed outline, which is the steady state.</li><li>Change the initial state (for example, everyone in C: $0,\ 0,\ 10000$). The limit does not change: the chain is regular.</li><li>Put a $1$ on C’s diagonal and zeros in the rest of its column: C no longer loses anyone. What happens in the long run?</li></ul>
+        </div>
+
+        <div class="tip-box">
+          <h3>Exam hints</h3>
+          <ul><li>Write out the whole system, with the equation $s_1+s_2+\dots=1$; without it there are infinitely many solutions.</li><li>“In the long run”, “in the long term”, “after many years” all ask for the steady state. Give the answer in context: “it is sunny on $44\%$ of days”.</li><li>If asked to justify that there is a steady state, say that the chain is regular (all the probabilities in $T$, or in a power of it, are positive).</li></ul>
+        </div>
+
+        <p class="niveles">Each example shows its level, measured like IB questions: <b>level 1</b>, one direct step (writing the matrix, reading off a probability, 1–2 marks); <b>level 2</b>, a complete calculation with the CG50 or by hand (a future state, the steady state, the eigenvalues; 3–4 marks); <b>level 3</b>, several chained steps, an unknown value or a decision in context (5 marks or more, Paper 2 style).</p>
+
+        <h3 class="caso">Case 1 · $2\times2$ by hand</h3>
+        <p class="caso-met">One equation from $Ts=s$ and the sum.</p>
+
+        <div class="example-box">
+          <h3>Example 1 · The gym in the long run <span class="nivel n2" title="Level 2">Level 2 ●●○</span></h3>
+          <p>With $T=\begin{pmatrix}0.8 & 0.3\\0.2 & 0.7\end{pmatrix}$ (A goes, N does not), find the steady state. The gym has $900$ members: how many will go in a typical week, in the long run?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p>$Ts=s$ with $s=(a,\ b)$: $0.8a+0.3b=a$, that is $0.3b=0.2a$. With $a+b=1$: $a=0.6$, $b=0.4$.</p><p>$s=(0.6,\ 0.4)$: in the long run $60\%$ go, about $0.6\cdot900=540$ members a week.</p>
+              <div class="final">$s=(0.6,\ 0.4)$; $540$ members</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Case 2 · $3\times3$ with the CG50</h3>
+        <p class="caso-met">Powers or a system; both give the same.</p>
+
+        <div class="example-box">
+          <h3>Example 2 · How many sunny days a year? <span class="nivel n2" title="Level 2">Level 2 ●●○</span></h3>
+          <p>With the weather model, $$T=\begin{array}{c|ccc} & \text{S} & \text{N} & \text{L}\\ \hline \text{S} & 0.6 & 0.4 & 0.2 \\ \text{N} & 0.3 & 0.3 & 0.4 \\ \text{L} & 0.1 & 0.3 & 0.4\end{array}$$ find the steady state and estimate how many sunny days there are in a year.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p><b>System</b> ($s=(x,\ y,\ z)$): $0.6x+0.4y+0.2z=x$, $0.3x+0.3y+0.4z=y$, $x+y+z=1$. EQUA gives $x=\tfrac{15}{34}$, $y=\tfrac{11}{34}$, $z=\tfrac{8}{34}$.</p><p><b>Powers:</b> Mat A ^ 50 has all three columns equal to $(0.441,\ 0.324,\ 0.235)$.</p><p>Sunny days: $365\cdot\tfrac{15}{34}\approx161$.</p>
+              <div class="final">$s\approx(0.441,\ 0.324,\ 0.235)$; about $161$ days</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Case 3 · Deciding with the long run</h3>
+        <p class="caso-met">The steady state times the total, then the calculation the context needs.</p>
+
+        <div class="example-box">
+          <h3>Example 3 · Is it good for company A? <span class="nivel n3" title="Level 3">Level 3 ●●●</span></h3>
+          <p>With the three companies ($10\,000$ customers, the matrix of section 1), monthly fees are €$20$ at A, €$18$ at B and €$15$ at C. a) How many customers will each have in the long run? b) How much will A take in per month in the long run, and how much more than now, with its $5000$ customers? c) A consultancy says that “in the long run A will have more than half the market”. Is it right?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> $s=\left(\tfrac{32}{61},\ \tfrac{20}{61},\ \tfrac{9}{61}\right)\approx(0.5246,\ 0.3279,\ 0.1475)$; times $10\,000$: about $5246$, $3279$ and $1475$ customers.</p><p><b>b)</b> $5246\cdot20\approx104\,918$ € a month, against $5000\cdot20=100\,000$ €: about €$4918$ more.</p><p><b>c)</b> Yes: $52.5\%>50\%$, though only just; a small change in the probabilities could change it.</p>
+              <div class="final">a) $5246$, $3279$, $1475$; b) about €$104\,918$/month; c) yes, just</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Case 4 · When it does not settle</h3>
+        <p class="caso-met">If the chain is not regular, there may be a steady state that is never reached.</p>
+
+        <div class="example-box">
+          <h3>Example 4 · Two shifts <span class="nivel n2" title="Level 2">Level 2 ●●○</span></h3>
+          <p>A nurse alternates the day shift (D) and the night shift (N) every week, without exception: $T=\begin{pmatrix}0 & 1\\1 & 0\end{pmatrix}$. a) Check that $s=(0.5,\ 0.5)$ satisfies $Ts=s$. b) If she is on the day shift this week, does $s_n$ approach $s$? c) Is the chain regular?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> $Ts=(0.5,\ 0.5)=s$.</p><p><b>b)</b> No: $s_0=(1,\ 0)$, $s_1=(0,\ 1)$, $s_2=(1,\ 0)$… it jumps for ever and tends to nothing. Even so, over time she works half the weeks on days: $s$ is still the proportion of time.</p><p><b>c)</b> No: $T^k$ is $T$ or the identity, always with zeros.</p>
+              <div class="final">b) no, it alternates; c) not regular</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Case 5 · An unknown value</h3>
+        <p class="caso-met">Write the steady state with the unknown and set it equal to the given value.</p>
+
+        <div class="example-box">
+          <h3>Example 5 · Shared bikes <span class="nivel n3" title="Level 3">Level 3 ●●●</span></h3>
+          <p>A bike-sharing scheme models its members each month: A (uses the bike) or B (does not). Of those who use it, a proportion $p$ stop the next month; of those who do not, $20\%$ come back. The scheme wants $40\%$ of members to use it in the long run. What value of $p$ does it need?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Show the solution</span></summary>
+            <div class="apart-solution">
+              <p>$T=\begin{pmatrix}1-p & 0.2\\p & 0.8\end{pmatrix}$. From $Ts=s$ with $s=(a,\ 1-a)$: $(1-p)a+0.2(1-a)=a$, so $pa=0.2(1-a)$ and $a=\dfrac{0.2}{p+0.2}$.</p><p>$\dfrac{0.2}{p+0.2}=0.4\Rightarrow p+0.2=0.5\Rightarrow p=0.3$: at most $30\%$ dropping out each month (with fewer, the proportion rises above $40\%$).</p>
+              <div class="final">$p=0.3$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="recursos">
+          <h3>Further reading</h3>
+          <ul>
+            <li class="rec-web"><svg class="rec-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 20h6M12 16v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10.5 8.2l4 2.3-4 2.3z" fill="currentColor"/></svg><a href="https://www.savemyexams.com/dp/maths_hl/ib/ai/21/revision-notes/statistics-and-probability/transition-matrices-and-markov-chains/steady-state-and-long-term-probabilities" target="_blank" rel="noopener">Steady state & long-term probabilities, AI HL</a><span class="rec-meta">Save My Exams</span></li>
+            <li class="rec-web"><svg class="rec-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 20h6M12 16v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10.5 8.2l4 2.3-4 2.3z" fill="currentColor"/></svg><a href="https://setosa.io/ev/markov-chains/" target="_blank" rel="noopener">Markov Chains, explained visually</a><span class="rec-meta">Setosa</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <nav class="exam-nav" id="apunt-nav" aria-label="Notes navigation" style="margin-top:2.5rem">
+        <a class="prev" href="/en/aula/ib-ai-hl/apuntes/u09-markov/02-estados-futuros/" title="2. Future states: powers of the matrix">&larr; 2. Future states: powers of the matrix</a>
+        <a class="index" href="/en/aula/ib-ai-hl/apuntes/u09-markov/">Contents</a>
+        <a class="next" href="/en/aula/ib-ai-hl/apuntes/u09-markov/04-valores-propios/" title="4. Eigenvalues and eigenvectors">4. Eigenvalues and eigenvectors &rarr;</a>
+      </nav>
+
+    </article>
+
+  </div>
+
+  <aside class="ibo-disclaimer">
+  <p><strong>Aviso · Notice:</strong> Este material ha sido desarrollado de forma independiente y no está aprobado, patrocinado ni endorsado por la International Baccalaureate Organization. <em>This work has been developed independently from and is not endorsed by the International Baccalaureate Organization.</em></p>
+  <p class="ibo-disclaimer-marks">"International Baccalaureate®", "IB Diploma Programme®", "Bachillerato Internacional®" y "IB®" son marcas registradas de la International Baccalaureate Organization.</p>
+</aside>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <span><strong>Àlex Reyes</strong> &middot; Mathematics, teaching and PhD</span>
+      <span>Barcelona &middot; &copy; 2026 Àlex Reyes &middot; <a href="/assets/NOTICES.txt" style="color:inherit">Licences</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){document.querySelector("nav").classList.toggle("open");}
+function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('theme',n);}
+</script>
+<script defer src="/assets/js/search.js?v=202612162107"></script>
+
+<script>
+// Si s'hi ha arribat des d'una unitat concreta, les migues hi tornen.
+(function(){var f=new URLSearchParams(location.search).get('from');if(!f)return;var a=document.getElementById('bc-apunts');if(a)a.href=a.href.split('#')[0]+'#'+encodeURIComponent(f);})();
+</script>
+<script defer src="/aula/ib-ai-hl/apuntes/u15-grafos/grafos.js?v=202612180930"></script>
+<script defer src="/aula/ib-ai-hl/apuntes/u09-markov/markov.js?v=202612180930"></script>
+<!-- diapos:start --><script defer src="/assets/js/diapositivas.js?v=202612180722" data-pdf="/en/aula/ib-ai-hl/apuntes/u09-markov/03-estado-estacionario/03-estado-estacionario-slides.pdf"></script><!-- diapos:end -->
+</body>
+</html>
