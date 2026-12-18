@@ -77,7 +77,6 @@ trilingual_paths = [
         '/docencia/juegos/levitron/',
         '/docencia/juegos/pajaro-carpintero/',
         '/docencia/juegos/secciones-conicas/',
-        '/docencia/juegos/elefante-rampa/',
         '/docencia/juegos/pitagoras/',
         '/docencia/juegos/infinitos-primos/',
         '/docencia/juegos/formula-euler/',
