@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es" data-versions="es=/aula/ib-ai-hl/apuntes/u09-markov/02-estados-futuros/ ca=/ca/aula/ib-ai-hl/apuntes/u09-markov/02-estados-futuros/ en=/en/aula/ib-ai-hl/apuntes/u09-markov/02-estados-futuros/">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estados futuros: potencias de la matriz · Cadenas de Markov y valores propios · IB Math AI HL</title>
+<meta name="description" content="Apuntes de IB Math AI HL, cadenas de Markov y valores propios: estado después de n pasos con s_n = T^n s_0, significado de T^n, cantidades y probabilidades, secuencias concretas y la CG50, con mini-app.">
+<meta name="robots" content="index, follow">
+<script>(function(){var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);else document.documentElement.setAttribute('data-theme','light');})();</script>
+<script src="/assets/js/lang-persist.js?v=202612162107"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous"></noscript>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="/style.css?v=202612162107">
+<link rel="stylesheet" href="/assets/css/aula.css?v=202612162107">
+<link rel="stylesheet" href="/assets/css/examenes.css?v=202612162107">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+/* Per ampliar: cada recurs amb la seva icona (vídeo o web interactiva). */
+.recursos ul { list-style: none; padding-left: 0; }
+.recursos li { display: grid; grid-template-columns: 1.6rem 1fr; column-gap: 0.4rem; align-items: start; margin: 0.45rem 0; }
+.recursos li a { font-weight: 500; }
+.rec-ic { width: 1.25rem; height: 1.25rem; margin-top: 0.1rem; color: var(--text-faint); grid-row: span 2; }
+.rec-video .rec-ic { color: #dc2626; }
+.rec-web .rec-ic { color: var(--ap-teoria); }
+.rec-meta { grid-column: 2; display: block; }
+/* Temari oficial, quadernet de fórmules i casos */
+.temario { font-size: 0.88rem; color: var(--text-soft); margin: -0.4rem 0 1.2rem; }
+.temario .tm { display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--ap-teoria); border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35rem; margin-right: 0.3rem; }
+.fb { font-size: 0.8rem; margin: -0.2rem 0 0.7rem; color: var(--text-soft); }
+.fb::before { display: inline-block; width: 1.1em; font-weight: 700; }
+.fb-si::before { content: "✓"; color: #15803d; }
+.fb-no::before { content: "!"; color: #b45309; }
+span.fb { display: inline; margin: 0 0 0 0.3rem; }
+td.fb-si, td.fb-no { font-weight: 600; white-space: nowrap; }
+td.fb-si { color: #15803d; } td.fb-no { color: #b45309; }
+h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+.caso-met { color: var(--text-soft); margin: 0.3rem 0 0.8rem; }
+.example-box h3 .tipo { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); margin-left: 0.4rem; }
+.formules-clau td:first-child { white-space: nowrap; }
+.ficha-prob .statement { margin-top: 0.6rem; }
+/* Mini-app d'intervals */
+.ch-mu { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-int { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-int.fora { stroke: #dc2626; }
+.ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
+.ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
+.ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
+/* Problemes d'examen: plegats com a targetes */
+.prob-card { border: 1px solid var(--border-strong); border-left: 4px solid #d97706; border-radius: 8px; margin: 0.8rem 0; background: var(--bg); }
+.prob-card > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.85rem 1rem; }
+.prob-card > summary::-webkit-details-marker { display: none; }
+.prob-card > summary::after { content: "▸"; grid-column: 2; grid-row: 1; color: var(--text-faint); transition: transform 0.15s; }
+.prob-card[open] > summary::after { transform: rotate(90deg); }
+.prob-card > summary:hover { background: var(--bg-hover); }
+.prob-card .pc-t { font-weight: 600; }
+.prob-card .pc-d { grid-column: 1; font-size: 0.88rem; color: var(--text-soft); }
+.prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
+.prob-card[open] > summary { border-bottom: 1px solid var(--border); }
+.prob-card > .statement { padding: 0.4rem 1rem 1rem; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
+p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
+.fb-comp::before { content: "+"; color: var(--text-faint); }
+td.fb-comp { color: var(--text-faint); font-weight: 600; white-space: nowrap; }
+/* Índex de la pàgina: una llista en dues columnes, sense caixes. */
+.dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
+.dist-index li { break-inside: avoid; margin: 0.15rem 0; }
+/* Per ampliar: llista d'enllaços amb el canal i la durada en gris. */
+.recursos { margin: 1.2rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
+.recursos h3 { font-size: 0.82rem; font-weight: 600; color: var(--text-soft); margin: 0 0 0.3rem; }
+.recursos ul { margin: 0; padding-left: 1.1rem; font-size: 0.92rem; }
+.recursos li { margin: 0.25rem 0; }
+.rec-meta { color: var(--text-faint); font-size: 0.84rem; }
+/* Mini-apps: un sol requadre neutre amb els controls, el gràfic i el resultat. */
+.mini-app { border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem 1rem 0.8rem; margin: 1rem 0 1.2rem; }
+.ma-ctls { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; align-items: center; margin-bottom: 0.4rem; font-size: 0.9rem; }
+.ma-ctl { display: flex; align-items: center; gap: 0.5rem; }
+.ma-ctl input[type=range] { width: 9rem; accent-color: var(--ap-teoria); }
+.ma-ctl input[type=text], .ma-ctl select, .ma-taula input { font: inherit; font-size: 0.9rem; padding: 0.2rem 0.4rem; border: 1px solid var(--border-strong); border-radius: 5px; background: var(--bg); color: var(--text); }
+.ma-lab { color: var(--text-soft); white-space: nowrap; }
+.ma-ctl { min-width: 0; max-width: 100%; }
+.ma-ctl select { min-width: 0; max-width: 100%; }
+.ma-lab b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ma-inv { margin-top: 0.3rem; }
+.ma-btn { padding: 0.25rem 0.8rem; font-size: 0.85rem; min-height: 0; height: auto; }
+.ma-svg { display: block; width: 100%; height: auto; max-height: 300px; }
+.ma-out { font-size: 0.9rem; color: var(--text-soft); line-height: 1.6; font-variant-numeric: tabular-nums; }
+.ma-out b { color: var(--ap-teoria-txt); }
+.ma-mal { color: var(--ap-compte-txt); }
+.ma-bien { color: var(--ap-exercici-txt); }
+.ma-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.5rem 1.5rem; }
+.ma-dos figure { margin: 0; }
+.ma-dos figcaption { font-size: 0.82rem; color: var(--text-faint); text-align: center; }
+.ma-taula { border-collapse: collapse; margin: 0 0 0.6rem; font-size: 0.9rem; display: block; max-width: 100%; overflow-x: auto; }
+.ma-taula th { text-align: left; padding: 0.2rem 0.6rem 0.2rem 0; color: var(--text-soft); font-weight: 500; white-space: nowrap; }
+.ma-taula td { padding: 0.15rem 0.2rem; }
+.ma-taula input { width: 3.6rem; text-align: center; }
+.ma-llegenda { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 2px; vertical-align: -1px; }
+.ma-ll-gris { background: var(--border-strong); }
+.ma-ll-on { background: var(--ap-teoria); opacity: 0.6; }
+/* SVG: colors del tema (gris neutre; índigo per al que es calcula). */
+.ch-eix { stroke: var(--text-faint); stroke-width: 1; }
+.ch-guia { stroke: var(--border); stroke-width: 1; }
+.ch-txt { fill: var(--text-faint); font-size: 11px; font-family: var(--font); }
+.ch-txt-on { fill: var(--ap-teoria-txt); }
+.ch-barra { fill: var(--border-strong); }
+.ch-barra.on { fill: var(--ap-teoria); }
+.ch-barra-clara { opacity: 0.8; }
+.ch-transp { opacity: 0.55; }
+.ch-corba { fill: none; stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-gris { stroke: var(--text-faint); stroke-dasharray: 4 3; }
+.ch-area { fill: var(--ap-teoria); opacity: 0.25; }
+.ch-mitjana { stroke: var(--ap-teoria); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-esgla { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-punt { fill: var(--ap-teoria); }
+.ch-punt-obert { fill: var(--bg); stroke: var(--ap-teoria); stroke-width: 1.5; }
+/* Taula de resum */
+.dist-taula-wrap { overflow-x: auto; }
+/* Una línia amb els passos de la CG50 dins d'una resolució */
+.cg-l { font-size: 0.9rem; color: var(--text-soft); }
+/* Una tecla de la CG50 */
+.cg { display: inline-block; font-family: var(--mono); font-size: 0.78em; padding: 0.05em 0.4em; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 4px; background: var(--bg); color: var(--text); white-space: nowrap; }
+.dist-taula { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.dist-taula th, .dist-taula td { padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+.dist-taula th { font-size: 0.82rem; color: var(--text-soft); font-weight: 600; }
+</style>
+<style>.apart > details > summary .stmt { flex: 1; overflow-x: auto; }
+/* Una fracció sola sobresurt uns px per sota de la línia; sense això, l'overflow-x hi posa una barra de desplaçament vertical. */
+.apart > details > summary .stmt { overflow-y: hidden; padding-bottom: 0.6em; margin-bottom: -0.6em; }
+.apart-solution > :first-child { margin-top: 0.2rem; }
+</style>
+<link rel="stylesheet" href="/assets/css/apunts.css?v=202612101907">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexreyes.es/aula/ib-ai-hl/apuntes/u09-markov/02-estados-futuros/">
+<meta property="og:title" content="Estados futuros: potencias de la matriz · Cadenas de Markov y valores propios · IB Math AI HL">
+<meta property="og:description" content="Apuntes de IB Math AI HL, cadenas de Markov y valores propios: estado después de n pasos con s_n = T^n s_0, significado de T^n, cantidades y probabilidades, secuencias concretas y la CG50, con mini-app.">
+<meta property="og:image" content="https://alexreyes.es/og-image.jpg">
+<meta property="og:site_name" content="alexreyes.es">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Estados futuros: potencias de la matriz · Cadenas de Markov y valores propios · IB Math AI HL">
+<meta name="twitter:description" content="Apuntes de IB Math AI HL, cadenas de Markov y valores propios: estado después de n pasos con s_n = T^n s_0, significado de T^n, cantidades y probabilidades, secuencias concretas y la CG50, con mini-app.">
+<meta name="twitter:image" content="https://alexreyes.es/og-image.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://alexreyes.es/"}, {"@type": "ListItem", "position": 2, "name": "Docencia", "item": "https://alexreyes.es/docencia/"}, {"@type": "ListItem", "position": 3, "name": "IB Math AI", "item": "https://alexreyes.es/docencia/ib-ai/"}, {"@type": "ListItem", "position": 4, "name": "Cadenas de Markov y valores propios", "item": "https://alexreyes.es/aula/ib-ai-hl/apuntes/u09-markov/"}, {"@type": "ListItem", "position": 5, "name": "Estados futuros: potencias de la matriz", "item": "https://alexreyes.es/aula/ib-ai-hl/apuntes/u09-markov/02-estados-futuros/"}]}, {"@type": "LearningResource", "name": "Estados futuros: potencias de la matriz", "url": "https://alexreyes.es/aula/ib-ai-hl/apuntes/u09-markov/02-estados-futuros/", "inLanguage": "es", "learningResourceType": "Apuntes", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Àlex Reyes", "url": "https://alexreyes.es/cv/"}, "publisher": {"@type": "Person", "name": "Àlex Reyes"}, "description": "Apuntes de IB Math AI HL, cadenas de Markov y valores propios: estado después de n pasos con s_n = T^n s_0, significado de T^n, cantidades y probabilidades, secuencias concretas y la CG50, con mini-app."}]}</script>
+<link rel="canonical" href="https://alexreyes.es/aula/ib-ai-hl/apuntes/u09-markov/02-estados-futuros/">
+<link rel="alternate" hreflang="es" href="https://alexreyes.es/aula/ib-ai-hl/apuntes/u09-markov/02-estados-futuros/">
+<link rel="alternate" hreflang="ca" href="https://alexreyes.es/ca/aula/ib-ai-hl/apuntes/u09-markov/02-estados-futuros/">
+<link rel="alternate" hreflang="en" href="https://alexreyes.es/en/aula/ib-ai-hl/apuntes/u09-markov/02-estados-futuros/">
+<link rel="alternate" hreflang="x-default" href="https://alexreyes.es/aula/ib-ai-hl/apuntes/u09-markov/02-estados-futuros/">
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-brand">alexreyes.es</a>
+    <div class="nav-links">
+      <a href="/docencia/" class="nav-active">Docencia</a>
+      <a href="/doctorado/">Doctorado</a>
+      <a href="/notas/">Divulgación</a>
+      <a href="/cv/">CV</a>
+      <a href="/contacto/">Contacto</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-sw"><a href="/aula/ib-ai-hl/apuntes/u09-markov/02-estados-futuros/" class="lang-active">ES</a><span class="lang-sep">&middot;</span><a href="/ca/aula/ib-ai-hl/apuntes/u09-markov/02-estados-futuros/">CA</a><span class="lang-sep">&middot;</span><a href="/en/aula/ib-ai-hl/apuntes/u09-markov/02-estados-futuros/">EN</a></div>
+      <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="container" style="padding-top:1.5rem;padding-bottom:5rem">
+
+    <div class="breadcrumb">
+      <a href="/">Inicio</a><span class="sep">/</span>
+      <a href="/docencia/">Docencia</a><span class="sep">/</span>
+      <a href="/docencia/ib-ai/">IB Math AI</a><span class="sep">/</span>
+      <a id="bc-apunts" href="/aula/ib-ai-hl/apuntes/#u09-matrices">Apuntes</a><span class="sep">/</span>
+      <a href="/aula/ib-ai-hl/apuntes/u09-markov/">Cadenas de Markov y valores propios</a><span class="sep">/</span>
+      <span class="current">Estados futuros: potencias de la matriz</span>
+    </div>
+
+    <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
+      <div class="apunt-meta-row">
+        <span class="section-label">IB Math AI HL · U09 · Cadenas de Markov y valores propios</span>
+        <span class="tag tag-orange">TANS 4.19 · Teoría de la unidad</span>
+      </div>
+      <h1 style="margin:0">Estados futuros: potencias de la matriz</h1>
+      <p style="color:var(--text-soft);margin:0.5rem 0 0;font-size:0.95rem">Después de $n$ pasos, $s_n=T^ns_0$. Los elementos de $T^n$ son las probabilidades de ir de un estado a otro en $n$ pasos.</p>
+    </div>
+    <!-- pdf-toolbar: off -->
+
+    <article class="question-block" style="border:none;padding:0;background:none">
+
+      <section class="apunt-section">
+        <p class="temario"><span class="tm">TANS 4.19</span> Potencias de las matrices de transición.</p>
+
+        <div class="prop-box">
+          <h3>Estado después de $n$ pasos</h3>
+          $$s_n=T^ns_0$$<p>Cada paso multiplica por $T$: $s_1=Ts_0$, $s_2=Ts_1=T^2s_0$, y así sucesivamente. También $s_{n+1}=Ts_n$.</p><p class="fb fb-si">Está en el cuadernillo (4.19): $T^ns_0=s_n$, donde $s_0$ es el estado inicial.</p>
+        </div>
+
+        <div class="prop-box">
+          <h3>Qué dice $T^n$</h3>
+          <p>$(T^n)_{ij}=P(\text{estar en } i \text{ después de } n \text{ pasos}\mid\text{empezar en } j)$. La columna $j$ de $T^n$ es el estado después de $n$ pasos si se empieza seguro en $j$. Por eso cada columna de $T^n$ también suma $1$.</p><p>Para $n=2$ es el árbol de probabilidades: $(T^2)_{ij}=\sum_k t_{ik}t_{kj}$, la suma de todos los caminos $j\to k\to i$.</p>
+        </div>
+
+        <div class="tip-box">
+          <h3>Con la CG50</h3>
+          <p>MENU Run-Matrix → <span class="cg">MATRIX</span>: Mat A = $T$, Mat B = $s_0$ (una columna). Luego Mat A <span class="cg">^</span> $n$ × Mat B <span class="cg">EXE</span> da $s_n$, y Mat A <span class="cg">^</span> $n$ <span class="cg">EXE</span> da $T^n$. Para ver muchos pasos seguidos: Ans es el último resultado, así que Mat A × Ans <span class="cg">EXE</span> <span class="cg">EXE</span> … avanza paso a paso.</p>
+        </div>
+        <div class="mini-app" data-app="cadena" data-c='{"estados":["S","N","L"],"T":[[0.6,0.4,0.2],[0.3,0.3,0.4],[0.1,0.3,0.4]],"s0":[1,0,0],"n":2,"nmax":12}'></div>
+
+        <div class="tip-box invest">
+          <h3>Investiga con la mini-app</h3>
+          <ul><li>Hoy hace sol: $s_0=(1;\ 0;\ 0)$. Mueve $n$ de $1$ a $3$ y compara $s_n$ con la primera columna de $T^n$ en los ejemplos.</li><li>Empieza con lluvia, $s_0=(0;\ 0;\ 1)$. ¿A partir de qué $n$ ya casi no se nota cómo empezó?</li><li>Mira el gráfico de abajo: las tres curvas se van aplanando. Es lo que estudia el apartado 3.</li></ul>
+        </div>
+
+        <div class="tip-box">
+          <h3>Consejos de examen</h3>
+          <ul><li>Escribe la expresión antes del número: «$s_3=T^3s_0$» o «$(T^3)_{LS}$» da el punto de método aunque te equivoques en la calculadora.</li><li>Lee bien qué piden: «estar en L el día 3» es $T^3$; «sol mañana <b>y</b> lluvia pasado mañana» es un camino concreto, un producto de dos probabilidades, no una potencia.</li><li>Con cantidades, redondea al final y comprueba que el total se conserva.</li></ul>
+        </div>
+
+        <p class="niveles">Cada ejemplo lleva su nivel, medido como las preguntas del IB: <b>nivel 1</b>, un paso directo (escribir la matriz, leer una probabilidad, 1–2 puntos); <b>nivel 2</b>, un cálculo completo con la CG50 o a mano (un estado futuro, el estado estacionario, los valores propios; 3–4 puntos); <b>nivel 3</b>, varios pasos encadenados, un dato desconocido o una decisión en el contexto (5 puntos o más, tipo Prueba 2).</p>
+
+        <h3 class="caso">Caso 1 · Probabilidad después de $n$ pasos</h3>
+        <p class="caso-met">Si se sabe dónde empieza, es un elemento de $T^n$: fila = donde acaba, columna = donde empieza.</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 1 · Dentro de dos semanas <span class="nivel n1" title="Nivel 1">Nivel 1 ●○○</span></h3>
+          <p>Con el gimnasio del apartado 1, $T=\begin{pmatrix}0{,}8 & 0{,}3\\0{,}2 & 0{,}7\end{pmatrix}$, una socia va esta semana. ¿Cuál es la probabilidad de que vaya dentro de dos semanas? Hazlo con un árbol y con $T^2$.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <p>Árbol: A→A→A $0{,}8\cdot0{,}8=0{,}64$; A→N→A $0{,}2\cdot0{,}3=0{,}06$. Suma $0{,}70$.</p>$$T^2=\begin{pmatrix}0{,}7 & 0{,}45\\0{,}3 & 0{,}55\end{pmatrix}$$<p>El elemento fila A, columna A es $0{,}70$: lo mismo.</p>
+              <div class="final">$0{,}7$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="example-box">
+          <h3>Ejemplo 2 · Lluvia dentro de tres días <span class="nivel n2" title="Nivel 2">Nivel 2 ●●○</span></h3>
+          <p>Con el modelo del tiempo, $$T=\begin{array}{c|ccc} & \text{S} & \text{N} & \text{L}\\ \hline \text{S} & 0{,}6 & 0{,}4 & 0{,}2 \\ \text{N} & 0{,}3 & 0{,}3 & 0{,}4 \\ \text{L} & 0{,}1 & 0{,}3 & 0{,}4\end{array}$$ hoy hace sol. a) Halla la probabilidad de que llueva dentro de tres días. b) ¿Y si hoy llueve?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              $$T^3=\begin{pmatrix}0{,}462 & 0{,}434 & 0{,}412\\0{,}319 & 0{,}325 & 0{,}33\\0{,}219 & 0{,}241 & 0{,}258\end{pmatrix}$$<p><b>a)</b> Fila L, columna S: $(T^3)_{LS}=0{,}219$.</p><p><b>b)</b> Fila L, columna L: $(T^3)_{LL}=0{,}258$. Muy parecido: después de tres días, el tiempo de hoy ya influye poco.</p>
+              <div class="final">a) $0{,}219$; b) $0{,}258$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Caso 2 · Con cantidades</h3>
+        <p class="caso-met">$s_0$ lleva las cantidades de hoy; $s_n=T^ns_0$ da las de dentro de $n$ pasos.</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 3 · Clientes dentro de tres años <span class="nivel n2" title="Nivel 2">Nivel 2 ●●○</span></h3>
+          <p>Con las tres compañías del apartado 1, $$T=\begin{array}{c|ccc} & \text{A} & \text{B} & \text{C}\\ \hline \text{A} & 0{,}85 & 0{,}15 & 0{,}2 \\ \text{B} & 0{,}1 & 0{,}75 & 0{,}2 \\ \text{C} & 0{,}05 & 0{,}1 & 0{,}6\end{array}$$ y $s_0=(5000;\ 3000;\ 2000)$, halla cuántos clientes tendrá cada una dentro de tres años.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              $$s_3=T^3s_0=\begin{pmatrix}5191{,}25\\3256{,}625\\1552{,}125\end{pmatrix}$$<p>Unos $5191$ en A, $3257$ en B y $1552$ en C (suman $10\,000$). A y B ganan clientes y C los pierde.</p>
+              <div class="final">A $5191$, B $3257$, C $1552$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Caso 3 · Un camino concreto</h3>
+        <p class="caso-met">«Esto <b>y luego</b> aquello» se multiplica por el árbol, sin potencias.</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 4 · Sol mañana y lluvia pasado mañana <span class="nivel n2" title="Nivel 2">Nivel 2 ●●○</span></h3>
+          <p>Hoy hace sol. Con el modelo del tiempo, halla: a) la probabilidad de que mañana haga sol y pasado mañana llueva; b) la probabilidad de que pasado mañana llueva; c) la probabilidad de que llueva mañana y pasado mañana.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> S→S→L: $0{,}6\cdot0{,}1=0{,}06$.</p><p><b>b)</b> Todos los caminos S→?→L: $(T^2)_{LS}=0{,}6\cdot0{,}1+0{,}3\cdot0{,}3+0{,}1\cdot0{,}4=0{,}19$.</p><p><b>c)</b> S→L→L: $0{,}1\cdot0{,}4=0{,}04$.</p>
+              <div class="final">a) $0{,}06$; b) $0{,}19$; c) $0{,}04$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Caso 4 · ¿Cuándo pasa algo?</h3>
+        <p class="caso-met">Se calcula $s_n$ para $n=1,2,3,\dots$ hasta que se cumple la condición.</p>
+
+        <div class="example-box">
+          <h3>Ejemplo 5 · ¿Cuándo baja C de $1500$? <span class="nivel n3" title="Nivel 3">Nivel 3 ●●●</span></h3>
+          <p>La compañía C del ejemplo 3 cerrará su tienda de la ciudad si baja de $1500$ clientes. Si nada cambia, ¿después de cuántos años la cerrará?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Ver la resolución</span></summary>
+            <div class="apart-solution">
+              <p>Componente C de $s_n=T^ns_0$:</p><table class="dist-taula"><tr><th>$n$</th><td>$3$</td><td>$4$</td><td>$5$</td></tr><tr><th>C</th><td>$1552{,}1$</td><td>$1516{,}5$</td><td>$1497{,}7$</td></tr></table><p>Baja de $1500$ por primera vez con $n=5$: cerraría al cabo de $5$ años.</p><p class="cg-l">CG50: Mat B = $s_0$; Mat A × Mat B <span class="cg">EXE</span>, y después Mat A × Ans <span class="cg">EXE</span> <span class="cg">EXE</span> …, contando los pasos.</p>
+              <div class="final">a los $5$ años</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="recursos">
+          <h3>Para ampliar</h3>
+          <ul>
+            <li class="rec-web"><svg class="rec-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 20h6M12 16v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10.5 8.2l4 2.3-4 2.3z" fill="currentColor"/></svg><a href="https://www.savemyexams.com/dp/maths_hl/ib/ai/21/revision-notes/statistics-and-probability/transition-matrices-and-markov-chains/markov-chains" target="_blank" rel="noopener">Markov chains, AI HL (en inglés)</a><span class="rec-meta">Save My Exams</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <nav class="exam-nav" id="apunt-nav" aria-label="Navegación de los apuntes" style="margin-top:2.5rem">
+        <a class="prev" href="/aula/ib-ai-hl/apuntes/u09-markov/01-matriz-transicion/" title="1. Matriz de transición y vector de estado">&larr; 1. Matriz de transición y vector de estado</a>
+        <a class="index" href="/aula/ib-ai-hl/apuntes/u09-markov/">Índice</a>
+        <a class="next" href="/aula/ib-ai-hl/apuntes/u09-markov/03-estado-estacionario/" title="3. Estado estacionario y largo plazo">3. Estado estacionario y largo plazo &rarr;</a>
+      </nav>
+
+    </article>
+
+  </div>
+
+  <aside class="ibo-disclaimer">
+  <p><strong>Aviso · Notice:</strong> Este material ha sido desarrollado de forma independiente y no está aprobado, patrocinado ni endorsado por la International Baccalaureate Organization. <em>This work has been developed independently from and is not endorsed by the International Baccalaureate Organization.</em></p>
+  <p class="ibo-disclaimer-marks">"International Baccalaureate®", "IB Diploma Programme®", "Bachillerato Internacional®" y "IB®" son marcas registradas de la International Baccalaureate Organization.</p>
+</aside>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <span><strong>Àlex Reyes</strong> &middot; Matemáticas, docencia y doctorado</span>
+      <span>Barcelona &middot; &copy; 2026 Àlex Reyes &middot; <a href="/assets/NOTICES.txt" style="color:inherit">Licencias</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){document.querySelector("nav").classList.toggle("open");}
+function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('theme',n);}
+</script>
+<script defer src="/assets/js/search.js?v=202612162107"></script>
+
+<script>
+// Si s'hi ha arribat des d'una unitat concreta, les migues hi tornen.
+(function(){var f=new URLSearchParams(location.search).get('from');if(!f)return;var a=document.getElementById('bc-apunts');if(a)a.href=a.href.split('#')[0]+'#'+encodeURIComponent(f);})();
+</script>
+<script defer src="/aula/ib-ai-hl/apuntes/u15-grafos/grafos.js?v=202612180930"></script>
+<script defer src="/aula/ib-ai-hl/apuntes/u09-markov/markov.js?v=202612180930"></script>
+<!-- diapos:start --><script defer src="/assets/js/diapositivas.js?v=202612180722" data-pdf="/aula/ib-ai-hl/apuntes/u09-markov/02-estados-futuros/02-estados-futuros-diapositivas.pdf"></script><!-- diapos:end -->
+</body>
+</html>

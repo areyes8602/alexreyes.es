@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ca" data-versions="es=/aula/ib-ai-hl/apuntes/u09-markov/03-estado-estacionario/ ca=/ca/aula/ib-ai-hl/apuntes/u09-markov/03-estado-estacionario/ en=/en/aula/ib-ai-hl/apuntes/u09-markov/03-estado-estacionario/">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estat estacionari i llarg termini · Cadenes de Màrkov i valors propis · IB Math AI HL</title>
+<meta name="description" content="Apunts d&#x27;IB Math AI HL, cadenes de Màrkov i valors propis: estat estacionari Ts = s, cadenes regulars, càlcul per potències o per sistema amb la CG50, interpretació a llarg termini i cadenes que no s&#x27;estabilitzen, amb mini-app.">
+<meta name="robots" content="index, follow">
+<script>(function(){var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);else document.documentElement.setAttribute('data-theme','light');})();</script>
+<script src="/assets/js/lang-persist.js?v=202612162107"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous"></noscript>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="/style.css?v=202612162107">
+<link rel="stylesheet" href="/assets/css/aula.css?v=202612162107">
+<link rel="stylesheet" href="/assets/css/examenes.css?v=202612162107">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+/* Per ampliar: cada recurs amb la seva icona (vídeo o web interactiva). */
+.recursos ul { list-style: none; padding-left: 0; }
+.recursos li { display: grid; grid-template-columns: 1.6rem 1fr; column-gap: 0.4rem; align-items: start; margin: 0.45rem 0; }
+.recursos li a { font-weight: 500; }
+.rec-ic { width: 1.25rem; height: 1.25rem; margin-top: 0.1rem; color: var(--text-faint); grid-row: span 2; }
+.rec-video .rec-ic { color: #dc2626; }
+.rec-web .rec-ic { color: var(--ap-teoria); }
+.rec-meta { grid-column: 2; display: block; }
+/* Temari oficial, quadernet de fórmules i casos */
+.temario { font-size: 0.88rem; color: var(--text-soft); margin: -0.4rem 0 1.2rem; }
+.temario .tm { display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--ap-teoria); border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35rem; margin-right: 0.3rem; }
+.fb { font-size: 0.8rem; margin: -0.2rem 0 0.7rem; color: var(--text-soft); }
+.fb::before { display: inline-block; width: 1.1em; font-weight: 700; }
+.fb-si::before { content: "✓"; color: #15803d; }
+.fb-no::before { content: "!"; color: #b45309; }
+span.fb { display: inline; margin: 0 0 0 0.3rem; }
+td.fb-si, td.fb-no { font-weight: 600; white-space: nowrap; }
+td.fb-si { color: #15803d; } td.fb-no { color: #b45309; }
+h3.caso { margin: 2rem 0 0.3rem; font-size: 1.05rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+.caso-met { color: var(--text-soft); margin: 0.3rem 0 0.8rem; }
+.example-box h3 .tipo { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); margin-left: 0.4rem; }
+.formules-clau td:first-child { white-space: nowrap; }
+.ficha-prob .statement { margin-top: 0.6rem; }
+/* Mini-app d'intervals */
+.ch-mu { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-int { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-int.fora { stroke: #dc2626; }
+.ch-int-c { fill: var(--ap-teoria); } .ch-int-c.fora { fill: #dc2626; }
+.ms-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.2rem 0; }
+.ms-mark { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
+/* Problemes d'examen: plegats com a targetes */
+.prob-card { border: 1px solid var(--border-strong); border-left: 4px solid #d97706; border-radius: 8px; margin: 0.8rem 0; background: var(--bg); }
+.prob-card > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.85rem 1rem; }
+.prob-card > summary::-webkit-details-marker { display: none; }
+.prob-card > summary::after { content: "▸"; grid-column: 2; grid-row: 1; color: var(--text-faint); transition: transform 0.15s; }
+.prob-card[open] > summary::after { transform: rotate(90deg); }
+.prob-card > summary:hover { background: var(--bg-hover); }
+.prob-card .pc-t { font-weight: 600; }
+.prob-card .pc-d { grid-column: 1; font-size: 0.88rem; color: var(--text-soft); }
+.prob-card .pc-p { grid-column: 1; font-family: var(--mono); font-size: 0.74rem; color: var(--text-faint); }
+.prob-card[open] > summary { border-bottom: 1px solid var(--border); }
+.prob-card > .statement { padding: 0.4rem 1rem 1rem; }
+.example-box h3 .nivel, .prob-card .nivel { font-family: var(--sans, Inter, sans-serif); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.nivel.n1 { color: #166534; background: #dcfce7; }
+.nivel.n2 { color: #92400e; background: #fef3c7; }
+.nivel.n3 { color: #991b1b; background: #fee2e2; }
+p.niveles { font-size: 0.88rem; color: var(--text-muted, #555); border-left: 3px solid var(--border, #ddd); padding-left: 0.7rem; }
+.fb-comp::before { content: "+"; color: var(--text-faint); }
+td.fb-comp { color: var(--text-faint); font-weight: 600; white-space: nowrap; }
+/* Índex de la pàgina: una llista en dues columnes, sense caixes. */
+.dist-index ol { columns: 2 16rem; column-gap: 2.5rem; margin: 0 0 1rem; padding-left: 1.9rem; font-size: 0.95rem; }
+.dist-index li { break-inside: avoid; margin: 0.15rem 0; }
+/* Per ampliar: llista d'enllaços amb el canal i la durada en gris. */
+.recursos { margin: 1.2rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
+.recursos h3 { font-size: 0.82rem; font-weight: 600; color: var(--text-soft); margin: 0 0 0.3rem; }
+.recursos ul { margin: 0; padding-left: 1.1rem; font-size: 0.92rem; }
+.recursos li { margin: 0.25rem 0; }
+.rec-meta { color: var(--text-faint); font-size: 0.84rem; }
+/* Mini-apps: un sol requadre neutre amb els controls, el gràfic i el resultat. */
+.mini-app { border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem 1rem 0.8rem; margin: 1rem 0 1.2rem; }
+.ma-ctls { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; align-items: center; margin-bottom: 0.4rem; font-size: 0.9rem; }
+.ma-ctl { display: flex; align-items: center; gap: 0.5rem; }
+.ma-ctl input[type=range] { width: 9rem; accent-color: var(--ap-teoria); }
+.ma-ctl input[type=text], .ma-ctl select, .ma-taula input { font: inherit; font-size: 0.9rem; padding: 0.2rem 0.4rem; border: 1px solid var(--border-strong); border-radius: 5px; background: var(--bg); color: var(--text); }
+.ma-lab { color: var(--text-soft); white-space: nowrap; }
+.ma-ctl { min-width: 0; max-width: 100%; }
+.ma-ctl select { min-width: 0; max-width: 100%; }
+.ma-lab b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ma-inv { margin-top: 0.3rem; }
+.ma-btn { padding: 0.25rem 0.8rem; font-size: 0.85rem; min-height: 0; height: auto; }
+.ma-svg { display: block; width: 100%; height: auto; max-height: 300px; }
+.ma-out { font-size: 0.9rem; color: var(--text-soft); line-height: 1.6; font-variant-numeric: tabular-nums; }
+.ma-out b { color: var(--ap-teoria-txt); }
+.ma-mal { color: var(--ap-compte-txt); }
+.ma-bien { color: var(--ap-exercici-txt); }
+.ma-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.5rem 1.5rem; }
+.ma-dos figure { margin: 0; }
+.ma-dos figcaption { font-size: 0.82rem; color: var(--text-faint); text-align: center; }
+.ma-taula { border-collapse: collapse; margin: 0 0 0.6rem; font-size: 0.9rem; display: block; max-width: 100%; overflow-x: auto; }
+.ma-taula th { text-align: left; padding: 0.2rem 0.6rem 0.2rem 0; color: var(--text-soft); font-weight: 500; white-space: nowrap; }
+.ma-taula td { padding: 0.15rem 0.2rem; }
+.ma-taula input { width: 3.6rem; text-align: center; }
+.ma-llegenda { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 2px; vertical-align: -1px; }
+.ma-ll-gris { background: var(--border-strong); }
+.ma-ll-on { background: var(--ap-teoria); opacity: 0.6; }
+/* SVG: colors del tema (gris neutre; índigo per al que es calcula). */
+.ch-eix { stroke: var(--text-faint); stroke-width: 1; }
+.ch-guia { stroke: var(--border); stroke-width: 1; }
+.ch-txt { fill: var(--text-faint); font-size: 11px; font-family: var(--font); }
+.ch-txt-on { fill: var(--ap-teoria-txt); }
+.ch-barra { fill: var(--border-strong); }
+.ch-barra.on { fill: var(--ap-teoria); }
+.ch-barra-clara { opacity: 0.8; }
+.ch-transp { opacity: 0.55; }
+.ch-corba { fill: none; stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-gris { stroke: var(--text-faint); stroke-dasharray: 4 3; }
+.ch-area { fill: var(--ap-teoria); opacity: 0.25; }
+.ch-mitjana { stroke: var(--ap-teoria); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ch-esgla { stroke: var(--ap-teoria); stroke-width: 2; }
+.ch-punt { fill: var(--ap-teoria); }
+.ch-punt-obert { fill: var(--bg); stroke: var(--ap-teoria); stroke-width: 1.5; }
+/* Taula de resum */
+.dist-taula-wrap { overflow-x: auto; }
+/* Una línia amb els passos de la CG50 dins d'una resolució */
+.cg-l { font-size: 0.9rem; color: var(--text-soft); }
+/* Una tecla de la CG50 */
+.cg { display: inline-block; font-family: var(--mono); font-size: 0.78em; padding: 0.05em 0.4em; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 4px; background: var(--bg); color: var(--text); white-space: nowrap; }
+.dist-taula { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.dist-taula th, .dist-taula td { padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+.dist-taula th { font-size: 0.82rem; color: var(--text-soft); font-weight: 600; }
+</style>
+<style>.apart > details > summary .stmt { flex: 1; overflow-x: auto; }
+/* Una fracció sola sobresurt uns px per sota de la línia; sense això, l'overflow-x hi posa una barra de desplaçament vertical. */
+.apart > details > summary .stmt { overflow-y: hidden; padding-bottom: 0.6em; margin-bottom: -0.6em; }
+.apart-solution > :first-child { margin-top: 0.2rem; }
+</style>
+<link rel="stylesheet" href="/assets/css/apunts.css?v=202612101907">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexreyes.es/ca/aula/ib-ai-hl/apuntes/u09-markov/03-estado-estacionario/">
+<meta property="og:title" content="Estat estacionari i llarg termini · Cadenes de Màrkov i valors propis · IB Math AI HL">
+<meta property="og:description" content="Apunts d&#x27;IB Math AI HL, cadenes de Màrkov i valors propis: estat estacionari Ts = s, cadenes regulars, càlcul per potències o per sistema amb la CG50, interpretació a llarg termini i cadenes que no s&#x27;estabilitzen, amb mini-app.">
+<meta property="og:image" content="https://alexreyes.es/og-image.jpg">
+<meta property="og:site_name" content="alexreyes.es">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Estat estacionari i llarg termini · Cadenes de Màrkov i valors propis · IB Math AI HL">
+<meta name="twitter:description" content="Apunts d&#x27;IB Math AI HL, cadenes de Màrkov i valors propis: estat estacionari Ts = s, cadenes regulars, càlcul per potències o per sistema amb la CG50, interpretació a llarg termini i cadenes que no s&#x27;estabilitzen, amb mini-app.">
+<meta name="twitter:image" content="https://alexreyes.es/og-image.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inici", "item": "https://alexreyes.es/ca/"}, {"@type": "ListItem", "position": 2, "name": "Docència", "item": "https://alexreyes.es/ca/docencia/"}, {"@type": "ListItem", "position": 3, "name": "IB Math AI", "item": "https://alexreyes.es/ca/docencia/ib-ai/"}, {"@type": "ListItem", "position": 4, "name": "Cadenes de Màrkov i valors propis", "item": "https://alexreyes.es/ca/aula/ib-ai-hl/apuntes/u09-markov/"}, {"@type": "ListItem", "position": 5, "name": "Estat estacionari i llarg termini", "item": "https://alexreyes.es/ca/aula/ib-ai-hl/apuntes/u09-markov/03-estado-estacionario/"}]}, {"@type": "LearningResource", "name": "Estat estacionari i llarg termini", "url": "https://alexreyes.es/ca/aula/ib-ai-hl/apuntes/u09-markov/03-estado-estacionario/", "inLanguage": "ca", "learningResourceType": "Apuntes", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Àlex Reyes", "url": "https://alexreyes.es/cv/"}, "publisher": {"@type": "Person", "name": "Àlex Reyes"}, "description": "Apunts d'IB Math AI HL, cadenes de Màrkov i valors propis: estat estacionari Ts = s, cadenes regulars, càlcul per potències o per sistema amb la CG50, interpretació a llarg termini i cadenes que no s'estabilitzen, amb mini-app."}]}</script>
+<link rel="canonical" href="https://alexreyes.es/ca/aula/ib-ai-hl/apuntes/u09-markov/03-estado-estacionario/">
+<link rel="alternate" hreflang="es" href="https://alexreyes.es/aula/ib-ai-hl/apuntes/u09-markov/03-estado-estacionario/">
+<link rel="alternate" hreflang="ca" href="https://alexreyes.es/ca/aula/ib-ai-hl/apuntes/u09-markov/03-estado-estacionario/">
+<link rel="alternate" hreflang="en" href="https://alexreyes.es/en/aula/ib-ai-hl/apuntes/u09-markov/03-estado-estacionario/">
+<link rel="alternate" hreflang="x-default" href="https://alexreyes.es/aula/ib-ai-hl/apuntes/u09-markov/03-estado-estacionario/">
+</head>
+<body>
+<a class="skip-link" href="#main">Salta al contingut</a>
+<nav>
+  <div class="nav-inner">
+    <a href="/ca/" class="nav-brand">alexreyes.es</a>
+    <div class="nav-links">
+      <a href="/ca/docencia/" class="nav-active">Docència</a>
+      <a href="/ca/doctorado/">Doctorat</a>
+      <a href="/ca/notas/">Divulgació</a>
+      <a href="/ca/cv/">CV</a>
+      <a href="/ca/contacto/">Contacte</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-sw"><a href="/aula/ib-ai-hl/apuntes/u09-markov/03-estado-estacionario/">ES</a><span class="lang-sep">&middot;</span><a href="/ca/aula/ib-ai-hl/apuntes/u09-markov/03-estado-estacionario/" class="lang-active">CA</a><span class="lang-sep">&middot;</span><a href="/en/aula/ib-ai-hl/apuntes/u09-markov/03-estado-estacionario/">EN</a></div>
+      <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="container" style="padding-top:1.5rem;padding-bottom:5rem">
+
+    <div class="breadcrumb">
+      <a href="/ca/">Inici</a><span class="sep">/</span>
+      <a href="/ca/docencia/">Docència</a><span class="sep">/</span>
+      <a href="/ca/docencia/ib-ai/">IB Math AI</a><span class="sep">/</span>
+      <a id="bc-apunts" href="/ca/aula/ib-ai-hl/apuntes/#u09-matrices">Apunts</a><span class="sep">/</span>
+      <a href="/ca/aula/ib-ai-hl/apuntes/u09-markov/">Cadenes de Màrkov i valors propis</a><span class="sep">/</span>
+      <span class="current">Estat estacionari i llarg termini</span>
+    </div>
+
+    <div class="exam-header" style="padding-top:0;border-bottom:none;margin-bottom:1.5rem">
+      <div class="apunt-meta-row">
+        <span class="section-label">IB Math AI HL · U09 · Cadenes de Màrkov i valors propis</span>
+        <span class="tag tag-orange">TANS 4.19 · Teoria de la unitat</span>
+      </div>
+      <h1 style="margin:0">Estat estacionari i llarg termini</h1>
+      <p style="color:var(--text-soft);margin:0.5rem 0 0;font-size:0.95rem">Si la cadena és regular, $s_n$ s'acosta a un estat $s$ que ja no canvia, $Ts=s$, sigui quin sigui l'inici. Es troba amb potències o amb un sistema.</p>
+    </div>
+    <!-- pdf-toolbar: off -->
+
+    <article class="question-block" style="border:none;padding:0;background:none">
+
+      <section class="apunt-section">
+        <p class="temario"><span class="tm">TANS 4.19</span> Cadenes de Màrkov regulars. Càlcul de l'estat estacionari i de les probabilitats a llarg termini multiplicant repetidament la matriu de transició o resolent un sistema d'equacions lineals.</p>
+
+        <div class="def-box">
+          <h3>Estat estacionari</h3>
+          <p>Un vector de probabilitats $s$ és un <b>estat estacionari</b> si $$Ts=s,\qquad s_1+s_2+\dots=1$$ Si el sistema és a $s$, al pas següent continua a $s$: les quantitats que entren i surten de cada estat es compensen.</p>
+        </div>
+
+        <div class="prop-box">
+          <h3>Cadenes regulars</h3>
+          <p>Una cadena és <b>regular</b> si alguna potència $T^k$ té <b>tots</b> els elements positius (des de qualsevol estat es pot arribar a qualsevol en $k$ passos). Aleshores:</p><ul><li>hi ha un únic estat estacionari $s$;</li><li>$s_n\to s$ sigui quin sigui $s_0$;</li><li>totes les columnes de $T^n$ s'acosten a $s$.</li></ul><p>Per això $s$ dona les <b>probabilitats a llarg termini</b> i la <b>proporció del temps</b> que es passa a cada estat.</p><p class="fb fb-no">No és al quadernet; és del temari.</p>
+        </div>
+
+        <div class="tip-box">
+          <h3>Dues maneres amb la CG50</h3>
+          <ol><li><b>Potències:</b> Mat A = $T$; Mat A <span class="cg">^</span> $50$ <span class="cg">EXE</span>. Si totes les columnes són iguals, cadascuna és $s$.</li><li><b>Sistema:</b> escriu $Ts=s$ equació a equació, treu-ne una (sempre en sobra una) i posa en el seu lloc $s_1+s_2+\dots=1$. MENU EQUA → Simultaneous, amb tantes incògnites com estats.</li></ol><p>Amb quantitats, multiplica $s$ pel total.</p>
+        </div>
+        <div class="mini-app" data-app="cadena" data-c='{"estados":["A","B","C"],"T":[[0.85,0.15,0.2],[0.1,0.75,0.2],[0.05,0.1,0.6]],"s0":[5000,3000,2000],"n":10,"nmax":25,"total":1}'></div>
+
+        <div class="tip-box invest">
+          <h3>Investiga amb la mini-app</h3>
+          <ul><li>Són les tres companyies, amb $10\,000$ clients. Puja $n$ fins a $25$: les barres omplen el contorn discontinu, que és l'estat estacionari.</li><li>Canvia l'estat inicial (per exemple, tots a C: $0;\ 0;\ 10000$). El límit no canvia: la cadena és regular.</li><li>Posa un $1$ a la diagonal de C i zeros a la resta de la seva columna: C ja no perd ningú. Què passa a llarg termini?</li></ul>
+        </div>
+
+        <div class="tip-box">
+          <h3>Consells d'examen</h3>
+          <ul><li>Escriu el sistema complet, amb l'equació $s_1+s_2+\dots=1$; sense ella hi ha infinites solucions.</li><li>«A llarg termini», «a la llarga», «després de molts anys» demanen l'estat estacionari. Dona la resposta en el context: «el $44\,\%$ dels dies fa sol».</li><li>Si demanen justificar que hi ha estat estacionari, digues que la cadena és regular (totes les probabilitats de $T$, o d'una potència, són positives).</li></ul>
+        </div>
+
+        <p class="niveles">Cada exemple porta el seu nivell, mesurat com les preguntes de l'IB: <b>nivell 1</b>, un pas directe (escriure la matriu, llegir una probabilitat, 1–2 punts); <b>nivell 2</b>, un càlcul complet amb la CG50 o a mà (un estat futur, l'estat estacionari, els valors propis; 3–4 punts); <b>nivell 3</b>, diversos passos encadenats, una dada desconeguda o una decisió en el context (5 punts o més, tipus Prova 2).</p>
+
+        <h3 class="caso">Cas 1 · $2\times2$ a mà</h3>
+        <p class="caso-met">Una equació de $Ts=s$ i la de la suma.</p>
+
+        <div class="example-box">
+          <h3>Exemple 1 · El gimnàs a la llarga <span class="nivel n2" title="Nivell 2">Nivell 2 ●●○</span></h3>
+          <p>Amb $T=\begin{pmatrix}0{,}8 & 0{,}3\\0{,}2 & 0{,}7\end{pmatrix}$ (A hi va, N no hi va), troba l'estat estacionari. El gimnàs té $900$ socis: quants hi aniran una setmana qualsevol, a la llarga?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p>$Ts=s$ amb $s=(a;\ b)$: $0{,}8a+0{,}3b=a$, és a dir $0{,}3b=0{,}2a$. Amb $a+b=1$: $a=0{,}6$, $b=0{,}4$.</p><p>$s=(0{,}6;\ 0{,}4)$: a la llarga hi va el $60\,\%$, uns $0{,}6\cdot900=540$ socis per setmana.</p>
+              <div class="final">$s=(0{,}6;\ 0{,}4)$; $540$ socis</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Cas 2 · $3\times3$ amb la CG50</h3>
+        <p class="caso-met">Potències o sistema; totes dues donen el mateix.</p>
+
+        <div class="example-box">
+          <h3>Exemple 2 · Quants dies de sol a l'any? <span class="nivel n2" title="Nivell 2">Nivell 2 ●●○</span></h3>
+          <p>Amb el model del temps, $$T=\begin{array}{c|ccc} & \text{S} & \text{N} & \text{L}\\ \hline \text{S} & 0{,}6 & 0{,}4 & 0{,}2 \\ \text{N} & 0{,}3 & 0{,}3 & 0{,}4 \\ \text{L} & 0{,}1 & 0{,}3 & 0{,}4\end{array}$$ troba l'estat estacionari i estima quants dies de sol hi ha en un any.</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p><b>Sistema</b> ($s=(x;\ y;\ z)$): $0{,}6x+0{,}4y+0{,}2z=x$, $0{,}3x+0{,}3y+0{,}4z=y$, $x+y+z=1$. EQUA dona $x=\tfrac{15}{34}$, $y=\tfrac{11}{34}$, $z=\tfrac{8}{34}$.</p><p><b>Potències:</b> Mat A ^ 50 té les tres columnes iguals a $(0{,}441;\ 0{,}324;\ 0{,}235)$.</p><p>Dies de sol: $365\cdot\tfrac{15}{34}\approx161$.</p>
+              <div class="final">$s\approx(0{,}441;\ 0{,}324;\ 0{,}235)$; uns $161$ dies</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Cas 3 · Decidir amb el llarg termini</h3>
+        <p class="caso-met">L'estat estacionari pel total, i després el compte del context.</p>
+
+        <div class="example-box">
+          <h3>Exemple 3 · Li convé a la companyia A? <span class="nivel n3" title="Nivell 3">Nivell 3 ●●●</span></h3>
+          <p>Amb les tres companyies ($10\,000$ clients, matriu de l'apartat 1), les quotes mensuals són $20$ € a A, $18$ € a B i $15$ € a C. a) Quants clients tindrà cadascuna a llarg termini? b) Quant ingressarà A al mes a la llarga, i quant més que ara, amb els seus $5000$ clients? c) Una consultora diu que «a la llarga A tindrà més de la meitat del mercat». Té raó?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> $s=\left(\tfrac{32}{61};\ \tfrac{20}{61};\ \tfrac{9}{61}\right)\approx(0{,}5246;\ 0{,}3279;\ 0{,}1475)$; per $10\,000$: uns $5246$, $3279$ i $1475$ clients.</p><p><b>b)</b> $5246\cdot20\approx104\,918$ € al mes, davant de $5000\cdot20=100\,000$ €: uns $4918$ € més.</p><p><b>c)</b> Sí: $52{,}5\,\%>50\,\%$, tot i que per poc; un petit canvi en les probabilitats ho podria canviar.</p>
+              <div class="final">a) $5246$, $3279$, $1475$; b) uns $104\,918$ €/mes; c) sí, per poc</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Cas 4 · Quan no s'estabilitza</h3>
+        <p class="caso-met">Si la cadena no és regular, hi pot haver estat estacionari i no arribar-s'hi mai.</p>
+
+        <div class="example-box">
+          <h3>Exemple 4 · Dos torns <span class="nivel n2" title="Nivell 2">Nivell 2 ●●○</span></h3>
+          <p>Una infermera alterna cada setmana el torn de dia (D) i el de nit (N), sense excepció: $T=\begin{pmatrix}0 & 1\\1 & 0\end{pmatrix}$. a) Comprova que $s=(0{,}5;\ 0{,}5)$ compleix $Ts=s$. b) Si aquesta setmana fa el torn de dia, s'acosta $s_n$ a $s$? c) És regular la cadena?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p><b>a)</b> $Ts=(0{,}5;\ 0{,}5)=s$.</p><p><b>b)</b> No: $s_0=(1;\ 0)$, $s_1=(0;\ 1)$, $s_2=(1;\ 0)$… salta sense parar i no tendeix a res. Així i tot, al llarg del temps fa la meitat de les setmanes de dia: $s$ continua sent la proporció del temps.</p><p><b>c)</b> No: $T^k$ és $T$ o la identitat, sempre amb zeros.</p>
+              <div class="final">b) no, alterna; c) no és regular</div>
+            </div>
+          </details></div>
+        </div>
+
+        <h3 class="caso">Cas 5 · Una dada desconeguda</h3>
+        <p class="caso-met">S'escriu l'estacionari amb la incògnita i s'iguala a la dada.</p>
+
+        <div class="example-box">
+          <h3>Exemple 5 · Bicis compartides <span class="nivel n3" title="Nivell 3">Nivell 3 ●●●</span></h3>
+          <p>Un servei de bicis compartides modelitza els abonats cada mes: A (fa servir la bici) o B (no la fa servir). Dels que la fan servir, una proporció $p$ la deixa de fer servir el mes següent; dels que no, el $20\,\%$ hi torna. El servei vol que, a la llarga, el $40\,\%$ dels abonats la faci servir. Quin valor de $p$ necessita?</p>
+          <div class="apart"><details>
+            <summary><span class="stmt">Mostra la resolució</span></summary>
+            <div class="apart-solution">
+              <p>$T=\begin{pmatrix}1-p & 0{,}2\\p & 0{,}8\end{pmatrix}$. De $Ts=s$ amb $s=(a;\ 1-a)$: $(1-p)a+0{,}2(1-a)=a$, així que $pa=0{,}2(1-a)$ i $a=\dfrac{0{,}2}{p+0{,}2}$.</p><p>$\dfrac{0{,}2}{p+0{,}2}=0{,}4\Rightarrow p+0{,}2=0{,}5\Rightarrow p=0{,}3$: com a molt un $30\,\%$ d'abandonaments al mes (amb menys, la proporció puja per sobre del $40\,\%$).</p>
+              <div class="final">$p=0{,}3$</div>
+            </div>
+          </details></div>
+        </div>
+
+        <div class="recursos">
+          <h3>Per ampliar</h3>
+          <ul>
+            <li class="rec-web"><svg class="rec-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 20h6M12 16v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10.5 8.2l4 2.3-4 2.3z" fill="currentColor"/></svg><a href="https://www.savemyexams.com/dp/maths_hl/ib/ai/21/revision-notes/statistics-and-probability/transition-matrices-and-markov-chains/steady-state-and-long-term-probabilities" target="_blank" rel="noopener">Steady state & long-term probabilities, AI HL (en anglès)</a><span class="rec-meta">Save My Exams</span></li>
+            <li class="rec-web"><svg class="rec-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 20h6M12 16v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10.5 8.2l4 2.3-4 2.3z" fill="currentColor"/></svg><a href="https://setosa.io/ev/markov-chains/" target="_blank" rel="noopener">Markov Chains, explicat visualment (en anglès)</a><span class="rec-meta">Setosa</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <nav class="exam-nav" id="apunt-nav" aria-label="Navegació dels apunts" style="margin-top:2.5rem">
+        <a class="prev" href="/ca/aula/ib-ai-hl/apuntes/u09-markov/02-estados-futuros/" title="2. Estats futurs: potències de la matriu">&larr; 2. Estats futurs: potències de la matriu</a>
+        <a class="index" href="/ca/aula/ib-ai-hl/apuntes/u09-markov/">Índex</a>
+        <a class="next" href="/ca/aula/ib-ai-hl/apuntes/u09-markov/04-valores-propios/" title="4. Valors i vectors propis">4. Valors i vectors propis &rarr;</a>
+      </nav>
+
+    </article>
+
+  </div>
+
+  <aside class="ibo-disclaimer">
+  <p><strong>Aviso · Notice:</strong> Este material ha sido desarrollado de forma independiente y no está aprobado, patrocinado ni endorsado por la International Baccalaureate Organization. <em>This work has been developed independently from and is not endorsed by the International Baccalaureate Organization.</em></p>
+  <p class="ibo-disclaimer-marks">"International Baccalaureate®", "IB Diploma Programme®", "Bachillerato Internacional®" y "IB®" son marcas registradas de la International Baccalaureate Organization.</p>
+</aside>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <span><strong>Àlex Reyes</strong> &middot; Matemàtiques, docència i doctorat</span>
+      <span>Barcelona &middot; &copy; 2026 Àlex Reyes &middot; <a href="/assets/NOTICES.txt" style="color:inherit">Llicències</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){document.querySelector("nav").classList.toggle("open");}
+function toggleTheme(){var h=document.documentElement,n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('theme',n);}
+</script>
+<script defer src="/assets/js/search.js?v=202612162107"></script>
+
+<script>
+// Si s'hi ha arribat des d'una unitat concreta, les migues hi tornen.
+(function(){var f=new URLSearchParams(location.search).get('from');if(!f)return;var a=document.getElementById('bc-apunts');if(a)a.href=a.href.split('#')[0]+'#'+encodeURIComponent(f);})();
+</script>
+<script defer src="/aula/ib-ai-hl/apuntes/u15-grafos/grafos.js?v=202612180930"></script>
+<script defer src="/aula/ib-ai-hl/apuntes/u09-markov/markov.js?v=202612180930"></script>
+<!-- diapos:start --><script defer src="/assets/js/diapositivas.js?v=202612180722" data-pdf="/ca/aula/ib-ai-hl/apuntes/u09-markov/03-estado-estacionario/03-estado-estacionario-diapositives.pdf"></script><!-- diapos:end -->
+</body>
+</html>

@@ -404,6 +404,7 @@
   var ALG = { adjacencia: adjacencia, potencia: potencia, graus: graus, connex: connex, recorreguts: recorreguts, transicio: transicio,
     estacionari: estacionari, kruskal: kruskal, prim: prim, distancies: distancies, carter: carter, veiProper: veiProper,
     vertexEsborrat: vertexEsborrat, viatjantOptim: viatjantOptim, hamiltonia: hamiltonia, dijkstra: dijkstra, fortConnex: fortConnex, geometria: geometria };
+  if (typeof window !== 'undefined') window.GrafosALG = ALG; // markov.js (U09) en reutilitza la geometria
   if (typeof module !== 'undefined' && module.exports) { module.exports = ALG; return; }
 
   // ─── Dibuix ───────────────────────────────────────────────────────────────
