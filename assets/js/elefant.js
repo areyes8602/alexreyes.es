@@ -20,9 +20,11 @@
   // Mesures (cm, g). ARC = [cx, cy, R]: centre i radi de l'arc de les soles, al marc de l'eix.
   // XS: on s'ajunten els dos peus; LF i LR: llargada del peu de davant i del de darrere.
   const PAR = {
-    M: 60, m: 6.16, IB: 1154, gB: [-0.21, -0.33], gR: [-0.46, -5.10],
-    ARC: [-0.957, 17.438, 23.925], XS: 1.103, LF: 3.821, LR: 3.077,
-    k: 1.2e7, c: 14136, dmax: 0.1557, dmin: 0, ks: 3e6, cs: 2e3, mu: 0.4, eps: 0.02, n: 12,
+    M: 60, m: 9.169, IB: 1276, gB: [-0.433, -0.238], gR: [-0.324, -3.648],
+    ARC: [-0.082, 19.048, 24.221], XS: 0.321, LF: 2.807, LR: 2.718,
+    // la punta de la trompa: només toca la rampa si s'inclina massa endavant (de seguretat)
+    TROMPA: [4.9, -3.372], DISC: [0, 0.428, 4.75],
+    k: 1.2e7, c: 17057, dmax: 0.252, dmin: 0, ks: 3e6, cs: 2e3, mu: 0.4, eps: 0.02, n: 12,
   };
   const H = 2e-5;
   function rot(t, v) { const c = Math.cos(t), s = Math.sin(t); return [v[0] * c + v[1] * s, -v[0] * s + v[1] * c]; }
@@ -36,7 +38,7 @@
   function model() {
     const P = Object.assign({}, PAR);
     P.IR = P.m * (3 * 3 + 1.2 * 1.2) / 12;
-    P.sF = sola(P.ARC, P.XS, P.XS + P.LF, P.n);
+    P.sF = sola(P.ARC, P.XS, P.XS + P.LF, P.n).concat([P.TROMPA]);
     P.sR = sola(P.ARC, P.XS - P.LR, P.XS, P.n);
     P.g = [GR * Math.sin(GAM), -GR * Math.cos(GAM)];
     return P;
@@ -122,7 +124,7 @@
   const gv = $('#el-gr'), gx = gv.getContext('2d'); const GW = gv.width = 900, GH = gv.height = 200;
   const f = (x, d) => x.toLocaleString(LOC, { maximumFractionDigits: d, minimumFractionDigits: d });
   const P = model();
-  const X0 = 2.2;
+  const X0 = 2.8;
   let E;
   function solta() { E = { s: inici(P, X0, 0.1), n: 0, aire: false, hist: [], fi: '', tPas: 0 }; }
   solta();
@@ -155,15 +157,15 @@
     poli([[-8, 0], [0.4, 0], [0.4, terra], [-8, terra]], fosc ? '#5e4831' : '#c9a873', fosc ? '#4a3826' : '#b8935e');
     poli([dalt, baix, [35 - gr / Math.tan(GAM), terra], [0, -gr]], fosc ? '#7d6243' : '#e2c899', fosc ? '#5e4831' : '#b8935e');
     // ── La pota solta (darrere del disc): placa que puja fins a l'eix i el tauló de peu.
-    const solR = P.sR, tR = solR.map(p => [p[0], p[1] + 0.7]).reverse(), xr = P.gR[0], yb = solR[6][1] + 0.6;
+    const solR = P.sR, tR = solR.map(p => [p[0], p[1] + 0.8]).reverse(), xr = P.gR[0], yb = solR[6][1] + 0.6;
     poli(cos(ps, [[xr - 0.55, 0.6], [xr + 0.55, 0.6], [xr + 0.55, yb], [xr - 0.55, yb]]), fosca[0], fosca[1]);
     poli(cos(ps, solR.concat(tR)), fosca[0], fosca[1]);
     // ── La pota fixa: la placa entra al disc i el tauló de peu va just davant de l'altre.
-    const solF = P.sF, tF = solF.map(p => [p[0], p[1] + 0.7]).reverse(), xm = P.XS + P.LF / 2, yf = solF[6][1] + 0.6;
-    poli(cos(ph, [[xm - 0.6, -2], [xm + 0.6, -2], [xm + 0.6, yf], [xm - 0.6, yf]]), fusta[0], fusta[1]);
+    const solF = P.sF.slice(0, -1), tF = solF.map(p => [p[0], p[1] + 0.8]).reverse(), xm = P.XS + P.LF / 2, yf = solF[6][1] + 0.6;
+    poli(cos(ph, [[xm - 0.6, -3], [xm + 0.6, -3], [xm + 0.6, yf], [xm - 0.6, yf]]), fusta[0], fusta[1]);
     poli(cos(ph, solF.concat(tF)), fusta[0], fusta[1]);
     // ── El cos: el disc de fusta (gairebé centrat a l'eix) amb l'orella, l'ull, la trompa i la cua.
-    const c0 = aMon(aRampa(ph, [0, -0.3])), pc = pant(c0), Rd = 4.6 * S, ang = ph + GAM;
+    const c0 = aMon(aRampa(ph, [P.DISC[0], P.DISC[1]])), pc = pant(c0), Rd = P.DISC[2] * S, ang = ph + GAM;
     cx.save(); cx.translate(pc[0], pc[1]); cx.rotate(ang);
     cx.strokeStyle = fosc ? '#6e5434' : '#a8875a'; cx.lineWidth = 2 * K;
     cx.beginPath(); cx.moveTo(-Rd * 0.96, Rd * 0.05); cx.quadraticCurveTo(-Rd * 1.18, Rd * 0.2, -Rd * 1.12, Rd * 0.48); cx.stroke();
@@ -174,7 +176,7 @@
     cx.fillStyle = fosc ? '#5a3c27' : '#7a5236';
     cx.beginPath(); cx.ellipse(-Rd * 0.05, -Rd * 0.22, Rd * 0.3, Rd * 0.46, 0.45, 0, 2 * Math.PI); cx.fill();
     cx.fillStyle = fusta[0]; cx.strokeStyle = fusta[1];
-    cx.beginPath(); cx.moveTo(Rd * 0.8, Rd * 0.05); cx.quadraticCurveTo(Rd * 1.2, Rd * 0.45, Rd * 1.05, Rd * 0.95); cx.lineTo(Rd * 0.88, Rd * 0.93); cx.quadraticCurveTo(Rd * 0.95, Rd * 0.55, Rd * 0.62, Rd * 0.32); cx.closePath(); cx.fill(); cx.stroke();
+    cx.beginPath(); cx.moveTo(Rd * 0.8, Rd * 0.05); cx.quadraticCurveTo(Rd * 1.15, Rd * 0.35, Rd * 1.072, Rd * 0.800); cx.lineTo(Rd * 0.912, Rd * 0.780); cx.quadraticCurveTo(Rd * 0.92, Rd * 0.45, Rd * 0.62, Rd * 0.32); cx.closePath(); cx.fill(); cx.stroke();
     cx.fillStyle = '#222'; cx.beginPath(); cx.arc(Rd * 0.62, -Rd * 0.25, 3.5 * K, 0, 2 * Math.PI); cx.fill();
     cx.restore();
     // ── L'arc de les soles i el seu centre de curvatura (al marc del cos): quan els peus es toquen,
@@ -213,11 +215,11 @@
   function grafica() {
     const fosc = document.documentElement.dataset.theme === 'dark';
     gx.clearRect(0, 0, GW, GH);
-    const ml = 56, mr = 12, mt = 26, mb = 28, W = GW - ml - mr, Hh = GH - mt - mb, AM = 12, TW = 4;
+    const ml = 56, mr = 12, mt = 26, mb = 28, W = GW - ml - mr, Hh = GH - mt - mb, AM = 20, TW = 4;
     gx.font = '13px system-ui, sans-serif'; gx.strokeStyle = fosc ? '#555' : '#ddd'; gx.fillStyle = fosc ? '#bbb' : '#666'; gx.lineWidth = 1;
     const Y = a => mt + Hh / 2 - a / AM * Hh / 2;
-    gx.beginPath(); for (const a of [-10, -5, 0, 5, 10]) { gx.moveTo(ml, Y(a)); gx.lineTo(ml + W, Y(a)); } gx.stroke();
-    gx.textAlign = 'right'; for (const a of [-10, 0, 10]) gx.fillText(f(a, 0) + '°', ml - 6, Y(a) + 4);
+    gx.beginPath(); for (const a of [-20, -10, 0, 10, 20]) { gx.moveTo(ml, Y(a)); gx.lineTo(ml + W, Y(a)); } gx.stroke();
+    gx.textAlign = 'right'; for (const a of [-20, -10, 0, 10, 20]) gx.fillText(f(a, 0) + '°', ml - 6, Y(a) + 4);
     gx.textAlign = 'left'; gx.fillText(TX.graf, ml, 16);
     const h = E.hist; if (!h.length) return;
     const tf = h[h.length - 1][0], X = t => ml + W - (tf - t) / TW * W;
@@ -252,7 +254,7 @@
         E.aire = aire;
         if (i % 200 === 0) { E.hist.push([s.t, s.q[2], aire]); }
         if (Math.abs(s.q[2]) > 0.7 || s.q[1] > 8) { E.fi = TX.cau; break; }
-        if (s.q[0] + P.XS + P.LF > LRAMPA - 0.3) { E.fi = TX.baix; break; }
+        if (s.q[0] + P.TROMPA[0] > LRAMPA + 0.5) { E.fi = TX.baix; break; }
       }
       while (E.hist.length && E.hist[0][0] < s.t - 4.2) E.hist.shift();
       estat();
