@@ -4991,7 +4991,7 @@ V12 = {
         "ef": "El caminante de la rampa",
         "ef_sub": "pies curvos y una pata suelta",
         "ef_desc": "Un juguete de madera (el elefante, aunque puede ser cualquier figura) baja un plano inclinado paso a paso, sin motor ni cuerda. Una pata va fija al cuerpo y la otra cuelga suelta, y los pies son curvos y ruedan.",
-        "ef_p": "Una figura de madera baja sola una rampa de 5 cm de alto y 35 cm de largo. Tiene un pie detrás del otro: el de delante va fijo al cuerpo y el de detrás cuelga de un eje y se balancea suelto. Suéltalo y mira cómo se mece.",
+        "ef_p": "Un elefante de madera baja solo una rampa de 5 cm de alto y 35 cm de largo. Tiene un pie detrás del otro: el de delante va fijo al cuerpo y el de detrás cuelga de un eje y se balancea suelto. Las dos suelas son trozos de un mismo arco, con un solo centro de curvatura (la cruz azul).",
         "pend": "Pendiente",
         "rad": "Radio de los pies",
         "hcm": "Altura del centro de masas",
@@ -5001,12 +5001,13 @@ V12 = {
         "diag": "Diagrama según la pendiente",
         "ef_per": "Cómo anda",
         "ef_per_l": [
-            "Los dos pies van uno detrás del otro. El de delante es una pieza con el cuerpo; el de detrás cuelga de un eje que atraviesa el disco y puede girar un poco, hasta que su placa toca el borde de la ranura.",
-            "Primero el juguete se apoya en el pie de delante y se mece hacia delante, como una mecedora, porque la suela es un poco curva. Mientras, el pie suelto ya no toca la rampa: se balancea en el aire como un péndulo y se adelanta.",
-            "Cuando el cuerpo vuelve hacia atrás, el pie suelto toca la rampa y recibe el peso. Entonces se levanta el de delante, avanza un poco y vuelve a bajar. Cada vaivén dura menos de medio segundo y lo adelanta unos milímetros. En la gráfica, las franjas azules son los momentos en que el pie de delante está en el aire.",
-            "No anda con cualquier medida. La pendiente, la curva de las suelas, la altura del centro de masas (el punto negro) y el peso de la pata suelta tienen que encajar para que el ritmo del balanceo del cuerpo y el de la pata coincidan. Con otras medidas lo normal es que se pare, que resbale o que se quede vibrando sin avanzar.",
-            "La energía sale de la bajada: a cada paso el juguete baja un poco, y eso repone lo que se pierde en cada pisada y en el roce con la rampa. Sin motor y sin cuerda. Si se queda quieto, un empujoncito lo vuelve a poner en marcha.",
-            "La simulación es un modelo propio, de perfil: los pies son tablillas con la suela en arco, cada punto de la suela que toca la rampa hace de muelle con roce y el eje tiene un tope. El tamaño es el del juguete (un disco de unos 11 cm y pies de 3 a 4 cm); el reparto del peso y la curva de las suelas se han ajustado para que ande solo en esta rampa.",
+            "Los dos pies van uno detrás del otro. El de delante es una pieza con el cuerpo. El de detrás cuelga de un eje que está muy dentro del cuerpo, casi en su centro de masas (el punto negro).",
+            "Las dos suelas son trozos de una misma circunferencia. Cuando los pies se tocan, forman una sola suela curva, y su centro de curvatura queda muy por encima del cuerpo. No tiene nada que ver con el centro del disco: el cuerpo parece un cilindro, pero quien rueda son los pies.",
+            "Como el centro de masas está por debajo del centro de curvatura, el juguete es como un tentetieso: si se inclina, la gravedad lo devuelve. Por eso se mece adelante y atrás sin volcar.",
+            "El paso, en cuatro tiempos. 1) Se mece hacia atrás y se apoya en el pie suelto. 2) El pie de delante se levanta y, como la rampa baja, el cuerpo cae hacia delante. 3) El pie de delante toca la rampa más adelante y el de detrás queda colgando. 4) El pie suelto se balancea hacia delante como un péndulo y choca con el de delante: es el «tic tac» que se oye. Y vuelta a empezar.",
+            "El pie suelto no puede pasar por delante del fijo, porque choca con él, y hacia atrás tiene un tope. Se mueve solo por la gravedad, por los empujones del cuerpo en el eje y por los choques.",
+            "Cada vaivén dura medio segundo y baja un poco el centro de masas: esa energía repone la que se pierde en los choques y con el roce. Las medidas tienen que encajar con la pendiente: con esta rampa anda; si la pendiente sube a 9°, el pie suelto ya no llega a tiempo y el juguete se queda parado.",
+            "La simulación es un modelo propio, de perfil: cada punto de las suelas que toca la rampa hace de muelle con roce. Sigue la descripción del pato andador de Christian Ucke (2012) y el modelo de Leine, Glocker y Van Campen (2003). El tamaño es el del juguete; el reparto del peso y la curva de las suelas se han ajustado para que ande en esta rampa.",
         ],
     },
     "ca": {
@@ -5036,7 +5037,7 @@ V12 = {
         "ef": "El caminant de la rampa",
         "ef_sub": "peus corbats i una pota solta",
         "ef_desc": "Una joguina de fusta (l'elefant, però pot ser qualsevol figura) baixa un pla inclinat pas a pas, sense motor ni corda. Una pota va fixa al cos i l'altra penja solta, i els peus són corbats i rodolen.",
-        "ef_p": "Una figura de fusta baixa tota sola una rampa de 5 cm d'alt i 35 cm de llarg. Té un peu darrere de l'altre: el de davant va fix al cos i el de darrere penja d'un eix i es balanceja solt. Deixa'l anar i mira com es gronxa.",
+        "ef_p": "Un elefant de fusta baixa tot sol una rampa de 5 cm d'alt i 35 cm de llarg. Té un peu darrere de l'altre: el de davant va fix al cos i el de darrere penja d'un eix i es balanceja solt. Les dues soles són trossos d'un mateix arc, amb un sol centre de curvatura (la creu blava).",
         "pend": "Pendent",
         "rad": "Radi dels peus",
         "hcm": "Altura del centre de masses",
@@ -5046,12 +5047,13 @@ V12 = {
         "diag": "Diagrama segons el pendent",
         "ef_per": "Com camina",
         "ef_per_l": [
-            "Els dos peus van un darrere de l'altre. El de davant fa una sola peça amb el cos; el de darrere penja d'un eix que travessa el disc i pot girar una mica, fins que la seva placa toca la vora de la ranura.",
-            "Primer la joguina recolza en el peu de davant i es gronxa endavant, com un balancí, perquè la sola és una mica corbada. Mentrestant, el peu solt ja no toca la rampa: es balanceja a l'aire com un pèndol i s'avança.",
-            "Quan el cos torna enrere, el peu solt toca la rampa i rep el pes. Llavors s'aixeca el de davant, avança una mica i torna a baixar. Cada anada i tornada dura menys de mig segon i l'avança uns mil·límetres. A la gràfica, les franges blaves són els moments en què el peu de davant és a l'aire.",
-            "No camina amb qualsevol mida. El pendent, la corba de les soles, l'altura del centre de masses (el punt negre) i el pes de la pota solta han d'encaixar perquè el ritme del gronxament del cos i el de la pota coincideixin. Amb altres mides el més normal és que s'aturi, que rellisqui o que es quedi vibrant sense avançar.",
-            "L'energia surt de la baixada: a cada pas la joguina baixa una mica, i això torna el que es perd a cada trepitjada i en el fregament amb la rampa. Sense motor i sense corda. Si es queda quieta, una empenteta la torna a posar en marxa.",
-            "La simulació és un model propi, de perfil: els peus són tauletes amb la sola en arc, cada punt de la sola que toca la rampa fa de molla amb fregament i l'eix té un topall. La mida és la de la joguina (un disc d'uns 11 cm i peus de 3 a 4 cm); el repartiment del pes i la corba de les soles s'han ajustat perquè camini tota sola en aquesta rampa.",
+            "Els dos peus van un darrere de l'altre. El de davant fa una sola peça amb el cos. El de darrere penja d'un eix que és molt endins del cos, gairebé al seu centre de masses (el punt negre).",
+            "Les dues soles són trossos d'una mateixa circumferència. Quan els peus es toquen, formen una sola sola corbada, i el seu centre de curvatura queda molt per sobre del cos. No té res a veure amb el centre del disc: el cos sembla un cilindre, però qui rodola són els peus.",
+            "Com que el centre de masses és per sota del centre de curvatura, la joguina és com un ninot que no cau: si s'inclina, la gravetat la torna. Per això es gronxa endavant i enrere sense bolcar.",
+            "El pas, en quatre temps. 1) Es gronxa enrere i recolza en el peu solt. 2) El peu de davant s'aixeca i, com que la rampa baixa, el cos cau endavant. 3) El peu de davant toca la rampa més endavant i el de darrere queda penjant. 4) El peu solt es balanceja endavant com un pèndol i xoca amb el de davant: és el «tic-tac» que se sent. I torna a començar.",
+            "El peu solt no pot passar per davant del fix, perquè hi xoca, i enrere té un topall. Es mou només per la gravetat, per les empentes del cos a l'eix i pels xocs.",
+            "Cada anada i tornada dura mig segon i fa baixar una mica el centre de masses: aquesta energia torna la que es perd en els xocs i amb el fregament. Les mides han d'encaixar amb el pendent: amb aquesta rampa camina; si el pendent puja a 9°, el peu solt ja no arriba a temps i la joguina es queda aturada.",
+            "La simulació és un model propi, de perfil: cada punt de les soles que toca la rampa fa de molla amb fregament. Segueix la descripció de l'ànec que camina de Christian Ucke (2012) i el model de Leine, Glocker i Van Campen (2003). La mida és la de la joguina; el repartiment del pes i la corba de les soles s'han ajustat perquè camini en aquesta rampa.",
         ],
     },
     "en": {
@@ -5081,7 +5083,7 @@ V12 = {
         "ef": "The ramp walker",
         "ef_sub": "curved feet and a loose leg",
         "ef_desc": "A wooden toy (the elephant, though it could be any figure) walks down a slope step by step, with no motor or spring. One leg is fixed to the body and the other hangs loose, and the feet are curved and roll.",
-        "ef_p": "A wooden figure walks down a ramp 5 cm high and 35 cm long all by itself. One foot is behind the other: the front one is fixed to the body and the back one hangs from an axle and swings freely. Let it go and watch it rock.",
+        "ef_p": "A wooden elephant walks down a ramp 5 cm high and 35 cm long all by itself. One foot is behind the other: the front one is fixed to the body and the back one hangs from an axle and swings freely. Both soles are pieces of the same arc, with a single centre of curvature (the blue cross).",
         "pend": "Slope",
         "rad": "Radius of the feet",
         "hcm": "Height of the centre of mass",
@@ -5091,12 +5093,13 @@ V12 = {
         "diag": "Diagram against the slope",
         "ef_per": "How it walks",
         "ef_per_l": [
-            "The two feet are one behind the other. The front one is a single piece with the body; the back one hangs from an axle through the disc and can turn a little, until its plate hits the edge of the slot.",
-            "First the toy stands on the front foot and rocks forward, like a rocking chair, because the sole is slightly curved. Meanwhile the loose foot no longer touches the ramp: it swings through the air like a pendulum and moves ahead.",
-            "When the body rocks back, the loose foot touches the ramp and takes the weight. Then the front foot lifts, moves forward a little and comes down again. Each rock lasts less than half a second and moves it a few millimetres. In the graph, the blue bands are the moments when the front foot is in the air.",
-            "It does not walk with just any measurements. The slope, the curve of the soles, the height of the centre of mass (the black dot) and the weight of the loose leg have to fit, so that the rhythm of the body's rocking matches that of the leg. With other measurements it usually stops, slides or just vibrates without moving forward.",
-            "The energy comes from going down: at each step the toy drops a little, and that makes up for what is lost at each footfall and in the friction with the ramp. No motor, no spring. If it stands still, a little push gets it going again.",
-            "The simulation is our own side-view model: the feet are small boards with curved soles, each point of a sole that touches the ramp acts as a spring with friction, and the axle has a stop. The size is that of the toy (a disc about 11 cm across and feet 3 to 4 cm long); the weight distribution and the curve of the soles have been tuned so that it walks by itself on this ramp.",
+            "The two feet are one behind the other. The front one is a single piece with the body. The back one hangs from an axle deep inside the body, almost at its centre of mass (the black dot).",
+            "Both soles are pieces of the same circle. When the feet touch, they make a single curved sole, and its centre of curvature lies well above the body. It has nothing to do with the centre of the disc: the body looks like a cylinder, but what rolls is the feet.",
+            "As the centre of mass is below the centre of curvature, the toy behaves like a roly-poly: when it tilts, gravity brings it back. That is why it rocks back and forth without falling over.",
+            "The step, in four beats. 1) It rocks back onto the loose foot. 2) The front foot lifts and, as the ramp goes down, the body falls forward. 3) The front foot lands further down the ramp and the back one is left hanging. 4) The loose foot swings forward like a pendulum and hits the front one: that is the tick-tock you hear. And it starts again.",
+            "The loose foot cannot pass in front of the fixed one, because it hits it, and it has a stop behind. It moves only through gravity, the pushes of the body on the axle and the impacts.",
+            "Each rock lasts half a second and lowers the centre of mass a little: that energy makes up for what is lost in the impacts and to friction. The measurements have to match the slope: on this ramp it walks; if the slope goes up to 9°, the loose foot no longer arrives in time and the toy stands still.",
+            "The simulation is our own side-view model: each point of the soles that touches the ramp acts as a spring with friction. It follows Christian Ucke's description of the waddling duck (2012) and the model by Leine, Glocker and Van Campen (2003). The size is that of the toy; the weight distribution and the curve of the soles have been tuned so that it walks on this ramp.",
         ],
     },
 }
@@ -5155,7 +5158,7 @@ def elefant_pag(lang):
     v = V12[lang]
     cos = capcalera(lang, v["ef"], v["ef_p"]) + f"""
     <div id="elefant" class="jc-app ef">
-      <canvas class="jc-cv" id="el-cv" width="900" height="460"></canvas>
+      <canvas class="jc-cv" id="el-cv" width="900" height="640"></canvas>
       <p class="kb-msg" id="el-msg" role="status"></p>
       <div class="dn-accions">
         <button type="button" class="btn dn-primari" id="el-solta">{v["solta"]}</button>

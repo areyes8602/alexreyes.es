@@ -1,37 +1,43 @@
 // ─── EL CAMINANT DE LA RAMPA, al racó «Jocs i curiositats» (/docencia/juegos/elefante-rampa/).
-// La joguina de fusta de l'Àlex: un disc (l'elefant) que baixa sol una rampa de 5 cm d'alt i
+// La joguina de fusta de l'Àlex: un elefant (un disc) que baixa sol una rampa de 5 cm d'alt i
 // 35 cm d'horitzontal (uns 8,1°). Té dos peus, un DARRERE de l'altre: el de davant és fix al
-// cos i el de darrere penja d'un eix i es balanceja lliure. Les soles són taulons amb la cara
-// de sota una mica corbada.
+// cos i el de darrere penja d'un eix que és gairebé al centre de masses del cos i es balanceja
+// lliure. Les dues soles són trossos d'UN mateix arc: quan els peus es toquen formen una sola
+// sola corbada, amb un sol centre de curvatura (molt per sobre del cos: no és el centre del disc).
+// El peu solt no pot passar endavant del fix (hi xoca: és el «tic tac») i enrere té un topall.
+// Així ho descriuen Ucke (Lauftiere, 2012) per a l'ànec que camina i Leine, Glocker i Van Campen
+// (J. Vibration and Control, 2003): 0 ≤ ψ − φ ≤ φ_f.
 // Model pla (de perfil) amb contactes tous: q = [Ox, Oy, φ, ψ], on O és l'eix de la pota
 // solta, φ l'angle del cos (amb el peu de davant) i ψ el de la pota solta. Angles en sentit
 // horari (+ = cap endavant), x rampa avall i y normal a la rampa; cm, g, s.
 // Cada punt de les soles que entra a la rampa fa una força de molla i amortidor normal i un
-// fregament de Coulomb regularitzat; l'eix té un topall (la placa toca la ranura del disc).
-// Els paràmetres són FIXOS: amb aquests la joguina camina sola, com al vídeo.
+// fregament de Coulomb regularitzat. Els paràmetres són FIXOS: amb aquests camina sol a 8,1°
+// (i amb 9° o més ja no), com la de veritat, que ve ajustada per a la seva rampa.
 (function () {
   'use strict';
   const GR = 981, GAM = Math.atan(5 / 35), LRAMPA = 35 / Math.cos(GAM);
   // Mesures de la joguina (cm, g). Soles: [x inicial, x final, altura del punt més baix, radi].
+  // Mesures (cm, g). ARC = [cx, cy, R]: centre i radi de l'arc de les soles, al marc de l'eix.
+  // XS: on s'ajunten els dos peus; LF i LR: llargada del peu de davant i del de darrere.
   const PAR = {
-    M: 60, m: 6.88, IB: 1200, gB: [0.70, 5.09], gR: [0, -1.92],
-    F: [1.04, 4.84, -2.74, 11.0], Rr: [-1.60, 1.32, -2.74, 3.95],
-    k: 1.2e7, c: 14735, dmax: 0.2236, dmin: -0.5203, ks: 3e6, cs: 2e3, mu: 0.4, eps: 0.02, n: 12,
+    M: 60, m: 6.16, IB: 1154, gB: [-0.21, -0.33], gR: [-0.46, -5.10],
+    ARC: [-0.957, 17.438, 23.925], XS: 1.103, LF: 3.821, LR: 3.077,
+    k: 1.2e7, c: 14136, dmax: 0.1557, dmin: 0, ks: 3e6, cs: 2e3, mu: 0.4, eps: 0.02, n: 12,
   };
   const H = 2e-5;
   function rot(t, v) { const c = Math.cos(t), s = Math.sin(t); return [v[0] * c + v[1] * s, -v[0] * s + v[1] * c]; }
   function rotp(t, v) { const c = Math.cos(t), s = Math.sin(t); return [-v[0] * s + v[1] * c, -v[0] * c - v[1] * s]; }
-  // Punts d'una sola en arc: extrems xa..xb, punt més baix a y0, centre a (xm, y0 + rho).
-  function sola(xa, xb, y0, rho, n) {
-    const xm = (xa + xb) / 2, cy = y0 + rho, pts = [];
-    for (let i = 0; i <= n; i++) { const x = xa + (xb - xa) * i / n, dx = x - xm; pts.push([x, cy - Math.sqrt(rho * rho - dx * dx)]); }
+  // Punts d'una sola: el tros de l'arc ARC entre xa i xb.
+  function sola(A, xa, xb, n) {
+    const [cx, cy, R] = A, pts = [];
+    for (let i = 0; i <= n; i++) { const x = xa + (xb - xa) * i / n; pts.push([x, cy - Math.sqrt(R * R - (x - cx) * (x - cx))]); }
     return pts;
   }
   function model() {
     const P = Object.assign({}, PAR);
     P.IR = P.m * (3 * 3 + 1.2 * 1.2) / 12;
-    P.sF = sola(P.F[0], P.F[1], P.F[2], P.F[3], P.n);
-    P.sR = sola(P.Rr[0], P.Rr[1], P.Rr[2], P.Rr[3], P.n);
+    P.sF = sola(P.ARC, P.XS, P.XS + P.LF, P.n);
+    P.sR = sola(P.ARC, P.XS - P.LR, P.XS, P.n);
     P.g = [GR * Math.sin(GAM), -GR * Math.cos(GAM)];
     return P;
   }
@@ -56,7 +62,7 @@
     const fB = [P.M * (P.g[0] + hB[0] * w1 * w1), P.M * (P.g[1] + hB[1] * w1 * w1)];
     const fR = [P.m * (P.g[0] + hR[0] * w2 * w2), P.m * (P.g[1] + hR[1] * w2 * w2)];
     const Q = [fB[0] + fR[0], fB[1] + fR[1], fB[0] * aB[0] + fB[1] * aB[1], fR[0] * aR[0] + fR[1] * aR[1]];
-    // Topall de l'eix: la pota solta no pot girar més enllà de dmax (ni de dmin) respecte del cos.
+    // El peu solt xoca amb el fix (ψ − φ = 0) i enrere té un topall (ψ − φ = dmax).
     const dl = ps - ph, dw = w2 - w1;
     let tau = 0;
     if (dl > P.dmax) tau = -P.ks * (dl - P.dmax) - P.cs * dw;
@@ -95,14 +101,14 @@
   const L = (document.documentElement.lang || 'es').slice(0, 2);
   const LOC = L === 'en' ? 'en-US' : L;
   const TT = {
-    es: { cam: 'Anda: se mece sobre el pie de delante mientras el de detrás pasa por el aire, y luego al revés.', para: 'Se ha parado. Dale un empujoncito.', quiet: 'Está quieto en la rampa. Dale un empujoncito o suéltalo otra vez.',
-      baix: 'Ha llegado abajo. Vuelve a soltarlo arriba.', cau: 'Se ha caído. Vuelve a soltarlo.', fix: 'pie fijo', solt: 'pie suelto', cm: 'centro de masas',
+    es: { cam: 'Anda: se mece adelante y atrás, y a cada paso el pie suelto alcanza al fijo y choca con él (tic tac).', para: 'Se ha parado. Dale un empujoncito.', quiet: 'Está quieto en la rampa. Dale un empujoncito o suéltalo otra vez.',
+      baix: 'Ha llegado abajo. Vuelve a soltarlo arriba.', cau: 'Se ha caído. Vuelve a soltarlo.', fix: 'pie fijo', solt: 'pie suelto', cm: 'centro de masas', cc: 'centro de curvatura de los pies',
       passos: 'Pasos', vel: 'Velocidad media', dist: 'Recorrido', rampa: 'Rampa: 5 cm de alto y 35 cm de largo (8,1°)', graf: 'Inclinación del cuerpo', aire: 'pie de delante en el aire', s: 's' },
-    ca: { cam: 'Camina: es gronxa sobre el peu de davant mentre el de darrere passa per l\'aire, i després al revés.', para: 'S\'ha aturat. Fes-li una empenteta.', quiet: 'Està quiet a la rampa. Fes-li una empenteta o torna\'l a deixar anar.',
-      baix: 'Ha arribat a baix. Torna\'l a deixar anar a dalt.', cau: 'Ha caigut. Torna\'l a deixar anar.', fix: 'peu fix', solt: 'peu solt', cm: 'centre de masses',
+    ca: { cam: 'Camina: es gronxa endavant i enrere, i a cada pas el peu solt atrapa el fix i hi xoca (tic-tac).', para: 'S\'ha aturat. Fes-li una empenteta.', quiet: 'Està quiet a la rampa. Fes-li una empenteta o torna\'l a deixar anar.',
+      baix: 'Ha arribat a baix. Torna\'l a deixar anar a dalt.', cau: 'Ha caigut. Torna\'l a deixar anar.', fix: 'peu fix', solt: 'peu solt', cm: 'centre de masses', cc: 'centre de curvatura dels peus',
       passos: 'Passos', vel: 'Velocitat mitjana', dist: 'Recorregut', rampa: 'Rampa: 5 cm d\'alt i 35 cm de llarg (8,1°)', graf: 'Inclinació del cos', aire: 'peu de davant a l\'aire', s: 's' },
-    en: { cam: 'It walks: it rocks on the front foot while the back one swings through the air, and then the other way round.', para: 'It has stopped. Give it a little push.', quiet: 'It is standing still on the ramp. Give it a little push or let it go again.',
-      baix: 'It has reached the bottom. Let it go again from the top.', cau: 'It has fallen over. Let it go again.', fix: 'fixed foot', solt: 'loose foot', cm: 'centre of mass',
+    en: { cam: 'It walks: it rocks back and forth, and at each step the loose foot catches up with the fixed one and hits it (tick-tock).', para: 'It has stopped. Give it a little push.', quiet: 'It is standing still on the ramp. Give it a little push or let it go again.',
+      baix: 'It has reached the bottom. Let it go again from the top.', cau: 'It has fallen over. Let it go again.', fix: 'fixed foot', solt: 'loose foot', cm: 'centre of mass', cc: 'centre of curvature of the feet',
       passos: 'Steps', vel: 'Average speed', dist: 'Distance', rampa: 'Ramp: 5 cm high and 35 cm long (8.1°)', graf: 'Tilt of the body', aire: 'front foot in the air', s: 's' },
   };
   const TX = TT[L] || TT.es;
@@ -111,7 +117,7 @@
   const $ = q => arrel.querySelector(q);
   const cv = $('#el-cv'), cx = cv.getContext('2d'); const CW = cv.width = 900; let CH = 460, S = 18, K = 1, MOBIL = false;
   // Amb la pantalla ampla es veu tota la rampa; en una d'estreta, la càmera segueix la joguina de més a prop.
-  function mida() { MOBIL = (cv.clientWidth || 900) < 620; CH = cv.height = MOBIL ? 820 : 460; S = MOBIL ? 34 : 18; K = MOBIL ? 2 : 1; cv.style.aspectRatio = CW + ' / ' + CH; }
+  function mida() { MOBIL = (cv.clientWidth || 900) < 620; CH = cv.height = MOBIL ? 820 : 640; S = MOBIL ? 34 : 18; K = MOBIL ? 2 : 1; cv.style.aspectRatio = CW + ' / ' + CH; }
   mida();
   const gv = $('#el-gr'), gx = gv.getContext('2d'); const GW = gv.width = 900, GH = gv.height = 200;
   const f = (x, d) => x.toLocaleString(LOC, { maximumFractionDigits: d, minimumFractionDigits: d });
@@ -129,7 +135,7 @@
   let cam = [0, 0];
   const pant = ([X, Y]) => [cam[0] + X * S, cam[1] - Y * S];
   function camera() {
-    if (!MOBIL) { cam = [6 * S + 30, 60 + 14 * S]; return; }
+    if (!MOBIL) { cam = [6 * S + 30, 80 + 25 * S]; return; }
     const o = aMon(E.s.q);
     cam = [CW / 2 - (o[0] + 1.5) * S, CH * 0.64 + o[1] * S];
   }
@@ -149,15 +155,15 @@
     poli([[-8, 0], [0.4, 0], [0.4, terra], [-8, terra]], fosc ? '#5e4831' : '#c9a873', fosc ? '#4a3826' : '#b8935e');
     poli([dalt, baix, [35 - gr / Math.tan(GAM), terra], [0, -gr]], fosc ? '#7d6243' : '#e2c899', fosc ? '#5e4831' : '#b8935e');
     // ── La pota solta (darrere del disc): placa que puja fins a l'eix i el tauló de peu.
-    const solR = P.sR, tR = solR.map(p => [p[0], p[1] + 0.7]).reverse();
-    poli(cos(ps, [[-0.55, 0.6], [0.55, 0.6], [0.55, P.Rr[2] + 0.6], [-0.55, P.Rr[2] + 0.6]]), fosca[0], fosca[1]);
+    const solR = P.sR, tR = solR.map(p => [p[0], p[1] + 0.7]).reverse(), xr = P.gR[0], yb = solR[6][1] + 0.6;
+    poli(cos(ps, [[xr - 0.55, 0.6], [xr + 0.55, 0.6], [xr + 0.55, yb], [xr - 0.55, yb]]), fosca[0], fosca[1]);
     poli(cos(ps, solR.concat(tR)), fosca[0], fosca[1]);
-    // ── La pota fixa: la placa entra al disc i el tauló de peu va davant de l'altre.
-    const solF = P.sF, tF = solF.map(p => [p[0], p[1] + 0.7]).reverse(), xm = (P.F[0] + P.F[1]) / 2;
-    poli(cos(ph, [[xm - 0.6, 2.2], [xm + 0.6, 2.2], [xm + 0.6, P.F[2] + 0.6], [xm - 0.6, P.F[2] + 0.6]]), fusta[0], fusta[1]);
+    // ── La pota fixa: la placa entra al disc i el tauló de peu va just davant de l'altre.
+    const solF = P.sF, tF = solF.map(p => [p[0], p[1] + 0.7]).reverse(), xm = P.XS + P.LF / 2, yf = solF[6][1] + 0.6;
+    poli(cos(ph, [[xm - 0.6, -2], [xm + 0.6, -2], [xm + 0.6, yf], [xm - 0.6, yf]]), fusta[0], fusta[1]);
     poli(cos(ph, solF.concat(tF)), fusta[0], fusta[1]);
-    // ── El cos: el disc de fusta amb l'orella de noguera, l'ull, la trompa i la cua.
-    const c0 = aMon(aRampa(ph, [0.7, 5.1])), pc = pant(c0), Rd = 5.4 * S, ang = ph + GAM;
+    // ── El cos: el disc de fusta (gairebé centrat a l'eix) amb l'orella, l'ull, la trompa i la cua.
+    const c0 = aMon(aRampa(ph, [0, -0.3])), pc = pant(c0), Rd = 4.6 * S, ang = ph + GAM;
     cx.save(); cx.translate(pc[0], pc[1]); cx.rotate(ang);
     cx.strokeStyle = fosc ? '#6e5434' : '#a8875a'; cx.lineWidth = 2 * K;
     cx.beginPath(); cx.moveTo(-Rd * 0.96, Rd * 0.05); cx.quadraticCurveTo(-Rd * 1.18, Rd * 0.2, -Rd * 1.12, Rd * 0.48); cx.stroke();
@@ -166,11 +172,23 @@
     cx.strokeStyle = fosc ? 'rgba(0,0,0,.18)' : 'rgba(150,110,60,.18)'; cx.lineWidth = 1.2 * K;
     for (const k of [0.35, 0.6, 0.82]) { cx.beginPath(); cx.ellipse(-Rd * 0.1, Rd * 0.05, Rd * k, Rd * k * 0.8, 0.4, 0, 2 * Math.PI); cx.stroke(); }
     cx.fillStyle = fosc ? '#5a3c27' : '#7a5236';
-    cx.beginPath(); cx.ellipse(Rd * 0.12, -Rd * 0.18, Rd * 0.3, Rd * 0.48, 0.45, 0, 2 * Math.PI); cx.fill();
+    cx.beginPath(); cx.ellipse(-Rd * 0.05, -Rd * 0.22, Rd * 0.3, Rd * 0.46, 0.45, 0, 2 * Math.PI); cx.fill();
     cx.fillStyle = fusta[0]; cx.strokeStyle = fusta[1];
     cx.beginPath(); cx.moveTo(Rd * 0.8, Rd * 0.05); cx.quadraticCurveTo(Rd * 1.2, Rd * 0.45, Rd * 1.05, Rd * 0.95); cx.lineTo(Rd * 0.88, Rd * 0.93); cx.quadraticCurveTo(Rd * 0.95, Rd * 0.55, Rd * 0.62, Rd * 0.32); cx.closePath(); cx.fill(); cx.stroke();
-    cx.fillStyle = '#222'; cx.beginPath(); cx.arc(Rd * 0.66, -Rd * 0.2, 3.5 * K, 0, 2 * Math.PI); cx.fill();
+    cx.fillStyle = '#222'; cx.beginPath(); cx.arc(Rd * 0.62, -Rd * 0.25, 3.5 * K, 0, 2 * Math.PI); cx.fill();
     cx.restore();
+    // ── L'arc de les soles i el seu centre de curvatura (al marc del cos): quan els peus es toquen,
+    // les dues soles cauen damunt d'aquest arc.
+    const blau = '#2563eb', A = P.ARC, arcp = [];
+    for (let i = 0; i <= 40; i++) { const x = P.XS - P.LR - 1.5 + (P.LF + P.LR + 3) * i / 40; arcp.push(pant(aMon(aRampa(ph, [x, A[1] - Math.sqrt(A[2] * A[2] - (x - A[0]) * (x - A[0]))])))); }
+    cx.strokeStyle = 'rgba(37,99,235,.55)'; cx.lineWidth = 1.5 * K; cx.setLineDash([5 * K, 5 * K]);
+    cx.beginPath(); arcp.forEach((q, i) => i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1])); cx.stroke();
+    let cc = pant(aMon(aRampa(ph, [A[0], A[1]])));
+    const fora = cc[1] < 110 * K; if (fora) cc = [cc[0], 110 * K];
+    const peu = arcp[20]; cx.beginPath(); cx.moveTo(peu[0], peu[1]); cx.lineTo(cc[0], cc[1]); cx.stroke(); cx.setLineDash([]);
+    const k9 = 9 * K; cx.strokeStyle = blau; cx.lineWidth = 3 * K;
+    if (fora) { cx.beginPath(); cx.moveTo(cc[0] - k9, cc[1] + k9); cx.lineTo(cc[0], cc[1]); cx.lineTo(cc[0] + k9, cc[1] + k9); cx.stroke(); }
+    else { cx.beginPath(); cx.moveTo(cc[0] - k9, cc[1]); cx.lineTo(cc[0] + k9, cc[1]); cx.moveTo(cc[0], cc[1] - k9); cx.lineTo(cc[0], cc[1] + k9); cx.stroke(); }
     // ── L'eix de la pota solta, que es veu travessant el disc.
     const ox = pant(aMon(E.s.q));
     cx.fillStyle = fosc ? '#eee' : '#5b4630'; cx.beginPath(); cx.arc(ox[0], ox[1], 4.5 * K, 0, 2 * Math.PI); cx.fill();
@@ -180,12 +198,15 @@
     cx.beginPath(); cx.arc(cm[0], cm[1], 6 * K, 0, 2 * Math.PI); cx.fill(); cx.stroke();
     // ── Llegenda.
     cx.font = (14 * K) + 'px system-ui, sans-serif'; cx.textAlign = 'left'; cx.textBaseline = 'middle';
-    let x = 16 * K; const y0 = 22 * K, y1 = y0 + 24 * K;
+    let x = 16 * K, y1 = 46 * K; const y0 = 22 * K;
     cx.fillStyle = fosc ? '#ddd' : '#555'; cx.fillText(TX.rampa, x, y0);
     const mostra = (ple, vora, t) => { cx.fillStyle = ple; cx.strokeStyle = vora; cx.lineWidth = 1.5 * K; cx.fillRect(x, y1 - 6 * K, 22 * K, 12 * K); cx.strokeRect(x, y1 - 6 * K, 22 * K, 12 * K); cx.fillStyle = fosc ? '#ddd' : '#333'; cx.fillText(t, x + 30 * K, y1); x += 30 * K + cx.measureText(t).width + 22 * K; };
     mostra(fusta[0], fusta[1], TX.fix); mostra(fosca[0], fosca[1], TX.solt);
     cx.fillStyle = fosc ? '#fff' : '#111'; cx.beginPath(); cx.arc(x + 6 * K, y1, 6 * K, 0, 2 * Math.PI); cx.fill();
-    cx.fillStyle = fosc ? '#ddd' : '#333'; cx.fillText(TX.cm, x + 18 * K, y1);
+    cx.fillStyle = fosc ? '#ddd' : '#333'; cx.fillText(TX.cm, x + 18 * K, y1); x += 18 * K + cx.measureText(TX.cm).width + 22 * K;
+    if (x + 30 * K + cx.measureText(TX.cc).width > CW - 16 * K) { x = 16 * K; y1 += 26 * K; }
+    cx.strokeStyle = blau; cx.lineWidth = 3 * K; cx.beginPath(); cx.moveTo(x, y1); cx.lineTo(x + 14 * K, y1); cx.moveTo(x + 7 * K, y1 - 7 * K); cx.lineTo(x + 7 * K, y1 + 7 * K); cx.stroke();
+    cx.fillStyle = blau; cx.fillText(TX.cc, x + 22 * K, y1);
     cx.textBaseline = 'alphabetic';
   }
   // Gràfica: com es gronxa el cos (angle φ) els darrers 4 s, amb franges quan el peu de davant és a l'aire.
@@ -231,7 +252,7 @@
         E.aire = aire;
         if (i % 200 === 0) { E.hist.push([s.t, s.q[2], aire]); }
         if (Math.abs(s.q[2]) > 0.7 || s.q[1] > 8) { E.fi = TX.cau; break; }
-        if (s.q[0] + P.F[1] > LRAMPA - 0.3) { E.fi = TX.baix; break; }
+        if (s.q[0] + P.XS + P.LF > LRAMPA - 0.3) { E.fi = TX.baix; break; }
       }
       while (E.hist.length && E.hist[0][0] < s.t - 4.2) E.hist.shift();
       estat();
