@@ -456,6 +456,32 @@ GUIA = {
 }
 
 FONS = {
+    "cerillas": {
+        "es": r"""
+      <h3>Las cifras como conjuntos de segmentos</h3>
+      <p>Una cifra de siete segmentos es un subconjunto de las siete posiciones \(\{a,b,c,d,e,f,g\}\) (arriba, arriba a la derecha, abajo a la derecha, abajo, abajo a la izquierda, arriba a la izquierda y centro). Las diez cifras gastan 6, 2, 5, 5, 4, 5, 6, 3, 7 y 6 cerillas (del 0 al 9). De los \(2^7 = 128\) subconjuntos posibles, solo diez son cifras: por eso casi cualquier cambio deja algo que no se puede leer.</p>
+      <h3>El invariante y los tres tipos de jugada</h3>
+      <p>Mover una cerilla conserva el total \(N\) de la igualdad. Hay tres formas de hacerlo: dentro de una misma cifra (pasa a otra con el mismo número de cerillas: \(6 \leftrightarrow 0 \leftrightarrow 9\), \(2 \leftrightarrow 3 \leftrightarrow 5\)); quitando de un sitio (\(8\to 0, 6, 9\); \(9\to 3, 5\); \(7\to 1\); \(+\to -\)) y poniendo en otro (las mismas flechas al revés). Una jugada válida es una pareja «quitar en un sitio, poner en otro» o un cambio dentro de un sitio, así que las posibilidades son pocas y se pueden recorrer todas.</p>
+      <h3>Buscar como un ordenador</h3>
+      <p>Si una igualdad tiene \(k\) símbolos, hay como mucho \(k\) cambios internos y \(k(k-1)\) parejas quitar-poner, cada una con muy pocas opciones: unas decenas de igualdades candidatas, que se comprueban con una cuenta. Es una búsqueda exhaustiva en un grafo cuyos vértices son las igualdades escritas con \(N\) cerillas y cuyas aristas son las jugadas. Con dos cerillas el número de candidatas crece aproximadamente con el cuadrado, pero sigue siendo pequeño: así genera y resuelve la página los retos.</p>
+""",
+        "ca": r"""
+      <h3>Les xifres com a conjunts de segments</h3>
+      <p>Una xifra de set segments és un subconjunt de les set posicions \(\{a,b,c,d,e,f,g\}\) (dalt, dalt a la dreta, baix a la dreta, baix, baix a l'esquerra, dalt a l'esquerra i centre). Les deu xifres gasten 6, 2, 5, 5, 4, 5, 6, 3, 7 i 6 llumins (del 0 al 9). Dels \(2^7 = 128\) subconjunts possibles, només deu són xifres: per això gairebé qualsevol canvi deixa una cosa que no es pot llegir.</p>
+      <h3>L'invariant i els tres tipus de jugada</h3>
+      <p>Moure un llumí conserva el total \(N\) de la igualtat. Hi ha tres maneres de fer-ho: dins d'una mateixa xifra (passa a una altra amb el mateix nombre de llumins: \(6 \leftrightarrow 0 \leftrightarrow 9\), \(2 \leftrightarrow 3 \leftrightarrow 5\)); traient d'un lloc (\(8\to 0, 6, 9\); \(9\to 3, 5\); \(7\to 1\); \(+\to -\)) i posant en un altre (les mateixes fletxes al revés). Una jugada vàlida és una parella «treure d'un lloc, posar en un altre» o un canvi dins d'un lloc, així que les possibilitats són poques i es poden recórrer totes.</p>
+      <h3>Buscar com un ordinador</h3>
+      <p>Si una igualtat té \(k\) símbols, hi ha com a molt \(k\) canvis interns i \(k(k-1)\) parelles treure-posar, cadascuna amb molt poques opcions: unes desenes d'igualtats candidates, que es comproven amb un càlcul. És una cerca exhaustiva en un graf els vèrtexs del qual són les igualtats escrites amb \(N\) llumins i les arestes, les jugades. Amb dos llumins el nombre de candidates creix aproximadament amb el quadrat, però continua sent petit: així genera i resol la pàgina els reptes.</p>
+""",
+        "en": r"""
+      <h3>Digits as sets of segments</h3>
+      <p>A seven-segment digit is a subset of the seven positions \(\{a,b,c,d,e,f,g\}\) (top, top right, bottom right, bottom, bottom left, top left and middle). The ten digits use 6, 2, 5, 5, 4, 5, 6, 3, 7 and 6 matches (from 0 to 9). Of the \(2^7 = 128\) possible subsets only ten are digits: that is why almost any change leaves something unreadable.</p>
+      <h3>The invariant and the three kinds of move</h3>
+      <p>Moving a match keeps the total \(N\) in the equation the same. There are three ways to do it: within a single digit (it becomes another with the same number of matches: \(6 \leftrightarrow 0 \leftrightarrow 9\), \(2 \leftrightarrow 3 \leftrightarrow 5\)); taking from one place (\(8\to 0, 6, 9\); \(9\to 3, 5\); \(7\to 1\); \(+\to -\)) and adding to another (the same arrows reversed). A valid move is either a «take here, add there» pair or a change within one place, so there are few possibilities and you can go through them all.</p>
+      <h3>Searching like a computer</h3>
+      <p>If an equation has \(k\) symbols, there are at most \(k\) internal changes and \(k(k-1)\) take-and-add pairs, each with very few options: a few dozen candidate equations, each checked with one calculation. It is an exhaustive search in a graph whose vertices are the equations written with \(N\) matches and whose edges are the moves. With two matches the number of candidates grows roughly with the square, but it stays small: that is how the page generates and solves its challenges.</p>
+""",
+    },
     "tres-casas": {
         "es": r"""
       <h3>La fórmula de Euler para grafos planos</h3>
