@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/problema-sofa/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/problema-sofa/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El problema del sofá</h1>
       <p class="jc-intro">Elige un sofá y llévalo por el pasillo, con el botón o moviendo la barra.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>¿Cuál es el sofá más grande que se puede llevar por un pasillo con una esquina en ángulo recto, sin levantarlo? Una pregunta que entiende cualquiera y que tardó casi 60 años en tener respuesta.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Cómo pasan los distintos sofás por la esquina, por qué el mejor tiene un hueco y cómo se calcula su tamaño óptimo.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Áreas de figuras compuestas, giros, optimización con derivadas.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 2.º de ESO; la optimización, en 2.º de BTL · 15 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="sofa" class="jc-app so">
       <div class="dn-eines">
@@ -91,6 +102,18 @@
       <dl class="gl-dades" id="so-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Elige el semicírculo de radio 1. ¿Qué área tiene? ¿Cómo consigue doblar la esquina?
+          <details><summary>Ver la respuesta</summary><p>Su área es π/2 ≈ 1,571, más que el cuadrado de lado 1. Llega a la esquina, gira 90° con el centro del diámetro clavado en la esquina de dentro y sigue por el otro pasillo.</p></details></li>
+        <li><span class="jc-grau">Medio</span> El sofá de Hammersley son dos cuartos de círculo de radio 1 separados por un rectángulo de 4/π × 1, al que se le quita un semicírculo de radio 2/π. Calcula su área.
+          <details><summary>Ver la respuesta</summary><p>Dos cuartos de círculo: π/2. Rectángulo: 4/π. Semicírculo quitado: (π/2)·(2/π)² = 2/π. Total: π/2 + 4/π − 2/π = π/2 + 2/π ≈ 2,2074.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Mira el sofá de Hammersley mientras gira. ¿Para qué sirve el hueco?
+          <details><summary>Ver la respuesta</summary><p>Mientras el sofá gira, la esquina de dentro del pasillo pasa justo por el hueco. Sin él, el rectángulo central chocaría con la esquina.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Un problema de 1966</summary>
       <ul>
@@ -100,6 +123,39 @@
         <li>Es un buen ejemplo de pregunta fácil de entender que tardó casi 60 años en tener respuesta.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Una cota fácil por arriba</h3>
+      <p>Cualquier sofá que pase cabe, en cada momento, dentro de la forma de L del pasillo. Al principio está entero en el primer pasillo (anchura 1) y al final, entero en el segundo. Hammersley demostró con un argumento de este tipo que el área no puede pasar de \(2\sqrt2 \approx 2{,}83\). Kallus y Romik bajaron la cota a 2,37 en 2018, con ayuda del ordenador.</p>
+      <h3>La familia de Hammersley</h3>
+      <p>Toma dos cuartos de círculo de radio 1 y pon entre ellos un rectángulo de anchura \(2r\) y altura 1, con un hueco semicircular de radio \(r\) en el centro del lado de abajo (\(0 \le r \le 1\)). Al girar, el sofá pivota de forma que la esquina de dentro recorre el hueco. Su área es \[A(r) = \frac{\pi}{2} + 2r - \frac{\pi r^2}{2}.\]</p>
+      <h3>La mejor elección</h3>
+      <p>Derivando, \(A'(r) = 2 - \pi r\), que se anula en \(r = \tfrac{2}{\pi} \approx 0{,}637\), y \(A''(r) = -\pi < 0\), así que es un máximo: \[A\!\left(\tfrac{2}{\pi}\right) = \frac{\pi}{2} + \frac{4}{\pi} - \frac{2}{\pi} = \frac{\pi}{2} + \frac{2}{\pi} \approx 2{,}2074.\] Con \(r = 0\) sale el semicírculo (\(\pi/2\)): el hueco permite alargar el sofá más de lo que se pierde.</p>
+      <h3>El sofá de Gerver</h3>
+      <p>Joseph Gerver (1992) mejoró ligeramente el de Hammersley suavizando sus bordes: su sofá tiene 18 trozos de curva distintos, cada uno descrito por una ecuación diferente, y un área de \(\approx 2{,}21953\). Gerver demostró que su sofá cumple las condiciones que debe cumplir un sofá óptimo, pero no que fuera el mejor.</p>
+      <h3>La respuesta</h3>
+      <p>En noviembre de 2024 Jineon Baek publicó en arXiv una demostración de más de cien páginas de que el sofá de Gerver es el de área máxima. Lo hace sin ordenador: encuentra una cantidad que siempre es mayor o igual que el área de cualquier sofá y que coincide con ella en el de Gerver.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Cualquiera que haya hecho una mudanza lo conoce: es la escena de «¡Pivota!» de la serie Friends. Los ingenieros resuelven problemas parecidos para mover piezas grandes por fábricas, barcos y edificios.</p>
+      <p>Los robots y los coches autónomos tienen que planear movimientos así: llevar una forma rígida por un espacio estrecho sin chocar.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Problema_del_sof%C3%A1" target="_blank" rel="noopener" hreflang="es">Problema del sofá (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Moving_sofa_problem" target="_blank" rel="noopener" hreflang="en">Moving sofa problem (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://arxiv.org/abs/2411.19826" target="_blank" rel="noopener" hreflang="en">Jineon Baek, Optimality of Gerver's sofa (arXiv, 2024)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

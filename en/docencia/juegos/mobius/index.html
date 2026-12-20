@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/mobius/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/mobius/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">The Möbius strip</h1>
       <p class="jc-intro">Choose how many half twists the strip has. Drag to turn it, paint one side or cut it.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>A strip of paper given a half twist before the ends are joined. It looks like an ordinary loop, but it has only one side and one edge, and cutting it does things nobody expects.</dd></div>
+        <div><dt>What you'll discover</dt><dd>What it means for a surface to have only one side and how everything changes with the number of half twists.</dd></div>
+        <div><dt>The maths</dt><dd>Topology: sides, edges, orientability. Conjecturing, checking and counting.</dd></div>
+        <div><dt>Level and time</dt><dd>From 1st ESO (and earlier, with paper and scissors) · 15 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="mobius" class="jc-app mb">
       <div class="dn-eines">
@@ -91,6 +102,18 @@
       <div class="dn-accions"><button type="button" class="btn dn-primari" id="mb-pinta">Paint one side</button></div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> With 1 half twist, press «Paint one side». Which part of the strip is left unpainted?
+          <details><summary>Show the answer</summary><p>None: without crossing any edge the whole strip gets painted, inside and out. It has only one side.</p></details></li>
+        <li><span class="jc-grau">Medium</span> Before cutting the 1-half-twist strip down the middle, make a bet: how many pieces will you get? Then check.
+          <details><summary>Show the answer</summary><p>Just one: a strip twice as long with 4 half twists (two full twists). Because it has an even number of half twists, the new strip has two sides.</p></details></li>
+        <li><span class="jc-grau">Hard</span> Now with 2 half twists: how many sides and edges does it have? What do you get when you cut it down the middle?
+          <details><summary>Show the answer</summary><p>It has 2 sides and 2 edges, like an ordinary loop. Cutting it gives two strips, each with 2 half twists, linked together like two links of a chain.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>To make one in class</summary>
       <ul>
@@ -101,6 +124,40 @@
         <li>With two half twists there are two sides; with three, one again, and cutting it down the middle gives a knotted band.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>A formula for the strip</h3>
+      <p>Take a circle of radius \(R\) and, at each point, a segment of length \(2w\) that turns at half the speed of the point: \[\big((R + v\cos\tfrac{u}{2})\cos u,\ (R + v\cos\tfrac{u}{2})\sin u,\ v\sin\tfrac{u}{2}\big),\quad 0 \le u < 2\pi,\ -w \le v \le w.\] After a full turn (\(u\) from 0 to \(2\pi\)) the segment has only turned through \(\pi\): the point \(v\) comes back as \(-v\). With \(\tfrac{k u}{2}\) instead of \(\tfrac{u}{2}\) you get the strip with \(k\) half twists.</p>
+      <h3>One side: orientability</h3>
+      <p>A surface is orientable if you can choose at every point a perpendicular vector («outwards») that changes continuously. On the Möbius strip, if you carry that vector along the centre line you come back with it pointing the other way. That is why there is no «inside» or «outside»: it is the simplest non-orientable surface. With \(k\) half twists, the strip is orientable if and only if \(k\) is even.</p>
+      <h3>One edge</h3>
+      <p>The edge is the set of points with \(v = \pm w\). Since \(v\) comes back with its sign changed, following the edge \(v = w\) takes you to the edge \(v = -w\) and then back: it is a single closed curve, twice as long as the centre line. With \(k\) even there are two edges.</p>
+      <h3>What cutting gives</h3>
+      <p>Cutting along the centre leaves the new edge as the only boundary of what remains. If \(k\) is odd you get a single strip with \(2k + 2\) half twists (for \(k = 1\), 4 half twists; for \(k = 3\), 8, and tied in a trefoil knot as well). If \(k\) is even you get two strips with \(k\) half twists, linked \(k/2\) times. Cutting at one third with \(k = 1\) separates a central band, which is again a Möbius strip, from a doubled strip with 4 half twists that wraps round it.</p>
+      <h3>Counting isn't everything</h3>
+      <p>The Euler characteristic \(\chi = V - E + F\) of the strip is 0, the same as for a cylinder. What tells them apart is not \(\chi\) but orientability and the number of edges: the two things the app tests.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>Some conveyor belts and printer ribbons have a half twist: they wear evenly on both «sides» and last twice as long.</p>
+      <p>The recycling symbol is three arrows forming a Möbius strip, and there are sculptures, jewellery and even roller-coaster tracks with this shape.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/M%C3%B6bius_strip" target="_blank" rel="noopener" hreflang="en">Möbius strip (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Banda_de_M%C3%B6bius" target="_blank" rel="noopener" hreflang="es">Banda de Möbius (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Orientabilidad" target="_blank" rel="noopener" hreflang="es">Orientabilidad (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Cinta_de_M%C3%B6bius" target="_blank" rel="noopener" hreflang="ca">Cinta de Möbius (Viquipèdia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/teselaciones/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/teselaciones/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Tessel·lacions</h1>
       <p class="jc-intro">Arrossega els punts de la vora de la rajola del centre. El costat oposat es deforma igual i el mosaic continua tancant.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Una rajola que es repeteix per omplir el terra sense forats ni solapaments. Deforma'n les vores i veuràs que, si el que treus d'un costat ho afegeixes al de davant, el mosaic continua encaixant: així dibuixava Escher els seus ocells i peixos.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Quins polígons regulars omplen el pla, per què, i com convertir un quadrat o un hexàgon en qualsevol forma que encaixi.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Angles de polígons, translacions i simetries, àrees, equacions amb nombres enters.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 1r d'ESO · 15 minuts (i una sessió per dibuixar)</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="tesseles" class="jc-app ts">
       <div class="dn-eines">
@@ -90,6 +101,18 @@
       </div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Amb el quadrat, treu un bony al costat de dalt. Què passa al costat de baix? Canvia l'àrea de la rajola?
+          <details><summary>Veure la resposta</summary><p>A baix apareix un forat amb la mateixa forma: és el que encaixa amb el bony de la rajola de sota. L'àrea no canvia, perquè el que s'afegeix a dalt es treu a baix.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Per què no hi ha terres de pentàgons regulars? Pista: pensa en els angles que s'ajunten en un vèrtex.
+          <details><summary>Veure la resposta</summary><p>Al voltant d'un vèrtex els angles han de sumar 360°. El del pentàgon regular és 108° i 360/108 no és un nombre enter: tres deixen un forat de 36° i quatre es trepitgen. Només funcionen el triangle (60°), el quadrat (90°) i l'hexàgon (120°).</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Quantes parelles de costats es poden deformar lliurement amb el quadrat? I amb l'hexàgon?
+          <details><summary>Veure la resposta</summary><p>Amb el quadrat, 2 parelles (dalt amb baix i esquerra amb dreta). Amb l'hexàgon, 3 parelles de costats oposats, així que hi ha més llibertat per inventar formes.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>La idea</summary>
       <ul>
@@ -99,6 +122,40 @@
         <li>Amb el quadrat hi ha dues parelles de costats oposats; amb l'hexàgon, tres.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>Només tres polígons regulars</h3>
+      <p>L'angle interior d'un polígon regular de \(n\) costats és \(\tfrac{(n-2)\,180^\circ}{n}\). Si a cada vèrtex s'hi ajunten \(k\) polígons, \[k\cdot\frac{(n-2)\,180^\circ}{n} = 360^\circ \iff (n - 2)(k - 2) = 4.\] Les úniques solucions en enters positius són \((n, k) = (3, 6), (4, 4), (6, 3)\): sis triangles, quatre quadrats o tres hexàgons.</p>
+      <h3>Barrejant polígons</h3>
+      <p>Si es permeten diversos polígons regulars i tots els vèrtexs són iguals, hi ha exactament 8 mosaics més, els arquimedians (per exemple, octògons amb quadrats, 8·8·4: \(135^\circ + 135^\circ + 90^\circ = 360^\circ\)).</p>
+      <h3>Per què el que es treu s'afegeix</h3>
+      <p>En un mosaic per translacions, la rajola veïna de dalt és la mateixa rajola traslladada per un vector \(\vec v\). Perquè encaixin, la vora de dalt ha de ser la vora de baix traslladada per \(\vec v\). Per això un quadrat (o un paral·lelogram) té 2 parelles de vores lliures i un hexàgon amb costats oposats paral·lels, 3. Un teorema de Beauquier i Nivat (1991) diu que no n'hi ha més: una rajola que omple el pla només amb translacions ha de ser, en aquest sentit, un «quadrat» o un «hexàgon» deformat.</p>
+      <h3>Amb girs i simetries</h3>
+      <p>Escher també feia servir girs: si una vora es deforma i es gira 90° o 180° al voltant d'un vèrtex o del punt mitjà del costat, s'obtenen sargantanes, ocells i cavallers. Totes les maneres de repetir un dibuix al pla amb translacions, girs i simetries caben en 17 grups (Fiódorov, 1891), els grups cristal·logràfics plans.</p>
+      <h3>Pentàgons i més</h3>
+      <p>Tot i que el pentàgon regular no funciona, hi ha 15 famílies de pentàgons convexos que sí que omplen el pla; l'última la van trobar el 2015, i Michaël Rao va demostrar el 2017 que no n'hi ha més. I el 2023 es va trobar «el barret», una sola rajola que omple el pla però mai de manera periòdica.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Els terres i les parets de rajoles, les bresques de les abelles (hexàgons) i els mosaics de l'Alhambra, que tenen moltes de les 17 maneres possibles de repetir un dibuix al pla.</p>
+      <p>A les fàbriques es busquen formes que encaixin per tallar peces d'una planxa sense malbaratar material.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Tessel%C2%B7laci%C3%B3" target="_blank" rel="noopener" hreflang="ca">Tessel·lació (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Teselado" target="_blank" rel="noopener" hreflang="es">Teselado (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Wallpaper_group" target="_blank" rel="noopener" hreflang="en">Wallpaper group (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Einstein_problem" target="_blank" rel="noopener" hreflang="en">Einstein problem: the hat (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/problema-sofa/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/problema-sofa/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El problema del sofà</h1>
       <p class="jc-intro">Tria un sofà i porta'l pel passadís, amb el botó o movent la barra.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Quin és el sofà més gran que es pot portar per un passadís amb una cantonada en angle recte, sense aixecar-lo? Una pregunta que entén tothom i que va trigar gairebé 60 anys a tenir resposta.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Com passen els diferents sofàs per la cantonada, per què el millor té un forat i com se'n calcula la mida òptima.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Àrees de figures compostes, girs, optimització amb derivades.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 2n d'ESO; l'optimització, a 2n de BTL · 15 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="sofa" class="jc-app so">
       <div class="dn-eines">
@@ -90,6 +101,18 @@
       <dl class="gl-dades" id="so-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Tria el semicercle de radi 1. Quina àrea té? Com aconsegueix girar la cantonada?
+          <details><summary>Veure la resposta</summary><p>La seva àrea és π/2 ≈ 1,571, més que el quadrat de costat 1. Arriba a la cantonada, gira 90° amb el centre del diàmetre clavat a la cantonada de dins i continua per l'altre passadís.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> El sofà de Hammersley són dos quarts de cercle de radi 1 separats per un rectangle de 4/π × 1, al qual es treu un semicercle de radi 2/π. Calcula'n l'àrea.
+          <details><summary>Veure la resposta</summary><p>Dos quarts de cercle: π/2. Rectangle: 4/π. Semicercle tret: (π/2)·(2/π)² = 2/π. Total: π/2 + 4/π − 2/π = π/2 + 2/π ≈ 2,2074.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Mira el sofà de Hammersley mentre gira. Per a què serveix el forat?
+          <details><summary>Veure la resposta</summary><p>Mentre el sofà gira, la cantonada de dins del passadís passa just pel forat. Sense ell, el rectangle central xocaria amb la cantonada.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Un problema del 1966</summary>
       <ul>
@@ -99,6 +122,39 @@
         <li>És un bon exemple de pregunta fàcil d'entendre que va trigar gairebé 60 anys a tenir resposta.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>Una fita fàcil per dalt</h3>
+      <p>Qualsevol sofà que passi hi cap, a cada moment, dins de la forma de L del passadís. Al principi és sencer al primer passadís (amplada 1) i al final, sencer al segon. Hammersley va demostrar amb un argument d'aquest tipus que l'àrea no pot passar de \(2\sqrt2 \approx 2{,}83\). Kallus i Romik van baixar la fita a 2,37 el 2018, amb ajuda de l'ordinador.</p>
+      <h3>La família de Hammersley</h3>
+      <p>Pren dos quarts de cercle de radi 1 i posa-hi entremig un rectangle d'amplada \(2r\) i alçada 1, amb un forat semicircular de radi \(r\) al centre del costat de baix (\(0 \le r \le 1\)). En girar, el sofà pivota de manera que la cantonada de dins recorre el forat. La seva àrea és \[A(r) = \frac{\pi}{2} + 2r - \frac{\pi r^2}{2}.\]</p>
+      <h3>La millor tria</h3>
+      <p>Derivant, \(A'(r) = 2 - \pi r\), que s'anul·la a \(r = \tfrac{2}{\pi} \approx 0{,}637\), i \(A''(r) = -\pi < 0\), així que és un màxim: \[A\!\left(\tfrac{2}{\pi}\right) = \frac{\pi}{2} + \frac{4}{\pi} - \frac{2}{\pi} = \frac{\pi}{2} + \frac{2}{\pi} \approx 2{,}2074.\] Amb \(r = 0\) surt el semicercle (\(\pi/2\)): el forat permet allargar el sofà més del que es perd.</p>
+      <h3>El sofà de Gerver</h3>
+      <p>Joseph Gerver (1992) va millorar lleugerament el de Hammersley suavitzant-ne les vores: el seu sofà té 18 trossos de corba diferents, cadascun descrit per una equació diferent, i una àrea de \(\approx 2{,}21953\). Gerver va demostrar que el seu sofà compleix les condicions que ha de complir un sofà òptim, però no que fos el millor.</p>
+      <h3>La resposta</h3>
+      <p>El novembre del 2024 Jineon Baek va publicar a arXiv una demostració de més de cent pàgines que el sofà de Gerver és el d'àrea màxima. Ho fa sense ordinador: troba una quantitat que sempre és més gran o igual que l'àrea de qualsevol sofà i que hi coincideix en el de Gerver.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Qualsevol que hagi fet una mudança ho coneix: és l'escena de «Pivota!» de la sèrie Friends. Els enginyers resolen problemes semblants per moure peces grans per fàbriques, vaixells i edificis.</p>
+      <p>Els robots i els cotxes autònoms han de planificar moviments així: portar una forma rígida per un espai estret sense xocar.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Problema_del_sof%C3%A1" target="_blank" rel="noopener" hreflang="es">Problema del sofá (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Moving_sofa_problem" target="_blank" rel="noopener" hreflang="en">Moving sofa problem (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://arxiv.org/abs/2411.19826" target="_blank" rel="noopener" hreflang="en">Jineon Baek, Optimality of Gerver's sofa (arXiv, 2024)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/caos/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/caos/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El joc del caos</h1>
       <p class="jc-intro">Des d'un punt qualsevol, tria un vèrtex a l'atzar i avança una fracció r del camí cap a ell. Marca el punt i repeteix. Amb un triangle i r = 1/2, l'atzar dibuixa un fractal.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Un joc d'atzar amb una regla molt simple: tria un vèrtex a l'atzar i avança cap a ell una fracció del camí. Repeteix-ho milers de vegades i, en lloc d'un núvol de punts sense ordre, surt un dibuix perfecte.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Per què l'atzar pot dibuixar una figura exacta, i com canvia aquesta figura amb el nombre de vèrtexs, la fracció i una petita regla extra.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Probabilitat, semblança i homotècies, fraccions, polígons regulars, nombre auri.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 2n d'ESO; l'explicació, a BTL · 10 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="caos" class="jc-app cs">
       <div class="dn-eines">
@@ -96,6 +107,18 @@
       <dl class="gl-dades"><div><dt>Punts</dt><dd id="cs-n">0</dd></div></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Amb el triangle i r = 0,50, prem «+10 000». Cau cap punt dins del gran forat central? Per què?
+          <details><summary>Veure la resposta</summary><p>No, cap (llevat dels primers, que no es dibuixen). Un punt del triangle va a parar a una de les tres còpies a la meitat de mida que toquen els vèrtexs, i el forat central no és a cap d'elles.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Canvia a 4 vèrtexs amb r = 0,50. Què surt? Ara activa «No repetir el mateix vèrtex».
+          <details><summary>Veure la resposta</summary><p>Sense la regla, el quadrat s'omple sencer, sense cap dibuix: les quatre còpies a la meitat tapen el quadrat just. Amb la regla, falten alguns salts i apareix un fractal amb forats.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Amb 5 vèrtexs, prova r = 0,50 i després r ≈ 0,618. Quin queda més nítid?
+          <details><summary>Veure la resposta</summary><p>Amb 0,50 les cinc còpies se solapen i surt un dibuix borrós. Amb 0,618 (el nombre auri menys 1) les còpies es toquen sense trepitjar-se i surt un floc de pentàgons molt nítid.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Què passa</summary>
       <ul>
@@ -105,6 +128,40 @@
         <li>Pots tocar el llenç per triar el punt de partida. Els primers punts no es dibuixen: tant és on comencis.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>Cada salt és una homotècia</h3>
+      <p>Avançar una fracció \(r\) cap al vèrtex \(V_i\) és aplicar \[f_i(P) = V_i + (1 - r)(P - V_i),\] una homotècia de centre \(V_i\) i raó \(s = 1 - r\). Amb \(r = \tfrac12\), cada \(f_i\) redueix el triangle a la meitat i l'enganxa en una cantonada. El triangle de Sierpinski \(S\) és exactament la figura que compleix \[S = f_1(S) \cup f_2(S) \cup f_3(S).\]</p>
+      <h3>Per què l'atzar l'encerta</h3>
+      <p>Les \(f_i\) apropen els punts: \(|f_i(P) - f_i(Q)| = s\,|P - Q|\). Pel teorema del punt fix de Banach (versió de Hutchinson, 1981), hi ha una única figura compacta \(S\) que compleix l'equació de dalt, i qualsevol punt s'hi acosta: després de \(n\) salts, la distància a \(S\) és com a molt \(s^n\) vegades la inicial. Amb \(s = \tfrac12\), després de 20 salts l'error és menor que una milionèsima. Per això no es dibuixen els primers punts i és igual on comencis. I com que els vèrtexs es trien a l'atzar, el punt acaba passant a prop de totes les parts de \(S\).</p>
+      <h3>La fracció justa</h3>
+      <p>Per a un polígon regular de \(n\) costats, les \(n\) còpies es toquen sense solapar-se quan la raó val \[s = \frac{1}{2\left(1 + \sum_{k=1}^{\lfloor n/4\rfloor} \cos\frac{2\pi k}{n}\right)}.\] Per a \(n = 3\) i \(n = 4\) dona \(s = \tfrac12\) (\(r = 0{,}5\)); per a \(n = 5\), \(s = \tfrac{1}{1 + \varphi} \approx 0{,}382\), és a dir \(r = \tfrac{1}{\varphi} \approx 0{,}618\); per a \(n = 6\), \(s = \tfrac13\) i \(r = \tfrac23\).</p>
+      <h3>El quadrat s'omple</h3>
+      <p>Amb el quadrat i \(r = \tfrac12\), les quatre meitats cobreixen el quadrat just, així que la figura que compleix l'equació és el quadrat sencer. La regla de no repetir vèrtex canvia el joc: ja no s'apliquen totes les composicions \(f_i \circ f_j\), sinó només les que tenen \(i \ne j\), i falten trossos del quadrat.</p>
+      <h3>Dimensió</h3>
+      <p>Si les \(n\) còpies no se solapen, la dimensió és \(D = \dfrac{\log n}{\log(1/s)}\): \(\log 3/\log 2 \approx 1{,}585\) per al triangle, \(\log 5/\log(1+\varphi) \approx 1{,}672\) per al pentàgon i \(\log 6/\log 3 \approx 1{,}631\) per a l'hexàgon.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Amb aquesta idea (aplicar a l'atzar diverses transformacions) Michael Barnsley va dibuixar el 1988 una falguera molt realista amb només quatre regles. És una manera de comprimir imatges.</p>
+      <p>En estadística i en física es fan servir mètodes semblants, de Montecarlo, per explorar totes les possibilitats a base de passos aleatoris.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Sistema_de_funcions_iterades" target="_blank" rel="noopener" hreflang="ca">Sistema de funcions iterades (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Triangle_de_Sierpi%C5%84ski" target="_blank" rel="noopener" hreflang="ca">Triangle de Sierpiński (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Sistema_iterativo_de_funciones" target="_blank" rel="noopener" hreflang="es">Sistema iterativo de funciones (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Chaos_game" target="_blank" rel="noopener" hreflang="en">Chaos game (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

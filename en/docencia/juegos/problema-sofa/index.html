@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/problema-sofa/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/problema-sofa/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">The moving sofa problem</h1>
       <p class="jc-intro">Choose a sofa and move it along the hallway, with the button or by dragging the slider.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>What is the largest sofa you can carry round a right-angled corner in a corridor without lifting it? A question anyone can understand that took almost 60 years to answer.</dd></div>
+        <div><dt>What you'll discover</dt><dd>How different sofas get round the corner, why the best one has a hole and how to work out its best size.</dd></div>
+        <div><dt>The maths</dt><dd>Areas of composite shapes, rotations, optimisation with derivatives.</dd></div>
+        <div><dt>Level and time</dt><dd>From 2nd ESO; the optimisation, in 2nd BTL · 15 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="sofa" class="jc-app so">
       <div class="dn-eines">
@@ -90,6 +101,18 @@
       <dl class="gl-dades" id="so-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> Choose the semicircle of radius 1. What is its area? How does it get round the corner?
+          <details><summary>Show the answer</summary><p>Its area is π/2 ≈ 1.571, more than the square of side 1. It reaches the corner, turns 90° with the centre of its diameter pinned to the inner corner and carries on along the other corridor.</p></details></li>
+        <li><span class="jc-grau">Medium</span> Hammersley's sofa is two quarter circles of radius 1 separated by a 4/π × 1 rectangle, with a semicircle of radius 2/π removed. Work out its area.
+          <details><summary>Show the answer</summary><p>Two quarter circles: π/2. Rectangle: 4/π. Semicircle removed: (π/2)·(2/π)² = 2/π. Total: π/2 + 4/π − 2/π = π/2 + 2/π ≈ 2.2074.</p></details></li>
+        <li><span class="jc-grau">Hard</span> Watch Hammersley's sofa as it turns. What is the hole for?
+          <details><summary>Show the answer</summary><p>As the sofa turns, the inner corner of the corridor passes right through the hole. Without it, the central rectangle would hit the corner.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>A problem from 1966</summary>
       <ul>
@@ -99,6 +122,39 @@
         <li>It is a good example of a question that is easy to understand and took almost 60 years to answer.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>An easy upper bound</h3>
+      <p>Any sofa that gets through fits, at every moment, inside the L shape of the corridor. At the start it lies entirely in the first corridor (width 1) and at the end entirely in the second. Hammersley used an argument of this kind to prove that the area can't exceed \(2\sqrt2 \approx 2.83\). Kallus and Romik lowered the bound to 2.37 in 2018, with computer help.</p>
+      <h3>Hammersley's family</h3>
+      <p>Take two quarter circles of radius 1 and put between them a rectangle of width \(2r\) and height 1, with a semicircular hole of radius \(r\) in the middle of its lower side (\(0 \le r \le 1\)). As it turns, the sofa pivots so that the inner corner travels along the hole. Its area is \[A(r) = \frac{\pi}{2} + 2r - \frac{\pi r^2}{2}.\]</p>
+      <h3>The best choice</h3>
+      <p>Differentiating, \(A'(r) = 2 - \pi r\), which is zero at \(r = \tfrac{2}{\pi} \approx 0.637\), and \(A''(r) = -\pi < 0\), so it's a maximum: \[A\!\left(\tfrac{2}{\pi}\right) = \frac{\pi}{2} + \frac{4}{\pi} - \frac{2}{\pi} = \frac{\pi}{2} + \frac{2}{\pi} \approx 2.2074.\] With \(r = 0\) you get the semicircle (\(\pi/2\)): the hole lets the sofa grow longer by more than it loses.</p>
+      <h3>Gerver's sofa</h3>
+      <p>Joseph Gerver (1992) slightly improved Hammersley's by smoothing its edges: his sofa has 18 different pieces of curve, each with its own equation, and an area of \(\approx 2.21953\). Gerver proved that his sofa satisfies the conditions an optimal sofa must satisfy, but not that it was the best.</p>
+      <h3>The answer</h3>
+      <p>In November 2024 Jineon Baek posted on arXiv a proof, over a hundred pages long, that Gerver's sofa has the largest area. It uses no computer: it finds a quantity that is always greater than or equal to the area of any sofa and equals it for Gerver's.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>Anyone who has moved house knows it: it's the «Pivot!» scene from the series Friends. Engineers solve similar problems to move large parts through factories, ships and buildings.</p>
+      <p>Robots and self-driving cars have to plan movements like this: getting a rigid shape through a narrow space without hitting anything.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Moving_sofa_problem" target="_blank" rel="noopener" hreflang="en">Moving sofa problem (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://arxiv.org/abs/2411.19826" target="_blank" rel="noopener" hreflang="en">Jineon Baek, Optimality of Gerver's sofa (arXiv, 2024)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Problema_del_sof%C3%A1" target="_blank" rel="noopener" hreflang="es">Problema del sofá (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

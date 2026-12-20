@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/mobius/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/mobius/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">La banda de Möbius</h1>
       <p class="jc-intro">Elige cuántas medias vueltas lleva la tira. Arrastra para girarla, píntala por una cara o córtala.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Una tira de papel con media vuelta antes de pegar los extremos. Parece una cinta normal, pero tiene una sola cara y un solo borde, y al cortarla pasan cosas que nadie se espera.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Qué quiere decir que una superficie tenga una sola cara y cómo cambia todo con el número de medias vueltas.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Topología: caras, bordes, orientabilidad. Conjeturar, comprobar y contar.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 1.º de ESO (y antes, con papel y tijeras) · 15 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="mobius" class="jc-app mb">
       <div class="dn-eines">
@@ -92,6 +103,18 @@
       <div class="dn-accions"><button type="button" class="btn dn-primari" id="mb-pinta">Pintar una cara</button></div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Con 1 media vuelta, pulsa «Pintar una cara». ¿Qué parte de la banda queda sin pintar?
+          <details><summary>Ver la respuesta</summary><p>Ninguna: sin cruzar ningún borde se pinta la banda entera, por dentro y por fuera. Tiene una sola cara.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Antes de cortar por la mitad la banda de 1 media vuelta, apuesta: ¿cuántas piezas saldrán? Luego compruébalo.
+          <details><summary>Ver la respuesta</summary><p>Una sola: una banda el doble de larga con 4 medias vueltas (dos vueltas enteras). Como tiene un número par de medias vueltas, esa banda nueva ya tiene dos caras.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Ahora con 2 medias vueltas: ¿cuántas caras y bordes tiene? ¿Qué sale al cortarla por la mitad?
+          <details><summary>Ver la respuesta</summary><p>Tiene 2 caras y 2 bordes, como una cinta normal. Al cortarla salen dos bandas, cada una con 2 medias vueltas, enlazadas entre sí como dos eslabones.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Para hacerla en clase</summary>
       <ul>
@@ -102,6 +125,40 @@
         <li>Con dos medias vueltas hay dos caras; con tres, otra vez una, y cortarla por la mitad da una banda anudada.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Una fórmula para la banda</h3>
+      <p>Toma una circunferencia de radio \(R\) y, en cada punto, un segmento de longitud \(2w\) que gira a la mitad de velocidad que el punto: \[\big((R + v\cos\tfrac{u}{2})\cos u,\ (R + v\cos\tfrac{u}{2})\sin u,\ v\sin\tfrac{u}{2}\big),\quad 0 \le u < 2\pi,\ -w \le v \le w.\] Al dar la vuelta entera (\(u\) de 0 a \(2\pi\)) el segmento ha girado solo \(\pi\): el punto \(v\) vuelve como \(-v\). Con \(\tfrac{k u}{2}\) en lugar de \(\tfrac{u}{2}\) sale la banda de \(k\) medias vueltas.</p>
+      <h3>Una cara: orientabilidad</h3>
+      <p>Una superficie es orientable si se puede elegir en cada punto un vector perpendicular («hacia fuera») que cambie de forma continua. En la banda de Möbius, si llevas ese vector a lo largo del centro, vuelves con el vector al revés. Por eso no hay «dentro» ni «fuera»: es la superficie no orientable más sencilla. Con \(k\) medias vueltas, la banda es orientable si y solo si \(k\) es par.</p>
+      <h3>Un borde</h3>
+      <p>El borde es el conjunto de puntos con \(v = \pm w\). Como \(v\) vuelve cambiado de signo, al recorrer el borde \(v = w\) se llega al borde \(v = -w\) y luego se vuelve: es una sola curva cerrada, el doble de larga que el centro. Con \(k\) par hay dos bordes.</p>
+      <h3>Qué sale al cortar</h3>
+      <p>Cortar por el centro deja el borde nuevo como única frontera de lo que queda. Si \(k\) es impar, sale una sola banda con \(2k + 2\) medias vueltas (para \(k = 1\), 4 medias vueltas; para \(k = 3\), 8, y además anudada en forma de trébol). Si \(k\) es par, salen dos bandas de \(k\) medias vueltas, enlazadas \(k/2\) veces. Cortar a un tercio con \(k = 1\) separa una franja central, que es otra vez una banda de Möbius, de una banda doble de 4 medias vueltas que la rodea.</p>
+      <h3>Contar no lo es todo</h3>
+      <p>La característica de Euler \(\chi = V - A + C\) de la banda es 0, igual que la de un cilindro. Lo que las distingue no es \(\chi\), sino la orientabilidad y el número de bordes: son las dos cosas que prueba la aplicación.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Hay cintas transportadoras y cintas de impresora con media vuelta: se gastan por las dos «caras» por igual y duran el doble.</p>
+      <p>El símbolo del reciclaje son tres flechas que forman una banda de Möbius, y hay esculturas, joyas y hasta pistas de montaña rusa con esta forma.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Banda_de_M%C3%B6bius" target="_blank" rel="noopener" hreflang="es">Banda de Möbius (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Orientabilidad" target="_blank" rel="noopener" hreflang="es">Orientabilidad (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Cinta_de_M%C3%B6bius" target="_blank" rel="noopener" hreflang="ca">Cinta de Möbius (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/M%C3%B6bius_strip" target="_blank" rel="noopener" hreflang="en">Möbius strip (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/vida/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/vida/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El juego de la vida</h1>
       <p class="jc-intro">Dibuja células tocando la cuadrícula o elige una figura, y dale a «Jugar».</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Una cuadrícula de células que viven o mueren según cuántas vecinas tienen. Con dos reglas muy simples salen figuras que se quedan quietas, que laten, que viajan y hasta que fabrican otras.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Cómo de unas reglas locales y sencillas sale un comportamiento complicado que nadie programó.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Reglas y algoritmos, patrones y periodos, contar vecinos, simetría, modelos.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 1.º de ESO · 15 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="vida" class="jc-app vd">
       <div class="dn-eines">
@@ -95,6 +106,18 @@
       <dl class="gl-dades"><div><dt>Generación</dt><dd id="vd-gen">0</dd></div><div><dt>Células vivas</dt><dd id="vd-pob">0</dd></div></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Elige el «Planeador» y pulsa «Un paso» varias veces. ¿Cada cuántas generaciones vuelve a tener la misma forma? ¿Cuánto se ha movido?
+          <details><summary>Ver la respuesta</summary><p>Cada 4 generaciones recupera la forma, desplazada una casilla en diagonal. Va a un cuarto de la velocidad máxima posible, que es una casilla por generación.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Elige el «Púlsar» y juega. ¿Cada cuántas generaciones se repite?
+          <details><summary>Ver la respuesta</summary><p>Cada 3 generaciones: es un oscilador de periodo 3. Fíjate en que conserva las simetrías de un cuadrado en todas sus fases.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Vacía la cuadrícula y dibuja un cuadrado de 2×2. ¿Qué le pasa? ¿Y a una fila de 3 células?
+          <details><summary>Ver la respuesta</summary><p>El cuadrado se queda quieto para siempre: cada célula tiene 3 vecinas (sobrevive) y ninguna casilla de fuera tiene 3 (no nace nada). La fila de 3 gira: vertical, horizontal, vertical… un oscilador de periodo 2.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Las reglas</summary>
       <ul>
@@ -106,6 +129,40 @@
         <li>Con «Bordes unidos», lo que sale por un lado entra por el contrario (como en un donut).</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Las reglas, en notación</h3>
+      <p>Si \(N\) es el número de vecinas vivas de una casilla (de 0 a 8), la regla es \(\mathrm{B3/S23}\): nace con \(N = 3\) (<i>birth</i>) y sobrevive con \(N = 2\) o \(N = 3\) (<i>survival</i>). Hay \(2^9 \cdot 2^9 = 262\,144\) reglas posibles de este tipo; Conway buscó una en la que ningún patrón sencillo creciera claramente sin límite ni muriera siempre, y que fuera difícil predecir.</p>
+      <h3>Por qué el bloque no se mueve</h3>
+      <p>En un bloque de 2×2, cada célula tiene exactamente 3 vecinas vivas (las otras tres del bloque): sobrevive. Una casilla vacía pegada al bloque toca como mucho 2 de sus células: no nace nada. Las figuras que no cambian se llaman vidas estáticas; las que se repiten cada \(p\) pasos, osciladores de periodo \(p\) (el parpadeador, \(p = 2\); el púlsar, \(p = 3\)), y las que se repiten desplazadas, naves.</p>
+      <h3>La velocidad de la luz</h3>
+      <p>El estado de una casilla en la generación \(t+1\) solo depende de su entorno de 3×3 en la generación \(t\). Por eso ninguna información viaja más de una casilla por generación: es la «velocidad de la luz» \(c\). El planeador se desplaza una casilla en diagonal cada 4 generaciones: va a \(c/4\). Se ha demostrado que ninguna nave puede ir en diagonal más rápido que \(c/4\), ni en horizontal más rápido que \(c/2\).</p>
+      <h3>Crecer sin límite</h3>
+      <p>Conway ofreció 50 dólares a quien encontrara un patrón con un número de células que creciera sin límite. Gosper lo ganó con el cañón: cada 30 generaciones dispara un planeador, así que el número de células vivas crece linealmente, como \(\tfrac{5}{30}\,t\) aproximadamente.</p>
+      <h3>Lo que no se puede predecir</h3>
+      <p>Con planeadores como señales y choques como puertas lógicas se puede construir un ordenador dentro del juego: es Turing-completo. Una consecuencia sorprendente es que no existe ningún algoritmo que, dado un patrón cualquiera, diga si acabará muriendo o no: la única forma general de saberlo es dejarlo correr, y quizá no acabe nunca.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Los autómatas celulares se usan para simular incendios forestales, el tráfico, el crecimiento de cristales y la propagación de epidemias.</p>
+      <p>Las manchas de algunas conchas de caracoles marinos siguen reglas de autómata celular, y la idea inspiró los primeros trabajos sobre vida artificial.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Juego_de_la_vida" target="_blank" rel="noopener" hreflang="es">Juego de la vida (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Joc_de_la_vida" target="_blank" rel="noopener" hreflang="ca">Joc de la vida (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Aut%C3%B2mat_cel%C2%B7lular" target="_blank" rel="noopener" hreflang="ca">Autòmat cel·lular (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life" target="_blank" rel="noopener" hreflang="en">Conway's Game of Life (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

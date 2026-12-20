@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/teselaciones/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/teselaciones/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Teselaciones</h1>
       <p class="jc-intro">Arrastra los puntos del borde de la baldosa del centro. El lado opuesto se deforma igual y el mosaico se sigue cerrando.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Una baldosa que se repite para llenar el suelo sin huecos ni solapes. Deforma sus bordes y verás que, si lo que quitas de un lado lo añades al de enfrente, el mosaico sigue encajando: así dibujaba Escher sus pájaros y peces.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Qué polígonos regulares llenan el plano, por qué, y cómo convertir un cuadrado o un hexágono en cualquier forma que encaje.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Ángulos de polígonos, traslaciones y simetrías, áreas, ecuaciones con números enteros.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 1.º de ESO · 15 minutos (y una sesión para dibujar)</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="tesseles" class="jc-app ts">
       <div class="dn-eines">
@@ -91,6 +102,18 @@
       </div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Con el cuadrado, saca un bulto en el lado de arriba. ¿Qué pasa en el lado de abajo? ¿Cambia el área de la baldosa?
+          <details><summary>Ver la respuesta</summary><p>Abajo aparece un hueco con la misma forma: es lo que encaja con el bulto de la baldosa de debajo. El área no cambia, porque lo que se añade arriba se quita abajo.</p></details></li>
+        <li><span class="jc-grau">Medio</span> ¿Por qué no hay suelos de pentágonos regulares? Pista: piensa en los ángulos que se juntan en un vértice.
+          <details><summary>Ver la respuesta</summary><p>Alrededor de un vértice los ángulos tienen que sumar 360°. El del pentágono regular es 108° y 360/108 no es un número entero: tres dejan un hueco de 36° y cuatro se pisan. Solo funcionan el triángulo (60°), el cuadrado (90°) y el hexágono (120°).</p></details></li>
+        <li><span class="jc-grau">Difícil</span> ¿Cuántas parejas de lados se pueden deformar libremente con el cuadrado? ¿Y con el hexágono?
+          <details><summary>Ver la respuesta</summary><p>Con el cuadrado, 2 parejas (arriba con abajo e izquierda con derecha). Con el hexágono, 3 parejas de lados opuestos, así que hay más libertad para inventar formas.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>La idea</summary>
       <ul>
@@ -100,6 +123,40 @@
         <li>Con el cuadrado hay dos parejas de lados opuestos; con el hexágono, tres.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Solo tres polígonos regulares</h3>
+      <p>El ángulo interior de un polígono regular de \(n\) lados es \(\tfrac{(n-2)\,180^\circ}{n}\). Si en cada vértice se juntan \(k\) polígonos, \[k\cdot\frac{(n-2)\,180^\circ}{n} = 360^\circ \iff (n - 2)(k - 2) = 4.\] Las únicas soluciones en enteros positivos son \((n, k) = (3, 6), (4, 4), (6, 3)\): seis triángulos, cuatro cuadrados o tres hexágonos.</p>
+      <h3>Mezclando polígonos</h3>
+      <p>Si se permiten varios polígonos regulares y todos los vértices son iguales, hay exactamente 8 mosaicos más, los arquimedianos (por ejemplo, octógonos con cuadrados, 8·8·4: \(135^\circ + 135^\circ + 90^\circ = 360^\circ\)).</p>
+      <h3>Por qué lo que se quita se añade</h3>
+      <p>En un mosaico por traslaciones, la baldosa vecina de arriba es la misma baldosa trasladada por un vector \(\vec v\). Para que encajen, el borde de arriba tiene que ser el borde de abajo trasladado por \(\vec v\). Por eso un cuadrado (o un paralelogramo) tiene 2 parejas de bordes libres y un hexágono con lados opuestos paralelos, 3. Un teorema de Beauquier y Nivat (1991) dice que no hay más: una baldosa que llena el plano solo con traslaciones tiene que ser, en este sentido, un «cuadrado» o un «hexágono» deformado.</p>
+      <h3>Con giros y simetrías</h3>
+      <p>Escher también usaba giros: si un borde se deforma y se gira 90° o 180° alrededor de un vértice o del punto medio del lado, se obtienen lagartos, pájaros y caballeros. Todas las maneras de repetir un dibujo en el plano con traslaciones, giros y simetrías caben en 17 grupos (Fedorov, 1891), los grupos cristalográficos planos.</p>
+      <h3>Pentágonos y más</h3>
+      <p>Aunque el pentágono regular no funciona, hay 15 familias de pentágonos convexos que sí llenan el plano; la última la encontraron en 2015, y Michaël Rao demostró en 2017 que no hay más. Y en 2023 se encontró «el sombrero», una sola baldosa que llena el plano pero nunca de forma periódica.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Los suelos y las paredes de baldosas, los panales de las abejas (hexágonos) y los mosaicos de la Alhambra, que tienen muchas de las 17 maneras posibles de repetir un dibujo en el plano.</p>
+      <p>En las fábricas se buscan formas que encajen para cortar piezas de una plancha sin desperdiciar material.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Teselado" target="_blank" rel="noopener" hreflang="es">Teselado (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Tessel%C2%B7laci%C3%B3" target="_blank" rel="noopener" hreflang="ca">Tessel·lació (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Wallpaper_group" target="_blank" rel="noopener" hreflang="en">Wallpaper group (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Einstein_problem" target="_blank" rel="noopener" hreflang="en">Einstein problem: the hat (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

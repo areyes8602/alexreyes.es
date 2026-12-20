@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/fractales/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/fractales/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Fractals</h1>
       <p class="jc-intro">Tria un fractal i puja les iteracions. A Mandelbrot, toca per apropar-t'hi.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Tres figures que es construeixen repetint una regla senzilla un cop i un altre: el floc de Koch, el triangle de Sierpinski i el conjunt de Mandelbrot. S'assemblen a si mateixes a qualsevol escala.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Com una figura pot tenir perímetre infinit i àrea finita, i què és una dimensió que no és un nombre enter.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Successions geomètriques, límits, àrees i perímetres, logaritmes, nombres complexos.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 3r d'ESO; la dimensió, des de 4t; Mandelbrot, a BTL · 15 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="fractals" class="jc-app fr" data-tab="koch">
       <div class="dn-eines">
@@ -92,6 +103,18 @@
       <dl class="gl-dades" id="fr-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Floc de Koch: puja les iteracions de 0 a 3. Quants costats té a cada pas? I quant mesura el perímetre si el triangle comença amb costats d'1?
+          <details><summary>Veure la resposta</summary><p>Cada costat es converteix en 4, així que hi ha 3, 12, 48 i 192 costats. Cadascun mesura un terç de l'anterior, així que el perímetre es multiplica per 4/3: 3, 4, 5,33… i 7,11… Creix sense límit.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Triangle de Sierpinski: quina fracció de l'àrea queda després de 3 iteracions? I si continuessis per sempre?
+          <details><summary>Veure la resposta</summary><p>Cada pas deixa 3/4 del que hi havia: (3/4)³ = 27/64, un 42 %. Com que (3/4)ⁿ tendeix a 0, al final l'àrea és zero, encara que la figura continuï allà.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Mandelbrot: calcula a mà z → z² + c començant a z = 0, per a c = 1 i per a c = −1. Quin és dins del conjunt? Busca'ls al dibuix.
+          <details><summary>Veure la resposta</summary><p>Amb c = 1 surt 0, 1, 2, 5, 26…: s'escapa, és fora. Amb c = −1 surt 0, −1, 0, −1…: es queda fent voltes, és dins (al cercle gran a l'esquerra del cos principal).</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Què tenen d'estrany</summary>
       <ul>
@@ -101,6 +124,39 @@
         <li>Conjunt de Mandelbrot: els nombres complexos c per als quals z → z² + c, començant a 0, no s'escapa a l'infinit. Els colors indiquen quant triga a escapar-se. La vora és infinitament complicada a qualsevol augment.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>Perímetre infinit, àrea finita</h3>
+      <p>Comença amb un triangle equilàter de costat 1 i àrea \(A_0 = \tfrac{\sqrt3}{4}\). Al pas \(n\) hi ha \(3\cdot4^n\) costats de longitud \(3^{-n}\), així que el perímetre és \(P_n = 3\left(\tfrac43\right)^n \to \infty\). Al pas \(n\) s'afegeixen \(3\cdot4^{n-1}\) triangles petits, cadascun amb àrea \(A_0/9^n\): \[A = A_0\left(1 + \sum_{n\ge1}\frac{3\cdot4^{n-1}}{9^n}\right) = A_0\left(1 + \frac13\sum_{k\ge0}\left(\frac49\right)^k\right) = A_0\left(1 + \frac13\cdot\frac95\right) = \frac85 A_0.\]</p>
+      <h3>Àrea zero</h3>
+      <p>Al triangle de Sierpinski cada pas conserva tres quarts de l'àrea: \(A_n = \left(\tfrac34\right)^n A_0 \to 0\). El que queda té àrea zero però no és una corba: té infinits punts a totes les parts del triangle.</p>
+      <h3>Dimensió de semblança</h3>
+      <p>Si una figura està formada per \(N\) còpies d'ella mateixa reduïdes a escala \(r\), la seva dimensió és el nombre \(D\) que compleix \(N\,r^D = 1\): \[D = \frac{\log N}{\log(1/r)}.\] Un segment (2 còpies a escala 1/2) dona \(D = 1\); un quadrat (4 còpies a 1/2), \(D = 2\); un cub (8 còpies), \(D = 3\). La vora del floc de Koch (4 còpies a 1/3) dona \(\log4/\log3 \approx 1{,}262\), i el triangle de Sierpinski (3 còpies a 1/2), \(\log3/\log2 \approx 1{,}585\).</p>
+      <h3>El conjunt de Mandelbrot</h3>
+      <p>Per a cada nombre complex \(c\) es calcula \(z_0 = 0\), \(z_{n+1} = z_n^2 + c\). El conjunt \(M\) està format pels \(c\) per als quals la successió queda fitada. N'hi ha prou de mirar si alguna vegada \(|z_n| > 2\): si \(|z| > 2\) i \(|z| \ge |c|\), aleshores \[|z^2 + c| \ge |z|^2 - |c| \ge |z|\,(|z| - 1) > |z|,\] i a partir d'aquí creix sense parar. Per això els colors compten quants passos calen per passar de 2. El cos principal és la cardioide dels \(c\) amb un punt fix atractiu, \(c = \tfrac{e^{it}}{2} - \tfrac{e^{2it}}{4}\), i el cercle de l'esquerra, \(|c + 1| < \tfrac14\), són els \(c\) amb un cicle de període 2, com \(c = -1\).</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Les costes, les falgueres, el bròquil romanesco, els llamps i els vasos sanguinis tenen forma fractal: es ramifiquen de manera semblant a escales diferents.</p>
+      <p>Les antenes de molts mòbils tenen forma fractal per rebre bé diverses freqüències, i els fractals es fan servir per generar paisatges i muntanyes al cinema i als videojocs.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Floc_de_neu_de_Koch" target="_blank" rel="noopener" hreflang="ca">Floc de neu de Koch (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Conjunt_de_Mandelbrot" target="_blank" rel="noopener" hreflang="ca">Conjunt de Mandelbrot (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Geometr%C3%ADa_fractal" target="_blank" rel="noopener" hreflang="es">Fractal (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Dimensi%C3%B3n_fractal" target="_blank" rel="noopener" hreflang="es">Dimensión fractal (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Mandelbrot_set" target="_blank" rel="noopener" hreflang="en">Mandelbrot set (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>
