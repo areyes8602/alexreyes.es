@@ -16,7 +16,7 @@
 // Ajustat als vídeos de l'Àlex: damunt del peu solt el cos es tira enrere amb els peus separats;
 // damunt del peu fix s'ajunten (tic) i roda enrere com un sol arc, amb els peus junts, fins al
 // taló del peu solt: només allà se separen. El centre de masses del cos és per davant de l'eix,
-// i això manté els peus junts mentre recula. Un tic cada 0,43 s i 2,4 cm/s (0,46 s i ~2,2 al vídeo).
+// i això manté els peus junts mentre recula. Un pas cada 0,63 s i 2,2 cm/s (al vídeo: 0,92 s, amb dos tics per pas, i ~1,8 cm/s).
 (function () {
   'use strict';
   const GR = 981, GAM = Math.atan(5 / 35), LRAMPA = 35 / Math.cos(GAM);
@@ -24,11 +24,11 @@
   // Mesures (cm, g). ARC = [cx, cy, R]: centre i radi de l'arc de les soles, al marc de l'eix.
   // L'arc és partit en DUES MEITATS IGUALS pel punt més baix: cada peu n'agafa un angle AL.
   const PAR = {
-    M: 60, m: 4.298, IB: 2482, gB: [0.802, -3.915], gR: [-0.772, -2.651],
-    ARC: [0.880, 10.778, 14.708], AL: 0.1700,
+    M: 60, m: 2.542, IB: 3355, gB: [0.657, -4.000], gR: [0.248, -3.654],
+    ARC: [0.768, 2.460, 6.402], AL: 0.3930,
     // la punta de la trompa: només toca la rampa si s'inclina massa endavant (de seguretat)
-    TROMPA: [5.582, -1.73], DISC: [0.88, 2.07, 4.75],
-    k: 1.2e7, c: 9933, dmax: 0.1683, dmin: 0, ks: 3e6, cs: 3687, mu: 0.332, eps: 0.02, n: 12,
+    TROMPA: [5.47, -2.292], DISC: [0.768, 1.508, 4.75],
+    k: 1.2e7, c: 18864, dmax: 0.2422, dmin: 0, ks: 3e6, cs: 3586, mu: 0.303, eps: 0.02, n: 12,
   };
   const H = 2e-5;
   function rot(t, v) { const c = Math.cos(t), s = Math.sin(t); return [v[0] * c + v[1] * s, -v[0] * s + v[1] * c]; }
@@ -216,11 +216,11 @@
   function grafica() {
     const fosc = document.documentElement.dataset.theme === 'dark';
     gx.clearRect(0, 0, GW, GH);
-    const ml = 56, mr = 12, mt = 26, mb = 28, W = GW - ml - mr, Hh = GH - mt - mb, AM = 20, TW = 4;
+    const ml = 56, mr = 12, mt = 26, mb = 28, W = GW - ml - mr, Hh = GH - mt - mb, AM = 30, TW = 4;
     gx.font = '13px system-ui, sans-serif'; gx.strokeStyle = fosc ? '#555' : '#ddd'; gx.fillStyle = fosc ? '#bbb' : '#666'; gx.lineWidth = 1;
     const Y = a => mt + Hh / 2 - a / AM * Hh / 2;
-    gx.beginPath(); for (const a of [-20, -10, 0, 10, 20]) { gx.moveTo(ml, Y(a)); gx.lineTo(ml + W, Y(a)); } gx.stroke();
-    gx.textAlign = 'right'; for (const a of [-20, -10, 0, 10, 20]) gx.fillText(f(a, 0) + '°', ml - 6, Y(a) + 4);
+    gx.beginPath(); for (const a of [-30, -15, 0, 15, 30]) { gx.moveTo(ml, Y(a)); gx.lineTo(ml + W, Y(a)); } gx.stroke();
+    gx.textAlign = 'right'; for (const a of [-30, -15, 0, 15, 30]) gx.fillText(f(a, 0) + '°', ml - 6, Y(a) + 4);
     gx.textAlign = 'left'; gx.fillText(TX.graf, ml, 16);
     const h = E.hist; if (!h.length) return;
     const tf = h[h.length - 1][0], X = t => ml + W - (tf - t) / TW * W;
