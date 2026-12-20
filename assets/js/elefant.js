@@ -20,11 +20,11 @@
   // Mesures (cm, g). ARC = [cx, cy, R]: centre i radi de l'arc de les soles, al marc de l'eix.
   // XS: on s'ajunten els dos peus; LF i LR: llargada del peu de davant i del de darrere.
   const PAR = {
-    M: 60, m: 9.169, IB: 1276, gB: [-0.433, -0.238], gR: [-0.324, -3.648],
-    ARC: [-0.082, 19.048, 24.221], XS: 0.321, LF: 2.807, LR: 2.718,
+    M: 60, m: 3.67, IB: 1045, gB: [-0.475, -0.243], gR: [0.143, -4.171],
+    ARC: [0.482, 13.016, 18.6], XS: 0.482, LF: 2.528, LR: 2.446,
     // la punta de la trompa: només toca la rampa si s'inclina massa endavant (de seguretat)
-    TROMPA: [4.9, -3.372], DISC: [0, 0.428, 4.75],
-    k: 1.2e7, c: 17057, dmax: 0.252, dmin: 0, ks: 3e6, cs: 2e3, mu: 0.4, eps: 0.02, n: 12,
+    TROMPA: [4.9, -3.785], DISC: [0, 0.015, 4.75],
+    k: 1.2e7, c: 10103, dmax: 0.226, dmin: 0, ks: 3e6, cs: 2e3, mu: 0.252, eps: 0.02, n: 12,
   };
   const H = 2e-5;
   function rot(t, v) { const c = Math.cos(t), s = Math.sin(t); return [v[0] * c + v[1] * s, -v[0] * s + v[1] * c]; }
