@@ -14,9 +14,12 @@ Uso:
     # i després, com sempre: add_hreflang.py, add_og_tags.py, add_jsonld.py, build_sitemap.py
 """
 import re
+import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import jocs_guia  # noqa: E402  (la guia comuna de cada pàgina)
 PREFIX = {"es": "", "ca": "/ca", "en": "/en"}
 BASE = "https://alexreyes.es"
 V = "202612192015"
@@ -5370,6 +5373,7 @@ def lang_sw(path, lang):
 
 def pagina(lang, path, titol, desc, migues, cos, extra_head=""):
     t = T[lang]
+    cos = jocs_guia.aplica(lang, path, cos)
     nav, peu = xrom(lang)
     nav = re.sub(r'(<div class="lang-sw">\s*).*?(\s*</div>)', lambda m: m.group(1) + lang_sw(path, lang) + m.group(2), nav, count=1, flags=re.S)
     url = f"{BASE}{PREFIX[lang]}{path}"
