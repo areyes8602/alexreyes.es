@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/criptografia/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/criptografia/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Criptografia</h1>
       <p class="jc-intro">A dalt, xifra o desxifra amb la clau que triïs. A baix, descobreix la clau d'un missatge secret.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>El xifratge de Juli Cèsar: cada lletra es canvia per la que va unes posicions més endavant. Xifra els teus propis missatges i desxifra'n un de secret sense saber la clau, comptant lletres.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Com funciona un xifratge per desplaçament, per què és tan fàcil de trencar i què és l'anàlisi de freqüències.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Aritmètica modular, freqüències i percentatges, diagrames de barres, combinatòria.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 1r d'ESO; l'aritmètica modular, des de 3r · 15 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="cripto" class="jc-app cp">
       <h2 class="jc-h2">Xifratge de Cèsar</h2>
@@ -106,6 +117,18 @@
       </div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Xifra «MATEMATIQUES» amb clau 3. Després desxifra el resultat amb clau 3.
+          <details><summary>Veure la resposta</summary><p>Surt «PDWHPDWLTXHV»: la M passa a P, la A a D, la T a W… Desxifrar és retrocedir 3, i es torna a MATEMATIQUES.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Quantes claus diferents té el xifratge Cèsar? Què passa amb la clau 26?
+          <details><summary>Veure la resposta</summary><p>Només 25 que canviïn alguna cosa: la clau 26 fa la volta sencera a l'alfabet i deixa el missatge igual, com la 0. Provar-les totes porta un minut.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> A «Un missatge secret», busca la lletra que més es repeteix. Si fos la E, quina clau tindria?
+          <details><summary>Veure la resposta</summary><p>Si la lletra més freqüent del missatge és, per exemple, la H, la clau seria 3 (de E a H hi ha 3 posicions). Si no té sentit, prova que la més freqüent sigui la A. Així es trenca sense provar-les totes.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Com funciona</summary>
       <ul>
@@ -115,6 +138,38 @@
         <li>Abans de xifrar es treuen els accents (la ç passa a ser c), perquè l'alfabet té 26 lletres. Els espais i els signes no canvien.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>Cèsar amb aritmètica modular</h3>
+      <p>Numera les lletres de 0 a 25 (A = 0, B = 1…). Xifrar amb clau \(k\) és \[c = (m + k) \bmod 26,\] i desxifrar, \(m = (c - k) \bmod 26\). «Mod 26» vol dir quedar-se amb el residu en dividir entre 26: és l'aritmètica d'un rellotge de 26 hores. Per això la clau 26 és el mateix que la 0.</p>
+      <h3>Xifratges afins</h3>
+      <p>Una versió amb més claus és \(c = (am + b) \bmod 26\). Per poder desxifrar, \(a\) ha de tenir invers mòdul 26, és a dir, \(\operatorname{mcd}(a, 26) = 1\): \(a \in \{1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25\}\). Són \(12 \cdot 26 = 312\) claus: continuen sent poques, i l'anàlisi de freqüències el trenca igual.</p>
+      <h3>Per què funciona comptar lletres</h3>
+      <p>Qualsevol xifratge que canviï sempre cada lletra per la mateixa (substitució monoalfabètica) conserva les freqüències: només canvia quina lletra té cadascuna. Encara que la substitució sigui qualsevol de les \(26! \approx 4\cdot10^{26}\) possibles, comparant freqüències de lletres, de parelles (en català, «es», «de», «la»…) i de paraules curtes es trenca amb unes poques frases. Com més llarg és el missatge, més s'assemblen les seves freqüències a les de l'idioma.</p>
+      <h3>El que va venir després</h3>
+      <p>Per esquivar-ho es van inventar xifratges polialfabètics, com el de Vigenère (segle XVI), que fan servir una clau diferent per a cada lletra segons una paraula clau. Va caure al segle XIX (Babbage, Kasiski). L'únic xifratge demostradament irrompible és el de llibreta d'un sol ús: una clau a l'atzar tan llarga com el missatge, feta servir una sola vegada (Shannon, 1949).</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Cada vegada que s'entra en una web amb «https», es paga amb el mòbil o s'envia un missatge per WhatsApp, es fa servir criptografia, molt més forta que la de Cèsar però amb la mateixa idea de clau.</p>
+      <p>L'anàlisi de freqüències es va fer servir per trencar xifratges durant segles; els desxifradors de Bletchley Park, a la Segona Guerra Mundial, combinaven idees semblants amb les primeres màquines de calcular.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Xifratge_de_C%C3%A8sar" target="_blank" rel="noopener" hreflang="ca">Xifratge de Cèsar</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Aritm%C3%A8tica_modular" target="_blank" rel="noopener" hreflang="ca">Aritmètica modular</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Cifrado_C%C3%A9sar" target="_blank" rel="noopener" hreflang="es">Cifrado César</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Caesar_cipher" target="_blank" rel="noopener" hreflang="en">Caesar cipher</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

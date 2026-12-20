@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/rsa/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/rsa/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">RSA amb nombres petits</h1>
       <p class="jc-intro">Tria els primers p i q i escriu un missatge. Després intenta trencar la clau factoritzant n.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>El sistema que protegeix internet, amb nombres petits: dos primers multiplicats formen una clau que tothom pot fer servir per xifrar, però només qui coneix els primers pot desxifrar.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Com es pot xifrar amb una clau pública, per què funciona i per què trencar-la equival a factoritzar un nombre enorme.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Nombres primers, màxim comú divisor, aritmètica modular, potències, inversos modulars.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 4t d'ESO; la demostració, a BTL · 20 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="rsa" class="jc-app rs">
       <div class="dn-eines">
@@ -102,6 +113,18 @@
       <p class="kb-msg" id="rs-f-msg" role="status"></p>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Amb p = 61 i q = 53, calcula n i φ(n). Quina e tria l'aplicació i per què no pot ser 3 ni 5?
+          <details><summary>Veure la resposta</summary><p>n = 3233 i φ(n) = 60 · 52 = 3120. e no ha de compartir divisors amb 3120 = 2⁴ · 3 · 5 · 13, així que 3 i 5 no valen: el primer senar que serveix és 7.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Comprova que d = 1783 és la clau privada per a e = 7.
+          <details><summary>Veure la resposta</summary><p>7 · 1783 = 12 481 = 4 · 3120 + 1, així que 7 · 1783 ≡ 1 (mod 3120). És l'invers de 7 mòdul φ(n).</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Prem «Factoritza» amb el nombre de l'aplicació i després «Prova amb un de més gran». Quant triga cadascun?
+          <details><summary>Veure la resposta</summary><p>El petit, a l'instant. El gran (999983 · 999979, de 12 xifres) també, perquè un ordinador prova milions de divisors per segon. Però cada xifra més multiplica la feina: amb 600 xifres no n'hi ha prou ni amb tot el temps de l'univers.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Com funciona</summary>
       <ul>
@@ -112,6 +135,38 @@
         <li>Un ordinador quàntic prou gran podria factoritzar de pressa amb l'algorisme de Peter Shor (1994). Per això ja es preparen altres sistemes.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>Les peces</h3>
+      <p>Es trien dos primers \(p \ne q\) i es calcula \(n = pq\) i \(\varphi(n) = (p - 1)(q - 1)\), el nombre d'enters entre 1 i \(n\) sense divisors comuns amb \(n\). Es tria \(e\) amb \(\operatorname{mcd}(e, \varphi(n)) = 1\) i es calcula \(d\) amb \(ed \equiv 1 \pmod{\varphi(n)}\) mitjançant l'algorisme d'Euclides estès. La clau pública és \((n, e)\); la privada, \(d\).</p>
+      <h3>Per què es desxifra</h3>
+      <p>Com que \(ed = 1 + t\,\varphi(n)\) per a algun enter \(t\), \[c^d = m^{ed} = m \cdot \left(m^{\varphi(n)}\right)^t \equiv m \pmod n,\] perquè el teorema d'Euler diu que \(m^{\varphi(n)} \equiv 1 \pmod n\) si \(\operatorname{mcd}(m, n) = 1\). (Si \(m\) és múltiple de \(p\) o de \(q\), es comprova per separat mòdul \(p\) i mòdul \(q\) i també funciona.)</p>
+      <h3>Potències ràpides</h3>
+      <p>Calcular \(m^e \bmod n\) amb exponents de centenars de xifres sembla impossible, però no ho és: elevant al quadrat un cop i un altre i reduint mòdul \(n\) a cada pas, n'hi ha prou amb unes \(2\log_2 e\) multiplicacions. Per exemple, \(m^{13} = m^8\cdot m^4\cdot m\), amb \(m^2, m^4, m^8\) obtingudes elevant al quadrat.</p>
+      <h3>Per què és segur (de moment)</h3>
+      <p>Qui coneix \(p\) i \(q\) calcula \(\varphi(n)\) i \(d\) al moment. Qui només coneix \(n\) l'ha de factoritzar. Provar divisors fins a \(\sqrt n\) costa de l'ordre de \(10^{300}\) passos per a un \(n\) de 600 xifres; els millors algorismes coneguts (el garbell general del cos de nombres) continuen sent inabastables per a claus de 2048 bits. Ningú no ha demostrat que no existeixi un mètode ràpid: la seguretat es basa en el fet que ningú no l'ha trobat. L'algorisme de Shor sí que factoritza de pressa, però necessita un ordinador quàntic gran que encara no existeix.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>RSA i els seus parents protegeixen l'«https» de les webs, les signatures digitals dels documents de l'Administració i les actualitzacions dels mòbils.</p>
+      <p>Com que un ordinador quàntic gran el podria trencar, des del 2024 hi ha estàndards nous de criptografia «postquàntica» que ja es comencen a fer servir.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Criptografia_de_clau_p%C3%BAblica" target="_blank" rel="noopener" hreflang="ca">Criptografia de clau pública</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Petit_teorema_de_Fermat" target="_blank" rel="noopener" hreflang="ca">Petit teorema de Fermat</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/RSA" target="_blank" rel="noopener" hreflang="es">RSA</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/RSA_cryptosystem" target="_blank" rel="noopener" hreflang="en">RSA cryptosystem</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

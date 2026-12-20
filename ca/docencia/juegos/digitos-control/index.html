@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/digitos-control/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/digitos-control/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Dígits de control</h1>
       <p class="jc-intro">Escriu un número o fes-ne servir un d'exemple, i espatlla'l canviant una xifra o intercanviant-ne dues de seguides.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>La lletra del DNI, l'última xifra de l'ISBN d'un llibre i els dos nombres de l'IBAN d'un compte no són informació: són un control. Serveixen per detectar si algú s'ha equivocat en escriure el número.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Com es calcula cada dígit de control, quins errors detecta i per què es trien nombres com 23, 10 o 97.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Divisió entera i residu, aritmètica modular, sumes amb pesos, nombres primers.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 1r d'ESO; l'aritmètica modular, des de 3r · 15 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="control" class="jc-app dc" data-tab="dni">
       <div class="dn-eines">
@@ -95,6 +106,18 @@
       <p class="kb-msg" id="dc-msg" role="status"></p>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Calcula la lletra del DNI 12345678. Pista: divideix entre 23 i busca el residu a la taula TRWAGMYFPDXBNJZSQVHLCKE (començant a comptar a 0).
+          <details><summary>Veure la resposta</summary><p>12345678 = 23 · 536768 + 14. La posició 14 de la taula és la Z: 12345678Z.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> L'ISBN 978-0-306-40615-? té l'última xifra esborrada. Calcula-la amb els pesos 1, 3, 1, 3…
+          <details><summary>Veure la resposta</summary><p>9·1 + 7·3 + 8·1 + 0·3 + 3·1 + 0·3 + 6·1 + 4·3 + 0·1 + 6·3 + 1·1 + 5·3 = 93. Per arribar al múltiple de 10 següent en falten 7: l'ISBN és 978-0-306-40615-7.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Amb un ISBN, prem «Intercanvia'n dues de seguides» diverses vegades. Ho detecta sempre?
+          <details><summary>Veure la resposta</summary><p>Gairebé sempre, però no quan les dues xifres es diferencien en 5 (com un 2 i un 7): canviar a i b de lloc canvia la suma en 2(a − b), que és múltiple de 10 si a − b = ±5. L'IBAN, amb el residu entre 97, sí que ho detecta sempre.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Com detecten errors</summary>
       <ul>
@@ -105,6 +128,40 @@
         <li>Els números d'exemple d'aquesta pàgina són inventats.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>La idea general</h3>
+      <p>S'afegeix al número un símbol que depèn de totes les seves xifres, de manera que un error típic (una xifra canviada, dues de seguides intercanviades) canviï el valor de control. Gairebé sempre es fa servir un residu: \(\text{control} = f(\text{xifres}) \bmod m\).</p>
+      <h3>DNI: mòdul 23</h3>
+      <p>La lletra correspon a \(N \bmod 23\). Si es canvia la xifra de la posició \(j\) (valor \(10^j\)) de \(a\) a \(b\), el número canvia en \((b - a)\cdot10^j\). Com que 23 és primer i no divideix ni \(b - a\) (entre \(-9\) i 9, no nul) ni \(10^j\), tampoc no divideix el producte: el residu canvia i la lletra també. Un intercanvi de dues xifres seguides \(a, b\) canvia el número en \(9(a - b)\cdot10^j\), que tampoc no és múltiple de 23.</p>
+      <h3>ISBN-13: pesos 1 i 3, mòdul 10</h3>
+      <p>S'exigeix \(\sum w_i x_i \equiv 0 \pmod{10}\) amb pesos \(w_i = 1, 3, 1, 3, \dots\) Canviar una xifra en \(\delta\) canvia la suma en \(\delta\) o \(3\delta\), i cap no és múltiple de 10 si \(0 < |\delta| \le 9\) (3 és invertible mòdul 10). Intercanviar dues xifres seguides canvia la suma en \(\pm2(a - b)\), que sí que és múltiple de 10 quan \(|a - b| = 5\). L'ISBN-10 feia servir pesos \(10, 9, \dots, 1\) i mòdul 11, primer, i detectava els dos tipus d'error.</p>
+      <h3>IBAN: mòdul 97</h3>
+      <p>Es mou el codi del país i els dígits de control al final, es canvien les lletres per nombres (A = 10…) i el nombre enorme que en resulta ha de deixar residu 1 en dividir entre 97. Com que 97 és primer i \(10\) té ordre 96 mòdul 97, detecta qualsevol canvi d'una xifra, qualsevol intercanvi de dues xifres seguides i la gran majoria dels altres errors: només passa desapercebut aproximadament un de cada 97 errors a l'atzar.</p>
+      <h3>De detectar a corregir</h3>
+      <p>Per corregir cal més redundància: els codis de Hamming (1950) afegeixen diversos bits de paritat que assenyalen quin bit està malament, i els de Reed-Solomon (1960), basats en polinomis sobre cossos finits, corregeixen ràfegues d'errors. Són els dels CD, els QR i les sondes espacials.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Les caixes del supermercat, els bancs i les biblioteques comproven aquests dígits a cada lectura: si no quadren, demanen repetir abans de cobrar o de transferir diners a qui no toca.</p>
+      <p>Els codis QR, els CD i els missatges de les sondes espacials van més enllà: porten codis que no només detecten errors, també els corregeixen.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/N%C3%BAmero_de_compte_bancari_internacional" target="_blank" rel="noopener" hreflang="ca">Número de compte bancari internacional</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Algoritme_de_Luhn" target="_blank" rel="noopener" hreflang="ca">Algoritme de Luhn</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/D%C3%ADgito_de_control" target="_blank" rel="noopener" hreflang="es">Dígito de control</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Check_digit" target="_blank" rel="noopener" hreflang="en">Check digit</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

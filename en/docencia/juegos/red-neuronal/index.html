@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/red-neuronal/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/red-neuronal/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">A tiny neural network</h1>
       <p class="jc-intro">Choose some data and the size of the network, and press “Train”. The background colour is what the network believes in each region.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>The smallest possible neural network, learning in front of you to separate points of two colours. The background shows what the network believes in each region and how that changes as it learns.</dd></div>
+        <div><dt>What you'll discover</dt><dd>What a neural network does inside, what «training» means and why some problems need more than one neuron.</dd></div>
+        <div><dt>The maths</dt><dd>Functions, lines and half-planes, weighted sums, derivatives, optimisation.</dd></div>
+        <div><dt>Level and time</dt><dd>From 3rd ESO; the gradient, in 2nd BTL · 15 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="xarxa" class="jc-app xn">
       <div class="dn-eines">
@@ -94,6 +105,18 @@
       <dl class="gl-dades" id="xn-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> Choose «Line» with «None (1 neuron)» and train. What shape is the boundary between the colours?
+          <details><summary>Show the answer</summary><p>A straight line. A single neuron computes w₁x + w₂y + b and checks whether it's positive or negative: that splits the plane into two half-planes. With data that a line can separate, it learns easily.</p></details></li>
+        <li><span class="jc-grau">Medium</span> Now «XOR» with a single neuron. Does it manage? And with 2 hidden neurons?
+          <details><summary>Show the answer</summary><p>With one, no: in XOR opposite corners have the same colour, and no line separates them. With 2 hidden ones, yes (though it sometimes gets stuck and you need to start again): each draws a line and the last one combines them.</p></details></li>
+        <li><span class="jc-grau">Hard</span> With «Circle», compare 2 and 8 hidden neurons. Which draws the boundary better?
+          <details><summary>Show the answer</summary><p>With 8 the boundary closes up and looks like a circle. With 2 there are only two lines to combine and you can't enclose a region. More neurons, more complicated boundaries (and more risk of learning the data by heart).</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>What the network does</summary>
       <ul>
@@ -103,6 +126,37 @@
         <li>Today's artificial intelligence models do the same thing with billions of weights and vast amounts of data.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>One neuron</h3>
+      <p>It receives the point's coordinates \((x, y)\) and computes \[z = w_1x + w_2y + b,\qquad a = \sigma(z) = \frac{1}{1 + e^{-z}}.\] The sigmoid \(\sigma\) squashes any number into \((0, 1)\): \(a\) is the confidence that the point is orange. The boundary, where \(a = \tfrac12\), is the line \(w_1x + w_2y + b = 0\). That's why a single neuron can only separate with lines.</p>
+      <h3>The error and the gradient</h3>
+      <p>For each point with label \(t \in \{0, 1\}\) the error is measured with cross-entropy, \(L = -t\ln a - (1 - t)\ln(1 - a)\), summed over all points. Training means finding the weights that make \(L\) smallest. Gradient descent moves each weight a little against its derivative: \[w \leftarrow w - \eta\,\frac{\partial L}{\partial w},\] with a small step \(\eta\). With the sigmoid and cross-entropy the derivative is very simple: \(\tfrac{\partial L}{\partial z} = a - t\), so \(\tfrac{\partial L}{\partial w_1} = (a - t)\,x\).</p>
+      <h3>A hidden layer and backpropagation</h3>
+      <p>With a layer of \(h\) hidden neurons, each computes \(a_j = \sigma(w_{j1}x + w_{j2}y + b_j)\) and the final neuron combines \(a_1, \dots, a_h\). The chain rule gives the derivatives layer by layer, from back to front: first \(a - t\) at the output, then \((a - t)\,v_j\,a_j(1 - a_j)\) at each hidden neuron (\(v_j\) is its weight in the output). That's backpropagation.</p>
+      <h3>What it can learn</h3>
+      <p>Each hidden neuron contributes a smooth «ramp» along a line; the output adds ramps. With two you can make bands and corners (XOR); to enclose a region like a circle you need at least three. The universal approximation theorem (Cybenko, 1989) says that with enough hidden neurons any reasonable boundary can be approximated. The hard part isn't that the network exists, but finding its weights by gradient descent and making it work on data it hasn't seen.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>The same ideas, on a huge scale, are behind phone voice recognition, machine translation, cars that recognise road signs and AI assistants.</p>
+      <p>In medicine, networks trained on thousands of images help spot tumours in X-rays, always with a specialist checking the result.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://www.youtube.com/watch?v=aircAruvnKk" target="_blank" rel="noopener" hreflang="en">But what is a neural network? (3Blue1Brown)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Red_neuronal_artificial" target="_blank" rel="noopener" hreflang="es">Red neuronal artificial</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Xarxa_neuronal_artificial" target="_blank" rel="noopener" hreflang="ca">Xarxa neuronal artificial</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

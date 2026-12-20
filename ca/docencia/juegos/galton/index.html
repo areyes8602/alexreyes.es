@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/galton/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/galton/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Màquina de Galton</h1>
       <p class="jc-intro">Cada bola xoca amb un clau a cada fila i va a la dreta amb probabilitat p. La casella on cau és el nombre de vegades que ha anat a la dreta, una binomial B(n, p).</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Boles que cauen entre files de claus i reboten a esquerra o dreta a l'atzar. Cada bola és imprevisible, però mil boles dibuixen sempre la mateixa campana.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Per què l'atzar, repetit moltes vegades, es torna previsible, i com neixen la distribució binomial i la normal.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Probabilitat, distribució binomial, triangle de Pascal, mitjana i variància, distribució normal.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 3r d'ESO; la binomial i la normal, a 1r de BTL · 15 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="galton" class="jc-app gl">
       <div class="dn-eines">
@@ -101,6 +112,18 @@
       </dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Amb 10 files i p = 0,50, quina probabilitat té una bola de caure a la casella central (la 5)? I a una de les dels extrems?
+          <details><summary>Veure la resposta</summary><p>A la central, C(10, 5)/2¹⁰ = 252/1024 ≈ 24,6 %. A cada extrem, 1/1024 ≈ 0,1 %: cal anar sempre cap al mateix costat. Deixa anar 1000 boles i comprova que al centre en cauen unes 246.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Deixa anar 1000 boles amb p = 0,50. Quina mitjana i quina variància haurien de sortir?
+          <details><summary>Veure la resposta</summary><p>Mitjana np = 10 · 0,5 = 5 i variància np(1 − p) = 2,5 (desviació típica ≈ 1,58). Amb 1000 boles, els valors mesurats queden molt a prop.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Posa p = 0,3 amb poques files i després amb moltes. Què li passa a la campana?
+          <details><summary>Veure la resposta</summary><p>Es desplaça cap a l'esquerra (mitjana np) i, amb poques files, queda torta: més llarga per la dreta. Amb moltes files torna a semblar-se a la normal: és el teorema central del límit.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Què s'hi veu</summary>
       <ul>
@@ -110,6 +133,37 @@
         <li>Prova una p diferent de 0,5: la campana es desplaça i es torna asimètrica quan hi ha poques files.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>La binomial</h3>
+      <p>Una bola que travessa \(n\) files fa \(n\) salts independents, cadascun cap a la dreta amb probabilitat \(p\). La casella final \(X\) és el nombre de salts cap a la dreta. Cada camí concret amb \(k\) salts cap a la dreta té probabilitat \(p^k(1-p)^{n-k}\), i hi ha \(\binom nk\) camins així: \[P(X = k) = \binom nk p^k (1 - p)^{n-k}.\]</p>
+      <h3>Mitjana i variància</h3>
+      <p>Escriu \(X = X_1 + \cdots + X_n\), on \(X_i\) val 1 si a la fila \(i\) va cap a la dreta. Cada \(X_i\) té mitjana \(p\) i variància \(p(1 - p)\). Com que la mitjana d'una suma és la suma de mitjanes, i amb variables independents passa el mateix amb les variàncies, \[E[X] = np,\qquad \operatorname{Var}(X) = np(1 - p).\]</p>
+      <h3>De la binomial a la normal</h3>
+      <p>El teorema de De Moivre-Laplace (1733) diu que, per a \(n\) gran, \[P(X \le k) \approx \Phi\!\left(\frac{k + 0{,}5 - np}{\sqrt{np(1 - p)}}\right),\] on \(\Phi\) és la funció de distribució de la normal estàndard i el 0,5 és la correcció per continuïtat. És el cas més senzill del teorema central del límit: la suma de moltes variables independents, siguin com siguin, s'assembla a una normal. La regla pràctica per fer-la servir és \(np \ge 5\) i \(n(1 - p) \ge 5\).</p>
+      <h3>La llei dels grans nombres</h3>
+      <p>La proporció de boles a cada casella s'acosta a la seva probabilitat quan se'n deixen anar moltes. Si se'n deixen anar \(N\), el nombre que cau a la casella \(k\) és una altra binomial, de paràmetres \(N\) i \(P(X = k)\), amb desviació relativa de l'ordre d'\(1/\sqrt N\): amb 1000 boles, les barres se separen de la corba un 3 % o així.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Les alçades de les persones, els errors de mesura o les notes d'un examen molt llarg es reparteixen en campana pel mateix motiu: són la suma de molts efectes petits i independents.</p>
+      <p>Les fàbriques fan servir la binomial per controlar la qualitat: si una màquina fa un 2 % de peces defectuoses, saben quantes n'han d'esperar a cada caixa i quan s'han de preocupar.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Distribuci%C3%B3_binomial" target="_blank" rel="noopener" hreflang="ca">Distribució binomial</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/M%C3%A1quina_de_Galton" target="_blank" rel="noopener" hreflang="es">Máquina de Galton</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Galton_board" target="_blank" rel="noopener" hreflang="en">Galton board</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

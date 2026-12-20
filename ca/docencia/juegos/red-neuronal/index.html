@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/red-neuronal/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/red-neuronal/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Una xarxa neuronal mínima</h1>
       <p class="jc-intro">Tria unes dades i la mida de la xarxa, i prem «Entrena». El color de fons és el que la xarxa creu a cada zona.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>La xarxa neuronal més petita possible, aprenent davant teu a separar punts de dos colors. El fons mostra el que la xarxa creu a cada zona i com va canviant mentre aprèn.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Què fa per dins una xarxa neuronal, què vol dir «entrenar» i per què cal més d'una neurona per a alguns problemes.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Funcions, rectes i semiplans, sumes amb pesos, derivades, optimització.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 3r d'ESO; el gradient, a 2n de BTL · 15 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="xarxa" class="jc-app xn">
       <div class="dn-eines">
@@ -94,6 +105,18 @@
       <dl class="gl-dades" id="xn-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Tria «Recta» amb «Cap (1 neurona)» i entrena. Quina forma té la frontera entre colors?
+          <details><summary>Veure la resposta</summary><p>Una recta. Una sola neurona calcula w₁x + w₂y + b i mira si és positiu o negatiu: això divideix el pla en dos semiplans. Amb dades separables per una recta, aprèn sense problemes.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Ara «XOR» amb una sola neurona. Ho aconsegueix? I amb 2 neurones ocultes?
+          <details><summary>Veure la resposta</summary><p>Amb una no: al XOR les cantonades oposades tenen el mateix color, i cap recta no les separa. Amb 2 d'ocultes sí (tot i que de vegades s'encalla i cal tornar a començar): cadascuna traça una recta i l'última les combina.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Amb «Cercle», compara 2 i 8 neurones ocultes. Quina dibuixa millor la frontera?
+          <details><summary>Veure la resposta</summary><p>Amb 8, la frontera es tanca i s'assembla a un cercle. Amb 2 només hi ha dues rectes per combinar i no es pot tancar una zona. Més neurones, fronteres més complicades (i més risc d'aprendre's les dades de memòria).</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>El que fa la xarxa</summary>
       <ul>
@@ -103,6 +126,37 @@
         <li>Els models d'intel·ligència artificial actuals fan això mateix amb milers de milions de pesos i moltíssimes dades.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>Una neurona</h3>
+      <p>Rep les coordenades \((x, y)\) del punt i calcula \[z = w_1x + w_2y + b,\qquad a = \sigma(z) = \frac{1}{1 + e^{-z}}.\] La funció sigmoide \(\sigma\) aixafa qualsevol nombre a \((0, 1)\): \(a\) és la confiança que el punt sigui taronja. La frontera, on \(a = \tfrac12\), és la recta \(w_1x + w_2y + b = 0\). Per això una sola neurona només separa amb rectes.</p>
+      <h3>L'error i el gradient</h3>
+      <p>Per a cada punt amb etiqueta \(t \in \{0, 1\}\) es mesura l'error amb l'entropia creuada, \(L = -t\ln a - (1 - t)\ln(1 - a)\), i se suma per a tots els punts. Entrenar és buscar els pesos que fan \(L\) mínim. El descens del gradient mou cada pes una mica en contra de la seva derivada: \[w \leftarrow w - \eta\,\frac{\partial L}{\partial w},\] amb un pas \(\eta\) petit. Amb la sigmoide i l'entropia creuada la derivada queda molt simple: \(\tfrac{\partial L}{\partial z} = a - t\), així que \(\tfrac{\partial L}{\partial w_1} = (a - t)\,x\).</p>
+      <h3>Una capa oculta i la retropropagació</h3>
+      <p>Amb una capa d'\(h\) neurones ocultes, cadascuna calcula \(a_j = \sigma(w_{j1}x + w_{j2}y + b_j)\) i la neurona final combina \(a_1, \dots, a_h\). La regla de la cadena dona les derivades capa a capa, de darrere cap endavant: primer \(a - t\) a la sortida, després \((a - t)\,v_j\,a_j(1 - a_j)\) a cada oculta (\(v_j\) és el seu pes a la sortida). Això és la retropropagació.</p>
+      <h3>Què pot aprendre</h3>
+      <p>Cada neurona oculta aporta una «rampa» suau al llarg d'una recta; la sortida suma rampes. Amb dues es poden fer bandes i cantonades (el XOR); per tancar una regió com un cercle en calen almenys tres. El teorema d'aproximació universal (Cybenko, 1989) diu que amb prou neurones ocultes es pot aproximar qualsevol frontera raonable. El difícil no és que existeixi la xarxa, sinó trobar-ne els pesos amb el gradient i que funcioni bé amb dades que no ha vist.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Les mateixes idees, a una escala enorme, són darrere del reconeixement de veu del mòbil, dels traductors automàtics, dels cotxes que reconeixen senyals i dels assistents d'intel·ligència artificial.</p>
+      <p>En medicina es fan servir xarxes entrenades amb milers d'imatges per ajudar a detectar tumors en radiografies, sempre amb un especialista que revisa el resultat.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Xarxa_neuronal_artificial" target="_blank" rel="noopener" hreflang="ca">Xarxa neuronal artificial</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Red_neuronal_artificial" target="_blank" rel="noopener" hreflang="es">Red neuronal artificial</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://www.youtube.com/watch?v=aircAruvnKk" target="_blank" rel="noopener" hreflang="en">But what is a neural network? (3Blue1Brown)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

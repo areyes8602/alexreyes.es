@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/buffon/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/buffon/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">L'agulla de Buffon</h1>
       <p class="jc-intro">Es llancen agulles a l'atzar sobre un terra amb ratlles paral·leles. La probabilitat que una agulla toqui una ratlla depèn de π, així que comptant-les es pot estimar π.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Llança agulles a l'atzar sobre un terra de taulons paral·lels i compta quantes creuen una ratlla. Aquest recompte serveix per calcular π, un nombre que ningú no diria que té a veure amb agulles.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Per què π apareix en un problema sense cercles i com s'estima un nombre amb experiments a l'atzar.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Probabilitat geomètrica, angles i trigonometria, àrees, estimació, freqüència relativa.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 4t d'ESO; la integral, a 2n de BTL · 10 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="buffon" class="jc-app bf">
       <div class="dn-eines">
@@ -95,6 +106,18 @@
       </dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Amb agulles de llargada igual a la separació (l/d = 1), quina fracció hauria de tocar una ratlla? Llança'n 1000 i compara.
+          <details><summary>Veure la resposta</summary><p>2/π ≈ 0,637: unes 637 de cada 1000. Amb això, π ≈ 2 · 1000 / 637 ≈ 3,14.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Llança 1000 agulles diverses vegades. Quant varia l'estimació de π d'un cop a l'altre?
+          <details><summary>Veure la resposta</summary><p>Unes 7 o 8 centèsimes amunt o avall (la desviació típica és ≈ 0,075). Per encertar la segona xifra decimal calen desenes de milers d'agulles.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Fes les agulles més curtes (l/d = 0,5). Toquen més o menys ratlles? L'estimació de π continua funcionant?
+          <details><summary>Veure la resposta</summary><p>Toquen la meitat: la probabilitat és 2l/(πd), proporcional a la llargada. La fórmula continua donant π, però amb menys encerts l'error és més gran.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>D'on surt</summary>
       <ul>
@@ -104,6 +127,37 @@
         <li>En vermell, les agulles que toquen una ratlla; en verd, les que no.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>Les dues variables</h3>
+      <p>Una agulla de llargada \(l\) cau sobre ratlles separades \(d\), amb \(l \le d\). La seva posició es descriu amb dos nombres a l'atzar: la distància \(x\) del seu centre a la ratlla més propera, uniforme a \([0, \tfrac d2]\), i l'angle \(\theta\) amb les ratlles, uniforme a \([0, \tfrac\pi2]\). L'agulla toca la ratlla si la seva mitja llargada, projectada en perpendicular, hi arriba: \[x \le \frac l2\sin\theta.\]</p>
+      <h3>La integral</h3>
+      <p>Els punts \((\theta, x)\) omplen un rectangle d'àrea \(\tfrac\pi2\cdot\tfrac d2\). Els que toquen són sota la corba \(x = \tfrac l2\sin\theta\), l'àrea de la qual és \(\int_0^{\pi/2}\tfrac l2\sin\theta\,d\theta = \tfrac l2\). La probabilitat és el quocient: \[P = \frac{l/2}{\pi d/4} = \frac{2l}{\pi d}.\] Aquí hi ha π: ve que l'angle es reparteix en una volta, no de cap cercle dibuixat.</p>
+      <h3>Quant s'equivoca</h3>
+      <p>Si de \(N\) agulles en toquen \(C\), l'estimació és \(\hat\pi = \tfrac{2lN}{dC}\). Pel mètode delta, la seva desviació típica és aproximadament \[\sigma(\hat\pi) \approx \pi\sqrt{\frac{1 - P}{P\,N}},\] que amb \(l = d\) i \(N = 1000\) val \(\approx 0{,}075\). Per tenir tres decimals fiables caldrien desenes de milions d'agulles.</p>
+      <h3>Una història sospitosa</h3>
+      <p>El 1901 Mario Lazzarini va dir que havia llançat 3408 agulles i obtingut \(\pi \approx \tfrac{355}{113} = 3{,}1415929\), amb sis decimals correctes. Amb l'error típic de dalt això és pràcticament impossible: va triar el nombre d'agulles (i probablement es va aturar en el moment just) perquè sortís la coneguda fracció \(\tfrac{355}{113}\). És un bon exemple de per què un resultat massa bo també és un senyal d'alarma.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>La idea d'estimar un nombre llançant a l'atzar és la base dels mètodes de Montecarlo, que avui es fan servir per calcular riscos financers, dissenyar reactors o predir el temps.</p>
+      <p>Una versió d'aquest problema serveix en biologia i medicina per estimar la longitud de vasos sanguinis o arrels en una imatge, comptant quantes vegades creuen una quadrícula.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Agulla_de_Buffon" target="_blank" rel="noopener" hreflang="ca">Agulla de Buffon</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Aguja_de_Buffon" target="_blank" rel="noopener" hreflang="es">Aguja de Buffon</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Buffon%27s_needle_problem" target="_blank" rel="noopener" hreflang="en">Buffon's needle problem</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>
