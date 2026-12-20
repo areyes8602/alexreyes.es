@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/jarras/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/jarras/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">The water jugs</h1>
       <p class="jc-intro">Choose a challenge and get the exact amount in one of the two jugs.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>Two unmarked jugs, say of 3 and 5 litres, a tap and a drain. By filling, emptying and pouring from one to the other you have to get an exact amount.</dd></div>
+        <div><dt>What you'll discover</dt><dd>Which amounts can be measured and which can't, and that the answer comes from the greatest common divisor.</dd></div>
+        <div><dt>The maths</dt><dd>Greatest common divisor (GCD), combinations ax + by, Bézout's identity, shortest-path search.</dd></div>
+        <div><dt>Level and time</dt><dd>From 1st ESO; Bézout, from 4th ESO · 10 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="gerres" class="jc-app gr">
       <div class="dn-eines">
@@ -92,6 +103,18 @@
       <dl class="gl-dades" id="gr-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> Do the challenge 3 · 5 → 4. How many steps do you need? Is it better to start with the small jug or the large one?
+          <details><summary>Show the answer</summary><p>Starting with the 5: fill B, B → A, empty A, B → A, fill B, B → A; 4 are left in B. That's 6 steps. Starting with the 3 takes 8. «Shortest solution» confirms it.</p></details></li>
+        <li><span class="jc-grau">Medium</span> Try the challenge 6 · 9 → 4. Why does it never work?
+          <details><summary>Show the answer</summary><p>Anything you can have in a jug is a multiple of 3, the GCD of 6 and 9: filling adds 6 or 9, emptying subtracts them and pouring doesn't change the total. 4 is not a multiple of 3.</p></details></li>
+        <li><span class="jc-grau">Hard</span> For the challenge 7 · 11 → 2, find integers x and y with 7x + 11y = 2 before touching the jugs. What do x and y tell you?
+          <details><summary>Show the answer</summary><p>For example, 7 · 5 − 11 · 3 = 2: fill the 7 five times and empty the 11 three times, always pouring from the small one into the large one. 11 · 4 − 7 · 6 = 2 works too, the other way round.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Which amounts can be measured</summary>
       <ul>
@@ -102,6 +125,37 @@
         <li>Niccolò Tartaglia already posed in the 16th century how to split 8 litres into two equal parts with jugs of 5 and 3.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>What can be measured</h3>
+      <p>With jugs of \(a\) and \(b\) litres, the total water in both changes only when you fill (adding \(a\) or \(b\)) or empty (subtracting what was there, which was itself obtained the same way). So any amount that appears has the form \[ax + by,\qquad x, y \in \mathbb{Z}.\] If \(d = \gcd(a,b)\), \(d\) divides \(ax+by\): only multiples of \(d\) can be measured.</p>
+      <h3>Bézout's identity</h3>
+      <p>The converse is also true: there are integers \(x, y\) with \(ax + by = d\). They're found by running Euclid's algorithm backwards. For example, with 7 and 11: \(11 = 7 + 4\), \(7 = 4 + 3\), \(4 = 3 + 1\), and unwinding, \(1 = 2\cdot 11 - 3\cdot 7\). Multiplying by \(c\) gives any multiple of \(d\).</p>
+      <h3>A strategy that always works</h3>
+      <p>If \(\gcd(a,b)=1\) and \(a&lt;b\): fill the small jug, pour it into the large one and, each time the large one is full, empty it. The amounts left in the large jug are \(a, 2a, 3a, \dots \pmod b\), and since \(a\) and \(b\) have no common factor, they run through every value from 0 to \(b-1\). At some point the target appears.</p>
+      <h3>The shortest path</h3>
+      <p>Each state is a pair \((A, B)\) of contents; there are at most \((a+1)(b+1)\). From \((0,0)\) you try the six actions, then the six from each new state, and so on (breadth-first search). The first state that contains the target is at the minimum distance. That's what the «Shortest solution» button does.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>It's what you do when cooking without a measuring jug, or what a pharmacist does with two measures: combine known containers. And it's the same calculation behind gears and repeating cycles.</p>
+      <p>Bézout's identity is a piece of RSA cryptography: it's used to compute the private key.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Water_pouring_puzzle" target="_blank" rel="noopener" hreflang="en">Water pouring puzzle (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Identidad_de_B%C3%A9zout" target="_blank" rel="noopener" hreflang="es">Identidad de Bézout (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Identitat_de_B%C3%A9zout" target="_blank" rel="noopener" hreflang="ca">Identitat de Bézout (Viquipèdia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

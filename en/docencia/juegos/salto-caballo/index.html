@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/salto-caballo/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/salto-caballo/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">The knight's tour</h1>
       <p class="jc-intro">Choose where the knight starts and jump from square to square without repeating any.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>A chess knight has to visit every square of the board without repeating any. You choose where it starts and keep jumping; if you get stuck, there are hints.</dd></div>
+        <div><dt>What you'll discover</dt><dd>A simple and very effective rule for not getting trapped, and why the colour of the squares decides where you can start.</dd></div>
+        <div><dt>The maths</dt><dd>Graphs (Hamiltonian paths), parity and colours, greedy strategies.</dd></div>
+        <div><dt>Level and time</dt><dd>From 1st ESO · 15 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="cavall" class="jc-app cvl">
       <div class="dn-eines">
@@ -93,6 +104,18 @@
       </div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> On 5 × 5, try a full tour from a corner without hints. If it doesn't work, turn on Warnsdorff's hints. Which squares were trapping you?
+          <details><summary>Show the answer</summary><p>Almost always the corners and the edge squares, which have very few exits (a corner only has 2). Warnsdorff visits them early, before they get cut off.</p></details></li>
+        <li><span class="jc-grau">Medium</span> On 5 × 5, start on a square next to a corner. Can you finish? Why?
+          <details><summary>Show the answer</summary><p>No. The board has 13 squares of one colour (the corners' colour) and 12 of the other, and the knight changes colour on every jump. A 25-square tour starts and ends on the colour with 13: the squares next to a corner are the other colour.</p></details></li>
+        <li><span class="jc-grau">Hard</span> On 8 × 8, start wherever you like and press «Finish with Warnsdorff». Does it always work?
+          <details><summary>Show the answer</summary><p>Almost always. The rule isn't foolproof: when two squares tie, it depends on which one is chosen, and there are cases where it gets stuck. Even so, on boards up to about 50 × 50 it usually finishes without stepping back once.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Tours and the rule</summary>
       <ul>
@@ -102,6 +125,37 @@
         <li>On the 8 × 8 board there are about 13 trillion closed tours (Brendan McKay counted them in 1997).</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>The knight's graph</h3>
+      <p>Each square is a vertex and two squares are joined if the knight can jump from one to the other. A full tour is a <em>Hamiltonian path</em>: it visits every vertex once. If the last jump also returns to the first square, it's a <em>cycle</em> (closed tour). Unlike Euler paths, there's no simple rule for telling whether a graph has a Hamiltonian path.</p>
+      <h3>The colour argument</h3>
+      <p>A knight's jump changes the row by 1 and the column by 2, or the other way round: row + column changes by an odd number, so the knight always changes colour. Along a tour the squares alternate colours. On an \(n\times n\) board with \(n\) odd there are \(\frac{n^2+1}{2}\) squares of one colour and \(\frac{n^2-1}{2}\) of the other: the tour starts and ends on the majority colour and can't be closed (a cycle has as many of each colour).</p>
+      <h3>Warnsdorff's rule</h3>
+      <p>At each step, jump to the free square from which the fewest free jumps remain. Squares with few exits (corners and edges) are visited as soon as possible, before they run out. It's a heuristic: it isn't guaranteed to work, but on normal boards it almost always does, in time proportional to the number of squares.</p>
+      <h3>When is there a closed tour?</h3>
+      <p>Allen Schwenk proved in 1991 that an \(m\times n\) board with \(m\le n\) has a closed tour unless: \(m\) and \(n\) are both odd; or \(m\in\{1,2,4\}\); or \(m=3\) and \(n\in\{4,6,8\}\). The 8 × 8 board has 26 534 728 821 064 directed closed tours (McKay, 1997).</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>Visiting every point exactly once is the problem of a robot arm welding or drilling a circuit board, or a drone photographing a field: a route without repeats saves time.</p>
+      <p>Warnsdorff's rule is an example of a greedy strategy: choose what's best now without looking further ahead. Sometimes it's enough and sometimes it isn't.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Knight%27s_tour" target="_blank" rel="noopener" hreflang="en">Knight's tour (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Problema_del_caballo" target="_blank" rel="noopener" hreflang="es">Problema del caballo (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Problema_de_la_ruta_del_cavall" target="_blank" rel="noopener" hreflang="ca">Problema de la ruta del cavall (Viquipèdia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/salto-caballo/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/salto-caballo/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El salt del cavall</h1>
       <p class="jc-intro">Tria on comença el cavall i salta de casella en casella sense repetir-ne cap.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Un cavall d'escacs ha de passar per totes les caselles del tauler sense repetir-ne cap. Tries on comença i vas saltant; si t'encalles, hi ha pistes.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Una regla senzilla i molt eficaç per no quedar-se tancat, i per què el color de les caselles decideix on es pot començar.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Grafs (camins hamiltonians), paritat i colors, estratègies voraces.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 1r d'ESO · 15 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="cavall" class="jc-app cvl">
       <div class="dn-eines">
@@ -93,6 +104,18 @@
       </div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> En 5 × 5, intenta un recorregut complet des d'una cantonada sense pistes. Si no surt, activa les pistes de Warnsdorff. Quines caselles et deixaven tancat?
+          <details><summary>Veure la resposta</summary><p>Gairebé sempre les cantonades i les caselles de la vora, que tenen molt poques sortides (una cantonada, només 2). Warnsdorff les visita aviat, abans que quedin aïllades.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> En 5 × 5, comença en una casella al costat d'una cantonada. Pots acabar? Per què?
+          <details><summary>Veure la resposta</summary><p>No. El tauler té 13 caselles d'un color (el de les cantonades) i 12 de l'altre, i el cavall canvia de color a cada salt. Un recorregut de 25 caselles comença i acaba al color de 13: les caselles del costat d'una cantonada són de l'altre color.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> En 8 × 8, comença on vulguis i prem «Acabar amb Warnsdorff». Funciona sempre?
+          <details><summary>Veure la resposta</summary><p>Gairebé sempre. La regla no és infal·lible: quan dues caselles empaten, depèn de quina es triï, i hi ha casos en què s'encalla. Tot i així, en taulers de fins a uns 50 × 50 sol acabar sense tornar enrere ni una vegada.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Recorreguts i la regla</summary>
       <ul>
@@ -102,6 +125,37 @@
         <li>Al tauler de 8 × 8 hi ha uns 13 bilions de recorreguts tancats (Brendan McKay els va comptar el 1997).</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>El graf del cavall</h3>
+      <p>Cada casella és un vèrtex i dues caselles s'uneixen si el cavall salta de l'una a l'altra. Un recorregut complet és un <em>camí hamiltonià</em>: passa per tots els vèrtexs una vegada. Si a més l'últim salt torna a la primera casella, és un <em>cicle</em> (recorregut tancat). A diferència dels camins d'Euler, no hi ha cap regla senzilla per saber si un graf té un camí hamiltonià.</p>
+      <h3>L'argument dels colors</h3>
+      <p>Un salt de cavall canvia la fila en 1 i la columna en 2, o al revés: la suma fila + columna canvia en un nombre senar, així que el cavall sempre canvia de color. En un recorregut les caselles alternen de color. En un tauler de \(n\times n\) amb \(n\) senar hi ha \(\frac{n^2+1}{2}\) caselles d'un color i \(\frac{n^2-1}{2}\) de l'altre: el recorregut comença i acaba al color majoritari i no pot ser tancat (un cicle en té tantes de cada color).</p>
+      <h3>La regla de Warnsdorff</h3>
+      <p>A cada pas, salta a la casella lliure des de la qual queden menys salts lliures. Les caselles amb poques sortides (cantonades i vores) es visiten tan bon punt es pot, abans que se'n quedin sense cap. És una heurística: no està garantit que funcioni, però en taulers normals gairebé sempre ho fa i en un temps proporcional al nombre de caselles.</p>
+      <h3>Quan hi ha recorregut tancat</h3>
+      <p>Allen Schwenk va demostrar el 1991 que un tauler \(m\times n\) amb \(m\le n\) té recorregut tancat llevat que: \(m\) i \(n\) siguin tots dos senars; o \(m\in\{1,2,4\}\); o \(m=3\) i \(n\in\{4,6,8\}\). El 8 × 8 té 26 534 728 821 064 recorreguts tancats dirigits (McKay, 1997).</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Passar per tots els punts una sola vegada és el problema d'un braç robot que solda o trepa una placa, o d'un dron que fotografia un camp: la ruta sense repeticions estalvia temps.</p>
+      <p>La regla de Warnsdorff és un exemple d'estratègia voraç: decidir el millor ara sense mirar més enllà. De vegades n'hi ha prou i d'altres no.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Problema_de_la_ruta_del_cavall" target="_blank" rel="noopener" hreflang="ca">Problema de la ruta del cavall (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Problema_del_caballo" target="_blank" rel="noopener" hreflang="es">Problema del caballo (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Knight%27s_tour" target="_blank" rel="noopener" hreflang="en">Knight's tour (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

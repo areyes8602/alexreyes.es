@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/hanoi/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/hanoi/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Las torres de Hanói</h1>
       <p class="jc-intro">Pasa toda la torre a la varilla de la derecha. Solo se mueve un disco cada vez, el de arriba, y nunca puede quedar sobre uno más pequeño.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Una torre de discos que hay que pasar de una varilla a otra moviendo un disco cada vez y sin poner nunca uno grande sobre uno pequeño.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Qué es una receta recursiva: para resolver el problema grande, se resuelve el mismo problema con un disco menos. Y por qué el número de movimientos se dispara.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Recursividad, potencias de 2, sucesiones definidas por recurrencia (M(n) = 2·M(n − 1) + 1).</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 1.º de ESO; la fórmula, desde 3.º · 10 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="hanoi" class="jc-app hn">
       <div class="dn-eines">
@@ -92,6 +103,18 @@
       <dl class="gl-dades"><div><dt>Movimientos</dt><dd id="hn-mov">0</dd></div><div><dt>Mínimo (2ⁿ − 1)</dt><dd id="hn-min">15</dd></div></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Resuelve la torre de 3 discos en 7 movimientos y la de 4 en 15. ¿Qué haces justo antes de mover el disco grande?
+          <details><summary>Ver la respuesta</summary><p>Tienes que haber dejado todos los demás discos en la varilla del medio, ordenados. Mover el grande es el movimiento central: 3 + 1 + 3 = 7 y 7 + 1 + 7 = 15.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Con 4 discos, ¿cuántas veces se mueve el disco más pequeño? ¿Y el más grande?
+          <details><summary>Ver la respuesta</summary><p>El pequeño se mueve 8 veces y el grande, 1. Cada disco se mueve el doble de veces que el de debajo: 1, 2, 4 y 8, que suman 15 = 2⁴ − 1.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Prueba con 5 discos y con 6. ¿Adónde tiene que ir el disco pequeño en el primer movimiento?
+          <details><summary>Ver la respuesta</summary><p>Con un número impar de discos, el pequeño va directamente a la varilla de destino; con un número par, a la del medio. Si empiezas al revés, también se puede, pero con más movimientos de los necesarios.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>La idea</summary>
       <ul>
@@ -101,6 +124,40 @@
         <li>Truco: el disco más pequeño se mueve uno sí y uno no, siempre en el mismo sentido.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>La recurrencia</h3>
+      <p>Sea \(M(n)\) el número mínimo de movimientos para \(n\) discos. Para mover el disco grande, los otros \(n-1\) tienen que estar todos en la tercera varilla; después hay que volver a ponerlos encima. Por tanto \[M(n) = 2\,M(n-1) + 1,\qquad M(1)=1.\]</p>
+      <h3>La fórmula cerrada</h3>
+      <p>Sumando 1 a los dos lados: \(M(n)+1 = 2\,\big(M(n-1)+1\big)\). La sucesión \(M(n)+1\) se duplica en cada paso y empieza en 2, así que \(M(n)+1 = 2^n\) y \[M(n) = 2^n - 1.\] También se puede demostrar por inducción: si \(M(n-1)=2^{n-1}-1\), entonces \(M(n) = 2(2^{n-1}-1)+1 = 2^n-1\).</p>
+      <h3>Por qué es el mínimo</h3>
+      <p>El disco grande se tiene que mover al menos una vez, y en ese momento los \(n-1\) restantes están en una sola varilla: eso ha costado al menos \(M(n-1)\) movimientos antes y cuesta otros \(M(n-1)\) después. No hay atajo.</p>
+      <h3>Cuántas veces se mueve cada disco</h3>
+      <p>El disco \(k\) (contando desde el más grande, \(k=1\)) se mueve \(2^{k-1}\) veces: \[1 + 2 + 4 + \dots + 2^{n-1} = 2^n - 1.\] Con 64 discos son \(2^{64}-1 \approx 1{,}8\cdot 10^{19}\) movimientos: a uno por segundo, unos 585 000 millones de años.</p>
+      <h3>Hanói y el sistema binario</h3>
+      <p>Si numeras los movimientos 1, 2, 3…, en el movimiento \(m\) se mueve el disco que corresponde a la última cifra 1 de \(m\) en binario: el pequeño en los impares, el segundo en los que acaban en 10, etc. Resolver la torre es contar en binario.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>La recursividad es una de las ideas centrales de la programación: muchos programas resuelven un problema llamándose a sí mismos con un caso más pequeño.</p>
+      <p>Las copias de seguridad por rotación (el método «torre de Hanói») usan el mismo patrón: la cinta del disco pequeño se usa a menudo y la del grande, muy de vez en cuando.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Torres_de_Han%C3%B3i" target="_blank" rel="noopener" hreflang="es">Torres de Hanói (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Torres_de_Hanoi" target="_blank" rel="noopener" hreflang="ca">Torres de Hanoi (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Recursivitat" target="_blank" rel="noopener" hreflang="ca">Recursivitat (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Tower_of_Hanoi" target="_blank" rel="noopener" hreflang="en">Tower of Hanoi (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

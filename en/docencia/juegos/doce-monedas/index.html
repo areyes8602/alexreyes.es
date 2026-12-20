@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/doce-monedas/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/doce-monedas/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">The twelve coins</h1>
       <p class="jc-intro">Put coins on the pans and weigh. Careful: the balance does not decide which coin is fake until the end, so only a sure-fire strategy works.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>Twelve identical coins, one of them fake, slightly heavier or slightly lighter. With a two-pan balance and only three weighings you have to find it and say whether it's heavier or lighter. The balance on this page cheats: it doesn't decide which coin is fake until your strategy forces it to.</dd></div>
+        <div><dt>What you'll discover</dt><dd>How to count possibilities and split them: each weighing has three outcomes and a good weighing uses all of them.</dd></div>
+        <div><dt>The maths</dt><dd>Counting cases, powers of 3, decision trees, information.</dd></div>
+        <div><dt>Level and time</dt><dd>From 3rd ESO · 20 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="monedes" class="jc-app mn">
       <div class="dn-eines">
@@ -99,6 +110,18 @@
       <ol class="mn-hist" id="mn-hist"></ol>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> Start with «9 coins · 2 weighings (heavier)». How many coins do you put on each pan the first time?
+          <details><summary>Show the answer</summary><p>Three against three, with three left out. Each outcome (left, right or balance) leaves 3 suspects, and one more weighing of one against one decides. 9 = 3 · 3: two weighings, three outcomes each.</p></details></li>
+        <li><span class="jc-grau">Medium</span> In the 12-coin problem, if the first weighing (1 2 3 4 against 5 6 7 8) balances, how many possibilities are left? Why do they fit into two weighings?
+          <details><summary>Show the answer</summary><p>8 are left: coins 9, 10, 11 and 12, each either heavier or lighter. Two weighings give 3 · 3 = 9 different outcomes, and 8 ≤ 9. That's why you have to use coins you already know are genuine.</p></details></li>
+        <li><span class="jc-grau">Hard</span> Could 13 coins be solved in three weighings? Think about the first weighing.
+          <details><summary>Show the answer</summary><p>No. If you put k against k and it balances, 13 − 2k coins are left, with 2(13 − 2k) possibilities, which must be at most 9: you need k ≥ 3. If it tips, 2k are left, also at most 9: k ≤ 4. With k = 3 or 4 a balance leaves 14 or 10 possibilities, more than 9.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>A strategy</summary>
       <ul>
@@ -109,6 +132,37 @@
         <li>With n weighings you can solve up to (3ⁿ − 3)/2 coins: 12 with 3 weighings and 39 with 4 (Freeman Dyson, 1946).</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>The information bound</h3>
+      <p>With \(m\) coins there are \(2m\) possibilities (which coin is fake and whether it's heavier or lighter). Each weighing has 3 outcomes, so \(n\) weighings can tell apart at most \(3^n\) cases: you need \(2m \le 3^n\). For \(n = 3\), \(2m\le 27\), that is, \(m\le 13\).</p>
+      <h3>Why 13 is impossible (without a reference coin)</h3>
+      <p>In the first weighing you put \(k\) against \(k\). If it tips, \(2k\) possibilities are left; if it balances, \(2(13-2k)\). Both must be \(\le 3^2 = 9\): \(k\le 4\) and \(k\ge 3\). With \(k=3\) a balance leaves 14; with \(k=4\), 10. Neither fits. There's a finer point: if every weighing balances, you never learn whether the fake is heavier or lighter, which wastes one of the 27 cases at each level. Done carefully, this gives Dyson's formula (1946): \[m_{\max} = \frac{3^n - 3}{2},\] 3 with 2 weighings, 12 with 3, 39 with 4.</p>
+      <h3>The strategy as a tree</h3>
+      <p>Each weighing splits the remaining possibilities into three groups, one per outcome, as equal in size as possible. The first weighing (1 2 3 4 against 5 6 7 8) leaves 8, 8 and 8. If the left side goes down, the suspects are «1, 2, 3 or 4 heavier, or 5, 6, 7 or 8 lighter». The second weighing, 1 2 5 against 3 6 9, mixes coins from both pans and adds a genuine one (9) so that the three outcomes leave 3, 3 and 2.</p>
+      <h3>The cheating balance</h3>
+      <p>The balance on this page is an <em>adversary</em>: after each weighing it chooses the outcome that keeps the most possibilities alive. So you can't get lucky; only a strategy that works in the worst case wins, which is what the problem asks for.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>Each weighing gives at most one of three answers, and that's how information is measured. It's the same count behind barcodes, a good detective's questions or tournaments that have to find the best player with few games.</p>
+      <p>Laboratories pool samples from several people to run fewer tests and find the positive one with few tests: it's the same idea of splitting into groups.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Balance_puzzle" target="_blank" rel="noopener" hreflang="en">Balance puzzle (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Problema_de_las_doce_monedas" target="_blank" rel="noopener" hreflang="es">Problema de las doce monedas (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Problema_de_les_dotze_monedes" target="_blank" rel="noopener" hreflang="ca">Problema de les dotze monedes (Viquipèdia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

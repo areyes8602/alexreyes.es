@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/puzzle-15/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/puzzle-15/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El trencaclosques del 15</h1>
       <p class="jc-intro">Fes lliscar les fitxes fins a ordenar-les. Mira la paritat: diu si es pot abans d'intentar-ho.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Quinze fitxes numerades en un marc de 4 × 4 amb un forat. Es fan lliscar fins a ordenar-les. També hi ha una versió de 3 × 3 i la posició impossible amb què Sam Loyd va desafiar mig món.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Que hi ha posicions impossibles i que es pot saber abans de moure una sola fitxa, comptant una paritat.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Permutacions, inversions, paritat (parell i senar), invariants.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 3r d'ESO; les idees, per a tothom · 15 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="quinze" class="jc-app qz">
       <div class="dn-eines">
@@ -90,6 +101,18 @@
       <dl class="gl-dades" id="qz-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Obre «El parany de Loyd» i intenta resoldre'l un parell de minuts. Després llegeix per què no es pot. Què té d'especial aquesta posició?
+          <details><summary>Veure la resposta</summary><p>Només té el 14 i el 15 canviats i el forat al seu lloc: és una sola transposició, una permutació senar, amb el forat a distància 0. La suma de les dues paritats és senar i cap moviment no la canvia.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Al 3 × 3, barreja i compta les inversions (parelles de fitxes en què una de més gran va abans que una de més petita, llegint per files i ignorant el forat). Quan té solució?
+          <details><summary>Veure la resposta</summary><p>En un tauler d'amplada senar, com el 3 × 3, té solució exactament quan el nombre d'inversions és parell. Moure una fitxa en horitzontal no canvia l'ordre de lectura i en vertical la salta per sobre de 2 fitxes: la paritat de les inversions no canvia mai.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Si gires tot el marc del 4 × 4 (l'1 a baix a la dreta i el 15 a dalt), es pot ordenar?
+          <details><summary>Veure la resposta</summary><p>Llegir al revés 15 fitxes dona 15·14/2 = 105 inversions, un nombre senar. Amb el forat a l'altra cantonada, el compte de paritats complet (permutació de les 16 caselles més distància del forat) surt parell: sí que té solució. Comprova-ho a la pàgina: «Barrejar» només dona posicions amb solució.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Per què la meitat no es pot</summary>
       <ul>
@@ -100,6 +123,37 @@
         <li>Avui se sap que qualsevol posició amb solució es resol en 80 moviments o menys. En el de 3 × 3 hi ha 181.440 posicions amb solució i cap no en necessita més de 31.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>Permutacions i paritat</h3>
+      <p>Pensa en el forat com una fitxa més, la 16. Cada posició és una permutació de les 16 caselles. Tota permutació es pot escriure com una successió d'intercanvis de dos elements (transposicions), i encara que hi ha moltes maneres, el nombre d'intercanvis és sempre parell o sempre senar: és la <em>paritat</em> de la permutació.</p>
+      <h3>L'invariant</h3>
+      <p>Cada moviment intercanvia el forat amb una fitxa veïna: és una transposició i canvia la paritat de la permutació. Alhora, el forat es mou una casella, així que la seva distància \(d\) (en passos horitzontals i verticals) a la cantonada de baix a la dreta puja o baixa 1 i també canvia de paritat. La quantitat \[\text{paritat}(\sigma) + d \pmod 2\] no canvia mai. A la posició ordenada val \(0 + 0 = 0\).</p>
+      <h3>Loyd i la posició 14-15</h3>
+      <p>Amb el 14 i el 15 canviats i el forat al seu lloc, la permutació és una sola transposició (senar) i \(d=0\): la suma val 1. No es pot arribar a l'ordre. Johnson i Story (1879) van demostrar a més el contrari: tota posició amb suma 0 té solució. Per això les posicions resolubles són exactament la meitat, \(16!/2 \approx 1{,}05\cdot 10^{13}\).</p>
+      <h3>La regla pràctica de les inversions</h3>
+      <p>Una <em>inversió</em> és una parella de fitxes en ordre equivocat en llegir per files (sense el forat). En un tauler d'amplada senar (3 × 3), un moviment vertical salta una fitxa per sobre de 2 més: les inversions canvien en 0 o ±2 i la seva paritat no canvia. Es resol si i només si hi ha un nombre parell d'inversions. Al de 4 × 4, el salt és per sobre de 3 fitxes i la paritat canvia; cal sumar-hi la fila del forat.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>La idea d'invariant, una cosa que cap moviment no canvia, serveix per demostrar que una cosa és impossible sense provar tots els casos. Es fa servir als escacs, al cub de Rubik i a la física (la conservació de l'energia és un invariant).</p>
+      <p>Els programes que resolen el 15 amb el mínim de moviments són l'exemple clàssic de cerca amb heurística (A*), la mateixa tècnica que fan servir els navegadors per trobar rutes.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Joc_del_15" target="_blank" rel="noopener" hreflang="ca">Joc del 15 (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Juego_del_15" target="_blank" rel="noopener" hreflang="es">Juego del 15 (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/15_puzzle" target="_blank" rel="noopener" hreflang="en">15 puzzle (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

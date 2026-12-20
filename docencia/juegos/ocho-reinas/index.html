@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/ocho-reinas/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/ocho-reinas/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Las ocho reinas</h1>
       <p class="jc-intro">Coloca las reinas o mira cómo las busca el algoritmo, paso a paso.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Hay que poner ocho reinas en un tablero de ajedrez sin que ninguna ataque a otra: ni en la misma fila, ni en la misma columna, ni en la misma diagonal. Puedes jugar tú o ver cómo las busca un algoritmo.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Cómo un ordenador resuelve un problema probando con orden: avanza mientras puede y, cuando se atasca, vuelve atrás (backtracking).</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Combinatoria, simetrías del cuadrado, algoritmos de búsqueda, razonar casos pequeños.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 1.º de ESO; el algoritmo, desde 3.º · 15 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="reines" class="jc-app rn" data-tab="juga">
       <div class="dn-eines">
@@ -96,6 +107,18 @@
       <div class="dn-accions"><button type="button" class="btn btn-secondary" id="rn-buida">Vaciar el tablero</button></div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> En 4 × 4, encuentra una solución a mano. ¿Cuántas hay? ¿Qué relación tienen?
+          <details><summary>Ver la respuesta</summary><p>Hay 2, y una es el reflejo de la otra. En las dos, ninguna reina está en una esquina: una reina en la esquina deja muy pocas casillas libres.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Pon el algoritmo en 6 × 6 y míralo paso a paso. ¿Cuántas veces vuelve atrás antes de la primera solución?
+          <details><summary>Ver la respuesta</summary><p>Muchas: la mayoría de intentos se atascan en las últimas filas. En 6 × 6 solo hay 4 soluciones, menos que en 5 × 5 (10) o en 7 × 7 (40). El número de soluciones no crece de forma regular.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> ¿Por qué no hay solución en un tablero de 3 × 3?
+          <details><summary>Ver la respuesta</summary><p>Una reina en el centro ataca todas las casillas. Una en una esquina deja libres solo dos casillas, que se atacan entre ellas; una en el centro de un lado deja dos que también se atacan. Así que no caben ni dos reinas en filas distintas sin atacarse, y menos tres.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>El problema</summary>
       <ul>
@@ -105,6 +128,38 @@
         <li>Con n reinas en un tablero n × n hay solución para todo n menos 2 y 3. Para n = 4 hay 2; para n = 6, solo 4; para n = 7, 40.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Cuántas posiciones hay que mirar</h3>
+      <p>Colocar 8 reinas en 64 casillas sin más da \(\binom{64}{8} \approx 4{,}4\cdot 10^9\) posiciones. Si ya se pone una por fila, quedan \(8^8 \approx 1{,}7\cdot 10^7\); y si además cada una en una columna distinta, \(8! = 40\,320\) permutaciones. Solo hay que comprobar las diagonales.</p>
+      <h3>La condición de las diagonales</h3>
+      <p>Si la reina de la fila \(i\) está en la columna \(c_i\), dos reinas \(i \ne j\) se atacan en diagonal cuando \[|c_i - c_j| = |i - j|.\] Las casillas de una misma diagonal tienen igual \(i - c\) (en un sentido) o igual \(i + c\) (en el otro).</p>
+      <h3>La vuelta atrás</h3>
+      <p>El algoritmo pone una reina en la fila 1, después busca la primera columna libre en la fila 2, y así sucesivamente. Si en una fila no cabe en ninguna columna, vuelve a la anterior y mueve esa reina a la siguiente columna válida. En lugar de mirar 40 320 permutaciones, poda todas las ramas que fallan pronto: en 8 × 8 encuentra la primera solución tras unos cientos de pasos.</p>
+      <h3>Soluciones y simetrías</h3>
+      <p>El cuadrado tiene 8 simetrías (4 giros y 4 reflejos). Las 92 soluciones de 8 × 8 forman 12 familias: 11 de 8 soluciones y una de solo 4, porque esa solución queda igual al girarla media vuelta. \(11\cdot 8 + 4 = 92\).</p>
+      <p>Número de soluciones según \(n\): 1, 0, 0, 2, 10, 4, 40, 92, 352, 724… No se conoce ninguna fórmula; en 2021 Michael Simkin demostró que crece aproximadamente como \((0{,}143\,n)^n\).</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>La vuelta atrás es como resuelven los ordenadores los sudokus, los horarios o la colocación de piezas en una fábrica: probar, comprobar y retroceder en cuanto algo no encaja.</p>
+      <p>Las n reinas son hoy un banco de pruebas para algoritmos: en 2021 se calculó cuántas soluciones hay, aproximadamente, para tableros enormes.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Problema_de_las_ocho_reinas" target="_blank" rel="noopener" hreflang="es">Problema de las ocho reinas (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Vuit_reines" target="_blank" rel="noopener" hreflang="ca">Vuit reines (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Eight_queens_puzzle" target="_blank" rel="noopener" hreflang="en">Eight queens puzzle (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

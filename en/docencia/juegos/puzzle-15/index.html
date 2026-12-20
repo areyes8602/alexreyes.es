@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/puzzle-15/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/puzzle-15/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">The 15 puzzle</h1>
       <p class="jc-intro">Slide the tiles until they are in order. Watch the parity: it tells you whether it can be done before you try.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>Fifteen numbered tiles in a 4 × 4 frame with one gap. You slide them until they're in order. There's also a 3 × 3 version and the impossible position Sam Loyd used to challenge half the world.</dd></div>
+        <div><dt>What you'll discover</dt><dd>That some positions are impossible and that you can tell before moving a single tile, by counting a parity.</dd></div>
+        <div><dt>The maths</dt><dd>Permutations, inversions, parity (odd and even), invariants.</dd></div>
+        <div><dt>Level and time</dt><dd>From 3rd ESO; the ideas, for everyone · 15 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="quinze" class="jc-app qz">
       <div class="dn-eines">
@@ -90,6 +101,18 @@
       <dl class="gl-dades" id="qz-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> Open «Loyd's trap» and try to solve it for a couple of minutes. Then read why it can't be done. What's special about that position?
+          <details><summary>Show the answer</summary><p>Only 14 and 15 are swapped and the gap is in place: it's a single transposition, an odd permutation, with the gap at distance 0. The sum of the two parities is odd and no move changes it.</p></details></li>
+        <li><span class="jc-grau">Medium</span> On the 3 × 3, shuffle and count the inversions (pairs of tiles where a larger one comes before a smaller one, reading row by row and ignoring the gap). When is it solvable?
+          <details><summary>Show the answer</summary><p>On a board of odd width, like the 3 × 3, it's solvable exactly when the number of inversions is even. A horizontal move doesn't change the reading order and a vertical one jumps a tile over 2 others: the parity of the inversions never changes.</p></details></li>
+        <li><span class="jc-grau">Hard</span> If you turn the whole 4 × 4 frame upside down (1 in the bottom right, 15 at the top), can it be solved?
+          <details><summary>Show the answer</summary><p>Reading 15 tiles backwards gives 15·14/2 = 105 inversions, an odd number. With the gap in the opposite corner, the full parity count (permutation of the 16 squares plus distance of the gap) comes out even: it is solvable. Check it on the page: «Shuffle» only gives solvable positions.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Why half cannot be solved</summary>
       <ul>
@@ -100,6 +123,37 @@
         <li>Today we know that any solvable position can be solved in 80 moves or fewer. The 3 × 3 version has 181,440 solvable positions and none needs more than 31.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>Permutations and parity</h3>
+      <p>Think of the gap as one more tile, number 16. Each position is a permutation of the 16 squares. Every permutation can be written as a sequence of swaps of two elements (transpositions), and although there are many ways, the number of swaps is always even or always odd: that's the <em>parity</em> of the permutation.</p>
+      <h3>The invariant</h3>
+      <p>Each move swaps the gap with a neighbouring tile: it's a transposition and changes the parity of the permutation. At the same time the gap moves one square, so its distance \(d\) (in horizontal and vertical steps) to the bottom-right corner goes up or down by 1 and also changes parity. The quantity \[\text{parity}(\sigma) + d \pmod 2\] never changes. In the solved position it is \(0 + 0 = 0\).</p>
+      <h3>Loyd and the 14-15 position</h3>
+      <p>With 14 and 15 swapped and the gap in place, the permutation is a single transposition (odd) and \(d=0\): the sum is 1. The solved position can't be reached. Johnson and Story (1879) also proved the converse: every position with sum 0 is solvable. That's why exactly half the positions are solvable, \(16!/2 \approx 1.05\cdot 10^{13}\).</p>
+      <h3>The practical inversion rule</h3>
+      <p>An <em>inversion</em> is a pair of tiles in the wrong order when reading row by row (without the gap). On a board of odd width (3 × 3), a vertical move jumps a tile over 2 others: inversions change by 0 or ±2 and their parity doesn't change. It's solvable if and only if the number of inversions is even. On the 4 × 4 the jump is over 3 tiles and the parity changes; you have to add the row of the gap.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>The idea of an invariant, something no move changes, lets you prove that something is impossible without trying every case. It's used in chess, on the Rubik's cube and in physics (conservation of energy is an invariant).</p>
+      <p>Programs that solve the 15 puzzle in the fewest moves are the classic example of heuristic search (A*), the same technique sat-navs use to find routes.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/15_puzzle" target="_blank" rel="noopener" hreflang="en">15 puzzle (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Juego_del_15" target="_blank" rel="noopener" hreflang="es">Juego del 15 (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Joc_del_15" target="_blank" rel="noopener" hreflang="ca">Joc del 15 (Viquipèdia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

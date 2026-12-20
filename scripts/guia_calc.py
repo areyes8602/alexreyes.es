@@ -627,6 +627,7 @@ MES = {
     ],
     "cadena": [
         ("Composición de funciones (Wikipedia)", "https://es.wikipedia.org/wiki/Composici%C3%B3n_de_funciones", "es"),
+        ("Composició de funcions (Viquipèdia)", "https://ca.wikipedia.org/wiki/Composici%C3%B3_de_funcions", "ca"),
         ("Function composition (Wikipedia)", "https://en.wikipedia.org/wiki/Function_composition", "en"),
     ],
     "estimacion": [

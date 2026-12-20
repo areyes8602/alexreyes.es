@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/lobo-cabra-col/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/lobo-cabra-col/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El llop, la cabra i la col</h1>
       <p class="jc-intro">Passa'ls tots tres a l'altra riba sense deixar sols el llop amb la cabra ni la cabra amb la col.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Un barquer ha de travessar un riu amb un llop, una cabra i una col, però a la barca només n'hi cap un. Si es queden sols, el llop es menja la cabra i la cabra es menja la col.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Que una endevinalla es pot convertir en un mapa d'estats i que resoldre-la és buscar un camí en aquest mapa.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Estats i transicions, grafs, camí més curt, comptar casos (2⁴ = 16).</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Per a tothom · 5 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="riu" class="jc-app rc">
       <div class="rc-escena">
@@ -96,6 +107,18 @@
       <canvas class="jc-cv" id="rc-cv"></canvas>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Resol-la en 7 viatges. Què ha de passar sí o sí en algun moment?
+          <details><summary>Veure la resposta</summary><p>La cabra ha de tornar a la riba de sortida una vegada. És el que no se li acut a gairebé ningú: per avançar cal desfer una mica.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Per què el primer viatge ha de ser amb la cabra?
+          <details><summary>Veure la resposta</summary><p>Si el barquer s'emporta el llop, la cabra es menja la col; si s'emporta la col, el llop es menja la cabra; si va sol, passen totes dues coses. Només emportant-se la cabra en queden dos que es toleren.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Imagina que a la barca hi caben el barquer i dos passatgers. Quants viatges calen ara?
+          <details><summary>Veure la resposta</summary><p>Tres: primer el llop i la col (la cabra es queda sola, sense perill), el barquer torna sol i després travessa amb la cabra. Canviar una regla canvia tot el mapa d'estats.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>L'enigma i el seu graf</summary>
       <ul>
@@ -105,6 +128,36 @@
         <li>Hi ha exactament dues solucions de 7 viatges: al tercer viatge es pot portar el llop o la col. La clau és que la cabra ha de tornar enrere una vegada.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>L'espai d'estats</h3>
+      <p>Un estat diu a quina riba és cadascun dels quatre (barquer, llop, cabra, col): \(2^4 = 16\) estats. Són perillosos els que deixen sense barquer el llop amb la cabra o la cabra amb la col: 3 a cada riba, 6 en total. En queden 10 de vàlids.</p>
+      <h3>El graf</h3>
+      <p>Dos estats s'uneixen si un viatge del barquer (sol o amb un passatger que és a la seva riba) porta d'un a l'altre. L'endevinalla és trobar un camí des de «tots a l'esquerra» fins a «tots a la dreta». Buscant en amplada (primer tots els estats a un viatge, després a dos…) es troba el més curt: 7 viatges. N'hi ha exactament dos de 7, simètrics: en el tercer viatge es pot portar el llop o la col.</p>
+      <h3>Per què la cabra ha de tornar</h3>
+      <p>La cabra no pot estar sola amb ningú sense el barquer. Quan el barquer porta el segon passatger a la riba dreta, allà ja hi ha la cabra; si se'n va, es mengen. L'única sortida és emportar-se la cabra de tornada: sense aquest pas enrere no hi ha solució.</p>
+      <p>Aquesta endevinalla apareix a les <em>Propositiones ad acuendos iuvenes</em>, atribuïdes a Alcuí de York (cap a l'any 800), un dels llibres de problemes més antics d'Europa.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Així raona un programa de planificació: descriu cada situació com un estat, quines accions porten d'un a l'altre i quines estan prohibides, i busca la seqüència més curta. Es fa servir en logística, en robòtica i en videojocs.</p>
+      <p>Els horaris d'un institut o els torns d'un hospital són el mateix tipus de problema: combinacions que no poden coincidir.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Alcu%C3%AD_de_York" target="_blank" rel="noopener" hreflang="ca">Alcuí de York (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Acertijo_del_lobo,_la_cabra_y_la_col" target="_blank" rel="noopener" hreflang="es">Acertijo del lobo, la cabra y la col (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Wolf,_goat_and_cabbage_problem" target="_blank" rel="noopener" hreflang="en">Wolf, goat and cabbage problem (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>
