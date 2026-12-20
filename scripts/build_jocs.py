@@ -5165,7 +5165,6 @@ def elefant_pag(lang):
       <p class="kb-msg" id="el-msg" role="status"></p>
       <div class="dn-accions">
         <button type="button" class="btn dn-primari" id="el-solta">{v["solta"]}</button>
-        <button type="button" class="btn btn-secondary" id="el-empeny">{v["empeny"]}</button>
       </div>
       <dl class="gl-dades" id="el-dades"></dl>
       <canvas class="jc-cv jc-graf" id="el-gr" width="900" height="200"></canvas>

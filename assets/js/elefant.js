@@ -21,18 +21,18 @@
 // separen fins al topall (tic); torna endavant amb els peus separats, el peu fix aterra un
 // centímetre més avall, el solt queda a l'aire i la gravetat el porta contra el fix (tac).
 // Un pas cada 0,91 s i 1,8 cm/s (al vídeo: 0,92 s, amb dos tics per pas, i ~1,8 cm/s); el cos
-// va de 28° enrere a 17° endavant.
+// va de 28° enrere a 15° endavant.
 (function () {
   'use strict';
   const GR = 981, GAM = Math.atan(5 / 35), LRAMPA = 35 / Math.cos(GAM);
   // Mesures (cm, g). ARC = [cx, cy, R]: centre i radi de l'arc de les soles, al marc de l'eix.
   // L'arc és partit en DUES MEITATS IGUALS pel punt més baix: cada peu n'agafa un angle AL.
   const PAR = {
-    M: 84, m: 9.503, IB: 1101.8, IR: 28.51, gB: [-0.029, -0.192], gR: [-1.288, -4.688],
-    ARC: [0.807, 2.337, 8.619], AL: 0.3965,
+    M: 84, m: 10.065, IB: 1102.9626, IR: 30.195, gB: [-0.0313, -0.2352], gR: [-1.4096, -4.0947],
+    ARC: [0.8094, 2.3137, 8.594], AL: 0.3964,
     // la punta de la trompa: només toca la rampa si s'inclina massa endavant (de seguretat)
-    TROMPA: [5.807, -4.381], DISC: [-0.043, -0.281, 5],
-    k: 1.2e7, c: 11547, dmax: 0.1563, dmin: 0, ks: 3e7, cs: 5595, mu: 0.284, eps: 0.02, n: 12,
+    TROMPA: [5.8094, -4.3803], DISC: [-0.0406, -0.2803, 5],
+    k: 1.2e7, c: 17749.1112, dmax: 0.1455, dmin: 0, ks: 3e7, cs: 6002.9813, cs0: 1.5e5, mu: 0.25, eps: 0.02, n: 12,
   };
   const H = 2e-5;
   function rot(t, v) { const c = Math.cos(t), s = Math.sin(t); return [v[0] * c + v[1] * s, -v[0] * s + v[1] * c]; }
@@ -68,11 +68,12 @@
     const fB = [P.M * (P.g[0] + hB[0] * w1 * w1), P.M * (P.g[1] + hB[1] * w1 * w1)];
     const fR = [P.m * (P.g[0] + hR[0] * w2 * w2), P.m * (P.g[1] + hR[1] * w2 * w2)];
     const Q = [fB[0] + fR[0], fB[1] + fR[1], fB[0] * aB[0] + fB[1] * aB[1], fR[0] * aR[0] + fR[1] * aR[1]];
-    // El peu solt xoca amb el fix (ψ − φ = 0) i enrere té un topall (ψ − φ = dmax).
+    // El peu solt xoca amb el fix (ψ − φ = 0) i enrere té un topall (ψ − φ = dmax). El xoc entre
+    // els peus és molt amortit (cs0): piquen i es queden junts, sense rebotar, com al vídeo.
     const dl = ps - ph, dw = w2 - w1;
     let tau = 0;
     if (dl > P.dmax) tau = -P.ks * (dl - P.dmax) - P.cs * dw;
-    else if (dl < P.dmin) tau = -P.ks * (dl - P.dmin) - P.cs * dw;
+    else if (dl < P.dmin) tau = -P.ks * (dl - P.dmin) - P.cs0 * dw;
     Q[3] += tau; Q[2] -= tau;
     let nF = 0, nR = 0;
     const cont = (pts, th, w, k) => {
@@ -107,15 +108,15 @@
   const L = (document.documentElement.lang || 'es').slice(0, 2);
   const LOC = L === 'en' ? 'en-US' : L;
   const TT = {
-    es: { cam: 'Anda: se mece adelante y atrás, y a cada paso el pie suelto alcanza al fijo y choca con él (tic tac).', para: 'Se ha parado. Dale un empujoncito.', quiet: 'Está quieto en la rampa. Dale un empujoncito o suéltalo otra vez.',
+    es: { cam: 'Anda: se mece adelante y atrás, y a cada paso el pie suelto alcanza al fijo y choca con él (tic tac).', para: 'Se ha parado. Vuelve a soltarlo.', quiet: 'Está quieto en la rampa. Vuelve a soltarlo.',
       baix: 'Ha llegado abajo. Vuelve a soltarlo arriba.', cau: 'Se ha caído. Vuelve a soltarlo.', fix: 'pie fijo', solt: 'pie suelto', cm: 'centro de masas', cc: 'centro de curvatura de los pies',
-      passos: 'Pasos', vel: 'Velocidad media', dist: 'Recorrido', rampa: 'Rampa: 5 cm de alto y 35 cm de largo (8,1°)', graf: 'Inclinación del cuerpo', aire: 'pie de delante en el aire', s: 's', lenta: 'Cámara lenta', normal: 'Velocidad normal', so1: 'Sonido: sí', so0: 'Sonido: no' },
-    ca: { cam: 'Camina: es gronxa endavant i enrere, i a cada pas el peu solt atrapa el fix i hi xoca (tic-tac).', para: 'S\'ha aturat. Fes-li una empenteta.', quiet: 'Està quiet a la rampa. Fes-li una empenteta o torna\'l a deixar anar.',
+      passos: 'Pasos', vel: 'Velocidad media', dist: 'Recorrido', rampa: 'Rampa: 5 cm de alto y 35 cm de largo (8,1°)', graf: 'Inclinación del cuerpo', aire: 'pie de delante en el aire', s: 's', lenta: 'Cámara lenta', normal: 'Velocidad normal', so1: 'Quitar sonido', so0: 'Activar sonido' },
+    ca: { cam: 'Camina: es gronxa endavant i enrere, i a cada pas el peu solt atrapa el fix i hi xoca (tic-tac).', para: 'S\'ha aturat. Torna\'l a deixar anar.', quiet: 'Està quiet a la rampa. Torna\'l a deixar anar.',
       baix: 'Ha arribat a baix. Torna\'l a deixar anar a dalt.', cau: 'Ha caigut. Torna\'l a deixar anar.', fix: 'peu fix', solt: 'peu solt', cm: 'centre de masses', cc: 'centre de curvatura dels peus',
-      passos: 'Passos', vel: 'Velocitat mitjana', dist: 'Recorregut', rampa: 'Rampa: 5 cm d\'alt i 35 cm de llarg (8,1°)', graf: 'Inclinació del cos', aire: 'peu de davant a l\'aire', s: 's', lenta: 'Càmera lenta', normal: 'Velocitat normal', so1: 'So: sí', so0: 'So: no' },
-    en: { cam: 'It walks: it rocks back and forth, and at each step the loose foot catches up with the fixed one and hits it (tick-tock).', para: 'It has stopped. Give it a little push.', quiet: 'It is standing still on the ramp. Give it a little push or let it go again.',
+      passos: 'Passos', vel: 'Velocitat mitjana', dist: 'Recorregut', rampa: 'Rampa: 5 cm d\'alt i 35 cm de llarg (8,1°)', graf: 'Inclinació del cos', aire: 'peu de davant a l\'aire', s: 's', lenta: 'Càmera lenta', normal: 'Velocitat normal', so1: 'Treure el so', so0: 'Activar el so' },
+    en: { cam: 'It walks: it rocks back and forth, and at each step the loose foot catches up with the fixed one and hits it (tick-tock).', para: 'It has stopped. Let it go again.', quiet: 'It is standing still on the ramp. Let it go again.',
       baix: 'It has reached the bottom. Let it go again from the top.', cau: 'It has fallen over. Let it go again.', fix: 'fixed foot', solt: 'loose foot', cm: 'centre of mass', cc: 'centre of curvature of the feet',
-      passos: 'Steps', vel: 'Average speed', dist: 'Distance', rampa: 'Ramp: 5 cm high and 35 cm long (8.1°)', graf: 'Tilt of the body', aire: 'front foot in the air', s: 's', lenta: 'Slow motion', normal: 'Normal speed', so1: 'Sound: on', so0: 'Sound: off' },
+      passos: 'Steps', vel: 'Average speed', dist: 'Distance', rampa: 'Ramp: 5 cm high and 35 cm long (8.1°)', graf: 'Tilt of the body', aire: 'front foot in the air', s: 's', lenta: 'Slow motion', normal: 'Normal speed', so1: 'Sound off', so0: 'Sound on' },
   };
   const TX = TT[L] || TT.es;
   const arrel = document.getElementById('elefant');
@@ -251,22 +252,37 @@
   const bl = document.createElement('button'); bl.type = 'button'; bl.className = 'btn btn-secondary'; bl.id = 'el-lenta';
   bl.textContent = TX.lenta; bl.setAttribute('aria-pressed', 'false');
   bl.addEventListener('click', () => { LENTA = !LENTA; bl.setAttribute('aria-pressed', String(LENTA)); bl.textContent = LENTA ? TX.normal : TX.lenta; });
-  $('#el-empeny').after(' ', bl);
+  $('#el-solta').after(' ', bl);
   // El so dels xocs entre els peus: un cop sec de fusta (soroll filtrat que s'apaga en 40 ms).
-  // El navegador només deixa sonar després d'un clic: el context es crea al primer botó que es prem.
-  let SO = true, actx = null, tSo = -1;
+  // El navegador només deixa sonar després d'un toc: per això el so comença apagat i s'activa
+  // amb el botó. Al mòbil (iOS) el Web Audio calla amb l'interruptor de silenci: es demana la
+  // sessió d'àudio «playback» i, on no n'hi ha, es deixa sonant un <audio> mut, que fa el mateix.
+  let SO = false, actx = null, tSo = -1, mut = null;
   const bs = document.createElement('button'); bs.type = 'button'; bs.className = 'btn btn-secondary'; bs.id = 'el-so';
-  bs.textContent = TX.so1; bs.setAttribute('aria-pressed', 'true');
-  bs.addEventListener('click', () => { SO = !SO; bs.setAttribute('aria-pressed', String(SO)); bs.textContent = SO ? TX.so1 : TX.so0; });
-  bl.after(' ', bs);
-  arrel.addEventListener('click', e => {
-    if (!e.target.closest('button')) return;
+  bs.textContent = TX.so0; bs.setAttribute('aria-pressed', 'false');
+  function silenciWav() {
+    const n = 2205, b = new Uint8Array(44 + n), dv = new DataView(b.buffer), w = (o, t) => { for (let i = 0; i < t.length; i++) b[o + i] = t.charCodeAt(i); };
+    w(0, 'RIFF'); dv.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+    dv.setUint32(24, 22050, true); dv.setUint32(28, 22050, true); dv.setUint16(32, 1, true); dv.setUint16(34, 8, true); w(36, 'data'); dv.setUint32(40, n, true);
+    b.fill(128, 44); return URL.createObjectURL(new Blob([b], { type: 'audio/wav' }));
+  }
+  function engega() {
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-    if (!actx) actx = new AC(); if (actx.state === 'suspended') actx.resume();
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* no hi és */ }
+    if (!actx) actx = new AC();
+    if (actx.state !== 'running') actx.resume();
+    if (!mut) { mut = document.createElement('audio'); mut.src = silenciWav(); mut.loop = true; mut.setAttribute('playsinline', ''); }
+    const pr = mut.play(); if (pr && pr.catch) pr.catch(() => {});
+    cop(true, 1, true);
+  }
+  bs.addEventListener('click', () => {
+    SO = !SO; bs.setAttribute('aria-pressed', String(SO)); bs.textContent = SO ? TX.so1 : TX.so0;
+    if (SO) engega(); else if (mut) mut.pause();
   });
+  bl.after(' ', bs);
   // junts = true: el peu solt pica contra el fix (més agut); false: arriba al topall de darrere.
-  function cop(junts, forca) {
-    if (!SO || !actx || actx.state !== 'running') return;
+  function cop(junts, forca, prova) {
+    if (!SO || !actx || (!prova && actx.state !== 'running')) return;
     const n = Math.floor(actx.sampleRate * 0.05), buf = actx.createBuffer(1, n, actx.sampleRate), d = buf.getChannelData(0);
     for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (actx.sampleRate * 0.008));
     const src = actx.createBufferSource(); src.buffer = buf;
@@ -297,7 +313,5 @@
     requestAnimationFrame(bucle);
   })();
   $('#el-solta').addEventListener('click', () => { solta(); tSo = -1; estat(); });
-  // L'empenteta: un cop de dit al front, que tira el cos enrere (així arrenca sempre, també des de quiet).
-  $('#el-empeny').addEventListener('click', () => { if (E.fi === TX.cau) return; if (E.fi === TX.baix) { solta(); return; } E.s.qd[2] -= 1.6; E.tPas = E.s.t; });
   estat();
 })();
