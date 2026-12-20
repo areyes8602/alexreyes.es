@@ -505,5 +505,5 @@ for _m in ("guia_calc", "guia_acert1", "guia_acert2", "guia_estr", "guia_geo1", 
     FONS.update(_mod.FONS)
     MES.update(_mod.MES)
     CLASSE.update(getattr(_mod, "CLASSE", {}))
-for _m in ("practiques_prob", "practiques_num", "practiques_jocs"):
+for _m in ("practiques_prob", "practiques_num", "practiques_jocs", "practiques_geo"):
     CLASSE.update(__import__(_m).CLASSE)

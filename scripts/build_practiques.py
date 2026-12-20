@@ -323,7 +323,7 @@ def simpson(lang, sol):
 
 
 PRACTIQUES = {"teorema-pick": pick, "simpson": simpson}
-for _m in ("practiques_prob", "practiques_num", "practiques_jocs"):
+for _m in ("practiques_prob", "practiques_num", "practiques_jocs", "practiques_geo"):
     PRACTIQUES.update(__import__(_m).PRACTIQUES)
 
 
