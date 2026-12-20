@@ -75,20 +75,21 @@
     if (dl > P.dmax) tau = -P.ks * (dl - P.dmax) - P.cs * dw;
     else if (dl < P.dmin) tau = -P.ks * (dl - P.dmin) - P.cs0 * dw;
     Q[3] += tau; Q[2] -= tau;
-    let nF = 0, nR = 0;
+    let nF = 0, nR = 0, iF = 0, iR = 0;
     const cont = (pts, th, w, k) => {
-      for (const p of pts) {
-        const r = rot(th, p), y = oy + r[1];
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i], r = rot(th, p), y = oy + r[1];
         if (y >= 0) continue;
         const rp = rotp(th, p), vx = qd[0] + rp[0] * w, vy = qd[1] + rp[1] * w;
         let fn = -P.k * y - P.c * vy; if (fn < 0) fn = 0;
         const ft = -P.mu * fn * Math.tanh(vx / P.eps);
         Q[0] += ft; Q[1] += fn; Q[k] += ft * rp[0] + fn * rp[1];
-        if (k === 2) nF += fn; else nR += fn;
+        if (k === 2) { if (i < P.n + 1) { nF += fn; iF += fn * i; } } else { nR += fn; iR += fn * i; }
       }
     };
     cont(P.sF, ph, w1, 2); cont(P.sR, ps, w2, 3);
-    if (info) { info.nF = nF; info.nR = nR; }
+    // iF, iR: per on toca cada sola, de 0 (darrere) a 1 (davant)
+    if (info) { info.nF = nF; info.nR = nR; info.iF = nF > 0 ? iF / nF / P.n : -1; info.iR = nR > 0 ? iR / nR / P.n : -1; }
     return solve4(D, Q);
   }
   // Euler semiimplícit (simplèctic): estable amb molles tan dures si el pas és petit.
@@ -110,13 +111,13 @@
   const TT = {
     es: { cam: 'Anda: se mece adelante y atrás, y a cada paso el pie suelto alcanza al fijo y choca con él (tic tac).', para: 'Se ha parado. Vuelve a soltarlo.', quiet: 'Está quieto en la rampa. Vuelve a soltarlo.',
       baix: 'Ha llegado abajo. Vuelve a soltarlo arriba.', cau: 'Se ha caído. Vuelve a soltarlo.', fix: 'pie fijo', solt: 'pie suelto', cm: 'centro de masas', cc: 'centro de curvatura de los pies',
-      passos: 'Pasos', vel: 'Velocidad media', dist: 'Recorrido', rampa: 'Rampa: 5 cm de alto y 35 cm de largo (8,1°)', graf: 'Inclinación del cuerpo', aire: 'pie de delante en el aire', s: 's', lenta: 'Cámara lenta', normal: 'Velocidad normal', so1: 'Quitar sonido', so0: 'Activar sonido' },
+      passos: 'Pasos', vel: 'Velocidad media', dist: 'Recorrido', rampa: 'Rampa: 5 cm de alto y 35 cm de largo (8,1°)', graf: 'Inclinación del cuerpo', g1a: 'adelante', g1b: 'atrás', g2: 'Hueco entre los pies', g3: 'Punto de la suela que toca la rampa', punta: 'punta', tall: 'corte', talo: 'talón', sep: 'pies separados', ex: ['<b>Arriba</b>, cuánto se inclina el cuerpo hacia delante o hacia atrás.', '<b>En medio</b>, el hueco entre los dos pies: se abre hasta el tope (tic) al final del vaivén hacia atrás y se cierra de golpe (tac) cuando el pie suelto alcanza al fijo.', '<b>Abajo</b>, el punto de las suelas que toca la rampa: va y viene entre la punta del pie fijo y el talón del pie suelto. Los pies se separan cuando el apoyo llega al talón del pie suelto (franjas azules) y siguen separados mientras vuelve hacia delante, hasta que el pie fijo aterriza. Solo en esas franjas avanza el juguete.'], s: 's', lenta: 'Cámara lenta', normal: 'Velocidad normal', so1: 'Quitar sonido', so0: 'Activar sonido' },
     ca: { cam: 'Camina: es gronxa endavant i enrere, i a cada pas el peu solt atrapa el fix i hi xoca (tic-tac).', para: 'S\'ha aturat. Torna\'l a deixar anar.', quiet: 'Està quiet a la rampa. Torna\'l a deixar anar.',
       baix: 'Ha arribat a baix. Torna\'l a deixar anar a dalt.', cau: 'Ha caigut. Torna\'l a deixar anar.', fix: 'peu fix', solt: 'peu solt', cm: 'centre de masses', cc: 'centre de curvatura dels peus',
-      passos: 'Passos', vel: 'Velocitat mitjana', dist: 'Recorregut', rampa: 'Rampa: 5 cm d\'alt i 35 cm de llarg (8,1°)', graf: 'Inclinació del cos', aire: 'peu de davant a l\'aire', s: 's', lenta: 'Càmera lenta', normal: 'Velocitat normal', so1: 'Treure el so', so0: 'Activar el so' },
+      passos: 'Passos', vel: 'Velocitat mitjana', dist: 'Recorregut', rampa: 'Rampa: 5 cm d\'alt i 35 cm de llarg (8,1°)', graf: 'Inclinació del cos', g1a: 'endavant', g1b: 'enrere', g2: 'Forat entre els peus', g3: 'Punt de la sola que toca la rampa', punta: 'punta', tall: 'tall', talo: 'taló', sep: 'peus separats', ex: ['<b>A dalt</b>, quant s\'inclina el cos endavant o enrere.', '<b>Al mig</b>, el forat entre els dos peus: s\'obre fins al topall (tic) al final del vaivé enrere i es tanca de cop (tac) quan el peu solt atrapa el fix.', '<b>A baix</b>, el punt de les soles que toca la rampa: va i ve entre la punta del peu fix i el taló del peu solt. Els peus se separen quan el suport arriba al taló del peu solt (franges blaves) i continuen separats mentre torna endavant, fins que el peu fix aterra. Només en aquestes franges avança la joguina.'], s: 's', lenta: 'Càmera lenta', normal: 'Velocitat normal', so1: 'Treure el so', so0: 'Activar el so' },
     en: { cam: 'It walks: it rocks back and forth, and at each step the loose foot catches up with the fixed one and hits it (tick-tock).', para: 'It has stopped. Let it go again.', quiet: 'It is standing still on the ramp. Let it go again.',
       baix: 'It has reached the bottom. Let it go again from the top.', cau: 'It has fallen over. Let it go again.', fix: 'fixed foot', solt: 'loose foot', cm: 'centre of mass', cc: 'centre of curvature of the feet',
-      passos: 'Steps', vel: 'Average speed', dist: 'Distance', rampa: 'Ramp: 5 cm high and 35 cm long (8.1°)', graf: 'Tilt of the body', aire: 'front foot in the air', s: 's', lenta: 'Slow motion', normal: 'Normal speed', so1: 'Sound off', so0: 'Sound on' },
+      passos: 'Steps', vel: 'Average speed', dist: 'Distance', rampa: 'Ramp: 5 cm high and 35 cm long (8.1°)', graf: 'Tilt of the body', g1a: 'forward', g1b: 'back', g2: 'Gap between the feet', g3: 'Point of the sole touching the ramp', punta: 'toe', tall: 'split', talo: 'heel', sep: 'feet apart', ex: ['<b>Top</b>: how far the body tilts forward or back.', '<b>Middle</b>: the gap between the two feet. It opens up to the stop (tick) at the end of the backward swing and snaps shut (tock) when the loose foot catches up with the fixed one.', '<b>Bottom</b>: the point of the soles touching the ramp. It goes back and forth between the toe of the fixed foot and the heel of the loose one. The feet separate when the support reaches the heel of the loose foot (blue bands) and stay apart while it comes forward again, until the fixed foot lands. The toy only advances in those bands.'], s: 's', lenta: 'Slow motion', normal: 'Normal speed', so1: 'Sound off', so0: 'Sound on' },
   };
   const TX = TT[L] || TT.es;
   const arrel = document.getElementById('elefant');
@@ -126,14 +127,19 @@
   // Amb la pantalla ampla es veu tota la rampa; en una d'estreta, la càmera segueix la joguina de més a prop.
   function mida() { MOBIL = (cv.clientWidth || 900) < 620; CH = cv.height = MOBIL ? 820 : 640; S = MOBIL ? 34 : 18; K = MOBIL ? 2 : 1; cv.style.aspectRatio = CW + ' / ' + CH; }
   mida();
-  const gv = $('#el-gr'), gx = gv.getContext('2d'); const GW = gv.width = 900, GH = gv.height = 200;
+  const gv = $('#el-gr'), gx = gv.getContext('2d'); const GW = gv.width = 900; let GH = 200, KG = 1, GP = 120;
+  // Les gràfiques: tres franges amb el mateix eix de temps. Al mòbil, lletra i franges més grans.
+  function midaG() { KG = MOBIL ? 2.2 : 1; GP = MOBIL ? 230 : 120; GH = gv.height = Math.round(34 * KG + 3 * (26 * KG + GP + 12 * KG)); gv.style.aspectRatio = GW + ' / ' + GH; }
+  midaG();
+  const expl = document.createElement('ul'); expl.className = 'ef-expl'; expl.style.cssText = 'margin:.8rem 0 0;padding-left:1.2rem;font-size:.95rem;line-height:1.5';
+  expl.innerHTML = TX.ex.map(t => '<li>' + t + '</li>').join(''); gv.after(expl);
   const f = (x, d) => x.toLocaleString(LOC, { maximumFractionDigits: d, minimumFractionDigits: d });
   const P = model();
   const X0 = 2.8;
   let E;
-  function solta() { E = { s: inici(P, X0, 0.1), n: 0, aire: false, hist: [], fi: '', tPas: 0, xPas: X0 - 1 }; }
+  function solta() { E = { s: inici(P, X0, 0.1), n: 0, aire: false, hist: [], cops: [], fi: '', tPas: 0, xPas: X0 - 1 }; }
   solta();
-  window.addEventListener('resize', () => { mida(); dibuixa(); });
+  window.addEventListener('resize', () => { mida(); midaG(); dibuixa(); });
 
   // Del marc d'un sòlid (O, angle th) al marc de la rampa i al món (X a la dreta, Y amunt,
   // origen al capdamunt de la rampa).
@@ -216,27 +222,54 @@
     cx.fillStyle = blau; cx.fillText(TX.cc, x + 22 * K, y1);
     cx.textBaseline = 'alphabetic';
   }
-  // Gràfica: com es gronxa el cos (angle φ) els darrers 4 s, amb franges quan el peu de davant és a l'aire.
+  // Gràfiques dels darrers segons, amb franges blaves quan els peus estan separats:
+  // 1) la inclinació del cos; 2) el forat entre els peus, amb els cops (tic, tac);
+  // 3) per quin punt de les soles toca la rampa (del taló del peu solt a la punta del fix).
+  const HEIX = PAR.ARC[2] - PAR.ARC[1], LPEU = PAR.AL * PAR.ARC[2];
   function grafica() {
     const fosc = document.documentElement.dataset.theme === 'dark';
     gx.clearRect(0, 0, GW, GH);
-    const ml = 56, mr = 12, mt = 26, mb = 28, W = GW - ml - mr, Hh = GH - mt - mb, AM = 40, TW = 4;
-    gx.font = '13px system-ui, sans-serif'; gx.strokeStyle = fosc ? '#555' : '#ddd'; gx.fillStyle = fosc ? '#bbb' : '#666'; gx.lineWidth = 1;
-    const Y = a => mt + Hh / 2 - a / AM * Hh / 2;
-    gx.beginPath(); for (const a of [-40, -20, 0, 20, 40]) { gx.moveTo(ml, Y(a)); gx.lineTo(ml + W, Y(a)); } gx.stroke();
-    gx.textAlign = 'right'; for (const a of [-40, -20, 0, 20, 40]) gx.fillText(f(a, 0) + '°', ml - 6, Y(a) + 4);
-    gx.textAlign = 'left'; gx.fillText(TX.graf, ml, 16);
-    const h = E.hist; if (!h.length) return;
-    const tf = h[h.length - 1][0], X = t => ml + W - (tf - t) / TW * W;
-    gx.fillStyle = fosc ? 'rgba(143,179,255,.16)' : 'rgba(42,91,215,.10)';
-    let ini = null;
-    for (const [t, , a] of h) { if (a && ini === null) ini = t; if (!a && ini !== null) { gx.fillRect(X(ini), mt, X(t) - X(ini), Hh); ini = null; } }
-    if (ini !== null) gx.fillRect(X(ini), mt, X(tf) - X(ini), Hh);
-    gx.strokeStyle = fosc ? '#8fb3ff' : '#2a5bd7'; gx.lineWidth = 2; gx.beginPath();
-    h.forEach(([t, p], i) => { const xx = X(t), yy = Y(p * 180 / Math.PI); i ? gx.lineTo(xx, yy) : gx.moveTo(xx, yy); }); gx.stroke();
-    const ll = ml + W - gx.measureText(TX.aire).width - 30;
-    gx.fillStyle = fosc ? 'rgba(143,179,255,.3)' : 'rgba(42,91,215,.18)'; gx.fillRect(ll, 8, 14, 12);
-    gx.fillStyle = fosc ? '#bbb' : '#666'; gx.fillText(TX.aire, ll + 20, 16);
+    const ml = 78 * KG, mr = 10 * KG, W = GW - ml - mr, TW = MOBIL ? 3 : 4, tit = 26 * KG, sepv = 12 * KG, top = 34 * KG;
+    const gris = fosc ? '#bbb' : '#555', ratlla = fosc ? '#555' : '#ddd', blau = fosc ? '#8fb3ff' : '#2a5bd7';
+    const h = E.hist, tf = h.length ? h[h.length - 1][0] : 0, X = t => ml + W - (tf - t) / TW * W;
+    gx.font = (13 * KG) + 'px system-ui, sans-serif'; gx.textBaseline = 'middle';
+    // llegenda de les franges
+    gx.fillStyle = fosc ? 'rgba(143,179,255,.3)' : 'rgba(42,91,215,.18)'; gx.fillRect(ml, top / 2 - 7 * KG, 18 * KG, 14 * KG);
+    gx.fillStyle = gris; gx.textAlign = 'left'; gx.fillText(TX.sep, ml + 26 * KG, top / 2);
+    const cF = fosc ? '#e8cf9f' : '#b8935e', cR = fosc ? '#a07a48' : '#7a5a34';
+    let lx = ml + 26 * KG + gx.measureText(TX.sep).width + 22 * KG;
+    for (const [c, t] of [[cF, TX.fix], [cR, TX.solt]]) { gx.fillStyle = c; gx.fillRect(lx, top / 2 - 7 * KG, 18 * KG, 14 * KG); gx.fillStyle = gris; gx.fillText(t, lx + 26 * KG, top / 2); lx += 26 * KG + gx.measureText(t).width + 22 * KG; }
+    const retalla = k => { gx.save(); gx.beginPath(); gx.rect(ml, top + k * (tit + GP + sepv) + tit, W, GP); gx.clip(); };
+    const franja = (k, titol, marques, lo, hi) => {
+      const y0 = top + k * (tit + GP + sepv) + tit, Y = v => y0 + GP - (v - lo) / (hi - lo) * GP;
+      gx.fillStyle = fosc ? '#eee' : '#222'; gx.textAlign = 'left'; gx.font = '600 ' + (14 * KG) + 'px system-ui, sans-serif'; gx.fillText(titol, ml, y0 - tit / 2);
+      gx.font = (12 * KG) + 'px system-ui, sans-serif';
+      gx.fillStyle = fosc ? 'rgba(143,179,255,.16)' : 'rgba(42,91,215,.10)';
+      let ini = null; const xi = t => Math.max(ml, X(t));
+      for (const e of h) { if (e[2] && ini === null) ini = e[0]; if (!e[2] && ini !== null) { if (X(e[0]) > ml) gx.fillRect(xi(ini), y0, X(e[0]) - xi(ini), GP); ini = null; } }
+      if (ini !== null) gx.fillRect(xi(ini), y0, X(tf) - xi(ini), GP);
+      gx.strokeStyle = ratlla; gx.lineWidth = 1; gx.fillStyle = gris; gx.textAlign = 'right';
+      for (const [v, t] of marques) { gx.beginPath(); gx.moveTo(ml, Y(v)); gx.lineTo(ml + W, Y(v)); gx.stroke(); gx.fillText(t, ml - 6 * KG, Y(v)); }
+      gx.strokeRect(ml, y0, W, GP);
+      return Y;
+    };
+    const g = 180 / Math.PI;
+    // 1) inclinació del cos
+    let Y = franja(0, TX.graf, [[30, TX.g1a], [0, '0°'], [-30, TX.g1b]], -42, 42);
+    retalla(0); gx.strokeStyle = blau; gx.lineWidth = 2 * KG; gx.beginPath();
+    h.forEach((e, i) => { const xx = X(e[0]), yy = Y(e[1] * g); i ? gx.lineTo(xx, yy) : gx.moveTo(xx, yy); }); gx.stroke(); gx.restore();
+    // 2) forat entre els peus (cm) i els cops
+    Y = franja(1, TX.g2, [[1, f(1, 0) + ' cm'], [0.5, f(0.5, 1)], [0, '0']], -0.12, 1.3);
+    retalla(1); gx.strokeStyle = blau; gx.lineWidth = 2 * KG; gx.beginPath();
+    h.forEach((e, i) => { const xx = X(e[0]), yy = Y(e[3]); i ? gx.lineTo(xx, yy) : gx.moveTo(xx, yy); }); gx.stroke(); gx.restore();
+    gx.fillStyle = fosc ? '#eee' : '#222'; gx.textAlign = 'center'; gx.font = '600 ' + (12 * KG) + 'px system-ui, sans-serif';
+    for (const [t, junts] of E.cops) { const xx = X(t); if (xx < ml + 14 * KG || xx > ml + W - 14 * KG) continue; gx.fillText(junts ? 'tac' : 'tic', xx, junts ? Y(0.22) : Y(1.16)); }
+    // 3) punt de suport a les soles: de -LPEU (taló del peu solt) a +LPEU (punta del peu fix)
+    Y = franja(2, TX.g3, [[LPEU, TX.punta], [0, TX.tall], [-LPEU, TX.talo]], -LPEU * 1.18, LPEU * 1.18);
+    const r3 = 2.2 * KG; retalla(2);
+    for (const e of h) { if (e[4] === null) continue; gx.fillStyle = e[5] ? cF : cR; gx.fillRect(X(e[0]) - r3 / 2, Y(e[4]) - r3, r3, 2 * r3); }
+    gx.restore();
+    gx.textBaseline = 'alphabetic';
   }
   function estat() {
     const s = E.s, recorre = s.q[0] - X0;
@@ -298,15 +331,19 @@
         const dl0 = s.q[3] - s.q[2];
         pas(P, s);
         const dl1 = s.q[3] - s.q[2], dw = Math.abs(s.qd[3] - s.qd[2]);
-        if (s.t - tSo > 0.2 && dw > 1 && ((dl0 > 0 && dl1 <= 0) || (dl0 < P.dmax && dl1 >= P.dmax))) { tSo = s.t; cop(dl1 <= 0, dw / 6); }
+        if (s.t - tSo > 0.2 && dw > 1 && ((dl0 > 0 && dl1 <= 0) || (dl0 < P.dmax && dl1 >= P.dmax))) { tSo = s.t; E.cops.push([s.t, dl1 <= 0]); cop(dl1 <= 0, dw / 6); }
         const aire = s.info.nF === 0;
         if (aire && !E.aire && s.q[0] - E.xPas > 0.3) { E.n++; E.tPas = s.t; E.xPas = s.q[0]; }
         E.aire = aire;
-        if (i % 200 === 0) { E.hist.push([s.t, s.q[2], aire]); }
+        if (i % 200 === 0) {
+          const I = s.info, dv = I.nF >= I.nR, toca = I.nF + I.nR > 0;
+          E.hist.push([s.t, s.q[2], dl1 > 0.25 * P.dmax, dl1 * HEIX, toca ? (dv ? I.iF * LPEU : (I.iR - 1) * LPEU) : null, dv]);
+        }
         if (Math.abs(s.q[2]) > 0.9 || s.q[1] > 8) { E.fi = TX.cau; break; }
         if (s.q[0] + P.TROMPA[0] > LRAMPA + 0.5) { E.fi = TX.baix; break; }
       }
       while (E.hist.length && E.hist[0][0] < s.t - 4.2) E.hist.shift();
+      while (E.cops.length && E.cops[0][0] < s.t - 4.2) E.cops.shift();
       estat();
     }
     darrer = ara; dibuixa(); grafica();
