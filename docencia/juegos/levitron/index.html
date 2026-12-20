@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/levitron/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/levitron/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El levitrón</h1>
       <p class="jc-intro">Elige cuántas arandelas lleva y a qué velocidad gira, y suéltala. Si no flota, el mensaje dice por qué.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Una peonza con un imán que flota en el aire sobre una base imantada, sin hilos ni trampas. Solo funciona si pesa lo justo y gira a la velocidad adecuada.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Por qué con imanes quietos es imposible flotar de forma estable, y cómo el giro de la peonza se salta esa prohibición.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Fuerza magnética y peso, equilibrio estable e inestable, energía potencial, giroscopio, decaimiento exponencial.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 4.º de ESO, como experiencia; el equilibrio y la energía, en BTL · 15 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="levitron" class="jc-app lv">
       <div class="dn-eines">
@@ -92,6 +103,18 @@
       <canvas class="jc-cv jc-graf" id="lv-gr" width="900" height="220"></canvas>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Con el giro en 30 vueltas/s, prueba todos los pesos. ¿Con cuántas arandelas flota?
+          <details><summary>Ver la respuesta</summary><p>Con 4, 5, 6 o 7. Con 3 o menos sube a una altura donde no se aguanta por los lados y sale disparada hacia fuera; con 8 o más el imán no puede con ella y cae sobre la base. La franja verde del dibujo muestra lo estrecha que es la zona buena.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Con 5 arandelas, busca el giro más lento y el más rápido con los que flota.
+          <details><summary>Ver la respuesta</summary><p>La ventana de giro va de 15 a 35 vueltas por segundo. Por debajo, la peonza no es lo bastante giroscópica, se inclina y se da la vuelta. Por encima, su imán no tiene tiempo de seguir la dirección del campo y también cae.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Suéltala a 30 vueltas/s y cronometra cuánto flota. El aire reduce el giro a la mitad cada 28 segundos. ¿Lo cuadra?
+          <details><summary>Ver la respuesta</summary><p>El giro baja de forma exponencial, \(\omega = 30\,e^{-t/40}\) vueltas/s, y cae al pasar de 15: \(t = 40 \ln 2 \approx 28\) s. Con 35 vueltas/s aguanta \(40 \ln(35/15) \approx 34\) s. Es el mismo cálculo que el del periodo de semidesintegración.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Cómo flota</summary>
       <ul>
@@ -103,6 +126,38 @@
         <li>El campo de la base se calcula como el de un imán en forma de anillo. Las cifras (alturas, ventana de giro) son de la simulación, no de un juguete concreto.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>El teorema de Earnshaw</h3>
+      <p>Un imán pequeño con momento magnético \(\vec\mu\) fijo en un campo \(\vec B\) tiene energía \(U = -\vec\mu\cdot\vec B + mgz\). Cada componente de \(\vec B\) cumple la ecuación de Laplace, \(\nabla^2 B_i = 0\), así que \(U\) también: una función armónica no tiene mínimos, solo puntos de silla. Samuel Earnshaw lo demostró en 1842: con imanes (o cargas) quietos no hay equilibrio estable.</p>
+      <h3>El giro cambia las reglas</h3>
+      <p>Si la peonza gira deprisa, su eje sigue la dirección del campo (como un giroscopio que precesa alrededor de \(\vec B\)), con el imán en sentido contrario al de la base. Entonces la energía es \[U = \mu\,|\vec B| + mgz,\] y \(|\vec B|\) no es armónica: puede tener un mínimo. Para eso el giro tiene que estar en una ventana: lo bastante rápido para que la peonza no se dé la vuelta y lo bastante lento para que su eje pueda seguir al campo (en la simulación, de 15 a 35 vueltas/s).</p>
+      <h3>La ventana de alturas</h3>
+      <p>Cerca del eje de la base, si \(B(z)\) es el campo en el eje, \[|\vec B|(\rho, z) \approx B(z) + \frac{\rho^2}{4}\left(\frac{B'(z)^2}{2B(z)} - B''(z)\right).\] La peonza está en equilibrio donde \(\mu |B'(z)| = mg\). Es estable hacia arriba y hacia abajo si \(B'' > 0\), y hacia los lados si \(B'^2 > 2BB''\). Las dos condiciones a la vez solo se cumplen en una franja estrecha de alturas, y por eso el peso tiene que ser justo: con 4 a 7 arandelas, la peonza de la simulación flota entre 37 y 39 mm.</p>
+      <h3>El frenado del aire</h3>
+      <p>El rozamiento del aire es proporcional a la velocidad de giro, así que \(\omega(t) = \omega_0 e^{-t/\tau}\), con \(\tau = 40\) s en la simulación. La peonza cae cuando \(\omega\) baja del mínimo: \(t = \tau \ln(\omega_0/\omega_{\min})\). Michael Berry explicó toda esta física en 1996.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Los trenes de levitación magnética no pueden quedarse flotando con imanes fijos, por el mismo teorema: usan electroimanes que se corrigen miles de veces por segundo, o el giro de las corrientes en superconductores.</p>
+      <p>Hay otra manera de saltarse el teorema: los materiales diamagnéticos, como el agua, son repelidos por los imanes. Con un imán muy potente se hizo flotar una rana viva (Andre Geim y Michael Berry, 1997), y Geim ganó años después el Nobel por otro trabajo, el grafeno.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Teorema_de_Earnshaw" target="_blank" rel="noopener" hreflang="es">Teorema de Earnshaw</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Teorema_d%27Earnshaw" target="_blank" rel="noopener" hreflang="ca">Teorema d'Earnshaw</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Levitaci%C3%B3_magn%C3%A8tica" target="_blank" rel="noopener" hreflang="ca">Levitació magnètica</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Levitron" target="_blank" rel="noopener" hreflang="en">Levitron</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

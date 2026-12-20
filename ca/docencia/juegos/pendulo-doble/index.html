@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/pendulo-doble/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/pendulo-doble/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El pèndol doble</h1>
       <p class="jc-intro">Arrossega la bola de baix per triar la posició inicial i deixa anar els dos pèndols alhora.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Dos pèndols dobles que es deixen anar gairebé des del mateix lloc: la diferència és d'una mil·lèsima de grau. Al principi van junts i, en pocs segons, cadascun fa el que vol.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Què és el caos: un sistema sense gens d'atzar que, tot i així, no es pot predir a la llarga.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Equacions del moviment, conservació de l'energia, sensibilitat a les condicions inicials, creixement exponencial i logaritmes.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 3r d'ESO, com a experiència; el creixement exponencial, a 4t i BTL · 15 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="doble" class="jc-app pdb">
       <div class="dn-eines">
@@ -90,6 +101,18 @@
       <dl class="gl-dades" id="pd2-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Deixa'ls anar des de la posició inicial amb una diferència de 0,001°. Quant triguen a separar-se del tot (més de mig metre)?
+          <details><summary>Veure la resposta</summary><p>Uns 7 segons. Fins aleshores les dues boles semblen una de sola; després, no s'hi assemblen gens.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Repeteix amb 0,01° i amb 0,1°. La diferència és 10 i 100 vegades més gran. Se separen 10 i 100 vegades abans?
+          <details><summary>Veure la resposta</summary><p>No: amb 0,01° se separen cap als 6 s i amb 0,1° cap als 4,4 s. Multiplicar la diferència per 100 només avança la separació uns 2,7 s. És l'empremta del creixement exponencial: la diferència es multiplica per una quantitat fixa cada segon.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Arrossega la bola de sota a prop del punt més baix, amb angles petits, i deixa'ls anar. Què passa ara?
+          <details><summary>Veure la resposta</summary><p>Continuen junts tota l'estona: amb angles petits el pèndol doble és gairebé regular (dues oscil·lacions acoblades) i no hi ha caos. El caos apareix quan té prou energia per fer voltes.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Per què és caòtic</summary>
       <ul>
@@ -99,6 +122,38 @@
         <li>Amb angles petits el pèndol doble és gairebé regular, com dos pèndols acoblats. El caos apareix quan es deixa anar des de dalt.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>Les equacions</h3>
+      <p>Amb dues varetes de llargada \(\ell\) i dues masses \(m\) iguals, i els angles \(\theta_1\), \(\theta_2\) mesurats des de la vertical, l'energia és \[E = m\ell^2\left(\dot\theta_1^2 + \tfrac12\dot\theta_2^2 + \dot\theta_1\dot\theta_2\cos(\theta_1 - \theta_2)\right) - mg\ell\,(2\cos\theta_1 + \cos\theta_2),\] i es conserva. Amb el mètode de Lagrange en surten dues equacions acoblades per a \(\ddot\theta_1\) i \(\ddot\theta_2\) que no tenen solució amb fórmules: la simulació les integra pas a pas amb el mètode de Runge-Kutta d'ordre 4, amb 400 passos per segon.</p>
+      <h3>L'exponent de Liapunov</h3>
+      <p>Si al principi les dues posicions difereixen en \(\delta_0\), en un sistema caòtic la diferència creix, de mitjana, com \[\delta(t) \approx \delta_0\,e^{\lambda t},\] on \(\lambda > 0\) és l'exponent de Liapunov. En el repte, multiplicar \(\delta_0\) per 100 avança la separació uns 2,7 s, de manera que \(e^{2{,}7\lambda} \approx 100\) i \(\lambda \approx \ln 100 / 2{,}7 \approx 1{,}7\ \text{s}^{-1}\): la diferència es multiplica per unes 5,5 cada segon.</p>
+      <h3>L'horitzó de predicció</h3>
+      <p>Si podem tolerar un error \(\Delta\), el temps durant el qual la predicció val és \[t \approx \frac1\lambda \ln\frac{\Delta}{\delta_0}.\] Depèn del logaritme de la precisió: per predir 10 s més, caldria mesurar la posició inicial \(e^{17} \approx 2{,}4\cdot 10^7\) vegades millor. Per això el caos posa un límit pràctic, no només tècnic.</p>
+      <h3>Quan hi ha caos</h3>
+      <p>Amb energia baixa, el moviment és gairebé la suma de dos modes normals d'oscil·lació, amb freqüències \(\omega^2 = (2 \mp \sqrt2)\,g/\ell\), i és regular. En pujar l'energia apareixen zones caòtiques cada vegada més grans, barrejades amb illes de moviment regular. Henri Poincaré se'n va adonar el 1890, estudiant el problema dels tres cossos: aquests sistemes podien ser impredictibles.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Per això el temps atmosfèric no es pot predir més enllà d'una o dues setmanes, per bons que siguin els ordinadors: qualsevol error a les dades d'avui creix igual que la diferència entre els dos pèndols.</p>
+      <p>El sistema solar també és caòtic a escales molt llargues: els càlculs de Jacques Laskar mostren que la posició dels planetes interiors no es pot predir més enllà d'unes desenes de milions d'anys.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Doble_p%C3%A8ndol" target="_blank" rel="noopener" hreflang="ca">Doble pèndol</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Efecte_papallona" target="_blank" rel="noopener" hreflang="ca">Efecte papallona</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/P%C3%A9ndulo_doble" target="_blank" rel="noopener" hreflang="es">Péndulo doble</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Double_pendulum" target="_blank" rel="noopener" hreflang="en">Double pendulum</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

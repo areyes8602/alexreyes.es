@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/voladizo/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/voladizo/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">La pila de blocs</h1>
       <p class="jc-intro">Arrossega els blocs cap a la dreta sense que la pila caigui. Els punts marquen el centre de gravetat dels blocs de sobre.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Blocs iguals apilats que es van desplaçant cap enfora de la taula sense caure. Amb pocs blocs, el de dalt ja pot quedar sencer a l'aire.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Quan aguanta una pila, quant pot sobresortir com a màxim i per què, amb prou blocs, es podria arribar tan lluny com es vulgui.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Centre de gravetat, mitjana ponderada, fraccions, la sèrie harmònica, sèries divergents, logaritmes.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 1r d'ESO, com a experiència; la sèrie harmònica, a BTL · 15 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="voladis" class="jc-app vl">
       <div class="dn-eines">
@@ -90,6 +101,18 @@
       <dl class="gl-dades" id="vl-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Amb 4 blocs, intenta que el de dalt quedi sencer fora de la taula, sense prémer «Pila òptima». Es pot?
+          <details><summary>Veure la resposta</summary><p>Sí: la pila òptima de 4 sobresurt 1/2 + 1/4 + 1/6 + 1/8 = 25/24 de bloc, una mica més d'un de sencer. Hi ha poc marge: comença pel bloc de dalt, que pot sobresortir mig bloc del de sota, i ves baixant.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Prem «Pila òptima» amb 2, 3, 4, 6, 8 i 12 blocs i apunta quant sobresurt. Quant afegeix cada bloc nou?
+          <details><summary>Veure la resposta</summary><p>0,75 · 0,92 · 1,04 · 1,23 · 1,36 · 1,55 blocs. Cada bloc nou, posat a sota, afegeix 1/(2n): cada vegada menys. El total és la meitat de la suma 1 + 1/2 + 1/3 + … + 1/n.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Quants blocs calen perquè la pila sobresurti 2 blocs? I 3?
+          <details><summary>Veure la resposta</summary><p>Cal arribar a \(H_n = 1 + \tfrac12 + \dots + \tfrac1n \ge 4\): amb 31 blocs (amb 30 no n'hi ha prou). Per a 3 blocs cal \(H_n \ge 6\): 227 blocs. Creix molt a poc a poc, com el logaritme, però sense límit.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>La sèrie harmònica</summary>
       <ul>
@@ -99,6 +122,38 @@
         <li>Si es permet posar diversos blocs en un mateix nivell, s'arriba força més lluny: Mike Paterson i Uri Zwick ho van estudiar el 2006.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>Quan aguanta</h3>
+      <p>Pren blocs de llargada 1 i numera'ls des de dalt. La pila aguanta si, per a cada \(k\), el centre de gravetat dels \(k\) blocs de dalt queda sobre el bloc \(k+1\), i el de tota la pila queda sobre la taula. Si \(x_i\) és la posició del centre del bloc \(i\), el centre de gravetat dels \(k\) de dalt és la mitjana \[G_k = \frac{x_1 + \dots + x_k}{k}.\]</p>
+      <h3>La pila òptima</h3>
+      <p>Per sobresortir el màxim, cada centre de gravetat es posa just a la vora del bloc de sota. El bloc de dalt sobresurt \(\tfrac12\) del segon. Els dos de dalt junts tenen el centre de gravetat a \(\tfrac14\) de la vora del segon, de manera que el segon sobresurt \(\tfrac14\) del tercer. En general, comptant des de dalt, el bloc \(k\) sobresurt \(\frac{1}{2k}\) del de sota: en posar un bloc nou, amb la vora just sota el centre de gravetat dels \(k\) de dalt, el centre de gravetat del conjunt es desplaça cap a dins \(\frac{1}{2(k+1)}\), perquè el bloc nou pesa un contra \(k\) i el seu centre és a \(\tfrac12\). Sumant, \[D_n = \sum_{k=1}^{n}\frac{1}{2k} = \frac{H_n}{2},\qquad H_n = 1 + \frac12 + \dots + \frac1n.\]</p>
+      <h3>La sèrie harmònica divergeix</h3>
+      <p>Nicolau d'Oresme ho va demostrar cap al 1350 agrupant termes: \[1 + \tfrac12 + \big(\tfrac13 + \tfrac14\big) + \big(\tfrac15 + \dots + \tfrac18\big) + \dots \ge 1 + \tfrac12 + \tfrac12 + \tfrac12 + \dots\] Cada grup suma almenys \(\tfrac12\), de manera que la suma supera qualsevol nombre. Però creix molt a poc a poc: \(H_n \approx \ln n + 0{,}5772\) (la constant d'Euler-Mascheroni). Per sobresortir \(D\) blocs calen uns \(e^{2D - 0{,}5772}\) blocs: 31 per a dos, 227 per a tres, més de 12 000 per a cinc.</p>
+      <h3>Amb diversos blocs per pis</h3>
+      <p>Si es permet posar diversos blocs en un mateix nivell (i fer-ne servir alguns de contrapès), s'arriba molt més lluny. Mike Paterson i Uri Zwick ho van estudiar el 2006, i el 2009, amb Yuval Peres, Mikkel Thorup i Peter Winkler, van demostrar que el màxim creix com \(n^{1/3}\), moltíssim més de pressa que \(\ln n\).</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Els ponts i balcons en voladís, i les construccions de pedra més antigues (voltes per aproximació de filades, com en algunes tombes micèniques), fan servir aquesta idea: cada pedra sobresurt una mica de la de sota sense que el centre de gravetat en surti.</p>
+      <p>Ho pots provar amb cartes, llibres o fitxes de dòmino: amb cinc o sis peces iguals és fàcil que la de dalt quedi sencera fora de la taula.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/S%C3%A8rie_harm%C3%B2nica" target="_blank" rel="noopener" hreflang="ca">Sèrie harmònica</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Problema_del_apilado_de_bloques" target="_blank" rel="noopener" hreflang="es">Problema del apilado de bloques</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Serie_arm%C3%B3nica_(matem%C3%A1tica)" target="_blank" rel="noopener" hreflang="es">Serie armónica</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Block-stacking_problem" target="_blank" rel="noopener" hreflang="en">Block-stacking problem</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

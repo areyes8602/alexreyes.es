@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/rattleback/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/rattleback/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">The rattleback</h1>
       <p class="jc-intro">Spin it one way or the other, or give it a tap. Drag to look at it from another side.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>An elongated piece of wood that spins quite happily one way; but spin it the other way and it starts to pitch, stops and ends up spinning backwards.</dd></div>
+        <div><dt>What you'll discover</dt><dd>How a small asymmetry in the mass turns one motion into another, and why it would not work without friction with the table.</dd></div>
+        <div><dt>The maths</dt><dd>Rotation and moment of inertia, principal axes, rolling without slipping, coupled oscillations, conservation of energy.</dd></div>
+        <div><dt>Level and time</dt><dd>From 4th ESO, as an experience; the equations, at university · 15 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="rattleback" class="jc-app rb">
       <div class="dn-eines">
@@ -95,6 +106,18 @@
       <canvas class="jc-cv jc-graf" id="rb-gr" width="900" height="220"></canvas>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> With the «Celt» stone, press «Spin ↻» and then «Spin ↺». Which way does it reverse? How long does it take?
+          <details><summary>Show the answer</summary><p>Spun ↻ (clockwise) it turns smoothly until it stops. Spun ↺ (anticlockwise) it starts pitching end to end, slows down and, after about 7 seconds, it is spinning clockwise. All the pieces in the simulation prefer the clockwise direction.</p></details></li>
+        <li><span class="jc-grau">Medium</span> Now, with the «Celt» at rest, try «Tap one end» and then «Tap the side». Which way does it start spinning each time?
+          <details><summary>Show the answer</summary><p>Tapping an end (pitching) sets it spinning clockwise, quite fast. Tapping the side (rolling) makes it spin a little anticlockwise. Pitching and rolling push the spin in opposite directions: that is the key to the whole toy.</p></details></li>
+        <li><span class="jc-grau">Hard</span> Choose «Both ways» and spin it. How many times does it change direction before stopping?
+          <details><summary>Show the answer</summary><p>Several dozen: the counter in the message keeps going up. In this piece the mass is twisted relative to the shape in a way that makes both directions unstable, and since it hardly slows down, spin turns into pitching, pitching into reverse spin, and so on again and again.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>How it works</summary>
       <ul>
@@ -106,6 +129,36 @@
         <li>The simulation solves the equations of a rigid body rolling without slipping, with a little air drag.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>Rolling without slipping</h3>
+      <p>The base of the rattleback is a piece of an ellipsoid with semi-axes \(a > b > c\). While it is on the table, the contact point \(P\) does not slip: its velocity is zero. If \(\vec v_G\) is the velocity of the centre of mass, \(\vec\omega\) the angular velocity and \(\vec r\) the vector from the centre of mass to \(P\), \[\vec v_G + \vec\omega \times \vec r = \vec 0.\] This constraint is what makes everything possible: static friction with the table transmits forces without using up energy. Without friction, spinning and pitching would not communicate.</p>
+      <h3>The twisted mass</h3>
+      <p>The inertia tensor has three principal axes. In a rattleback, the horizontal axes of the mass are turned by a small angle \(\delta\) relative to the curvature axes of the base (in the simulation, \(\delta = -0.08\) rad, about 4.6°). As a result the tensor, written in the axes of the shape, has a cross term \[I_{xy} = (I_1 - I_2)\,\sin\delta\cos\delta \ne 0,\] which couples pitching (rotation about the short horizontal axis) with rolling (about the long axis) and with the vertical spin.</p>
+      <h3>Pitching and rolling push opposite ways</h3>
+      <p>For small oscillations, Keith Moffatt and Tadashi Tokieda (2008) showed that the spin rate \(\Omega\) changes, on average, as \[\dot\Omega \approx K\,\big(A_{\text{pitch}}^2 - A_{\text{roll}}^2\big),\] where \(A_{\text{pitch}}\) and \(A_{\text{roll}}\) are the amplitudes of pitching and rolling and \(K\) is proportional to \(\sin 2\delta\). That is why a tap on the end makes it spin one way and a tap on the side, the other way: it is what you see in the two challenges.</p>
+      <h3>Why it reverses</h3>
+      <p>Spinning the «wrong» way, the spin excites pitching, which grows exponentially; pitching, by the formula above, slows the spin and eventually reverses it. Spinning the «right» way, the pitching dies out. The total energy does not increase: it just passes from one kind of motion to another (and is slowly lost to the air). The simulation integrates the full rigid-body equations with the rolling constraint, using the Runge-Kutta method.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>You can make one from a plastic spoon: cut off the handle, turn it upside down and stick two small blobs of plasticine at opposite ends, one on each side of the long axis. If the twist is the right way round, it reverses like the one on screen.</p>
+      <p>The underlying idea, that a small mismatch between shape and mass couples two motions, turns up in many places: in an unbalanced wheel that makes the steering wheel shake, or in satellites, which have to be carefully balanced so that one rotation does not turn into another.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Rattleback" target="_blank" rel="noopener" hreflang="en">Rattleback</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Moment_d%27in%C3%A8rcia" target="_blank" rel="noopener" hreflang="ca">Moment d'inèrcia</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

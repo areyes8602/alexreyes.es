@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/tippe-top/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/tippe-top/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">La peonza que se da la vuelta</h1>
       <p class="jc-intro">Elige la velocidad de giro y lánzala. Fíjate en la altura del centro de masas (el punto negro).</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Una peonza con forma de bola cortada y un palito. La lanzas con la bola abajo y, en pocos segundos, se da la vuelta sola y acaba girando sobre el palito.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Que el rozamiento, que normalmente frena, aquí es lo que hace subir el centro de masas, y que hay una cantidad que se conserva y predice con qué velocidad girará al final.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Centro de masas, energía potencial y cinética de rotación, rozamiento, momento angular, cantidades que se conservan.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 4.º de ESO; el balance de energía, en 1.º de BTL · 15 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="tippe-top" class="jc-app tt">
       <div class="dn-eines">
@@ -92,6 +103,18 @@
       <canvas class="jc-cv jc-graf" id="tt-gr" width="900" height="220"></canvas>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Baja la velocidad de giro de 5 en 5 y lánzala cada vez. ¿Cuál es el giro más lento con el que todavía se da la vuelta?
+          <details><summary>Ver la respuesta</summary><p>Unas 12 vueltas por segundo: con 12 se da la vuelta, justo, a los 10 segundos; con 11 se queda inclinada a medio camino. Con 13 tarda unos 6 s, y con 14, menos de 4.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Prueba 19 vueltas/s y luego el máximo, 32. ¿Con cuál se da la vuelta antes?
+          <details><summary>Ver la respuesta</summary><p>Con 19 se da la vuelta en unos 2,4 s, que es casi lo más rápido. Con 32 gira tan deprisa que el efecto giroscópico la mantiene derecha y no le da tiempo de darse la vuelta en los 12 s que dura la simulación: ni demasiado despacio ni demasiado deprisa.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Lánzala a 24 vueltas/s (150 en la gráfica) y fíjate en el giro final. ¿Con qué velocidad gira sobre el palito? ¿Por qué ha bajado?
+          <details><summary>Ver la respuesta</summary><p>Acaba girando a unos 80 de los 150 iniciales (casi la mitad). Una parte de la energía de rotación se ha usado para subir el centro de masas y otra se ha perdido en el rozamiento. Pero hay una cantidad que no cambia (la integral de Jellett) y que da exactamente 150 · 0,7/1,3 ≈ 81: lo explica «La explicación a fondo».</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Por qué se da la vuelta</summary>
       <ul>
@@ -102,6 +125,36 @@
         <li>La simulación resuelve las ecuaciones de una bola rígida con el centro de masas desplazado y rozamiento de deslizamiento con la mesa.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>La peonza</h3>
+      <p>Es una esfera de radio \(R\) con el centro de masas \(G\) a una distancia \(a = \alpha R\) por debajo del centro geométrico (en la simulación, \(R = 2\) cm y \(\alpha = 0{,}3\)). Al darse la vuelta, \(G\) pasa de estar a \(R - a\) de la mesa a estar a \(R + a\): sube \(2a = 1{,}2\) cm. La energía potencial aumenta \(\Delta U = 2Mga\).</p>
+      <h3>De dónde sale la energía</h3>
+      <p>Al principio la peonza tiene energía de rotación \(\tfrac12 I_3\omega_0^2\). Mientras está inclinada, el punto de contacto resbala sobre la mesa y la fuerza de rozamiento \(\vec F = -\mu N\,\hat v_P\) hace un momento respecto de \(G\) que, a la vez, frena el giro y aumenta la inclinación. Una parte de la energía de rotación se convierte en energía potencial y otra se pierde como calor. Sin rozamiento (\(\mu = 0\)) la inclinación no cambia nunca: pruébalo con la casilla.</p>
+      <h3>La integral de Jellett</h3>
+      <p>Aunque el rozamiento cambia el momento angular \(\vec L\), John Jellett descubrió en 1872 una cantidad que no cambia: \[\lambda = \vec L \cdot \vec r_{GP},\] el producto escalar del momento angular por el vector de \(G\) al punto de contacto. (El momento del rozamiento es perpendicular a \(\vec r_{GP}\), y eso basta.) Al empezar, girando derecha con velocidad \(\omega_0\), \(\lambda = -(R - a)\,I_3\omega_0\). Al final, girando sobre el palito, \(\lambda = -(R + a)\,I_3\omega_f\). Igualando, \[\omega_f = \omega_0\,\frac{1 - \alpha}{1 + \alpha} = 150 \cdot \frac{0{,}7}{1{,}3} \approx 81\ \text{rad/s},\] que es lo que da la simulación.</p>
+      <h3>Cuándo se da la vuelta</h3>
+      <p>No basta con girar: hace falta que \(1 - \alpha < I_3/I_1 < 1 + \alpha\), donde \(I_1\) e \(I_3\) son los momentos de inercia respecto de \(G\) (perpendicular y a lo largo del eje). Además, la velocidad tiene que ser suficiente para que la peonza sea giroscópica; si es enorme, la inclinación sube tan despacio que tarda mucho. La simulación resuelve las ecuaciones del sólido rígido con la fuerza normal y el rozamiento de deslizamiento, con el método de Runge-Kutta.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Un huevo duro hace lo mismo: si lo haces girar muy deprisa tumbado sobre la mesa, se levanta y gira de punta. Un huevo crudo no lo hace, porque el líquido de dentro no gira con la cáscara: es una manera de distinguirlos sin romperlos.</p>
+      <p>Hay una foto famosa de Niels Bohr y Wolfgang Pauli, dos de los padres de la física cuántica, mirando con mucha atención una de estas peonzas. Explicar bien su movimiento costó décadas.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Peonza" target="_blank" rel="noopener" hreflang="es">Peonza</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Tippe_top" target="_blank" rel="noopener" hreflang="en">Tippe top</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

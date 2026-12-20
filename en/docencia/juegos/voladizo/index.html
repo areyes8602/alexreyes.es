@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/voladizo/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/voladizo/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">The block stack</h1>
       <p class="jc-intro">Drag the blocks to the right without the stack falling. The dots mark the centre of mass of the blocks above.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>Identical blocks stacked and shifted out over the edge of the table without falling. With just a few blocks, the top one can already be completely in the air.</dd></div>
+        <div><dt>What you'll discover</dt><dd>When a stack holds, how far it can stick out at most and why, with enough blocks, you could go as far as you like.</dd></div>
+        <div><dt>The maths</dt><dd>Centre of gravity, weighted mean, fractions, the harmonic series, divergent series, logarithms.</dd></div>
+        <div><dt>Level and time</dt><dd>From 1st ESO, as an experience; the harmonic series, in BTL · 15 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="voladis" class="jc-app vl">
       <div class="dn-eines">
@@ -90,6 +101,18 @@
       <dl class="gl-dades" id="vl-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> With 4 blocks, try to get the top one completely past the edge of the table, without pressing «Best stack». Can it be done?
+          <details><summary>Show the answer</summary><p>Yes: the best stack of 4 sticks out 1/2 + 1/4 + 1/6 + 1/8 = 25/24 of a block, a little more than a whole one. There is little room for error: start with the top block, which can stick out half a block beyond the one below, and work downwards.</p></details></li>
+        <li><span class="jc-grau">Medium</span> Press «Best stack» with 2, 3, 4, 6, 8 and 12 blocks and write down the overhang. How much does each new block add?
+          <details><summary>Show the answer</summary><p>0.75 · 0.92 · 1.04 · 1.23 · 1.36 · 1.55 blocks. Each new block, placed underneath, adds 1/(2n): less each time. The total is half the sum 1 + 1/2 + 1/3 + … + 1/n.</p></details></li>
+        <li><span class="jc-grau">Hard</span> How many blocks do you need for the stack to stick out 2 blocks? And 3?
+          <details><summary>Show the answer</summary><p>You need \(H_n = 1 + \tfrac12 + \dots + \tfrac1n \ge 4\): 31 blocks (30 are not enough). For 3 blocks you need \(H_n \ge 6\): 227 blocks. It grows very slowly, like the logarithm, but without limit.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>The harmonic series</summary>
       <ul>
@@ -99,6 +122,38 @@
         <li>If several blocks may share a level, you can go much further: Mike Paterson and Uri Zwick studied this in 2006.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>When it holds</h3>
+      <p>Take blocks of length 1 and number them from the top. The stack holds if, for each \(k\), the centre of gravity of the top \(k\) blocks lies over block \(k+1\), and that of the whole stack lies over the table. If \(x_i\) is the position of the centre of block \(i\), the centre of gravity of the top \(k\) is the mean \[G_k = \frac{x_1 + \dots + x_k}{k}.\]</p>
+      <h3>The best stack</h3>
+      <p>To stick out as far as possible, each centre of gravity is placed right at the edge of the block below. The top block sticks out \(\tfrac12\) beyond the second. The top two together have their centre of gravity \(\tfrac14\) from the edge of the second block, so the second sticks out \(\tfrac14\) beyond the third. In general, counting from the top, block \(k\) sticks out \(\frac{1}{2k}\) beyond the one below: placing a new block with its edge right under the centre of gravity of the top \(k\) shifts the centre of gravity of the whole lot inwards by \(\frac{1}{2(k+1)}\), because the new block weighs one against \(k\) and its centre is \(\tfrac12\) away. Adding up, \[D_n = \sum_{k=1}^{n}\frac{1}{2k} = \frac{H_n}{2},\qquad H_n = 1 + \frac12 + \dots + \frac1n.\]</p>
+      <h3>The harmonic series diverges</h3>
+      <p>Nicole Oresme proved it around 1350 by grouping terms: \[1 + \tfrac12 + \big(\tfrac13 + \tfrac14\big) + \big(\tfrac15 + \dots + \tfrac18\big) + \dots \ge 1 + \tfrac12 + \tfrac12 + \tfrac12 + \dots\] Each group adds up to at least \(\tfrac12\), so the sum exceeds any number. But it grows very slowly: \(H_n \approx \ln n + 0.5772\) (the Euler-Mascheroni constant). To stick out \(D\) blocks you need about \(e^{2D - 0.5772}\) blocks: 31 for two, 227 for three, over 12,000 for five.</p>
+      <h3>With several blocks per level</h3>
+      <p>If several blocks may share a level (and some are used as counterweights), you can go much further. Mike Paterson and Uri Zwick studied this in 2006, and in 2009, with Yuval Peres, Mikkel Thorup and Peter Winkler, they proved that the maximum grows like \(n^{1/3}\), far faster than \(\ln n\).</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>Cantilever bridges and balconies, and the oldest stone buildings (corbelled vaults, as in some Mycenaean tombs), use this idea: each stone sticks out a little beyond the one below without the centre of gravity going past it.</p>
+      <p>Try it with cards, books or dominoes: with five or six identical pieces it is easy to get the top one completely past the edge of the table.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Block-stacking_problem" target="_blank" rel="noopener" hreflang="en">Block-stacking problem</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Problema_del_apilado_de_bloques" target="_blank" rel="noopener" hreflang="es">Problema del apilado de bloques</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Serie_arm%C3%B3nica_(matem%C3%A1tica)" target="_blank" rel="noopener" hreflang="es">Serie armónica</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/S%C3%A8rie_harm%C3%B2nica" target="_blank" rel="noopener" hreflang="ca">Sèrie harmònica</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

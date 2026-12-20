@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/orbitas-kepler/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/orbitas-kepler/">
@@ -32,7 +32,7 @@
 <meta name="twitter:title" content="Orbits and Kepler's laws — Àlex Reyes">
 <meta name="twitter:description" content="Launch a planet around the Sun and watch its orbit: an ellipse with the Sun at one focus, sweeping equal areas in equal times.">
 <meta name="twitter:image" content="https://alexreyes.es/og-image.jpg">
-<script defer src="/assets/js/kepler.js?v=202612162107"></script>
+<script defer src="/assets/js/kepler.js?v=202612201800"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://alexreyes.es/en/"},{"@type":"ListItem","position":2,"name":"Outreach","item":"https://alexreyes.es/en/notas/"},{"@type":"ListItem","position":3,"name":"Games and curiosities","item":"https://alexreyes.es/en/docencia/juegos/"},{"@type":"ListItem","position":4,"name":"Orbits and Kepler's laws","item":"https://alexreyes.es/en/docencia/juegos/orbitas-kepler/"}]}</script>
 </head>
 <body>
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Orbits and Kepler's laws</h1>
       <p class="jc-intro">Drag from a point to launch the planet with that velocity, or choose an example orbit.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>A planet around the Sun, computed step by step with Newton's law of gravity. Launch it at different speeds and you get circles, ellipses or paths that never come back.</dd></div>
+        <div><dt>What you'll discover</dt><dd>How Kepler's three laws follow from a single law of gravity, and what speed you need to escape.</dd></div>
+        <div><dt>The maths</dt><dd>The ellipse, its foci and eccentricity, areas, proportionality between powers, kinetic and potential energy, vectors.</dd></div>
+        <div><dt>Level and time</dt><dd>From 4th ESO; gravitation, in 1st and 2nd BTL · 15 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="kepler" class="jc-app ke">
       <div class="dn-eines">
@@ -86,6 +97,18 @@
       <p class="kb-msg" id="kp2-msg" role="status"></p>
       <dl class="gl-dades" id="kp2-dades"></dl>
     </div>
+
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> Press «Circular», «Elliptical» and «Very elongated» and write down the semi-major axis, the period and T²/a³ each time. What do you notice?
+          <details><summary>Show the answer</summary><p>Circular: a = 1.60 and T = 12.72. Elliptical: a = 1.06 and T = 6.81. Very elongated: a = 1.18 and T = 8.07. In all three, T²/a³ = 39.48, which is 4π²: Kepler's third law.</p></details></li>
+        <li><span class="jc-grau">Medium</span> In the very elongated orbit, look at the coloured sectors. Where does the planet move fastest? How can you tell without measuring speeds?
+          <details><summary>Show the answer</summary><p>Near the Sun. Each sector is swept out in the same time and they all have the same area (second law): near the Sun the sectors are short and wide, so the planet covers a lot of arc in that time.</p></details></li>
+        <li><span class="jc-grau">Hard</span> From the same point as the circular orbit (r = 1.6), what speed does it need to escape? Compare it with the circular orbit's speed.
+          <details><summary>Show the answer</summary><p>The circular one moves at \(v = \sqrt{1/1.6} \approx 0.79\) and escape speed is \(\sqrt{2/1.6} \approx 1.12\), that is, \(\sqrt2\) times as much. «Escapes» launches it at 1.2 and you get a hyperbola. Dragging, any launch above 1.12 never comes back.</p></details></li>
+      </ol>
+    </section>
 
     <details class="dn-regles">
       <summary>The three laws</summary>
@@ -97,6 +120,38 @@
         <li>If the planet is too fast, it does not come back: its path is a hyperbola.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>A single law</h3>
+      <p>Newton (1687): the Sun, of mass \(M\), pulls the planet with a force directed towards it, of size \(F = GMm/r^2\). The simulation uses units in which \(GM = 1\) and computes position and velocity step by step with the Verlet method, which conserves energy well.</p>
+      <h3>Second law: equal areas</h3>
+      <p>The force always points at the Sun, so it exerts no torque about it and the angular momentum \(\vec L = m\,\vec r\times\vec v\) is conserved. The area swept by the radius in a time \(dt\) is \(dA = \tfrac12|\vec r\times\vec v|\,dt\), so \[\frac{dA}{dt} = \frac{L}{2m} = \text{constant}.\] This holds for any central force, not only gravity.</p>
+      <h3>First law: conics</h3>
+      <p>Solving the equation of motion in polar coordinates gives \[r(\theta) = \frac{p}{1 + e\cos\theta},\qquad p = \frac{L^2}{GMm^2},\] a conic with the Sun at one focus: a circle if \(e = 0\), an ellipse if \(e < 1\), a parabola if \(e = 1\) and a hyperbola if \(e > 1\). The energy decides which: \[E = \tfrac12 mv^2 - \frac{GMm}{r} = -\frac{GMm}{2a}\] (an ellipse if \(E < 0\)). From this comes the vis-viva equation, \(v^2 = GM\left(\frac2r - \frac1a\right)\), and the escape speed, \(v_e = \sqrt{2GM/r} = \sqrt2\,v_{\text{circ}}\).</p>
+      <h3>Third law</h3>
+      <p>The area of the ellipse is \(\pi ab\) and it is swept at rate \(L/(2m)\), so the period is \(T = 2\pi abm/L\). Using \(b^2 = ap\) and \(p = L^2/(GMm^2)\) gives \[T^2 = \frac{4\pi^2}{GM}\,a^3.\] With \(GM = 1\), \(T^2/a^3 = 4\pi^2 \approx 39.48\), which is what the simulation gives for any closed orbit.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>GPS and communications satellites and the Space Station follow exactly these laws: the ISS, about 400 km up, goes round once every hour and a half, and geostationary satellites, 36,000 km up, once a day.</p>
+      <p>Probes sent to other planets do not go in a straight line: they are put on an ellipse that touches the Earth's orbit and the target planet's (the Hohmann transfer), because that is the way to use the least fuel.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Kepler%27s_laws_of_planetary_motion" target="_blank" rel="noopener" hreflang="en">Kepler's laws of planetary motion</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Leyes_de_Kepler" target="_blank" rel="noopener" hreflang="es">Leyes de Kepler</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Velocidad_de_escape" target="_blank" rel="noopener" hreflang="es">Velocidad de escape</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Lleis_de_Kepler" target="_blank" rel="noopener" hreflang="ca">Lleis de Kepler</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

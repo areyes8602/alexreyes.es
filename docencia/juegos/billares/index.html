@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/billares/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/billares/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Billares matemáticos</h1>
       <p class="jc-intro">Arrastra desde un punto de la mesa para lanzar la bola. Cambia de mesa y de número de rebotes.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Una bola que rebota sin rozamiento dentro de mesas con formas distintas: un rectángulo, una elipse y un estadio. La forma de la mesa decide si el movimiento es ordenado o caótico.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Por qué en la elipse un tiro por un foco va siempre al otro, qué es una cáustica y cómo una mesa con bordes rectos y curvos se vuelve caótica.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Reflexión (ángulo de entrada igual al de salida), simetría, elipse y focos, hipérbola, pendientes racionales e irracionales, caos.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 2.º de ESO, como experiencia; las cónicas, en 1.º de BTL · 15 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="billar" class="jc-app bl">
       <div class="dn-eines">
@@ -95,6 +106,18 @@
       <dl class="gl-dades" id="bl-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Elige la elipse y pulsa «Desde un foco». Sube los rebotes a 200. ¿Por dónde pasa la bola? ¿Qué forma acaba teniendo la trayectoria?
+          <details><summary>Ver la respuesta</summary><p>Después de pasar por un foco, rebota hacia el otro foco, y así siempre: cada tramo pasa por uno de los dos. Con muchos rebotes la trayectoria se va pegando al eje mayor, la recta que une los focos.</p></details></li>
+        <li><span class="jc-grau">Medio</span> En la elipse, lanza la bola sin pasar por un foco, primero cruzando entre los dos focos y luego por fuera de ellos. ¿Qué curva dibujan los tramos?
+          <details><summary>Ver la respuesta</summary><p>Si los tramos pasan entre los focos, la bola nunca sale de la zona limitada por una hipérbola con los mismos focos. Si pasan por fuera, los tramos son tangentes a una elipse más pequeña, también con los mismos focos: la cáustica.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Activa «Dos tiros casi iguales» y compara la elipse con el estadio. ¿Cuántos rebotes tardan en separarse en cada mesa?
+          <details><summary>Ver la respuesta</summary><p>En el estadio, solo unos pocos rebotes: la diferencia crece de forma exponencial y la bola acaba llenando toda la mesa. En la elipse los dos tiros se separan muy despacio (la diferencia crece de forma lineal) y siguen dibujando casi lo mismo.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Lo que pasa en cada mesa</summary>
       <ul>
@@ -104,6 +127,37 @@
         <li>El estadio (dos semicírculos unidos por segmentos) es caótico: Leonid Bunimovich lo demostró en 1979. Dos tiros casi iguales se separan enseguida.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>La ley del rebote</h3>
+      <p>En cada choque con el borde, la componente de la velocidad perpendicular al borde cambia de signo y la paralela se conserva: el ángulo de salida es igual al de llegada. Si \(\vec n\) es el vector normal unitario en el punto de choque, \[\vec v^{\,\prime} = \vec v - 2(\vec v\cdot\vec n)\,\vec n.\] Entre choques, la bola va en línea recta.</p>
+      <h3>El rectángulo: desdoblar la mesa</h3>
+      <p>En vez de rebotar, imagina que la bola sigue recta por copias de la mesa reflejadas en cada borde. La trayectoria en la mesa es la recta en esa cuadrícula, doblada. Si la pendiente de la recta (en unidades de los lados) es racional, \(p/q\), la trayectoria se cierra; si es irracional, nunca se cierra y pasa tan cerca como se quiera de cualquier punto de la mesa (teorema de Kronecker).</p>
+      <h3>La elipse: una cantidad que se conserva</h3>
+      <p>La recta que une un punto de la elipse con los dos focos forma ángulos iguales con la tangente. Por eso un tiro que pasa por un foco rebota pasando por el otro. Más en general, todos los tramos de una trayectoria son tangentes a una misma cónica con los mismos focos (una elipse o una hipérbola confocal), la cáustica: esa cónica fija es lo que hace el movimiento regular. Equivale a que se conserva el producto \(L_1L_2\) de los momentos angulares respecto de los dos focos. El porisma de Poncelet dice además que, si un tiro se cierra en \(n\) rebotes, todos los que tienen la misma cáustica también.</p>
+      <h3>El estadio: caos</h3>
+      <p>El estadio de Bunimovich son dos semicírculos unidos por dos segmentos. Leonid Bunimovich demostró en 1979 que es ergódico: casi todas las trayectorias llenan la mesa de manera uniforme, y dos tiros cercanos se separan de forma exponencial (exponente de Lyapunov positivo). Lo curioso es que ni el círculo ni el rectángulo son caóticos por separado: el caos sale de juntarlos.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>En una sala con forma de elipse, un susurro en un foco se oye en el otro, por la misma propiedad de los rebotes. Hay «galerías de los susurros» así en algunas catedrales y en el Capitolio de Washington.</p>
+      <p>Los billares caóticos como el estadio sirven de modelo para entender cómo se mueven los electrones en chips muy pequeños y cómo se reparten los modos de vibración en una sala de conciertos.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Billar_din%C3%A1mico" target="_blank" rel="noopener" hreflang="es">Billar dinámico</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/El%C2%B7lipse" target="_blank" rel="noopener" hreflang="ca">El·lipse</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Dynamical_billiards" target="_blank" rel="noopener" hreflang="en">Dynamical billiards</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

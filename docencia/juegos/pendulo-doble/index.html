@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/pendulo-doble/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/pendulo-doble/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El péndulo doble</h1>
       <p class="jc-intro">Arrastra la bola de abajo para elegir la posición inicial y suelta los dos péndulos a la vez.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Dos péndulos dobles que se sueltan casi desde el mismo sitio: la diferencia es de una milésima de grado. Al principio van juntos y, en pocos segundos, cada uno hace lo que quiere.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Qué es el caos: un sistema sin nada de azar que, aun así, no se puede predecir a la larga.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Ecuaciones del movimiento, conservación de la energía, sensibilidad a las condiciones iniciales, crecimiento exponencial y logaritmos.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 3.º de ESO, como experiencia; el crecimiento exponencial, en 4.º y BTL · 15 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="doble" class="jc-app pdb">
       <div class="dn-eines">
@@ -91,6 +102,18 @@
       <dl class="gl-dades" id="pd2-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Suéltalos desde la posición inicial con una diferencia de 0,001°. ¿Cuánto tardan en separarse del todo (más de medio metro)?
+          <details><summary>Ver la respuesta</summary><p>Unos 7 segundos. Hasta entonces las dos bolas parecen una sola; después, nada que ver.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Repite con 0,01° y con 0,1°. La diferencia es 10 y 100 veces mayor. ¿Se separan 10 y 100 veces antes?
+          <details><summary>Ver la respuesta</summary><p>No: con 0,01° se separan hacia los 6 s y con 0,1° hacia los 4,4 s. Multiplicar la diferencia por 100 solo adelanta la separación unos 2,7 s. Es la huella del crecimiento exponencial: la diferencia se multiplica por una cantidad fija cada segundo.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Arrastra la bola de abajo cerca del punto más bajo, con ángulos pequeños, y suéltalos. ¿Qué pasa ahora?
+          <details><summary>Ver la respuesta</summary><p>Siguen juntos todo el rato: con ángulos pequeños el péndulo doble es casi regular (dos oscilaciones acopladas) y no hay caos. El caos aparece cuando tiene energía suficiente para dar vueltas.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Por qué es caótico</summary>
       <ul>
@@ -100,6 +123,38 @@
         <li>Con ángulos pequeños el péndulo doble es casi regular, como dos péndulos acoplados. El caos aparece cuando se suelta desde arriba.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Las ecuaciones</h3>
+      <p>Con dos varillas de longitud \(\ell\) y dos masas \(m\) iguales, y los ángulos \(\theta_1\), \(\theta_2\) medidos desde la vertical, la energía es \[E = m\ell^2\left(\dot\theta_1^2 + \tfrac12\dot\theta_2^2 + \dot\theta_1\dot\theta_2\cos(\theta_1 - \theta_2)\right) - mg\ell\,(2\cos\theta_1 + \cos\theta_2),\] y se conserva. Con el método de Lagrange salen dos ecuaciones acopladas para \(\ddot\theta_1\) y \(\ddot\theta_2\) que no tienen solución con fórmulas: la simulación las integra paso a paso con el método de Runge-Kutta de orden 4, con 400 pasos por segundo.</p>
+      <h3>El exponente de Lyapunov</h3>
+      <p>Si al principio las dos posiciones difieren en \(\delta_0\), en un sistema caótico la diferencia crece, en promedio, como \[\delta(t) \approx \delta_0\,e^{\lambda t},\] donde \(\lambda > 0\) es el exponente de Lyapunov. En el reto, multiplicar \(\delta_0\) por 100 adelanta la separación unos 2,7 s, así que \(e^{2{,}7\lambda} \approx 100\) y \(\lambda \approx \ln 100 / 2{,}7 \approx 1{,}7\ \text{s}^{-1}\): la diferencia se multiplica por unas 5,5 cada segundo.</p>
+      <h3>El horizonte de predicción</h3>
+      <p>Si podemos tolerar un error \(\Delta\), el tiempo durante el que la predicción vale es \[t \approx \frac1\lambda \ln\frac{\Delta}{\delta_0}.\] Depende del logaritmo de la precisión: para predecir 10 s más, haría falta medir la posición inicial \(e^{17} \approx 2{,}4\cdot 10^7\) veces mejor. Por eso el caos pone un límite práctico, no solo técnico.</p>
+      <h3>Cuándo hay caos</h3>
+      <p>Con energía baja, el movimiento es casi la suma de dos modos normales de oscilación, con frecuencias \(\omega^2 = (2 \mp \sqrt2)\,g/\ell\), y es regular. Al subir la energía aparecen zonas caóticas cada vez más grandes, mezcladas con islas de movimiento regular. Henri Poincaré se dio cuenta en 1890, estudiando el problema de los tres cuerpos, de que estos sistemas podían ser impredecibles.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Por esto el tiempo atmosférico no se puede predecir más allá de una o dos semanas, por buenos que sean los ordenadores: cualquier error en los datos de hoy crece igual que la diferencia entre los dos péndulos.</p>
+      <p>El sistema solar también es caótico a escalas muy largas: los cálculos de Jacques Laskar muestran que la posición de los planetas interiores no se puede predecir más allá de unas decenas de millones de años.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/P%C3%A9ndulo_doble" target="_blank" rel="noopener" hreflang="es">Péndulo doble</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Doble_p%C3%A8ndol" target="_blank" rel="noopener" hreflang="ca">Doble pèndol</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Efecte_papallona" target="_blank" rel="noopener" hreflang="ca">Efecte papallona</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Double_pendulum" target="_blank" rel="noopener" hreflang="en">Double pendulum</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

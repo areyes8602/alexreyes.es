@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/levitron/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/levitron/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">The levitron</h1>
       <p class="jc-intro">Choose how many washers it carries and how fast it spins, then release it. If it does not float, the message says why.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>A top with a magnet that floats in the air above a magnetic base, with no strings or tricks. It only works if it weighs just the right amount and spins at the right speed.</dd></div>
+        <div><dt>What you'll discover</dt><dd>Why stable floating with stationary magnets is impossible, and how the spinning top gets round that ban.</dd></div>
+        <div><dt>The maths</dt><dd>Magnetic force and weight, stable and unstable equilibrium, potential energy, gyroscopes, exponential decay.</dd></div>
+        <div><dt>Level and time</dt><dd>From 4th ESO, as an experience; equilibrium and energy, in BTL · 15 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="levitron" class="jc-app lv">
       <div class="dn-eines">
@@ -91,6 +102,18 @@
       <canvas class="jc-cv jc-graf" id="lv-gr" width="900" height="220"></canvas>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> With the spin at 30 turns/s, try every weight. With how many washers does it float?
+          <details><summary>Show the answer</summary><p>With 4, 5, 6 or 7. With 3 or fewer it rises to a height where it is not held sideways and shoots off to one side; with 8 or more the magnet cannot hold it and it falls onto the base. The green band in the drawing shows how narrow the good zone is.</p></details></li>
+        <li><span class="jc-grau">Medium</span> With 5 washers, find the slowest and the fastest spin at which it floats.
+          <details><summary>Show the answer</summary><p>The spin window runs from 15 to 35 turns per second. Below that, the top is not gyroscopic enough, tilts and flips over. Above it, its magnet does not have time to follow the direction of the field and it also falls.</p></details></li>
+        <li><span class="jc-grau">Hard</span> Release it at 30 turns/s and time how long it floats. The air halves the spin every 28 seconds. Does it fit?
+          <details><summary>Show the answer</summary><p>The spin decays exponentially, \(\omega = 30\,e^{-t/40}\) turns/s, and it falls when it drops below 15: \(t = 40 \ln 2 \approx 28\) s. At 35 turns/s it lasts \(40 \ln(35/15) \approx 34\) s. It is the same calculation as for a half-life.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>How it floats</summary>
       <ul>
@@ -102,6 +125,38 @@
         <li>The field of the base is computed as that of a ring-shaped magnet. The numbers (heights, spin window) come from the simulation, not from any particular toy.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>Earnshaw's theorem</h3>
+      <p>A small magnet with a fixed magnetic moment \(\vec\mu\) in a field \(\vec B\) has energy \(U = -\vec\mu\cdot\vec B + mgz\). Each component of \(\vec B\) satisfies Laplace's equation, \(\nabla^2 B_i = 0\), so \(U\) does too: a harmonic function has no minima, only saddle points. Samuel Earnshaw proved it in 1842: with stationary magnets (or charges) there is no stable equilibrium.</p>
+      <h3>Spinning changes the rules</h3>
+      <p>If the top spins fast, its axis follows the direction of the field (like a gyroscope precessing about \(\vec B\)), with its magnet opposing the base. Then the energy is \[U = \mu\,|\vec B| + mgz,\] and \(|\vec B|\) is not harmonic: it can have a minimum. For that, the spin must lie in a window: fast enough for the top not to flip over, and slow enough for its axis to follow the field (in the simulation, 15 to 35 turns/s).</p>
+      <h3>The height window</h3>
+      <p>Near the axis of the base, if \(B(z)\) is the field on the axis, \[|\vec B|(\rho, z) \approx B(z) + \frac{\rho^2}{4}\left(\frac{B'(z)^2}{2B(z)} - B''(z)\right).\] The top is in equilibrium where \(\mu |B'(z)| = mg\). It is stable up and down if \(B'' > 0\), and sideways if \(B'^2 > 2BB''\). Both conditions hold together only in a narrow band of heights, which is why the weight has to be just right: with 4 to 7 washers, the simulated top floats between 37 and 39 mm.</p>
+      <h3>Air drag</h3>
+      <p>Air drag is proportional to the spin rate, so \(\omega(t) = \omega_0 e^{-t/\tau}\), with \(\tau = 40\) s in the simulation. The top falls when \(\omega\) drops below the minimum: \(t = \tau \ln(\omega_0/\omega_{\min})\). Michael Berry explained all this physics in 1996.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>Magnetic levitation trains cannot float on fixed magnets, because of the same theorem: they use electromagnets corrected thousands of times a second, or the currents in superconductors.</p>
+      <p>There is another way round the theorem: diamagnetic materials, like water, are repelled by magnets. With a very strong magnet a live frog was made to float (Andre Geim and Michael Berry, 1997), and years later Geim won the Nobel Prize for different work, on graphene.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Levitron" target="_blank" rel="noopener" hreflang="en">Levitron</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Teorema_de_Earnshaw" target="_blank" rel="noopener" hreflang="es">Teorema de Earnshaw</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Teorema_d%27Earnshaw" target="_blank" rel="noopener" hreflang="ca">Teorema d'Earnshaw</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Levitaci%C3%B3_magn%C3%A8tica" target="_blank" rel="noopener" hreflang="ca">Levitació magnètica</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

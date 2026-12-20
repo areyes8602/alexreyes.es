@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/rattleback/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/rattleback/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El rattleback</h1>
       <p class="jc-intro">Hazlo girar hacia un lado o hacia el otro, o dale un golpecito. Arrastra para mirarlo desde otro lado.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Una pieza de madera alargada que, si la haces girar hacia un lado, gira tan tranquila; pero si la haces girar hacia el otro, se pone a cabecear, se para y acaba girando al revés.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Cómo una pequeña asimetría de la masa convierte un movimiento en otro, y por qué sin rozamiento con la mesa no funcionaría.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Rotación y momento de inercia, ejes principales, rodadura sin deslizar, oscilaciones acopladas, conservación de la energía.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 4.º de ESO, como experiencia; las ecuaciones, en la universidad · 15 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="rattleback" class="jc-app rb">
       <div class="dn-eines">
@@ -96,6 +107,18 @@
       <canvas class="jc-cv jc-graf" id="rb-gr" width="900" height="220"></canvas>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Con la piedra «Celta», pulsa «Girar ↻» y después «Girar ↺». ¿En qué sentido se da la vuelta? ¿Cuánto tarda?
+          <details><summary>Ver la respuesta</summary><p>Hacia ↻ (horario) gira sin problemas hasta pararse. Hacia ↺ (antihorario) empieza a cabecear de punta a punta, se frena y, a los 7 segundos más o menos, ya gira en sentido horario. Todas las piezas de la simulación prefieren el sentido horario.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Ahora, con la «Celta» quieta, prueba «Golpe en una punta» y luego «Golpe de lado». ¿Hacia dónde empieza a girar en cada caso?
+          <details><summary>Ver la respuesta</summary><p>Con el golpe en una punta (cabeceo) se pone a girar en sentido horario, y bastante. Con el golpe de lado (balanceo) gira un poco en sentido antihorario. El cabeceo y el balanceo empujan el giro en sentidos opuestos: esa es la clave de todo el juguete.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Elige «De los dos lados» y hazlo girar. ¿Cuántas veces cambia de sentido antes de pararse?
+          <details><summary>Ver la respuesta</summary><p>Varias decenas: el contador del mensaje va subiendo. En esta pieza la masa está torcida al revés que la forma de un modo que hace inestables los dos sentidos, y como frena poco, el giro pasa a cabeceo, el cabeceo a giro al revés, y así una y otra vez.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Cómo lo hace</summary>
       <ul>
@@ -107,6 +130,36 @@
         <li>La simulación resuelve las ecuaciones de un sólido que rueda sin deslizar, con un poco de rozamiento del aire.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Rodar sin deslizar</h3>
+      <p>La base del rattleback es un trozo de elipsoide de semiejes \(a > b > c\). Mientras está sobre la mesa, el punto de contacto \(P\) no resbala: su velocidad es cero. Si \(\vec v_G\) es la velocidad del centro de masas, \(\vec\omega\) la velocidad angular y \(\vec r\) el vector del centro de masas a \(P\), \[\vec v_G + \vec\omega \times \vec r = \vec 0.\] Esta ligadura es la que hace posible todo: el rozamiento estático con la mesa transmite fuerzas sin gastar energía. Sin rozamiento, el giro y el cabeceo no se comunicarían.</p>
+      <h3>La masa torcida</h3>
+      <p>El tensor de inercia tiene tres ejes principales. En un rattleback, los ejes horizontales de la masa están girados un ángulo pequeño \(\delta\) respecto de los ejes de curvatura de la base (en la simulación, \(\delta = -0{,}08\) rad, unos 4,6°). Eso hace que el tensor, escrito en los ejes de la forma, tenga un término cruzado \[I_{xy} = (I_1 - I_2)\,\sin\delta\cos\delta \ne 0,\] que acopla el cabeceo (giro alrededor del eje corto horizontal) con el balanceo (alrededor del eje largo) y con el giro vertical.</p>
+      <h3>Cabeceo y balanceo empujan en sentidos opuestos</h3>
+      <p>Para oscilaciones pequeñas, Keith Moffatt y Tadashi Tokieda (2008) demostraron que la velocidad de giro \(\Omega\) cambia, en promedio, como \[\dot\Omega \approx K\,\big(A_{\text{cab}}^2 - A_{\text{bal}}^2\big),\] donde \(A_{\text{cab}}\) y \(A_{\text{bal}}\) son las amplitudes del cabeceo y del balanceo y \(K\) es proporcional a \(\sin 2\delta\). Por eso un golpe en la punta hace girar hacia un lado y un golpe de lado, hacia el otro: es lo que ves en los dos retos.</p>
+      <h3>Por qué se invierte</h3>
+      <p>Al girar en el sentido «malo», el giro excita el cabeceo, que crece de forma exponencial; el cabeceo, por la fórmula de arriba, frena el giro y lo acaba invirtiendo. En el sentido «bueno» el cabeceo se amortigua. La energía total no aumenta: solo pasa de una forma de movimiento a otra (y se pierde poco a poco por el aire). La simulación integra las ecuaciones completas del sólido rígido con la ligadura de rodadura, con el método de Runge-Kutta.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Puedes fabricar uno con una cuchara de plástico: corta el mango, ponla boca abajo y pega dos bolitas de plastilina en extremos opuestos, una a cada lado del eje largo. Si la torsión es la buena, se da la vuelta como la de la pantalla.</p>
+      <p>La idea de fondo, que un pequeño desajuste entre la forma y la masa acopla dos movimientos, aparece en muchos sitios: en una rueda mal equilibrada que hace vibrar el volante, o en los satélites, que hay que equilibrar con cuidado para que un giro no se convierta en otro.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Moment_d%27in%C3%A8rcia" target="_blank" rel="noopener" hreflang="ca">Moment d'inèrcia</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Rattleback" target="_blank" rel="noopener" hreflang="en">Rattleback</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/pajaro-carpintero/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/pajaro-carpintero/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">The woodpecker</h1>
       <p class="jc-intro">Lift it up and let it go. Change the play in the sleeve and the stiffness of the spring and watch the rhythm and the speed change.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>A wooden bird joined by a spring to a ring around a pole. Lift it, let go and it comes down on its own in little hops, pecking the pole: tock, tock, tock.</dd></div>
+        <div><dt>What you'll discover</dt><dd>How friction can grip and release at the same time, and how gravity keeps alive an oscillation that would otherwise die out.</dd></div>
+        <div><dt>The maths</dt><dd>Static and kinetic friction, oscillations and frequency, potential energy, collisions, average speed.</dd></div>
+        <div><dt>Level and time</dt><dd>From 3rd ESO, as an experience; oscillations and energy, in 4th ESO and BTL · 10 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="picot" class="jc-app pk">
       <div class="dn-eines">
@@ -94,6 +105,18 @@
       <canvas class="jc-cv jc-graf" id="pk-gr" width="900" height="220"></canvas>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> With the starting values (play 4, spring 5 Hz), lift it and let go. How many pecks per second does it make, and how fast does it come down?
+          <details><summary>Show the answer</summary><p>About 6 or 7 pecks a second, and it comes down very slowly, around 1 cm/s: it takes about 40 seconds to cover the 40 cm of pole.</p></details></li>
+        <li><span class="jc-grau">Medium</span> With the spring at 5 Hz, set the play to the minimum (1) and then the maximum (10). What happens each time?
+          <details><summary>Show the answer</summary><p>With play 1 the ring never comes loose and the bird stays stuck at the top. With play 10 it hardly brakes and comes down more than three times as fast, about 3.5 cm/s. The play sets the speed of descent.</p></details></li>
+        <li><span class="jc-grau">Hard</span> Leave the play at 4 and compare the spring at 3 Hz and at 8 Hz. What changes more, the rhythm of the pecks or the speed of descent?
+          <details><summary>Show the answer</summary><p>The rhythm: it goes from about 4.4 to about 9.5 pecks a second, almost in proportion to the spring's frequency. The speed of descent hardly changes (from 1.0 to 0.8 cm/s): the spring sets the beat and the play, the speed.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>How it works</summary>
       <ul>
@@ -105,6 +128,36 @@
         <li>The simulation is a simplified model in phases (sleeve jammed or loose, beak strike), with values similar to a toy about 40 cm tall.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>Two phases</h3>
+      <p>The model has two variables: the height \(z\) of the ring and the angle \(\theta\) of the bird relative to the ring. The ring's hole has some play: while \(|\theta| < \theta_j\), the ring is straight and loose and falls under gravity (with a little friction); when \(|\theta| \ge \theta_j\), the ring tilts, jams against the pole and stops dead. It is a system whose equations change with the phase, like many mechanisms with friction and impacts.</p>
+      <h3>The oscillation</h3>
+      <p>Meanwhile, the bird oscillates on the spring: \[\ddot\theta = -\omega^2\theta - \gamma\dot\theta,\qquad \omega = 2\pi f,\] where \(f\) is the spring's frequency (the «Spring» control) and \(\gamma\) a damping term. When \(\theta\) reaches the beak's angle, the beak hits the pole and bounces back with a coefficient of restitution \(e = 0.6\): the tock.</p>
+      <h3>Where the energy comes from</h3>
+      <p>Every time the ring jams, the falling speed it had is suddenly passed on to the bird's swing (in the model, \(\Delta\dot\theta = \kappa\,|\dot z|\), in the direction it was already moving). So the oscillation recovers what it loses to damping and to the beak's knocks, and the cycle repeats. Each cycle it drops a little and uses up potential energy: if it drops \(\Delta z\) in a cycle, the energy dissipated is \(mg\,\Delta z\). It is a self-excited oscillation: the spring sets the frequency, and the amplitude adjusts itself until what goes in each cycle equals what comes out.</p>
+      <h3>The role of the play</h3>
+      <p>The play \(\theta_j\) decides what fraction of each oscillation the ring spends loose. If it is very small, the oscillation cannot free it with enough energy and it stays stuck; if it is very large, it is loose almost all the time and slides down. Friedrich Pfeiffer studied this toy in the 1980s as an example of a system with impacts and friction.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>The same «stick and slip» as the ring is what makes a door creak, a violin sound (the bow drags the string and lets it go hundreds of times a second) or bicycle brakes judder.</p>
+      <p>Earthquakes are another case, on a huge scale: two plates stay stuck by friction while stress builds up, and then suddenly slip.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Stick%E2%80%93slip_phenomenon" target="_blank" rel="noopener" hreflang="en">Stick–slip phenomenon</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Fricci%C3%B3" target="_blank" rel="noopener" hreflang="ca">Fricció</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/voladizo/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/voladizo/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">La pila de bloques</h1>
       <p class="jc-intro">Arrastra los bloques hacia la derecha sin que la pila se caiga. Los puntos marcan el centro de gravedad de los bloques de encima.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Bloques iguales apilados que se van desplazando hacia fuera de la mesa sin caerse. Con pocos bloques, el de arriba ya puede quedar entero en el aire.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Cuándo aguanta una pila, cuánto puede sobresalir como máximo y por qué, con bloques suficientes, se podría llegar tan lejos como se quiera.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Centro de gravedad, media ponderada, fracciones, la serie armónica, series divergentes, logaritmos.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 1.º de ESO, como experiencia; la serie armónica, en BTL · 15 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="voladis" class="jc-app vl">
       <div class="dn-eines">
@@ -91,6 +102,18 @@
       <dl class="gl-dades" id="vl-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Con 4 bloques, intenta que el de arriba quede entero fuera de la mesa, sin pulsar «Pila óptima». ¿Se puede?
+          <details><summary>Ver la respuesta</summary><p>Sí: la pila óptima de 4 sobresale 1/2 + 1/4 + 1/6 + 1/8 = 25/24 de bloque, un poco más de uno entero. Hay poco margen: empieza por el bloque de arriba, que puede sobresalir medio bloque del de debajo, y ve bajando.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Pulsa «Pila óptima» con 2, 3, 4, 6, 8 y 12 bloques y apunta cuánto sobresale. ¿Cuánto añade cada bloque nuevo?
+          <details><summary>Ver la respuesta</summary><p>0,75 · 0,92 · 1,04 · 1,23 · 1,36 · 1,55 bloques. Cada bloque nuevo, puesto debajo, añade 1/(2n): cada vez menos. El total es la mitad de la suma 1 + 1/2 + 1/3 + … + 1/n.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> ¿Cuántos bloques hacen falta para que la pila sobresalga 2 bloques? ¿Y 3?
+          <details><summary>Ver la respuesta</summary><p>Hay que llegar a \(H_n = 1 + \tfrac12 + \dots + \tfrac1n \ge 4\): con 31 bloques (con 30 no basta). Para 3 bloques hace falta \(H_n \ge 6\): 227 bloques. Crece muy despacio, como el logaritmo, pero sin límite.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>La serie armónica</summary>
       <ul>
@@ -100,6 +123,38 @@
         <li>Si se permite poner varios bloques en un mismo nivel, se llega bastante más lejos: Mike Paterson y Uri Zwick lo estudiaron en 2006.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Cuándo aguanta</h3>
+      <p>Toma bloques de longitud 1 y numéralos desde arriba. La pila aguanta si, para cada \(k\), el centro de gravedad de los \(k\) bloques de arriba queda sobre el bloque \(k+1\), y el de toda la pila queda sobre la mesa. Si \(x_i\) es la posición del centro del bloque \(i\), el centro de gravedad de los \(k\) de arriba es la media \[G_k = \frac{x_1 + \dots + x_k}{k}.\]</p>
+      <h3>La pila óptima</h3>
+      <p>Para sobresalir lo máximo, cada centro de gravedad se pone justo en el borde del bloque de debajo. El bloque de arriba sobresale \(\tfrac12\) del segundo. Los dos de arriba juntos tienen su centro de gravedad a \(\tfrac14\) del borde del segundo, así que el segundo sobresale \(\tfrac14\) del tercero. En general, contando desde arriba, el bloque \(k\) sobresale \(\frac{1}{2k}\) del de debajo: al poner un bloque nuevo, con su borde justo bajo el centro de gravedad de los \(k\) de arriba, el centro de gravedad del conjunto se desplaza hacia dentro \(\frac{1}{2(k+1)}\), porque el bloque nuevo pesa uno contra \(k\) y su centro está a \(\tfrac12\). Sumando, \[D_n = \sum_{k=1}^{n}\frac{1}{2k} = \frac{H_n}{2},\qquad H_n = 1 + \frac12 + \dots + \frac1n.\]</p>
+      <h3>La serie armónica diverge</h3>
+      <p>Nicolás de Oresme lo demostró hacia 1350 agrupando términos: \[1 + \tfrac12 + \big(\tfrac13 + \tfrac14\big) + \big(\tfrac15 + \dots + \tfrac18\big) + \dots \ge 1 + \tfrac12 + \tfrac12 + \tfrac12 + \dots\] Cada grupo suma al menos \(\tfrac12\), así que la suma supera cualquier número. Pero crece muy despacio: \(H_n \approx \ln n + 0{,}5772\) (la constante de Euler-Mascheroni). Para sobresalir \(D\) bloques hacen falta unos \(e^{2D - 0{,}5772}\) bloques: 31 para dos, 227 para tres, más de 12 000 para cinco.</p>
+      <h3>Con varios bloques por piso</h3>
+      <p>Si se permite poner varios bloques en un mismo nivel (y usar algunos como contrapeso), se llega mucho más lejos. Mike Paterson y Uri Zwick lo estudiaron en 2006, y en 2009, con Yuval Peres, Mikkel Thorup y Peter Winkler, demostraron que el máximo crece como \(n^{1/3}\), muchísimo más deprisa que \(\ln n\).</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Los puentes y balcones en voladizo, y los puentes de piedra más antiguos (bóvedas por aproximación de hiladas, como en algunas tumbas micénicas), usan esta idea: cada piedra sobresale un poco de la de debajo sin que el centro de gravedad se salga.</p>
+      <p>Puedes probarlo con cartas, libros o fichas de dominó: con cinco o seis piezas iguales es fácil que la de arriba quede entera fuera de la mesa.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Problema_del_apilado_de_bloques" target="_blank" rel="noopener" hreflang="es">Problema del apilado de bloques</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Serie_arm%C3%B3nica_(matem%C3%A1tica)" target="_blank" rel="noopener" hreflang="es">Serie armónica</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/S%C3%A8rie_harm%C3%B2nica" target="_blank" rel="noopener" hreflang="ca">Sèrie harmònica</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Block-stacking_problem" target="_blank" rel="noopener" hreflang="en">Block-stacking problem</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/ola-pendulos/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/ola-pendulos/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">The pendulum wave</h1>
       <p class="jc-intro">Set them going and watch the patterns. You can view them from above or from the side, speed them up, or move time by hand.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>Fifteen pendulums of slightly different lengths, hung in a row and released together. They form snakes, waves, two rows, three groups… and after a minute they are in line again.</dd></div>
+        <div><dt>What you'll discover</dt><dd>How a pendulum's period depends on its length, and how simple phase differences draw patterns that seem to move.</dd></div>
+        <div><dt>The maths</dt><dd>The period of a pendulum, square roots, fractions, phase and phase difference, lowest common multiple.</dd></div>
+        <div><dt>Level and time</dt><dd>From 2nd ESO, as an experience; the pendulum period, in 4th ESO · 10 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="ola" class="jc-app ol">
       <div class="dn-eines">
@@ -92,6 +103,18 @@
       <dl class="gl-dades" id="ol-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> Start them and watch the clock. At what second do they form two rows? And three groups? When are they all in line again?
+          <details><summary>Show the answer</summary><p>Two rows at 30 s; three groups at 20 s and again at 40 s; all in line at 60 s. In 60 s the first one makes 51 swings and the last one 65, all whole numbers.</p></details></li>
+        <li><span class="jc-grau">Medium</span> The first pendulum makes 51 swings in 60 s. How long is it? (Use \(T = 2\pi\sqrt{L/g}\) with g = 9.81 m/s².)
+          <details><summary>Show the answer</summary><p>T = 60/51 ≈ 1.176 s and L = g · (T/2π)² ≈ 0.344 m, about 34 cm. The last one, with 65 swings, is about 21 cm. To make three times as many swings you would need a pendulum nine times shorter.</p></details></li>
+        <li><span class="jc-grau">Hard</span> How many swings has the eighth pendulum made at 30 s? And the ninth? Why are they in opposite rows?
+          <details><summary>Show the answer</summary><p>The eighth makes 58 in 60 s, so 29 in 30 s: it is back where it started. The ninth makes 59, so 29.5: half a swing, on the opposite side. Even and odd pendulums end up in two rows.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>How it is built</summary>
       <ul>
@@ -101,6 +124,37 @@
         <li>It is a classic demonstration in physics departments. In the real one, friction makes the patterns fade out.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>The period of a pendulum</h3>
+      <p>For small swings, a pendulum of length \(L\) satisfies \(\ddot\theta = -\frac gL\,\theta\), which is simple harmonic motion with period \[T = 2\pi\sqrt{\frac Lg}.\] It depends neither on the mass nor (if the angle is small) on the amplitude: Galileo noticed it. Solving for the length, \(L = g\,(T/2\pi)^2\).</p>
+      <h3>The design</h3>
+      <p>Choose a cycle of \(\tau = 60\) s and make pendulum number \(n\) (from 0 to 14) make exactly \(N_n = 51 + n\) swings in that time: \(T_n = \tau/N_n\) and \[L_n = g\left(\frac{\tau}{2\pi N_n}\right)^2.\] The pendulums range from 34.4 cm to 21.2 cm. Each has angle \(\theta_n(t) = A\cos(2\pi N_n t/\tau)\).</p>
+      <h3>The patterns</h3>
+      <p>Two neighbouring pendulums are out of phase by \(\Delta\varphi(t) = 2\pi t/\tau\), which grows with time. When \(t = \tau\,p/q\) (a fraction of the cycle in lowest terms), the phases of all the pendulums take only \(q\) different values, and the pendulums form \(q\) groups: two rows at \(t = 30\) s (\(\frac12\)), three groups at 20 and 40 s (\(\frac13\), \(\frac23\)), four at 15 and 45 s… In between, the phase difference growing along the row looks like a travelling wave, although each pendulum just swings in place.</p>
+      <h3>Back in line</h3>
+      <p>They are all in line again when each has made a whole number of swings, that is, when \(t\) is a common multiple of all the periods. With periods \(60/51, 60/52, \dots, 60/65\) s, the first time that is a multiple of all of them is 60 s. In a real set-up the angle is not that small and the period grows slightly with amplitude, which is why the patterns slowly blur.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>Christmas lights that seem to run along a wire do not move: they light up with a phase delay, just like these pendulums. And car wheels that seem to turn backwards in films are the same effect with the camera's frame rate.</p>
+      <p>When you tune a guitar you hear beats: two almost equal strings drift out of phase and back in, and the sound swells and fades. The slower the beats, the closer the tuning.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Pendulum" target="_blank" rel="noopener" hreflang="en">Pendulum</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/P%C3%A8ndol_matem%C3%A0tic" target="_blank" rel="noopener" hreflang="ca">Pèndol matemàtic</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Moviment_harm%C3%B2nic_simple" target="_blank" rel="noopener" hreflang="ca">Moviment harmònic simple</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

@@ -67,7 +67,7 @@
   cv.addEventListener('pointerdown', ev => { const q = punt(ev); if (Math.hypot(...q) < 0.25) return; cancelAnimationFrame(E.rel); E.ini = q; E.arr = q; E.v0 = [0, 0]; cv.setPointerCapture(ev.pointerId); pinta(); });
   cv.addEventListener('pointermove', ev => { if (!E.arr) return; const q = punt(ev); E.v0 = [(q[0] - E.ini[0]) / 1.5, (q[1] - E.ini[1]) / 1.5]; pinta(); });
   cv.addEventListener('pointerup', () => { if (!E.arr) return; E.arr = null; llança(); });
-  const PRE = { circ: [[1.6, 0], [0, Math.sqrt(1 / 1.6)]], elip: [[1.6, 0], [0, 0.55]], exc: [[2.2, 0], [0, 0.25]], esc: [[1.6, 0], [0, 0.9]] };
+  const PRE = { circ: [[1.6, 0], [0, Math.sqrt(1 / 1.6)]], elip: [[1.6, 0], [0, 0.55]], exc: [[2.2, 0], [0, 0.25]], esc: [[1.6, 0], [0, 1.2]] };
   arrel.querySelectorAll('button[data-pre]').forEach(b => b.addEventListener('click', () => { [E.ini, E.v0] = PRE[b.dataset.pre].map(x => x.slice()); llança(); }));
   llança();
 })();

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/billares/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/billares/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Billars matemàtics</h1>
       <p class="jc-intro">Arrossega des d'un punt de la taula per llançar la bola. Canvia de taula i de nombre de rebots.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Una bola que rebota sense fregament dins de taules de formes diferents: un rectangle, una el·lipse i un estadi. La forma de la taula decideix si el moviment és ordenat o caòtic.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Per què a l'el·lipse un tir per un focus va sempre a l'altre, què és una càustica i com una taula amb vores rectes i corbes es torna caòtica.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Reflexió (angle d'entrada igual al de sortida), simetria, el·lipse i focus, hipèrbola, pendents racionals i irracionals, caos.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 2n d'ESO, com a experiència; les còniques, a 1r de BTL · 15 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="billar" class="jc-app bl">
       <div class="dn-eines">
@@ -94,6 +105,18 @@
       <dl class="gl-dades" id="bl-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Tria l'el·lipse i prem «Des d'un focus». Puja els rebots a 200. Per on passa la bola? Quina forma acaba tenint la trajectòria?
+          <details><summary>Veure la resposta</summary><p>Després de passar per un focus, rebota cap a l'altre focus, i així sempre: cada tram passa per un dels dos. Amb molts rebots la trajectòria es va enganxant a l'eix major, la recta que uneix els focus.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> A l'el·lipse, llança la bola sense passar per un focus, primer creuant entre els dos focus i després per fora. Quina corba dibuixen els trams?
+          <details><summary>Veure la resposta</summary><p>Si els trams passen entre els focus, la bola no surt mai de la zona limitada per una hipèrbola amb els mateixos focus. Si passen per fora, els trams són tangents a una el·lipse més petita, també amb els mateixos focus: la càustica.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Activa «Dos tirs gairebé iguals» i compara l'el·lipse amb l'estadi. Quants rebots triguen a separar-se a cada taula?
+          <details><summary>Veure la resposta</summary><p>A l'estadi, només uns quants rebots: la diferència creix de manera exponencial i la bola acaba omplint tota la taula. A l'el·lipse els dos tirs se separen molt a poc a poc (la diferència creix de manera lineal) i continuen dibuixant gairebé el mateix.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>El que passa a cada taula</summary>
       <ul>
@@ -103,6 +126,37 @@
         <li>L'estadi (dos semicercles units per segments) és caòtic: Leonid Bunimóvitx ho va demostrar el 1979. Dos tirs gairebé iguals se separen de seguida.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>La llei del rebot</h3>
+      <p>A cada xoc amb la vora, la component de la velocitat perpendicular a la vora canvia de signe i la paral·lela es conserva: l'angle de sortida és igual al d'arribada. Si \(\vec n\) és el vector normal unitari al punt de xoc, \[\vec v^{\,\prime} = \vec v - 2(\vec v\cdot\vec n)\,\vec n.\] Entre xocs, la bola va en línia recta.</p>
+      <h3>El rectangle: desplegar la taula</h3>
+      <p>En lloc de rebotar, imagina que la bola segueix recta per còpies de la taula reflectides a cada vora. La trajectòria a la taula és la recta en aquesta quadrícula, plegada. Si el pendent de la recta (en unitats dels costats) és racional, \(p/q\), la trajectòria es tanca; si és irracional, no es tanca mai i passa tan a prop com es vulgui de qualsevol punt de la taula (teorema de Kronecker).</p>
+      <h3>L'el·lipse: una quantitat que es conserva</h3>
+      <p>La recta que uneix un punt de l'el·lipse amb els dos focus forma angles iguals amb la tangent. Per això un tir que passa per un focus rebota passant per l'altre. Més en general, tots els trams d'una trajectòria són tangents a una mateixa cònica amb els mateixos focus (una el·lipse o una hipèrbola confocal), la càustica: aquesta cònica fixa és el que fa el moviment regular. Equival a dir que es conserva el producte \(L_1L_2\) dels moments angulars respecte dels dos focus. El porisma de Poncelet diu a més que, si un tir es tanca en \(n\) rebots, tots els que tenen la mateixa càustica també.</p>
+      <h3>L'estadi: caos</h3>
+      <p>L'estadi de Bunimóvitx són dos semicercles units per dos segments. Leonid Bunimóvitx va demostrar el 1979 que és ergòdic: gairebé totes les trajectòries omplen la taula de manera uniforme, i dos tirs propers se separen de manera exponencial (exponent de Liapunov positiu). El curiós és que ni el cercle ni el rectangle són caòtics per separat: el caos surt de juntar-los.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>En una sala amb forma d'el·lipse, un xiuxiueig en un focus se sent a l'altre, per la mateixa propietat dels rebots. Hi ha «galeries dels xiuxiueigs» així en algunes catedrals i al Capitoli de Washington.</p>
+      <p>Els billars caòtics com l'estadi serveixen de model per entendre com es mouen els electrons en xips molt petits i com es reparteixen els modes de vibració en una sala de concerts.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/El%C2%B7lipse" target="_blank" rel="noopener" hreflang="ca">El·lipse</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Billar_din%C3%A1mico" target="_blank" rel="noopener" hreflang="es">Billar dinámico</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Dynamical_billiards" target="_blank" rel="noopener" hreflang="en">Dynamical billiards</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>
