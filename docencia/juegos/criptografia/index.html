@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/criptografia/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/criptografia/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Criptografía</h1>
       <p class="jc-intro">Arriba, cifra o descifra con la clave que elijas. Abajo, descubre la clave de un mensaje secreto.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>El cifrado de Julio César: cada letra se cambia por la que va unas posiciones más adelante. Cifra tus propios mensajes y descifra uno secreto sin saber la clave, contando letras.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Cómo funciona un cifrado por desplazamiento, por qué es tan fácil de romper y qué es el análisis de frecuencias.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Aritmética modular, frecuencias y porcentajes, diagramas de barras, combinatoria.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 1.º de ESO; la aritmética modular, desde 3.º · 15 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="cripto" class="jc-app cp">
       <h2 class="jc-h2">Cifrado César</h2>
@@ -107,6 +118,18 @@
       </div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Cifra «MATEMATICAS» con clave 3. Luego descifra el resultado con clave 3.
+          <details><summary>Ver la respuesta</summary><p>Sale «PDWHPDWLFDV»: la M pasa a P, la A a D, la T a W… Descifrar es retroceder 3, y se vuelve a MATEMATICAS.</p></details></li>
+        <li><span class="jc-grau">Medio</span> ¿Cuántas claves distintas tiene el cifrado César? ¿Qué pasa con la clave 26?
+          <details><summary>Ver la respuesta</summary><p>Solo 25 que cambien algo: la clave 26 da la vuelta entera al alfabeto y deja el mensaje igual, como la 0. Probarlas todas lleva un minuto.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> En «Un mensaje secreto», busca la letra que más se repite. Si fuera la E, ¿qué clave tendría?
+          <details><summary>Ver la respuesta</summary><p>Si la letra más frecuente del mensaje es, por ejemplo, la H, la clave sería 3 (de E a H hay 3 posiciones). Si no tiene sentido, prueba que la más frecuente sea la A. Así se rompe sin probar todas.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Cómo funciona</summary>
       <ul>
@@ -116,6 +139,38 @@
         <li>Antes de cifrar se quitan las tildes (la ñ pasa a ser n), porque el alfabeto tiene 26 letras. Los espacios y los signos no cambian.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>César con aritmética modular</h3>
+      <p>Numera las letras de 0 a 25 (A = 0, B = 1…). Cifrar con clave \(k\) es \[c = (m + k) \bmod 26,\] y descifrar, \(m = (c - k) \bmod 26\). «Mod 26» quiere decir quedarse con el resto al dividir entre 26: es la aritmética de un reloj de 26 horas. Por eso la clave 26 es lo mismo que la 0.</p>
+      <h3>Cifrados afines</h3>
+      <p>Una versión con más claves es \(c = (am + b) \bmod 26\). Para poder descifrar, \(a\) tiene que tener inverso módulo 26, es decir, \(\operatorname{mcd}(a, 26) = 1\): \(a \in \{1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25\}\). Son \(12 \cdot 26 = 312\) claves: siguen siendo pocas, y el análisis de frecuencias lo rompe igual.</p>
+      <h3>Por qué funciona contar letras</h3>
+      <p>Cualquier cifrado que cambie siempre cada letra por la misma (sustitución monoalfabética) conserva las frecuencias: solo cambia qué letra tiene cada una. Aunque la sustitución sea cualquiera de las \(26! \approx 4\cdot10^{26}\) posibles, comparando frecuencias de letras, de parejas (en castellano, «de», «es», «en»…) y de palabras cortas se rompe con unas pocas frases. Cuanto más largo es el mensaje, más se parecen sus frecuencias a las del idioma.</p>
+      <h3>Lo que vino después</h3>
+      <p>Para esquivarlo se inventaron cifrados polialfabéticos, como el de Vigenère (siglo XVI), que usan una clave distinta para cada letra según una palabra clave. Cayó en el siglo XIX (Babbage, Kasiski). El único cifrado demostradamente irrompible es el de libreta de un solo uso: una clave al azar tan larga como el mensaje, usada una sola vez (Shannon, 1949).</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Cada vez que se entra en una web con «https», se paga con el móvil o se manda un mensaje por WhatsApp, se usa criptografía, mucho más fuerte que la de César pero con la misma idea de clave.</p>
+      <p>El análisis de frecuencias se usó para romper cifrados durante siglos; los descifradores de Bletchley Park, en la Segunda Guerra Mundial, combinaban ideas parecidas con las primeras máquinas de calcular.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Cifrado_C%C3%A9sar" target="_blank" rel="noopener" hreflang="es">Cifrado César</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Xifratge_de_C%C3%A8sar" target="_blank" rel="noopener" hreflang="ca">Xifratge de Cèsar</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Aritm%C3%A8tica_modular" target="_blank" rel="noopener" hreflang="ca">Aritmètica modular</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Caesar_cipher" target="_blank" rel="noopener" hreflang="en">Caesar cipher</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

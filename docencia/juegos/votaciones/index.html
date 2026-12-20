@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/votaciones/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/votaciones/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Cómo se reparten los escaños</h1>
       <p class="jc-intro">Cambia los votos de cinco partidos inventados, los escaños y el umbral, y compara los métodos. En la otra pestaña, ordena tres opciones y busca al ganador.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Con los mismos votos, distintos métodos de reparto dan distintos parlamentos. Y con tres opciones o más, puede que no exista un ganador que la mayoría prefiera a todos los demás.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Cómo funcionan D'Hondt, Sainte-Laguë y los restos mayores, por qué ninguno es perfecto y qué es la paradoja de Condorcet.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Proporcionalidad, divisiones y cocientes, redondeo, porcentajes, ordenaciones y lógica.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 2.º de ESO · 15 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="dhondt" class="jc-app dh" data-tab="rep">
       <div class="dn-eines">
@@ -102,6 +113,18 @@
       </div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Reparte a mano 5 escaños entre tres partidos con 8000, 5000 y 2000 votos, primero con D'Hondt y luego con Sainte-Laguë.
+          <details><summary>Ver la respuesta</summary><p>D'Hondt (divide entre 1, 2, 3…): los 5 cocientes mayores son 8000, 5000, 4000, 2667 y 2500, así que 3, 2 y 0. Sainte-Laguë (entre 1, 3, 5…): 8000, 5000, 2667, 2000 y 1667, así que 2, 2 y 1. El partido pequeño solo entra con Sainte-Laguë.</p></details></li>
+        <li><span class="jc-grau">Medio</span> En «Condorcet», elige «Ciclo». ¿Quién gana cada duelo? ¿Hay un ganador?
+          <details><summary>Ver la respuesta</summary><p>Cada opción gana a una y pierde con otra: la mayoría prefiere X a Y, Y a Z y Z a X, aunque cada votante por separado sea coherente. No hay ganador de Condorcet.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Pon un umbral del 5 % y haz que un partido tenga el 4 %. ¿Adónde van sus votos?
+          <details><summary>Ver la respuesta</summary><p>Se quedan sin escaño y sus votos no cuentan para el reparto: los escaños se reparten entre los demás, que salen ganando. Un umbral alto deja a mucha gente sin representación.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Los métodos</summary>
       <ul>
@@ -113,6 +136,38 @@
         <li>Condorcet (1785): aunque cada votante ordene las opciones sin contradicciones, la mayoría puede preferir X a Y, Y a Z y Z a X. Kenneth Arrow demostró en 1951 que ningún sistema para tres o más opciones cumple todas las condiciones razonables a la vez.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Los métodos de divisores</h3>
+      <p>D'Hondt y Sainte-Laguë son métodos de divisores: se busca un número \(q\) (los votos que «cuesta» un escaño) y cada partido con \(v_i\) votos recibe \(\lfloor v_i/q \rfloor\) escaños (D'Hondt) o \(v_i/q\) redondeado al entero más cercano (Sainte-Laguë), ajustando \(q\) para que la suma sea el número de escaños. Ordenar los cocientes \(v_i/1, v_i/2, \dots\) o \(v_i/1, v_i/3, \dots\) y tomar los mayores es una manera rápida de encontrar ese \(q\).</p>
+      <h3>Por qué D'Hondt favorece a los grandes</h3>
+      <p>Con D'Hondt cada partido se queda con \(\lfloor v_i/q\rfloor\): redondear siempre hacia abajo castiga más a quien tiene pocos escaños (perder 0,9 escaños de 1 es mucho; de 20, poco). Se puede demostrar que D'Hondt garantiza que ningún partido baja de su cuota redondeada hacia abajo, pero sí puede pasarse de la redondeada hacia arriba. Sainte-Laguë redondea al más cercano y no tiene esa preferencia en promedio.</p>
+      <h3>Restos mayores y la paradoja de Alabama</h3>
+      <p>Con restos mayores, cada partido recibe la parte entera de su cuota \(\tfrac{v_i}{V}E\) y los escaños que sobran van a los decimales mayores. Respeta siempre las cuotas, pero puede pasar que al aumentar \(E\) un partido pierda un escaño: al crecer \(E\), las cuotas crecen en proporción a los votos, y los decimales se reordenan. El teorema de Balinski y Young (1982) dice que ningún método respeta siempre las cuotas y evita a la vez esta clase de paradojas.</p>
+      <h3>Condorcet y Arrow</h3>
+      <p>Con tres votantes que ordenan \(X > Y > Z\), \(Y > Z > X\) y \(Z > X > Y\), cada duelo lo gana una opción por 2 a 1 y las preferencias de la mayoría forman un ciclo: no son transitivas aunque las de cada votante sí lo sean. El teorema de Arrow (1951) generaliza el problema: con tres o más opciones, ningún método de ordenación que dependa solo de las ordenaciones de los votantes cumple a la vez la unanimidad, la independencia de alternativas irrelevantes y la ausencia de dictador.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>El Congreso se reparte con D'Hondt provincia a provincia, el Parlamento Europeo se elige en España en circunscripción única y Alemania usa Sainte-Laguë: el método escogido puede cambiar mayorías.</p>
+      <p>Los repartos proporcionales aparecen también en el día a día: repartir horas de clase entre grupos, plazas entre centros o premios entre participantes.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Sistema_D%27Hondt" target="_blank" rel="noopener" hreflang="es">Sistema D'Hondt</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Regla_D%27Hondt" target="_blank" rel="noopener" hreflang="ca">Regla D'Hondt</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Sistema_electoral_de_Catalunya" target="_blank" rel="noopener" hreflang="ca">Sistema electoral de Catalunya</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/D%27Hondt_method" target="_blank" rel="noopener" hreflang="en">D'Hondt method</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/rsa/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/rsa/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">RSA con números pequeños</h1>
       <p class="jc-intro">Elige los primos p y q y escribe un mensaje. Después intenta romper la clave factorizando n.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>El sistema que protege internet, con números pequeños: dos primos multiplicados forman una clave que todo el mundo puede usar para cifrar, pero solo quien conoce los primos puede descifrar.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Cómo se puede cifrar con una clave pública, por qué funciona y por qué romperla equivale a factorizar un número enorme.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Números primos, máximo común divisor, aritmética modular, potencias, inversos modulares.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 4.º de ESO; la demostración, en BTL · 20 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="rsa" class="jc-app rs">
       <div class="dn-eines">
@@ -103,6 +114,18 @@
       <p class="kb-msg" id="rs-f-msg" role="status"></p>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Con p = 61 y q = 53, calcula n y φ(n). ¿Qué e elige la aplicación y por qué no puede ser 3 ni 5?
+          <details><summary>Ver la respuesta</summary><p>n = 3233 y φ(n) = 60 · 52 = 3120. e tiene que no compartir divisores con 3120 = 2⁴ · 3 · 5 · 13, así que 3 y 5 no valen: el primer impar que sirve es 7.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Comprueba que d = 1783 es la clave privada para e = 7.
+          <details><summary>Ver la respuesta</summary><p>7 · 1783 = 12 481 = 4 · 3120 + 1, así que 7 · 1783 ≡ 1 (mod 3120). Es el inverso de 7 módulo φ(n).</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Pulsa «Factorizar» con el número de la aplicación y luego «Probar con uno más grande». ¿Cuánto tarda cada uno?
+          <details><summary>Ver la respuesta</summary><p>El pequeño, al instante. El grande (999983 · 999979, de 12 cifras) también, porque un ordenador prueba millones de divisores por segundo. Pero cada cifra más multiplica el trabajo: con 600 cifras no basta ni todo el tiempo del universo.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Cómo funciona</summary>
       <ul>
@@ -113,6 +136,38 @@
         <li>Un ordenador cuántico lo bastante grande podría factorizar deprisa con el algoritmo de Peter Shor (1994). Por eso ya se preparan otros sistemas.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Las piezas</h3>
+      <p>Se eligen dos primos \(p \ne q\) y se calcula \(n = pq\) y \(\varphi(n) = (p - 1)(q - 1)\), el número de enteros entre 1 y \(n\) sin divisores comunes con \(n\). Se elige \(e\) con \(\operatorname{mcd}(e, \varphi(n)) = 1\) y se calcula \(d\) con \(ed \equiv 1 \pmod{\varphi(n)}\) mediante el algoritmo de Euclides extendido. La clave pública es \((n, e)\); la privada, \(d\).</p>
+      <h3>Por qué se descifra</h3>
+      <p>Como \(ed = 1 + t\,\varphi(n)\) para algún entero \(t\), \[c^d = m^{ed} = m \cdot \left(m^{\varphi(n)}\right)^t \equiv m \pmod n,\] porque el teorema de Euler dice que \(m^{\varphi(n)} \equiv 1 \pmod n\) si \(\operatorname{mcd}(m, n) = 1\). (Si \(m\) es múltiplo de \(p\) o de \(q\), se comprueba por separado módulo \(p\) y módulo \(q\) y también funciona.)</p>
+      <h3>Potencias rápidas</h3>
+      <p>Calcular \(m^e \bmod n\) con exponentes de cientos de cifras parece imposible, pero no lo es: elevando al cuadrado una y otra vez y reduciendo módulo \(n\) en cada paso, basta con unas \(2\log_2 e\) multiplicaciones. Por ejemplo, \(m^{13} = m^8\cdot m^4\cdot m\), con \(m^2, m^4, m^8\) obtenidas elevando al cuadrado.</p>
+      <h3>Por qué es seguro (por ahora)</h3>
+      <p>Quien conoce \(p\) y \(q\) calcula \(\varphi(n)\) y \(d\) al momento. Quien solo conoce \(n\) tiene que factorizarlo. Probar divisores hasta \(\sqrt n\) cuesta del orden de \(10^{300}\) pasos para un \(n\) de 600 cifras; los mejores algoritmos conocidos (la criba general del cuerpo de números) siguen siendo inalcanzables para claves de 2048 bits. Nadie ha demostrado que no exista un método rápido: la seguridad se apoya en que nadie lo ha encontrado. El algoritmo de Shor sí factoriza deprisa, pero necesita un ordenador cuántico grande que todavía no existe.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>RSA y sus parientes protegen el «https» de las webs, las firmas digitales de los documentos de la Administración y las actualizaciones de los móviles.</p>
+      <p>Como un ordenador cuántico grande podría romperlo, desde 2024 hay estándares nuevos de criptografía «postcuántica» que ya empiezan a usarse.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/RSA" target="_blank" rel="noopener" hreflang="es">RSA</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Criptografia_de_clau_p%C3%BAblica" target="_blank" rel="noopener" hreflang="ca">Criptografia de clau pública</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Petit_teorema_de_Fermat" target="_blank" rel="noopener" hreflang="ca">Petit teorema de Fermat</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/RSA_cryptosystem" target="_blank" rel="noopener" hreflang="en">RSA cryptosystem</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

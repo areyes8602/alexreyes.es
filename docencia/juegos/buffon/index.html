@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/buffon/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/buffon/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">La aguja de Buffon</h1>
       <p class="jc-intro">Se tiran agujas al azar sobre un suelo con rayas paralelas. La probabilidad de que una aguja toque una raya depende de π, así que contándolas se puede estimar π.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Tira agujas al azar sobre un suelo de tablas paralelas y cuenta cuántas cruzan una raya. Ese recuento sirve para calcular π, un número que nadie diría que tiene que ver con agujas.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Por qué π aparece en un problema sin círculos y cómo se estima un número con experimentos al azar.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Probabilidad geométrica, ángulos y trigonometría, áreas, estimación, frecuencia relativa.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 4.º de ESO; la integral, en 2.º de BTL · 10 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="buffon" class="jc-app bf">
       <div class="dn-eines">
@@ -96,6 +107,18 @@
       </dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Con agujas de largo igual a la separación (l/d = 1), ¿qué fracción debería tocar una raya? Tira 1000 y compara.
+          <details><summary>Ver la respuesta</summary><p>2/π ≈ 0,637: unas 637 de cada 1000. Con eso, π ≈ 2 · 1000 / 637 ≈ 3,14.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Tira 1000 agujas varias veces. ¿Cuánto varía la estimación de π de una vez a otra?
+          <details><summary>Ver la respuesta</summary><p>Unas 7 u 8 centésimas arriba o abajo (la desviación típica es ≈ 0,075). Para acertar la segunda cifra decimal hacen falta decenas de miles de agujas.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Haz las agujas más cortas (l/d = 0,5). ¿Tocan más o menos rayas? ¿La estimación de π sigue funcionando?
+          <details><summary>Ver la respuesta</summary><p>Tocan la mitad: la probabilidad es 2l/(πd), proporcional al largo. La fórmula sigue dando π, pero con menos aciertos el error es mayor.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>De dónde sale</summary>
       <ul>
@@ -105,6 +128,37 @@
         <li>En rojo, las agujas que tocan una raya; en verde, las que no.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Las dos variables</h3>
+      <p>Una aguja de largo \(l\) cae sobre rayas separadas \(d\), con \(l \le d\). Su posición se describe con dos números al azar: la distancia \(x\) de su centro a la raya más cercana, uniforme en \([0, \tfrac d2]\), y el ángulo \(\theta\) con las rayas, uniforme en \([0, \tfrac\pi2]\). La aguja toca la raya si su media longitud, proyectada en perpendicular, llega hasta ella: \[x \le \frac l2\sin\theta.\]</p>
+      <h3>La integral</h3>
+      <p>Los puntos \((\theta, x)\) llenan un rectángulo de área \(\tfrac\pi2\cdot\tfrac d2\). Los que tocan están bajo la curva \(x = \tfrac l2\sin\theta\), cuya área es \(\int_0^{\pi/2}\tfrac l2\sin\theta\,d\theta = \tfrac l2\). La probabilidad es el cociente: \[P = \frac{l/2}{\pi d/4} = \frac{2l}{\pi d}.\] Ahí está π: viene de que el ángulo se reparte en una vuelta, no de ningún círculo dibujado.</p>
+      <h3>Cuánto se equivoca</h3>
+      <p>Si de \(N\) agujas tocan \(C\), la estimación es \(\hat\pi = \tfrac{2lN}{dC}\). Por el método delta, su desviación típica es aproximadamente \[\sigma(\hat\pi) \approx \pi\sqrt{\frac{1 - P}{P\,N}},\] que con \(l = d\) y \(N = 1000\) vale \(\approx 0{,}075\). Para tener tres decimales fiables harían falta decenas de millones de agujas.</p>
+      <h3>Una historia sospechosa</h3>
+      <p>En 1901 Mario Lazzarini dijo haber tirado 3408 agujas y obtenido \(\pi \approx \tfrac{355}{113} = 3{,}1415929\), con seis decimales correctos. Con el error típico de arriba eso es prácticamente imposible: eligió el número de agujas (y probablemente paró en el momento justo) para que saliera la conocida fracción \(\tfrac{355}{113}\). Es un buen ejemplo de por qué un resultado demasiado bueno también es una señal de alarma.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>La idea de estimar un número tirando al azar es la base de los métodos de Montecarlo, que hoy se usan para calcular riesgos financieros, diseñar reactores o predecir el tiempo.</p>
+      <p>Una versión de este problema sirve en biología y medicina para estimar la longitud de vasos sanguíneos o raíces en una imagen, contando cuántas veces cruzan una cuadrícula.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Aguja_de_Buffon" target="_blank" rel="noopener" hreflang="es">Aguja de Buffon</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Agulla_de_Buffon" target="_blank" rel="noopener" hreflang="ca">Agulla de Buffon</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Buffon%27s_needle_problem" target="_blank" rel="noopener" hreflang="en">Buffon's needle problem</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>
