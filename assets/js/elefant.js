@@ -109,13 +109,13 @@
   const TT = {
     es: { cam: 'Anda: se mece adelante y atrás, y a cada paso el pie suelto alcanza al fijo y choca con él (tic tac).', para: 'Se ha parado. Dale un empujoncito.', quiet: 'Está quieto en la rampa. Dale un empujoncito o suéltalo otra vez.',
       baix: 'Ha llegado abajo. Vuelve a soltarlo arriba.', cau: 'Se ha caído. Vuelve a soltarlo.', fix: 'pie fijo', solt: 'pie suelto', cm: 'centro de masas', cc: 'centro de curvatura de los pies',
-      passos: 'Pasos', vel: 'Velocidad media', dist: 'Recorrido', rampa: 'Rampa: 5 cm de alto y 35 cm de largo (8,1°)', graf: 'Inclinación del cuerpo', aire: 'pie de delante en el aire', s: 's', lenta: 'Cámara lenta', normal: 'Velocidad normal' },
+      passos: 'Pasos', vel: 'Velocidad media', dist: 'Recorrido', rampa: 'Rampa: 5 cm de alto y 35 cm de largo (8,1°)', graf: 'Inclinación del cuerpo', aire: 'pie de delante en el aire', s: 's', lenta: 'Cámara lenta', normal: 'Velocidad normal', so1: 'Sonido: sí', so0: 'Sonido: no' },
     ca: { cam: 'Camina: es gronxa endavant i enrere, i a cada pas el peu solt atrapa el fix i hi xoca (tic-tac).', para: 'S\'ha aturat. Fes-li una empenteta.', quiet: 'Està quiet a la rampa. Fes-li una empenteta o torna\'l a deixar anar.',
       baix: 'Ha arribat a baix. Torna\'l a deixar anar a dalt.', cau: 'Ha caigut. Torna\'l a deixar anar.', fix: 'peu fix', solt: 'peu solt', cm: 'centre de masses', cc: 'centre de curvatura dels peus',
-      passos: 'Passos', vel: 'Velocitat mitjana', dist: 'Recorregut', rampa: 'Rampa: 5 cm d\'alt i 35 cm de llarg (8,1°)', graf: 'Inclinació del cos', aire: 'peu de davant a l\'aire', s: 's', lenta: 'Càmera lenta', normal: 'Velocitat normal' },
+      passos: 'Passos', vel: 'Velocitat mitjana', dist: 'Recorregut', rampa: 'Rampa: 5 cm d\'alt i 35 cm de llarg (8,1°)', graf: 'Inclinació del cos', aire: 'peu de davant a l\'aire', s: 's', lenta: 'Càmera lenta', normal: 'Velocitat normal', so1: 'So: sí', so0: 'So: no' },
     en: { cam: 'It walks: it rocks back and forth, and at each step the loose foot catches up with the fixed one and hits it (tick-tock).', para: 'It has stopped. Give it a little push.', quiet: 'It is standing still on the ramp. Give it a little push or let it go again.',
       baix: 'It has reached the bottom. Let it go again from the top.', cau: 'It has fallen over. Let it go again.', fix: 'fixed foot', solt: 'loose foot', cm: 'centre of mass', cc: 'centre of curvature of the feet',
-      passos: 'Steps', vel: 'Average speed', dist: 'Distance', rampa: 'Ramp: 5 cm high and 35 cm long (8.1°)', graf: 'Tilt of the body', aire: 'front foot in the air', s: 's', lenta: 'Slow motion', normal: 'Normal speed' },
+      passos: 'Steps', vel: 'Average speed', dist: 'Distance', rampa: 'Ramp: 5 cm high and 35 cm long (8.1°)', graf: 'Tilt of the body', aire: 'front foot in the air', s: 's', lenta: 'Slow motion', normal: 'Normal speed', so1: 'Sound: on', so0: 'Sound: off' },
   };
   const TX = TT[L] || TT.es;
   const arrel = document.getElementById('elefant');
@@ -252,12 +252,37 @@
   bl.textContent = TX.lenta; bl.setAttribute('aria-pressed', 'false');
   bl.addEventListener('click', () => { LENTA = !LENTA; bl.setAttribute('aria-pressed', String(LENTA)); bl.textContent = LENTA ? TX.normal : TX.lenta; });
   $('#el-empeny').after(' ', bl);
+  // El so dels xocs entre els peus: un cop sec de fusta (soroll filtrat que s'apaga en 40 ms).
+  // El navegador només deixa sonar després d'un clic: el context es crea al primer botó que es prem.
+  let SO = true, actx = null, tSo = -1;
+  const bs = document.createElement('button'); bs.type = 'button'; bs.className = 'btn btn-secondary'; bs.id = 'el-so';
+  bs.textContent = TX.so1; bs.setAttribute('aria-pressed', 'true');
+  bs.addEventListener('click', () => { SO = !SO; bs.setAttribute('aria-pressed', String(SO)); bs.textContent = SO ? TX.so1 : TX.so0; });
+  bl.after(' ', bs);
+  arrel.addEventListener('click', e => {
+    if (!e.target.closest('button')) return;
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    if (!actx) actx = new AC(); if (actx.state === 'suspended') actx.resume();
+  });
+  // junts = true: el peu solt pica contra el fix (més agut); false: arriba al topall de darrere.
+  function cop(junts, forca) {
+    if (!SO || !actx || actx.state !== 'running') return;
+    const n = Math.floor(actx.sampleRate * 0.05), buf = actx.createBuffer(1, n, actx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (actx.sampleRate * 0.008));
+    const src = actx.createBufferSource(); src.buffer = buf;
+    const fl = actx.createBiquadFilter(); fl.type = 'bandpass'; fl.frequency.value = junts ? 1900 : 1300; fl.Q.value = 4;
+    const g = actx.createGain(); g.gain.value = Math.min(1, 0.25 + 0.5 * forca);
+    src.connect(fl); fl.connect(g); g.connect(actx.destination); src.start();
+  }
   (function bucle(ara) {
     if (!document.hidden && !E.fi) {
       const dt = darrer ? Math.min(0.05, (ara - darrer) / 1000) : 0.016, n = Math.round(dt / H / (LENTA ? 4 : 1));
       const s = E.s;
       for (let i = 0; i < n; i++) {
+        const dl0 = s.q[3] - s.q[2];
         pas(P, s);
+        const dl1 = s.q[3] - s.q[2], dw = Math.abs(s.qd[3] - s.qd[2]);
+        if (s.t - tSo > 0.2 && dw > 1 && ((dl0 > 0 && dl1 <= 0) || (dl0 < P.dmax && dl1 >= P.dmax))) { tSo = s.t; cop(dl1 <= 0, dw / 6); }
         const aire = s.info.nF === 0;
         if (aire && !E.aire && s.q[0] - E.xPas > 0.3) { E.n++; E.tPas = s.t; E.xPas = s.q[0]; }
         E.aire = aire;
@@ -271,7 +296,7 @@
     darrer = ara; dibuixa(); grafica();
     requestAnimationFrame(bucle);
   })();
-  $('#el-solta').addEventListener('click', () => { solta(); estat(); });
+  $('#el-solta').addEventListener('click', () => { solta(); tSo = -1; estat(); });
   // L'empenteta: un cop de dit al front, que tira el cos enrere (així arrenca sempre, també des de quiet).
   $('#el-empeny').addEventListener('click', () => { if (E.fi === TX.cau) return; if (E.fi === TX.baix) { solta(); return; } E.s.qd[2] -= 1.6; E.tPas = E.s.t; });
   estat();
