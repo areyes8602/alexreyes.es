@@ -14,7 +14,9 @@
 // fregament de Coulomb regularitzat. Els paràmetres són FIXOS: amb aquests camina sol a 8,1°
 // (i amb 6° fa uns passos i s'atura), com la de veritat, que ve ajustada per a la seva rampa.
 // Ajustat als vídeos de l'Àlex: damunt del peu solt el cos es tira enrere amb els peus separats;
-// damunt del peu fix s'ajunten (tic) i roda enrere com un sol arc. Un tic cada 0,38 s (0,46 al vídeo).
+// damunt del peu fix s'ajunten (tic) i roda enrere com un sol arc, amb els peus junts, fins al
+// taló del peu solt: només allà se separen. El centre de masses del cos és per davant de l'eix,
+// i això manté els peus junts mentre recula. Un tic cada 0,43 s i 2,4 cm/s (0,46 s i ~2,2 al vídeo).
 (function () {
   'use strict';
   const GR = 981, GAM = Math.atan(5 / 35), LRAMPA = 35 / Math.cos(GAM);
@@ -22,11 +24,11 @@
   // Mesures (cm, g). ARC = [cx, cy, R]: centre i radi de l'arc de les soles, al marc de l'eix.
   // L'arc és partit en DUES MEITATS IGUALS pel punt més baix: cada peu n'agafa un angle AL.
   const PAR = {
-    M: 60, m: 7.860, IB: 1259, gB: [-0.020, -2.385], gR: [-1.729, -4.011],
-    ARC: [0.531, 12.425, 16.435], AL: 0.1521,
+    M: 60, m: 4.298, IB: 2482, gB: [0.802, -3.915], gR: [-0.772, -2.651],
+    ARC: [0.880, 10.778, 14.708], AL: 0.1700,
     // la punta de la trompa: només toca la rampa si s'inclina massa endavant (de seguretat)
-    TROMPA: [5.233, -1.811], DISC: [0.531, 1.989, 4.75],
-    k: 1.2e7, c: 7452, dmax: 0.2877, dmin: 0, ks: 3e6, cs: 445, mu: 0.252, eps: 0.02, n: 12,
+    TROMPA: [5.582, -1.73], DISC: [0.88, 2.07, 4.75],
+    k: 1.2e7, c: 9933, dmax: 0.1683, dmin: 0, ks: 3e6, cs: 3687, mu: 0.332, eps: 0.02, n: 12,
   };
   const H = 2e-5;
   function rot(t, v) { const c = Math.cos(t), s = Math.sin(t); return [v[0] * c + v[1] * s, -v[0] * s + v[1] * c]; }
@@ -125,7 +127,7 @@
   const P = model();
   const X0 = 2.8;
   let E;
-  function solta() { E = { s: inici(P, X0, 0.1), n: 0, aire: false, hist: [], fi: '', tPas: 0 }; }
+  function solta() { E = { s: inici(P, X0, 0.1), n: 0, aire: false, hist: [], fi: '', tPas: 0, xPas: X0 - 1 }; }
   solta();
   window.addEventListener('resize', () => { mida(); dibuixa(); });
 
@@ -214,11 +216,11 @@
   function grafica() {
     const fosc = document.documentElement.dataset.theme === 'dark';
     gx.clearRect(0, 0, GW, GH);
-    const ml = 56, mr = 12, mt = 26, mb = 28, W = GW - ml - mr, Hh = GH - mt - mb, AM = 30, TW = 4;
+    const ml = 56, mr = 12, mt = 26, mb = 28, W = GW - ml - mr, Hh = GH - mt - mb, AM = 20, TW = 4;
     gx.font = '13px system-ui, sans-serif'; gx.strokeStyle = fosc ? '#555' : '#ddd'; gx.fillStyle = fosc ? '#bbb' : '#666'; gx.lineWidth = 1;
     const Y = a => mt + Hh / 2 - a / AM * Hh / 2;
-    gx.beginPath(); for (const a of [-30, -15, 0, 15, 30]) { gx.moveTo(ml, Y(a)); gx.lineTo(ml + W, Y(a)); } gx.stroke();
-    gx.textAlign = 'right'; for (const a of [-30, -15, 0, 15, 30]) gx.fillText(f(a, 0) + '°', ml - 6, Y(a) + 4);
+    gx.beginPath(); for (const a of [-20, -10, 0, 10, 20]) { gx.moveTo(ml, Y(a)); gx.lineTo(ml + W, Y(a)); } gx.stroke();
+    gx.textAlign = 'right'; for (const a of [-20, -10, 0, 10, 20]) gx.fillText(f(a, 0) + '°', ml - 6, Y(a) + 4);
     gx.textAlign = 'left'; gx.fillText(TX.graf, ml, 16);
     const h = E.hist; if (!h.length) return;
     const tf = h[h.length - 1][0], X = t => ml + W - (tf - t) / TW * W;
@@ -254,7 +256,7 @@
       for (let i = 0; i < n; i++) {
         pas(P, s);
         const aire = s.info.nF === 0;
-        if (aire && !E.aire) { E.n++; E.tPas = s.t; }
+        if (aire && !E.aire && s.q[0] - E.xPas > 0.3) { E.n++; E.tPas = s.t; E.xPas = s.q[0]; }
         E.aire = aire;
         if (i % 200 === 0) { E.hist.push([s.t, s.q[2], aire]); }
         if (Math.abs(s.q[2]) > 0.7 || s.q[1] > 8) { E.fi = TX.cau; break; }
@@ -268,6 +270,6 @@
   })();
   $('#el-solta').addEventListener('click', () => { solta(); estat(); });
   // L'empenteta: un cop de dits a l'esquena, que inclina el cos cap endavant.
-  $('#el-empeny').addEventListener('click', () => { if (E.fi === TX.cau) return; if (E.fi === TX.baix) { solta(); return; } E.s.qd[2] += 0.8; E.tPas = E.s.t; });
+  $('#el-empeny').addEventListener('click', () => { if (E.fi === TX.cau) return; if (E.fi === TX.baix) { solta(); return; } E.s.qd[2] += 1.6; E.tPas = E.s.t; });
   estat();
 })();
