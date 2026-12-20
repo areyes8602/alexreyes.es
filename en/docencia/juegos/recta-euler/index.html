@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/recta-euler/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/recta-euler/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">The Euler line</h1>
       <p class="jc-intro">Drag the vertices and watch O, G and H never leave the red line.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>Three centres of a triangle, each built in a different way, which always lie on a straight line. And a circle that passes through nine points at once.</dd></div>
+        <div><dt>What you'll discover</dt><dd>What the circumcentre, centroid and orthocentre are, why they are collinear and how their distances are related.</dd></div>
+        <div><dt>The maths</dt><dd>Special lines of a triangle, circles, ratios, vectors.</dd></div>
+        <div><dt>Level and time</dt><dd>From 3rd ESO; the proof, in BTL · 10 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="recta-euler" class="jc-app re">
       <div class="dn-eines"><label class="dn-camp"><input type="checkbox" id="re-alt" checked> Altitudes</label><label class="dn-camp"><input type="checkbox" id="re-med"> Medians</label><label class="dn-camp"><input type="checkbox" id="re-mtz"> Perpendicular bisectors</label><label class="dn-camp"><input type="checkbox" id="re-cerc"> Circumcircle</label><label class="dn-camp"><input type="checkbox" id="re-nou" checked> Nine points</label></div>
@@ -84,6 +95,18 @@
       <p class="kb-msg ok" id="tr-msg" role="status"></p>
       <dl class="gl-dades" id="tr-dades"></dl>
     </div>
+
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> Drag the vertices until the triangle is equilateral. What happens to O, G and H?
+          <details><summary>Show the answer</summary><p>All three coincide at one point, and the line is no longer defined. In any other triangle they are three different points on a line.</p></details></li>
+        <li><span class="jc-grau">Medium</span> Make a right-angled triangle. Where do the orthocentre H and the circumcentre O end up?
+          <details><summary>Show the answer</summary><p>H lands on the right-angle vertex, because the two shorter sides, which are altitudes, meet there. O lands at the midpoint of the hypotenuse: the hypotenuse is a diameter of the circumcircle.</p></details></li>
+        <li><span class="jc-grau">Hard</span> Make an obtuse triangle. Where is H? Is HG still twice GO?
+          <details><summary>Show the answer</summary><p>H moves outside the triangle, beyond the obtuse angle (and so does O). But G stays inside, between the two, and HG = 2 · GO always.</p></details></li>
+      </ol>
+    </section>
 
     <details class="dn-regles">
       <summary>What you see</summary>
@@ -94,6 +117,38 @@
         <li>Feuerbach (1822) proved that it also touches the incircle and the three excircles.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>A proof with vectors</h3>
+      <p>Put the origin at the circumcentre \(O\), so that \(|A| = |B| = |C| = R\). Define the point \(H = A + B + C\). Then \[(H - A)\cdot(B - C) = (B + C)\cdot(B - C) = |B|^2 - |C|^2 = 0,\] so \(AH\) is perpendicular to \(BC\): \(H\) lies on the altitude from \(A\). The same goes for the other two: \(H\) is the orthocentre. Since the centroid is \(G = \tfrac{A + B + C}{3}\), we get \[H = 3G,\] that is, \(O\), \(G\) and \(H\) are collinear, with \(OH = 3\,OG\) and therefore \(HG = 2\,GO\).</p>
+      <h3>The nine-point circle</h3>
+      <p>Let \(N = \tfrac{A + B + C}{2}\), the midpoint of \(O\) and \(H\). The distance from \(N\) to the midpoint of \(BC\), \(\tfrac{B + C}{2}\), is \(\tfrac{|A|}{2} = \tfrac R2\); the distance to the midpoint of \(A\) and \(H\), \(\tfrac{2A + B + C}{2}\), is also \(\tfrac{|A|}{2} = \tfrac R2\). The same holds for the other sides and vertices, and the feet of the altitudes lie on the same circle because they see the segment between those two points at a right angle. That's nine points on a circle of radius \(R/2\) centred at \(N\).</p>
+      <h3>Why the centroid divides the medians 2 : 1</h3>
+      <p>The point \(\tfrac{A + B + C}{3}\) can be written as \(\tfrac13 A + \tfrac23 \cdot \tfrac{B + C}{2}\): it lies on the segment from \(A\) to the midpoint of \(BC\), two thirds of the way from the vertex. The same calculation works for all three medians, so they meet there.</p>
+      <h3>When it fails</h3>
+      <p>The Euler line exists as long as \(O \ne G\). If \(O = G\), then \(H = 3G = 3O = O\) (with the origin at \(O\), \(A + B + C = 0\)), and that only happens in the equilateral triangle.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>The centroid is the centre of gravity: a cardboard triangle balances on the tip of a pencil exactly at G.</p>
+      <p>The circumcentre is the point at the same distance from three places: it can be used, for example, to place an antenna or a warehouse equidistant from three villages.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Nine-point_circle" target="_blank" rel="noopener" hreflang="en">Nine-point circle (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Recta_de_Euler" target="_blank" rel="noopener" hreflang="es">Recta de Euler (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Recta_d'Euler" target="_blank" rel="noopener" hreflang="ca">Recta d'Euler (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Circumfer%C3%A8ncia_dels_nou_punts" target="_blank" rel="noopener" hreflang="ca">Circumferència dels nou punts (Viquipèdia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

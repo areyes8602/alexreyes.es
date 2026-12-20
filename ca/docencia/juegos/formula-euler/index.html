@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/formula-euler/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/formula-euler/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">La fórmula d'Euler</h1>
       <p class="jc-intro">Tria un poliedre i toca un vèrtex per tallar aquella punta. Arrossega per girar-lo.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Compta vèrtexs, arestes i cares d'un poliedre: V − A + C dona sempre 2, el tallis com el tallis. Amb un forat, com un dònut, dona 0. És una de les fórmules més boniques de la geometria.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Per què aquest nombre no canvia en tallar puntes, què passa amb els forats i com es fa servir la fórmula per demostrar coses.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Poliedres, recompte d'elements, invariants, equacions, topologia.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 1r d'ESO; les demostracions, des de 4t · 10 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="formula-euler" class="jc-app fe">
       <div class="dn-eines">
@@ -90,6 +101,18 @@
       <dl class="gl-dades" id="fe-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Amb el cub, apunta V, A i C. Talla una punta: quant canvia cada nombre?
+          <details><summary>Veure la resposta</summary><p>El cub té 8 vèrtexs, 12 arestes i 6 cares: 8 − 12 + 6 = 2. En una punta del cub s'hi ajunten 3 arestes; en tallar-la surten 2 vèrtexs més (se'n perd 1 i n'apareixen 3), 3 arestes més i 1 cara més: +2 − 3 + 1 = 0. El total continua sent 2.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Tria el tor. Quant dona V − A + C?
+          <details><summary>Veure la resposta</summary><p>0. Qualsevol superfície amb un forat dona 0; amb g forats, 2 − 2g. El nombre no depèn de com es divideixi la superfície, només de la seva forma topològica.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Una pilota de futbol clàssica té 12 pentàgons i 20 hexàgons, i a cada vèrtex s'hi ajunten 3 cares. Comprova la fórmula.
+          <details><summary>Veure la resposta</summary><p>C = 32. Cada aresta és de dues cares: A = (12·5 + 20·6)/2 = 90. Cada vèrtex és de tres cares: V = (60 + 120)/3 = 60. I 60 − 90 + 32 = 2.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Què hi ha al darrere</summary>
       <ul>
@@ -99,6 +122,38 @@
         <li>Amb aquesta fórmula es demostra que només hi ha cinc sòlids platònics i que una pilota de futbol clàssica té exactament 12 pentàgons.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>Una demostració aixafant el poliedre</h3>
+      <p>Treu una cara i aixafa la resta sobre el pla: queda un dibuix de punts i línies (un graf pla) amb \(V\) vèrtexs, \(A\) arestes i \(C - 1\) regions interiors. Cal veure que \(V - A + (C - 1) = 1\). Si alguna regió no és un triangle, traça-hi una diagonal: \(A\) i el nombre de regions pugen 1, i el compte no canvia. Després ves traient triangles de la vora: treure'n un amb una aresta a la vora resta 1 aresta i 1 regió; treure'n un amb dues arestes a la vora resta 1 vèrtex, 2 arestes i 1 regió. En els dos casos \(V - A + R\) es conserva. Al final queda un sol triangle: \(3 - 3 + 1 = 1\).</p>
+      <h3>Només cinc sòlids platònics</h3>
+      <p>Si totes les cares són polígons de \(p\) costats i a cada vèrtex se n'hi ajunten \(q\), aleshores \(pC = 2A = qV\). Substituint a \(V - A + C = 2\): \[\frac{2A}{q} - A + \frac{2A}{p} = 2 \iff \frac1p + \frac1q = \frac12 + \frac1A > \frac12.\] Amb \(p, q \ge 3\), les úniques solucions són \((3,3), (4,3), (3,4), (5,3), (3,5)\): tetraedre, cub, octaedre, dodecaedre i icosaedre.</p>
+      <h3>Sempre 12 pentàgons</h3>
+      <p>Una pilota (o qualsevol poliedre) feta de \(P\) pentàgons i \(H\) hexàgons amb tres cares per vèrtex compleix \(C = P + H\), \(A = \tfrac{5P + 6H}{2}\), \(V = \tfrac{5P + 6H}{3}\). Aleshores \[V - A + C = -\frac{5P + 6H}{6} + P + H = \frac{P}{6} = 2 \implies P = 12,\] sigui quin sigui el nombre d'hexàgons. Per això els ful·lerens i les cúpules geodèsiques tenen sempre 12 pentàgons.</p>
+      <h3>La característica d'Euler</h3>
+      <p>El nombre \(\chi = V - A + C\) és un invariant topològic: dona el mateix per a qualsevol manera de dividir la superfície en cares. L'esfera té \(\chi = 2\), el tor \(\chi = 0\) i una superfície amb \(g\) forats \(\chi = 2 - 2g\). Dues superfícies tancades i orientables es poden deformar l'una en l'altra si i només si tenen la mateixa \(\chi\).</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Els químics la fan servir amb les molècules en forma de gàbia, com els ful·lerens: el C₆₀ té la forma de la pilota, amb 12 pentàgons.</p>
+      <p>En els gràfics per ordinador, les figures 3D es fan amb malles de triangles; la fórmula serveix per comprovar que una malla no té forats ni errors.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Caracter%C3%ADstica_d'Euler" target="_blank" rel="noopener" hreflang="ca">Característica d'Euler (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Teorema_de_Euler_para_poliedros" target="_blank" rel="noopener" hreflang="es">Teorema de Euler para poliedros (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Caracter%C3%ADstica_de_Euler" target="_blank" rel="noopener" hreflang="es">Característica de Euler (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Euler_characteristic" target="_blank" rel="noopener" hreflang="en">Euler characteristic (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

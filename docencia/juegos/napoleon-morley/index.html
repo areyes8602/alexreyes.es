@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/napoleon-morley/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/napoleon-morley/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Napoleón y Morley</h1>
       <p class="jc-intro">Arrastra los vértices A, B y C. El triángulo azul siempre es equilátero.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Dos teoremas en los que, dibujes el triángulo que dibujes, aparece siempre un triángulo equilátero perfecto. Arrastra los vértices: el triángulo azul no se deforma nunca.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Que en un triángulo cualquiera se esconde orden, y por qué algo tan simple como dividir un ángulo en tres tardó tanto en dar este resultado.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Triángulos, ángulos, construcciones con regla y compás, giros, centros de un triángulo.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 3.º de ESO; las demostraciones, en BTL · 10 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="napoleon-morley" class="jc-app nm" data-tab="nap">
       <div class="dn-eines">
@@ -89,6 +100,18 @@
       <dl class="gl-dades" id="tr-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> En «Napoleón», arrastra los vértices y fíjate en el centro del triángulo azul. ¿Con qué punto del triángulo ABC coincide siempre?
+          <details><summary>Ver la respuesta</summary><p>Con el baricentro de ABC (el corte de las medianas). Pasa con los equiláteros hacia fuera y también hacia dentro.</p></details></li>
+        <li><span class="jc-grau">Medio</span> En «Morley», haz un triángulo muy obtuso, casi plano. ¿Sigue siendo equilátero el triángulo azul? ¿Cómo cambia su tamaño?
+          <details><summary>Ver la respuesta</summary><p>Sí, siempre es equilátero, aunque se hace muy pequeño. Su lado vale 8R · sin(A/3) · sin(B/3) · sin(C/3), donde R es el radio de la circunferencia circunscrita: si un ángulo se acerca a 0, el lado también.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Para dibujar el de Morley hace falta dividir cada ángulo en tres. ¿Se puede hacer con regla y compás?
+          <details><summary>Ver la respuesta</summary><p>En general, no: Pierre Wantzel demostró en 1837 que es imposible trisecar un ángulo de 60° con regla y compás. El programa calcula los ángulos con números, y por eso puede dibujarlo.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Los dos teoremas</summary>
       <ul>
@@ -98,6 +121,40 @@
         <li>Es sorprendente que nadie lo viera antes: los griegos ya sabían trazar bisectrices, pero dividir un ángulo en tres con regla y compás es imposible en general.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Napoleón con giros</h3>
+      <p>Sean \(N_a, N_b, N_c\) los centros de los equiláteros construidos hacia fuera sobre \(BC, CA, AB\). El giro de \(120^\circ\) alrededor de \(N_c\) lleva \(A\) a \(B\); el de \(120^\circ\) alrededor de \(N_a\) lleva \(B\) a \(C\), y el de \(120^\circ\) alrededor de \(N_b\) lleva \(C\) a \(A\). La composición de los tres es un giro total de \(360^\circ\), es decir, una traslación, y deja fijo el punto \(A\): es la identidad. Se puede comprobar que tres giros de \(120^\circ\) cuya composición es la identidad tienen sus centros en los vértices de un triángulo equilátero. Así que \(N_a N_b N_c\) es equilátero.</p>
+      <h3>El centro y las áreas</h3>
+      <p>Con números complejos, cada centro es un promedio, como \(N_c = \tfrac{A + B + X_c}{3}\), donde \(X_c\) es el tercer vértice del equilátero; al sumar los tres, los términos de los giros se cancelan y \(\tfrac{N_a + N_b + N_c}{3} = \tfrac{A + B + C}{3}\): el centro del triángulo de Napoleón es el baricentro de \(ABC\). Además, el área del de los equiláteros hacia fuera menos la del de los equiláteros hacia dentro es exactamente el área de \(ABC\).</p>
+      <h3>Morley: el tamaño</h3>
+      <p>Si los ángulos son \(3\alpha, 3\beta, 3\gamma\) (así \(\alpha + \beta + \gamma = 60^\circ\)) y \(R\) es el radio de la circunferencia circunscrita, el triángulo de Morley tiene lado \[\ell = 8R\,\sin\alpha\,\sin\beta\,\sin\gamma.\] La expresión es simétrica en los tres ángulos: ya sugiere que los tres lados sean iguales.</p>
+      <h3>Morley al revés (la idea de Conway)</h3>
+      <p>En lugar de partir de \(ABC\), John Conway empezó con un triángulo equilátero de lado 1 y le pegó seis triángulos con ángulos escogidos a propósito (con \(\alpha^+ = \alpha + 60^\circ\), etc.). Las piezas encajan y forman un triángulo semejante a \(ABC\), con sus trisectrices justo en su sitio. Como el triángulo está determinado salvo el tamaño, el de Morley de \(ABC\) tiene que ser ese equilátero, ampliado.</p>
+      <h3>Por qué no hay regla y compás</h3>
+      <p>Trisecar \(60^\circ\) equivale a construir \(\cos 20^\circ\), que cumple \(4x^3 - 3x = \tfrac12\) (de \(\cos 3\theta = 4\cos^3\theta - 3\cos\theta\)). Es una ecuación cúbica sin raíces racionales, y Wantzel demostró en 1837 que con regla y compás solo se construyen números que se obtienen con sumas, productos y raíces cuadradas. Una raíz de una cúbica irreducible no es de ese tipo.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Los triángulos equiláteros que aparecen en estos teoremas se usan en problemas de redes: el punto de Fermat, que minimiza la suma de distancias a tres ciudades, se encuentra con los mismos triángulos equiláteros sobre los lados que el de Napoleón.</p>
+      <p>El teorema de Morley es un ejemplo famoso de resultado elemental que nadie vio en 2000 años de geometría: muestra que todavía se pueden descubrir cosas nuevas en un triángulo.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Teorema_de_Napole%C3%B3n" target="_blank" rel="noopener" hreflang="es">Teorema de Napoleón (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Teorema_de_Morley" target="_blank" rel="noopener" hreflang="es">Teorema de Morley (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Teorema_de_Napole%C3%B3" target="_blank" rel="noopener" hreflang="ca">Teorema de Napoleó (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Morley%27s_trisector_theorem" target="_blank" rel="noopener" hreflang="en">Morley's trisector theorem (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

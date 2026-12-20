@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/formula-euler/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/formula-euler/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">La fórmula de Euler</h1>
       <p class="jc-intro">Elige un poliedro y toca un vértice para cortar esa punta. Arrastra para girarlo.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Cuenta vértices, aristas y caras de un poliedro: V − A + C da siempre 2, lo cortes como lo cortes. Con un agujero, como un donut, da 0. Es una de las fórmulas más bonitas de la geometría.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Por qué ese número no cambia al cortar puntas, qué pasa con los agujeros y cómo se usa la fórmula para demostrar cosas.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Poliedros, recuento de elementos, invariantes, ecuaciones, topología.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 1.º de ESO; las demostraciones, desde 4.º · 10 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="formula-euler" class="jc-app fe">
       <div class="dn-eines">
@@ -91,6 +102,18 @@
       <dl class="gl-dades" id="fe-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Con el cubo, apunta V, A y C. Corta una punta: ¿cuánto cambia cada número?
+          <details><summary>Ver la respuesta</summary><p>El cubo tiene 8 vértices, 12 aristas y 6 caras: 8 − 12 + 6 = 2. En una punta del cubo se juntan 3 aristas; al cortarla salen 2 vértices más (se pierde 1 y aparecen 3), 3 aristas más y 1 cara más: +2 − 3 + 1 = 0. El total sigue siendo 2.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Elige el toro. ¿Cuánto da V − A + C?
+          <details><summary>Ver la respuesta</summary><p>0. Cualquier superficie con un agujero da 0; con g agujeros, 2 − 2g. El número no depende de cómo se divida la superficie, solo de su forma topológica.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Un balón de fútbol clásico tiene 12 pentágonos y 20 hexágonos, y en cada vértice se juntan 3 caras. Comprueba la fórmula.
+          <details><summary>Ver la respuesta</summary><p>C = 32. Cada arista es de dos caras: A = (12·5 + 20·6)/2 = 90. Cada vértice es de tres caras: V = (60 + 120)/3 = 60. Y 60 − 90 + 32 = 2.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Qué hay detrás</summary>
       <ul>
@@ -100,6 +123,38 @@
         <li>Con esta fórmula se demuestra que solo hay cinco sólidos platónicos y que un balón de fútbol clásico tiene exactamente 12 pentágonos.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Una demostración aplastando el poliedro</h3>
+      <p>Quita una cara y aplasta el resto sobre el plano: queda un dibujo de puntos y líneas (un grafo plano) con \(V\) vértices, \(A\) aristas y \(C - 1\) regiones interiores. Hay que ver que \(V - A + (C - 1) = 1\). Si alguna región no es un triángulo, traza una diagonal: \(A\) y el número de regiones suben 1, y la cuenta no cambia. Luego ve quitando triángulos del borde: quitar uno con una arista en el borde resta 1 arista y 1 región; quitar uno con dos aristas en el borde resta 1 vértice, 2 aristas y 1 región. En los dos casos \(V - A + R\) se conserva. Al final queda un solo triángulo: \(3 - 3 + 1 = 1\).</p>
+      <h3>Solo cinco sólidos platónicos</h3>
+      <p>Si todas las caras son polígonos de \(p\) lados y en cada vértice se juntan \(q\), entonces \(pC = 2A = qV\). Sustituyendo en \(V - A + C = 2\): \[\frac{2A}{q} - A + \frac{2A}{p} = 2 \iff \frac1p + \frac1q = \frac12 + \frac1A > \frac12.\] Con \(p, q \ge 3\), las únicas soluciones son \((3,3), (4,3), (3,4), (5,3), (3,5)\): tetraedro, cubo, octaedro, dodecaedro e icosaedro.</p>
+      <h3>Siempre 12 pentágonos</h3>
+      <p>Un balón (o cualquier poliedro) hecho de \(P\) pentágonos y \(H\) hexágonos con tres caras por vértice cumple \(C = P + H\), \(A = \tfrac{5P + 6H}{2}\), \(V = \tfrac{5P + 6H}{3}\). Entonces \[V - A + C = -\frac{5P + 6H}{6} + P + H = \frac{P}{6} = 2 \implies P = 12,\] sea cual sea el número de hexágonos. Por eso los fulerenos y las cúpulas geodésicas tienen siempre 12 pentágonos.</p>
+      <h3>La característica de Euler</h3>
+      <p>El número \(\chi = V - A + C\) es un invariante topológico: da lo mismo para cualquier manera de dividir la superficie en caras. La esfera tiene \(\chi = 2\), el toro \(\chi = 0\) y una superficie con \(g\) agujeros \(\chi = 2 - 2g\). Dos superficies cerradas y orientables son deformables una en la otra si y solo si tienen la misma \(\chi\).</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Los químicos la usan con las moléculas en forma de jaula, como los fulerenos: el C₆₀ tiene la forma del balón, con 12 pentágonos.</p>
+      <p>En los gráficos por ordenador, las figuras 3D se hacen con mallas de triángulos; la fórmula sirve para comprobar que una malla no tiene agujeros ni errores.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Teorema_de_Euler_para_poliedros" target="_blank" rel="noopener" hreflang="es">Teorema de Euler para poliedros (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Caracter%C3%ADstica_de_Euler" target="_blank" rel="noopener" hreflang="es">Característica de Euler (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Caracter%C3%ADstica_d'Euler" target="_blank" rel="noopener" hreflang="ca">Característica d'Euler (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Euler_characteristic" target="_blank" rel="noopener" hreflang="en">Euler characteristic (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

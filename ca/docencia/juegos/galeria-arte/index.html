@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/galeria-arte/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/galeria-arte/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">La galeria d'art</h1>
       <p class="jc-intro">Toca dins del museu per posar-hi un vigilant. El groc és el que veuen.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Quants vigilants calen per veure totes les parets d'un museu amb moltes cantonades? Posa vigilants, mira el que veu cadascun i descobreix una demostració preciosa que fa servir tres colors.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Que n/3 vigilants sempre n'hi ha prou, que de vegades calen tots, i com es demostra pintant triangles.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Polígons, triangulacions, diagonals, coloracions, demostració i contraexemple.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 2n d'ESO; la demostració, des de 4t · 15 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="galeria" class="jc-app ga">
       <div class="dn-eines">
@@ -90,6 +101,18 @@
       <dl class="gl-dades" id="ga-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> A la «Pinta», la pots vigilar amb menys d'un vigilant per dent? Quantes parets té i quants vigilants calen?
+          <details><summary>Veure la resposta</summary><p>No: des d'una dent no es veu el fons d'una altra. Amb 5 dents té 15 parets i calen 5 vigilants, just 15/3. Per això la fita ⌊n/3⌋ no es pot millorar.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> La «Sala en L» té 6 parets, així que ⌊6/3⌋ = 2 vigilants n'hi ha prou segur. Ho pots fer amb 1?
+          <details><summary>Veure la resposta</summary><p>Sí: un vigilant a la cantonada de dins (la que entra a la sala) veu les dues ales. La fórmula diu quants n'hi ha prou sempre, no quants en calen a cada museu.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Prem «Demostració de Fisk» al «Museu». Per què n'hi ha prou de posar vigilants al color que menys surt?
+          <details><summary>Veure la resposta</summary><p>Cada triangle té un vèrtex de cada color, així que també un del color triat, i un vigilant a la cantonada d'un triangle el veu sencer. Com que els n vèrtexs es reparteixen en tres colors, el que menys surt en té com a molt n/3.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>El teorema</summary>
       <ul>
@@ -99,6 +122,39 @@
         <li>Amb sales d'angles rectes n'hi ha prou amb ⌊n/4⌋.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>Pas 1: tot polígon es triangula</h3>
+      <p>Un polígon simple de \(n\) vèrtexs es pot dividir en \(n - 2\) triangles amb diagonals que no es creuen. La suma dels seus angles ho confirma: \((n - 2)\cdot180^\circ\). Una manera de veure-ho és el teorema de les orelles (Meisters, 1975): tot polígon amb \(n \ge 4\) té almenys dues «orelles», vèrtexs el triangle dels quals amb els dos veïns queda dins del polígon. Tallant una orella queda un polígon de \(n - 1\) vèrtexs.</p>
+      <h3>Pas 2: tres colors n'hi ha prou</h3>
+      <p>Per inducció: talla una orella, acoloreix el polígon que queda i torna-hi l'orella. El seu vèrtex nou només toca dos vèrtexs, que tenen colors diferents, així que se li dona el tercer. Cada triangle queda amb un vèrtex de cada color.</p>
+      <h3>Pas 3: el colomar</h3>
+      <p>Si els \(n\) vèrtexs es reparteixen en tres colors, \(n = n_1 + n_2 + n_3\), el més petit compleix \(\min n_i \le \tfrac n3\), i com que és enter, \(\le \lfloor n/3\rfloor\). Un vigilant a cada vèrtex d'aquest color és a una cantonada de cada triangle, i un triangle és convex: des d'una cantonada es veu sencer. Tot el museu queda vigilat.</p>
+      <h3>La fita és la millor possible</h3>
+      <p>La pinta de \(k\) dents té \(n = 3k\) parets, i les puntes de les dents no es veuen des de cap punt que vegi la punta d'una altra dent: calen \(k = n/3\) vigilants.</p>
+      <h3>Variants</h3>
+      <p>Si totes les parets formen angles rectes, n'hi ha prou amb \(\lfloor n/4\rfloor\) (Kahn, Klawe i Kleitman, 1983). Amb forats (columnes dins del museu) el problema canvia. I trobar el nombre mínim de vigilants d'un museu concret és un problema molt difícil per als ordinadors (és NP-difícil): la fórmula dona una fita que serveix sempre, no el mínim.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Es fa servir per col·locar càmeres de seguretat, sensors, antenes wifi o fanals de manera que no quedi cap racó sense cobrir.</p>
+      <p>Els robots de neteja i els programes de videojocs calculen quines zones es veuen des d'un punt amb aquestes mateixes idees de visibilitat.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Problema_del_guarda_del_museu" target="_blank" rel="noopener" hreflang="ca">Problema del guarda del museu (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Problema_de_la_galer%C3%ADa_de_arte" target="_blank" rel="noopener" hreflang="es">Problema de la galería de arte (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Art_gallery_problem" target="_blank" rel="noopener" hreflang="en">Art gallery problem (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

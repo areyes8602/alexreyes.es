@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/infinitos-primos/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/infinitos-primos/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Hi ha infinits nombres primers</h1>
       <p class="jc-intro">Tria una vista. A «Euclides», afegeix primers a la llista i mira què en surt.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Tres maneres de mirar els nombres primers: la demostració d'Euclides que no s'acaben mai, el garbell d'Eratòstenes per trobar-los i l'espiral d'Ulam, on formen diagonals que ningú no sap explicar del tot.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Com es demostra que hi ha infinits primers amb un argument de dues línies, i com es busquen sense dividir nombre a nombre.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Divisibilitat, nombres primers i compostos, factorització, demostració per reducció a l'absurd.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 1r d'ESO; la demostració, des de 3r · 15 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="primers" class="jc-app pm" data-tab="eu">
       <div class="dn-eines">
@@ -112,6 +123,18 @@
       </div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> A «Euclides», comença amb el 2 i ves afegint: 2, 3, 5, 7, 11, 13. És primer el producte + 1 d'aquests sis?
+          <details><summary>Veure la resposta</summary><p>No: 2·3·5·7·11·13 + 1 = 30031 = 59 · 509. Però 59 i 509 són primers que no eren a la llista, i això és el que fa funcionar la demostració: sempre apareix un primer nou.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Al «Garbell» fins a 100, quin és l'últim primer dels quals cal ratllar els múltiples? Quants primers queden?
+          <details><summary>Veure la resposta</summary><p>El 7. El següent, 11, ja no ratlla res de nou: 11 · 11 = 121 > 100, i els múltiples menors d'11 ja els va ratllar un primer més petit. Queden 25 primers.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> A l'espiral que comença a 41, la diagonal de n² + n + 41 és plena de primers. Per a quina n falla per primer cop?
+          <details><summary>Veure la resposta</summary><p>Per a n = 40: 40² + 40 + 41 = 1681 = 41². Cap polinomi amb coeficients enters (que no sigui constant) no dona només primers.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Per què funciona</summary>
       <ul>
@@ -122,6 +145,41 @@
         <li>Euler va trobar que n² + n + 41 dona primers per a n = 0, 1, …, 39. Començant l'espiral a 41, aquests primers cauen en una sola diagonal.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>La demostració d'Euclides</h3>
+      <p>Suposa que només hi ha un nombre finit de primers, \(p_1, p_2, \dots, p_k\), i sigui \(N = p_1 p_2 \cdots p_k + 1\). Com que \(N > 1\), té algun divisor primer \(p\). Aquest \(p\) hauria de ser un dels \(p_i\); però aleshores \(p\) dividiria \(N\) i \(p_1 \cdots p_k\), i per tant la seva diferència, 1. Impossible. Així que la llista no podia ser completa.</p>
+      <h3>Per què n'hi ha prou d'arribar a l'arrel</h3>
+      <p>Si \(n = ab\) amb \(1 < a \le b\), aleshores \(a^2 \le ab = n\), és a dir, \(a \le \sqrt n\). Tot compost té un divisor primer \(\le \sqrt n\), i el garbell fins a \(n\) només necessita els primers fins a \(\sqrt n\). A més, per a cada primer \(p\) es pot començar a ratllar a \(p^2\): els múltiples menors ja tenen un factor més petit.</p>
+      <h3>Quants n'hi ha</h3>
+      <p>Si \(\pi(x)\) és el nombre de primers fins a \(x\), el teorema dels nombres primers (Hadamard i de la Vallée Poussin, 1896) diu que \[\pi(x) \sim \frac{x}{\ln x}.\] Per a \(x = 100\) dona uns 22 (n'hi ha 25); per a \(x = 10^6\), uns 72 382 (n'hi ha 78 498). L'aproximació millora en proporció, tot i que a poc a poc.</p>
+      <h3>Forats tan grans com vulguis</h3>
+      <p>Els nombres \(n! + 2,\ n! + 3,\ \dots,\ n! + n\) són \(n - 1\) compostos seguits (\(n! + k\) és múltiple de \(k\)). Així que entre primers consecutius hi ha salts arbitràriament llargs. En canvi, ningú no sap si hi ha infinites parelles de primers bessons, com 11 i 13 o 17 i 19.</p>
+      <h3>Una altra demostració, la d'Euler</h3>
+      <p>Euler es va adonar que, per la factorització única, \[\sum_{n=1}^{\infty} \frac1n = \prod_{p\ \text{primer}} \frac{1}{1 - 1/p}.\] La suma de l'esquerra (la sèrie harmònica) és infinita; si hi hagués un nombre finit de primers, el producte de la dreta seria un nombre finit. De fet, Euler va provar que fins i tot \(\sum 1/p\) és infinita.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Les claus que protegeixen les compres per internet (RSA) es fabriquen multiplicant dos primers de centenars de xifres: és fàcil multiplicar-los i pràcticament impossible separar-los.</p>
+      <p>Les cigales d'algunes espècies surten de terra cada 13 o 17 anys, dos nombres primers; una explicació és que així gairebé mai no coincideixen amb els cicles dels seus depredadors.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Teorema_d'Euclides" target="_blank" rel="noopener" hreflang="ca">Teorema d'Euclides (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Funci%C3%B3_de_recompte_de_nombres_primers" target="_blank" rel="noopener" hreflang="ca">Funció de recompte de nombres primers (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Segundo_teorema_de_Euclides" target="_blank" rel="noopener" hreflang="es">Teorema de Euclides (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Espiral_de_Ulam" target="_blank" rel="noopener" hreflang="es">Espiral de Ulam (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Ulam_spiral" target="_blank" rel="noopener" hreflang="en">Ulam spiral (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

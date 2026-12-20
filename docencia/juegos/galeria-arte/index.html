@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/galeria-arte/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/galeria-arte/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">La galería de arte</h1>
       <p class="jc-intro">Toca dentro del museo para poner un vigilante. Lo amarillo es lo que ven.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>¿Cuántos vigilantes hacen falta para ver todas las paredes de un museo con muchas esquinas? Pon vigilantes, mira lo que ve cada uno y descubre una demostración preciosa que usa tres colores.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Que n/3 vigilantes bastan siempre, que a veces hacen falta todos, y cómo se demuestra pintando triángulos.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Polígonos, triangulaciones, diagonales, coloraciones, demostración y contraejemplo.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 2.º de ESO; la demostración, desde 4.º · 15 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="galeria" class="jc-app ga">
       <div class="dn-eines">
@@ -91,6 +102,18 @@
       <dl class="gl-dades" id="ga-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> En el «Peine», ¿puedes vigilarlo con menos de un vigilante por diente? ¿Cuántas paredes tiene y cuántos vigilantes hacen falta?
+          <details><summary>Ver la respuesta</summary><p>No: desde un diente no se ve el fondo de otro. Con 5 dientes tiene 15 paredes y hacen falta 5 vigilantes, justo 15/3. Por eso la cota ⌊n/3⌋ no se puede mejorar.</p></details></li>
+        <li><span class="jc-grau">Medio</span> La «Sala en L» tiene 6 paredes, así que ⌊6/3⌋ = 2 vigilantes bastan seguro. ¿Puedes hacerlo con 1?
+          <details><summary>Ver la respuesta</summary><p>Sí: un vigilante en la esquina de dentro (la que entra en la sala) ve las dos alas. La fórmula dice cuántos bastan siempre, no cuántos hacen falta en cada museo.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Pulsa «Demostración de Fisk» en el «Museo». ¿Por qué basta con poner vigilantes en el color que menos sale?
+          <details><summary>Ver la respuesta</summary><p>Cada triángulo tiene un vértice de cada color, así que también uno del color elegido, y un vigilante en una esquina de un triángulo lo ve entero. Como los n vértices se reparten en tres colores, el que menos sale tiene como mucho n/3.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>El teorema</summary>
       <ul>
@@ -100,6 +123,39 @@
         <li>Con salas de ángulos rectos basta con ⌊n/4⌋.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Paso 1: todo polígono se triangula</h3>
+      <p>Un polígono simple de \(n\) vértices se puede dividir en \(n - 2\) triángulos con diagonales que no se cruzan. La suma de sus ángulos lo confirma: \((n - 2)\cdot180^\circ\). Una forma de verlo es el teorema de las orejas (Meisters, 1975): todo polígono con \(n \ge 4\) tiene al menos dos «orejas», vértices cuyo triángulo con sus dos vecinos queda dentro del polígono. Cortando una oreja queda un polígono de \(n - 1\) vértices.</p>
+      <h3>Paso 2: tres colores bastan</h3>
+      <p>Por inducción: corta una oreja, colorea el polígono que queda y devuelve la oreja. Su vértice nuevo solo toca dos vértices, que tienen colores distintos, así que se le da el tercero. Cada triángulo queda con un vértice de cada color.</p>
+      <h3>Paso 3: el palomar</h3>
+      <p>Si los \(n\) vértices se reparten en tres colores, \(n = n_1 + n_2 + n_3\), el más pequeño cumple \(\min n_i \le \tfrac n3\), y como es entero, \(\le \lfloor n/3\rfloor\). Un vigilante en cada vértice de ese color está en una esquina de cada triángulo, y un triángulo es convexo: desde una esquina se ve entero. Todo el museo queda vigilado.</p>
+      <h3>La cota es la mejor posible</h3>
+      <p>El peine de \(k\) dientes tiene \(n = 3k\) paredes, y las puntas de los dientes no se ven desde ningún punto que vea la punta de otro diente: hacen falta \(k = n/3\) vigilantes.</p>
+      <h3>Variantes</h3>
+      <p>Si todas las paredes forman ángulos rectos, bastan \(\lfloor n/4\rfloor\) (Kahn, Klawe y Kleitman, 1983). Con agujeros (columnas dentro del museo) el problema cambia. Y encontrar el número mínimo de vigilantes de un museo concreto es un problema muy difícil para los ordenadores (es NP-difícil): la fórmula da una cota que sirve siempre, no el mínimo.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Se usa para colocar cámaras de seguridad, sensores, antenas wifi o farolas de manera que no quede ningún rincón sin cubrir.</p>
+      <p>Los robots de limpieza y los programas de videojuegos calculan qué zonas se ven desde un punto con estas mismas ideas de visibilidad.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Problema_de_la_galer%C3%ADa_de_arte" target="_blank" rel="noopener" hreflang="es">Problema de la galería de arte (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Problema_del_guarda_del_museu" target="_blank" rel="noopener" hreflang="ca">Problema del guarda del museu (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Art_gallery_problem" target="_blank" rel="noopener" hreflang="en">Art gallery problem (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

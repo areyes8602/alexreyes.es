@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/hotel-hilbert/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/hotel-hilbert/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El hotel de Hilbert</h1>
       <p class="jc-intro">Haz llegar huéspedes al hotel lleno. En «Diagonal de Cantor», construye un número que no está en la lista.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Un hotel con infinitas habitaciones, todas ocupadas. ¿Cabe alguien más? Sí, y un autobús infinito, y infinitos autobuses. Pero hay un infinito que no cabe: el de los números decimales.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Que con el infinito «lleno» no quiere decir «no cabe nadie», y que hay infinitos más grandes que otros.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Conjuntos, correspondencias uno a uno, números naturales, pares e impares, decimales, demostración por contradicción.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 3.º de ESO; la diagonal de Cantor, en BTL · 15 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="hilbert" class="jc-app hh" data-tab="hotel">
       <div class="dn-eines">
@@ -103,6 +114,18 @@
       </div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Con el hotel lleno, pulsa «Llega un huésped». ¿Adónde va el de la habitación n? ¿Y si llegaran 5 huéspedes?
+          <details><summary>Ver la respuesta</summary><p>El de la n pasa a la n + 1 y queda libre la 1. Con 5 huéspedes, cada uno pasa de la n a la n + 5 y quedan libres de la 1 a la 5.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Ahora «Llega un autobús infinito». ¿Por qué no sirve mover a todos k habitaciones? ¿Qué hace el hotel?
+          <details><summary>Ver la respuesta</summary><p>Porque solo quedarían libres k habitaciones, y llegan infinitos. El hotel manda al de la n a la 2n: los antiguos quedan en las pares y las impares, que son infinitas, quedan libres para el autobús.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> En la «Diagonal de Cantor», pulsa «Siguiente cifra» hasta el final. ¿Por qué el número que sale no puede estar en ninguna fila de la lista?
+          <details><summary>Ver la respuesta</summary><p>Porque se diferencia del número de la fila n justo en la cifra n. Si estuviera en la fila 7, tendría que coincidir con ella en la cifra 7, y se ha fabricado para que no coincida. Pasa con cualquier lista.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Infinitos de distintos tamaños</summary>
       <ul>
@@ -112,6 +135,38 @@
         <li>Se usan solo el 4 y el 5 para no caer en la trampa de 0,4999… = 0,5000…, que son el mismo número escrito de dos formas.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Mismo tamaño = biyección</h3>
+      <p>Dos conjuntos tienen el mismo cardinal si se pueden emparejar uno a uno sin que sobre nadie: una biyección. Con conjuntos finitos es contar. Con infinitos pasan cosas raras: \(n \mapsto 2n\) empareja los naturales con los pares, aunque los pares sean «una parte». Un conjunto es infinito precisamente cuando se puede emparejar con una parte suya (Dedekind).</p>
+      <h3>Infinitos autobuses</h3>
+      <p>El hotel usa la numeración por diagonales de Cantor. Si el huésped \(n\) del autobús \(b\) (los que ya estaban son el autobús 0) va a la habitación \[f(b, n) = \frac{(b + n - 1)(b + n)}{2} + b + 1,\] cada pareja \((b, n)\) recibe una habitación distinta y no queda ninguna vacía: se recorre la tabla de autobuses y asientos por diagonales, \(b + n = 1, 2, 3, \dots\). Así \(\mathbb N \times \mathbb N\) tiene el mismo cardinal que \(\mathbb N\), y por eso las fracciones \(\tfrac pq\) también son numerables.</p>
+      <h3>La diagonal de Cantor</h3>
+      <p>Supón una lista de todos los decimales de \((0, 1)\): \(x_1, x_2, x_3, \dots\), con \(x_n = 0{,}d_{n1}d_{n2}d_{n3}\dots\). Construye \(y = 0{,}e_1e_2e_3\dots\) con \(e_n = 4\) si \(d_{nn} = 5\) y \(e_n = 5\) si no. Entonces \(y \ne x_n\) para todo \(n\), porque difieren en la cifra \(n\)-ésima (y como \(y\) no tiene ni ceros ni nueves, no hay dos escrituras del mismo número). La lista no estaba completa: \((0, 1)\) no es numerable.</p>
+      <h3>Una escalera de infinitos</h3>
+      <p>El mismo argumento demuestra que ningún conjunto \(X\) se puede emparejar con el conjunto de todos sus subconjuntos \(\mathcal P(X)\) (teorema de Cantor): dada \(f\colon X \to \mathcal P(X)\), el conjunto \(D = \{x : x \notin f(x)\}\) no es \(f(x)\) para ningún \(x\). Así \(|\mathbb N| < |\mathcal P(\mathbb N)| < |\mathcal P(\mathcal P(\mathbb N))| < \cdots\): no hay un infinito más grande que todos. Si hay algún tamaño entre \(|\mathbb N|\) y el de los decimales es la hipótesis del continuo, y Gödel (1940) y Cohen (1963) demostraron que con los axiomas habituales no se puede ni probar ni refutar.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>La idea de emparejar uno a uno es la de contar: así se comprueba que dos colecciones tienen el mismo tamaño sin contarlas, como en un baile en el que no sobra nadie.</p>
+      <p>El argumento de la diagonal de Cantor es la base de un resultado de Alan Turing (1936): hay problemas que ningún ordenador puede resolver, por muy potente que sea.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/El_hotel_infinito_de_Hilbert" target="_blank" rel="noopener" hreflang="es">El hotel infinito de Hilbert (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Hip%C3%B3tesis_del_continuo" target="_blank" rel="noopener" hreflang="es">Hipótesis del continuo (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Diagonalitzaci%C3%B3_de_Cantor" target="_blank" rel="noopener" hreflang="ca">Diagonalització de Cantor (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Hilbert%27s_paradox_of_the_Grand_Hotel" target="_blank" rel="noopener" hreflang="en">Hilbert's paradox of the Grand Hotel (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

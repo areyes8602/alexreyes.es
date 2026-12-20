@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/infinitos-primos/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/infinitos-primos/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Hay infinitos números primos</h1>
       <p class="jc-intro">Elige una vista. En «Euclides», añade primos a la lista y mira qué sale.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Tres maneras de mirar los números primos: la demostración de Euclides de que nunca se acaban, la criba de Eratóstenes para encontrarlos y la espiral de Ulam, donde forman diagonales que nadie sabe explicar del todo.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Cómo se demuestra que hay infinitos primos con un argumento de dos líneas, y cómo se buscan sin dividir número a número.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Divisibilidad, números primos y compuestos, factorización, demostración por reducción al absurdo.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 1.º de ESO; la demostración, desde 3.º · 15 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="primers" class="jc-app pm" data-tab="eu">
       <div class="dn-eines">
@@ -113,6 +124,18 @@
       </div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> En «Euclides», empieza con el 2 y ve añadiendo: 2, 3, 5, 7, 11, 13. ¿Es primo el producto + 1 de esos seis?
+          <details><summary>Ver la respuesta</summary><p>No: 2·3·5·7·11·13 + 1 = 30031 = 59 · 509. Pero 59 y 509 son primos que no estaban en la lista, y eso es lo que hace funcionar la demostración: siempre aparece un primo nuevo.</p></details></li>
+        <li><span class="jc-grau">Medio</span> En la «Criba» hasta 100, ¿cuál es el último primo cuyos múltiplos hace falta tachar? ¿Cuántos primos quedan?
+          <details><summary>Ver la respuesta</summary><p>El 7. El siguiente, 11, ya no tacha nada nuevo: 11 · 11 = 121 > 100, y los múltiplos menores de 11 ya los tachó un primo más pequeño. Quedan 25 primos.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> En la espiral que empieza en 41, la diagonal de n² + n + 41 está llena de primos. ¿Para qué n falla por primera vez?
+          <details><summary>Ver la respuesta</summary><p>Para n = 40: 40² + 40 + 41 = 1681 = 41². Ningún polinomio con coeficientes enteros (que no sea constante) da solo primos.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Por qué funciona</summary>
       <ul>
@@ -123,6 +146,41 @@
         <li>Euler encontró que n² + n + 41 da primos para n = 0, 1, …, 39. Empezando la espiral en 41, esos primos caen en una sola diagonal.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>La demostración de Euclides</h3>
+      <p>Supón que solo hay un número finito de primos, \(p_1, p_2, \dots, p_k\), y sea \(N = p_1 p_2 \cdots p_k + 1\). Como \(N > 1\), tiene algún divisor primo \(p\). Ese \(p\) tendría que ser uno de los \(p_i\); pero entonces \(p\) dividiría a \(N\) y a \(p_1 \cdots p_k\), y por tanto a su diferencia, 1. Imposible. Así que la lista no podía estar completa.</p>
+      <h3>Por qué basta llegar a la raíz</h3>
+      <p>Si \(n = ab\) con \(1 < a \le b\), entonces \(a^2 \le ab = n\), es decir, \(a \le \sqrt n\). Todo compuesto tiene un divisor primo \(\le \sqrt n\), y la criba hasta \(n\) solo necesita los primos hasta \(\sqrt n\). Además, para cada primo \(p\) se puede empezar a tachar en \(p^2\): los múltiplos menores ya tienen un factor más pequeño.</p>
+      <h3>Cuántos hay</h3>
+      <p>Si \(\pi(x)\) es el número de primos hasta \(x\), el teorema de los números primos (Hadamard y de la Vallée Poussin, 1896) dice que \[\pi(x) \sim \frac{x}{\ln x}.\] Para \(x = 100\) da unos 22 (hay 25); para \(x = 10^6\), unos 72 382 (hay 78 498). La aproximación mejora en proporción, aunque despacio.</p>
+      <h3>Huecos tan grandes como quieras</h3>
+      <p>Los números \(n! + 2,\ n! + 3,\ \dots,\ n! + n\) son \(n - 1\) compuestos seguidos (\(n! + k\) es múltiplo de \(k\)). Así que entre primos consecutivos hay saltos arbitrariamente largos. En cambio, nadie sabe si hay infinitas parejas de primos gemelos, como 11 y 13 o 17 y 19.</p>
+      <h3>Otra demostración, la de Euler</h3>
+      <p>Euler se dio cuenta de que, por la factorización única, \[\sum_{n=1}^{\infty} \frac1n = \prod_{p\ \text{primo}} \frac{1}{1 - 1/p}.\] La suma de la izquierda (la serie armónica) es infinita; si hubiera un número finito de primos, el producto de la derecha sería un número finito. De hecho, Euler probó que hasta \(\sum 1/p\) es infinita.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Las claves que protegen las compras por internet (RSA) se fabrican multiplicando dos primos de cientos de cifras: es fácil multiplicarlos y prácticamente imposible separarlos.</p>
+      <p>Las cigarras de algunas especies salen de la tierra cada 13 o 17 años, dos números primos; una explicación es que así casi nunca coinciden con los ciclos de sus depredadores.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Segundo_teorema_de_Euclides" target="_blank" rel="noopener" hreflang="es">Teorema de Euclides (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Espiral_de_Ulam" target="_blank" rel="noopener" hreflang="es">Espiral de Ulam (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Teorema_d'Euclides" target="_blank" rel="noopener" hreflang="ca">Teorema d'Euclides (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Funci%C3%B3_de_recompte_de_nombres_primers" target="_blank" rel="noopener" hreflang="ca">Funció de recompte de nombres primers (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Ulam_spiral" target="_blank" rel="noopener" hreflang="en">Ulam spiral (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>
