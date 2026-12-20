@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/triangulo-pascal/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/triangulo-pascal/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El triangle de Pascal</h1>
       <p class="jc-intro">Toca un nombre per veure els camins que hi arriben. Pinta segons el residu en dividir entre 2, 3, 5 o 7, o busca Fibonacci a les diagonals.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Un triangle de nombres on cadascun és la suma dels dos de sobre. Sembla senzill, però hi amaga els camins, les combinacions, les potències de 2, un fractal i la successió de Fibonacci.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Per què cada nombre compta camins, per a què serveix en àlgebra i en probabilitat, i quin dibuix surt en acolorir els senars.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Combinatòria, nombres combinatoris, binomi de Newton, potències, divisibilitat, successions.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 1r d'ESO; els combinatoris i el binomi, a 4t i BTL · 15 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="pascal" class="jc-app pc">
       <div class="dn-eines">
@@ -92,6 +103,18 @@
       <dl class="gl-dades" id="pc-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Toca el 6 de la fila 4 (1 4 6 4 1). Quants camins baixen fins a ell? Quant suma la fila?
+          <details><summary>Veure la resposta</summary><p>6 camins: cal baixar 4 passos i triar en quins 2 es va cap a la dreta, C(4, 2) = 6. La fila suma 16 = 2⁴, perquè cadascun dels 4 passos té dues opcions.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Acoloreix pel residu en dividir entre 2 amb 32 files. Quina figura surt?
+          <details><summary>Veure la resposta</summary><p>El triangle de Sierpinski: tres còpies del triangle de dalt, amb un forat al centre. La fila 31 és tota senar i la 32 és tota parell llevat dels dos uns dels extrems.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Fes servir la fila 3 per desenvolupar (x + 2)³.
+          <details><summary>Veure la resposta</summary><p>La fila 3 és 1 3 3 1: (x + 2)³ = x³ + 3·x²·2 + 3·x·2² + 2³ = x³ + 6x² + 12x + 8.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>El que amaga</summary>
       <ul>
@@ -102,6 +125,38 @@
         <li>A la Xina es coneix com a triangle de Yang Hui (segle XIII) i a l'Iran, de Khayyam. Blaise Pascal li va dedicar un tractat el 1654, publicat el 1665.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>Per què compta camins</h3>
+      <p>A la casella \((n, k)\) (fila \(n\), posició \(k\), comptant des de 0) s'hi arriba baixant \(n\) passos, \(k\) dels quals cap a la dreta. Triar quins dona \[\binom nk = \frac{n!}{k!\,(n - k)!}.\] Com que l'últim pas ve de \((n-1, k-1)\) o de \((n-1, k)\), \[\binom nk = \binom{n-1}{k-1} + \binom{n-1}{k},\] que és la regla de sumar els dos de sobre.</p>
+      <h3>El binomi de Newton</h3>
+      <p>En desenvolupar \((a + b)^n = (a + b)(a + b)\cdots(a + b)\), cada terme surt de triar \(a\) o \(b\) a cada parèntesi. El terme \(a^{n-k}b^k\) apareix tantes vegades com maneres hi ha de triar els \(k\) parèntesis dels quals surt \(b\): \[(a + b)^n = \sum_{k=0}^{n}\binom nk a^{n-k}b^k.\] Amb \(a = b = 1\) surt que la fila \(n\) suma \(2^n\); amb \(a = 1,\ b = -1\), que la suma alternada és 0.</p>
+      <h3>Els senars i Sierpinski</h3>
+      <p>El teorema de Lucas diu que \(\binom nk\) és senar si i només si cada xifra binària de \(k\) és més petita o igual que la de \(n\). Per exemple, \(n = 31 = 11111_2\) fa senars tots els de la seva fila. Això produeix el patró autosemblant: les files \(0\) a \(2^m - 1\) es repeteixen dues vegades a sota, separades per un triangle de parells. Amb un primer \(p\) passa el mateix canviant 2 per \(p\).</p>
+      <h3>Fibonacci a les diagonals</h3>
+      <p>La diagonal que comença a la fila \(n\) suma \[\sum_{k\ge0}\binom{n-k}{k} = F_{n+1}.\] Es demostra amb la regla de Pascal: cada diagonal és la suma de les dues anteriors, com Fibonacci. És també el nombre de maneres de pujar una escala de \(n\) graons d'un en un o de dos en dos.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Per calcular probabilitats del tipus «quantes cares surten en n llançaments»: amb 4 monedes, les probabilitats de 0, 1, 2, 3 o 4 cares són 1, 4, 6, 4, 1 setzens. És la mateixa fila que reparteix les boles de la màquina de Galton.</p>
+      <p>Les travesses, la loteria i els repartiments d'equips es compten amb nombres combinatoris: hi ha C(49, 6) = 13 983 816 combinacions de la Primitiva.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Triangle_de_Tartaglia" target="_blank" rel="noopener" hreflang="ca">Triangle de Tartaglia (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Binomi_de_Newton" target="_blank" rel="noopener" hreflang="ca">Binomi de Newton (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Tri%C3%A1ngulo_de_Pascal" target="_blank" rel="noopener" hreflang="es">Triángulo de Pascal (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Pascal%27s_triangle" target="_blank" rel="noopener" hreflang="en">Pascal's triangle (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

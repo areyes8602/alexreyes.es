@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/benford/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/benford/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Benford's law</h1>
       <p class="jc-intro">Choose a list of numbers and compare its first digits with Benford's law (the red dots).</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>In many lists of real data, the first digit is a 1 almost a third of the time and a 9 less than one time in twenty. Compare lists of numbers with Benford's law and find out which ones follow it.</dd></div>
+        <div><dt>What you'll discover</dt><dd>Why numbers that grow by multiplying prefer to start with 1, and how that is used to catch made-up data.</dd></div>
+        <div><dt>The maths</dt><dd>Frequencies and percentages, bar charts, powers, logarithms, scales.</dd></div>
+        <div><dt>Level and time</dt><dd>From 2nd ESO; logarithms, in 4th and BTL · 10 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="benford" class="jc-app bf">
       <div class="dn-eines">
@@ -89,6 +100,18 @@
       <dl class="gl-dades" id="bf-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> Choose «Powers of 2» with 1000 numbers. What percentage starts with 1? Does it look like Benford?
+          <details><summary>Show the answer</summary><p>Almost exactly 30 %, as the law says (30.1 %). Powers of 2 fit it better and better the more of them you take.</p></details></li>
+        <li><span class="jc-grau">Medium</span> Now «Random (1–999)». Does it follow the law? Why?
+          <details><summary>Show the answer</summary><p>No: each digit comes up about 11 % of the time (1/9), because from 1 to 999 there are exactly 111 numbers starting with each digit. Data within a fixed range don't follow Benford.</p></details></li>
+        <li><span class="jc-grau">Hard</span> If every price in a shop is doubled, what happens to the ones that started with 5, 6, 7, 8 or 9?
+          <details><summary>Show the answer</summary><p>They now start with 1 (for example 5 → 10, 9 → 18). For the distribution not to change when the units change, 1 must be as likely as 5, 6, 7, 8 and 9 together: log 2 ≈ 0.301 = log 10 − log 5.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>The law</summary>
       <ul>
@@ -99,6 +122,37 @@
         <li>Auditors use it to spot made-up figures: people who invent numbers tend to spread the first digit too evenly. It is a clue, not a proof.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>Where the logarithm comes from</h3>
+      <p>A positive number \(x\) starts with digit \(d\) when \(d\cdot10^k \le x < (d + 1)\cdot10^k\) for some \(k\), that is, when the fractional part of \(\log_{10}x\) lies between \(\log_{10}d\) and \(\log_{10}(d + 1)\). If that fractional part is spread uniformly between 0 and 1, the probability is the length of the interval: \[P(d) = \log_{10}(d + 1) - \log_{10}d = \log_{10}\!\left(1 + \frac1d\right).\] That gives 30.1 %, 17.6 %, 12.5 %, 9.7 %, 7.9 %, 6.7 %, 5.8 %, 5.1 % and 4.6 %.</p>
+      <h3>Why powers of 2 follow it</h3>
+      <p>\(\log_{10}2^n = n\log_{10}2\). Since \(\log_{10}2 \approx 0.30103\) is irrational, Weyl's equidistribution theorem says the fractional parts of \(n\log_{10}2\) are spread uniformly over \([0, 1)\). So the first digits of \(2^n\) follow Benford's law exactly in the long run. The same happens with Fibonacci, because \(F_n \approx \varphi^n/\sqrt5\) and \(\log_{10}\varphi\) is irrational.</p>
+      <h3>Scale invariance</h3>
+      <p>If a law for first digits doesn't change when all the data are multiplied by a constant (switching from euros to dollars), it must be Benford's (Pinkham, 1961). Multiplying by \(c\) shifts \(\log_{10}x\) by \(\log_{10}c\), and the only distribution of the fractional part unchanged by every shift is the uniform one.</p>
+      <h3>When to expect it</h3>
+      <p>It works well for data that span several orders of magnitude and are formed by multiplying factors (by the central limit theorem applied to logarithms, a product of many random factors has a widely spread logarithm). It doesn't apply to data in a narrow range, to assigned numbers or to data with fixed minimums or maximums.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>Tax offices, auditors and scientists use Benford's law as a warning sign: accounts or data that stray far from it may have been tampered with, although that alone is not proof.</p>
+      <p>Town populations, the areas of countries, share prices and physical constants follow it: data that span many orders of magnitude.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Benford%27s_law" target="_blank" rel="noopener" hreflang="en">Benford's law (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Ley_de_Benford" target="_blank" rel="noopener" hreflang="es">Ley de Benford (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Llei_de_Benford" target="_blank" rel="noopener" hreflang="ca">Llei de Benford (Viquipèdia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

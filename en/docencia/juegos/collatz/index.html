@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/collatz/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/collatz/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">The Collatz conjecture</h1>
       <p class="jc-intro">Pick a number. If it is even, halve it; if it is odd, multiply it by 3 and add 1. Repeat. The conjecture says you always end at 1, but nobody has proved it.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>A rule that fits on one line: if the number is even, halve it; if it's odd, multiply by 3 and add 1. Every number ever tried ends at 1, but nobody has managed to prove that it always happens.</dd></div>
+        <div><dt>What you'll discover</dt><dd>How the trajectories rise and fall, which numbers take longest and why a problem so easy to state is so hard.</dd></div>
+        <div><dt>The maths</dt><dd>Even and odd numbers, sequences defined by recurrence, graphs, conjectures and proofs.</dd></div>
+        <div><dt>Level and time</dt><dd>From 1st ESO · 10 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="collatz" class="jc-app cz">
       <div class="dn-eines">
@@ -103,6 +114,18 @@
       </section>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> Work out 7 by hand. How many steps does it take to reach 1? How high does it go?
+          <details><summary>Show the answer</summary><p>7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1: 16 steps, and it climbs to 52.</p></details></li>
+        <li><span class="jc-grau">Medium</span> Try 64 and 63. Why does one come straight down and the other doesn't?
+          <details><summary>Show the answer</summary><p>64 = 2⁶ comes down in 6 steps, halving every time. 63 takes 107 steps and climbs to 9232, because being odd it goes up, and what comes out is odd again after a single halving.</p></details></li>
+        <li><span class="jc-grau">Hard</span> If n is odd, is 3n + 1 even or odd? What does that mean for the next step?
+          <details><summary>Show the answer</summary><p>Always even: an odd number times 3 is odd, and plus 1 is even. So after going up you always halve at least once: an odd step multiplies by roughly 3/2, not 3.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>To find out more</summary>
       <ul>
@@ -112,6 +135,42 @@
         <li>This site has notes on Collatz: <a href="/en/notas/anillo-de-collatz/">The Collatz ring</a> · <a href="/en/notas/fibonacci-collatz/">Fibonacci and Collatz</a>.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>The rule, written as a function</h3>
+      <p>\[T(n) = \begin{cases} n/2 & \text{if } n \text{ is even},\\ 3n + 1 & \text{if } n \text{ is odd}.\end{cases}\] The conjecture says that for every \(n \ge 1\) there is a \(k\) with \(T^k(n) = 1\). Since \(3n + 1\) is even when \(n\) is odd, people often use the accelerated version \(T(n) = \tfrac{3n + 1}{2}\) for odd \(n\).</p>
+      <h3>Why it «ought» to be true</h3>
+      <p>A probabilistic argument, which is not a proof: after an odd step you halve once for sure, again with probability \(\tfrac12\), again with \(\tfrac14\)… On average you halve twice for every multiplication by 3. The average factor per cycle is \(\tfrac{3}{4} < 1\), so «on average» trajectories go down. The trouble is that a particular number need not behave like the average.</p>
+      <h3>What is known</h3>
+      <ul>
+        <li>It has been checked by computer for every number up to more than \(2^{68} \approx 3\cdot10^{20}\).</li>
+        <li>Riho Terras (1976) proved that almost all numbers (in density) eventually drop below their starting value.</li>
+        <li>Terence Tao (2019) proved that almost all trajectories reach values as small as you like compared with the start: «almost all almost finish».</li>
+        <li>If there were a cycle other than \(1 \to 4 \to 2 \to 1\), it would have to be extremely long: many billions of terms.</li>
+      </ul>
+      <h3>The tree backwards</h3>
+      <p>Looking backwards, each \(m\) comes from \(2m\) and, if \(m \equiv 4 \pmod 6\), also from \(\tfrac{m - 1}{3}\). The conjecture says that this tree, rooted at 1, contains every natural number. The notes on Collatz on this site study structures of this kind.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>It's a perfect example of what a conjecture is: something checked in trillions of cases that we still don't know is true. A single counterexample would bring it down.</p>
+      <p>This site has two notes on Collatz, and it's one of its author's research topics, with a paper on arXiv.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Collatz_conjecture" target="_blank" rel="noopener" hreflang="en">Collatz conjecture (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Conjetura_de_Collatz" target="_blank" rel="noopener" hreflang="es">Conjetura de Collatz (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Conjectura_de_Collatz" target="_blank" rel="noopener" hreflang="ca">Conjectura de Collatz (Viquipèdia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

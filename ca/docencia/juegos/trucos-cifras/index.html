@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/trucos-cifras/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/trucos-cifras/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Trucs amb xifres</h1>
       <p class="jc-intro">Prova els tres trucs i després obre l'explicació.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Tres trucs de màgia amb nombres: un que sempre dona 1089, unes cartes que endevinen el nombre que penses i un nombre que, multiplicat, repeteix les seves xifres en un altre ordre. Primer sorprenen; després, s'entenen.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Que darrere de cada truc hi ha àlgebra senzilla o el sistema binari, i com inventar trucs propis.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Valor posicional, àlgebra amb lletres, sistema binari, fraccions i decimals periòdics.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 1r d'ESO; l'àlgebra, des de 2n · 15 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="trucs" class="jc-app tr" data-tab="mil">
       <div class="dn-eines">
@@ -100,6 +111,18 @@
       <p class="kb-msg" id="tr-msg" role="status"></p>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Fes el truc del 1089 amb 532. Quina resta surt? I la suma final?
+          <details><summary>Veure la resposta</summary><p>532 − 235 = 297, i 297 + 792 = 1089. Amb qualsevol nombre de tres xifres la primera i l'última xifra del qual es diferenciïn almenys en 2 surt el mateix.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Pensa el 45. A quines cartes és? Com l'endevina el truc?
+          <details><summary>Veure la resposta</summary><p>A les cartes que comencen per 32, 8, 4 i 1, perquè 45 = 32 + 8 + 4 + 1, que en binari és 101101. El truc suma el primer nombre de cada carta triada.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Multiplica 142857 per 2, 3 i 7. Què passa?
+          <details><summary>Veure la resposta</summary><p>142857 · 2 = 285714 i 142857 · 3 = 428571: les mateixes xifres en el mateix ordre circular. Però 142857 · 7 = 999999, perquè 1/7 = 0,142857… i 7 · 1/7 = 1 = 0,999999…</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Com funcionen</summary>
       <ul>
@@ -108,6 +131,34 @@
         <li>142857 és el període d'1/7 = 0,142857142857… En multiplicar-lo per 2, 3, 4, 5 o 6 surten les mateixes xifres rotades, perquè 2/7, 3/7… tenen el mateix període començant en un altre lloc. Per 7 dona 999999.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>El 1089 amb àlgebra</h3>
+      <p>Si el nombre és \(\overline{abc} = 100a + 10b + c\) amb \(a > c\), en restar \(\overline{cba}\) queda \[99(a - c).\] Amb \(d = a - c\) entre 2 i 9, el resultat és \(99d = 100(d - 1) + 10\cdot9 + (10 - d)\): les seves xifres són \(d - 1,\ 9,\ 10 - d\). En girar-lo i sumar: \[100(d - 1) + 90 + (10 - d) + 100(10 - d) + 90 + (d - 1) = 900 + 180 + 9 = 1089.\] No depèn de \(d\). (Si \(a - c = 1\), la resta dona 099 i cal escriure-la amb el zero davant perquè funcioni.)</p>
+      <h3>Les cartes i el binari</h3>
+      <p>Tot nombre entre 1 i 63 s'escriu d'una sola manera com a suma de potències de 2 diferents: \(n = \sum_i b_i 2^i\) amb \(b_i \in \{0, 1\}\). La carta \(i\) conté els nombres amb \(b_i = 1\), i el seu primer nombre és \(2^i\). Dir a quines cartes és \(n\) és donar-ne les xifres binàries; sumar els primers nombres és passar-lo a decimal.</p>
+      <h3>142857 i el període d'1/7</h3>
+      <p>Com que \(10^6 \equiv 1 \pmod 7\), \(\tfrac17 = \tfrac{142857}{999999}\), és a dir, \(142857 = \tfrac{10^6 - 1}{7}\). Multiplicar per \(k = 1, \dots, 6\) dona \(\tfrac{k}{7}\cdot999999\), i \(\tfrac k7\) té el mateix període que \(\tfrac17\) començant en una altra xifra, perquè \(10\) genera tots els residus mòdul 7 (\(10^1, \dots, 10^6\) donen \(3, 2, 6, 4, 5, 1\)): \(\tfrac{k}{7} = 10^j\cdot\tfrac17 - \text{enter}\). Els primers \(p\) en què 10 té aquesta propietat (17, 19, 23, 29…) donen altres nombres cíclics, com \(\tfrac{10^{16} - 1}{17} = 0588235294117647\).</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Els ordinadors ho guarden tot en binari, com les cartes: cada carta és un bit (sí o no), i amb 6 cartes es distingeixen 2⁶ = 64 nombres.</p>
+      <p>Els trucs d'aquest tipus són una manera excel·lent d'introduir l'àlgebra: «pensa un nombre» és justament fer servir una lletra.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Sistema_binario" target="_blank" rel="noopener" hreflang="es">Sistema binario (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Cyclic_number" target="_blank" rel="noopener" hreflang="en">Cyclic number (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/pi/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/pi/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">π de muchas maneras</h1>
       <p class="jc-intro">Lanza puntos al azar, aumenta los lados de los polígonos o suma términos de una serie, y mira cuántas cifras de π consigues.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Tres maneras de calcular π: lanzar puntos al azar, encerrar el círculo entre polígonos como Arquímedes y sumar series infinitas. Todas llegan, pero a velocidades muy distintas.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>De dónde salen las cifras de π y por qué unos métodos ganan una cifra en cada paso y otros necesitan millones de intentos.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Área del círculo, polígonos regulares, probabilidad, series, error y convergencia.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 2.º de ESO; las series, en BTL · 15 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="pi" class="jc-app pi" data-tab="mc">
       <div class="dn-eines">
@@ -99,6 +110,18 @@
       <dl class="gl-dades" id="pi-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> «Al azar»: lanza 1000 puntos. ¿Cuántas cifras de π aciertas? ¿Y si lanzas 10 veces más?
+          <details><summary>Ver la respuesta</summary><p>Con 1000 puntos el error típico es de unas 5 centésimas, así que solo se acierta el 3 y a veces el 3,1. Para ganar una cifra hay que multiplicar los puntos por 100, porque el error baja como 1/√N: con 10 veces más, el error solo se divide entre 3,2.</p></details></li>
+        <li><span class="jc-grau">Medio</span> «Arquímedes»: pon 96 lados, como él. ¿Entre qué dos números queda π?
+          <details><summary>Ver la respuesta</summary><p>El polígono de dentro da 3,1410… y el de fuera 3,1427…, así que π está entre los dos. Arquímedes, haciendo las cuentas a mano y redondeando siempre hacia el lado seguro, escribió 3 + 10/71 < π < 3 + 1/7.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> «Series»: suma 10 términos con Leibniz y 10 con Nilakantha. ¿Cuál se acerca más?
+          <details><summary>Ver la respuesta</summary><p>Nilakantha, con mucha diferencia: con 10 términos da 3,1414, y Leibniz aún va por 3,04. Con Leibniz hacen falta unos 1000 términos para acertar 3,14, porque el error es más o menos 1/N; con Nilakantha baja como 1/N³.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Tres maneras de atrapar π</summary>
       <ul>
@@ -108,6 +131,37 @@
         <li>John Wallis encontró en 1655 un producto infinito: π/2 = (2·2)/(1·3) · (4·4)/(3·5) · (6·6)/(5·7) · … La serie de Nilakantha (siglo XV), 3 + 4/(2·3·4) − 4/(4·5·6) + …, va mucho más deprisa.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Montecarlo: cuánto se equivoca</h3>
+      <p>Cada punto cae en el cuarto de círculo con probabilidad \(p = \tfrac\pi4\). Si de \(N\) puntos caen \(K\), la estimación es \(\hat\pi = 4K/N\). Como \(K\) sigue una binomial, \[\sigma(\hat\pi) = 4\sqrt{\frac{p(1 - p)}{N}} \approx \frac{1{,}64}{\sqrt N}.\] Con \(N = 1000\), \(\sigma \approx 0{,}052\); con \(N = 10^6\), \(\approx 0{,}0016\). Cada cifra nueva cuesta multiplicar \(N\) por 100.</p>
+      <h3>Arquímedes: doblar los lados</h3>
+      <p>Con un círculo de diámetro 1, el perímetro del polígono inscrito de \(n\) lados es \(b_n = n\sin\frac\pi n\) y el del circunscrito, \(a_n = n\tan\frac\pi n\), y \(b_n < \pi < a_n\). Al doblar los lados no hace falta trigonometría: \[a_{2n} = \frac{2a_n b_n}{a_n + b_n},\qquad b_{2n} = \sqrt{a_{2n}\, b_n}.\] Empezando por el hexágono (\(a_6 = 2\sqrt3\), \(b_6 = 3\)) y doblando cuatro veces se llega a 96 lados. El error baja a la cuarta parte cada vez que se doblan los lados.</p>
+      <h3>De dónde sale la serie de Leibniz</h3>
+      <p>Para \(|x| < 1\), \(\frac{1}{1 + x^2} = 1 - x^2 + x^4 - \cdots\). Integrando de 0 a \(x\): \[\arctan x = x - \frac{x^3}{3} + \frac{x^5}{5} - \cdots,\] y con \(x = 1\), \(\tfrac\pi4 = 1 - \tfrac13 + \tfrac15 - \cdots\). Es una serie alternada: el error después de \(N\) términos es menor que el primer término que falta, \(\tfrac{4}{2N + 1}\).</p>
+      <h3>Más deprisa</h3>
+      <p>En la de Nilakantha, \(\pi = 3 + \tfrac{4}{2\cdot3\cdot4} - \tfrac{4}{4\cdot5\cdot6} + \cdots\), los términos bajan como \(1/k^3\). Mucho mejor es la fórmula de Machin (1706), \[\frac\pi4 = 4\arctan\frac15 - \arctan\frac1{239},\] con la que calculó 100 cifras a mano: con \(x = 1/5\) cada término de la serie es unas 25 veces menor que el anterior. Los récords actuales (cientos de billones de cifras) usan series del tipo de Ramanujan, que ganan unas 14 cifras por término.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Cualquier cálculo con círculos, esferas, ondas o rotaciones usa π: desde fabricar una rueda o una lata hasta los cálculos de las órbitas de la NASA, que con 15 decimales ya tienen precisión de sobra.</p>
+      <p>Calcular billones de cifras de π se usa para poner a prueba superordenadores y discos: un solo error en una cifra delata un fallo del equipo.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/N%C3%BAmero_%CF%80" target="_blank" rel="noopener" hreflang="es">Número π (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Nombre_%CF%80" target="_blank" rel="noopener" hreflang="ca">Nombre π (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Approximations_of_%CF%80" target="_blank" rel="noopener" hreflang="en">Approximations of π (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

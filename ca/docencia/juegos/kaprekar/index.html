@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/kaprekar/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/kaprekar/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">La constant de Kaprekar</h1>
       <p class="jc-intro">Escriu un nombre de quatre xifres (que no siguin totes iguals) i mira com arriba a 6174.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Ordena les xifres d'un nombre de més gran a més petita, resta-li el mateix nombre ordenat al revés i repeteix. Amb quatre xifres, comencis on comencis, sempre acabes a 6174, i en 7 passos com a molt.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Per què el procés s'estabilitza, què té d'especial el 6174 i què passa amb altres quantitats de xifres.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Valor posicional, restes, múltiples de 9, processos iteratius i punts fixos.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 1r d'ESO; l'explicació, des de 3r · 10 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="kaprekar" class="jc-app kp">
       <div class="dn-eines">
@@ -90,6 +101,18 @@
       <div class="kp-hist" id="kp-hist"></div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Comença amb 3524. Quants passos triga a arribar a 6174?
+          <details><summary>Veure la resposta</summary><p>3: 5432 − 2345 = 3087; 8730 − 0378 = 8352; 8532 − 2358 = 6174. I a partir d'aquí es queda quiet: 7641 − 1467 = 6174.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Fes diverses restes i fixa't en els resultats. Per què tots són múltiples de 9?
+          <details><summary>Veure la resposta</summary><p>Un nombre i el mateix amb les xifres canviades d'ordre tenen la mateixa suma de xifres, així que deixen el mateix residu en dividir entre 9. La seva diferència deixa residu 0: és múltiple de 9. 6174 = 9 · 686.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Canvia a 3 xifres i prova amb 721. On acaba?
+          <details><summary>Veure la resposta</summary><p>A 495: 721 − 127 = 594; 954 − 459 = 495; i 954 − 459 = 495 un altre cop. Amb 3 xifres s'arriba a 495 en 6 passos com a molt.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>La curiositat</summary>
       <ul>
@@ -99,6 +122,37 @@
         <li>Amb 2 o 5 xifres no hi ha cap nombre fix: el procés cau en cicles. Amb 6 xifres n'hi ha dos, 549945 i 631764.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>La resta en xifres</h3>
+      <p>Si les xifres ordenades són \(a \ge b \ge c \ge d\), el nombre gran és \(1000a + 100b + 10c + d\) i el petit \(1000d + 100c + 10b + a\). La seva diferència és \[999(a - d) + 90(b - c).\] Només depèn de dos nombres: \(a - d\) (d'1 a 9) i \(b - c\) (de 0 a \(a - d\)). Així que, després del primer pas, només hi ha unes poques desenes de resultats possibles, i es poden comprovar tots.</p>
+      <h3>Per què 6174 és fix</h3>
+      <p>Perquè el resultat tingui les mateixes xifres \(a, b, c, d\) que el nombre de partida cal resoldre un sistema petit. L'única solució amb xifres no totes iguals és \(a = 7,\ b = 6,\ c = 4,\ d = 1\): \(999\cdot6 + 90\cdot2 = 5994 + 180 = 6174\). Revisant els 54 parells \((a - d,\ b - c)\) possibles es veu que tots arriben a 6174 en 7 passos com a molt.</p>
+      <h3>Múltiples de 9</h3>
+      <p>Com que \(10 \equiv 1 \pmod 9\), un nombre és congruent amb la suma de les seves xifres mòdul 9. Un nombre i qualsevol reordenació tenen la mateixa suma de xifres, així que la seva diferència és múltiple de 9. Ho confirma la fórmula: \(999(a - d) + 90(b - c)\) és múltiple de 9.</p>
+      <h3>Amb altres xifres</h3>
+      <p>Amb tres xifres la diferència és \(99(a - c)\), i el punt fix és \(495 = 99 \cdot 5\). Amb dues xifres la diferència és \(9(a - b)\) i el procés cau al cicle \(09 \to 81 \to 63 \to 27 \to 45 \to 09\). Amb cinc xifres no hi ha punt fix; amb sis n'hi ha dos, 549945 i 631764; amb set, cap.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Els processos que es repeteixen fins a quedar-se quiets (punts fixos) són darrere de molts algorismes: el de Google per ordenar pàgines, els que calculen arrels quadrades en una calculadora o els que troben l'equilibri d'un sistema.</p>
+      <p>Els comptes d'aquest joc entrenen el càlcul mental amb restes portant-ne, un dels errors més freqüents a l'ESO.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Constant_de_Kaprekar" target="_blank" rel="noopener" hreflang="ca">Constant de Kaprekar (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Constante_de_Kaprekar" target="_blank" rel="noopener" hreflang="es">Constante de Kaprekar (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/6174" target="_blank" rel="noopener" hreflang="en">6174 (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

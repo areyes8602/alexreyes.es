@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/kaprekar/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/kaprekar/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Kaprekar's constant</h1>
       <p class="jc-intro">Type a four-digit number (not all digits equal) and watch it reach 6174.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>Arrange the digits of a number from largest to smallest, subtract the same digits in reverse order and repeat. With four digits, wherever you start you always end up at 6174, in at most 7 steps.</dd></div>
+        <div><dt>What you'll discover</dt><dd>Why the process settles down, what is special about 6174 and what happens with other numbers of digits.</dd></div>
+        <div><dt>The maths</dt><dd>Place value, subtraction, multiples of 9, iterative processes and fixed points.</dd></div>
+        <div><dt>Level and time</dt><dd>From 1st ESO; the explanation, from 3rd · 10 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="kaprekar" class="jc-app kp">
       <div class="dn-eines">
@@ -90,6 +101,18 @@
       <div class="kp-hist" id="kp-hist"></div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> Start with 3524. How many steps does it take to reach 6174?
+          <details><summary>Show the answer</summary><p>3: 5432 − 2345 = 3087; 8730 − 0378 = 8352; 8532 − 2358 = 6174. And from then on it stays put: 7641 − 1467 = 6174.</p></details></li>
+        <li><span class="jc-grau">Medium</span> Do several subtractions and look at the results. Why are they all multiples of 9?
+          <details><summary>Show the answer</summary><p>A number and the same digits in a different order have the same digit sum, so they leave the same remainder on division by 9. Their difference leaves remainder 0: it's a multiple of 9. 6174 = 9 · 686.</p></details></li>
+        <li><span class="jc-grau">Hard</span> Switch to 3 digits and try 721. Where does it end?
+          <details><summary>Show the answer</summary><p>At 495: 721 − 127 = 594; 954 − 459 = 495; and 954 − 459 = 495 again. With 3 digits you reach 495 in at most 6 steps.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>The curiosity</summary>
       <ul>
@@ -99,6 +122,37 @@
         <li>With 2 or 5 digits there is no fixed number: the process falls into cycles. With 6 digits there are two, 549945 and 631764.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>The subtraction in digits</h3>
+      <p>If the sorted digits are \(a \ge b \ge c \ge d\), the large number is \(1000a + 100b + 10c + d\) and the small one \(1000d + 100c + 10b + a\). Their difference is \[999(a - d) + 90(b - c).\] It depends on just two numbers: \(a - d\) (1 to 9) and \(b - c\) (0 to \(a - d\)). So after the first step there are only a few dozen possible results, and they can all be checked.</p>
+      <h3>Why 6174 is fixed</h3>
+      <p>For the result to have the same digits \(a, b, c, d\) as the starting number you need to solve a small system. The only solution with digits not all equal is \(a = 7,\ b = 6,\ c = 4,\ d = 1\): \(999\cdot6 + 90\cdot2 = 5994 + 180 = 6174\). Going through the 54 possible pairs \((a - d,\ b - c)\) shows that they all reach 6174 in at most 7 steps.</p>
+      <h3>Multiples of 9</h3>
+      <p>Since \(10 \equiv 1 \pmod 9\), a number is congruent to its digit sum modulo 9. A number and any rearrangement of it have the same digit sum, so their difference is a multiple of 9. The formula confirms it: \(999(a - d) + 90(b - c)\) is a multiple of 9.</p>
+      <h3>With other numbers of digits</h3>
+      <p>With three digits the difference is \(99(a - c)\), and the fixed point is \(495 = 99 \cdot 5\). With two digits the difference is \(9(a - b)\) and the process falls into the cycle \(09 \to 81 \to 63 \to 27 \to 45 \to 09\). With five digits there is no fixed point; with six there are two, 549945 and 631764; with seven, none.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>Processes repeated until they stop changing (fixed points) are behind many algorithms: Google's for ranking pages, those that compute square roots in a calculator and those that find the equilibrium of a system.</p>
+      <p>The calculations in this game train mental subtraction with borrowing, one of the most common sources of mistakes in secondary school.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/6174" target="_blank" rel="noopener" hreflang="en">6174 (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Constante_de_Kaprekar" target="_blank" rel="noopener" hreflang="es">Constante de Kaprekar (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Constant_de_Kaprekar" target="_blank" rel="noopener" hreflang="ca">Constant de Kaprekar (Viquipèdia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/trucos-cifras/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/trucos-cifras/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Number tricks</h1>
       <p class="jc-intro">Try the three tricks, then open the explanation.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>Three number tricks: one that always gives 1089, some cards that guess the number you're thinking of and a number that, when multiplied, repeats its digits in another order. First they surprise you; then you understand them.</dd></div>
+        <div><dt>What you'll discover</dt><dd>That behind each trick there is simple algebra or the binary system, and how to invent your own tricks.</dd></div>
+        <div><dt>The maths</dt><dd>Place value, algebra with letters, the binary system, fractions and recurring decimals.</dd></div>
+        <div><dt>Level and time</dt><dd>From 1st ESO; the algebra, from 2nd · 15 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="trucs" class="jc-app tr" data-tab="mil">
       <div class="dn-eines">
@@ -100,6 +111,18 @@
       <p class="kb-msg" id="tr-msg" role="status"></p>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> Do the 1089 trick with 532. What does the subtraction give? And the final sum?
+          <details><summary>Show the answer</summary><p>532 − 235 = 297, and 297 + 792 = 1089. Any three-digit number whose first and last digits differ by at least 2 gives the same.</p></details></li>
+        <li><span class="jc-grau">Medium</span> Think of 45. Which cards is it on? How does the trick guess it?
+          <details><summary>Show the answer</summary><p>On the cards starting with 32, 8, 4 and 1, because 45 = 32 + 8 + 4 + 1, which is 101101 in binary. The trick adds the first number of each chosen card.</p></details></li>
+        <li><span class="jc-grau">Hard</span> Multiply 142857 by 2, 3 and 7. What happens?
+          <details><summary>Show the answer</summary><p>142857 · 2 = 285714 and 142857 · 3 = 428571: the same digits in the same circular order. But 142857 · 7 = 999999, because 1/7 = 0.142857… and 7 · 1/7 = 1 = 0.999999…</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>How they work</summary>
       <ul>
@@ -108,6 +131,34 @@
         <li>142857 is the repeating block of 1/7 = 0.142857142857… Multiplying it by 2, 3, 4, 5 or 6 gives the same digits rotated, because 2/7, 3/7… have the same block starting elsewhere. Times 7 gives 999999.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>1089 with algebra</h3>
+      <p>If the number is \(\overline{abc} = 100a + 10b + c\) with \(a > c\), subtracting \(\overline{cba}\) leaves \[99(a - c).\] With \(d = a - c\) between 2 and 9, the result is \(99d = 100(d - 1) + 10\cdot9 + (10 - d)\): its digits are \(d - 1,\ 9,\ 10 - d\). Reversing and adding: \[100(d - 1) + 90 + (10 - d) + 100(10 - d) + 90 + (d - 1) = 900 + 180 + 9 = 1089.\] It doesn't depend on \(d\). (If \(a - c = 1\), the subtraction gives 099, which must be written with the leading zero for it to work.)</p>
+      <h3>The cards and binary</h3>
+      <p>Every number from 1 to 63 can be written in exactly one way as a sum of distinct powers of 2: \(n = \sum_i b_i 2^i\) with \(b_i \in \{0, 1\}\). Card \(i\) holds the numbers with \(b_i = 1\), and its first number is \(2^i\). Saying which cards \(n\) is on gives its binary digits; adding the first numbers converts it back to decimal.</p>
+      <h3>142857 and the period of 1/7</h3>
+      <p>Since \(10^6 \equiv 1 \pmod 7\), \(\tfrac17 = \tfrac{142857}{999999}\), that is, \(142857 = \tfrac{10^6 - 1}{7}\). Multiplying by \(k = 1, \dots, 6\) gives \(\tfrac{k}{7}\cdot999999\), and \(\tfrac k7\) has the same period as \(\tfrac17\) starting at another digit, because 10 generates every remainder modulo 7 (\(10^1, \dots, 10^6\) give \(3, 2, 6, 4, 5, 1\)): \(\tfrac{k}{7} = 10^j\cdot\tfrac17 - \text{integer}\). The primes \(p\) for which 10 has this property (17, 19, 23, 29…) give other cyclic numbers, such as \(\tfrac{10^{16} - 1}{17} = 0588235294117647\).</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>Computers store everything in binary, like the cards: each card is a bit (yes or no), and with 6 cards you can tell 2⁶ = 64 numbers apart.</p>
+      <p>Tricks like these are a great way into algebra: «think of a number» is exactly what using a letter means.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Cyclic_number" target="_blank" rel="noopener" hreflang="en">Cyclic number (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Sistema_binario" target="_blank" rel="noopener" hreflang="es">Sistema binario (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

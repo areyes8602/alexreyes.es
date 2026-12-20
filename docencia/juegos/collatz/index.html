@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/collatz/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/collatz/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">La conjetura de Collatz</h1>
       <p class="jc-intro">Elige un número. Si es par, divídelo entre 2; si es impar, multiplícalo por 3 y súmale 1. Repite. La conjetura dice que siempre se acaba en 1, pero nadie lo ha demostrado.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Una regla que cabe en una línea: si el número es par, divídelo entre 2; si es impar, multiplícalo por 3 y súmale 1. Todos los números que se han probado acaban en 1, pero nadie ha conseguido demostrar que pase siempre.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Cómo suben y bajan las trayectorias, qué números tardan más y por qué un problema tan fácil de enunciar es tan difícil.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Números pares e impares, sucesiones definidas por recurrencia, gráficas, conjeturas y demostraciones.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 1.º de ESO · 10 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="collatz" class="jc-app cz">
       <div class="dn-eines">
@@ -104,6 +115,18 @@
       </section>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Haz a mano el 7. ¿Cuántos pasos tarda en llegar a 1? ¿Hasta dónde sube?
+          <details><summary>Ver la respuesta</summary><p>7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1: 16 pasos, y sube hasta 52.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Prueba con 64 y con 63. ¿Por qué uno baja enseguida y el otro no?
+          <details><summary>Ver la respuesta</summary><p>64 = 2⁶ baja en 6 pasos, dividiendo siempre entre 2. 63 tarda 107 pasos y sube hasta 9232, porque al ser impar sube, y lo que sale vuelve a ser impar tras dividir una vez.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Si n es impar, ¿3n + 1 es par o impar? ¿Qué quiere decir eso para el paso siguiente?
+          <details><summary>Ver la respuesta</summary><p>Siempre par: un impar por 3 es impar, y más 1 es par. Así que después de subir siempre se divide al menos una vez: un paso impar multiplica más o menos por 3/2, no por 3.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Para saber más</summary>
       <ul>
@@ -113,6 +136,42 @@
         <li>En esta web hay notas sobre Collatz: <a href="/notas/anillo-de-collatz/">El anillo de Collatz</a> · <a href="/notas/fibonacci-collatz/">Fibonacci y Collatz</a>.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>La regla, escrita como función</h3>
+      <p>\[T(n) = \begin{cases} n/2 & \text{si } n \text{ es par},\\ 3n + 1 & \text{si } n \text{ es impar}.\end{cases}\] La conjetura dice que para todo \(n \ge 1\) existe un \(k\) con \(T^k(n) = 1\). Como \(3n + 1\) es par cuando \(n\) es impar, se suele usar la versión acelerada \(T(n) = \tfrac{3n + 1}{2}\) para \(n\) impar.</p>
+      <h3>Por qué «debería» ser cierta</h3>
+      <p>Un argumento de probabilidad, que no es una demostración: después de un paso impar se divide entre 2 una vez seguro, otra vez con probabilidad \(\tfrac12\), otra con \(\tfrac14\)… De media se divide entre 2 dos veces por cada multiplicación por 3. El factor medio por ciclo es \(\tfrac{3}{4} < 1\), así que «en promedio» las trayectorias bajan. El problema es que un número concreto no tiene por qué comportarse como el promedio.</p>
+      <h3>Lo que se sabe</h3>
+      <ul>
+        <li>Se ha comprobado por ordenador para todos los números hasta más de \(2^{68} \approx 3\cdot10^{20}\).</li>
+        <li>Riho Terras (1976) probó que casi todos los números (en densidad) bajan alguna vez por debajo de su valor inicial.</li>
+        <li>Terence Tao (2019) probó que casi todas las trayectorias llegan a valores tan pequeños como se quiera comparados con el inicial: «casi todas casi acaban».</li>
+        <li>Si hubiera un ciclo distinto de \(1 \to 4 \to 2 \to 1\), tendría que ser larguísimo: de muchos miles de millones de términos.</li>
+      </ul>
+      <h3>El árbol al revés</h3>
+      <p>Mirado hacia atrás, cada \(m\) viene de \(2m\) y, si \(m \equiv 4 \pmod 6\), también de \(\tfrac{m - 1}{3}\). La conjetura dice que este árbol, que empieza en 1, contiene a todos los números naturales. Las notas de esta web sobre Collatz estudian este tipo de estructuras.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Es un ejemplo perfecto para entender qué es una conjetura: algo que se ha comprobado en trillones de casos y aun así no se sabe si es verdad. Con un solo contraejemplo caería.</p>
+      <p>En esta web hay dos notas sobre Collatz, y es un tema de investigación de su autor, con un artículo en arXiv.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Conjetura_de_Collatz" target="_blank" rel="noopener" hreflang="es">Conjetura de Collatz (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Conjectura_de_Collatz" target="_blank" rel="noopener" hreflang="ca">Conjectura de Collatz (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Collatz_conjecture" target="_blank" rel="noopener" hreflang="en">Collatz conjecture (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

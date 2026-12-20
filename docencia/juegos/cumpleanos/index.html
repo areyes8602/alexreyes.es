@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/cumpleanos/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/cumpleanos/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">La paradoja del cumpleaños</h1>
       <p class="jc-intro">En un grupo de n personas, ¿qué probabilidad hay de que dos cumplan años el mismo día? Con 23 ya pasa del 50 %, y con 50, del 97 %.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>¿Cuántas personas hacen falta para que sea más probable que no que dos cumplan años el mismo día? La intuición dice que unas 180, pero bastan 23. Compruébalo con grupos al azar o con tu propia clase.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Por qué nuestra intuición falla con las coincidencias y cómo se calcula una probabilidad pasando por el suceso contrario.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Probabilidad, regla del producto, suceso contrario, combinaciones de parejas, simulación.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 3.º de ESO · 15 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="aniversari" class="jc-app an">
       <div class="dn-eines">
@@ -96,6 +107,18 @@
       <p class="an-sim" id="an-sim"></p>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Pon 23 personas y pulsa «Simular 1000». ¿En qué porcentaje de grupos coinciden dos?
+          <details><summary>Ver la respuesta</summary><p>En la mitad, más o menos: la probabilidad exacta es 50,7 %. Con 30 personas sube al 70,6 % y con 50, al 97 %.</p></details></li>
+        <li><span class="jc-grau">Medio</span> ¿Cuántas personas hacen falta para tener un 99 % de probabilidad?
+          <details><summary>Ver la respuesta</summary><p>57. A partir de 70 la probabilidad pasa del 99,9 %.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> En un grupo de 23, ¿qué probabilidad hay de que alguien cumpla años el mismo día que tú?
+          <details><summary>Ver la respuesta</summary><p>Mucho menos: 1 − (364/365)²² ≈ 5,9 %. La paradoja sale porque no importa qué pareja coincida, y con 23 personas hay 253 parejas.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Por qué son tan pocas</summary>
       <ul>
@@ -105,6 +128,38 @@
         <li>En clase: apuntad los cumpleaños de todos y comprobad si coincide alguno; con 25 o 30 alumnos es más probable que sí.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>La cuenta exacta</h3>
+      <p>Con 365 días igual de probables, la probabilidad de que \(n\) personas cumplan años en días distintos es \[\bar p(n) = \frac{365}{365}\cdot\frac{364}{365}\cdots\frac{365 - n + 1}{365} = \frac{365!}{(365 - n)!\,365^n},\] y la de alguna coincidencia, \(p(n) = 1 - \bar p(n)\). Para \(n = 23\), \(\bar p \approx 0{,}493\) y \(p \approx 0{,}507\).</p>
+      <h3>Una aproximación que explica el 23</h3>
+      <p>Como \(1 - x \approx e^{-x}\) para \(x\) pequeño, \[\bar p(n) = \prod_{k=0}^{n-1}\left(1 - \frac{k}{365}\right) \approx e^{-\frac{0 + 1 + \cdots + (n - 1)}{365}} = e^{-\frac{n(n - 1)}{2\cdot365}}.\] El exponente es el número de parejas dividido entre 365. Para que \(\bar p = \tfrac12\) hace falta \(\tfrac{n(n - 1)}{730} \approx \ln 2\), es decir, \(n \approx \sqrt{730\ln2} \approx 22{,}5\). En general, con \(N\) días posibles la mitad se alcanza hacia \(n \approx 1{,}18\sqrt N\).</p>
+      <h3>Coincidir con alguien concreto</h3>
+      <p>Que alguno de los otros \(n - 1\) cumpla el mismo día que tú tiene probabilidad \(1 - \left(\tfrac{364}{365}\right)^{n-1}\), que crece casi linealmente: hace falta \(n \approx 254\) para llegar al 50 %. La diferencia entre las dos preguntas es la diferencia entre \(n\) y \(\tbinom n2\).</p>
+      <h3>Si los días no son igual de probables</h3>
+      <p>Se puede demostrar que, si los nacimientos no se reparten por igual, la probabilidad de coincidencia solo puede subir: la distribución uniforme es la que menos coincidencias da. Por eso el 23 es un máximo para la vida real.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Los informáticos la tienen en cuenta en seguridad: es el «ataque del cumpleaños», que busca dos documentos con la misma huella digital (hash) mucho antes de lo que parece.</p>
+      <p>Explica por qué nos sorprenden tanto las coincidencias: encontrarse a un conocido de viaje es improbable para una persona concreta, pero muy probable que le pase a alguien.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Paradoja_del_cumplea%C3%B1os" target="_blank" rel="noopener" hreflang="es">Paradoja del cumpleaños (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Problema_dels_aniversaris" target="_blank" rel="noopener" hreflang="ca">Problema dels aniversaris (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Atac_d'aniversari" target="_blank" rel="noopener" hreflang="ca">Atac d'aniversari (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Birthday_problem" target="_blank" rel="noopener" hreflang="en">Birthday problem (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

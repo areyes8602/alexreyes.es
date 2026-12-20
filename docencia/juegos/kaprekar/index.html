@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/kaprekar/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/kaprekar/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">La constante de Kaprekar</h1>
       <p class="jc-intro">Escribe un número de cuatro cifras (que no sean todas iguales) y mira cómo llega a 6174.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Ordena las cifras de un número de mayor a menor, réstale el mismo número ordenado al revés y repite. Con cuatro cifras, empieces donde empieces, siempre acabas en 6174, y en 7 pasos como mucho.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Por qué el proceso se estabiliza, qué tiene de especial el 6174 y qué pasa con otras cantidades de cifras.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Valor posicional, restas, múltiplos de 9, procesos iterativos y puntos fijos.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 1.º de ESO; la explicación, desde 3.º · 10 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="kaprekar" class="jc-app kp">
       <div class="dn-eines">
@@ -91,6 +102,18 @@
       <div class="kp-hist" id="kp-hist"></div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Empieza con 3524. ¿Cuántos pasos tarda en llegar a 6174?
+          <details><summary>Ver la respuesta</summary><p>3: 5432 − 2345 = 3087; 8730 − 0378 = 8352; 8532 − 2358 = 6174. Y a partir de ahí se queda quieto: 7641 − 1467 = 6174.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Haz varias restas y fíjate en los resultados. ¿Por qué todos son múltiplos de 9?
+          <details><summary>Ver la respuesta</summary><p>Un número y el mismo con las cifras cambiadas de orden tienen la misma suma de cifras, así que dejan el mismo resto al dividir entre 9. Su diferencia deja resto 0: es múltiplo de 9. 6174 = 9 · 686.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Cambia a 3 cifras y prueba con 721. ¿Dónde acaba?
+          <details><summary>Ver la respuesta</summary><p>En 495: 721 − 127 = 594; 954 − 459 = 495; y 954 − 459 = 495 otra vez. Con 3 cifras se llega a 495 en 6 pasos como mucho.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>La curiosidad</summary>
       <ul>
@@ -100,6 +123,37 @@
         <li>Con 2 o 5 cifras no hay ningún número fijo: el proceso cae en ciclos. Con 6 cifras hay dos, 549945 y 631764.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>La resta en cifras</h3>
+      <p>Si las cifras ordenadas son \(a \ge b \ge c \ge d\), el número grande es \(1000a + 100b + 10c + d\) y el pequeño \(1000d + 100c + 10b + a\). Su diferencia es \[999(a - d) + 90(b - c).\] Solo depende de dos números: \(a - d\) (de 1 a 9) y \(b - c\) (de 0 a \(a - d\)). Así que, después del primer paso, solo hay unas pocas decenas de resultados posibles, y se pueden comprobar todos.</p>
+      <h3>Por qué 6174 es fijo</h3>
+      <p>Para que el resultado tenga las mismas cifras \(a, b, c, d\) que el número de partida hay que resolver un sistema pequeño. La única solución con cifras no todas iguales es \(a = 7,\ b = 6,\ c = 4,\ d = 1\): \(999\cdot6 + 90\cdot2 = 5994 + 180 = 6174\). Revisando los 54 pares \((a - d,\ b - c)\) posibles se ve que todos llegan a 6174 en 7 pasos como mucho.</p>
+      <h3>Múltiplos de 9</h3>
+      <p>Como \(10 \equiv 1 \pmod 9\), un número es congruente con la suma de sus cifras módulo 9. Un número y cualquier reordenación tienen la misma suma de cifras, así que su diferencia es múltiplo de 9. Lo confirma la fórmula: \(999(a - d) + 90(b - c)\) es múltiplo de 9.</p>
+      <h3>Con otras cifras</h3>
+      <p>Con tres cifras la diferencia es \(99(a - c)\), y el punto fijo es \(495 = 99 \cdot 5\). Con dos cifras la diferencia es \(9(a - b)\) y el proceso cae en el ciclo \(09 \to 81 \to 63 \to 27 \to 45 \to 09\). Con cinco cifras no hay punto fijo; con seis hay dos, 549945 y 631764; con siete, ninguno.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Los procesos que se repiten hasta quedarse quietos (puntos fijos) están detrás de muchos algoritmos: el de Google para ordenar páginas, los que calculan raíces cuadradas en una calculadora o los que encuentran el equilibrio de un sistema.</p>
+      <p>Las cuentas de este juego entrenan el cálculo mental con restas llevando, uno de los errores más frecuentes en ESO.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Constante_de_Kaprekar" target="_blank" rel="noopener" hreflang="es">Constante de Kaprekar (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Constant_de_Kaprekar" target="_blank" rel="noopener" hreflang="ca">Constant de Kaprekar (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/6174" target="_blank" rel="noopener" hreflang="en">6174 (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

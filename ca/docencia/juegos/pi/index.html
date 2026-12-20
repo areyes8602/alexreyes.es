@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/pi/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/pi/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">π de moltes maneres</h1>
       <p class="jc-intro">Llança punts a l'atzar, augmenta els costats dels polígons o suma termes d'una sèrie, i mira quantes xifres de π aconsegueixes.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Tres maneres de calcular π: llançar punts a l'atzar, tancar el cercle entre polígons com Arquimedes i sumar sèries infinites. Totes hi arriben, però a velocitats molt diferents.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>D'on surten les xifres de π i per què uns mètodes guanyen una xifra a cada pas i d'altres necessiten milions d'intents.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Àrea del cercle, polígons regulars, probabilitat, sèries, error i convergència.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 2n d'ESO; les sèries, a BTL · 15 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="pi" class="jc-app pi" data-tab="mc">
       <div class="dn-eines">
@@ -98,6 +109,18 @@
       <dl class="gl-dades" id="pi-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> «A l'atzar»: llança 1000 punts. Quantes xifres de π encertes? I si en llances 10 vegades més?
+          <details><summary>Veure la resposta</summary><p>Amb 1000 punts l'error típic és d'unes 5 centèsimes, així que només s'encerta el 3 i de vegades el 3,1. Per guanyar una xifra cal multiplicar els punts per 100, perquè l'error baixa com 1/√N: amb 10 vegades més, l'error només es divideix entre 3,2.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> «Arquimedes»: posa 96 costats, com ell. Entre quins dos nombres queda π?
+          <details><summary>Veure la resposta</summary><p>El polígon de dins dona 3,1410… i el de fora 3,1427…, així que π és entre tots dos. Arquimedes, fent els comptes a mà i arrodonint sempre cap al costat segur, va escriure 3 + 10/71 < π < 3 + 1/7.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> «Sèries»: suma 10 termes amb Leibniz i 10 amb Nilakantha. Quina s'hi acosta més?
+          <details><summary>Veure la resposta</summary><p>Nilakantha, amb molta diferència: amb 10 termes dona 3,1414, i Leibniz encara és a 3,04. Amb Leibniz calen uns 1000 termes per encertar 3,14, perquè l'error és més o menys 1/N; amb Nilakantha baixa com 1/N³.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Tres maneres d'atrapar π</summary>
       <ul>
@@ -107,6 +130,37 @@
         <li>John Wallis va trobar el 1655 un producte infinit: π/2 = (2·2)/(1·3) · (4·4)/(3·5) · (6·6)/(5·7) · … La sèrie de Nilakantha (segle XV), 3 + 4/(2·3·4) − 4/(4·5·6) + …, va molt més de pressa.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>Montecarlo: quant s'equivoca</h3>
+      <p>Cada punt cau al quart de cercle amb probabilitat \(p = \tfrac\pi4\). Si de \(N\) punts n'hi cauen \(K\), l'estimació és \(\hat\pi = 4K/N\). Com que \(K\) segueix una binomial, \[\sigma(\hat\pi) = 4\sqrt{\frac{p(1 - p)}{N}} \approx \frac{1{,}64}{\sqrt N}.\] Amb \(N = 1000\), \(\sigma \approx 0{,}052\); amb \(N = 10^6\), \(\approx 0{,}0016\). Cada xifra nova costa multiplicar \(N\) per 100.</p>
+      <h3>Arquimedes: doblar els costats</h3>
+      <p>Amb un cercle de diàmetre 1, el perímetre del polígon inscrit de \(n\) costats és \(b_n = n\sin\frac\pi n\) i el del circumscrit, \(a_n = n\tan\frac\pi n\), i \(b_n < \pi < a_n\). En doblar els costats no cal trigonometria: \[a_{2n} = \frac{2a_n b_n}{a_n + b_n},\qquad b_{2n} = \sqrt{a_{2n}\, b_n}.\] Començant per l'hexàgon (\(a_6 = 2\sqrt3\), \(b_6 = 3\)) i doblant quatre vegades s'arriba a 96 costats. L'error baixa a la quarta part cada vegada que es doblen els costats.</p>
+      <h3>D'on surt la sèrie de Leibniz</h3>
+      <p>Per a \(|x| < 1\), \(\frac{1}{1 + x^2} = 1 - x^2 + x^4 - \cdots\). Integrant de 0 a \(x\): \[\arctan x = x - \frac{x^3}{3} + \frac{x^5}{5} - \cdots,\] i amb \(x = 1\), \(\tfrac\pi4 = 1 - \tfrac13 + \tfrac15 - \cdots\). És una sèrie alternada: l'error després de \(N\) termes és menor que el primer terme que falta, \(\tfrac{4}{2N + 1}\).</p>
+      <h3>Més de pressa</h3>
+      <p>A la de Nilakantha, \(\pi = 3 + \tfrac{4}{2\cdot3\cdot4} - \tfrac{4}{4\cdot5\cdot6} + \cdots\), els termes baixen com \(1/k^3\). Molt millor és la fórmula de Machin (1706), \[\frac\pi4 = 4\arctan\frac15 - \arctan\frac1{239},\] amb què va calcular 100 xifres a mà: amb \(x = 1/5\) cada terme de la sèrie és unes 25 vegades menor que l'anterior. Els rècords actuals (centenars de bilions de xifres) fan servir sèries del tipus de Ramanujan, que guanyen unes 14 xifres per terme.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Qualsevol càlcul amb cercles, esferes, ones o rotacions fa servir π: des de fabricar una roda o una llauna fins als càlculs de les òrbites de la NASA, que amb 15 decimals ja tenen precisió de sobres.</p>
+      <p>Calcular bilions de xifres de π serveix per posar a prova superordinadors i discos: un sol error en una xifra delata una fallada de l'equip.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Nombre_%CF%80" target="_blank" rel="noopener" hreflang="ca">Nombre π (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/N%C3%BAmero_%CF%80" target="_blank" rel="noopener" hreflang="es">Número π (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Approximations_of_%CF%80" target="_blank" rel="noopener" hreflang="en">Approximations of π (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

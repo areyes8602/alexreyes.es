@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/collatz/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/collatz/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">La conjectura de Collatz</h1>
       <p class="jc-intro">Tria un nombre. Si és parell, divideix-lo entre 2; si és senar, multiplica'l per 3 i suma-hi 1. Repeteix. La conjectura diu que sempre s'acaba a 1, però ningú no ho ha demostrat.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Una regla que cap en una línia: si el nombre és parell, divideix-lo entre 2; si és senar, multiplica'l per 3 i suma-hi 1. Tots els nombres que s'han provat acaben a 1, però ningú no ha aconseguit demostrar que passi sempre.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Com pugen i baixen les trajectòries, quins nombres triguen més i per què un problema tan fàcil d'enunciar és tan difícil.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Nombres parells i senars, successions definides per recurrència, gràfiques, conjectures i demostracions.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 1r d'ESO · 10 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="collatz" class="jc-app cz">
       <div class="dn-eines">
@@ -103,6 +114,18 @@
       </section>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Fes a mà el 7. Quants passos triga a arribar a 1? Fins on puja?
+          <details><summary>Veure la resposta</summary><p>7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1: 16 passos, i puja fins a 52.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Prova amb 64 i amb 63. Per què un baixa de seguida i l'altre no?
+          <details><summary>Veure la resposta</summary><p>64 = 2⁶ baixa en 6 passos, dividint sempre entre 2. 63 triga 107 passos i puja fins a 9232, perquè com que és senar puja, i el que surt torna a ser senar després de dividir un cop.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Si n és senar, 3n + 1 és parell o senar? Què vol dir això per al pas següent?
+          <details><summary>Veure la resposta</summary><p>Sempre parell: un senar per 3 és senar, i més 1 és parell. Així que després de pujar sempre es divideix almenys una vegada: un pas senar multiplica més o menys per 3/2, no per 3.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Per saber-ne més</summary>
       <ul>
@@ -112,6 +135,42 @@
         <li>En aquesta web hi ha notes sobre Collatz: <a href="/ca/notas/anillo-de-collatz/">L'anell de Collatz</a> · <a href="/ca/notas/fibonacci-collatz/">Fibonacci i Collatz</a>.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>La regla, escrita com a funció</h3>
+      <p>\[T(n) = \begin{cases} n/2 & \text{si } n \text{ és parell},\\ 3n + 1 & \text{si } n \text{ és senar}.\end{cases}\] La conjectura diu que per a tot \(n \ge 1\) existeix un \(k\) amb \(T^k(n) = 1\). Com que \(3n + 1\) és parell quan \(n\) és senar, se sol fer servir la versió accelerada \(T(n) = \tfrac{3n + 1}{2}\) per a \(n\) senar.</p>
+      <h3>Per què «hauria» de ser certa</h3>
+      <p>Un argument de probabilitat, que no és una demostració: després d'un pas senar es divideix entre 2 un cop segur, un altre amb probabilitat \(\tfrac12\), un altre amb \(\tfrac14\)… De mitjana es divideix entre 2 dues vegades per cada multiplicació per 3. El factor mitjà per cicle és \(\tfrac{3}{4} < 1\), així que «de mitjana» les trajectòries baixen. El problema és que un nombre concret no s'ha de comportar com la mitjana.</p>
+      <h3>El que se sap</h3>
+      <ul>
+        <li>S'ha comprovat per ordinador per a tots els nombres fins a més de \(2^{68} \approx 3\cdot10^{20}\).</li>
+        <li>Riho Terras (1976) va provar que gairebé tots els nombres (en densitat) baixen alguna vegada per sota del seu valor inicial.</li>
+        <li>Terence Tao (2019) va provar que gairebé totes les trajectòries arriben a valors tan petits com es vulgui comparats amb l'inicial: «gairebé totes gairebé acaben».</li>
+        <li>Si hi hagués un cicle diferent de \(1 \to 4 \to 2 \to 1\), hauria de ser llarguíssim: de molts milers de milions de termes.</li>
+      </ul>
+      <h3>L'arbre al revés</h3>
+      <p>Mirat cap enrere, cada \(m\) ve de \(2m\) i, si \(m \equiv 4 \pmod 6\), també de \(\tfrac{m - 1}{3}\). La conjectura diu que aquest arbre, que comença a 1, conté tots els nombres naturals. Les notes d'aquesta web sobre Collatz estudien aquest tipus d'estructures.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>És un exemple perfecte per entendre què és una conjectura: una cosa que s'ha comprovat en trilions de casos i tot i així no se sap si és veritat. Amb un sol contraexemple cauria.</p>
+      <p>En aquesta web hi ha dues notes sobre Collatz, i és un tema de recerca del seu autor, amb un article a arXiv.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Conjectura_de_Collatz" target="_blank" rel="noopener" hreflang="ca">Conjectura de Collatz (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Conjetura_de_Collatz" target="_blank" rel="noopener" hreflang="es">Conjetura de Collatz (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Collatz_conjecture" target="_blank" rel="noopener" hreflang="en">Collatz conjecture (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>
