@@ -323,12 +323,18 @@ def simpson(lang, sol):
 
 
 PRACTIQUES = {"teorema-pick": pick, "simpson": simpson}
+for _m in ("practiques_prob",):
+    PRACTIQUES.update(__import__(_m).PRACTIQUES)
 
 
 def main():
     SORTIDA.mkdir(parents=True, exist_ok=True)
     feines = []
+    import sys
+    nomes = sys.argv[1:]
     for slug, fn in PRACTIQUES.items():
+        if nomes and slug not in nomes:
+            continue
         for lang in ("es", "ca", "en"):
             base, suf = NOMS[lang]
             for sol in (False, True):
