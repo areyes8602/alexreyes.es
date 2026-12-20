@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/cuatro-colores/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/cuatro-colores/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Four colours</h1>
       <p class="jc-intro">Tap a region to colour it, without two neighbours sharing a colour. Conflicting borders show in red.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>Maps of regions to be coloured so that two neighbours never share a colour. How many colours are needed? The page tries three and four, and has random maps of different sizes.</dd></div>
+        <div><dt>What you'll discover</dt><dd>That four colours are always enough, that three sometimes aren't, and why the proof took more than a century.</dd></div>
+        <div><dt>The maths</dt><dd>Planar graphs, colouring, Euler's formula, computer-assisted proofs.</dd></div>
+        <div><dt>Level and time</dt><dd>From 1st ESO; the proofs, from BTL · 10 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="quatre-colors" class="jc-app qc">
       <div class="dn-eines">
@@ -97,6 +108,18 @@
       </div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> Open «The wheel» and try to colour it with three colours. Why can't you?
+          <details><summary>Show the answer</summary><p>The ring has five regions, an odd number: alternating colours round it, the fifth touches the first, so the ring alone already needs three. The centre region touches all five, so it needs a fourth colour.</p></details></li>
+        <li><span class="jc-grau">Medium</span> On an 8-region map, try «Are 3 enough?» several times. Is it easy to find one that needs 4?
+          <details><summary>Show the answer</summary><p>On small maps, three are almost always enough. You need a configuration like the wheel (a region surrounded by an odd number of neighbours touching in a chain) to force a fourth.</p></details></li>
+        <li><span class="jc-grau">Hard</span> Why don't two regions that only meet at a point count as neighbours?
+          <details><summary>Show the answer</summary><p>If they did, a pizza cut into 8 slices would need 8 colours, because they all meet in the middle. No number would be enough for every map.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>The theorem</summary>
       <ul>
@@ -107,6 +130,37 @@
         <li>Three are not always enough: in «The wheel», a region surrounded by a ring of five already forces four.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>From map to graph</h3>
+      <p>Each region is a vertex, and two vertices are joined if the regions share a border (not just a point). The resulting graph is planar. Colouring the map means colouring the vertices so that joined vertices get different colours.</p>
+      <h3>Six colours, easily</h3>
+      <p>In a simple planar graph with \(V \ge 3\), Euler's formula gives \(E \le 3V - 6\). The sum of the degrees is \(2E \le 6V - 12 &lt; 6V\), so some vertex has degree \(\le 5\). Remove it, colour the rest (by induction) and put it back: it has at most 5 neighbours, so a sixth colour is free.</p>
+      <h3>Five colours: Kempe chains</h3>
+      <p>If vertex \(v\) has 5 neighbours with 5 different colours \(1,\dots,5\), look at the vertices of colours 1 and 3 connected to the neighbour coloured 1. If that chain doesn't reach the neighbour coloured 3, swap 1 and 3 along it and colour 1 is free for \(v\). If it does, it forms a cycle separating the neighbour coloured 2 from the one coloured 4, so the 2-4 chain can't join them: swap that one instead. That's how Heawood proved it in 1890, fixing a mistake by Kempe, who thought he had proved the four-colour case.</p>
+      <h3>Four colours</h3>
+      <p>Appel and Haken (1976) found an <em>unavoidable</em> set of about 1500 configurations (every map contains one) and checked by computer that each is <em>reducible</em> (if it appears, the map can be four-coloured whenever a smaller one can). In 1997 this was simplified to 633 configurations, and in 2005 Gonthier verified it completely with the Coq proof assistant.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>Colouring a graph means sharing out resources without conflicts: radio frequencies for nearby masts, exam slots for students who share subjects, or registers in a processor.</p>
+      <p>It was the first major proof done by computer, and it started a debate about what counts as a proof. Today it has been checked completely by a program that verifies every logical step.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Four_color_theorem" target="_blank" rel="noopener" hreflang="en">Four color theorem (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Teorema_de_los_cuatro_colores" target="_blank" rel="noopener" hreflang="es">Teorema de los cuatro colores (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Teorema_dels_quatre_colors" target="_blank" rel="noopener" hreflang="ca">Teorema dels quatre colors (Viquipèdia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/monty-hall/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/monty-hall/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Les tres portes</h1>
       <p class="jc-intro">Darrere d'una porta hi ha un cotxe i darrere de les altres, cabres. En tries una, el presentador (que sap on és el cotxe) n'obre una altra amb una cabra i et deixa canviar. Et quedes la teva o canvies?</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Tres portes: darrere d'una hi ha un cotxe i darrere de les altres, cabres. En tries una, el presentador (que sap on és el cotxe) n'obre una altra amb una cabra i et pregunta si vols canviar. Què et convé?</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Que canviar guanya 2 de cada 3 vegades, per què la intuïció del 50 % falla i com una simulació ajuda a convèncer-se'n.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Probabilitat, freqüència relativa i llei dels grans nombres, probabilitat condicionada.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 2n d'ESO; la probabilitat condicionada, des de 4t · 10 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="monty" class="jc-app mh" data-fase="tria">
       <div class="dn-eines">
@@ -109,6 +120,18 @@
       </section>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Juga 10 partides quedant-te sempre i 10 canviant sempre. Quantes en guanyes de cada manera? T'acaba de convèncer?
+          <details><summary>Veure la resposta</summary><p>Amb només 10 partides l'atzar pesa molt: pots treure 4 i 6, o fins i tot al revés. Per això convé ajuntar els resultats de tota la classe o fer servir la simulació de 1000: allà canviar s'enganxa a 2/3 i quedar-se a 1/3.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Posa 10 portes. El presentador n'obre 8 amb cabra. Quina probabilitat tens de guanyar si canvies?
+          <details><summary>Veure la resposta</summary><p>9/10. Només perds si havies encertat a la primera, cosa que passa 1 de cada 10 vegades. Amb moltes portes es veu clar que el presentador t'està assenyalant la bona.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> I si el presentador no sabés on és el cotxe i, per casualitat, obrís una porta amb cabra?
+          <details><summary>Veure la resposta</summary><p>Aleshores sí que seria 1/2 i 1/2. El que canvia les probabilitats és que ell sap i està obligat a obrir una cabra: la seva elecció dona informació. Si obre a l'atzar, una cabra no diu res a favor de cap porta.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Per què convé canviar?</summary>
       <ul>
@@ -118,6 +141,37 @@
         <li>A classe: que cadascú jugui deu partides sempre amb la mateixa estratègia i s'ajuntin els resultats de tota la classe abans de mirar la simulació.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>Comptar casos</h3>
+      <p>Suposa que tries la porta 1. El cotxe és a l'1, a la 2 o a la 3 amb probabilitat \(1/3\) cadascuna. Si és a l'1, canviar perd. Si és a la 2, el presentador ha d'obrir la 3 i canviar guanya. Si és a la 3, obre la 2 i canviar guanya. Canviar guanya en 2 dels 3 casos igual de probables.</p>
+      <h3>Amb el teorema de Bayes</h3>
+      <p>Sigui \(C_i\) «el cotxe és a \(i\)» i \(A_3\) «el presentador obre la 3». Amb la teva elecció a l'1: \(P(A_3\mid C_1) = 1/2\), \(P(A_3\mid C_2) = 1\), \(P(A_3\mid C_3) = 0\). Aleshores \[P(C_2 \mid A_3) = \frac{P(A_3\mid C_2)\,P(C_2)}{\sum_i P(A_3\mid C_i)\,P(C_i)} = \frac{1\cdot\frac13}{\frac12\cdot\frac13 + 1\cdot\frac13 + 0} = \frac{2}{3}.\]</p>
+      <h3>Amb \(n\) portes</h3>
+      <p>Si el presentador obre \(n-2\) portes amb cabra, quedar-se guanya amb probabilitat \(1/n\) i canviar, amb \((n-1)/n\). Si només n'obre una, canviar a una de les \(n-2\) tancades guanya amb \(\frac{n-1}{n}\cdot\frac{1}{n-2}\), que continua sent més que \(1/n\).</p>
+      <h3>Si el presentador no ho sap</h3>
+      <p>Si obre una de les altres dues a l'atzar, \(P(\text{cabra} \mid C_1) = 1\) i \(P(\text{cabra}\mid C_2) = P(\text{cabra}\mid C_3) = 1/2\). Condicionant al fet que ha sortit cabra, quedar-se i canviar valen \(1/2\) cadascun. La diferència és en la regla que segueix el presentador, no en el que es veu.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>El 1990 Marilyn vos Savant va explicar en una revista que calia canviar i va rebre milers de cartes, moltes de matemàtics, dient-li que s'equivocava. Tenia raó.</p>
+      <p>El mateix parany d'intuïció apareix en llegir una prova mèdica, en un judici o en valorar una notícia: el que importa és com s'ha obtingut la informació, no només què diu.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Problema_de_Monty_Hall" target="_blank" rel="noopener" hreflang="ca">Problema de Monty Hall (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Problema_de_Monty_Hall" target="_blank" rel="noopener" hreflang="es">Problema de Monty Hall (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Monty_Hall_problem" target="_blank" rel="noopener" hreflang="en">Monty Hall problem (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

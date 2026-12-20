@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/codigo-secreto/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/codigo-secreto/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El codi secret</h1>
       <p class="jc-intro">Endevina el codi. Pots veure quants codis continuen sent possibles després de cada pista, o deixar que l'ordinador acabi la partida.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>L'ordinador pensa un codi de xifres de l'1 al 6 i tu el vas endevinant. Després de cada intent et diu quantes xifres són al seu lloc i quantes són al codi però en un altre lloc.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Que cada pista divideix els codis possibles en grups, i que un bon intent no és el que pot encertar, sinó el que dona més informació en el pitjor cas.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Combinatòria (6⁴ = 1296), raonament per casos, la idea d'informació, estratègia minimax.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>3 xifres per a tothom; l'estratègia, des de 3r d'ESO · 10 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="codi" class="jc-app cs">
       <div class="dn-eines">
@@ -97,6 +108,18 @@
       <ol class="cs-files" id="cs-files"></ol>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Juga amb 3 xifres i activa «Veure quants codis queden». Quants en queden després del primer intent?
+          <details><summary>Veure la resposta</summary><p>Al principi n'hi ha 6³ = 216. Depèn de la resposta, però gairebé sempre en queden unes desenes: un sol intent ja en descarta la major part. Mirar el nombre després de cada pista ensenya quins intents han servit més.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Amb 4 xifres, compara començar per 1234 i per 1122. Quin deixa menys codis en el pitjor cas?
+          <details><summary>Veure la resposta</summary><p>1122. En el pitjor cas deixa 256 codis possibles; 1234 en pot deixar 312. Repetir xifres sembla malbaratar l'intent, però reparteix millor les possibilitats. És el que va descobrir Donald Knuth el 1977.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Prem «Que el resolgui l'ordinador» diverses vegades. Quants intents necessita com a màxim?
+          <details><summary>Veure la resposta</summary><p>Mai més de 5. A cada intent tria el codi que deixa el grup més petit en el pitjor cas (minimax). De mitjana n'hi ha prou amb uns 4,5.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Quantes preguntes calen</summary>
       <ul>
@@ -106,6 +129,37 @@
         <li>El que es practica és el raonament per casos: cada pista elimina possibilitats, i el nombre de codis que queden mesura quanta informació ha donat.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>Quantes respostes pot donar una pista</h3>
+      <p>Amb 4 posicions, la pista és una parella \((b, w)\): \(b\) xifres al seu lloc i \(w\) al codi però en un altre lloc, amb \(b + w \le 4\). Hi ha 15 parelles, però \((3,1)\) és impossible (si tres són al seu lloc i la quarta és al codi, també és al seu). Queden 14 respostes possibles.</p>
+      <h3>Una fita inferior</h3>
+      <p>Amb \(k\) intents es poden distingir com a molt \(14^{k-1}\) situacions abans de l'últim intent, que ha d'encertar. Com que \(14^2 = 196 &lt; 1296\), dues pistes no basten per deixar un sol codi sempre: calen almenys 4 intents en el pitjor cas. Knuth va demostrar que 5 basten, i altres autors que 4 no basten sempre.</p>
+      <h3>L'estratègia minimax</h3>
+      <p>Sigui \(S\) el conjunt de codis que encara són possibles. Per a cada intent \(g\), les 14 respostes reparteixen \(S\) en grups \(S_{(b,w)}(g)\). Knuth tria \[g^* = \arg\min_g \;\max_{(b,w)} \,|S_{(b,w)}(g)|,\] l'intent el pitjor grup del qual és el més petit. Amb \(g = 1122\) el pitjor grup té 256 codis; amb \(1234\), 312. Repetir el procés amb \(S\) cada vegada més petit acaba sempre en 5 intents o menys.</p>
+      <h3>Informació</h3>
+      <p>Una altra manera de triar és maximitzar la informació esperada: l'entropia \(H = -\sum p_i \log_2 p_i\) del repartiment en grups. Identificar un de 1296 codis necessita \(\log_2 1296 \approx 10{,}3\) bits; un bon primer intent en dona uns 3.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Així treballa qui busca una avaria: cada prova ha de descartar el màxim de causes possibles, passi el que passi. I així es dissenyen els jocs de preguntes de sí o no.</p>
+      <p>La teoria de la informació, la que mesura quant diu una resposta, és darrere de la compressió d'arxius i de les comunicacions mòbils.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Teoria_de_la_informaci%C3%B3" target="_blank" rel="noopener" hreflang="ca">Teoria de la informació (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Teor%C3%ADa_de_la_informaci%C3%B3n" target="_blank" rel="noopener" hreflang="es">Teoría de la información (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Bulls_and_Cows" target="_blank" rel="noopener" hreflang="en">Bulls and Cows (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

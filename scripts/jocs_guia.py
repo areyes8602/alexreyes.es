@@ -499,7 +499,7 @@ def aplica(lang, path, cos):
 
 
 # Les seccions es completen en mòduls a part (un per secció del hub).
-for _m in ("guia_calc", "guia_acert1", "guia_acert2"):
+for _m in ("guia_calc", "guia_acert1", "guia_acert2", "guia_estr"):
     _mod = __import__(_m)
     GUIA.update(_mod.GUIA)
     FONS.update(_mod.FONS)

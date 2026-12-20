@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/dilema-prisionero/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/dilema-prisionero/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El dilema del prisionero</h1>
       <p class="jc-intro">En cada ronda eliges cooperar o traicionar sin saber qué hará el otro. Después, enfrenta todas las estrategias entre sí.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Dos jugadores eligen a la vez cooperar o traicionar. Si los dos cooperan ganan bastante, si los dos traicionan ganan poco, y si uno traiciona al otro, el traidor gana mucho. Juegas tú contra una estrategia secreta y después haces un torneo entre estrategias.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Por qué lo mejor para cada uno puede ser lo peor para los dos, y qué estrategias funcionan cuando el juego se repite.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Teoría de juegos, tablas de pagos, medias, simulación, evolución de poblaciones.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 3.º de ESO; también para Filosofía y Economía · 15 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="presoner" class="jc-app pr-d">
       <h2 class="jc-h2">Juega tú</h2>
@@ -107,6 +118,18 @@
       <div class="pr-llegenda" id="pr-llegenda"></div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Imagina que juegas 10 rondas contra «Toma y daca». ¿Cuántos puntos sacas si traicionas siempre? ¿Y si cooperas siempre?
+          <details><summary>Ver la respuesta</summary><p>Traicionando: 5 en la primera ronda y después 1 en cada una, porque te copia: 5 + 9 = 14. Cooperando: 3 en cada ronda, 30. Traicionar gana la primera ronda y pierde la partida.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Haz el torneo sin errores. ¿Qué estrategias quedan arriba? ¿Gana «Toma y daca» alguno de sus enfrentamientos?
+          <details><summary>Ver la respuesta</summary><p>Arriba suelen quedar «Toma y daca» y «Toma y daca generoso», y abajo las que traicionan. Lo curioso es que «Toma y daca» no gana ningún enfrentamiento: como mucho empata o pierde por poco. Gana el torneo porque saca mucho con las amables y no se deja explotar.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Activa «Con un 5 % de errores» y repite. ¿Qué le pasa a «Toma y daca»?
+          <details><summary>Ver la respuesta</summary><p>Baja: un error suyo o del rival provoca una cadena de venganzas en la que los dos se van traicionando por turnos. Suben las estrategias que perdonan de vez en cuando, como la generosa o «Pavlov», y la ventaja de las amables se reduce mucho.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Las reglas y la historia</summary>
       <ul>
@@ -117,6 +140,37 @@
         <li>En el torneo de aquí, cada estrategia juega 200 rondas contra todas (incluida ella misma). En la evolución, las que sacan más puntos tienen más descendencia en la generación siguiente.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>La tabla de pagos</h3>
+      <p>Con \(T = 5\) (tentación), \(R = 3\) (recompensa por cooperar), \(P = 1\) (castigo por traicionar los dos) y \(S = 0\) (el ingenuo), el juego es un dilema porque \[T > R > P > S \quad\text{y}\quad 2R > T + S.\] Traicionar es una <em>estrategia dominante</em>: si el otro coopera, \(5 > 3\); si traiciona, \(1 > 0\). Los dos traicionan (es el único equilibrio de Nash) y sacan 1, cuando podrían sacar 3.</p>
+      <h3>El juego repetido</h3>
+      <p>Si se juega un número fijo y conocido de rondas, el razonamiento hacia atrás dice que se traiciona en la última, después en la penúltima… y en todas. Pero si no se sabe cuándo acaba (cada ronda hay una probabilidad \(\delta\) de que haya otra), cooperar mientras el otro coopere puede ser un equilibrio: la amenaza de castigo futuro compensa la tentación si \[R \ge (1-\delta)\,T + \delta\, P \;\iff\; \delta \ge \frac{T-R}{T-P} = \frac{1}{2}.\]</p>
+      <h3>El torneo y la evolución</h3>
+      <p>En el torneo, cada estrategia juega contra todas y se suma la media por ronda. En la evolución, la proporción \(x_i\) de cada estrategia cambia según lo que saca frente a la población: \(x_i' \propto x_i\, f_i(x)\), la dinámica del replicador. Las que traicionan crecen al principio, a costa de las ingenuas, y después se quedan sin presas.</p>
+      <h3>Ruido</h3>
+      <p>Con errores, «Toma y daca» contra sí mismo cae en ciclos de represalias: tras un error, C-D, D-C, C-D… y saca \((T+S)/2 = 2{,}5\) por ronda en vez de 3 hasta que otro error lo arregla o lo empeora. Perdonar una parte de las traiciones (la versión generosa) rompe los ciclos.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>El cambio climático, la pesca en un mar común o una carrera de precios entre dos tiendas son dilemas del prisionero: a cada uno le conviene «traicionar», pero si todos lo hacen, salen perdiendo todos.</p>
+      <p>Los torneos de Axelrod explican por qué la cooperación puede surgir sin un árbitro: si nos volveremos a encontrar, devolver el favor (y el castigo) sale a cuenta.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Dilema_del_prisionero" target="_blank" rel="noopener" hreflang="es">Dilema del prisionero (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Dilema_del_presoner" target="_blank" rel="noopener" hreflang="ca">Dilema del presoner (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://plato.stanford.edu/entries/prisoner-dilemma/" target="_blank" rel="noopener" hreflang="en">Prisoner's dilemma (Stanford Encyclopedia of Philosophy)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>
