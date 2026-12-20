@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/sombreros/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/sombreros/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">The hats</h1>
       <p class="jc-intro">From the back of the line, each person says a colour out loud. Compare guessing at random with the parity strategy.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>A line of people, each wearing a white or black hat. Each can see the hats in front but not their own. Starting from the back, each says a colour. If they get their own right, they're saved. They can agree on a strategy beforehand.</dd></div>
+        <div><dt>What you'll discover</dt><dd>That a single well-chosen answer (parity) saves everyone but one, when guessing would save only half.</dd></div>
+        <div><dt>The maths</dt><dd>Parity (odd and even), modular arithmetic, probability and relative frequency.</dd></div>
+        <div><dt>Level and time</dt><dd>From 2nd ESO; with more colours, from 4th ESO · 10 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="barrets" class="jc-app bt">
       <div class="dn-eines">
@@ -95,6 +106,18 @@
       <dl class="gl-dades" id="bt-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> With 10 people and the «Random» strategy, press «Try 10,000 lines». How many are saved on average?
+          <details><summary>Show the answer</summary><p>About 5: each is right with probability 1/2, and the mean for 10 is 10 · 1/2 = 5. The 10 000 lines confirm it with a very small margin.</p></details></li>
+        <li><span class="jc-grau">Medium</span> Switch to «Parity» and repeat. How many are saved on average? Who is the only one relying on luck?
+          <details><summary>Show the answer</summary><p>About 9.5: the nine who speak after the last person are always right, and the last person, who gives the signal, is right half the time. 9 + 1/2 = 9.5.</p></details></li>
+        <li><span class="jc-grau">Hard</span> Imagine hats in three colours (0, 1 and 2). What should the last person say?
+          <details><summary>Show the answer</summary><p>The sum of the colours they see, taking the remainder on division by 3. Each of the others adds up what they see plus what those behind have said, and whatever is missing to match the signal is their colour.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Why parity works</summary>
       <ul>
@@ -104,6 +127,37 @@
         <li>With more colours it works the same way: number the colours (0, 1, 2…), add them up and use the remainder after dividing by the number of colours, modular arithmetic.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>The parity strategy</h3>
+      <p>Code white = 0 and black = 1, and call the hats \(x_1, \dots, x_n\), from front (1) to back (\(n\)). Person \(n\) says \[s = x_1 + x_2 + \dots + x_{n-1} \pmod 2.\] Person \(k\) sees \(x_1, \dots, x_{k-1}\) and has heard \(s\) and the colours \(x_{k+1}, \dots, x_{n-1}\), correctly announced by those behind. So \[x_k = s - \sum_{i\ne k,\, i&lt;n} x_i \pmod 2.\]</p>
+      <h3>Why you can't do better</h3>
+      <p>The last person sees no hat that depends on their own and nobody gives them information: whatever they do, they're right with probability \(1/2\). So no strategy always saves everyone, and parity is optimal: \(n-1\) certain and the last one a coin toss, with a mean of \(n - \tfrac12\).</p>
+      <h3>With \(q\) colours</h3>
+      <p>Number the colours \(0, 1, \dots, q-1\) and replace «modulo 2» with «modulo \(q\)»: the last person says the sum of what they see modulo \(q\), and each of the others solves for their colour. \(n-1\) are still saved for sure and the last with probability \(1/q\).</p>
+      <h3>Compared with guessing</h3>
+      <p>Guessing, the number of correct answers follows a binomial \(B(n, 1/2)\), with mean \(n/2\) and standard deviation \(\sqrt{n}/2\): with 10 people, \(5 \pm 1.6\). The 10 000-line simulation gives means very close to 5 and 9.5.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>It's the idea behind the parity bit carried by a lot of digital data: one extra bit that says whether the number of ones is odd or even. If it arrives changed, you know there was an error.</p>
+      <p>Check letters on ID cards, barcodes and IBANs use the same idea with remainders: one piece of data that summarises the others.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Hat_puzzle" target="_blank" rel="noopener" hreflang="en">Hat puzzle (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Aritm%C3%A9tica_modular" target="_blank" rel="noopener" hreflang="es">Aritmética modular (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Aritm%C3%A8tica_modular" target="_blank" rel="noopener" hreflang="ca">Aritmètica modular (Viquipèdia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

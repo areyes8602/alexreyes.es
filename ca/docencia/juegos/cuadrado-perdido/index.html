@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/cuadrado-perdido/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/cuadrado-perdido/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El quadrat que falta</h1>
       <p class="jc-intro">Prem «Canvia les peces» i busca on és el truc.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Dos triangles fets amb les mateixes peces, però a un li falta un quadradet. O un quadrat de 64 caselles que, reordenat, sembla un rectangle de 65. On és el truc?</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Que la vista enganya amb els pendents, i una relació sorprenent entre els nombres de Fibonacci.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Pendent d'una recta, àrees de triangles i rectangles, proporcionalitat, successió de Fibonacci.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 2n d'ESO; Cassini, des de 4t · 10 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="perdut" class="jc-app pd" data-tab="cu">
       <div class="dn-eines">
@@ -93,6 +104,18 @@
       <dl class="gl-dades" id="pd-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Al triangle de Curry, calcula el pendent de cadascun dels dos triangles de colors. Són iguals?
+          <details><summary>Veure la resposta</summary><p>El vermell puja 3 en 8 (3/8 = 0,375) i el blau, 2 en 5 (2/5 = 0,4). Si les dues «hipotenuses» fossin una sola recta, tindrien el mateix pendent. No el tenen: la figura no és un triangle.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Tria «64 = 65». Calcula l'àrea del quadrat i la del rectangle. Què passa amb la casella de més?
+          <details><summary>Veure la resposta</summary><p>8 · 8 = 64 i 13 · 5 = 65. Les peces no encaixen del tot a la diagonal del rectangle: hi queda un paral·lelogram llarguíssim i primíssim d'àrea 1, que l'ull no veu. Prem «Dibuixar la recta de veritat».</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Prova amb els trios 2 · 3 · 5 i 5 · 8 · 13. Calcula el quadrat del nombre del mig i el producte dels altres dos. Què observes?
+          <details><summary>Veure la resposta</summary><p>3² = 9 i 2 · 5 = 10; 8² = 64 i 5 · 13 = 65. Sempre es diferencien en 1, un cop per dalt i un altre per baix. És la identitat de Cassini, i per això el truc funciona amb qualsevol trio seguit de Fibonacci.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>On és el truc</summary>
       <ul>
@@ -102,6 +125,37 @@
         <li>El de 64 = 65 fa servir nombres de Fibonacci (3, 5, 8, 13…). La identitat de Cassini diu que el quadrat d'un es diferencia en 1 del producte dels seus veïns. Per això funciona amb 5, 8 i 13, i amb qualsevol trio seguit.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>Els pendents</h3>
+      <p>El triangle de Curry té catets 13 i 5; la hipotenusa tindria pendent \(5/13 \approx 0{,}3846\). Les peces tenen pendents \(3/8 = 0{,}375\) i \(2/5 = 0{,}4\). En una posició la «hipotenusa» es doblega una mica cap a dins i en l'altra cap a fora. La diferència d'alçades al vèrtex del mig és de \(8\cdot(5/13 - 3/8) = 1/13\) de casella: invisible.</p>
+      <h3>L'àrea que falta</h3>
+      <p>L'àrea del triangle de veritat seria \(\tfrac{13\cdot 5}{2} = 32{,}5\). Les peces sumen \(12 + 5 + 7 + 8 = 32\). Una figura queda mig quadradet per sota i l'altra mig per sobre: la diferència entre totes dues és exactament 1.</p>
+      <h3>La identitat de Cassini</h3>
+      <p>Si \(F_1 = F_2 = 1\) i \(F_{n+1} = F_n + F_{n-1}\), \[F_{n-1}\,F_{n+1} - F_n^2 = (-1)^n.\] Es demostra amb determinants: \(\begin{pmatrix}1&1\\1&0\end{pmatrix}^n = \begin{pmatrix}F_{n+1}&F_n\\F_n&F_{n-1}\end{pmatrix}\), i el determinant de l'esquerra és \((-1)^n\).</p>
+      <h3>El paral·lelogram d'àrea 1</h3>
+      <p>Al truc 64 = 65 (\(F_4, F_5, F_6 = 3, 5, 8\) i el rectangle \(13\times 5\)), el forat és un paral·lelogram amb vèrtexs a la diagonal. La seva àrea és el valor absolut d'un determinant de dos vectors de costats, que surt \(|5\cdot 13 - 8^2| = 1\). Amb nombres de Fibonacci més grans el forat continua valent 1, però és encara més prim.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>És un truc de màgia de debò: Paul Curry el va presentar el 1953 i encara es fa servir. Retallar-lo en cartolina és una activitat molt bona per a classe.</p>
+      <p>Refiar-se d'un dibuix sense comprovar-lo pot portar a errors seriosos: per això en matemàtiques una figura ajuda a pensar, però no demostra.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Paradoxa_del_quadrat_perdut" target="_blank" rel="noopener" hreflang="ca">Paradoxa del quadrat perdut (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Paradoja_del_cuadrado_perdido" target="_blank" rel="noopener" hreflang="es">Paradoja del cuadrado perdido (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Missing_square_puzzle" target="_blank" rel="noopener" hreflang="en">Missing square puzzle (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/cuadrados-magicos/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/cuadrados-magicos/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Cuadrados mágicos</h1>
       <p class="jc-intro">Elige un cuadrado. En el de 3 × 3, rellénalo tú.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Cuadrados de números en los que todas las filas, columnas y diagonales suman lo mismo. Puedes rellenar el de 3 × 3, ver cómo se construye uno de cualquier tamaño impar y mirar los de Durero y la Sagrada Família.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Por qué la suma mágica es la que es, por qué el 5 va en el centro y un método que funciona para cualquier tamaño impar.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Sumas de números consecutivos, ecuaciones, simetrías, aritmética modular (el método siamés).</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 1.º de ESO; las demostraciones, desde 3.º · 15 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="magics" class="jc-app mg" data-tab="lo">
       <div class="dn-eines">
@@ -113,6 +124,18 @@
       </div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Rellena el de 3 × 3 con los números del 1 al 9. Antes, calcula cuánto tiene que sumar cada fila.
+          <details><summary>Ver la respuesta</summary><p>Los nueve números suman 45 y hay tres filas que no comparten números: cada una suma 45 / 3 = 15. El 5 va en el centro y los pares en las esquinas.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Mira el método siamés en 5 × 5. ¿Qué número acaba en el centro? ¿Y cuánto suma cada fila?
+          <details><summary>Ver la respuesta</summary><p>En el centro queda el 13, el número del medio de 1 a 25, igual que el 5 en el de 3 × 3. Cada fila suma 5 · 26 / 2 = 65.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> En el de Durero, encuentra cuatro grupos de cuatro casillas que sumen 34 y que no sean filas, columnas ni diagonales.
+          <details><summary>Ver la respuesta</summary><p>Las cuatro esquinas (16 + 13 + 4 + 1), los cuatro del centro (10 + 11 + 6 + 7) y cada uno de los cuatro cuadrados de 2 × 2 de las esquinas (por ejemplo 16 + 3 + 5 + 10). Hay muchos más.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Un poco de historia</summary>
       <ul>
@@ -123,6 +146,37 @@
         <li>El de Subirachs no es «normal»: repite números para que la constante sea 33. Hay 310 grupos de casillas de cualquier tamaño que suman 33.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>La constante mágica</h3>
+      <p>En un cuadrado de \(n\times n\) con los números \(1, 2, \dots, n^2\), la suma de todos es \(\frac{n^2(n^2+1)}{2}\). Las \(n\) filas se reparten esa suma sin compartir números, así que cada una suma \[M_n = \frac{n(n^2+1)}{2}:\qquad M_3 = 15,\; M_4 = 34,\; M_5 = 65.\]</p>
+      <h3>El 5 en el centro</h3>
+      <p>En el de 3 × 3, las cuatro líneas que pasan por el centro (fila, columna y dos diagonales) suman \(4\cdot 15 = 60\). Juntas cubren todas las casillas una vez y el centro \(c\) cuatro veces: \(45 + 3c = 60\), así que \(c = 5\). Un razonamiento parecido muestra que el 1 y el 9 no caben en una esquina: van en el centro de dos lados opuestos, y los pares acaban en las esquinas. Salvo giros y reflejos, solo hay uno.</p>
+      <h3>El método siamés</h3>
+      <p>Para \(n\) impar: el 1 en el centro de la fila de arriba; cada número siguiente, una casilla en diagonal hacia arriba a la derecha (saliendo por un borde se entra por el de enfrente); si está ocupada, se baja una. En coordenadas módulo \(n\), el número \(k\) cae en una posición que es lineal en \(k\), y cada fila y columna recibe exactamente un número de cada «vuelta» y uno de cada resto: por eso todas suman lo mismo.</p>
+      <h3>El de Subirachs</h3>
+      <p>En la Sagrada Família hay dos números repetidos (el 10 y el 14, dos veces cada uno) y faltan el 12 y el 16. No es un cuadrado mágico normal, pero cada fila, columna y diagonal suma 33.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>El cuadrado de la fachada de la Pasión de la Sagrada Família, obra de Josep Maria Subirachs, suma 33, la edad que la tradición atribuye a Jesús al morir. Se puede ir a verlo.</p>
+      <p>Los sudokus son primos de los cuadrados mágicos, y la misma idea de repartir valores para que todo cuadre se usa al diseñar experimentos (los «cuadrados latinos»).</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Cuadrado_m%C3%A1gico" target="_blank" rel="noopener" hreflang="es">Cuadrado mágico (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Quadrat_m%C3%A0gic" target="_blank" rel="noopener" hreflang="ca">Quadrat màgic (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Magic_square" target="_blank" rel="noopener" hreflang="en">Magic square (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

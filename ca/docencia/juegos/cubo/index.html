@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/cubo/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/cubo/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El cub màgic</h1>
       <p class="jc-intro">Gira les cares, barreja'l i prova de resoldre'l. A sota pots escriure una seqüència de girs i veure quantes vegades s'ha de repetir per tornar a l'inici.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Un cub de 3 × 3 (o de 2 × 2) les cares del qual giren. El barreges i intentes resoldre'l. A baix pots escriure una seqüència de girs i veure quantes vegades cal repetir-la per tornar al principi.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Que els girs del cub formen un grup: qualsevol seqüència, repetida prou vegades, desfà el que fa. I quantes posicions té de veritat.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Combinatòria (factorials i potències), permutacions, l'ordre d'un moviment, la idea de grup.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 3r d'ESO; els grups, des de BTL · 15 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="cub" class="jc-app cb">
       <div class="dn-eines">
@@ -99,6 +110,18 @@
       <p class="kb-msg" id="cb-o-msg" role="status"></p>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> A «Repetir una seqüència», prova R, després R U i després R U R′ U′. Quantes repeticions necessita cadascuna?
+          <details><summary>Veure la resposta</summary><p>R en necessita 4 (un gir de quart de volta), R U en necessita 105 i R U R′ U′, només 6. Seqüències semblants poden tenir ordres molt diferents.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Per què qualsevol seqüència, repetida, acaba tornant al cub resolt?
+          <details><summary>Veure la resposta</summary><p>El cub té un nombre finit de posicions i cada seqüència es pot desfer. En repetir-la, alguna posició es repeteix; desfent cap enrere, la primera que es repeteix és la de partida.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> El 2 × 2 té 3 674 160 posicions. D'on surt aquest nombre?
+          <details><summary>Veure la resposta</summary><p>Es fixa una cantonada per no comptar girs de tot el cub. Les altres 7 cantonades es poden col·locar de 7! maneres i orientar de 3⁶ (l'última orientació queda decidida per les altres): 7! · 3⁶ = 5040 · 729 = 3 674 160.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>La matemàtica del cub</summary>
       <ul>
@@ -108,6 +131,37 @@
         <li>Notació: U a dalt, D a baix, R dreta, L esquerra, F davant i B darrere. Una lletra sola gira aquella cara en el sentit de les agulles del rellotge, mirant-la de cara; amb ′, al revés.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>Quantes posicions té el 3 × 3</h3>
+      <p>Hi ha 8 cantonades i 12 arestes. Les cantonades es poden col·locar de \(8!\) maneres i orientar de \(3^7\) (l'orientació de l'última queda fixada per les altres); les arestes, de \(12!\) maneres i \(2^{11}\) orientacions. A més, la permutació de cantonades i la d'arestes han de tenir la mateixa paritat, cosa que divideix entre 2: \[\frac{8!\cdot 3^7\cdot 12!\cdot 2^{11}}{2} = 43\,252\,003\,274\,489\,856\,000.\]</p>
+      <h3>El grup del cub</h3>
+      <p>Les seqüències de girs es poden compondre (una darrere l'altra), tenen inversa (desfer al revés, canviant cada gir pel contrari) i hi ha un element neutre (no fer res). Això és un <em>grup</em>. Com que el grup és finit, cada element \(g\) té un <em>ordre</em>: el menor \(k\ge 1\) amb \(g^k = \text{identitat}\).</p>
+      <h3>Per què R U té ordre 105</h3>
+      <p>R U porta 7 arestes en un cicle i 5 cantonades en un altre, i a més recargola cantonades, de manera que la seva orientació només torna a estar bé després d'un múltiple de 3 repeticions. Tot quadra alhora en el mínim comú múltiple: \(\mathrm{mcm}(7, 5, 3) = 105\). En canvi, R U R′ U′ (un <em>commutador</em>) toca poques peces i té ordre 6.</p>
+      <h3>El nombre de Déu</h3>
+      <p>El 2010 es va demostrar amb ordinador que qualsevol posició es resol en 20 girs com a màxim (comptant les mitges voltes com un gir), i que hi ha posicions que en necessiten exactament 20. Amb només quarts de volta, el màxim és 26.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>La teoria de grups que explica el cub és la mateixa que descriu les simetries dels cristalls, les partícules de la física i els codis que corregeixen errors en les comunicacions.</p>
+      <p>Els mètodes per resoldre'l a mà són algorismes: seqüències curtes que mouen només unes poques peces i deixen la resta com estava. Aprendre'n un és aprendre a programar sense ordinador.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Cub_de_Rubik" target="_blank" rel="noopener" hreflang="ca">Cub de Rubik (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Cubo_de_Rubik" target="_blank" rel="noopener" hreflang="es">Cubo de Rubik (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Rubik%27s_Cube_group" target="_blank" rel="noopener" hreflang="en">Rubik's Cube group (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

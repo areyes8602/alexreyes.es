@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/viajante/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/viajante/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">The travelling salesman</h1>
       <p class="jc-intro">Tap the map to place cities and compare nearest neighbour, improving by undoing crossings, and the best possible route.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>A salesman has to visit several cities and return home covering the shortest possible distance. You place the cities on the map and compare three methods: always go to the nearest, undo crossings and try every route.</dd></div>
+        <div><dt>What you'll discover</dt><dd>Why a problem that's so easy to explain is so hard to solve, and how good routes are found without trying them all.</dd></div>
+        <div><dt>The maths</dt><dd>Combinatorics (factorials), distances, approximation algorithms, exponential growth.</dd></div>
+        <div><dt>Level and time</dt><dd>From 3rd ESO · 15 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="viatjant" class="jc-app vj">
       <div class="dn-accions">
@@ -92,6 +103,18 @@
       <dl class="gl-dades" id="vj-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> Place 8 random cities and compare the nearest-neighbour route with the best one. How much longer is it?
+          <details><summary>Show the answer</summary><p>Usually between 10 % and 25 % longer. Nearest neighbour starts well, but at the end it's left with distant cities and has to make long detours to collect them.</p></details></li>
+        <li><span class="jc-grau">Medium</span> Draw a route that crosses itself and apply «Undo crossings». Why is a route with a crossing never the best?
+          <details><summary>Show the answer</summary><p>If two legs AB and CD cross, swapping them for AC and BD (or AD and BC) gives a shorter route: in each of the two triangles formed, one side is shorter than the sum of the other two (the triangle inequality).</p></details></li>
+        <li><span class="jc-grau">Hard</span> How many different routes are there with 10 cities? And with 20? Why does the try-them-all button only allow a few cities?
+          <details><summary>Show the answer</summary><p>With n cities there are (n − 1)!/2 routes: 9!/2 = 181 440 with 10 and 19!/2 ≈ 6 · 10¹⁶ with 20. At a billion per second, the 20-city ones would take almost two years.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>A hard problem</summary>
       <ul>
@@ -101,6 +124,37 @@
         <li>With very refined methods, huge cases have been solved exactly: in 2006, one with 85,900 cities using the Concorde program.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>How many routes there are</h3>
+      <p>With \(n\) cities, a closed route is an order of visits. Fixing the starting city leaves \((n-1)!\) orders, and each route is counted twice (one direction and the other): \[\frac{(n-1)!}{2}\] routes. With 5 cities, 12; with 10, 181 440; with 20, about \(6\cdot 10^{16}\). The factorial grows faster than any power \(a^n\).</p>
+      <h3>Why a crossing is never optimal</h3>
+      <p>If legs \(AB\) and \(CD\) meet at a point \(P\), the triangle inequality gives \(AC \le AP + PC\) and \(BD \le BP + PD\). Adding, \(AC + BD \le AB + CD\), with equality only if the points are collinear. Swapping the two legs (and reversing the stretch in between) shortens the route. That move is <em>2-opt</em>.</p>
+      <h3>Nearest neighbour and guarantees</h3>
+      <p>Nearest neighbour has no fixed guarantee: there are maps where its route is as long as you like compared with the best (it grows like \(\log n\)). Christofides' algorithm (1976) guarantees, when distances satisfy the triangle inequality, a route at most 1.5 times the optimum.</p>
+      <h3>P versus NP</h3>
+      <p>Checking that a route is shorter than \(L\) is easy; finding it seems hard. The travelling salesman problem is NP-hard: an algorithm that always solved it in polynomial time would solve thousands of problems at once, and answer «P = NP?», one of the Clay Institute's Millennium Problems.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>Delivery companies, school buses and robots drilling circuit boards solve versions of this problem every day. Saving 5 % of the distance means a lot of money and a lot of fuel.</p>
+      <p>It also turns up in unexpected places: putting pieces of DNA in order or scheduling a telescope's observations.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Travelling_salesman_problem" target="_blank" rel="noopener" hreflang="en">Travelling salesman problem (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Problema_del_viajante" target="_blank" rel="noopener" hreflang="es">Problema del viajante (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Problema_del_viatjant_de_comer%C3%A7" target="_blank" rel="noopener" hreflang="ca">Problema del viatjant de comerç (Viquipèdia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

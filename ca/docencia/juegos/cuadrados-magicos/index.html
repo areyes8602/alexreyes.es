@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/cuadrados-magicos/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/cuadrados-magicos/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Quadrats màgics</h1>
       <p class="jc-intro">Tria un quadrat. El de 3 × 3, omple'l tu.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Quadrats de nombres en què totes les files, columnes i diagonals sumen el mateix. Pots omplir el de 3 × 3, veure com se'n construeix un de qualsevol mida senar i mirar els de Dürer i de la Sagrada Família.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Per què la suma màgica és la que és, per què el 5 va al centre i un mètode que funciona per a qualsevol mida senar.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Sumes de nombres consecutius, equacions, simetries, aritmètica modular (el mètode siamès).</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 1r d'ESO; les demostracions, des de 3r · 15 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="magics" class="jc-app mg" data-tab="lo">
       <div class="dn-eines">
@@ -112,6 +123,18 @@
       </div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Omple el de 3 × 3 amb els nombres de l'1 al 9. Abans, calcula quant ha de sumar cada fila.
+          <details><summary>Veure la resposta</summary><p>Els nou nombres sumen 45 i hi ha tres files que no comparteixen nombres: cadascuna suma 45 / 3 = 15. El 5 va al centre i els parells a les cantonades.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Mira el mètode siamès en 5 × 5. Quin nombre acaba al centre? I quant suma cada fila?
+          <details><summary>Veure la resposta</summary><p>Al centre hi queda el 13, el nombre del mig de l'1 al 25, igual que el 5 al de 3 × 3. Cada fila suma 5 · 26 / 2 = 65.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Al de Dürer, troba quatre grups de quatre caselles que sumin 34 i que no siguin files, columnes ni diagonals.
+          <details><summary>Veure la resposta</summary><p>Les quatre cantonades (16 + 13 + 4 + 1), les quatre del centre (10 + 11 + 6 + 7) i cadascun dels quatre quadrats de 2 × 2 de les cantonades (per exemple 16 + 3 + 5 + 10). N'hi ha molts més.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Una mica d'història</summary>
       <ul>
@@ -122,6 +145,37 @@
         <li>El de Subirachs no és «normal»: repeteix nombres perquè la constant sigui 33. Hi ha 310 grups de caselles de qualsevol mida que sumen 33.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>La constant màgica</h3>
+      <p>En un quadrat de \(n\times n\) amb els nombres \(1, 2, \dots, n^2\), la suma de tots és \(\frac{n^2(n^2+1)}{2}\). Les \(n\) files es reparteixen aquesta suma sense compartir nombres, així que cadascuna suma \[M_n = \frac{n(n^2+1)}{2}:\qquad M_3 = 15,\; M_4 = 34,\; M_5 = 65.\]</p>
+      <h3>El 5 al centre</h3>
+      <p>Al de 3 × 3, les quatre línies que passen pel centre (fila, columna i dues diagonals) sumen \(4\cdot 15 = 60\). Juntes cobreixen totes les caselles una vegada i el centre \(c\) quatre vegades: \(45 + 3c = 60\), així que \(c = 5\). Un raonament semblant mostra que l'1 i el 9 no caben en una cantonada: van al centre de dos costats oposats, i els parells acaben a les cantonades. Llevat de girs i reflexos, només n'hi ha un.</p>
+      <h3>El mètode siamès</h3>
+      <p>Per a \(n\) senar: l'1 al centre de la fila de dalt; cada nombre següent, una casella en diagonal cap amunt a la dreta (sortint per una vora s'entra per la del davant); si és ocupada, es baixa una. En coordenades mòdul \(n\), el nombre \(k\) cau en una posició que és lineal en \(k\), i cada fila i columna rep exactament un nombre de cada «volta» i un de cada residu: per això totes sumen el mateix.</p>
+      <h3>El de Subirachs</h3>
+      <p>A la Sagrada Família hi ha dos nombres repetits (el 10 i el 14, dues vegades cadascun) i hi falten el 12 i el 16. No és un quadrat màgic normal, però cada fila, columna i diagonal suma 33.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>El quadrat de la façana de la Passió de la Sagrada Família, obra de Josep Maria Subirachs, suma 33, l'edat que la tradició atribueix a Jesús en morir. Es pot anar a veure.</p>
+      <p>Els sudokus són cosins dels quadrats màgics, i la mateixa idea de repartir valors perquè tot quadri es fa servir per dissenyar experiments (els «quadrats llatins»).</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Quadrat_m%C3%A0gic" target="_blank" rel="noopener" hreflang="ca">Quadrat màgic (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Cuadrado_m%C3%A1gico" target="_blank" rel="noopener" hreflang="es">Cuadrado mágico (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Magic_square" target="_blank" rel="noopener" hreflang="en">Magic square (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

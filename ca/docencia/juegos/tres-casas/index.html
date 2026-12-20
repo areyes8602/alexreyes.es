@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/tres-casas/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/tres-casas/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Les tres cases</h1>
       <p class="jc-intro">Dibuixa les nou connexions sense creuaments. Primer al pla, després al tor.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Tres cases i tres subministraments (aigua, llum i gas). Cal unir cada casa amb els tres sense que les línies es creuin. Primer en un full pla; després en un tor, la superfície d'un dònut.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Que hi ha dibuixos impossibles en el pla i que es pot demostrar comptant cares, vèrtexs i arestes. I que en una altra superfície la resposta canvia.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Grafs plans, la fórmula d'Euler V − A + C = 2, desigualtats, topologia.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 2n d'ESO; la demostració, des de 4t · 15 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="cases" class="jc-app cs" data-tab="pla">
       <div class="dn-eines">
@@ -91,6 +102,18 @@
       <dl class="gl-dades" id="cs-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> En el pla, intenta les nou connexions. Quantes n'aconsegueixes com a màxim sense creuar?
+          <details><summary>Veure la resposta</summary><p>Vuit. La novena sempre queda tancada: la casa que falta és dins d'una regió la vora de la qual no toca el subministrament que li falta. Es pot arribar a 8 de moltes maneres, mai a 9.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Passa al tor. Fes servir les vores del rectangle, que s'enganxen amb el costat del davant. Quantes línies han de travessar una vora?
+          <details><summary>Veure la resposta</summary><p>N'hi ha prou amb una. Al tor el dibuix de 8 línies del pla es completa fent que la novena surti per un costat i entri pel del davant, com en un videojoc en què se surt per la dreta i s'apareix per l'esquerra.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Cinc punts, tots units amb tots (10 línies). Es pot en el pla? Fes servir el mateix compte que la pàgina.
+          <details><summary>Veure la resposta</summary><p>No. Amb V = 5 i A = 10, Euler donaria C = 7. Cada regió té almenys 3 costats i cada línia separa dues regions: 2 · 10 ≥ 3 · 7, és a dir, 20 ≥ 21. Fals. És K₅, l'altre graf del teorema de Kuratowski.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Per què no es pot al pla</summary>
       <ul>
@@ -101,6 +124,38 @@
         <li>En un tor la fórmula és V − A + C = 0 i el compte ja no ho impedeix: sobre una tassa amb nansa es pot fer.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>La fórmula d'Euler per a grafs plans</h3>
+      <p>Si un graf connex amb \(V\) vèrtexs i \(A\) arestes es dibuixa en el pla sense encreuaments, divideix el pla en \(C\) regions (comptant la de fora), i \[V - A + C = 2.\] Es demostra per inducció en les arestes: un arbre té \(A = V-1\) i \(C = 1\); cada aresta nova que tanca un cicle parteix una regió en dues i suma 1 a \(A\) i 1 a \(C\).</p>
+      <h3>K₃,₃ no és pla</h3>
+      <p>Per a \(K_{3,3}\), \(V = 6\) i \(A = 9\), així que \(C = 5\). Cada regió està envoltada per un cicle, i a \(K_{3,3}\) els cicles alternen cases i subministraments, així que tenen longitud parella: almenys 4. Comptant arestes per les vores de les regions, cada aresta es compta dues vegades: \[2A \ge 4C \;\Rightarrow\; 18 \ge 20,\] que és fals. No hi ha dibuix pla.</p>
+      <h3>K₅ tampoc</h3>
+      <p>Amb \(V=5\), \(A=10\): \(C=7\), i cada regió té almenys 3 costats: \(2\cdot 10 \ge 3\cdot 7\), \(20\ge 21\), fals. En general, un graf pla simple amb \(V\ge 3\) compleix \(A \le 3V-6\), i si no té triangles, \(A\le 2V-4\).</p>
+      <h3>Kuratowski i el tor</h3>
+      <p>Kuratowski (1930): un graf és pla si i només si no conté una subdivisió de \(K_5\) ni de \(K_{3,3}\). En una superfície amb \(g\) nanses la fórmula passa a ser \(V - A + C = 2 - 2g\). Al tor (\(g=1\)) dona \(C = 3\) per a \(K_{3,3}\), i \(18 \ge 12\) no impedeix res: allà sí que es pot.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Un circuit electrònic s'imprimeix en capes perquè molts esquemes no són plans: on hi ha un K₃,₃ amagat, cal un pont o una capa més. Dissenyar els xips és, en part, resoldre aquesta endevinalla.</p>
+      <p>El mateix tipus de compte (vèrtexs, arestes i cares) serveix per als poliedres, les pilotes de futbol i els mapes d'un país dividit en comarques.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Graf_bipartit_complet" target="_blank" rel="noopener" hreflang="ca">Graf bipartit complet (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Graf_pla" target="_blank" rel="noopener" hreflang="ca">Graf pla (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Problema_de_los_tres_servicios" target="_blank" rel="noopener" hreflang="es">Problema de los tres servicios (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Three_utilities_problem" target="_blank" rel="noopener" hreflang="en">Three utilities problem (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

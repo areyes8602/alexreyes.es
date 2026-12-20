@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/sombreros/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/sombreros/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Los sombreros</h1>
       <p class="jc-intro">Desde el final de la fila, cada persona dice un color en voz alta. Compara decirlo al azar con la estrategia de la paridad.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Una fila de personas con un sombrero blanco o negro. Cada una ve los de delante pero no el suyo. Empezando por la última, cada una dice un color. Si acierta el suyo, se salva. Antes pueden ponerse de acuerdo en una estrategia.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Que una sola respuesta bien pensada (la paridad) salva a todas menos a una, cuando al azar se salvaría la mitad.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Paridad (par e impar), aritmética modular, probabilidad y frecuencia relativa.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 2.º de ESO; con más colores, desde 4.º · 10 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="barrets" class="jc-app bt">
       <div class="dn-eines">
@@ -96,6 +107,18 @@
       <dl class="gl-dades" id="bt-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Con 10 personas y la estrategia «Al azar», pulsa «Probar 10.000 filas». ¿Cuántas se salvan de media?
+          <details><summary>Ver la respuesta</summary><p>Unas 5: cada una acierta con probabilidad 1/2, y la media de 10 es 10 · 1/2 = 5. Las 10 000 filas lo confirman con muy poco margen.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Cambia a «Paridad» y repite. ¿Cuántas se salvan de media? ¿Quién es la única que se juega la suerte?
+          <details><summary>Ver la respuesta</summary><p>Unas 9,5: las nueve primeras en hablar después de la última aciertan siempre, y la última, la que da la señal, acierta la mitad de las veces. 9 + 1/2 = 9,5.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Imagina sombreros de tres colores (0, 1 y 2). ¿Qué tendría que decir la última persona?
+          <details><summary>Ver la respuesta</summary><p>La suma de los colores que ve, con el resto de dividir entre 3. Cada una de las demás calcula la suma de lo que ve más lo que han dicho las de detrás, y lo que falta para cuadrar con la señal es su color.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Por qué funciona la paridad</summary>
       <ul>
@@ -105,6 +128,37 @@
         <li>Con más colores funciona igual: se suman los colores numerados (0, 1, 2…) y se usa el resto de dividir entre el número de colores, la aritmética modular.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>La estrategia de la paridad</h3>
+      <p>Codifica blanco = 0 y negro = 1, y llama \(x_1, \dots, x_n\) a los sombreros, de delante (1) a detrás (\(n\)). La persona \(n\) dice \[s = x_1 + x_2 + \dots + x_{n-1} \pmod 2.\] La persona \(k\) ve \(x_1, \dots, x_{k-1}\) y ha oído \(s\) y los colores \(x_{k+1}, \dots, x_{n-1}\), que han dicho bien las de detrás. Así que \[x_k = s - \sum_{i\ne k,\, i&lt;n} x_i \pmod 2.\]</p>
+      <h3>Por qué no se puede hacer mejor</h3>
+      <p>La última persona no ve ningún sombrero que dependa del suyo, y nadie le da información: haga lo que haga, acierta con probabilidad \(1/2\). Por tanto ninguna estrategia salva siempre a todas, y la paridad es óptima: \(n-1\) seguras y la última a cara o cruz, con una media de \(n - \tfrac12\).</p>
+      <h3>Con \(q\) colores</h3>
+      <p>Numera los colores \(0, 1, \dots, q-1\) y cambia «módulo 2» por «módulo \(q\)»: la última dice la suma de lo que ve módulo \(q\), y cada una despeja su color. Siguen salvándose \(n-1\) seguro y la última con probabilidad \(1/q\).</p>
+      <h3>Comparación con el azar</h3>
+      <p>Al azar, el número de aciertos sigue una binomial \(B(n, 1/2)\), de media \(n/2\) y desviación típica \(\sqrt{n}/2\): con 10 personas, \(5 \pm 1{,}6\). La simulación de 10 000 filas da medias muy cercanas a 5 y a 9,5.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Es la idea del bit de paridad que llevan muchos datos digitales: un bit extra que dice si el número de unos es par o impar. Si llega cambiado, se sabe que hubo un error.</p>
+      <p>Las letras de control del DNI, los códigos de barras y los IBAN usan la misma idea con restos de dividir: un dato que resume a los demás.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Aritm%C3%A9tica_modular" target="_blank" rel="noopener" hreflang="es">Aritmética modular (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Aritm%C3%A8tica_modular" target="_blank" rel="noopener" hreflang="ca">Aritmètica modular (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Hat_puzzle" target="_blank" rel="noopener" hreflang="en">Hat puzzle (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

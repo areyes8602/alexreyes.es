@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/cubo/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/cubo/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">The magic cube</h1>
       <p class="jc-intro">Turn the faces, scramble it and try to solve it. Below you can type a sequence of turns and see how many times it must be repeated to get back to the start.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>A 3 × 3 (or 2 × 2) cube whose faces turn. You scramble it and try to solve it. Below you can type a sequence of turns and see how many times it has to be repeated to get back to the start.</dd></div>
+        <div><dt>What you'll discover</dt><dd>That the cube's turns form a group: any sequence, repeated often enough, undoes itself. And how many positions it really has.</dd></div>
+        <div><dt>The maths</dt><dd>Combinatorics (factorials and powers), permutations, the order of a move, the idea of a group.</dd></div>
+        <div><dt>Level and time</dt><dd>From 3rd ESO; groups, from BTL · 15 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="cub" class="jc-app cb">
       <div class="dn-eines">
@@ -99,6 +110,18 @@
       <p class="kb-msg" id="cb-o-msg" role="status"></p>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> In «Repeat a sequence», try R, then R U and then R U R′ U′. How many repetitions does each one need?
+          <details><summary>Show the answer</summary><p>R needs 4 (a quarter turn), R U needs 105 and R U R′ U′ only 6. Similar-looking sequences can have very different orders.</p></details></li>
+        <li><span class="jc-grau">Medium</span> Why does any sequence, repeated, eventually bring the cube back to solved?
+          <details><summary>Show the answer</summary><p>The cube has a finite number of positions and every sequence can be undone. Repeating it, some position must come up twice; undoing backwards, the first one to repeat is the starting one.</p></details></li>
+        <li><span class="jc-grau">Hard</span> The 2 × 2 has 3 674 160 positions. Where does that number come from?
+          <details><summary>Show the answer</summary><p>Fix one corner so that turns of the whole cube aren't counted. The other 7 corners can be placed in 7! ways and oriented in 3⁶ (the last orientation is fixed by the others): 7! · 3⁶ = 5040 · 729 = 3 674 160.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>The mathematics of the cube</summary>
       <ul>
@@ -108,6 +131,37 @@
         <li>Notation: U up, D down, R right, L left, F front and B back. A single letter turns that face clockwise as you look at it; with ′, the other way.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>How many positions the 3 × 3 has</h3>
+      <p>There are 8 corners and 12 edges. The corners can be placed in \(8!\) ways and oriented in \(3^7\) (the last one's orientation is fixed by the others); the edges in \(12!\) ways with \(2^{11}\) orientations. Also, the corner permutation and the edge permutation must have the same parity, which divides by 2: \[\frac{8!\cdot 3^7\cdot 12!\cdot 2^{11}}{2} = 43\,252\,003\,274\,489\,856\,000.\]</p>
+      <h3>The cube group</h3>
+      <p>Sequences of turns can be composed (one after another), have inverses (undo backwards, replacing each turn by its opposite) and there's an identity (do nothing). That's a <em>group</em>. Since the group is finite, each element \(g\) has an <em>order</em>: the smallest \(k\ge 1\) with \(g^k = \text{identity}\).</p>
+      <h3>Why R U has order 105</h3>
+      <p>R U sends 7 edges round one cycle and 5 corners round another, and also twists corners, so that their orientation only comes right after a multiple of 3 repetitions. Everything lines up at once at the least common multiple: \(\mathrm{lcm}(7, 5, 3) = 105\). By contrast, R U R′ U′ (a <em>commutator</em>) touches few pieces and has order 6.</p>
+      <h3>God's number</h3>
+      <p>In 2010 it was proved by computer that any position can be solved in at most 20 turns (counting half turns as one), and that some positions need exactly 20. With quarter turns only, the maximum is 26.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>The group theory that explains the cube is the same that describes the symmetries of crystals, the particles of physics and the error-correcting codes used in communications.</p>
+      <p>Methods for solving it by hand are algorithms: short sequences that move only a few pieces and leave the rest as it was. Learning one is learning to program without a computer.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Rubik%27s_Cube_group" target="_blank" rel="noopener" hreflang="en">Rubik's Cube group (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Cubo_de_Rubik" target="_blank" rel="noopener" hreflang="es">Cubo de Rubik (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Cub_de_Rubik" target="_blank" rel="noopener" hreflang="ca">Cub de Rubik (Viquipèdia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/sombreros/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/sombreros/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Els barrets</h1>
       <p class="jc-intro">Des del final de la fila, cada persona diu un color en veu alta. Compara dir-lo a l'atzar amb l'estratègia de la paritat.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Una filera de persones amb un barret blanc o negre. Cadascuna veu els del davant però no el seu. Començant per l'última, cadascuna diu un color. Si encerta el seu, se salva. Abans es poden posar d'acord en una estratègia.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Que una sola resposta ben pensada (la paritat) les salva totes menys una, quan a l'atzar se'n salvaria la meitat.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Paritat (parell i senar), aritmètica modular, probabilitat i freqüència relativa.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 2n d'ESO; amb més colors, des de 4t · 10 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="barrets" class="jc-app bt">
       <div class="dn-eines">
@@ -95,6 +106,18 @@
       <dl class="gl-dades" id="bt-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Amb 10 persones i l'estratègia «A l'atzar», prem «Provar 10.000 fileres». Quantes se'n salven de mitjana?
+          <details><summary>Veure la resposta</summary><p>Unes 5: cadascuna encerta amb probabilitat 1/2, i la mitjana de 10 és 10 · 1/2 = 5. Les 10 000 fileres ho confirmen amb molt poc marge.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Canvia a «Paritat» i repeteix. Quantes se'n salven de mitjana? Qui és l'única que es juga la sort?
+          <details><summary>Veure la resposta</summary><p>Unes 9,5: les nou que parlen després de l'última encerten sempre, i l'última, la que dona el senyal, encerta la meitat de les vegades. 9 + 1/2 = 9,5.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Imagina barrets de tres colors (0, 1 i 2). Què hauria de dir l'última persona?
+          <details><summary>Veure la resposta</summary><p>La suma dels colors que veu, amb el residu de dividir entre 3. Cadascuna de les altres calcula la suma del que veu més el que han dit les del darrere, i el que falta per quadrar amb el senyal és el seu color.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Per què funciona la paritat</summary>
       <ul>
@@ -104,6 +127,37 @@
         <li>Amb més colors funciona igual: se sumen els colors numerats (0, 1, 2…) i es fa servir el residu de dividir pel nombre de colors, l'aritmètica modular.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>L'estratègia de la paritat</h3>
+      <p>Codifica blanc = 0 i negre = 1, i anomena \(x_1, \dots, x_n\) els barrets, del davant (1) al darrere (\(n\)). La persona \(n\) diu \[s = x_1 + x_2 + \dots + x_{n-1} \pmod 2.\] La persona \(k\) veu \(x_1, \dots, x_{k-1}\) i ha sentit \(s\) i els colors \(x_{k+1}, \dots, x_{n-1}\), que han dit bé les del darrere. Així que \[x_k = s - \sum_{i\ne k,\, i&lt;n} x_i \pmod 2.\]</p>
+      <h3>Per què no es pot fer millor</h3>
+      <p>L'última persona no veu cap barret que depengui del seu, i ningú no li dona informació: faci el que faci, encerta amb probabilitat \(1/2\). Per tant cap estratègia no les salva sempre totes, i la paritat és òptima: \(n-1\) segures i l'última a cara o creu, amb una mitjana de \(n - \tfrac12\).</p>
+      <h3>Amb \(q\) colors</h3>
+      <p>Numera els colors \(0, 1, \dots, q-1\) i canvia «mòdul 2» per «mòdul \(q\)»: l'última diu la suma del que veu mòdul \(q\), i cadascuna aïlla el seu color. Continuen salvant-se'n \(n-1\) segur i l'última amb probabilitat \(1/q\).</p>
+      <h3>Comparació amb l'atzar</h3>
+      <p>A l'atzar, el nombre d'encerts segueix una binomial \(B(n, 1/2)\), de mitjana \(n/2\) i desviació típica \(\sqrt{n}/2\): amb 10 persones, \(5 \pm 1{,}6\). La simulació de 10 000 fileres dona mitjanes molt a prop de 5 i de 9,5.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>És la idea del bit de paritat que porten moltes dades digitals: un bit extra que diu si el nombre d'uns és parell o senar. Si arriba canviat, se sap que hi ha hagut un error.</p>
+      <p>Les lletres de control del DNI, els codis de barres i els IBAN fan servir la mateixa idea amb residus: una dada que resumeix les altres.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Aritm%C3%A8tica_modular" target="_blank" rel="noopener" hreflang="ca">Aritmètica modular (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Aritm%C3%A9tica_modular" target="_blank" rel="noopener" hreflang="es">Aritmética modular (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Hat_puzzle" target="_blank" rel="noopener" hreflang="en">Hat puzzle (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

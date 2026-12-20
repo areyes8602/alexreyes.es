@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/cubo/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/cubo/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El cubo mágico</h1>
       <p class="jc-intro">Gira las caras, mézclalo y prueba a resolverlo. Abajo puedes escribir una secuencia de giros y ver cuántas veces hay que repetirla para volver al inicio.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Un cubo de 3 × 3 (o de 2 × 2) cuyas caras giran. Lo mezclas y lo intentas resolver. Abajo puedes escribir una secuencia de giros y ver cuántas veces hay que repetirla para volver al principio.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Que los giros del cubo forman un grupo: cualquier secuencia, repetida bastantes veces, deshace lo que hace. Y cuántas posiciones tiene de verdad.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Combinatoria (factoriales y potencias), permutaciones, el orden de un movimiento, la idea de grupo.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 3.º de ESO; los grupos, desde BTL · 15 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="cub" class="jc-app cb">
       <div class="dn-eines">
@@ -100,6 +111,18 @@
       <p class="kb-msg" id="cb-o-msg" role="status"></p>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> En «Repetir una secuencia», prueba R, después R U y después R U R′ U′. ¿Cuántas repeticiones necesita cada una?
+          <details><summary>Ver la respuesta</summary><p>R necesita 4 (un giro de cuarto de vuelta), R U necesita 105 y R U R′ U′, solo 6. Secuencias parecidas pueden tener órdenes muy distintos.</p></details></li>
+        <li><span class="jc-grau">Medio</span> ¿Por qué cualquier secuencia, repetida, acaba volviendo al cubo resuelto?
+          <details><summary>Ver la respuesta</summary><p>El cubo tiene un número finito de posiciones y cada secuencia se puede deshacer. Al repetirla, alguna posición se repite; deshaciendo hacia atrás, la primera que se repite es la de partida.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> El 2 × 2 tiene 3 674 160 posiciones. ¿De dónde sale ese número?
+          <details><summary>Ver la respuesta</summary><p>Se fija una esquina para no contar giros de todo el cubo. Las otras 7 esquinas se pueden colocar de 7! maneras y orientar de 3⁶ (la última orientación queda decidida por las demás): 7! · 3⁶ = 5040 · 729 = 3 674 160.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>La matemática del cubo</summary>
       <ul>
@@ -109,6 +132,37 @@
         <li>Notación: U arriba, D abajo, R derecha, L izquierda, F delante y B detrás. Una letra sola gira esa cara en el sentido de las agujas del reloj, mirándola de frente; con ′, al revés.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Cuántas posiciones tiene el 3 × 3</h3>
+      <p>Hay 8 esquinas y 12 aristas. Las esquinas se pueden colocar de \(8!\) maneras y orientar de \(3^7\) (la orientación de la última queda fijada por las demás); las aristas, de \(12!\) maneras y \(2^{11}\) orientaciones. Además, la permutación de esquinas y la de aristas tienen que tener la misma paridad, lo que divide entre 2: \[\frac{8!\cdot 3^7\cdot 12!\cdot 2^{11}}{2} = 43\,252\,003\,274\,489\,856\,000.\]</p>
+      <h3>El grupo del cubo</h3>
+      <p>Las secuencias de giros se pueden componer (una detrás de otra), tienen inversa (deshacer al revés, cambiando cada giro por su contrario) y hay un elemento neutro (no hacer nada). Eso es un <em>grupo</em>. Como el grupo es finito, cada elemento \(g\) tiene un <em>orden</em>: el menor \(k\ge 1\) con \(g^k = \text{identidad}\).</p>
+      <h3>Por qué R U tiene orden 105</h3>
+      <p>R U lleva 7 aristas en un ciclo y 5 esquinas en otro, y además retuerce esquinas, de manera que su orientación solo vuelve a estar bien tras un múltiplo de 3 repeticiones. Todo cuadra a la vez en el mínimo común múltiplo: \(\mathrm{mcm}(7, 5, 3) = 105\). En cambio, R U R′ U′ (un <em>conmutador</em>) toca pocas piezas y tiene orden 6.</p>
+      <h3>El número de Dios</h3>
+      <p>En 2010 se demostró con ordenador que cualquier posición se resuelve en 20 giros como máximo (contando las medias vueltas como un giro), y que hay posiciones que necesitan exactamente 20. Con solo cuartos de vuelta, el máximo es 26.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>La teoría de grupos que explica el cubo es la misma que describe las simetrías de los cristales, las partículas de la física y los códigos que corrigen errores en las comunicaciones.</p>
+      <p>Los métodos para resolverlo a mano son algoritmos: secuencias cortas que mueven solo unas pocas piezas y dejan el resto como estaba. Aprender uno es aprender a programar sin ordenador.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Cubo_de_Rubik" target="_blank" rel="noopener" hreflang="es">Cubo de Rubik (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Cub_de_Rubik" target="_blank" rel="noopener" hreflang="ca">Cub de Rubik (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Rubik%27s_Cube_group" target="_blank" rel="noopener" hreflang="en">Rubik's Cube group (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>
