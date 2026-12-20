@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/braquistocrona/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/braquistocrona/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">The brachistochrone</h1>
       <p class="jc-intro">Press «Race» and see who reaches B first. You can also draw your own curve and compete.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>A race between balls rolling from A to B down different ramps, under gravity alone and without friction. Which arrives first? You can draw your own curve and try the tautochrone.</dd></div>
+        <div><dt>What you'll discover</dt><dd>That the shortest path (the straight line) isn't the fastest, and that the winning curve, the cycloid, has another surprising property.</dd></div>
+        <div><dt>The maths</dt><dd>Speed and energy (v = √(2gh)), the cycloid, optimisation, calculus of variations.</dd></div>
+        <div><dt>Level and time</dt><dd>From 4th ESO; the derivation, from BTL · 10 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="braquistocrona" class="jc-app bq">
       <div class="dn-eines">
@@ -91,6 +102,18 @@
       <div class="pr-hist-w"><table class="pr-taula" id="bq-temps"></table></div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> Press «Race». Which curve wins? In what order do the others arrive?
+          <details><summary>Show the answer</summary><p>The cycloid wins. The straight line, although it's the shortest path, arrives later: the ball accelerates little at first because the slope is gentle. Curves that drop almost vertically gain speed early but travel too far.</p></details></li>
+        <li><span class="jc-grau">Medium</span> Draw a curve that drops even faster at the start than the cycloid. Do you win?
+          <details><summary>Show the answer</summary><p>No: no curve beats the cycloid. Dropping more at first gives speed but lengthens the path. The cycloid is exactly the balance between going fast and not going the long way round.</p></details></li>
+        <li><span class="jc-grau">Hard</span> In «Tautochrone», release balls from different heights on the cycloid. Which reaches the bottom first?
+          <details><summary>Show the answer</summary><p>They all arrive together, in π · √(a/g) ≈ 1.0 s for a = 1 m. The one starting higher travels further, but also goes faster, and the two effects cancel exactly.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>The story</summary>
       <ul>
@@ -101,6 +124,38 @@
         <li>The animation runs in slow motion ×2. The times are the real ones for a cycloid of radius a = 1 m.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>The time of descent</h3>
+      <p>Measure \(y\) downwards from A. Without friction, energy is conserved: \(\tfrac12 mv^2 = mgy\), so \(v = \sqrt{2gy}\). The time along a curve \(y(x)\) is \[T = \int \frac{ds}{v} = \int_0^{x_B} \frac{\sqrt{1 + y'^2}}{\sqrt{2g\,y}}\,dx.\] We need the function \(y(x)\) that makes this integral as small as possible: a problem in the calculus of variations.</p>
+      <h3>Johann Bernoulli's idea: light</h3>
+      <p>Light crossing layers of glass that get ever «faster» obeys Snell's law, \(\sin\alpha / v = \text{constant}\), where \(\alpha\) is the angle with the vertical. Bernoulli treated the ball as a ray of light in a medium with speed \(\sqrt{2gy}\). Since \(\sin\alpha = 1/\sqrt{1+y'^2}\), this gives \[y\,(1 + y'^2) = 2a,\] whose solution is the cycloid \[x = a(t - \sin t),\qquad y = a(1 - \cos t).\]</p>
+      <h3>The tautochrone</h3>
+      <p>On the cycloid, the arc length measured from the bottom is \(s = 4a\sin(t/2)\) (with \(t\) counted from the bottom) and the height above the bottom is \(h = s^2/(8a)\). The component of gravity along the curve is \(-g\,dh/ds = -\frac{g}{4a}s\): simple harmonic motion, \(\ddot s = -\frac{g}{4a}s\), with period \(2\pi\sqrt{4a/g}\) independent of the amplitude. Reaching the bottom takes a quarter period: \[t = \pi\sqrt{a/g}.\]</p>
+      <h3>Huygens and clocks</h3>
+      <p>An ordinary pendulum takes slightly longer on large swings. Huygens (1673) made the string wrap against two cycloid-shaped «cheeks»: the bob then traces another cycloid and the period is exactly the same at any amplitude.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>Some water-park slides and skate ramps follow profiles close to a cycloid to gain speed early.</p>
+      <p>This 1696 challenge gave rise to the calculus of variations, the tool used today to work out rocket trajectories, wing shapes and, in physics, almost every law of motion.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Brachistochrone_curve" target="_blank" rel="noopener" hreflang="en">Brachistochrone curve (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Curva_braquist%C3%B3crona" target="_blank" rel="noopener" hreflang="es">Curva braquistócrona (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Braquist%C3%B2crona" target="_blank" rel="noopener" hreflang="ca">Braquistòcrona (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Taut%C3%B2crona" target="_blank" rel="noopener" hreflang="ca">Tautòcrona (Viquipèdia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

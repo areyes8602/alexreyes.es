@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/penrose/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/penrose/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El mosaico de Penrose</h1>
       <p class="jc-intro">Sube las iteraciones: cada triángulo se divide en otros más pequeños y el mosaico se hace más fino.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Un mosaico de dos tipos de rombo que cubre el plano entero sin repetirse nunca. Se construye dividiendo triángulos en otros más pequeños una y otra vez.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Que se puede llenar el plano de forma ordenada sin que haya un patrón que se repita, y qué pinta ahí el número áureo.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Ángulos y polígonos, simetría de orden 5, el número áureo, sucesión de Fibonacci, procesos iterativos.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 2.º de ESO; el número áureo, desde 3.º · 10 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="penrose" class="jc-app pn">
       <div class="dn-eines">
@@ -87,6 +98,18 @@
       <canvas class="jc-cv" id="pn-cv"></canvas>
       <dl class="gl-dades" id="pn-dades"></dl>
     </div>
+
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Mira los ángulos de los dos rombos. ¿Cuánto miden? ¿Qué número aparece en todos?
+          <details><summary>Ver la respuesta</summary><p>El grueso tiene ángulos de 72° y 108°, y el fino, de 36° y 144°. Todos son múltiplos de 36° = 180°/5: es la geometría del pentágono y de la estrella de cinco puntas.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Busca un punto donde se junten cinco rombos iguales. ¿Cuánto suman sus ángulos?
+          <details><summary>Ver la respuesta</summary><p>Cinco rombos gruesos por su ángulo de 72°: 5 · 72° = 360°. Esas estrellas de cinco son la marca del mosaico. Un mosaico periódico nunca puede tener simetría de orden 5.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Ve subiendo las iteraciones. ¿Qué pasa con la proporción de rombos gruesos frente a finos?
+          <details><summary>Ver la respuesta</summary><p>Se acerca a φ ≈ 1,618: en cada paso, los números de piezas siguen una regla tipo Fibonacci, y el cociente de dos Fibonacci seguidos tiende al número áureo. Como φ es irracional, el mosaico no puede ser periódico.</p></details></li>
+      </ol>
+    </section>
 
     <details class="dn-regles">
       <summary>Qué tiene de especial</summary>
@@ -98,6 +121,37 @@
         <li>En 2023, David Smith, un aficionado, encontró «el sombrero»: una sola pieza que llena el plano sin repetirse nunca. Lo demostró con Myers, Kaplan y Goodman-Strauss.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Las piezas</h3>
+      <p>El rombo grueso tiene ángulos \(72^\circ\) y \(108^\circ\); el fino, \(36^\circ\) y \(144^\circ\). Cada uno se parte en dos triángulos isósceles de Robinson, con lados en proporción \(\varphi = \frac{1+\sqrt5}{2}\): el «agudo» (\(36^\circ, 72^\circ, 72^\circ\)) y el «obtuso» (\(108^\circ, 36^\circ, 36^\circ\)).</p>
+      <h3>La sustitución</h3>
+      <p>Cada triángulo agudo se divide en dos agudos y un obtuso más pequeños, y cada obtuso, en un agudo y un obtuso, todos reducidos en un factor \(\varphi\). Si \(a_k\) y \(o_k\) cuentan triángulos agudos y obtusos tras \(k\) pasos, \[\begin{pmatrix}a_{k+1}\\ o_{k+1}\end{pmatrix} = \begin{pmatrix}2 & 1\\ 1 & 1\end{pmatrix}\begin{pmatrix}a_k\\ o_k\end{pmatrix}.\] Los autovalores de la matriz son \(\varphi^2\) y \(\varphi^{-2}\); el vector propio del mayor es \((\varphi, 1)\). Por eso \(a_k/o_k \to \varphi\), igual que los cocientes de Fibonacci.</p>
+      <h3>Por qué no es periódico</h3>
+      <p>Si el mosaico fuera periódico, se repetiría un paralelogramo con un número entero de piezas de cada tipo, y la proporción de gruesos y finos sería un número racional. Pero vale \(\varphi\), que es irracional. Luego no hay ninguna traslación que lo deje igual.</p>
+      <h3>Repetición sin periodo</h3>
+      <p>Aun así, cualquier trozo finito vuelve a aparecer infinitas veces, y a una distancia acotada de cualquier punto: el mosaico es <em>casi periódico</em>. Su patrón de difracción tiene puntos nítidos con simetría de orden 10, exactamente lo que vio Shechtman en sus cristales.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>En 1982 Dan Shechtman encontró cristales metálicos con simetría de orden 5, imposibles según la cristalografía de entonces. Eran cuasicristales, la versión real de este mosaico, y le valieron el Nobel de Química de 2011.</p>
+      <p>Hay suelos, fachadas y patios con este mosaico, y diseños parecidos en la decoración islámica medieval, como en el santuario Darb-i Imam de Isfahán (1453).</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Teselado_aperi%C3%B3dico" target="_blank" rel="noopener" hreflang="es">Teselado aperiódico (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Tessel%C2%B7laci%C3%B3" target="_blank" rel="noopener" hreflang="ca">Tessel·lació (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Penrose_tiling" target="_blank" rel="noopener" hreflang="en">Penrose tiling (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

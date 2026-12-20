@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/penrose/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/penrose/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El mosaic de Penrose</h1>
       <p class="jc-intro">Puja les iteracions: cada triangle es divideix en d'altres de més petits i el mosaic es fa més fi.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Un mosaic de dos tipus de rombe que cobreix tot el pla sense repetir-se mai. Es construeix dividint triangles en altres de més petits una vegada i una altra.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Que es pot omplir el pla de manera ordenada sense que hi hagi un patró que es repeteixi, i què hi pinta el nombre auri.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Angles i polígons, simetria d'ordre 5, el nombre auri, successió de Fibonacci, processos iteratius.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 2n d'ESO; el nombre auri, des de 3r · 10 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="penrose" class="jc-app pn">
       <div class="dn-eines">
@@ -86,6 +97,18 @@
       <canvas class="jc-cv" id="pn-cv"></canvas>
       <dl class="gl-dades" id="pn-dades"></dl>
     </div>
+
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Mira els angles dels dos rombes. Quant mesuren? Quin nombre apareix en tots?
+          <details><summary>Veure la resposta</summary><p>El gruixut té angles de 72° i 108°, i el prim, de 36° i 144°. Tots són múltiples de 36° = 180°/5: és la geometria del pentàgon i de l'estrella de cinc puntes.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Busca un punt on s'ajuntin cinc rombes iguals. Quant sumen els seus angles?
+          <details><summary>Veure la resposta</summary><p>Cinc rombes gruixuts pel seu angle de 72°: 5 · 72° = 360°. Aquestes estrelles de cinc són la marca del mosaic. Un mosaic periòdic no pot tenir mai simetria d'ordre 5.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Ves pujant les iteracions. Què passa amb la proporció de rombes gruixuts davant dels prims?
+          <details><summary>Veure la resposta</summary><p>S'acosta a φ ≈ 1,618: a cada pas, els nombres de peces segueixen una regla tipus Fibonacci, i el quocient de dos Fibonacci seguits tendeix al nombre auri. Com que φ és irracional, el mosaic no pot ser periòdic.</p></details></li>
+      </ol>
+    </section>
 
     <details class="dn-regles">
       <summary>Què té d'especial</summary>
@@ -97,6 +120,37 @@
         <li>El 2023, David Smith, un aficionat, va trobar «el barret»: una sola peça que omple el pla sense repetir-se mai. Ho va demostrar amb Myers, Kaplan i Goodman-Strauss.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>Les peces</h3>
+      <p>El rombe gruixut té angles de \(72^\circ\) i \(108^\circ\); el prim, de \(36^\circ\) i \(144^\circ\). Cadascun es parteix en dos triangles isòsceles de Robinson, amb costats en proporció \(\varphi = \frac{1+\sqrt5}{2}\): l'«agut» (\(36^\circ, 72^\circ, 72^\circ\)) i l'«obtús» (\(108^\circ, 36^\circ, 36^\circ\)).</p>
+      <h3>La substitució</h3>
+      <p>Cada triangle agut es divideix en dos aguts i un obtús més petits, i cada obtús, en un agut i un obtús, tots reduïts en un factor \(\varphi\). Si \(a_k\) i \(o_k\) compten triangles aguts i obtusos després de \(k\) passos, \[\begin{pmatrix}a_{k+1}\\ o_{k+1}\end{pmatrix} = \begin{pmatrix}2 & 1\\ 1 & 1\end{pmatrix}\begin{pmatrix}a_k\\ o_k\end{pmatrix}.\] Els valors propis de la matriu són \(\varphi^2\) i \(\varphi^{-2}\); el vector propi del més gran és \((\varphi, 1)\). Per això \(a_k/o_k \to \varphi\), igual que els quocients de Fibonacci.</p>
+      <h3>Per què no és periòdic</h3>
+      <p>Si el mosaic fos periòdic, es repetiria un paral·lelogram amb un nombre enter de peces de cada tipus, i la proporció de gruixuts i prims seria un nombre racional. Però val \(\varphi\), que és irracional. Per tant no hi ha cap translació que el deixi igual.</p>
+      <h3>Repetició sense període</h3>
+      <p>Tot i així, qualsevol tros finit torna a aparèixer infinites vegades, i a una distància acotada de qualsevol punt: el mosaic és <em>quasiperiòdic</em>. El seu patró de difracció té punts nítids amb simetria d'ordre 10, exactament el que va veure Shechtman als seus cristalls.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>El 1982 Dan Shechtman va trobar cristalls metàl·lics amb simetria d'ordre 5, impossibles segons la cristal·lografia d'aleshores. Eren quasicristalls, la versió real d'aquest mosaic, i li van valer el Nobel de Química del 2011.</p>
+      <p>Hi ha terres, façanes i patis amb aquest mosaic, i dissenys semblants a la decoració islàmica medieval, com al santuari Darb-i Imam d'Isfahan (1453).</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Tessel%C2%B7laci%C3%B3" target="_blank" rel="noopener" hreflang="ca">Tessel·lació (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Teselado_aperi%C3%B3dico" target="_blank" rel="noopener" hreflang="es">Teselado aperiódico (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Penrose_tiling" target="_blank" rel="noopener" hreflang="en">Penrose tiling (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

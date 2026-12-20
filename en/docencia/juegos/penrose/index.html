@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/penrose/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/penrose/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Penrose tiling</h1>
       <p class="jc-intro">Raise the iterations: each triangle splits into smaller ones and the tiling gets finer.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>A tiling with two kinds of rhombus that covers the whole plane without ever repeating. It's built by dividing triangles into smaller ones over and over.</dd></div>
+        <div><dt>What you'll discover</dt><dd>That the plane can be filled in an orderly way without any repeating pattern, and what the golden ratio has to do with it.</dd></div>
+        <div><dt>The maths</dt><dd>Angles and polygons, five-fold symmetry, the golden ratio, the Fibonacci sequence, iterative processes.</dd></div>
+        <div><dt>Level and time</dt><dd>From 2nd ESO; the golden ratio, from 3rd ESO · 10 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="penrose" class="jc-app pn">
       <div class="dn-eines">
@@ -86,6 +97,18 @@
       <canvas class="jc-cv" id="pn-cv"></canvas>
       <dl class="gl-dades" id="pn-dades"></dl>
     </div>
+
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> Look at the angles of the two rhombuses. What are they? Which number appears in all of them?
+          <details><summary>Show the answer</summary><p>The thick one has angles of 72° and 108°, and the thin one, 36° and 144°. All are multiples of 36° = 180°/5: it's the geometry of the pentagon and the five-pointed star.</p></details></li>
+        <li><span class="jc-grau">Medium</span> Find a point where five identical rhombuses meet. What do their angles add up to?
+          <details><summary>Show the answer</summary><p>Five thick rhombuses at their 72° angle: 5 · 72° = 360°. These five-fold stars are the tiling's trademark. A periodic tiling can never have five-fold symmetry.</p></details></li>
+        <li><span class="jc-grau">Hard</span> Keep raising the iterations. What happens to the ratio of thick to thin rhombuses?
+          <details><summary>Show the answer</summary><p>It approaches φ ≈ 1.618: at each step the numbers of pieces follow a Fibonacci-like rule, and the ratio of consecutive Fibonacci numbers tends to the golden ratio. Since φ is irrational, the tiling can't be periodic.</p></details></li>
+      </ol>
+    </section>
 
     <details class="dn-regles">
       <summary>What is special about it</summary>
@@ -97,6 +120,37 @@
         <li>In 2023 David Smith, an amateur, found «the hat»: a single tile that fills the plane without ever repeating. He proved it with Myers, Kaplan and Goodman-Strauss.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>The pieces</h3>
+      <p>The thick rhombus has angles \(72^\circ\) and \(108^\circ\); the thin one, \(36^\circ\) and \(144^\circ\). Each splits into two isosceles Robinson triangles, with sides in the ratio \(\varphi = \frac{1+\sqrt5}{2}\): the «acute» one (\(36^\circ, 72^\circ, 72^\circ\)) and the «obtuse» one (\(108^\circ, 36^\circ, 36^\circ\)).</p>
+      <h3>The substitution</h3>
+      <p>Each acute triangle divides into two smaller acute ones and one obtuse, and each obtuse into one acute and one obtuse, all scaled down by \(\varphi\). If \(a_k\) and \(o_k\) count acute and obtuse triangles after \(k\) steps, \[\begin{pmatrix}a_{k+1}\\ o_{k+1}\end{pmatrix} = \begin{pmatrix}2 & 1\\ 1 & 1\end{pmatrix}\begin{pmatrix}a_k\\ o_k\end{pmatrix}.\] The matrix's eigenvalues are \(\varphi^2\) and \(\varphi^{-2}\); the eigenvector of the larger is \((\varphi, 1)\). That's why \(a_k/o_k \to \varphi\), just like ratios of Fibonacci numbers.</p>
+      <h3>Why it isn't periodic</h3>
+      <p>If the tiling were periodic, a parallelogram with a whole number of pieces of each kind would repeat, and the ratio of thick to thin would be rational. But it is \(\varphi\), which is irrational. So no translation leaves it unchanged.</p>
+      <h3>Repetition without a period</h3>
+      <p>Even so, any finite patch appears again infinitely often, within a bounded distance of any point: the tiling is <em>quasiperiodic</em>. Its diffraction pattern has sharp spots with ten-fold symmetry, exactly what Shechtman saw in his crystals.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>In 1982 Dan Shechtman found metal crystals with five-fold symmetry, impossible according to the crystallography of the time. They were quasicrystals, the real-world version of this tiling, and earned him the 2011 Nobel Prize in Chemistry.</p>
+      <p>There are floors, façades and courtyards with this tiling, and similar designs in medieval Islamic decoration, such as the Darb-i Imam shrine in Isfahan (1453).</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Penrose_tiling" target="_blank" rel="noopener" hreflang="en">Penrose tiling (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Teselado_aperi%C3%B3dico" target="_blank" rel="noopener" hreflang="es">Teselado aperiódico (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Tessel%C2%B7laci%C3%B3" target="_blank" rel="noopener" hreflang="ca">Tessel·lació (Viquipèdia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

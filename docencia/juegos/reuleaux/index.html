@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/reuleaux/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/reuleaux/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El triángulo de Reuleaux</h1>
       <p class="jc-intro">Elige una figura y mírala rodar bajo una tabla o girar dentro de un cuadrado.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Un triángulo con los lados curvos que rueda como una rueda: una tabla apoyada encima no sube ni baja. También hay pentágonos y heptágonos de este tipo, y una broca que hace agujeros casi cuadrados.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Que el círculo no es la única figura de anchura constante, y qué tienen en común todas ellas.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Arcos de circunferencia, longitud de arco y perímetro, áreas, triángulo equilátero.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 2.º de ESO; las áreas, desde 4.º · 10 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="reuleaux" class="jc-app ru">
       <div class="dn-eines">
@@ -90,6 +101,18 @@
       <dl class="gl-dades" id="ru-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Pon el triángulo a rodar. ¿Sube o baja la tabla? ¿Y el centro del triángulo?
+          <details><summary>Ver la respuesta</summary><p>La tabla va siempre a la misma altura, porque la anchura entre dos rectas paralelas que lo tocan es siempre el lado del triángulo. El centro sí sube y baja (la línea naranja): por eso no sirve como rueda con eje, pero sí como rodillo.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Si el triángulo equilátero tiene lado w, ¿cuánto mide el perímetro del triángulo de Reuleaux?
+          <details><summary>Ver la respuesta</summary><p>Son tres arcos de 60° con radio w: cada uno mide w · π/3, y los tres, π · w. Lo mismo que un círculo de diámetro w. Es el teorema de Barbier: todas las figuras de anchura w tienen perímetro π · w.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> ¿Tiene más área o menos que el círculo de la misma anchura?
+          <details><summary>Ver la respuesta</summary><p>Menos: (π − √3)/2 · w² ≈ 0,705 w², frente a π/4 · w² ≈ 0,785 w² del círculo. De todas las figuras de anchura constante, el triángulo de Reuleaux es la de menor área (teorema de Blaschke-Lebesgue).</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Qué tiene de especial</summary>
       <ul>
@@ -100,6 +123,38 @@
         <li>Lleva el nombre del ingeniero Franz Reuleaux (siglo XIX). Las monedas británicas de 20 y 50 peniques son heptágonos de Reuleaux: así las máquinas las miden bien en cualquier posición.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Anchura constante</h3>
+      <p>La <em>anchura</em> de una figura convexa en una dirección es la distancia entre las dos rectas paralelas perpendiculares a esa dirección que la tocan. En el triángulo de Reuleaux, una de las rectas toca siempre un vértice y la otra el arco opuesto, que tiene su centro en ese vértice: la distancia es el radio, \(w\), en cualquier dirección.</p>
+      <h3>Perímetro y área</h3>
+      <p>Tres arcos de \(60^\circ = \pi/3\) y radio \(w\): perímetro \(3\cdot\frac{\pi}{3}w = \pi w\). El área es el triángulo equilátero más tres segmentos circulares: \[A = \frac{\sqrt3}{4}w^2 + 3\left(\frac{\pi}{6}w^2 - \frac{\sqrt3}{4}w^2\right) = \frac{\pi - \sqrt3}{2}\,w^2 \approx 0{,}705\,w^2.\]</p>
+      <h3>Barbier y Blaschke-Lebesgue</h3>
+      <p>Barbier (1860): toda figura de anchura constante \(w\) tiene perímetro \(\pi w\). Una idea de la prueba: el perímetro de una figura convexa es \(\int_0^{\pi} b(\theta)\,d\theta\), donde \(b(\theta)\) es su anchura en la dirección \(\theta\) (fórmula de Cauchy); si \(b\) es constante, sale \(\pi w\). Blaschke y Lebesgue demostraron que, con anchura fija, el área mínima es la del triángulo de Reuleaux; la máxima es la del círculo, por la desigualdad isoperimétrica.</p>
+      <h3>La broca</h3>
+      <p>Si el triángulo gira dentro de un cuadrado de lado \(w\) tocando los cuatro lados, su centro describe una curva cerrada formada por cuatro arcos de elipse. El agujero resultante cubre aproximadamente el 98,77 % del cuadrado: solo quedan sin taladrar unas esquinas ligeramente redondeadas.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Las monedas de 20 y 50 peniques británicas son heptágonos de Reuleaux: las máquinas miden su anchura en cualquier posición. También hay tapas de alcantarilla y lápices con esta forma.</p>
+      <p>El motor rotativo Wankel, que montaban algunos coches deportivos, usa un rotor de forma parecida que gira dentro de una cámara.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Tri%C3%A1ngulo_de_Reuleaux" target="_blank" rel="noopener" hreflang="es">Triángulo de Reuleaux (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Triangle_de_Reuleaux" target="_blank" rel="noopener" hreflang="ca">Triangle de Reuleaux (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Teorema_de_Blaschke-Lebesgue" target="_blank" rel="noopener" hreflang="ca">Teorema de Blaschke-Lebesgue (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Reuleaux_triangle" target="_blank" rel="noopener" hreflang="en">Reuleaux triangle (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

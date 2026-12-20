@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/ruedas-cuadradas/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/ruedas-cuadradas/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Rodes quadrades</h1>
       <p class="jc-intro">Tria quants costats té la roda. Treu el camí per veure què passaria sobre un terra pla.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Una roda quadrada que roda suau, sense fer bots, sobre un camí fet de geps. També funciona amb pentàgons i hexàgons, cadascun amb el seu camí.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Que la roda i el camí van junts: per a cada forma de roda hi ha un camí que la fa rodar amb l'eix pla, i en el cas dels polígons aquest camí està fet de catenàries.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Rodar sense lliscar, longitud d'arc, la catenària (cosinus hiperbòlic), angles de polígons regulars.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 3r d'ESO; la deducció, des de BTL · 10 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="rodes" class="jc-app rq">
       <div class="dn-eines">
@@ -91,6 +102,18 @@
       <dl class="gl-dades" id="rq-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Treu el camí i mira l'eix de la roda quadrada sobre terra pla. Quant puja i baixa?
+          <details><summary>Veure la resposta</summary><p>Si el quadrat té el centre a 1 de cada costat, l'eix va d'alçada 1 (recolzat en un costat) a √2 ≈ 1,41 (recolzat en una cantonada): puja i baixa uns 0,41, gairebé la meitat del radi interior.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Cada gep del camí mesura el mateix que un costat del quadrat. Si el costat mesura 2, quant mesura el gep en horitzontal?
+          <details><summary>Veure la resposta</summary><p>La catenària y = −cosh x mesura 2 · sinh(x₀) entre −x₀ i x₀. Igualant a 2, sinh(x₀) = 1 i x₀ = ln(1 + √2) ≈ 0,88. Cada gep ocupa uns 1,76 en horitzontal, menys que el costat, perquè la corba puja i baixa.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Prova amb 4, 5 i 6 costats. Com canvien els geps? Per què amb un triangle no funciona?
+          <details><summary>Veure la resposta</summary><p>Com més costats, més baixos i curts són els geps: la roda s'assembla més a un cercle i el camí, a un terra pla. Amb un triangle, l'angle entre dos geps seguits és més tancat que la cantonada de la roda i aquesta xoca amb el camí abans d'arribar a la vall.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Com funciona</summary>
       <ul>
@@ -100,6 +123,37 @@
         <li>Hi ha bicicletes i tricicles de rodes quadrades de debò, per exemple en alguns museus de matemàtiques.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>La condició de rodar amb l'eix pla</h3>
+      <p>Posa l'eix de la roda a l'origen i el camí a \(y = f(x)\), per sota. Rodar sense lliscar demana dues coses: el punt de contacte és just sota l'eix, a distància \(r = -f(x)\), i la longitud recorreguda sobre el camí és igual a la longitud recorreguda sobre la vora de la roda.</p>
+      <h3>El costat recte d'un polígon</h3>
+      <p>Un costat d'un polígon regular a distància 1 del centre, vist des del centre amb angle \(\theta\) respecte a la perpendicular, és a distància \(r = 1/\cos\theta\), i el tros de costat des del peu de la perpendicular mesura \(\tan\theta\). Igualant arcs i distàncies s'arriba a l'equació del camí: \[f'(x)^2 = f(x)^2 - 1,\] la solució de la qual amb \(f(0) = -1\) és \[f(x) = -\cosh x.\] És una catenària cap per avall.</p>
+      <h3>Quant mesura cada tram</h3>
+      <p>La longitud de \(y = -\cosh x\) entre \(-x_0\) i \(x_0\) és \(\int_{-x_0}^{x_0}\sqrt{1+\sinh^2 x}\,dx = 2\sinh x_0\). Per a un polígon de \(n\) costats amb apotema 1, cada costat mesura \(2\tan(\pi/n)\), així que \(\sinh x_0 = \tan(\pi/n)\). Per al quadrat, \(\sinh x_0 = 1\) i \(x_0 = \ln(1+\sqrt2) \approx 0{,}881\).</p>
+      <h3>Per què falla el triangle</h3>
+      <p>A la vall entre dos trams, el pendent de la catenària és \(\pm\sinh x_0 = \pm\tan(\pi/n)\): el camí hi forma un angle igual a l'angle interior del polígon, \(\pi - 2\pi/n\). Per a \(n = 3\) la vall fa 60°, però la roda també ha de girar la cantonada sense tocar les parets de la vall mentre s'hi acosta, i amb un angle tan tancat el vèrtex xoca amb el tram següent. Des de \(n = 4\) hi cap. (Wagon i Hall, «Roads and wheels», 1994.)</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Hi ha bicicletes i tricicles de rodes quadrades en museus de ciència i de matemàtiques. Són la prova més divertida que una roda no ha de ser rodona si el terra hi acompanya.</p>
+      <p>Dissenyar alhora una peça i la superfície sobre la qual es mou és el que es fa amb les lleves i els engranatges de perfil especial de les màquines.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Caten%C3%A0ria" target="_blank" rel="noopener" hreflang="ca">Catenària (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Catenaria" target="_blank" rel="noopener" hreflang="es">Catenaria (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Square_wheel" target="_blank" rel="noopener" hreflang="en">Square wheel (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

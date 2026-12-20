@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/hipercubo/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/hipercubo/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">The hypercube</h1>
       <p class="jc-intro">Choose the dimension. Drag to turn it and watch the tesseract rotate in the fourth dimension.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>From point to segment, from segment to square, from square to cube… and from cube to the four-dimensional hypercube. You see its shadow in three dimensions and how it turns in the fourth.</dd></div>
+        <div><dt>What you'll discover</dt><dd>How a shape one dimension higher is built by doubling the previous one, and how to count its vertices, edges and faces without seeing it.</dd></div>
+        <div><dt>The maths</dt><dd>Powers of 2, binomial coefficients, projections, patterns and generalisation.</dd></div>
+        <div><dt>Level and time</dt><dd>From 2nd ESO; the formulas, from 4th ESO · 10 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="hipercub" class="jc-app hc">
       <div class="dn-eines">
@@ -88,6 +99,18 @@
       <div class="pr-hist-w"><table class="pr-taula hc-taula" id="hc-taula"></table></div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> Count vertices and edges in dimensions 1, 2, 3 and 4. Can you see the pattern?
+          <details><summary>Show the answer</summary><p>Vertices: 2, 4, 8, 16 (they double). Edges: 1, 4, 12, 32. Doubling the shape doubles the edges and adds one for each vertex joined to its copy: 2 · 12 + 8 = 32.</p></details></li>
+        <li><span class="jc-grau">Medium</span> How many squares does the tesseract have? And how many cubes?
+          <details><summary>Show the answer</summary><p>24 squares and 8 cubes. With the formula C(n, k) · 2ⁿ⁻ᵏ: squares C(4, 2) · 2² = 6 · 4 = 24 and cubes C(4, 3) · 2 = 8. The «inner» and «outer» cubes are two of the 8.</p></details></li>
+        <li><span class="jc-grau">Hard</span> Work out vertices − edges + squares − cubes for the tesseract.
+          <details><summary>Show the answer</summary><p>16 − 32 + 24 − 8 = 0. For the cube, 8 − 12 + 6 = 2. The alternating sum (Euler characteristic) of a hypercube's boundary is 2 in odd dimensions and 0 in even ones.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>How it is built</summary>
       <ul>
@@ -97,6 +120,37 @@
         <li>An n-dimensional hypercube has C(n, k)·2ⁿ⁻ᵏ faces of dimension k. Charles Howard Hinton coined the word «tesseract» in 1888, and Dalí painted an unfolded hypercube in Corpus Hypercubus (1954).</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>Building by doubling</h3>
+      <p>The \(n\)-dimensional hypercube is the set \([0,1]^n\): points with \(n\) coordinates between 0 and 1. Its vertices are the \(2^n\) strings of zeros and ones. To go from \(n-1\) to \(n\), make a copy shifted in the new direction and join each vertex to its copy.</p>
+      <h3>Counting faces of each dimension</h3>
+      <p>A \(k\)-dimensional face is obtained by choosing which \(k\) coordinates vary (\(\binom{n}{k}\) ways) and fixing each of the other \(n-k\) at 0 or 1 (\(2^{n-k}\) ways): \[f_k(n) = \binom{n}{k}\,2^{\,n-k}.\] For \(n = 4\): 16 vertices, 32 edges, 24 squares, 8 cubes and 1 tesseract.</p>
+      <h3>An identity</h3>
+      <p>Adding all the faces with alternating signs, by the binomial theorem, \[\sum_{k=0}^{n} (-1)^k \binom{n}{k} 2^{n-k} = (2-1)^n = 1.\] Removing the \(n\)-dimensional face (the whole figure, with sign \((-1)^n\)), the boundary has Euler characteristic \(1 - (-1)^n\): 2 if \(n\) is odd and 0 if it's even. For the cube, \(8 - 12 + 6 = 2\); for the tesseract, \(16 - 32 + 24 - 8 = 0\).</p>
+      <h3>How it's drawn</h3>
+      <p>What you see is a projection: the tesseract is rotated in a plane that includes the fourth coordinate \(w\) (for example \(x' = x\cos\theta - w\sin\theta\), \(w' = x\sin\theta + w\cos\theta\)) and then projected in perspective from a point on the \(w\) axis. Points with larger \(w\) are drawn smaller; as it turns, the «inner» and «outer» cubes swap places.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>Data with many variables (age, marks, hours of study…) live in spaces of many dimensions, and statistics and artificial intelligence work in them every day.</p>
+      <p>The vertices of the n-dimensional hypercube are the strings of n bits: two vertices are joined if they differ in a single bit. Some supercomputers connected their processors this way.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Tesseract" target="_blank" rel="noopener" hreflang="en">Tesseract (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Teseracto" target="_blank" rel="noopener" hreflang="es">Teseracto (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Pol%C3%ADtop" target="_blank" rel="noopener" hreflang="ca">Polítop (Viquipèdia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/superficies-minimas/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/superficies-minimas/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Pompas de jabón</h1>
       <p class="jc-intro">Gira armazones de alambre con su película de jabón. Después, acerca dos pompas hasta que se junten y mira la pared que comparten. Después, une pueblos con una película de jabón y estira una pompa entre dos aros hasta que se rompa.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Películas de jabón en armazones de alambre, pompas que se juntan, una película que une pueblos por el camino más corto y otra estirada entre dos aros. Todas buscan la menor superficie posible.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Que el jabón resuelve problemas de optimización sin calcular nada, y las reglas de ángulos que cumplen siempre las películas.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Área mínima, ángulos de 120° y 109,5°, el camino más corto (puntos de Steiner), presión y curvatura.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 1.º de ESO; las leyes, desde 4.º · 20 minutos (mejor con jabón de verdad)</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="superficies" class="jc-app sf" data-tab="marcs">
       <div class="dn-eines">
@@ -93,6 +104,18 @@
       <p class="kb-msg" id="sf-msg" role="status"></p>
       <dl class="gl-dades" id="sf-dades"></dl>
     </div>
+
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> En el armazón del tetraedro, ¿cuántas películas hay y dónde se juntan?
+          <details><summary>Ver la respuesta</summary><p>Seis películas triangulares que se juntan de tres en tres en cuatro líneas, y las cuatro líneas en el centro. El ángulo entre dos líneas es de unos 109,5° (arccos(−1/3)), el mismo que el de los enlaces de la molécula de metano.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Junta dos pompas de tamaños distintos. ¿Hacia dónde se curva la pared que comparten?
+          <details><summary>Ver la respuesta</summary><p>Hacia la grande: la pequeña tiene más presión dentro. Si las dos son iguales, la pared es plana. Las tres películas siempre se encuentran a 120°.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Con 4 pueblos en un cuadrado de lado 1, ¿cuánto mide el camino de jabón? Compáralo con las dos diagonales.
+          <details><summary>Ver la respuesta</summary><p>1 + √3 ≈ 2,73, con dos puntos nuevos donde se juntan tres caminos a 120°. Las dos diagonales miden 2√2 ≈ 2,83: el jabón ahorra un 3,4 %.</p></details></li>
+      </ol>
+    </section>
 
     <details class="dn-regles">
       <summary>Por qué pasa</summary>
@@ -116,6 +139,40 @@
         <li>Para verlo de verdad: <a class="rec-video" href="https://www.youtube.com/watch?v=b9VPMeEHvo0" target="_blank" rel="noopener">Geometria amb bombolles de sabó</a>, un taller de Anton Aubanell (vídeo, en catalán).</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Energía y área</h3>
+      <p>Una película de jabón tiene una energía proporcional a su área: \(E = 2\gamma A\), con \(\gamma\) la tensión superficial (el 2 es porque tiene dos caras). En equilibrio estable, la película tiene la menor área posible entre las que se apoyan en el mismo alambre. Matemáticamente, una superficie de área mínima tiene <em>curvatura media nula</em>: en cada punto, se curva lo mismo hacia un lado que hacia el otro, como una silla de montar.</p>
+      <h3>Las leyes de Plateau</h3>
+      <p>Joseph Plateau observó en 1873 que las películas solo se juntan de dos maneras: tres películas a lo largo de una línea, formando ángulos de \(120^\circ\), y cuatro de esas líneas en un punto, con ángulos de \(\arccos(-1/3) \approx 109{,}47^\circ\). Jean Taylor demostró en 1976 que son las únicas posibles en una superficie de área mínima.</p>
+      <h3>Por qué 120°</h3>
+      <p>Tres películas tiran de la línea común con la misma fuerza \(2\gamma\) por unidad de longitud. Tres fuerzas iguales solo se equilibran si forman ángulos de \(120^\circ\) entre ellas. Es el mismo motivo por el que en el árbol de Steiner los caminos se juntan de tres en tres a \(120^\circ\).</p>
+      <h3>Pompas y presión</h3>
+      <p>La ley de Young-Laplace da la presión dentro de una pompa de radio \(r\): \(\Delta P = 4\gamma / r\). La pequeña tiene más presión. Si dos pompas de radios \(r_1 &lt; r_2\) se juntan, la pared común es un casquete esférico de radio \[\frac{1}{r_{12}} = \frac{1}{r_1} - \frac{1}{r_2},\] que se abomba hacia la grande. Que esta «doble pompa» es la forma de menor área para dos volúmenes dados lo demostraron en 2002 Hutchings, Morgan, Ritoré y Ros.</p>
+      <h3>Entre dos aros</h3>
+      <p>La película entre dos aros iguales es un catenoide, la superficie que se obtiene girando una catenaria. Solo existe si los aros están lo bastante cerca: cuando la separación supera unas 1,33 veces el radio de los aros, no hay catenoide estable y la película se rompe en dos discos.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>El estadio acuático de los Juegos Olímpicos de Pekín (2008) tiene una fachada inspirada en la espuma de jabón, y Frei Otto diseñó las cubiertas del estadio olímpico de Múnich (1972) con maquetas de películas de jabón.</p>
+      <p>Las redes de carreteras, de cables y de tuberías buscan el mismo «árbol de Steiner» que dibuja el jabón.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Superficie_m%C3%ADnima" target="_blank" rel="noopener" hreflang="es">Superficie mínima (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Bombolla_de_sab%C3%B3" target="_blank" rel="noopener" hreflang="ca">Bombolla de sabó (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://www.youtube.com/watch?v=b9VPMeEHvo0" target="_blank" rel="noopener" hreflang="ca">Geometria amb bombolles de sabó (Anton Aubanell, YouTube)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Minimal_surface" target="_blank" rel="noopener" hreflang="en">Minimal surface (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

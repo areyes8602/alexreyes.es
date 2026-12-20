@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/hipercubo/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/hipercubo/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">L'hipercub</h1>
       <p class="jc-intro">Tria la dimensió. Arrossega per girar i mira com gira el tesseracte en la quarta dimensió.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Del punt al segment, del segment al quadrat, del quadrat al cub… i del cub a l'hipercub de quatre dimensions. Se'n veu l'ombra en tres dimensions i com gira en la quarta.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Com es construeix una figura d'una dimensió més duplicant l'anterior, i com comptar-ne els vèrtexs, arestes i cares sense veure-la.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Potències de 2, nombres combinatoris, projeccions, patrons i generalització.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 2n d'ESO; les fórmules, des de 4t · 10 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="hipercub" class="jc-app hc">
       <div class="dn-eines">
@@ -88,6 +99,18 @@
       <div class="pr-hist-w"><table class="pr-taula hc-taula" id="hc-taula"></table></div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Compta vèrtexs i arestes en dimensions 1, 2, 3 i 4. Veus el patró?
+          <details><summary>Veure la resposta</summary><p>Vèrtexs: 2, 4, 8, 16 (es dupliquen). Arestes: 1, 4, 12, 32. En duplicar la figura es dupliquen les arestes i se n'afegeix una per cada vèrtex que s'uneix amb la seva còpia: 2 · 12 + 8 = 32.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Quants quadrats té el teseracte? I quants cubs?
+          <details><summary>Veure la resposta</summary><p>24 quadrats i 8 cubs. Amb la fórmula C(n, k) · 2ⁿ⁻ᵏ: quadrats C(4, 2) · 2² = 6 · 4 = 24 i cubs C(4, 3) · 2 = 8. El cub «de dins» i el «de fora» són dos dels 8.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Calcula vèrtexs − arestes + quadrats − cubs per al teseracte.
+          <details><summary>Veure la resposta</summary><p>16 − 32 + 24 − 8 = 0. Per al cub, 8 − 12 + 6 = 2. La suma alterna (característica d'Euler) de la vora d'un hipercub val 2 en dimensió senar i 0 en dimensió parella.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Com es construeix</summary>
       <ul>
@@ -97,6 +120,37 @@
         <li>Les cares de dimensió k d'un hipercub de dimensió n són C(n, k)·2ⁿ⁻ᵏ. El nom «tesseracte» el va inventar Charles Howard Hinton el 1888, i Dalí va pintar un hipercub desplegat a Corpus Hypercubus (1954).</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>Construcció per duplicació</h3>
+      <p>L'hipercub de dimensió \(n\) és el conjunt \([0,1]^n\): els punts amb \(n\) coordenades entre 0 i 1. Els seus vèrtexs són les \(2^n\) cadenes de zeros i uns. Per passar de \(n-1\) a \(n\) es fa una còpia desplaçada en la direcció nova i s'uneix cada vèrtex amb la seva còpia.</p>
+      <h3>Comptar cares de cada dimensió</h3>
+      <p>Una cara de dimensió \(k\) s'obté triant quines \(k\) coordenades varien (\(\binom{n}{k}\) maneres) i fixant cadascuna de les altres \(n-k\) a 0 o a 1 (\(2^{n-k}\) maneres): \[f_k(n) = \binom{n}{k}\,2^{\,n-k}.\] Per a \(n = 4\): 16 vèrtexs, 32 arestes, 24 quadrats, 8 cubs i 1 teseracte.</p>
+      <h3>Una identitat</h3>
+      <p>Sumant totes les cares amb signe altern, pel binomi de Newton, \[\sum_{k=0}^{n} (-1)^k \binom{n}{k} 2^{n-k} = (2-1)^n = 1.\] Traient la cara de dimensió \(n\) (la figura sencera, amb signe \((-1)^n\)), la vora té característica d'Euler \(1 - (-1)^n\): 2 si \(n\) és senar i 0 si és parell. Per al cub, \(8 - 12 + 6 = 2\); per al teseracte, \(16 - 32 + 24 - 8 = 0\).</p>
+      <h3>Com es dibuixa</h3>
+      <p>El que es veu és una projecció: es gira el teseracte en un pla que inclou la quarta coordenada \(w\) (per exemple \(x' = x\cos\theta - w\sin\theta\), \(w' = x\sin\theta + w\cos\theta\)) i després es projecta en perspectiva des d'un punt de l'eix \(w\). Els punts amb \(w\) més gran es dibuixen més petits; en girar, el cub «de dins» i el «de fora» s'intercanvien.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Les dades de moltes variables (edat, nota, hores d'estudi…) viuen en espais de moltes dimensions, i l'estadística i la intel·ligència artificial hi treballen cada dia.</p>
+      <p>Els vèrtexs de l'hipercub de dimensió n són les cadenes de n bits: dos vèrtexs estan units si es diferencien en un sol bit. Alguns superordinadors connectaven així els seus processadors.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Pol%C3%ADtop" target="_blank" rel="noopener" hreflang="ca">Polítop (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Teseracto" target="_blank" rel="noopener" hreflang="es">Teseracto (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Tesseract" target="_blank" rel="noopener" hreflang="en">Tesseract (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

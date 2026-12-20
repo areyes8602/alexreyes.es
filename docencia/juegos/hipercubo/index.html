@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/hipercubo/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/hipercubo/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El hipercubo</h1>
       <p class="jc-intro">Elige la dimensión. Arrastra para girar y mira cómo gira el teseracto en la cuarta dimensión.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Del punto al segmento, del segmento al cuadrado, del cuadrado al cubo… y del cubo al hipercubo de cuatro dimensiones. Se ve su sombra en tres dimensiones y cómo gira en la cuarta.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Cómo se construye una figura de una dimensión más duplicando la anterior, y cómo contar sus vértices, aristas y caras sin verla.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Potencias de 2, números combinatorios, proyecciones, patrones y generalización.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 2.º de ESO; las fórmulas, desde 4.º · 10 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="hipercub" class="jc-app hc">
       <div class="dn-eines">
@@ -89,6 +100,18 @@
       <div class="pr-hist-w"><table class="pr-taula hc-taula" id="hc-taula"></table></div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Cuenta vértices y aristas en dimensiones 1, 2, 3 y 4. ¿Ves el patrón?
+          <details><summary>Ver la respuesta</summary><p>Vértices: 2, 4, 8, 16 (se duplican). Aristas: 1, 4, 12, 32. Al duplicar la figura se duplican las aristas y se añade una por cada vértice que se une con su copia: 2 · 12 + 8 = 32.</p></details></li>
+        <li><span class="jc-grau">Medio</span> ¿Cuántos cuadrados tiene el teseracto? ¿Y cuántos cubos?
+          <details><summary>Ver la respuesta</summary><p>24 cuadrados y 8 cubos. Con la fórmula C(n, k) · 2ⁿ⁻ᵏ: cuadrados C(4, 2) · 2² = 6 · 4 = 24 y cubos C(4, 3) · 2 = 8. El cubo «de dentro» y el «de fuera» son dos de los 8.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Calcula vértices − aristas + cuadrados − cubos para el teseracto.
+          <details><summary>Ver la respuesta</summary><p>16 − 32 + 24 − 8 = 0. Para el cubo, 8 − 12 + 6 = 2. La suma alterna (característica de Euler) del borde de un hipercubo vale 2 en dimensión impar y 0 en dimensión par.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Cómo se construye</summary>
       <ul>
@@ -98,6 +121,37 @@
         <li>Las caras de dimensión k de un hipercubo de dimensión n son C(n, k)·2ⁿ⁻ᵏ. El nombre «teseracto» lo inventó Charles Howard Hinton en 1888, y Dalí pintó un hipercubo desplegado en Corpus Hypercubus (1954).</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Construcción por duplicación</h3>
+      <p>El hipercubo de dimensión \(n\) es el conjunto \([0,1]^n\): los puntos con \(n\) coordenadas entre 0 y 1. Sus vértices son las \(2^n\) cadenas de ceros y unos. Para pasar de \(n-1\) a \(n\) se hace una copia desplazada en la dirección nueva y se une cada vértice con su copia.</p>
+      <h3>Contar caras de cada dimensión</h3>
+      <p>Una cara de dimensión \(k\) se obtiene eligiendo cuáles \(k\) coordenadas varían (\(\binom{n}{k}\) maneras) y fijando cada una de las otras \(n-k\) en 0 o en 1 (\(2^{n-k}\) maneras): \[f_k(n) = \binom{n}{k}\,2^{\,n-k}.\] Para \(n = 4\): 16 vértices, 32 aristas, 24 cuadrados, 8 cubos y 1 teseracto.</p>
+      <h3>Una identidad</h3>
+      <p>Sumando todas las caras con signo alterno, por el binomio de Newton, \[\sum_{k=0}^{n} (-1)^k \binom{n}{k} 2^{n-k} = (2-1)^n = 1.\] Quitando la cara de dimensión \(n\) (la figura entera, con signo \((-1)^n\)), el borde tiene característica de Euler \(1 - (-1)^n\): 2 si \(n\) es impar y 0 si es par. Para el cubo, \(8 - 12 + 6 = 2\); para el teseracto, \(16 - 32 + 24 - 8 = 0\).</p>
+      <h3>Cómo se dibuja</h3>
+      <p>Lo que se ve es una proyección: se gira el teseracto en un plano que incluye la cuarta coordenada \(w\) (por ejemplo \(x' = x\cos\theta - w\sin\theta\), \(w' = x\sin\theta + w\cos\theta\)) y después se proyecta en perspectiva desde un punto del eje \(w\). Los puntos con \(w\) más grande se dibujan más pequeños; al girar, el cubo de «dentro» y el de «fuera» se intercambian.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Los datos de muchas variables (edad, nota, horas de estudio…) viven en espacios de muchas dimensiones, y la estadística y la inteligencia artificial trabajan en ellos todos los días.</p>
+      <p>Los vértices del hipercubo de dimensión n son las cadenas de n bits: dos vértices están unidos si se diferencian en un solo bit. Algunos superordenadores conectaban sus procesadores así.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Teseracto" target="_blank" rel="noopener" hreflang="es">Teseracto (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Pol%C3%ADtop" target="_blank" rel="noopener" hreflang="ca">Polítop (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Tesseract" target="_blank" rel="noopener" hreflang="en">Tesseract (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>
