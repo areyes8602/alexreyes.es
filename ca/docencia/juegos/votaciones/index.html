@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/votaciones/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/votaciones/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Com es reparteixen els escons</h1>
       <p class="jc-intro">Canvia els vots de cinc partits inventats, els escons i el llindar, i compara els mètodes. A l'altra pestanya, ordena tres opcions i busca el guanyador.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Amb els mateixos vots, mètodes de repartiment diferents donen parlaments diferents. I amb tres opcions o més, pot ser que no existeixi un guanyador que la majoria prefereixi a tots els altres.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Com funcionen D'Hondt, Sainte-Laguë i les restes més grans, per què cap no és perfecte i què és la paradoxa de Condorcet.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Proporcionalitat, divisions i quocients, arrodoniment, percentatges, ordenacions i lògica.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 2n d'ESO · 15 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="dhondt" class="jc-app dh" data-tab="rep">
       <div class="dn-eines">
@@ -101,6 +112,18 @@
       </div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Reparteix a mà 5 escons entre tres partits amb 8000, 5000 i 2000 vots, primer amb D'Hondt i després amb Sainte-Laguë.
+          <details><summary>Veure la resposta</summary><p>D'Hondt (divideix entre 1, 2, 3…): els 5 quocients més grans són 8000, 5000, 4000, 2667 i 2500, així que 3, 2 i 0. Sainte-Laguë (entre 1, 3, 5…): 8000, 5000, 2667, 2000 i 1667, així que 2, 2 i 1. El partit petit només entra amb Sainte-Laguë.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> A «Condorcet», tria «Cicle». Qui guanya cada duel? Hi ha un guanyador?
+          <details><summary>Veure la resposta</summary><p>Cada opció en guanya una i perd amb una altra: la majoria prefereix X a Y, Y a Z i Z a X, encara que cada votant per separat sigui coherent. No hi ha guanyador de Condorcet.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Posa un llindar del 5 % i fes que un partit tingui el 4 %. On van els seus vots?
+          <details><summary>Veure la resposta</summary><p>Es queden sense escó i els seus vots no compten per al repartiment: els escons es reparteixen entre els altres, que hi surten guanyant. Un llindar alt deixa molta gent sense representació.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Els mètodes</summary>
       <ul>
@@ -112,6 +135,41 @@
         <li>Condorcet (1785): encara que cada votant ordeni les opcions sense contradiccions, la majoria pot preferir X a Y, Y a Z i Z a X. Kenneth Arrow va demostrar el 1951 que cap sistema per a tres opcions o més no compleix totes les condicions raonables alhora.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>Els mètodes de divisors</h3>
+      <p>D'Hondt i Sainte-Laguë són mètodes de divisors: es busca un nombre \(q\) (els vots que «costa» un escó) i cada partit amb \(v_i\) vots rep \(\lfloor v_i/q \rfloor\) escons (D'Hondt) o \(v_i/q\) arrodonit a l'enter més proper (Sainte-Laguë), ajustant \(q\) perquè la suma sigui el nombre d'escons. Ordenar els quocients \(v_i/1, v_i/2, \dots\) o \(v_i/1, v_i/3, \dots\) i prendre els més grans és una manera ràpida de trobar aquest \(q\).</p>
+      <h3>Per què D'Hondt afavoreix els grans</h3>
+      <p>Amb D'Hondt cada partit es queda amb \(\lfloor v_i/q\rfloor\): arrodonir sempre cap avall castiga més qui té pocs escons (perdre 0,9 escons d'1 és molt; de 20, poc). Es pot demostrar que D'Hondt garanteix que cap partit no baixa de la seva quota arrodonida cap avall, però sí que pot passar de l'arrodonida cap amunt. Sainte-Laguë arrodoneix al més proper i no té aquesta preferència de mitjana.</p>
+      <h3>Restes més grans i la paradoxa d'Alabama</h3>
+      <p>Amb restes més grans, cada partit rep la part entera de la seva quota \(\tfrac{v_i}{V}E\) i els escons que sobren van als decimals més grans. Respecta sempre les quotes, però pot passar que en augmentar \(E\) un partit perdi un escó: en créixer \(E\), les quotes creixen en proporció als vots, i els decimals es reordenen. El teorema de Balinski i Young (1982) diu que cap mètode no respecta sempre les quotes i evita alhora aquesta mena de paradoxes.</p>
+      <h3>Condorcet i Arrow</h3>
+      <p>Amb tres votants que ordenen \(X > Y > Z\), \(Y > Z > X\) i \(Z > X > Y\), cada duel el guanya una opció per 2 a 1 i les preferències de la majoria formen un cicle: no són transitives encara que les de cada votant sí que ho siguin. El teorema d'Arrow (1951) generalitza el problema: amb tres o més opcions, cap mètode d'ordenació que depengui només de les ordenacions dels votants no compleix alhora la unanimitat, la independència d'alternatives irrellevants i l'absència de dictador.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>Per a classe</h2>
+      <p>Una sessió de 4t d'ESO o 1r de batxillerat de CCSS: repartir 7 escons amb la taula de quocients de D'Hondt, comparar-ho amb les restes més grans i el llindar, i descobrir amb la paradoxa de Condorcet que el resultat depèn del mètode.</p>
+      <p class="jc-pdfs"><a class="btn btn-secondary" href="practica-aula.pdf" download>Pràctica d'aula (PDF)</a> <a class="btn btn-secondary" href="practica-aula-solucions.pdf" download>Solucions (PDF)</a></p>
+      <h2>A la vida real</h2>
+      <p>El Congrés es reparteix amb D'Hondt província a província, el Parlament Europeu s'escull a Espanya en circumscripció única i Alemanya fa servir Sainte-Laguë: el mètode triat pot canviar majories.</p>
+      <p>Els repartiments proporcionals apareixen també en el dia a dia: repartir hores de classe entre grups, places entre centres o premis entre participants.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Regla_D%27Hondt" target="_blank" rel="noopener" hreflang="ca">Regla D'Hondt</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Sistema_electoral_de_Catalunya" target="_blank" rel="noopener" hreflang="ca">Sistema electoral de Catalunya</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Sistema_D%27Hondt" target="_blank" rel="noopener" hreflang="es">Sistema D'Hondt</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/D%27Hondt_method" target="_blank" rel="noopener" hreflang="en">D'Hondt method</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

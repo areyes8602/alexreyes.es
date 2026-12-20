@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/napoleon-morley/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/napoleon-morley/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Napoleon and Morley</h1>
       <p class="jc-intro">Drag the vertices A, B and C. The blue triangle is always equilateral.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>Two theorems in which, whatever triangle you draw, a perfect equilateral triangle always appears. Drag the vertices: the blue triangle never loses its shape.</dd></div>
+        <div><dt>What you'll discover</dt><dd>That any triangle hides some order, and why something as simple as dividing an angle into three took so long to give this result.</dd></div>
+        <div><dt>The maths</dt><dd>Triangles, angles, ruler-and-compass constructions, rotations, triangle centres.</dd></div>
+        <div><dt>Level and time</dt><dd>From 3rd ESO; the proofs, in BTL · 10 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="napoleon-morley" class="jc-app nm" data-tab="nap">
       <div class="dn-eines">
@@ -88,6 +99,18 @@
       <dl class="gl-dades" id="tr-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> In «Napoleon», drag the vertices and watch the centre of the blue triangle. Which point of triangle ABC does it always coincide with?
+          <details><summary>Show the answer</summary><p>With the centroid of ABC (where the medians meet). This holds with the equilaterals drawn outwards and inwards.</p></details></li>
+        <li><span class="jc-grau">Medium</span> In «Morley», make a very obtuse, almost flat triangle. Is the blue triangle still equilateral? How does its size change?
+          <details><summary>Show the answer</summary><p>Yes, it's always equilateral, though it gets very small. Its side is 8R · sin(A/3) · sin(B/3) · sin(C/3), where R is the circumradius: if an angle approaches 0, so does the side.</p></details></li>
+        <li><span class="jc-grau">Hard</span> To draw Morley's triangle you need to divide each angle into three. Can it be done with ruler and compass?
+          <details><summary>Show the answer</summary><p>In general, no: Pierre Wantzel proved in 1837 that a 60° angle can't be trisected with ruler and compass. The program works out the angles with numbers, which is why it can draw it.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>The two theorems</summary>
       <ul>
@@ -97,6 +120,40 @@
         <li>It is surprising nobody saw it earlier: the Greeks could draw angle bisectors, but trisecting an angle with straightedge and compass is impossible in general.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>Napoleon with rotations</h3>
+      <p>Let \(N_a, N_b, N_c\) be the centres of the equilateral triangles built outwards on \(BC, CA, AB\). The \(120^\circ\) rotation about \(N_c\) takes \(A\) to \(B\); the \(120^\circ\) rotation about \(N_a\) takes \(B\) to \(C\), and the \(120^\circ\) rotation about \(N_b\) takes \(C\) to \(A\). Composing the three gives a total turn of \(360^\circ\), that is, a translation, and it fixes \(A\): it is the identity. One can check that three \(120^\circ\) rotations whose composition is the identity have their centres at the vertices of an equilateral triangle. So \(N_a N_b N_c\) is equilateral.</p>
+      <h3>The centre and the areas</h3>
+      <p>With complex numbers, each centre is an average, such as \(N_c = \tfrac{A + B + X_c}{3}\), where \(X_c\) is the third vertex of the equilateral triangle; adding all three, the rotation terms cancel and \(\tfrac{N_a + N_b + N_c}{3} = \tfrac{A + B + C}{3}\): the centre of Napoleon's triangle is the centroid of \(ABC\). Moreover, the area of the outer Napoleon triangle minus that of the inner one is exactly the area of \(ABC\).</p>
+      <h3>Morley: the size</h3>
+      <p>If the angles are \(3\alpha, 3\beta, 3\gamma\) (so \(\alpha + \beta + \gamma = 60^\circ\)) and \(R\) is the circumradius, Morley's triangle has side \[\ell = 8R\,\sin\alpha\,\sin\beta\,\sin\gamma.\] The expression is symmetric in the three angles: already a hint that all three sides are equal.</p>
+      <h3>Morley backwards (Conway's idea)</h3>
+      <p>Instead of starting from \(ABC\), John Conway started with an equilateral triangle of side 1 and attached six triangles with carefully chosen angles (with \(\alpha^+ = \alpha + 60^\circ\), and so on). The pieces fit and form a triangle similar to \(ABC\), with its trisectors exactly in place. Since the triangle is determined up to size, the Morley triangle of \(ABC\) must be that equilateral triangle, scaled up.</p>
+      <h3>Why ruler and compass won't do</h3>
+      <p>Trisecting \(60^\circ\) amounts to constructing \(\cos 20^\circ\), which satisfies \(4x^3 - 3x = \tfrac12\) (from \(\cos 3\theta = 4\cos^3\theta - 3\cos\theta\)). It's a cubic equation with no rational roots, and Wantzel proved in 1837 that ruler and compass only construct numbers obtained with sums, products and square roots. A root of an irreducible cubic is not of that kind.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>The equilateral triangles in these theorems are used in network problems: the Fermat point, which minimises the total distance to three towns, is found with the same equilateral triangles on the sides as Napoleon's.</p>
+      <p>Morley's theorem is a famous example of an elementary result nobody noticed in 2000 years of geometry: it shows there are still new things to discover in a triangle.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Morley%27s_trisector_theorem" target="_blank" rel="noopener" hreflang="en">Morley's trisector theorem (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Teorema_de_Napole%C3%B3n" target="_blank" rel="noopener" hreflang="es">Teorema de Napoleón (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Teorema_de_Morley" target="_blank" rel="noopener" hreflang="es">Teorema de Morley (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Teorema_de_Napole%C3%B3" target="_blank" rel="noopener" hreflang="ca">Teorema de Napoleó (Viquipèdia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

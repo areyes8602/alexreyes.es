@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/hotel-hilbert/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/hotel-hilbert/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Hilbert's hotel</h1>
       <p class="jc-intro">Bring guests to the full hotel. In “Cantor's diagonal”, build a number that is not on the list.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>A hotel with infinitely many rooms, all of them taken. Is there room for one more? Yes, and for an infinite bus, and for infinitely many buses. But there is one infinity that doesn't fit: the decimal numbers.</dd></div>
+        <div><dt>What you'll discover</dt><dd>That with infinity «full» doesn't mean «no room», and that some infinities are bigger than others.</dd></div>
+        <div><dt>The maths</dt><dd>Sets, one-to-one correspondences, natural numbers, even and odd numbers, decimals, proof by contradiction.</dd></div>
+        <div><dt>Level and time</dt><dd>From 3rd ESO; Cantor's diagonal, in BTL · 15 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="hilbert" class="jc-app hh" data-tab="hotel">
       <div class="dn-eines">
@@ -102,6 +113,18 @@
       </div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> With the hotel full, press «One guest arrives». Where does the guest in room n go? And if 5 guests arrived?
+          <details><summary>Show the answer</summary><p>The guest in n moves to n + 1 and room 1 is free. With 5 guests, everyone moves from n to n + 5 and rooms 1 to 5 are free.</p></details></li>
+        <li><span class="jc-grau">Medium</span> Now «An infinite bus arrives». Why doesn't moving everyone k rooms work? What does the hotel do?
+          <details><summary>Show the answer</summary><p>Because only k rooms would be free, and infinitely many people are arriving. The hotel sends the guest in n to 2n: the old guests end up in the even rooms and the odd ones, infinitely many, are free for the bus.</p></details></li>
+        <li><span class="jc-grau">Hard</span> In «Cantor's diagonal», press «Next digit» to the end. Why can't the number you get be on any row of the list?
+          <details><summary>Show the answer</summary><p>Because it differs from the number in row n exactly at digit n. If it were in row 7, it would have to agree with it at digit 7, and it was built not to. It works for any list.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Infinities of different sizes</summary>
       <ul>
@@ -111,6 +134,38 @@
         <li>Only 4 and 5 are used to avoid the trap of 0.4999… = 0.5000…, which are the same number written in two ways.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>Same size = bijection</h3>
+      <p>Two sets have the same cardinality if they can be paired off one to one with nobody left over: a bijection. For finite sets that's counting. For infinite ones strange things happen: \(n \mapsto 2n\) pairs the natural numbers with the even numbers, even though the evens are «a part». A set is infinite precisely when it can be paired with a part of itself (Dedekind).</p>
+      <h3>Infinitely many buses</h3>
+      <p>The hotel uses Cantor's diagonal numbering. If guest \(n\) of bus \(b\) (those already there are bus 0) goes to room \[f(b, n) = \frac{(b + n - 1)(b + n)}{2} + b + 1,\] each pair \((b, n)\) gets a different room and none is left empty: the table of buses and seats is run through along diagonals, \(b + n = 1, 2, 3, \dots\). So \(\mathbb N \times \mathbb N\) has the same cardinality as \(\mathbb N\), and that's why the fractions \(\tfrac pq\) are countable too.</p>
+      <h3>Cantor's diagonal</h3>
+      <p>Suppose there is a list of all the decimals in \((0, 1)\): \(x_1, x_2, x_3, \dots\), with \(x_n = 0.d_{n1}d_{n2}d_{n3}\dots\). Build \(y = 0.e_1e_2e_3\dots\) with \(e_n = 4\) if \(d_{nn} = 5\) and \(e_n = 5\) otherwise. Then \(y \ne x_n\) for every \(n\), because they differ at digit \(n\) (and since \(y\) has no zeros or nines, there are no two ways of writing the same number). The list wasn't complete: \((0, 1)\) is uncountable.</p>
+      <h3>A ladder of infinities</h3>
+      <p>The same argument shows that no set \(X\) can be paired with the set of all its subsets \(\mathcal P(X)\) (Cantor's theorem): given \(f\colon X \to \mathcal P(X)\), the set \(D = \{x : x \notin f(x)\}\) is not \(f(x)\) for any \(x\). So \(|\mathbb N| < |\mathcal P(\mathbb N)| < |\mathcal P(\mathcal P(\mathbb N))| < \cdots\): there is no largest infinity. Whether there is a size between \(|\mathbb N|\) and that of the decimals is the continuum hypothesis, and Gödel (1940) and Cohen (1963) proved that the usual axioms can neither prove nor refute it.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>Pairing things off one to one is what counting is: it shows that two collections are the same size without counting them, like a dance where nobody is left over.</p>
+      <p>Cantor's diagonal argument is the basis of a result of Alan Turing (1936): there are problems that no computer can solve, however powerful.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Hilbert%27s_paradox_of_the_Grand_Hotel" target="_blank" rel="noopener" hreflang="en">Hilbert's paradox of the Grand Hotel (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/El_hotel_infinito_de_Hilbert" target="_blank" rel="noopener" hreflang="es">El hotel infinito de Hilbert (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Hip%C3%B3tesis_del_continuo" target="_blank" rel="noopener" hreflang="es">Hipótesis del continuo (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Diagonalitzaci%C3%B3_de_Cantor" target="_blank" rel="noopener" hreflang="ca">Diagonalització de Cantor (Viquipèdia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

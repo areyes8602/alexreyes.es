@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/dilema-prisionero/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/dilema-prisionero/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El dilema del presoner</h1>
       <p class="jc-intro">A cada ronda tries cooperar o trair sense saber què farà l'altre. Després, enfronta totes les estratègies entre si.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Dos jugadors trien alhora cooperar o trair. Si tots dos cooperen guanyen força, si tots dos traeixen guanyen poc, i si un traeix l'altre, el traïdor guanya molt. Jugues tu contra una estratègia secreta i després fas un torneig entre estratègies.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Per què el millor per a cadascú pot ser el pitjor per a tots dos, i quines estratègies funcionen quan el joc es repeteix.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Teoria de jocs, taules de pagaments, mitjanes, simulació, evolució de poblacions.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 3r d'ESO; també per a Filosofia i Economia · 15 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="presoner" class="jc-app pr-d">
       <h2 class="jc-h2">Juga tu</h2>
@@ -106,6 +117,18 @@
       <div class="pr-llegenda" id="pr-llegenda"></div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Imagina que jugues 10 rondes contra «Tal faràs, tal trobaràs». Quants punts treus si traeixes sempre? I si cooperes sempre?
+          <details><summary>Veure la resposta</summary><p>Traint: 5 a la primera ronda i després 1 a cadascuna, perquè et copia: 5 + 9 = 14. Cooperant: 3 a cada ronda, 30. Trair guanya la primera ronda i perd la partida.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Fes el torneig sense errors. Quines estratègies queden a dalt? Guanya «Tal faràs, tal trobaràs» algun dels seus enfrontaments?
+          <details><summary>Veure la resposta</summary><p>A dalt solen quedar «Tal faràs, tal trobaràs» i «Tal faràs generós», i a baix les que traeixen. El curiós és que «Tal faràs» no guanya cap enfrontament: com a molt empata o perd per poc. Guanya el torneig perquè treu molt amb les amables i no es deixa explotar.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Activa «Amb un 5 % d'errors» i repeteix. Què li passa a «Tal faràs, tal trobaràs»?
+          <details><summary>Veure la resposta</summary><p>Baixa: un error seu o del rival provoca una cadena de venjances en què tots dos es van traint per torns. Pugen les estratègies que perdonen de tant en tant, com la generosa o «Pàvlov», i l'avantatge de les amables es redueix molt.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Les regles i la història</summary>
       <ul>
@@ -116,6 +139,37 @@
         <li>Al torneig d'aquí, cada estratègia juga 200 rondes contra totes (també contra ella mateixa). A l'evolució, les que treuen més punts tenen més descendència a la generació següent.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>La taula de pagaments</h3>
+      <p>Amb \(T = 5\) (temptació), \(R = 3\) (recompensa per cooperar), \(P = 1\) (càstig per trair tots dos) i \(S = 0\) (l'ingenu), el joc és un dilema perquè \[T > R > P > S \quad\text{i}\quad 2R > T + S.\] Trair és una <em>estratègia dominant</em>: si l'altre coopera, \(5 > 3\); si traeix, \(1 > 0\). Tots dos traeixen (és l'únic equilibri de Nash) i treuen 1, quan podrien treure'n 3.</p>
+      <h3>El joc repetit</h3>
+      <p>Si es juga un nombre fix i conegut de rondes, el raonament cap enrere diu que es traeix a l'última, després a la penúltima… i a totes. Però si no se sap quan s'acaba (cada ronda hi ha una probabilitat \(\delta\) que n'hi hagi una altra), cooperar mentre l'altre cooperi pot ser un equilibri: l'amenaça de càstig futur compensa la temptació si \[R \ge (1-\delta)\,T + \delta\, P \;\iff\; \delta \ge \frac{T-R}{T-P} = \frac{1}{2}.\]</p>
+      <h3>El torneig i l'evolució</h3>
+      <p>Al torneig, cada estratègia juga contra totes i se suma la mitjana per ronda. A l'evolució, la proporció \(x_i\) de cada estratègia canvia segons el que treu davant la població: \(x_i' \propto x_i\, f_i(x)\), la dinàmica del replicador. Les que traeixen creixen al principi, a costa de les ingènues, i després es queden sense preses.</p>
+      <h3>Soroll</h3>
+      <p>Amb errors, «Tal faràs, tal trobaràs» contra si mateix cau en cicles de represàlies: després d'un error, C-D, D-C, C-D… i treu \((T+S)/2 = 2{,}5\) per ronda en lloc de 3 fins que un altre error ho arregla o ho empitjora. Perdonar una part de les traïcions (la versió generosa) trenca els cicles.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>El canvi climàtic, la pesca en un mar comú o una guerra de preus entre dues botigues són dilemes del presoner: a cadascú li convé «trair», però si tothom ho fa, tothom hi perd.</p>
+      <p>Els tornejos d'Axelrod expliquen per què la cooperació pot sorgir sense un àrbitre: si ens tornarem a trobar, tornar el favor (i el càstig) surt a compte.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Dilema_del_presoner" target="_blank" rel="noopener" hreflang="ca">Dilema del presoner (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Dilema_del_prisionero" target="_blank" rel="noopener" hreflang="es">Dilema del prisionero (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://plato.stanford.edu/entries/prisoner-dilemma/" target="_blank" rel="noopener" hreflang="en">Prisoner's dilemma (Stanford Encyclopedia of Philosophy)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

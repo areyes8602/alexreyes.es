@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/efecto-dzhanibekov/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/efecto-dzhanibekov/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">L'efecte Djanibékov</h1>
       <p class="jc-intro">Tria l'eix al voltant del qual comença a girar el llibre i mira si es manté.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Un llibre que gira a l'espai, sense res que el toqui. Al voltant de dos dels seus eixos gira la mar de tranquil; al voltant del tercer, fa mitja volta cada cert temps.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Que tot objecte té tres eixos de gir especials, i per què el del mig és inestable.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Moment d'inèrcia, eixos principals, conservació de l'energia i del moment angular, estabilitat.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 4t d'ESO, com a experiència; les equacions d'Euler, a la universitat · 10 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="dzhani" class="jc-app dz">
       <div class="dn-eines">
@@ -92,6 +103,18 @@
       <dl class="gl-dades" id="dz-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Posa el llibre a girar al voltant de cadascun dels tres eixos. Al voltant de quin fa tombarelles?
+          <details><summary>Veure la resposta</summary><p>Només al voltant de l'eix intermedi. Al voltant del llarg i del curt continua girant igual: la petita pertorbació inicial no creix.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Prova-ho a casa: llança enlaire un llibre amb una goma, o un mòbil amb funda, girant al voltant de cada eix. Passa el mateix?
+          <details><summary>Veure la resposta</summary><p>Sí. Girant al voltant de l'eix que travessa la portada o del que va al llarg del llom cau net; girant al voltant de l'eix intermedi (el que va de banda a banda de la tapa, paral·lel a les línies del text) gairebé sempre fa a més mitja volta. Millor a sobre d'un llit.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> El satèl·lit Explorer 1 (1958) girava al voltant del seu eix llarg i, en perdre energia per les antenes flexibles, va acabar fent tombs. Al voltant de quin eix acaba girant un objecte que perd energia?
+          <details><summary>Veure la resposta</summary><p>Al voltant del de moment d'inèrcia més gran (en el llibre, l'eix curt, el que travessa la portada). Amb el moment angular fix, l'energia de rotació és \(L^2/(2I)\): és mínima quan \(I\) és màxima, i és allà on acaba un objecte que va perdent energia.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>La raqueta de tennis</summary>
       <ul>
@@ -101,6 +124,38 @@
         <li>Ho expliquen les equacions d'Euler del sòlid rígid, del segle XVIII. Si l'objecte perd energia, com li va passar al satèl·lit Explorer 1 el 1958, només queda estable l'eix de moment més gran.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>Els tres eixos principals</h3>
+      <p>Tot sòlid rígid té tres eixos perpendiculars, els eixos principals, en què el moment angular és simplement \(L_i = I_i\omega_i\). Per a un bloc de costats \(a, b, c\) i massa \(M\), per exemple, \(I_1 = \tfrac{M}{12}(b^2 + c^2)\), i així amb els altres. El llibre de la simulació té \(I_1 < I_2 < I_3\) (5, 10 i 13 en les seves unitats): l'eix llarg és el de moment més petit i el curt, el que travessa la portada, el de més gran.</p>
+      <h3>Les equacions d'Euler</h3>
+      <p>Sense forces externes, en els eixos del mateix llibre, \[I_1\dot\omega_1 = (I_2 - I_3)\,\omega_2\omega_3,\quad I_2\dot\omega_2 = (I_3 - I_1)\,\omega_3\omega_1,\quad I_3\dot\omega_3 = (I_1 - I_2)\,\omega_1\omega_2.\] Leonhard Euler les va escriure el 1765. Es conserven l'energia \(E = \tfrac12\sum I_i\omega_i^2\) i el mòdul del moment angular \(L^2 = \sum I_i^2\omega_i^2\).</p>
+      <h3>Estabilitat</h3>
+      <p>Suposa que gira al voltant de l'eix 2 amb velocitat \(\Omega\) i que \(\omega_1\), \(\omega_3\) són petits. Derivant i substituint, \[\ddot\omega_1 = \frac{(I_2 - I_3)(I_1 - I_2)}{I_1 I_3}\,\Omega^2\,\omega_1.\] Si \(I_2\) és l'intermedi, el coeficient és positiu i \(\omega_1\) creix de manera exponencial, amb ritme \(\Omega\sqrt{(I_2 - I_1)(I_3 - I_2)/(I_1 I_3)}\) (per al llibre, \(0{,}48\,\Omega\)): el llibre es tomba. Si l'eix és el més gran o el més petit, el coeficient és negatiu i la pertorbació només oscil·la.</p>
+      <h3>Per què torna</h3>
+      <p>El moviment segueix, a l'espai de \((\omega_1, \omega_2, \omega_3)\), la intersecció de dos el·lipsoides: el d'energia constant i el de \(L^2\) constant. A prop de l'eix intermedi aquestes corbes passen d'un costat a l'altre, i per això el llibre fa mitja volta, torna a girar gairebé bé una estona i repeteix, de manera periòdica. Si perd energia amb \(L\) fix, l'energia \(L^2/(2I)\) baixa fins al mínim, que correspon a l'eix d'\(I\) màxim.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Els enginyers de satèl·lits tenen molt en compte aquest efecte des de l'Explorer 1: un satèl·lit que s'estabilitza girant ho ha de fer al voltant de l'eix de moment d'inèrcia més gran, o portar sistemes que corregeixin el gir.</p>
+      <p>Els saltadors de trampolí i les gimnastes ho aprofiten sense saber-ho: amb un petit moviment de braços durant un salt mortal, el gir al voltant de l'eix intermedi els afegeix una barrina.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Moment_d%27in%C3%A8rcia" target="_blank" rel="noopener" hreflang="ca">Moment d'inèrcia</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Teorema_del_eje_intermedio" target="_blank" rel="noopener" hreflang="es">Teorema del eje intermedio</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Elipsoide_de_Poinsot" target="_blank" rel="noopener" hreflang="es">Elipsoide de Poinsot</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Tennis_racket_theorem" target="_blank" rel="noopener" hreflang="en">Tennis racket theorem</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

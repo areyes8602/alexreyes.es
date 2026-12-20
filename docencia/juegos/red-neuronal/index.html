@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/red-neuronal/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/red-neuronal/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Una red neuronal mínima</h1>
       <p class="jc-intro">Elige unos datos y el tamaño de la red, y pulsa «Entrenar». El color de fondo es lo que la red cree en cada zona.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>La red neuronal más pequeña posible, aprendiendo delante de ti a separar puntos de dos colores. El fondo muestra lo que la red cree en cada zona y cómo va cambiando mientras aprende.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Qué hace por dentro una red neuronal, qué significa «entrenar» y por qué hace falta más de una neurona para algunos problemas.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Funciones, rectas y semiplanos, sumas con pesos, derivadas, optimización.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 3.º de ESO; el gradiente, en 2.º de BTL · 15 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="xarxa" class="jc-app xn">
       <div class="dn-eines">
@@ -95,6 +106,18 @@
       <dl class="gl-dades" id="xn-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Elige «Recta» con «Ninguna (1 neurona)» y entrena. ¿Qué forma tiene la frontera entre colores?
+          <details><summary>Ver la respuesta</summary><p>Una recta. Una sola neurona calcula w₁x + w₂y + b y mira si es positivo o negativo: eso divide el plano en dos semiplanos. Con datos separables por una recta, aprende sin problemas.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Ahora «XOR» con una sola neurona. ¿Lo consigue? ¿Y con 2 neuronas ocultas?
+          <details><summary>Ver la respuesta</summary><p>Con una no: en el XOR las esquinas opuestas tienen el mismo color, y ninguna recta las separa. Con 2 ocultas sí (aunque a veces se atasca y hay que empezar de nuevo): cada una traza una recta y la última las combina.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Con «Círculo», compara 2 y 8 neuronas ocultas. ¿Cuál dibuja mejor la frontera?
+          <details><summary>Ver la respuesta</summary><p>Con 8, la frontera se cierra y se parece a un círculo. Con 2 solo hay dos rectas que combinar y no se puede encerrar una zona. Más neuronas, fronteras más complicadas (y más riesgo de aprenderse los datos de memoria).</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Lo que hace la red</summary>
       <ul>
@@ -104,6 +127,37 @@
         <li>Los modelos de inteligencia artificial actuales hacen esto mismo con miles de millones de pesos y muchísimos datos.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Una neurona</h3>
+      <p>Recibe las coordenadas \((x, y)\) del punto y calcula \[z = w_1x + w_2y + b,\qquad a = \sigma(z) = \frac{1}{1 + e^{-z}}.\] La función sigmoide \(\sigma\) aplasta cualquier número a \((0, 1)\): \(a\) es la confianza en que el punto sea naranja. La frontera, donde \(a = \tfrac12\), es la recta \(w_1x + w_2y + b = 0\). Por eso una sola neurona solo separa con rectas.</p>
+      <h3>El error y el gradiente</h3>
+      <p>Para cada punto con etiqueta \(t \in \{0, 1\}\) se mide el error con la entropía cruzada, \(L = -t\ln a - (1 - t)\ln(1 - a)\), y se suma para todos los puntos. Entrenar es buscar los pesos que hacen \(L\) mínimo. El descenso del gradiente mueve cada peso un poco en contra de su derivada: \[w \leftarrow w - \eta\,\frac{\partial L}{\partial w},\] con un paso \(\eta\) pequeño. Con la sigmoide y la entropía cruzada la derivada queda muy simple: \(\tfrac{\partial L}{\partial z} = a - t\), así que \(\tfrac{\partial L}{\partial w_1} = (a - t)\,x\).</p>
+      <h3>Una capa oculta y la retropropagación</h3>
+      <p>Con una capa de \(h\) neuronas ocultas, cada una calcula \(a_j = \sigma(w_{j1}x + w_{j2}y + b_j)\) y la neurona final combina \(a_1, \dots, a_h\). La regla de la cadena da las derivadas capa a capa, de atrás hacia delante: primero \(a - t\) en la salida, después \((a - t)\,v_j\,a_j(1 - a_j)\) en cada oculta (\(v_j\) es su peso en la salida). Eso es la retropropagación.</p>
+      <h3>Qué puede aprender</h3>
+      <p>Cada neurona oculta aporta una «rampa» suave a lo largo de una recta; la salida suma rampas. Con dos se pueden hacer bandas y esquinas (el XOR); para cerrar una región como un círculo hacen falta al menos tres. El teorema de aproximación universal (Cybenko, 1989) dice que con bastantes neuronas ocultas se puede aproximar cualquier frontera razonable. Lo difícil no es que exista la red, sino encontrar sus pesos con el gradiente y que funcione bien con datos que no ha visto.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Las mismas ideas, a una escala enorme, están detrás del reconocimiento de voz del móvil, de los traductores automáticos, de los coches que reconocen señales y de los asistentes de inteligencia artificial.</p>
+      <p>En medicina se usan redes entrenadas con miles de imágenes para ayudar a detectar tumores en radiografías, siempre con un especialista que revisa el resultado.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Red_neuronal_artificial" target="_blank" rel="noopener" hreflang="es">Red neuronal artificial</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Xarxa_neuronal_artificial" target="_blank" rel="noopener" hreflang="ca">Xarxa neuronal artificial</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://www.youtube.com/watch?v=aircAruvnKk" target="_blank" rel="noopener" hreflang="en">But what is a neural network? (3Blue1Brown)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

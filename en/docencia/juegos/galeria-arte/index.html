@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/galeria-arte/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/galeria-arte/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">The art gallery</h1>
       <p class="jc-intro">Tap inside the museum to place a guard. The yellow area is what they see.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>How many guards do you need to see every wall of a museum with lots of corners? Place guards, see what each one sees and discover a lovely proof that uses three colours.</dd></div>
+        <div><dt>What you'll discover</dt><dd>That n/3 guards are always enough, that sometimes all of them are needed, and how to prove it by colouring triangles.</dd></div>
+        <div><dt>The maths</dt><dd>Polygons, triangulations, diagonals, colourings, proof and counterexample.</dd></div>
+        <div><dt>Level and time</dt><dd>From 2nd ESO; the proof, from 4th · 15 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="galeria" class="jc-app ga">
       <div class="dn-eines">
@@ -90,6 +101,18 @@
       <dl class="gl-dades" id="ga-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> In the «Comb», can you guard it with fewer than one guard per tooth? How many walls does it have and how many guards are needed?
+          <details><summary>Show the answer</summary><p>No: from one tooth you can't see the end of another. With 5 teeth it has 15 walls and needs 5 guards, exactly 15/3. That's why the bound ⌊n/3⌋ can't be improved.</p></details></li>
+        <li><span class="jc-grau">Medium</span> The «L-shaped room» has 6 walls, so ⌊6/3⌋ = 2 guards are certainly enough. Can you do it with 1?
+          <details><summary>Show the answer</summary><p>Yes: a guard at the inner corner (the one pointing into the room) sees both wings. The formula says how many are always enough, not how many each museum needs.</p></details></li>
+        <li><span class="jc-grau">Hard</span> Press «Fisk's proof» in the «Museum». Why is it enough to put guards on the least used colour?
+          <details><summary>Show the answer</summary><p>Each triangle has one vertex of each colour, so one of the chosen colour too, and a guard at a corner of a triangle sees all of it. Since the n vertices are shared among three colours, the least used one has at most n/3.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>The theorem</summary>
       <ul>
@@ -99,6 +122,39 @@
         <li>For rooms with right angles only, ⌊n/4⌋ guards are enough.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>Step 1: every polygon can be triangulated</h3>
+      <p>A simple polygon with \(n\) vertices can be divided into \(n - 2\) triangles by non-crossing diagonals. The angle sum confirms it: \((n - 2)\cdot180^\circ\). One way to see it is the two ears theorem (Meisters, 1975): every polygon with \(n \ge 4\) has at least two «ears», vertices whose triangle with their two neighbours lies inside the polygon. Cutting off an ear leaves a polygon with \(n - 1\) vertices.</p>
+      <h3>Step 2: three colours are enough</h3>
+      <p>By induction: cut off an ear, colour the polygon that remains and put the ear back. Its new vertex only touches two vertices, which have different colours, so it gets the third. Every triangle ends up with one vertex of each colour.</p>
+      <h3>Step 3: the pigeonhole</h3>
+      <p>If the \(n\) vertices are shared among three colours, \(n = n_1 + n_2 + n_3\), the smallest satisfies \(\min n_i \le \tfrac n3\), and being a whole number, \(\le \lfloor n/3\rfloor\). A guard at every vertex of that colour stands at a corner of every triangle, and a triangle is convex: from a corner you see all of it. The whole museum is guarded.</p>
+      <h3>The bound is the best possible</h3>
+      <p>The comb with \(k\) teeth has \(n = 3k\) walls, and no point sees the tips of two different teeth: \(k = n/3\) guards are needed.</p>
+      <h3>Variations</h3>
+      <p>If all the walls meet at right angles, \(\lfloor n/4\rfloor\) are enough (Kahn, Klawe and Kleitman, 1983). With holes (pillars inside the museum) the problem changes. And finding the minimum number of guards for a particular museum is very hard for computers (it is NP-hard): the formula gives a bound that always works, not the minimum.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>It's used to place security cameras, sensors, wifi antennas or street lights so that no corner is left uncovered.</p>
+      <p>Cleaning robots and video-game programs work out which areas can be seen from a point with these same ideas of visibility.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Art_gallery_problem" target="_blank" rel="noopener" hreflang="en">Art gallery problem (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Problema_de_la_galer%C3%ADa_de_arte" target="_blank" rel="noopener" hreflang="es">Problema de la galería de arte (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Problema_del_guarda_del_museu" target="_blank" rel="noopener" hreflang="ca">Problema del guarda del museu (Viquipèdia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/triangulo-pascal/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/triangulo-pascal/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El triángulo de Pascal</h1>
       <p class="jc-intro">Toca un número para ver los caminos que llegan a él. Colorea según el resto al dividir entre 2, 3, 5 o 7, o busca a Fibonacci en las diagonales.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Un triángulo de números donde cada uno es la suma de los dos de encima. Parece sencillo, pero esconde los caminos, las combinaciones, las potencias de 2, un fractal y la sucesión de Fibonacci.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Por qué cada número cuenta caminos, para qué sirve en álgebra y en probabilidad, y qué dibujo sale al colorear los impares.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Combinatoria, números combinatorios, binomio de Newton, potencias, divisibilidad, sucesiones.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 1.º de ESO; los combinatorios y el binomio, en 4.º y BTL · 15 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="pascal" class="jc-app pc">
       <div class="dn-eines">
@@ -93,6 +104,18 @@
       <dl class="gl-dades" id="pc-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Toca el 6 de la fila 4 (1 4 6 4 1). ¿Cuántos caminos bajan hasta él? ¿Cuánto suma la fila?
+          <details><summary>Ver la respuesta</summary><p>6 caminos: hay que bajar 4 pasos y elegir en cuáles 2 se va a la derecha, C(4, 2) = 6. La fila suma 16 = 2⁴, porque cada uno de los 4 pasos tiene dos opciones.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Colorea por el resto al dividir entre 2 con 32 filas. ¿Qué figura sale?
+          <details><summary>Ver la respuesta</summary><p>El triángulo de Sierpinski: tres copias del triángulo de arriba, con un hueco en el centro. La fila 31 es toda impar y la 32 es toda par salvo los dos unos de los extremos.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Usa la fila 3 para desarrollar (x + 2)³.
+          <details><summary>Ver la respuesta</summary><p>La fila 3 es 1 3 3 1: (x + 2)³ = x³ + 3·x²·2 + 3·x·2² + 2³ = x³ + 6x² + 12x + 8.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Lo que esconde</summary>
       <ul>
@@ -103,6 +126,38 @@
         <li>En China se conoce como triángulo de Yang Hui (siglo XIII) y en Irán, de Jayam. Blaise Pascal le dedicó un tratado en 1654, publicado en 1665.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Por qué cuenta caminos</h3>
+      <p>A la casilla \((n, k)\) (fila \(n\), posición \(k\), contando desde 0) se llega bajando \(n\) pasos, \(k\) de ellos a la derecha. Elegir cuáles da \[\binom nk = \frac{n!}{k!\,(n - k)!}.\] Como el último paso viene de \((n-1, k-1)\) o de \((n-1, k)\), \[\binom nk = \binom{n-1}{k-1} + \binom{n-1}{k},\] que es la regla de sumar los dos de encima.</p>
+      <h3>El binomio de Newton</h3>
+      <p>Al desarrollar \((a + b)^n = (a + b)(a + b)\cdots(a + b)\), cada término sale de elegir \(a\) o \(b\) en cada paréntesis. El término \(a^{n-k}b^k\) aparece tantas veces como maneras hay de elegir los \(k\) paréntesis de los que sale \(b\): \[(a + b)^n = \sum_{k=0}^{n}\binom nk a^{n-k}b^k.\] Con \(a = b = 1\) sale que la fila \(n\) suma \(2^n\); con \(a = 1,\ b = -1\), que la suma alternada es 0.</p>
+      <h3>Los impares y Sierpinski</h3>
+      <p>El teorema de Lucas dice que \(\binom nk\) es impar si y solo si cada cifra binaria de \(k\) es menor o igual que la de \(n\). Por ejemplo, \(n = 31 = 11111_2\) hace impares a todos los de su fila. Esto produce el patrón autosemejante: las filas \(0\) a \(2^m - 1\) se repiten dos veces debajo, separadas por un triángulo de pares. Con un primo \(p\) pasa lo mismo cambiando 2 por \(p\).</p>
+      <h3>Fibonacci en las diagonales</h3>
+      <p>La diagonal que empieza en la fila \(n\) suma \[\sum_{k\ge0}\binom{n-k}{k} = F_{n+1}.\] Se demuestra con la regla de Pascal: cada diagonal es la suma de las dos anteriores, como Fibonacci. Es también el número de maneras de subir una escalera de \(n\) peldaños de uno en uno o de dos en dos.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Para calcular probabilidades de tipo «cuántas caras salen en n lanzamientos»: con 4 monedas, las probabilidades de 0, 1, 2, 3 o 4 caras son 1, 4, 6, 4, 1 dieciseisavos. Es la misma fila que reparte las bolas de la máquina de Galton.</p>
+      <p>Las quinielas, la lotería y los repartos de equipos se cuentan con números combinatorios: hay C(49, 6) = 13 983 816 combinaciones de la Primitiva.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Tri%C3%A1ngulo_de_Pascal" target="_blank" rel="noopener" hreflang="es">Triángulo de Pascal (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Triangle_de_Tartaglia" target="_blank" rel="noopener" hreflang="ca">Triangle de Tartaglia (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Binomi_de_Newton" target="_blank" rel="noopener" hreflang="ca">Binomi de Newton (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Pascal%27s_triangle" target="_blank" rel="noopener" hreflang="en">Pascal's triangle (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

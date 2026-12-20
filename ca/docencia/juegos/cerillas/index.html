@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/cerillas/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/cerillas/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Llumins</h1>
       <p class="jc-intro">Toca un llumí per agafar-lo i un forat per deixar-lo.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Una igualtat escrita amb llumins, com les xifres d'un rellotge digital, que és falsa. Cal moure un o dos llumins perquè sigui certa. Cada repte es genera al moment.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Que les xifres de set segments es transformen les unes en les altres amb regles fixes, i que comptar llumins ajuda a descartar camins.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Operacions amb naturals, igualtats, invariants (el nombre total de llumins no canvia).</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Per a tothom · 5 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="cerilles" class="jc-app crl">
       <div class="dn-eines">
@@ -93,6 +104,18 @@
       </div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> A «Moure'n 1», resol tres reptes. Abans de moure res, compta els llumins de cada costat de l'igual. Et serveix per saber d'on cal treure'n?
+          <details><summary>Veure la resposta</summary><p>Sí. Moure un llumí no canvia el total, però sí el repartiment. Si el costat esquerre dona més del que diu el dret, sol caldre treure'n a l'esquerra (un 9 que passa a 5, un + que passa a −) i posar-ne a la dreta.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Quines xifres es poden convertir en una altra movent un sol llumí dins de la mateixa xifra?
+          <details><summary>Veure la resposta</summary><p>El 6, el 9 i el 0 es converteixen entre ells (6 → 0, 6 → 9, 0 → 9…), el 2 en 3 i el 3 en 5 (i al revés). Són les que tenen el mateix nombre de llumins: 6 en el primer grup i 5 en el segon.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> A «Moure'n 2», busca una solució diferent de la que dona «Veure la solució». És igual de vàlida?
+          <details><summary>Veure la resposta</summary><p>Sí: la pàgina dona una solució, però qualsevol que deixi una igualtat certa i ben escrita val. Sovint n'hi ha dues o tres. Buscar-les totes és un bon exercici de càlcul mental.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Com es fan</summary>
       <ul>
@@ -102,6 +125,35 @@
         <li>Un bon truc: compta quants llumins té cada número. L'1 en té 2, el 7 en té 3, el 4 en té 4, el 2, el 3 i el 5 en tenen 5, el 0, el 6 i el 9 en tenen 6 i el 8 en té 7.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>Les xifres com a conjunts de segments</h3>
+      <p>Una xifra de set segments és un subconjunt de les set posicions \(\{a,b,c,d,e,f,g\}\) (dalt, dalt a la dreta, baix a la dreta, baix, baix a l'esquerra, dalt a l'esquerra i centre). Les deu xifres gasten 6, 2, 5, 5, 4, 5, 6, 3, 7 i 6 llumins (del 0 al 9). Dels \(2^7 = 128\) subconjunts possibles, només deu són xifres: per això gairebé qualsevol canvi deixa una cosa que no es pot llegir.</p>
+      <h3>L'invariant i els tres tipus de jugada</h3>
+      <p>Moure un llumí conserva el total \(N\) de la igualtat. Hi ha tres maneres de fer-ho: dins d'una mateixa xifra (passa a una altra amb el mateix nombre de llumins: \(6 \leftrightarrow 0 \leftrightarrow 9\), \(2 \leftrightarrow 3 \leftrightarrow 5\)); traient d'un lloc (\(8\to 0, 6, 9\); \(9\to 3, 5\); \(7\to 1\); \(+\to -\)) i posant en un altre (les mateixes fletxes al revés). Una jugada vàlida és una parella «treure d'un lloc, posar en un altre» o un canvi dins d'un lloc, així que les possibilitats són poques i es poden recórrer totes.</p>
+      <h3>Buscar com un ordinador</h3>
+      <p>Si una igualtat té \(k\) símbols, hi ha com a molt \(k\) canvis interns i \(k(k-1)\) parelles treure-posar, cadascuna amb molt poques opcions: unes desenes d'igualtats candidates, que es comproven amb un càlcul. És una cerca exhaustiva en un graf els vèrtexs del qual són les igualtats escrites amb \(N\) llumins i les arestes, les jugades. Amb dos llumins el nombre de candidates creix aproximadament amb el quadrat, però continua sent petit: així genera i resol la pàgina els reptes.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Els rellotges, els ascensors i les calculadores senzilles fan servir pantalles de set segments. Amb només set llums s'escriuen les deu xifres i unes quantes lletres.</p>
+      <p>Mirar un problema pel que no canvia (aquí, el total de llumins) és una de les eines més potents de les matemàtiques.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Visualitzador_de_set_segments" target="_blank" rel="noopener" hreflang="ca">Visualitzador de set segments (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Visualizador_de_siete_segmentos" target="_blank" rel="noopener" hreflang="es">Visualizador de siete segmentos (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Seven-segment_display" target="_blank" rel="noopener" hreflang="en">Seven-segment display (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

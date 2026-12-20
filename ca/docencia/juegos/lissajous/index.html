@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/lissajous/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/lissajous/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Lissajous i espirògraf</h1>
       <p class="jc-intro">Mou els controls i mira com es dibuixa la corba. A l'espirògraf, cada dibuix nou va damunt de l'anterior.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Dues corbes que es dibuixen soles quan mous uns controls: les de Lissajous, que surten de juntar dues oscil·lacions, i les de l'espirògraf, que dibuixa un llapis en una roda que gira dins d'un anell.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Que la forma de la corba depèn d'una proporció entre dos nombres, i quan es tanca el dibuix.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Funcions sinus i cosinus, equacions paramètriques, fraccions irreductibles, màxim comú divisor.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Espirògraf des de 1r d'ESO; Lissajous, des de 4t · 10 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="lissajous" class="jc-app lj" data-tab="lis">
       <div class="dn-eines">
@@ -90,6 +101,18 @@
       <dl class="gl-dades" id="lj-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> A Lissajous, deixa a = 3 i b = 2. Quantes vegades toca la corba la vora dreta? I la de dalt?
+          <details><summary>Veure la resposta</summary><p>Toca la vora dreta 3 vegades i la de dalt 2: x arriba al màxim a vegades a cada volta i y, b vegades. Comptant contactes es llegeix la proporció a : b de qualsevol figura.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Posa a = 2 i b = 4. En què s'assembla a a = 1 i b = 2?
+          <details><summary>Veure la resposta</summary><p>És la mateixa figura, perquè 2 : 4 = 1 : 2. La forma només depèn de la fracció simplificada (i del desfasament). Amb 1 : 2 i desfasament 0 surt un vuit; amb desfasament de 90°, una paràbola.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> A l'espirògraf, posa anell 96 i roda 36. Quantes puntes tindrà el dibuix? I amb roda 35?
+          <details><summary>Veure la resposta</summary><p>m.c.d.(96, 36) = 12: 96/12 = 8 puntes, i es tanca després de 36/12 = 3 voltes de la roda. Amb 35, m.c.d. = 1: 96 puntes i 35 voltes. Per això els nombres primers entre si donen dibuixos tan densos.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Què hi ha al darrere</summary>
       <ul>
@@ -100,6 +123,37 @@
         <li>La corba es diu hipotrocoide. La joguina la va crear l'enginyer Denys Fisher el 1965.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>Corbes de Lissajous</h3>
+      <p>La corba \(x = \sin(at + \delta)\), \(y = \sin(bt)\) és periòdica si \(a/b\) és racional. Si \(a/b = p/q\) amb la fracció irreductible, la corba es tanca. En una volta, \(x\) arriba al valor 1 exactament \(p\) vegades i \(y\), \(q\) vegades: per això es compten els contactes amb les vores.</p>
+      <p>Amb \(a = b\) surt una el·lipse (una recta si \(\delta = 0\) i una circumferència si \(\delta = 90^\circ\)). Amb \(a : b = 2 : 1\) i \(\delta = 90^\circ\): \(x = \cos 2t = 1 - 2\sin^2 t = 1 - 2y^2\), una paràbola.</p>
+      <p>Si \(a/b\) és irracional, la corba no es tanca mai i omple a poc a poc tot el rectangle.</p>
+      <h3>L'espirògraf: hipotrocoides</h3>
+      <p>Una roda de radi \(r\) roda per dins d'un anell de radi \(R\), i el llapis és a distància \(d\) del centre de la roda: \[x = (R - r)\cos t + d\cos\!\left(\frac{R - r}{r}\,t\right),\quad y = (R - r)\sin t - d\sin\!\left(\frac{R - r}{r}\,t\right).\] Els radis són proporcionals a les dents. La corba es tanca quan la roda ha recorregut un nombre enter de vegades l'anell i ha fet un nombre enter de voltes sobre si mateixa: el primer moment és quan ha recorregut \(\mathrm{mcm}(R, r)\) dents. Això són \(\mathrm{mcm}(R,r)/R = r/\mathrm{mcd}(R,r)\) voltes a l'anell i \(R/\mathrm{mcd}(R,r)\) puntes.</p>
+      <p>Amb \(d = r\) (el llapis a la vora de la roda) la corba és una hipocicloide amb puntes esmolades; amb \(R = 2r\), un segment recte.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Els tècnics de so i d'electrònica fan servir les figures de Lissajous a l'oscil·loscopi per comparar dos senyals: si la figura està quieta, les freqüències són proporcionals.</p>
+      <p>El logotip de la televisió pública australiana (ABC) és una corba de Lissajous, i molts dissenys de puntes i de guilloixats de bitllets són corbes d'espirògraf.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Corba_de_Lissajous" target="_blank" rel="noopener" hreflang="ca">Corba de Lissajous (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Hipotrocoide" target="_blank" rel="noopener" hreflang="ca">Hipotrocoide (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Curva_de_Lissajous" target="_blank" rel="noopener" hreflang="es">Curva de Lissajous (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Lissajous_curve" target="_blank" rel="noopener" hreflang="en">Lissajous curve (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

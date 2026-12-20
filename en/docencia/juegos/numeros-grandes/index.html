@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/numeros-grandes/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/numeros-grandes/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Huge numbers</h1>
       <p class="jc-intro">Fill the board doubling the grains on each square, or tap a square. Below, a ladder of big numbers.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>One grain of wheat on the first square of the board, two on the second, four on the third… By the last square the amount is so huge it wouldn't fit in the world. Below, a ladder to get a feel for giant numbers.</dd></div>
+        <div><dt>What you'll discover</dt><dd>How fast something grows when it doubles over and over, and tricks for estimating numbers you can't picture.</dd></div>
+        <div><dt>The maths</dt><dd>Powers, standard form, estimation, orders of magnitude, exponential growth.</dd></div>
+        <div><dt>Level and time</dt><dd>From 1st ESO · 10 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="grans" class="jc-app gn">
       <div class="dn-eines"><span class="dn-espai"></span><button type="button" class="btn dn-primari" id="gn-omple">Fill</button></div>
@@ -86,6 +97,18 @@
       <h2 class="gn-t">Ladder of big numbers</h2>
       <ol class="gn-escala" id="gn-escala"></ol>
     </div>
+
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> Tap square 11 and square 21. How many grains are on each? Use 2¹⁰ ≈ 1000.
+          <details><summary>Show the answer</summary><p>Square n has 2ⁿ⁻¹ grains: square 11 has 2¹⁰ = 1024 (about a thousand); square 21 has 2²⁰ = 1,048,576 (a million). Every 10 squares, multiply by 1000.</p></details></li>
+        <li><span class="jc-grau">Medium</span> How many grains are on the last square? And on the whole board?
+          <details><summary>Show the answer</summary><p>Square 64 has 2⁶³ ≈ 9.2 · 10¹⁸. In total, 1 + 2 + 4 + … + 2⁶³ = 2⁶⁴ − 1 ≈ 1.8 · 10¹⁹. The last square has more than all the others put together.</p></details></li>
+        <li><span class="jc-grau">Hard</span> If a grain weighs about 0.025 g, how much would it all weigh? Counting one grain a second, how long would it take?
+          <details><summary>Show the answer</summary><p>1.8 · 10¹⁹ · 0.025 g ≈ 4.6 · 10¹⁷ g, about 460 billion tonnes, hundreds of times the world's yearly wheat harvest. And counting them would take 1.8 · 10¹⁹ s ≈ 585 billion years, about 40 times the age of the universe.</p></details></li>
+      </ol>
+    </section>
 
     <details class="dn-regles">
       <summary>Growing by doubling</summary>
@@ -97,6 +120,37 @@
         <li>Claude Shannon estimated the number of different chess games at 10¹²⁰.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>The board's total</h3>
+      <p>If \(S = 1 + 2 + 4 + \cdots + 2^{63}\), then \(2S = 2 + 4 + \cdots + 2^{64}\), and subtracting, \(S = 2^{64} - 1\). In general, \(1 + r + \cdots + r^{n-1} = \tfrac{r^n - 1}{r - 1}\). With \(r = 2\), square \(n\) has one grain more than all the previous squares together.</p>
+      <h3>Estimating with powers of 10</h3>
+      <p>Since \(2^{10} = 1024 \approx 10^3\), \(2^{64} = 2^4\cdot(2^{10})^6 \approx 16\cdot10^{18}\). The trick is 2.4 % off for each factor, and that adds up: \(1.024^6 \approx 1.15\), so \(2^{64} \approx 1.8\cdot10^{19}\), not \(1.6\). In general, with logarithms: \(2^{64} = 10^{64\log_{10}2} = 10^{19.27}\).</p>
+      <h3>How many digits does 52! have?</h3>
+      <p>Stirling's formula, \(n! \approx \sqrt{2\pi n}\left(\tfrac ne\right)^n\), gives \[\log_{10}52! \approx 52\log_{10}\frac{52}{e} + \tfrac12\log_{10}(2\pi\cdot52) \approx 66.7 + 1.3 = 67.9,\] that is, \(52! \approx 8\cdot10^{67}\), a 68-digit number. If everyone in the world had shuffled once a second since the Big Bang, there would have been about \(10^{27}\) shuffles: nothing compared with \(10^{67}\).</p>
+      <h3>Exponential growth</h3>
+      <p>A quantity multiplied by \(r > 1\) at each step, \(a_n = a_0 r^n\), always takes the same time to double: \(n_2 = \tfrac{\ln2}{\ln r}\). With 7 % growth a year, \(\tfrac{0.693}{0.068} \approx 10\) years (the «rule of 70»: divide 70 by the percentage). That's why anything that grows by adding (linearly) always loses in the end.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>Compound interest, an uncontrolled epidemic or a video going viral grow like this, by multiplying: at first you don't notice, and then it explodes.</p>
+      <p>Passwords hold up for the same reason: with 12 characters from 70 possible ones there are 70¹² ≈ 1.4 · 10²² combinations, too many to try them all.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Wheat_and_chessboard_problem" target="_blank" rel="noopener" hreflang="en">Wheat and chessboard problem (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Googol" target="_blank" rel="noopener" hreflang="en">Googol (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Problema_del_trigo_y_del_tablero_de_ajedrez" target="_blank" rel="noopener" hreflang="es">Problema del trigo y del tablero de ajedrez (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

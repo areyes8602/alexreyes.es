@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/superficies-minimas/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/superficies-minimas/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Bombolles de sabó</h1>
       <p class="jc-intro">Gira armadures de filferro amb la seva pel·lícula de sabó. Després, acosta dues bombolles fins que s'ajuntin i mira la paret que comparteixen. Després, uneix pobles amb una pel·lícula de sabó i estira una bombolla entre dos anells fins que es trenqui.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Pel·lícules de sabó en armadures de filferro, bombolles que s'ajunten, una pel·lícula que uneix pobles pel camí més curt i una altra estirada entre dues anelles. Totes busquen la menor superfície possible.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Que el sabó resol problemes d'optimització sense calcular res, i les regles d'angles que compleixen sempre les pel·lícules.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Àrea mínima, angles de 120° i 109,5°, el camí més curt (punts de Steiner), pressió i curvatura.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 1r d'ESO; les lleis, des de 4t · 20 minuts (millor amb sabó de debò)</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="superficies" class="jc-app sf" data-tab="marcs">
       <div class="dn-eines">
@@ -92,6 +103,18 @@
       <p class="kb-msg" id="sf-msg" role="status"></p>
       <dl class="gl-dades" id="sf-dades"></dl>
     </div>
+
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> A l'armadura del tetràedre, quantes pel·lícules hi ha i on s'ajunten?
+          <details><summary>Veure la resposta</summary><p>Sis pel·lícules triangulars que s'ajunten de tres en tres en quatre línies, i les quatre línies al centre. L'angle entre dues línies és d'uns 109,5° (arccos(−1/3)), el mateix que el dels enllaços de la molècula de metà.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Ajunta dues bombolles de mides diferents. Cap a on es corba la paret que comparteixen?
+          <details><summary>Veure la resposta</summary><p>Cap a la gran: la petita té més pressió a dins. Si totes dues són iguals, la paret és plana. Les tres pel·lícules sempre es troben a 120°.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Amb 4 pobles en un quadrat de costat 1, quant mesura el camí de sabó? Compara'l amb les dues diagonals.
+          <details><summary>Veure la resposta</summary><p>1 + √3 ≈ 2,73, amb dos punts nous on s'ajunten tres camins a 120°. Les dues diagonals mesuren 2√2 ≈ 2,83: el sabó estalvia un 3,4 %.</p></details></li>
+      </ol>
+    </section>
 
     <details class="dn-regles">
       <summary>Per què passa</summary>
@@ -115,6 +138,43 @@
         <li>Per veure-ho de debò: <a class="rec-video" href="https://www.youtube.com/watch?v=b9VPMeEHvo0" target="_blank" rel="noopener">Geometria amb bombolles de sabó</a>, un taller de l'Anton Aubanell (vídeo, en català).</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>Energia i àrea</h3>
+      <p>Una pel·lícula de sabó té una energia proporcional a la seva àrea: \(E = 2\gamma A\), amb \(\gamma\) la tensió superficial (el 2 és perquè té dues cares). En equilibri estable, la pel·lícula té la menor àrea possible entre les que es recolzen en el mateix filferro. Matemàticament, una superfície d'àrea mínima té <em>curvatura mitjana nul·la</em>: en cada punt, es corba el mateix cap a un costat que cap a l'altre, com una sella de muntar.</p>
+      <h3>Les lleis de Plateau</h3>
+      <p>Joseph Plateau va observar el 1873 que les pel·lícules només s'ajunten de dues maneres: tres pel·lícules al llarg d'una línia, formant angles de \(120^\circ\), i quatre d'aquestes línies en un punt, amb angles de \(\arccos(-1/3) \approx 109{,}47^\circ\). Jean Taylor va demostrar el 1976 que són les úniques possibles en una superfície d'àrea mínima.</p>
+      <h3>Per què 120°</h3>
+      <p>Tres pel·lícules estiren la línia comuna amb la mateixa força \(2\gamma\) per unitat de longitud. Tres forces iguals només s'equilibren si formen angles de \(120^\circ\) entre elles. És el mateix motiu pel qual a l'arbre de Steiner els camins s'ajunten de tres en tres a \(120^\circ\).</p>
+      <h3>Bombolles i pressió</h3>
+      <p>La llei de Young-Laplace dona la pressió dins d'una bombolla de radi \(r\): \(\Delta P = 4\gamma / r\). La petita té més pressió. Si dues bombolles de radis \(r_1 &lt; r_2\) s'ajunten, la paret comuna és un casquet esfèric de radi \[\frac{1}{r_{12}} = \frac{1}{r_1} - \frac{1}{r_2},\] que s'abomba cap a la gran. Que aquesta «doble bombolla» és la forma de menor àrea per a dos volums donats ho van demostrar el 2002 Hutchings, Morgan, Ritoré i Ros.</p>
+      <h3>Entre dues anelles</h3>
+      <p>La pel·lícula entre dues anelles iguals és un catenoide, la superfície que s'obté fent girar una catenària. Només existeix si les anelles són prou a prop: quan la separació supera unes 1,33 vegades el radi de les anelles, no hi ha catenoide estable i la pel·lícula es trenca en dos discos.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>Per a classe</h2>
+      <p>Una o dues sessions amb sabó, filferro i palletes: observar les pel·lícules a les armadures i les lleis dels 120°, calcular el camí més curt entre pobles, comparar l'esfera amb el cub i entendre les cel·les de les abelles.</p>
+      <p class="jc-pdfs"><a class="btn btn-secondary" href="practica-aula.pdf" download>Pràctica d'aula (PDF)</a> <a class="btn btn-secondary" href="practica-aula-solucions.pdf" download>Solucions (PDF)</a></p>
+      <h2>A la vida real</h2>
+      <p>L'estadi aquàtic dels Jocs Olímpics de Pequín (2008) té una façana inspirada en l'escuma de sabó, i Frei Otto va dissenyar les cobertes de l'estadi olímpic de Munic (1972) amb maquetes de pel·lícules de sabó.</p>
+      <p>Les xarxes de carreteres, de cables i de canonades busquen el mateix «arbre de Steiner» que dibuixa el sabó.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Bombolla_de_sab%C3%B3" target="_blank" rel="noopener" hreflang="ca">Bombolla de sabó (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://www.youtube.com/watch?v=b9VPMeEHvo0" target="_blank" rel="noopener" hreflang="ca">Geometria amb bombolles de sabó (Anton Aubanell, YouTube)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Superficie_m%C3%ADnima" target="_blank" rel="noopener" hreflang="es">Superficie mínima (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Minimal_surface" target="_blank" rel="noopener" hreflang="en">Minimal surface (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/cuatro-colores/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/cuatro-colores/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Cuatro colores</h1>
       <p class="jc-intro">Pinta cada región tocándola, sin que dos vecinas tengan el mismo color. Las fronteras en conflicto se ven en rojo.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Mapas de regiones que hay que pintar de manera que dos vecinas nunca tengan el mismo color. ¿Cuántos colores hacen falta? La página prueba con tres y con cuatro, y tiene mapas al azar de distintos tamaños.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Que cuatro colores bastan siempre, que tres a veces no, y por qué la demostración costó más de un siglo.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Grafos planos, coloración, la fórmula de Euler, demostraciones asistidas por ordenador.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 1.º de ESO; las demostraciones, desde BTL · 10 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="quatre-colors" class="jc-app qc">
       <div class="dn-eines">
@@ -98,6 +109,18 @@
       </div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Abre «La rueda» e intenta pintarla con tres colores. ¿Por qué no se puede?
+          <details><summary>Ver la respuesta</summary><p>El anillo tiene cinco regiones, un número impar: al alternar colores alrededor, la quinta toca a la primera, y el anillo solo ya necesita tres. La región del centro toca a las cinco, así que necesita un cuarto color.</p></details></li>
+        <li><span class="jc-grau">Medio</span> En un mapa de 8 regiones, prueba «¿Basta con 3?» varias veces. ¿Es fácil encontrar uno que necesite 4?
+          <details><summary>Ver la respuesta</summary><p>Con pocos colores y mapas pequeños, casi siempre bastan tres. Hace falta una configuración como la rueda (una región rodeada por un número impar de vecinas que se tocan en cadena) para obligar a usar cuatro.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> ¿Por qué dos regiones que solo se tocan en un punto no cuentan como vecinas?
+          <details><summary>Ver la respuesta</summary><p>Si contaran, una pizza cortada en 8 porciones necesitaría 8 colores, porque todas se tocan en el centro. No habría ningún número que bastara para todos los mapas.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>El teorema</summary>
       <ul>
@@ -108,6 +131,37 @@
         <li>Tres no siempre bastan: en «La rueda», una región rodeada por un anillo de cinco ya obliga a usar cuatro.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Del mapa al grafo</h3>
+      <p>Cada región es un vértice y dos vértices se unen si las regiones comparten una frontera (no solo un punto). El grafo que sale es plano. Colorear el mapa es colorear los vértices de modo que dos vértices unidos tengan colores distintos.</p>
+      <h3>Seis colores, fácil</h3>
+      <p>En un grafo plano simple con \(V \ge 3\), la fórmula de Euler da \(A \le 3V - 6\). La suma de los grados es \(2A \le 6V - 12 &lt; 6V\), así que algún vértice tiene grado \(\le 5\). Quítalo, colorea el resto (por inducción) y vuelve a ponerlo: tiene como mucho 5 vecinos, así que queda un sexto color libre.</p>
+      <h3>Cinco colores: las cadenas de Kempe</h3>
+      <p>Si el vértice \(v\) tiene 5 vecinos con 5 colores distintos \(1,\dots,5\), mira los vértices de colores 1 y 3 conectados con el vecino de color 1. Si esa cadena no llega al vecino de color 3, intercambia 1 y 3 en ella y el color 1 queda libre para \(v\). Si llega, forma un ciclo que separa el vecino de color 2 del de color 4, y entonces la cadena 2-4 no puede unirlos: se intercambia esa. Así lo demostró Heawood en 1890, corrigiendo un error de Kempe, que creía haber probado el de cuatro.</p>
+      <h3>Cuatro colores</h3>
+      <p>Appel y Haken (1976) encontraron un conjunto <em>inevitable</em> de unas 1500 configuraciones (todo mapa contiene alguna) y comprobaron con ordenador que cada una es <em>reducible</em> (si aparece, el mapa se puede colorear con cuatro si se puede uno más pequeño). En 1997 se simplificó a 633 configuraciones, y en 2005 Gonthier lo verificó completamente con el asistente Coq.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Colorear un grafo es repartir recursos sin conflictos: frecuencias de radio para antenas cercanas, horarios de exámenes para alumnos que comparten asignaturas o registros de un procesador.</p>
+      <p>Fue la primera gran demostración hecha con ordenador, y abrió el debate de qué cuenta como demostración. Hoy se ha comprobado entera con un programa que verifica cada paso lógico.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Teorema_de_los_cuatro_colores" target="_blank" rel="noopener" hreflang="es">Teorema de los cuatro colores (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Teorema_dels_quatre_colors" target="_blank" rel="noopener" hreflang="ca">Teorema dels quatre colors (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Four_color_theorem" target="_blank" rel="noopener" hreflang="en">Four color theorem (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

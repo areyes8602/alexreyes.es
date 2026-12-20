@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/tres-casas/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/tres-casas/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Las tres casas</h1>
       <p class="jc-intro">Dibuja las nueve conexiones sin cruces. Primero en el plano, después en el toro.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Tres casas y tres suministros (agua, luz y gas). Hay que unir cada casa con los tres sin que se crucen las líneas. Primero en una hoja plana; después en un toro, la superficie de un donut.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Que hay dibujos imposibles en el plano y que se puede demostrar contando caras, vértices y aristas. Y que en otra superficie la respuesta cambia.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Grafos planos, la fórmula de Euler V − A + C = 2, desigualdades, topología.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 2.º de ESO; la demostración, desde 4.º · 15 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="cases" class="jc-app cs" data-tab="pla">
       <div class="dn-eines">
@@ -92,6 +103,18 @@
       <dl class="gl-dades" id="cs-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> En el plano, intenta las nueve conexiones. ¿Cuántas consigues como máximo sin cruzar?
+          <details><summary>Ver la respuesta</summary><p>Ocho. La novena siempre queda encerrada: la casa que falta está dentro de una región cuyo borde no toca el suministro que le falta. Se puede llegar a 8 de muchas maneras, nunca a 9.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Pasa al toro. Usa los bordes del rectángulo, que se pegan con el lado de enfrente. ¿Cuántas líneas tienen que atravesar un borde?
+          <details><summary>Ver la respuesta</summary><p>Basta con una. En el toro el dibujo de 8 líneas del plano se completa haciendo que la novena salga por un lado y entre por el de enfrente, como en un videojuego en el que se sale por la derecha y se aparece por la izquierda.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Cinco puntos, todos unidos con todos (10 líneas). ¿Se puede en el plano? Usa la misma cuenta que la página.
+          <details><summary>Ver la respuesta</summary><p>No. Con V = 5 y A = 10, Euler daría C = 7. Cada región tiene al menos 3 lados y cada línea separa dos regiones: 2 · 10 ≥ 3 · 7, es decir, 20 ≥ 21. Falso. Es K₅, el otro grafo del teorema de Kuratowski.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Por qué no se puede en el plano</summary>
       <ul>
@@ -102,6 +125,38 @@
         <li>En un toro la fórmula es V − A + C = 0 y la cuenta ya no lo impide: sobre una taza con asa se puede.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>La fórmula de Euler para grafos planos</h3>
+      <p>Si un grafo conexo con \(V\) vértices y \(A\) aristas se dibuja en el plano sin cruces, divide el plano en \(C\) regiones (contando la de fuera), y \[V - A + C = 2.\] Se demuestra por inducción en las aristas: un árbol tiene \(A = V-1\) y \(C = 1\); cada arista nueva que cierra un ciclo parte una región en dos y suma 1 a \(A\) y 1 a \(C\).</p>
+      <h3>K₃,₃ no es plano</h3>
+      <p>Para \(K_{3,3}\), \(V = 6\) y \(A = 9\), así que \(C = 5\). Cada región está rodeada por un ciclo, y en \(K_{3,3}\) los ciclos alternan casas y suministros, así que tienen longitud par: al menos 4. Contando aristas por los bordes de las regiones, cada arista se cuenta dos veces: \[2A \ge 4C \;\Rightarrow\; 18 \ge 20,\] que es falso. No hay dibujo plano.</p>
+      <h3>K₅ tampoco</h3>
+      <p>Con \(V=5\), \(A=10\): \(C=7\), y cada región tiene al menos 3 lados: \(2\cdot 10 \ge 3\cdot 7\), \(20\ge 21\), falso. En general, un grafo plano simple con \(V\ge 3\) cumple \(A \le 3V-6\), y si no tiene triángulos, \(A\le 2V-4\).</p>
+      <h3>Kuratowski y el toro</h3>
+      <p>Kuratowski (1930): un grafo es plano si y solo si no contiene una subdivisión de \(K_5\) ni de \(K_{3,3}\). En una superficie con \(g\) asas la fórmula pasa a ser \(V - A + C = 2 - 2g\). En el toro (\(g=1\)) da \(C = 3\) para \(K_{3,3}\), y \(18 \ge 12\) no impide nada: ahí sí se puede.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Un circuito electrónico se imprime en capas porque muchos esquemas no son planos: donde hay un K₃,₃ escondido, hace falta un puente o una capa más. Diseñar los chips es, en parte, resolver este acertijo.</p>
+      <p>El mismo tipo de cuenta (vértices, aristas y caras) sirve para los poliedros, los balones de fútbol y los mapas de un país dividido en provincias.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Problema_de_los_tres_servicios" target="_blank" rel="noopener" hreflang="es">Problema de los tres servicios (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Graf_bipartit_complet" target="_blank" rel="noopener" hreflang="ca">Graf bipartit complet (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Graf_pla" target="_blank" rel="noopener" hreflang="ca">Graf pla (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Three_utilities_problem" target="_blank" rel="noopener" hreflang="en">Three utilities problem (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

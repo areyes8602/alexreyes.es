@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/infinitos-primos/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/infinitos-primos/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">There are infinitely many primes</h1>
       <p class="jc-intro">Pick a view. In “Euclid”, add primes to the list and see what comes out.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>Three ways of looking at prime numbers: Euclid's proof that they never run out, the sieve of Eratosthenes for finding them and the Ulam spiral, where they line up along diagonals nobody can fully explain.</dd></div>
+        <div><dt>What you'll discover</dt><dd>How to prove there are infinitely many primes with a two-line argument, and how to find them without dividing number by number.</dd></div>
+        <div><dt>The maths</dt><dd>Divisibility, prime and composite numbers, factorisation, proof by contradiction.</dd></div>
+        <div><dt>Level and time</dt><dd>From 1st ESO; the proof, from 3rd · 15 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="primers" class="jc-app pm" data-tab="eu">
       <div class="dn-eines">
@@ -112,6 +123,18 @@
       </div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> In «Euclid», start with 2 and keep adding: 2, 3, 5, 7, 11, 13. Is the product + 1 of those six prime?
+          <details><summary>Show the answer</summary><p>No: 2·3·5·7·11·13 + 1 = 30031 = 59 · 509. But 59 and 509 are primes that weren't on the list, and that's what makes the proof work: a new prime always turns up.</p></details></li>
+        <li><span class="jc-grau">Medium</span> In the «Sieve» up to 100, which is the last prime whose multiples need crossing out? How many primes are left?
+          <details><summary>Show the answer</summary><p>7. The next one, 11, crosses out nothing new: 11 · 11 = 121 > 100, and the smaller multiples of 11 were already crossed out by a smaller prime. 25 primes are left.</p></details></li>
+        <li><span class="jc-grau">Hard</span> In the spiral starting at 41, the diagonal of n² + n + 41 is full of primes. For which n does it fail for the first time?
+          <details><summary>Show the answer</summary><p>For n = 40: 40² + 40 + 41 = 1681 = 41². No non-constant polynomial with integer coefficients gives only primes.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Why it works</summary>
       <ul>
@@ -122,6 +145,41 @@
         <li>Euler found that n² + n + 41 gives primes for n = 0, 1, …, 39. If the spiral starts at 41, those primes fall on a single diagonal.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>Euclid's proof</h3>
+      <p>Suppose there are only finitely many primes, \(p_1, p_2, \dots, p_k\), and let \(N = p_1 p_2 \cdots p_k + 1\). Since \(N > 1\), it has some prime divisor \(p\). That \(p\) would have to be one of the \(p_i\); but then \(p\) would divide \(N\) and \(p_1 \cdots p_k\), and hence their difference, 1. Impossible. So the list couldn't have been complete.</p>
+      <h3>Why the square root is enough</h3>
+      <p>If \(n = ab\) with \(1 < a \le b\), then \(a^2 \le ab = n\), that is, \(a \le \sqrt n\). Every composite number has a prime divisor \(\le \sqrt n\), so the sieve up to \(n\) only needs the primes up to \(\sqrt n\). Also, for each prime \(p\) you can start crossing out at \(p^2\): smaller multiples already have a smaller factor.</p>
+      <h3>How many there are</h3>
+      <p>If \(\pi(x)\) is the number of primes up to \(x\), the prime number theorem (Hadamard and de la Vallée Poussin, 1896) says that \[\pi(x) \sim \frac{x}{\ln x}.\] For \(x = 100\) it gives about 22 (there are 25); for \(x = 10^6\), about 72,382 (there are 78,498). The approximation improves in proportion, though slowly.</p>
+      <h3>Gaps as large as you like</h3>
+      <p>The numbers \(n! + 2,\ n! + 3,\ \dots,\ n! + n\) are \(n - 1\) composites in a row (\(n! + k\) is a multiple of \(k\)). So there are arbitrarily long gaps between consecutive primes. On the other hand, nobody knows whether there are infinitely many twin primes, like 11 and 13 or 17 and 19.</p>
+      <h3>Another proof, Euler's</h3>
+      <p>Euler noticed that, by unique factorisation, \[\sum_{n=1}^{\infty} \frac1n = \prod_{p\ \text{prime}} \frac{1}{1 - 1/p}.\] The sum on the left (the harmonic series) is infinite; if there were finitely many primes, the product on the right would be a finite number. In fact Euler proved that even \(\sum 1/p\) is infinite.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>The keys that protect online shopping (RSA) are made by multiplying two primes hundreds of digits long: multiplying them is easy and splitting them apart is practically impossible.</p>
+      <p>Some species of cicada come out of the ground every 13 or 17 years, two primes; one explanation is that this way they hardly ever coincide with their predators' cycles.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Ulam_spiral" target="_blank" rel="noopener" hreflang="en">Ulam spiral (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Segundo_teorema_de_Euclides" target="_blank" rel="noopener" hreflang="es">Teorema de Euclides (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Espiral_de_Ulam" target="_blank" rel="noopener" hreflang="es">Espiral de Ulam (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Teorema_d'Euclides" target="_blank" rel="noopener" hreflang="ca">Teorema d'Euclides (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Funci%C3%B3_de_recompte_de_nombres_primers" target="_blank" rel="noopener" hreflang="ca">Funció de recompte de nombres primers (Viquipèdia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

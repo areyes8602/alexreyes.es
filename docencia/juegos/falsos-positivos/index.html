@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/falsos-positivos/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/falsos-positivos/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Falsos positivos</h1>
       <p class="jc-intro">Cambia cuánta gente está enferma y lo buena que es la prueba. Cada punto es una persona de mil.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Una prueba médica que acierta el 90 % de las veces da positivo. ¿Qué probabilidad hay de estar enfermo? Muchas veces, bastante menos de lo que parece. Aquí se ve contando personas.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Por qué en las enfermedades raras la mayoría de los positivos son falsos, y cómo cambia todo al repetir la prueba.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Probabilidad condicionada, teorema de Bayes, tablas de contingencia, porcentajes, diagramas de árbol.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 3.º de ESO contando; Bayes, en 1.º de BTL · 15 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="bayes" class="jc-app by">
       <div class="by-ctl">
@@ -96,6 +107,18 @@
       <dl class="gl-dades" id="by-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Con un 1 % de enfermos, sensibilidad del 90 % y especificidad del 95 %, mira solo los positivos. ¿Qué parte está enferma de verdad?
+          <details><summary>Ver la respuesta</summary><p>De cada 1000 personas: 9 enfermos dan positivo y unos 50 sanos también. De 59 positivos, solo 9 están enfermos: un 15 %.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Repite la prueba a los positivos. ¿Qué parte de los que dan positivo dos veces está enferma?
+          <details><summary>Ver la respuesta</summary><p>De los 9 enfermos, unos 8 vuelven a dar positivo; de los 50 sanos, unos 2,5. Ahora es 8/10,5 ≈ 76 %, si los errores de las dos pruebas son independientes.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Sube los enfermos al 10 % con la misma prueba. ¿Qué parte de los positivos está enferma ahora?
+          <details><summary>Ver la respuesta</summary><p>De 1000 personas: 100 enfermos, de los que 90 dan positivo, y 900 sanos, de los que 45 dan positivo. 90/135 ≈ 67 %. La misma prueba vale mucho más donde la enfermedad es frecuente.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Por qué pasa</summary>
       <ul>
@@ -106,6 +129,41 @@
         <li>Contar personas, en vez de multiplicar porcentajes, hace el problema mucho más fácil de entender. Es lo que hace el dibujo.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Las cuatro casillas</h3>
+      <p>Con prevalencia \(\pi_0\) (la fracción de enfermos), sensibilidad \(s = P(+ \mid E)\) y especificidad \(e = P(- \mid S)\), en una población de \(N\) personas hay \(N\pi_0 s\) verdaderos positivos, \(N(1 - \pi_0)(1 - e)\) falsos positivos, \(N\pi_0(1 - s)\) falsos negativos y \(N(1 - \pi_0)e\) verdaderos negativos. Contar en esa tabla es todo lo que hace falta.</p>
+      <h3>El teorema de Bayes</h3>
+      <p>El valor predictivo positivo es la fracción de positivos que están enfermos: \[P(E \mid +) = \frac{P(+ \mid E)\,P(E)}{P(+)} = \frac{s\,\pi_0}{s\,\pi_0 + (1 - e)(1 - \pi_0)}.\] Con \(\pi_0 = 0{,}01\), \(s = 0{,}9\), \(e = 0{,}95\): \(\tfrac{0{,}009}{0{,}009 + 0{,}0495} \approx 0{,}154\). Si \(\pi_0\) es mucho menor que \(1 - e\), el denominador lo dominan los falsos positivos.</p>
+      <h3>La forma con razones</h3>
+      <p>Escrito con razones de probabilidad (odds), Bayes es una multiplicación: \[\frac{P(E \mid +)}{P(S \mid +)} = \frac{s}{1 - e}\cdot\frac{\pi_0}{1 - \pi_0}.\] El factor \(\tfrac{s}{1 - e}\) es la razón de verosimilitud de la prueba (aquí, 18). Las razones previas \(\tfrac{1}{99}\) pasan a \(\tfrac{18}{99} \approx 0{,}18\), es decir, un 15 %. Repetir la prueba (con errores independientes) multiplica otra vez por 18: \(\tfrac{324}{99} \approx 3{,}3\), un 77 %.</p>
+      <h3>Lo que no dice el dibujo</h3>
+      <p>Que las dos pruebas fallen de forma independiente es una hipótesis fuerte: si una persona sana da positivo por una causa (otra enfermedad, una sustancia), la misma prueba suele fallar otra vez. Por eso la confirmación se hace con una prueba distinta.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>Para clase</h2>
+      <p>Una sesión de 4.º de ESO o bachillerato con una tabla de 10 000 personas: cuántos positivos son de verdad, qué pasa al repetir la prueba o al cambiar la frecuencia de la enfermedad y, en bachillerato, la fórmula de Bayes.</p>
+      <p class="jc-pdfs"><a class="btn btn-secondary" href="practica-aula.pdf" download>Práctica de aula (PDF)</a> <a class="btn btn-secondary" href="practica-aula-soluciones.pdf" download>Soluciones (PDF)</a></p>
+      <h2>En la vida real</h2>
+      <p>Por eso los cribados masivos de enfermedades raras siempre se confirman con una segunda prueba distinta antes de dar un diagnóstico.</p>
+      <p>El mismo error aparece en los juicios (la «falacia del fiscal»), en los filtros de spam y en los sistemas que detectan fraudes o reconocen caras: un sistema muy fiable que busca algo muy raro da muchas falsas alarmas.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Teorema_de_Bayes" target="_blank" rel="noopener" hreflang="es">Teorema de Bayes</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Teorema_de_Bayes" target="_blank" rel="noopener" hreflang="ca">Teorema de Bayes</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Fal%C2%B7l%C3%A0cia_del_fiscal" target="_blank" rel="noopener" hreflang="ca">Fal·làcia del fiscal</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Base_rate_fallacy" target="_blank" rel="noopener" hreflang="en">Base rate fallacy</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

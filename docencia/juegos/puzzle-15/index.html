@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/puzzle-15/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/puzzle-15/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El puzle del 15</h1>
       <p class="jc-intro">Desliza las fichas hasta ordenarlas. Mira la paridad: dice si se puede antes de intentarlo.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Quince fichas numeradas en un marco de 4 × 4 con un hueco. Se deslizan hasta ordenarlas. También hay una versión de 3 × 3 y la posición imposible con la que Sam Loyd retó a medio mundo.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Que hay posiciones imposibles y que se puede saber antes de mover una sola ficha, contando una paridad.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Permutaciones, inversiones, paridad (par e impar), invariantes.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 3.º de ESO; las ideas, para todos · 15 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="quinze" class="jc-app qz">
       <div class="dn-eines">
@@ -91,6 +102,18 @@
       <dl class="gl-dades" id="qz-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Abre «La trampa de Loyd» e intenta resolverla un par de minutos. Después lee por qué no se puede. ¿Qué tiene de especial esa posición?
+          <details><summary>Ver la respuesta</summary><p>Solo tiene el 14 y el 15 cambiados y el hueco en su sitio: es una sola transposición, una permutación impar, con el hueco a distancia 0. La suma de las dos paridades es impar y ningún movimiento la cambia.</p></details></li>
+        <li><span class="jc-grau">Medio</span> En el 3 × 3, baraja y cuenta las inversiones (parejas de fichas en las que una mayor va antes que una menor, leyendo por filas e ignorando el hueco). ¿Cuándo tiene solución?
+          <details><summary>Ver la respuesta</summary><p>En un tablero de anchura impar, como el 3 × 3, tiene solución exactamente cuando el número de inversiones es par. Mover una ficha en horizontal no cambia el orden de lectura y en vertical la salta por encima de 2 fichas: la paridad de las inversiones no cambia nunca.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Si das la vuelta a todo el marco del 4 × 4 (el 1 abajo a la derecha y el 15 arriba), ¿se puede ordenar?
+          <details><summary>Ver la respuesta</summary><p>Leer al revés 15 fichas da 15·14/2 = 105 inversiones, un número impar. Con el hueco en la otra esquina, la cuenta de paridades completa (permutación de las 16 casillas más distancia del hueco) sale par: sí tiene solución. Compruébalo en la página: «Barajar» solo da posiciones con solución.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Por qué la mitad no se puede</summary>
       <ul>
@@ -101,6 +124,37 @@
         <li>Hoy se sabe que cualquier posición con solución se resuelve en 80 movimientos o menos. En el de 3 × 3 hay 181 440 posiciones con solución y ninguna necesita más de 31.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Permutaciones y paridad</h3>
+      <p>Piensa en el hueco como una ficha más, la 16. Cada posición es una permutación de las 16 casillas. Toda permutación se puede escribir como una sucesión de intercambios de dos elementos (transposiciones), y aunque hay muchas maneras, el número de intercambios es siempre par o siempre impar: es la <em>paridad</em> de la permutación.</p>
+      <h3>El invariante</h3>
+      <p>Cada movimiento intercambia el hueco con una ficha vecina: es una transposición y cambia la paridad de la permutación. A la vez, el hueco se mueve una casilla, así que su distancia \(d\) (en pasos horizontales y verticales) a la esquina de abajo a la derecha sube o baja 1 y también cambia de paridad. La cantidad \[\text{paridad}(\sigma) + d \pmod 2\] no cambia nunca. En la posición ordenada vale \(0 + 0 = 0\).</p>
+      <h3>Loyd y la posición 14-15</h3>
+      <p>Con el 14 y el 15 cambiados y el hueco en su sitio, la permutación es una sola transposición (impar) y \(d=0\): la suma vale 1. No se puede llegar al orden. Johnson y Story (1879) demostraron además lo contrario: toda posición con suma 0 tiene solución. Por eso las posiciones resolubles son exactamente la mitad, \(16!/2 \approx 1{,}05\cdot 10^{13}\).</p>
+      <h3>La regla práctica de las inversiones</h3>
+      <p>Una <em>inversión</em> es una pareja de fichas en orden equivocado al leer por filas (sin el hueco). En un tablero de anchura impar (3 × 3), un movimiento vertical salta una ficha por encima de otras 2: las inversiones cambian en 0 o ±2 y su paridad no cambia. Se resuelve si y solo si hay un número par de inversiones. En el de 4 × 4, el salto es por encima de 3 fichas y la paridad cambia; hay que sumarle la fila del hueco.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>La idea de invariante, algo que ningún movimiento cambia, sirve para demostrar que una cosa es imposible sin probar todos los casos. Se usa en ajedrez, en el cubo de Rubik y en la física (la conservación de la energía es un invariante).</p>
+      <p>Los programas que resuelven el 15 en el mínimo de movimientos son el ejemplo clásico de búsqueda con heurística (A*), la misma técnica que usan los navegadores para encontrar rutas.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Juego_del_15" target="_blank" rel="noopener" hreflang="es">Juego del 15 (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Joc_del_15" target="_blank" rel="noopener" hreflang="ca">Joc del 15 (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/15_puzzle" target="_blank" rel="noopener" hreflang="en">15 puzzle (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

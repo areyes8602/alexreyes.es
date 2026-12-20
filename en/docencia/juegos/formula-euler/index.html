@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/formula-euler/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/formula-euler/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Euler's formula</h1>
       <p class="jc-intro">Pick a polyhedron and tap a vertex to cut off that corner. Drag to turn it.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>Count the vertices, edges and faces of a polyhedron: V − E + F is always 2, however you cut it. With a hole, like a doughnut, it's 0. It's one of the most beautiful formulas in geometry.</dd></div>
+        <div><dt>What you'll discover</dt><dd>Why that number doesn't change when you cut off corners, what happens with holes and how the formula is used to prove things.</dd></div>
+        <div><dt>The maths</dt><dd>Polyhedra, counting, invariants, equations, topology.</dd></div>
+        <div><dt>Level and time</dt><dd>From 1st ESO; the proofs, from 4th · 10 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="formula-euler" class="jc-app fe">
       <div class="dn-eines">
@@ -90,6 +101,18 @@
       <dl class="gl-dades" id="fe-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> With the cube, write down V, E and F. Cut off a corner: how much does each number change?
+          <details><summary>Show the answer</summary><p>The cube has 8 vertices, 12 edges and 6 faces: 8 − 12 + 6 = 2. Three edges meet at a corner of the cube; cutting it off gives 2 more vertices (1 is lost and 3 appear), 3 more edges and 1 more face: +2 − 3 + 1 = 0. The total is still 2.</p></details></li>
+        <li><span class="jc-grau">Medium</span> Choose the torus. What is V − E + F?
+          <details><summary>Show the answer</summary><p>0. Any surface with one hole gives 0; with g holes, 2 − 2g. The number doesn't depend on how the surface is divided up, only on its topological shape.</p></details></li>
+        <li><span class="jc-grau">Hard</span> A classic football has 12 pentagons and 20 hexagons, and 3 faces meet at each vertex. Check the formula.
+          <details><summary>Show the answer</summary><p>F = 32. Each edge belongs to two faces: E = (12·5 + 20·6)/2 = 90. Each vertex belongs to three faces: V = (60 + 120)/3 = 60. And 60 − 90 + 32 = 2.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>What is behind it</summary>
       <ul>
@@ -99,6 +122,41 @@
         <li>This formula proves that there are only five Platonic solids and that a classic football has exactly 12 pentagons.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>A proof by flattening the polyhedron</h3>
+      <p>Remove one face and flatten the rest onto the plane: you get a drawing of points and lines (a plane graph) with \(V\) vertices, \(E\) edges and \(F - 1\) inner regions. We need \(V - E + (F - 1) = 1\). If a region isn't a triangle, draw a diagonal: \(E\) and the number of regions both go up by 1, and the count doesn't change. Then keep removing triangles from the boundary: removing one with one edge on the boundary takes away 1 edge and 1 region; removing one with two edges on the boundary takes away 1 vertex, 2 edges and 1 region. Either way \(V - E + R\) is preserved. In the end a single triangle is left: \(3 - 3 + 1 = 1\).</p>
+      <h3>Only five Platonic solids</h3>
+      <p>If every face is a polygon with \(p\) sides and \(q\) meet at each vertex, then \(pF = 2E = qV\). Substituting into \(V - E + F = 2\): \[\frac{2E}{q} - E + \frac{2E}{p} = 2 \iff \frac1p + \frac1q = \frac12 + \frac1E > \frac12.\] With \(p, q \ge 3\), the only solutions are \((3,3), (4,3), (3,4), (5,3), (3,5)\): tetrahedron, cube, octahedron, dodecahedron and icosahedron.</p>
+      <h3>Always 12 pentagons</h3>
+      <p>A ball (or any polyhedron) made of \(P\) pentagons and \(H\) hexagons with three faces at each vertex has \(F = P + H\), \(E = \tfrac{5P + 6H}{2}\), \(V = \tfrac{5P + 6H}{3}\). Then \[V - E + F = -\frac{5P + 6H}{6} + P + H = \frac{P}{6} = 2 \implies P = 12,\] whatever the number of hexagons. That's why fullerenes and geodesic domes always have 12 pentagons.</p>
+      <h3>The Euler characteristic</h3>
+      <p>The number \(\chi = V - E + F\) is a topological invariant: it is the same for any way of dividing the surface into faces. The sphere has \(\chi = 2\), the torus \(\chi = 0\) and a surface with \(g\) holes \(\chi = 2 - 2g\). Two closed orientable surfaces can be deformed into each other if and only if they have the same \(\chi\).</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>For the classroom</h2>
+      <p>One lesson for 3rd or 4th ESO: check V − E + F = 2 on prisms and pyramids, see that it does not change when a corner is cut off, count the football, find that a frame gives 0 and, in BTL, prove that there are always 12 pentagons.</p>
+      <p class="jc-pdfs"><a class="btn btn-secondary" href="classroom-worksheet.pdf" download>Classroom worksheet (PDF)</a> <a class="btn btn-secondary" href="classroom-worksheet-solutions.pdf" download>Solutions (PDF)</a></p>
+      <h2>In real life</h2>
+      <p>Chemists use it for cage-shaped molecules like fullerenes: C₆₀ has the shape of the football, with 12 pentagons.</p>
+      <p>In computer graphics, 3D shapes are built from meshes of triangles; the formula is used to check that a mesh has no holes or errors.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Euler_characteristic" target="_blank" rel="noopener" hreflang="en">Euler characteristic (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Teorema_de_Euler_para_poliedros" target="_blank" rel="noopener" hreflang="es">Teorema de Euler para poliedros (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Caracter%C3%ADstica_de_Euler" target="_blank" rel="noopener" hreflang="es">Característica de Euler (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Caracter%C3%ADstica_d'Euler" target="_blank" rel="noopener" hreflang="ca">Característica d'Euler (Viquipèdia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

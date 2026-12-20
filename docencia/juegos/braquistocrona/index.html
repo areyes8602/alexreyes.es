@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/braquistocrona/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/braquistocrona/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">La braquistócrona</h1>
       <p class="jc-intro">Pulsa «Carrera» y mira quién llega antes a B. También puedes dibujar tu curva y competir.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Una carrera de bolas que bajan de A a B por distintas rampas, solo con la gravedad y sin rozamiento. ¿Cuál llega antes? Puedes dibujar tu propia curva y probar la tautócrona.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Que el camino más corto (la recta) no es el más rápido, y que la curva ganadora, la cicloide, tiene otra propiedad sorprendente.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Velocidad y energía (v = √(2gh)), la cicloide, optimización, cálculo de variaciones.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 4.º de ESO; la deducción, desde BTL · 10 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="braquistocrona" class="jc-app bq">
       <div class="dn-eines">
@@ -92,6 +103,18 @@
       <div class="pr-hist-w"><table class="pr-taula" id="bq-temps"></table></div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Pulsa «Carrera». ¿Qué curva gana? ¿En qué orden llegan las demás?
+          <details><summary>Ver la respuesta</summary><p>Gana la cicloide. La recta, aunque es el camino más corto, llega más tarde: la bola acelera poco al principio porque la pendiente es suave. Las curvas que bajan muy en vertical ganan velocidad pronto, pero recorren demasiado camino.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Dibuja una curva que baje todavía más deprisa al principio que la cicloide. ¿Ganas?
+          <details><summary>Ver la respuesta</summary><p>No: ninguna curva gana a la cicloide. Bajar más al principio da velocidad, pero alarga el recorrido. La cicloide es justo el equilibrio entre ir rápido y no dar vueltas.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> En «Tautócrona», suelta bolas desde distintas alturas de la cicloide. ¿Cuál llega antes al fondo?
+          <details><summary>Ver la respuesta</summary><p>Llegan todas a la vez, en π · √(a/g) ≈ 1,0 s para a = 1 m. La que sale de más arriba recorre más camino, pero también va más rápida, y las dos cosas se compensan exactamente.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>La historia</summary>
       <ul>
@@ -102,6 +125,38 @@
         <li>La animación va a cámara lenta ×2. Los tiempos son los reales para una cicloide de radio a = 1 m.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>El tiempo de bajada</h3>
+      <p>Mide \(y\) hacia abajo desde A. Sin rozamiento, la energía se conserva: \(\tfrac12 mv^2 = mgy\), así que \(v = \sqrt{2gy}\). El tiempo por una curva \(y(x)\) es \[T = \int \frac{ds}{v} = \int_0^{x_B} \frac{\sqrt{1 + y'^2}}{\sqrt{2g\,y}}\,dx.\] Hay que encontrar la función \(y(x)\) que hace mínima esta integral: un problema de cálculo de variaciones.</p>
+      <h3>La idea de Johann Bernoulli: la luz</h3>
+      <p>La luz que atraviesa capas de vidrio cada vez más «rápidas» sigue la ley de Snell, \(\sin\alpha / v = \text{constante}\), donde \(\alpha\) es el ángulo con la vertical. Bernoulli pensó la bola como un rayo de luz en un medio con velocidad \(\sqrt{2gy}\). Como \(\sin\alpha = 1/\sqrt{1+y'^2}\), queda \[y\,(1 + y'^2) = 2a,\] cuya solución es la cicloide \[x = a(t - \sin t),\qquad y = a(1 - \cos t).\]</p>
+      <h3>La tautócrona</h3>
+      <p>En la cicloide, la longitud de arco medida desde el fondo es \(s = 4a\sin(t/2)\) (con \(t\) contado desde el fondo) y la altura sobre el fondo es \(h = s^2/(8a)\). La componente de la gravedad a lo largo de la curva es \(-g\,dh/ds = -\frac{g}{4a}s\): un movimiento armónico simple, \(\ddot s = -\frac{g}{4a}s\), con periodo \(2\pi\sqrt{4a/g}\) que no depende de la amplitud. Llegar al fondo es un cuarto de periodo: \[t = \pi\sqrt{a/g}.\]</p>
+      <h3>Huygens y los relojes</h3>
+      <p>Un péndulo normal tarda un poco más en las oscilaciones grandes. Huygens (1673) hizo que el hilo se apoyara en dos «mejillas» con forma de cicloide: así la bola describe otra cicloide y el periodo es exactamente el mismo con cualquier amplitud.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Algunos toboganes de parques acuáticos y rampas de skate siguen perfiles parecidos a la cicloide para ganar velocidad pronto.</p>
+      <p>Este reto de 1696 dio origen al cálculo de variaciones, la herramienta con la que hoy se calculan trayectorias de cohetes, formas de alas y, en física, casi todas las leyes del movimiento.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Curva_braquist%C3%B3crona" target="_blank" rel="noopener" hreflang="es">Curva braquistócrona (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Braquist%C3%B2crona" target="_blank" rel="noopener" hreflang="ca">Braquistòcrona (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Taut%C3%B2crona" target="_blank" rel="noopener" hreflang="ca">Tautòcrona (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Brachistochrone_curve" target="_blank" rel="noopener" hreflang="en">Brachistochrone curve (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

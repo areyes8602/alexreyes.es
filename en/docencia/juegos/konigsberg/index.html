@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/konigsberg/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/konigsberg/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">The bridges of Königsberg</h1>
       <p class="jc-intro">Königsberg had seven bridges joining the two banks of the river, an island and another piece of land. Is there a walk that crosses every bridge exactly once?</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>Seven bridges, four pieces of land and a question from 1736: can you take a walk that crosses each bridge exactly once? The page has more drawings to do «without lifting the pencil» and a mode to build your own graphs.</dd></div>
+        <div><dt>What you'll discover</dt><dd>That the answer doesn't depend on the drawing but on counting: how many lines leave each point. That's how graph theory was born.</dd></div>
+        <div><dt>The maths</dt><dd>Graphs: vertices, edges and degree; even and odd numbers; reasoning about why something is impossible.</dd></div>
+        <div><dt>Level and time</dt><dd>From 1st ESO · 10 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="konigsberg" class="jc-app kb">
       <div class="dn-eines">
@@ -95,6 +106,18 @@
       <p class="kb-euler" id="kb-euler" role="status"></p>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> Choose «The house (without lifting the pencil)». Count the degree of each vertex before you start. Which points can you start from?
+          <details><summary>Show the answer</summary><p>The two bottom corners have degree 3 and the rest have even degree (4, 4 and 2). You must start at one bottom corner and you finish at the other. If you start at the top, there's always one line left over.</p></details></li>
+        <li><span class="jc-grau">Medium</span> Choose «The square with diagonals». Is it possible? At least how many times do you have to lift the pencil?
+          <details><summary>Show the answer</summary><p>It isn't: all four corners have degree 3. Each continuous stroke «fixes» at most two odd vertices (where it starts and where it ends), so you need 4 / 2 = 2 strokes: you lift the pencil once.</p></details></li>
+        <li><span class="jc-grau">Hard</span> Go back to Königsberg and use «Build» to add just one bridge so that the walk becomes possible. Is there more than one way?
+          <details><summary>Show the answer</summary><p>Yes: the new bridge has to join two of the four pieces of land with odd degree. Those two become even and exactly two odd ones remain, which are the start and the finish. There are six possible pairs.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Euler's idea</summary>
       <ul>
@@ -104,6 +127,43 @@
         <li>In Königsberg all four pieces of land have odd degree (3, 3, 5 and 3): it can't be done. With “Build” you can add a bridge and see that with one more it works.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>Euler's theorem</h3>
+      <p>A <em>graph</em> is a set of vertices joined by edges. The <em>degree</em> \(d(v)\) of a vertex is the number of edges leaving it. An <em>Eulerian path</em> uses every edge exactly once.</p>
+      <p><strong>Theorem.</strong> A connected graph has an Eulerian path if and only if it has 0 or 2 vertices of odd degree. With 0 it is a circuit (it ends where it starts); with 2, it starts at one and ends at the other.</p>
+      <h3>Why it is necessary</h3>
+      <p>If a vertex is neither the start nor the end, each time the path passes through it uses two edges: one in and one out. Its degree is even. Only the start and the end can have odd degree.</p>
+      <h3>Why it is sufficient</h3>
+      <p>If every degree is even, start anywhere and walk without repeating edges: you can only get stuck at the start, because at any other vertex, if you came in, there's an edge left to go out. If some edges are unused, one of them touches the circuit; start another circuit there and «splice» it into the first. Repeat until all are used (Hierholzer's algorithm). With two odd vertices, add a fake edge between them, make the circuit and remove it.</p>
+      <h3>A consequence: the handshake lemma</h3>
+      <p>Each edge adds 1 to the degree of both its ends, so \[\sum_v d(v) = 2\,|E|.\] The sum is even, so the number of odd-degree vertices is always even. That's why there is never exactly one odd vertex.</p>
+      <p>In Königsberg the degrees are 5, 3, 3 and 3: four odd ones. You need at least 4/2 = 2 walks, or one more bridge.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>For the classroom</h2>
+      <p>One lesson for 1st to 3rd ESO: draw four graphs without lifting the pencil, count degrees, discover Euler's rule, fix Königsberg with new bridges and reason with handshakes.</p>
+      <p class="jc-pdfs"><a class="btn btn-secondary" href="classroom-worksheet.pdf" download>Classroom worksheet (PDF)</a> <a class="btn btn-secondary" href="classroom-worksheet-solutions.pdf" download>Solutions (PDF)</a></p>
+      <h2>In real life</h2>
+      <p>A rubbish truck, a street sweeper or a delivery driver who has to go along every street in a neighbourhood is solving this problem: if there are junctions of odd degree, some street must be repeated, and the skill is in repeating as few as possible.</p>
+      <p>Graphs are behind phone maps, social networks and power grids. It all began with this walk.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Seven_Bridges_of_K%C3%B6nigsberg" target="_blank" rel="noopener" hreflang="en">Seven Bridges of Königsberg (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Problema_de_los_puentes_de_K%C3%B6nigsberg" target="_blank" rel="noopener" hreflang="es">Problema de los puentes de Königsberg (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Els_set_ponts_de_K%C3%B6nigsberg" target="_blank" rel="noopener" hreflang="ca">Els set ponts de Königsberg (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Cam%C3%AD_euleri%C3%A0" target="_blank" rel="noopener" hreflang="ca">Camí eulerià (Viquipèdia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

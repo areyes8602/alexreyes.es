@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/pajaro-carpintero/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/pajaro-carpintero/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El pájaro carpintero</h1>
       <p class="jc-intro">Súbelo y suéltalo. Cambia la holgura del anillo y la dureza del muelle y mira cómo cambian el ritmo y la velocidad de bajada.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Un pájaro de madera unido por un muelle a un anillo que rodea una barra. Lo subes, lo sueltas y baja solo a saltitos, dando picotazos a la barra: toc, toc, toc.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Cómo el rozamiento puede frenar y soltar a la vez, y cómo la gravedad mantiene viva una oscilación que, si no, se apagaría.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Rozamiento estático y dinámico, oscilaciones y frecuencia, energía potencial, choques, velocidad media.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 3.º de ESO, como experiencia; las oscilaciones y la energía, en 4.º y BTL · 10 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="picot" class="jc-app pk">
       <div class="dn-eines">
@@ -95,6 +106,18 @@
       <canvas class="jc-cv jc-graf" id="pk-gr" width="900" height="220"></canvas>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Con los valores de entrada (holgura 4, muelle 5 Hz), súbelo y suéltalo. ¿Cuántos picotazos da por segundo y a qué velocidad baja?
+          <details><summary>Ver la respuesta</summary><p>Unos 6 o 7 picotazos por segundo, y baja muy despacio, alrededor de 1 cm/s: tarda unos 40 segundos en recorrer los 40 cm de barra.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Con el muelle en 5 Hz, pon la holgura al mínimo (1) y luego al máximo (10). ¿Qué pasa en cada caso?
+          <details><summary>Ver la respuesta</summary><p>Con holgura 1 el anillo no llega a soltarse y el pájaro se queda atascado arriba. Con holgura 10 apenas se frena y baja más del triple de deprisa, unos 3,5 cm/s. La holgura decide la velocidad de bajada.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Deja la holgura en 4 y compara el muelle a 3 Hz y a 8 Hz. ¿Qué cambia más, el ritmo de los picotazos o la velocidad de bajada?
+          <details><summary>Ver la respuesta</summary><p>El ritmo: pasa de unos 4,4 a unos 9,5 picotazos por segundo, casi en la misma proporción que la frecuencia del muelle. La velocidad de bajada casi no cambia (de 1,0 a 0,8 cm/s): el muelle marca el compás y la holgura, la velocidad.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Cómo lo hace</summary>
       <ul>
@@ -106,6 +129,36 @@
         <li>La simulación es un modelo simplificado por fases (anillo atascado o suelto, golpe de pico), con valores parecidos a los de un juguete de unos 40 cm.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Dos fases</h3>
+      <p>El modelo tiene dos variables: la altura \(z\) del anillo y el ángulo \(\theta\) del pájaro respecto del anillo. El agujero del anillo tiene una holgura: mientras \(|\theta| < \theta_j\), el anillo está recto y suelto y cae con la gravedad (con algo de rozamiento); cuando \(|\theta| \ge \theta_j\), el anillo se inclina, se atasca contra la barra y se para de golpe. Es un sistema que cambia de ecuaciones según la fase, como muchos mecanismos con rozamiento y choques.</p>
+      <h3>La oscilación</h3>
+      <p>Mientras tanto, el pájaro oscila sobre el muelle: \[\ddot\theta = -\omega^2\theta - \gamma\dot\theta,\qquad \omega = 2\pi f,\] donde \(f\) es la frecuencia del muelle (el control «Muelle») y \(\gamma\) un amortiguamiento. Cuando \(\theta\) llega al ángulo del pico, este golpea la barra y rebota con un coeficiente de restitución \(e = 0{,}6\): el toc.</p>
+      <h3>De dónde sale la energía</h3>
+      <p>Cada vez que el anillo se atasca, la velocidad de caída que llevaba se pasa de golpe al balanceo del pájaro (en el modelo, \(\Delta\dot\theta = \kappa\,|\dot z|\), en el sentido en que ya se movía). Así la oscilación recupera lo que pierde en el amortiguamiento y en los golpes del pico, y el ciclo se repite. En cada ciclo se baja un poco y se gasta energía potencial: si en un ciclo baja \(\Delta z\), la energía disipada es \(mg\,\Delta z\). Es una oscilación autoexcitada: la frecuencia la pone el muelle, y la amplitud se ajusta sola hasta que lo que entra en cada ciclo es igual a lo que sale.</p>
+      <h3>El papel de la holgura</h3>
+      <p>La holgura \(\theta_j\) decide qué fracción de cada oscilación pasa el anillo suelto. Si es muy pequeña, la oscilación no llega a soltarlo con energía suficiente y se queda atascado; si es muy grande, pasa casi todo el tiempo suelto y baja resbalando. Friedrich Pfeiffer estudió este juguete en los años ochenta como ejemplo de sistema con choques y rozamiento.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>El mismo «se pega y resbala» del anillo es lo que hace chirriar una puerta, sonar un violín (el arco arrastra la cuerda y la suelta cientos de veces por segundo) o vibrar los frenos de una bicicleta.</p>
+      <p>Los terremotos son, a gran escala, otro caso: dos placas se quedan pegadas por el rozamiento mientras se acumula la tensión, y de golpe resbalan.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Fricci%C3%B3" target="_blank" rel="noopener" hreflang="ca">Fricció</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Stick%E2%80%93slip_phenomenon" target="_blank" rel="noopener" hreflang="en">Stick–slip phenomenon</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

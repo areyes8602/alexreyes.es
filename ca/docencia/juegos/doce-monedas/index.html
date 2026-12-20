@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/doce-monedas/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/doce-monedas/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Les dotze monedes</h1>
       <p class="jc-intro">Posa monedes als plats i pesa. Compte: la balança no decideix la moneda falsa fins al final, així que només val una estratègia segura.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Dotze monedes iguals, una de falsa, que pesa una mica més o una mica menys. Amb una balança de dos plats i només tres pesades cal trobar-la i dir si pesa més o menys. La balança de la pàgina fa trampa: no decideix quina és la falsa fins que la teva estratègia l'obliga.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>A comptar possibilitats i a repartir-les: cada pesada té tres resultats i una bona pesada els aprofita tots.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Comptar casos, potències de 3, arbres de decisió, informació.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 3r d'ESO · 20 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="monedes" class="jc-app mn">
       <div class="dn-eines">
@@ -99,6 +110,18 @@
       <ol class="mn-hist" id="mn-hist"></ol>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Comença per «9 monedes · 2 pesades (pesa més)». Quantes monedes poses a cada plat la primera vegada?
+          <details><summary>Veure la resposta</summary><p>Tres contra tres, i tres fora. Cada resultat (esquerra, dreta o equilibri) deixa 3 sospitoses, i amb una altra pesada d'una contra una es decideix. 9 = 3 · 3: dues pesades, tres resultats cadascuna.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> En el problema de 12, si la primera pesada (1 2 3 4 contra 5 6 7 8) s'equilibra, quantes possibilitats queden? Per què caben en dues pesades?
+          <details><summary>Veure la resposta</summary><p>En queden 8: les monedes 9, 10, 11 i 12, cadascuna pesant més o menys. Dues pesades donen 3 · 3 = 9 resultats diferents, i 8 ≤ 9. Per això cal fer servir monedes que ja saps que són bones.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Es podrien resoldre 13 monedes en tres pesades? Pensa en la primera pesada.
+          <details><summary>Veure la resposta</summary><p>No. Si poses k contra k i s'equilibra, queden 13 − 2k monedes, amb 2(13 − 2k) possibilitats, que han de ser com a molt 9: cal k ≥ 3. Si es desequilibra en queden 2k, també com a molt 9: k ≤ 4. Amb k = 3 o 4 l'equilibri deixa 14 o 10 possibilitats, més de 9.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Una estratègia</summary>
       <ul>
@@ -109,6 +132,37 @@
         <li>Amb n pesades es poden resoldre fins a (3ⁿ − 3)/2 monedes: 12 amb 3 pesades i 39 amb 4 (Freeman Dyson, 1946).</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>La fita d'informació</h3>
+      <p>Amb \(m\) monedes hi ha \(2m\) possibilitats (quina és la falsa i si pesa més o menys). Cada pesada té 3 resultats, així que \(n\) pesades distingeixen com a molt \(3^n\) casos: cal \(2m \le 3^n\). Per a \(n = 3\), \(2m\le 27\), és a dir, \(m\le 13\).</p>
+      <h3>Per què 13 no es pot (sense moneda de referència)</h3>
+      <p>A la primera pesada es posa \(k\) contra \(k\). Si es desequilibra queden \(2k\) possibilitats; si s'equilibra, \(2(13-2k)\). Totes dues han de ser \(\le 3^2 = 9\): \(k\le 4\) i \(k\ge 3\). Amb \(k=3\) l'equilibri en deixa 14; amb \(k=4\), 10. Cap no hi cap. Hi ha un detall més fi: si totes s'equilibren, mai no se sap si la falsa pesa més o menys, i això fa perdre un cas dels 27 a cada nivell. Amb compte en surt la fórmula de Dyson (1946): \[m_{\max} = \frac{3^n - 3}{2},\] 3 amb 2 pesades, 12 amb 3, 39 amb 4.</p>
+      <h3>L'estratègia com a arbre</h3>
+      <p>Cada pesada reparteix les possibilitats que queden en tres grups, un per resultat, de mides tan semblants com es pugui. A la primera pesada (1 2 3 4 contra 5 6 7 8) en queden 8, 8 i 8. Si baixa l'esquerra, les sospitoses són «1, 2, 3 o 4 més pesada, o 5, 6, 7 o 8 més lleugera». La segona pesada, 1 2 5 contra 3 6 9, barreja monedes dels dos plats i n'afegeix una de bona (la 9) perquè els tres resultats en deixin 3, 3 i 2.</p>
+      <h3>La balança que fa trampa</h3>
+      <p>La balança de la pàgina és un <em>adversari</em>: després de cada pesada tria el resultat que deixa més possibilitats vives. Així no es pot tenir sort; només guanya una estratègia que funcioni en el pitjor cas, que és el que demana el problema.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Cada pesada dona com a molt una de tres respostes, i amb això es mesura la informació. És el mateix compte que hi ha darrere dels codis de barres, de les preguntes d'un bon detectiu o dels tornejos en què cal trobar el millor amb poques partides.</p>
+      <p>Als laboratoris es barregen mostres de diverses persones per fer menys anàlisis i trobar la positiva amb poques proves: és la mateixa idea de repartir en grups.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Problema_de_les_dotze_monedes" target="_blank" rel="noopener" hreflang="ca">Problema de les dotze monedes (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Problema_de_las_doce_monedas" target="_blank" rel="noopener" hreflang="es">Problema de las doce monedas (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Balance_puzzle" target="_blank" rel="noopener" hreflang="en">Balance puzzle (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

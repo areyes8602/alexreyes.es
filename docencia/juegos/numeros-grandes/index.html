@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/numeros-grandes/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/numeros-grandes/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Números enormes</h1>
       <p class="jc-intro">Llena el tablero doblando los granos en cada casilla, o toca una casilla. Debajo, una escalera de números grandes.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Un grano de trigo en la primera casilla del tablero, dos en la segunda, cuatro en la tercera… Al llegar a la última, la cantidad es tan enorme que no cabe en el mundo. Debajo, una escalera para hacerse una idea de los números gigantes.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Lo rápido que crece algo que se dobla una y otra vez, y trucos para estimar números que no se pueden imaginar.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Potencias, notación científica, estimación, órdenes de magnitud, crecimiento exponencial.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 1.º de ESO · 10 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="grans" class="jc-app gn">
       <div class="dn-eines"><span class="dn-espai"></span><button type="button" class="btn dn-primari" id="gn-omple">Llenar</button></div>
@@ -87,6 +98,18 @@
       <h2 class="gn-t">Escalera de números grandes</h2>
       <ol class="gn-escala" id="gn-escala"></ol>
     </div>
+
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Toca la casilla 11 y la 21. ¿Cuántos granos hay en cada una? Usa que 2¹⁰ ≈ 1000.
+          <details><summary>Ver la respuesta</summary><p>En la casilla n hay 2ⁿ⁻¹ granos: en la 11, 2¹⁰ = 1024 (unos mil); en la 21, 2²⁰ = 1 048 576 (un millón). Cada 10 casillas, multiplicar por 1000.</p></details></li>
+        <li><span class="jc-grau">Medio</span> ¿Cuántos granos hay en la última casilla? ¿Y en todo el tablero?
+          <details><summary>Ver la respuesta</summary><p>En la 64, 2⁶³ ≈ 9,2 · 10¹⁸. En total, 1 + 2 + 4 + … + 2⁶³ = 2⁶⁴ − 1 ≈ 1,8 · 10¹⁹. La última casilla tiene más que todas las anteriores juntas.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Si un grano pesa unos 0,025 g, ¿cuánto pesaría todo? Contando un grano por segundo, ¿cuánto se tardaría?
+          <details><summary>Ver la respuesta</summary><p>1,8 · 10¹⁹ · 0,025 g ≈ 4,6 · 10¹⁷ g, unos 460 000 millones de toneladas, cientos de veces la cosecha anual de trigo del mundo. Y contándolos, 1,8 · 10¹⁹ s ≈ 585 000 millones de años, unas 40 veces la edad del universo.</p></details></li>
+      </ol>
+    </section>
 
     <details class="dn-regles">
       <summary>Crecer doblando</summary>
@@ -98,6 +121,37 @@
         <li>Claude Shannon estimó en 10¹²⁰ el número de partidas de ajedrez distintas.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>La suma del tablero</h3>
+      <p>Si \(S = 1 + 2 + 4 + \cdots + 2^{63}\), entonces \(2S = 2 + 4 + \cdots + 2^{64}\), y restando, \(S = 2^{64} - 1\). En general, \(1 + r + \cdots + r^{n-1} = \tfrac{r^n - 1}{r - 1}\). Con \(r = 2\), la casilla \(n\) tiene un grano más que todas las anteriores juntas.</p>
+      <h3>Estimar con potencias de 10</h3>
+      <p>Como \(2^{10} = 1024 \approx 10^3\), \(2^{64} = 2^4\cdot(2^{10})^6 \approx 16\cdot10^{18}\). El error de este truco es de un 2,4 % por cada factor, y se acumula: \(1{,}024^6 \approx 1{,}15\), así que \(2^{64} \approx 1{,}8\cdot10^{19}\), no \(1{,}6\). En general, con logaritmos: \(2^{64} = 10^{64\log_{10}2} = 10^{19{,}27}\).</p>
+      <h3>¿Cuántas cifras tiene 52!?</h3>
+      <p>La fórmula de Stirling, \(n! \approx \sqrt{2\pi n}\left(\tfrac ne\right)^n\), da \[\log_{10}52! \approx 52\log_{10}\frac{52}{e} + \tfrac12\log_{10}(2\pi\cdot52) \approx 66{,}7 + 1{,}3 = 67{,}9,\] es decir, \(52! \approx 8\cdot10^{67}\), un número de 68 cifras. Si cada persona del mundo barajara una vez por segundo desde el Big Bang, se habrían hecho unas \(10^{27}\) barajadas: nada comparado con \(10^{67}\).</p>
+      <h3>Crecimiento exponencial</h3>
+      <p>Una cantidad que se multiplica por \(r > 1\) en cada paso, \(a_n = a_0 r^n\), tarda siempre lo mismo en doblarse: \(n_2 = \tfrac{\ln2}{\ln r}\). Con un crecimiento del 7 % al año, \(\tfrac{0{,}693}{0{,}068} \approx 10\) años («regla del 70»: dividir 70 entre el porcentaje). Por eso las comparaciones con cosas que crecen sumando (lineales) siempre acaban perdiendo.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>El interés compuesto, una epidemia sin control o un vídeo que se hace viral crecen así, multiplicando: al principio no se nota y de repente se dispara.</p>
+      <p>Las contraseñas aguantan por lo mismo: con 12 caracteres de 70 posibles hay 70¹² ≈ 1,4 · 10²² combinaciones, demasiadas para probarlas todas.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Problema_del_trigo_y_del_tablero_de_ajedrez" target="_blank" rel="noopener" hreflang="es">Problema del trigo y del tablero de ajedrez (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Wheat_and_chessboard_problem" target="_blank" rel="noopener" hreflang="en">Wheat and chessboard problem (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Googol" target="_blank" rel="noopener" hreflang="en">Googol (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

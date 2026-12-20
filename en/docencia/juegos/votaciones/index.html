@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/votaciones/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/votaciones/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">How seats are shared out</h1>
       <p class="jc-intro">Change the votes of five made-up parties, the seats and the threshold, and compare the methods. In the other tab, rank three options and look for the winner.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>With the same votes, different ways of sharing out seats give different parliaments. And with three or more options, there may be no winner that a majority prefers to all the others.</dd></div>
+        <div><dt>What you'll discover</dt><dd>How D'Hondt, Sainte-Laguë and largest remainder work, why none is perfect and what Condorcet's paradox is.</dd></div>
+        <div><dt>The maths</dt><dd>Proportion, division and quotients, rounding, percentages, rankings and logic.</dd></div>
+        <div><dt>Level and time</dt><dd>From 2nd ESO · 15 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="dhondt" class="jc-app dh" data-tab="rep">
       <div class="dn-eines">
@@ -101,6 +112,18 @@
       </div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> By hand, share 5 seats between three parties with 8000, 5000 and 2000 votes, first with D'Hondt and then with Sainte-Laguë.
+          <details><summary>Show the answer</summary><p>D'Hondt (divide by 1, 2, 3…): the 5 largest quotients are 8000, 5000, 4000, 2667 and 2500, so 3, 2 and 0. Sainte-Laguë (by 1, 3, 5…): 8000, 5000, 2667, 2000 and 1667, so 2, 2 and 1. The small party only gets in with Sainte-Laguë.</p></details></li>
+        <li><span class="jc-grau">Medium</span> In «Condorcet», choose «Cycle». Who wins each head-to-head? Is there a winner?
+          <details><summary>Show the answer</summary><p>Each option beats one and loses to another: the majority prefers X to Y, Y to Z and Z to X, even though each voter on their own is consistent. There is no Condorcet winner.</p></details></li>
+        <li><span class="jc-grau">Hard</span> Set a 5 % threshold and give one party 4 %. Where do its votes go?
+          <details><summary>Show the answer</summary><p>It gets no seats and its votes don't count in the share-out: the seats go to the others, who gain from it. A high threshold leaves many people unrepresented.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>The methods</summary>
       <ul>
@@ -112,6 +135,41 @@
         <li>Condorcet (1785): even if each voter ranks the options consistently, the majority can prefer X to Y, Y to Z and Z to X. Kenneth Arrow proved in 1951 that no system for three or more options meets every reasonable condition at once.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>Divisor methods</h3>
+      <p>D'Hondt and Sainte-Laguë are divisor methods: you look for a number \(q\) (the votes a seat «costs») and each party with \(v_i\) votes gets \(\lfloor v_i/q \rfloor\) seats (D'Hondt) or \(v_i/q\) rounded to the nearest whole number (Sainte-Laguë), adjusting \(q\) so the total is the number of seats. Sorting the quotients \(v_i/1, v_i/2, \dots\) or \(v_i/1, v_i/3, \dots\) and taking the largest is a quick way to find that \(q\).</p>
+      <h3>Why D'Hondt favours big parties</h3>
+      <p>With D'Hondt each party keeps \(\lfloor v_i/q\rfloor\): always rounding down hurts those with few seats more (losing 0.9 of a seat out of 1 is a lot; out of 20, little). One can prove that D'Hondt guarantees no party falls below its quota rounded down, but it may exceed its quota rounded up. Sainte-Laguë rounds to the nearest and has no such bias on average.</p>
+      <h3>Largest remainder and the Alabama paradox</h3>
+      <p>With largest remainder, each party gets the whole part of its quota \(\tfrac{v_i}{V}E\) and the leftover seats go to the largest decimals. It always respects the quotas, but increasing \(E\) can make a party lose a seat: as \(E\) grows the quotas grow in proportion to the votes, and the decimals get reordered. The Balinski-Young theorem (1982) says no method always respects the quotas and avoids paradoxes of this kind at the same time.</p>
+      <h3>Condorcet and Arrow</h3>
+      <p>With three voters ranking \(X > Y > Z\), \(Y > Z > X\) and \(Z > X > Y\), every head-to-head is won 2 to 1 and the majority's preferences form a cycle: they aren't transitive even though each voter's are. Arrow's theorem (1951) generalises the problem: with three or more options, no ranking method that depends only on the voters' rankings satisfies unanimity, independence of irrelevant alternatives and absence of a dictator all at once.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>For the classroom</h2>
+      <p>One lesson for 4th ESO or 1st BTL social sciences: share out 7 seats with D'Hondt's table of quotients, compare it with largest remainder and the threshold, and discover through Condorcet's paradox that the result depends on the method.</p>
+      <p class="jc-pdfs"><a class="btn btn-secondary" href="classroom-worksheet.pdf" download>Classroom worksheet (PDF)</a> <a class="btn btn-secondary" href="classroom-worksheet-solutions.pdf" download>Solutions (PDF)</a></p>
+      <h2>In real life</h2>
+      <p>Spain's Congress is allocated with D'Hondt province by province, while Germany uses Sainte-Laguë: the method chosen can change who has a majority.</p>
+      <p>Proportional sharing turns up in everyday life too: dividing teaching hours between groups, places between schools or prizes between participants.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/D%27Hondt_method" target="_blank" rel="noopener" hreflang="en">D'Hondt method</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Sistema_D%27Hondt" target="_blank" rel="noopener" hreflang="es">Sistema D'Hondt</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Regla_D%27Hondt" target="_blank" rel="noopener" hreflang="ca">Regla D'Hondt</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Sistema_electoral_de_Catalunya" target="_blank" rel="noopener" hreflang="ca">Sistema electoral de Catalunya</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

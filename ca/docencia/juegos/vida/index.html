@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/vida/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/vida/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El joc de la vida</h1>
       <p class="jc-intro">Dibuixa cèl·lules tocant la quadrícula o tria una figura, i prem «Juga».</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Una quadrícula de cèl·lules que viuen o moren segons quantes veïnes tenen. Amb dues regles molt simples surten figures que es queden quietes, que bateguen, que viatgen i fins i tot que en fabriquen d'altres.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Com d'unes regles locals i senzilles surt un comportament complicat que ningú no ha programat.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Regles i algorismes, patrons i períodes, comptar veïns, simetria, models.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 1r d'ESO · 15 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="vida" class="jc-app vd">
       <div class="dn-eines">
@@ -94,6 +105,18 @@
       <dl class="gl-dades"><div><dt>Generació</dt><dd id="vd-gen">0</dd></div><div><dt>Cèl·lules vives</dt><dd id="vd-pob">0</dd></div></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Tria el «Planador» i prem «Un pas» diverses vegades. Cada quantes generacions torna a tenir la mateixa forma? Quant s'ha mogut?
+          <details><summary>Veure la resposta</summary><p>Cada 4 generacions recupera la forma, desplaçada una casella en diagonal. Va a un quart de la velocitat màxima possible, que és una casella per generació.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Tria el «Púlsar» i juga. Cada quantes generacions es repeteix?
+          <details><summary>Veure la resposta</summary><p>Cada 3 generacions: és un oscil·lador de període 3. Fixa't que conserva les simetries d'un quadrat en totes les fases.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Buida la quadrícula i dibuixa un quadrat de 2×2. Què li passa? I a una fila de 3 cèl·lules?
+          <details><summary>Veure la resposta</summary><p>El quadrat es queda quiet per sempre: cada cèl·lula té 3 veïnes (sobreviu) i cap casella de fora no en té 3 (no neix res). La fila de 3 gira: vertical, horitzontal, vertical… un oscil·lador de període 2.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Les regles</summary>
       <ul>
@@ -105,6 +128,40 @@
         <li>Amb «Vores unides», el que surt per un costat entra pel contrari (com en un dònut).</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>Les regles, en notació</h3>
+      <p>Si \(N\) és el nombre de veïnes vives d'una casella (de 0 a 8), la regla és \(\mathrm{B3/S23}\): neix amb \(N = 3\) (<i>birth</i>) i sobreviu amb \(N = 2\) o \(N = 3\) (<i>survival</i>). Hi ha \(2^9 \cdot 2^9 = 262\,144\) regles possibles d'aquest tipus; Conway en va buscar una en què cap patró senzill no creixés clarament sense límit ni morís sempre, i que fos difícil de predir.</p>
+      <h3>Per què el bloc no es mou</h3>
+      <p>En un bloc de 2×2, cada cèl·lula té exactament 3 veïnes vives (les altres tres del bloc): sobreviu. Una casella buida tocant al bloc en toca com a molt 2 cèl·lules: no neix res. Les figures que no canvien es diuen vides estàtiques; les que es repeteixen cada \(p\) passos, oscil·ladors de període \(p\) (el parpellejador, \(p = 2\); el púlsar, \(p = 3\)), i les que es repeteixen desplaçades, naus.</p>
+      <h3>La velocitat de la llum</h3>
+      <p>L'estat d'una casella a la generació \(t+1\) només depèn del seu entorn de 3×3 a la generació \(t\). Per això cap informació no viatja més d'una casella per generació: és la «velocitat de la llum» \(c\). El planador es desplaça una casella en diagonal cada 4 generacions: va a \(c/4\). S'ha demostrat que cap nau no pot anar en diagonal més de pressa que \(c/4\), ni en horitzontal més de pressa que \(c/2\).</p>
+      <h3>Créixer sense límit</h3>
+      <p>Conway va oferir 50 dòlars a qui trobés un patró amb un nombre de cèl·lules que creixés sense límit. Gosper els va guanyar amb el canó: cada 30 generacions dispara un planador, així que el nombre de cèl·lules vives creix linealment, aproximadament com \(\tfrac{5}{30}\,t\).</p>
+      <h3>El que no es pot predir</h3>
+      <p>Amb planadors com a senyals i xocs com a portes lògiques es pot construir un ordinador dins del joc: és Turing-complet. Una conseqüència sorprenent és que no existeix cap algorisme que, donat un patró qualsevol, digui si acabarà morint o no: l'única manera general de saber-ho és deixar-lo córrer, i potser no s'acaba mai.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Els autòmats cel·lulars es fan servir per simular incendis forestals, el trànsit, el creixement de cristalls i la propagació d'epidèmies.</p>
+      <p>Les taques d'algunes closques de cargols marins segueixen regles d'autòmat cel·lular, i la idea va inspirar els primers treballs sobre vida artificial.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Joc_de_la_vida" target="_blank" rel="noopener" hreflang="ca">Joc de la vida (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Aut%C3%B2mat_cel%C2%B7lular" target="_blank" rel="noopener" hreflang="ca">Autòmat cel·lular (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Juego_de_la_vida" target="_blank" rel="noopener" hreflang="es">Juego de la vida (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life" target="_blank" rel="noopener" hreflang="en">Conway's Game of Life (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

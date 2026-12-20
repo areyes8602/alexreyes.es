@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/piramide/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/piramide/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Piràmide de nombres</h1>
       <p class="jc-intro">Cada maó és la suma dels dos que té a sota. Escriu els que falten.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Una piràmide de maons en què cadascun és la suma dels dos que té a sota. En falten alguns i cal trobar-los.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Quan n'hi ha prou de sumar i restar i quan cal una incògnita i una equació. I què té a veure la piràmide amb el triangle de Pascal.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Sumes i restes, operacions inverses, llenguatge algebraic, equacions de primer grau.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des d'1r d'ESO; el nivell difícil, 2n d'ESO · 10 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="piramide" class="jc-app pr">
       <div class="dn-eines">
@@ -93,6 +104,18 @@
       </div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Resol una piràmide fàcil de 3 pisos. Quina operació fas servir per baixar d'un pis al de sota?
+          <details><summary>Veure la resposta</summary><p>La resta: si coneixes un maó i un dels dos de sota, l'altre és la diferència. Per pujar se suma; per baixar es resta.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Resol-ne una de difícil de 4 pisos. Digues x a un maó de la base que falta i escriu els altres en funció d'x.
+          <details><summary>Veure la resposta</summary><p>Cada maó queda com a «nombre + nombre · x». El de dalt dona una equació de primer grau: quan aïlles x surt el maó i, amb ell, tots els altres.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> En una piràmide de 4 pisos amb base a, b, c, d, quant val el maó de dalt?
+          <details><summary>Veure la resposta</summary><p>a + 3b + 3c + d: els coeficients 1, 3, 3, 1 són la fila 3 del triangle de Pascal. Els maons del centre de la base compten més perquè arriben a dalt per més camins.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>La idea</summary>
       <ul>
@@ -101,6 +124,40 @@
         <li>Amb una base de n nombres, el de dalt és la base multiplicada per una fila del triangle de Pascal: amb 4, a + 3b + 3c + d.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+<h3>El maó de dalt</h3>
+<p>En una piràmide de \(n\) pisos amb base \(a_0, a_1, \dots, a_{n-1}\), el maó de dalt és</p>
+\[\text{dalt} = \sum_{k=0}^{n-1} \binom{n-1}{k}\, a_k.\]
+<p>Amb 3 pisos, \(a + 2b + c\); amb 4, \(a + 3b + 3c + d\); amb 5, \(a + 4b + 6c + 4d + e\). El motiu: el coeficient d'\(a_k\) és el nombre de camins que pugen des d'aquell maó fins a dalt, i a cada pis es pot pujar per l'esquerra o per la dreta. Són \(n-1\) decisions i en \(k\) d'elles es va cap a un costat: \(\binom{n-1}{k}\) camins, com al triangle de Pascal.</p>
+<h3>Quan cal una equació</h3>
+<p>Si en cada moment hi ha un maó amb els dos de sota coneguts, o un de sota i el de sobre, n'hi ha prou de sumar o restar. Si no, cap maó es pot calcular directament: es diu \(x\) a un, tots els altres queden com \(p + q\,x\) i la dada que sobra dona una equació de primer grau. Per exemple, amb base \(3, x, 5\) i dalt 20: \(3 + 2x + 5 = 20\), \(x = 6\).</p>
+<h3>Quantes dades calen</h3>
+<p>Una piràmide de \(n\) pisos té \(\tfrac{n(n+1)}{2}\) maons, però queda decidida per \(n\) d'ells (la base, per exemple). Amb menys de \(n\) dades hi ha infinites solucions; amb més, potser cap. Les piràmides d'aquesta pàgina tenen exactament les dades justes i en posicions que donen una única solució.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>Per a classe</h2>
+      <p>Una sessió de 1r o 2n d'ESO: completar piràmides sumant i restant, plantejar una equació quan no n'hi ha prou de restar, descobrir el triangle de Pascal a la de 4 pisos i buscar la base que dona el maó més alt.</p>
+      <p class="jc-pdfs"><a class="btn btn-secondary" href="practica-aula.pdf" download>Pràctica d'aula (PDF)</a> <a class="btn btn-secondary" href="practica-aula-solucions.pdf" download>Solucions (PDF)</a></p>
+      <h2>A la vida real</h2>
+      <p>Les piràmides numèriques són un clàssic dels llibres de càlcul de primària i secundària de molts països perquè obliguen a pensar en les operacions inverses.</p>
+      <p>El mateix càlcul, sumar veïns pis a pis, és el que fa un filtre de suavitzat en una imatge o en un senyal d'àudio.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://fme.upc.edu/ca/activitats-secundaria/treballs_de_recerca/tartaglia.pdf" target="_blank" rel="noopener" hreflang="ca">El triangle de Pascal (Josep M. Brunat, FME-UPC)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Tri%C3%A1ngulo_de_Pascal" target="_blank" rel="noopener" hreflang="es">Triángulo de Pascal (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Pascal%27s_triangle" target="_blank" rel="noopener" hreflang="en">Pascal's triangle (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/reuleaux/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/reuleaux/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El triangle de Reuleaux</h1>
       <p class="jc-intro">Tria una figura i mira-la rodar sota una taula o girar dins d'un quadrat.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Un triangle amb els costats corbats que roda com una roda: una taula recolzada a sobre no puja ni baixa. També hi ha pentàgons i heptàgons d'aquest tipus, i una broca que fa forats gairebé quadrats.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Que el cercle no és l'única figura d'amplada constant, i què tenen en comú totes elles.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Arcs de circumferència, longitud d'arc i perímetre, àrees, triangle equilàter.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 2n d'ESO; les àrees, des de 4t · 10 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="reuleaux" class="jc-app ru">
       <div class="dn-eines">
@@ -89,6 +100,18 @@
       <dl class="gl-dades" id="ru-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Posa el triangle a rodar. Puja o baixa la taula? I el centre del triangle?
+          <details><summary>Veure la resposta</summary><p>La taula va sempre a la mateixa alçada, perquè l'amplada entre dues rectes paral·leles que el toquen és sempre el costat del triangle. El centre sí que puja i baixa (la línia taronja): per això no serveix com a roda amb eix, però sí com a corró.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Si el triangle equilàter té costat w, quant mesura el perímetre del triangle de Reuleaux?
+          <details><summary>Veure la resposta</summary><p>Són tres arcs de 60° amb radi w: cadascun mesura w · π/3, i tots tres, π · w. El mateix que un cercle de diàmetre w. És el teorema de Barbier: totes les figures d'amplada w tenen perímetre π · w.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Té més àrea o menys que el cercle de la mateixa amplada?
+          <details><summary>Veure la resposta</summary><p>Menys: (π − √3)/2 · w² ≈ 0,705 w², davant de π/4 · w² ≈ 0,785 w² del cercle. De totes les figures d'amplada constant, el triangle de Reuleaux és la de menor àrea (teorema de Blaschke-Lebesgue).</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Què té d'especial</summary>
       <ul>
@@ -99,6 +122,41 @@
         <li>Porta el nom de l'enginyer Franz Reuleaux (segle XIX). Les monedes britàniques de 20 i 50 penics són heptàgons de Reuleaux: així les màquines les mesuren bé en qualsevol posició.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>Amplada constant</h3>
+      <p>L'<em>amplada</em> d'una figura convexa en una direcció és la distància entre les dues rectes paral·leles perpendiculars a aquella direcció que la toquen. Al triangle de Reuleaux, una de les rectes toca sempre un vèrtex i l'altra l'arc oposat, que té el centre en aquell vèrtex: la distància és el radi, \(w\), en qualsevol direcció.</p>
+      <h3>Perímetre i àrea</h3>
+      <p>Tres arcs de \(60^\circ = \pi/3\) i radi \(w\): perímetre \(3\cdot\frac{\pi}{3}w = \pi w\). L'àrea és el triangle equilàter més tres segments circulars: \[A = \frac{\sqrt3}{4}w^2 + 3\left(\frac{\pi}{6}w^2 - \frac{\sqrt3}{4}w^2\right) = \frac{\pi - \sqrt3}{2}\,w^2 \approx 0{,}705\,w^2.\]</p>
+      <h3>Barbier i Blaschke-Lebesgue</h3>
+      <p>Barbier (1860): tota figura d'amplada constant \(w\) té perímetre \(\pi w\). Una idea de la prova: el perímetre d'una figura convexa és \(\int_0^{\pi} b(\theta)\,d\theta\), on \(b(\theta)\) és la seva amplada en la direcció \(\theta\) (fórmula de Cauchy); si \(b\) és constant, surt \(\pi w\). Blaschke i Lebesgue van demostrar que, amb amplada fixa, l'àrea mínima és la del triangle de Reuleaux; la màxima és la del cercle, per la desigualtat isoperimètrica.</p>
+      <h3>La broca</h3>
+      <p>Si el triangle gira dins d'un quadrat de costat \(w\) tocant els quatre costats, el seu centre descriu una corba tancada formada per quatre arcs d'el·lipse. El forat resultant cobreix aproximadament el 98,77 % del quadrat: només hi queden sense trepar unes cantonades lleugerament arrodonides.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>Per a classe</h2>
+      <p>Una sessió de 2n a 4t d'ESO amb compàs i cartolina: construir el triangle de Reuleaux, mesurar-ne l'amplada, calcular-ne el perímetre i l'àrea, i entendre les tapes de claveguera i les monedes britàniques.</p>
+      <p class="jc-pdfs"><a class="btn btn-secondary" href="practica-aula.pdf" download>Pràctica d'aula (PDF)</a> <a class="btn btn-secondary" href="practica-aula-solucions.pdf" download>Solucions (PDF)</a></p>
+      <h2>A la vida real</h2>
+      <p>Les monedes de 20 i 50 penics britàniques són heptàgons de Reuleaux: les màquines en mesuren l'amplada en qualsevol posició. També hi ha tapes de clavegueram i llapis amb aquesta forma.</p>
+      <p>El motor rotatiu Wankel, que muntaven alguns cotxes esportius, fa servir un rotor de forma semblant que gira dins d'una cambra.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Triangle_de_Reuleaux" target="_blank" rel="noopener" hreflang="ca">Triangle de Reuleaux (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Teorema_de_Blaschke-Lebesgue" target="_blank" rel="noopener" hreflang="ca">Teorema de Blaschke-Lebesgue (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Tri%C3%A1ngulo_de_Reuleaux" target="_blank" rel="noopener" hreflang="es">Triángulo de Reuleaux (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Reuleaux_triangle" target="_blank" rel="noopener" hreflang="en">Reuleaux triangle (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/secretaria/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/secretaria/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El problema de la secretaria</h1>
       <p class="jc-intro">Juega: los candidatos llegan uno a uno y solo sabes si el que ves es mejor o peor que los anteriores. O mira qué estrategia funciona mejor.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Llegan candidatos uno a uno en orden al azar. De cada uno solo sabes si es mejor o peor que los que ya has visto, y tienes que contratarlo o descartarlo en el momento, sin vuelta atrás. ¿Cómo maximizas la probabilidad de quedarte con el mejor?</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>La regla del 37 %: mirar sin elegir a una parte de los candidatos y después quedarse con el primero que supere a todos.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Probabilidad, simulación, optimización, el número e.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 4.º de ESO; la fórmula, desde BTL · 15 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="secretaria" class="jc-app sc" data-tab="joc">
       <div class="dn-eines">
@@ -108,6 +119,18 @@
       </div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Juega varias partidas con 10 candidatos. ¿Cuántos dejas pasar antes de decidir? ¿Con qué frecuencia te quedas con el mejor?
+          <details><summary>Ver la respuesta</summary><p>Si te lanzas pronto, casi nunca aciertas; si esperas demasiado, el mejor ya se ha ido. Dejando pasar 3 o 4 aciertas alrededor de un 40 % de las veces con 10 candidatos.</p></details></li>
+        <li><span class="jc-grau">Medio</span> En «Estrategia», con 20 candidatos, simula 5000 veces dejando pasar 2, 7 y 15. ¿Cuál funciona mejor?
+          <details><summary>Ver la respuesta</summary><p>Dejar pasar 7 (más o menos 20/e ≈ 7,4) da cerca de un 38 % de aciertos. Con 2 baja a un 26 % y con 15, a un 22 %.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Con 40 candidatos, ¿la probabilidad de acertar baja mucho respecto a 10?
+          <details><summary>Ver la respuesta</summary><p>Casi nada: tiende a 1/e ≈ 0,368 por muchos candidatos que haya. Es lo sorprendente: elegir al mejor entre un millón con esta regla sale bien más de una vez de cada tres.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>La regla del 37 %</summary>
       <ul>
@@ -117,6 +140,36 @@
         <li>Si pasan demasiado pocos, no tienes con qué comparar; si pasan demasiados, lo más probable es que el mejor ya se haya ido.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>La probabilidad de acertar</h3>
+      <p>Con \(n\) candidatos, la estrategia «dejar pasar \(r\) y después quedarse con el primero mejor que todos» acierta cuando el mejor está en la posición \(i > r\) y el mejor de los \(i-1\) anteriores está entre los \(r\) primeros (así nadie antes de \(i\) ha parecido «el mejor hasta ahora»). Cada posición tiene probabilidad \(1/n\) y lo segundo pasa con probabilidad \(r/(i-1)\): \[P(r) = \sum_{i=r+1}^{n} \frac{1}{n}\cdot\frac{r}{i-1} = \frac{r}{n}\sum_{j=r}^{n-1}\frac{1}{j}.\]</p>
+      <h3>El límite</h3>
+      <p>Si \(n\) es grande y \(r = xn\), la suma se parece a una integral: \[P \approx x\int_x^1 \frac{dt}{t} = -x\ln x.\] Derivando, \(-\ln x - 1 = 0\), es decir, \(x = 1/e\). En ese punto \(P = -\tfrac1e \ln\tfrac1e = \tfrac1e \approx 0{,}368\). Por eso se deja pasar el 37 % y se acierta un 37 % de las veces.</p>
+      <h3>Por qué es la mejor estrategia</h3>
+      <p>Solo tiene sentido quedarse con un candidato que sea el mejor visto hasta ese momento. En la posición \(i\), un candidato así es el mejor de todos con probabilidad \(i/n\), que crece con \(i\), mientras que seguir esperando vale cada vez menos. A partir de cierto \(r\) conviene aceptar al primero bueno y antes no: la estrategia óptima tiene exactamente esta forma de umbral.</p>
+      <h3>Valores exactos</h3>
+      <p>Con \(n = 10\), el mejor umbral es \(r = 3\) y \(P \approx 0{,}399\); con \(n = 20\), \(r = 7\) y \(P \approx 0{,}384\). Se acercan a \(1/e\) desde arriba.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>La misma regla sirve para buscar piso, aparcar en una calle larga o vender algo cuando llegan ofertas una a una: primero calibrar, después decidir.</p>
+      <p>Es un problema de «parada óptima», una rama de la probabilidad que también se usa para decidir cuándo vender una acción o cuándo parar un ensayo clínico.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Problema_de_la_secretaria" target="_blank" rel="noopener" hreflang="es">Problema de la secretaria (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Secretary_problem" target="_blank" rel="noopener" hreflang="en">Secretary problem (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

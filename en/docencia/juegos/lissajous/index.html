@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/lissajous/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/lissajous/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Lissajous and Spirograph</h1>
       <p class="jc-intro">Move the controls and watch the curve being drawn. In the spirograph, each new drawing goes on top of the last one.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>Two kinds of curve that draw themselves as you move some sliders: Lissajous curves, made by combining two oscillations, and spirograph curves, drawn by a pen in a wheel turning inside a ring.</dd></div>
+        <div><dt>What you'll discover</dt><dd>That the curve's shape depends on a ratio between two numbers, and when the drawing closes up.</dd></div>
+        <div><dt>The maths</dt><dd>Sine and cosine functions, parametric equations, fractions in lowest terms, greatest common divisor.</dd></div>
+        <div><dt>Level and time</dt><dd>Spirograph from 1st ESO; Lissajous, from 4th ESO · 10 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="lissajous" class="jc-app lj" data-tab="lis">
       <div class="dn-eines">
@@ -90,6 +101,18 @@
       <dl class="gl-dades" id="lj-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> In Lissajous, leave a = 3 and b = 2. How many times does the curve touch the right edge? And the top?
+          <details><summary>Show the answer</summary><p>It touches the right edge 3 times and the top twice: x reaches its maximum a times per cycle and y, b times. Counting contacts lets you read off the ratio a : b of any figure.</p></details></li>
+        <li><span class="jc-grau">Medium</span> Set a = 2 and b = 4. How is it like a = 1 and b = 2?
+          <details><summary>Show the answer</summary><p>It's the same figure, because 2 : 4 = 1 : 2. The shape only depends on the fraction in lowest terms (and the phase). With 1 : 2 and phase 0 you get a figure of eight; with a 90° phase, a parabola.</p></details></li>
+        <li><span class="jc-grau">Hard</span> In the spirograph, set ring 96 and wheel 36. How many points will the drawing have? And with wheel 35?
+          <details><summary>Show the answer</summary><p>GCD(96, 36) = 12: 96/12 = 8 points, closing after 36/12 = 3 turns of the wheel. With 35, GCD = 1: 96 points and 35 turns. That's why coprime numbers give such dense drawings.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>What is behind it</summary>
       <ul>
@@ -100,6 +123,37 @@
         <li>The curve is called a hypotrochoid. The engineer Denys Fisher created the toy in 1965.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>Lissajous curves</h3>
+      <p>The curve \(x = \sin(at + \delta)\), \(y = \sin(bt)\) is periodic if \(a/b\) is rational. If \(a/b = p/q\) in lowest terms, the curve closes up. In one cycle, \(x\) reaches 1 exactly \(p\) times and \(y\), \(q\) times: that's why you count contacts with the edges.</p>
+      <p>With \(a = b\) you get an ellipse (a line if \(\delta = 0\) and a circle if \(\delta = 90^\circ\)). With \(a : b = 2 : 1\) and \(\delta = 90^\circ\): \(x = \cos 2t = 1 - 2\sin^2 t = 1 - 2y^2\), a parabola.</p>
+      <p>If \(a/b\) is irrational, the curve never closes and gradually fills the whole rectangle.</p>
+      <h3>The spirograph: hypotrochoids</h3>
+      <p>A wheel of radius \(r\) rolls inside a ring of radius \(R\), with the pen at distance \(d\) from the wheel's centre: \[x = (R - r)\cos t + d\cos\!\left(\frac{R - r}{r}\,t\right),\quad y = (R - r)\sin t - d\sin\!\left(\frac{R - r}{r}\,t\right).\] The radii are proportional to the numbers of teeth. The curve closes when the wheel has gone round the ring a whole number of times and turned a whole number of times on itself: the first time is after \(\mathrm{lcm}(R, r)\) teeth. That's \(\mathrm{lcm}(R,r)/R = r/\gcd(R,r)\) trips round the ring and \(R/\gcd(R,r)\) points.</p>
+      <p>With \(d = r\) (the pen on the wheel's rim) the curve is a hypocycloid with sharp cusps; with \(R = 2r\), a straight segment.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>Sound and electronics engineers use Lissajous figures on an oscilloscope to compare two signals: if the figure stands still, the frequencies are in proportion.</p>
+      <p>The logo of the Australian Broadcasting Corporation (ABC) is a Lissajous curve, and many lace patterns and banknote guilloches are spirograph curves.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Lissajous_curve" target="_blank" rel="noopener" hreflang="en">Lissajous curve (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Curva_de_Lissajous" target="_blank" rel="noopener" hreflang="es">Curva de Lissajous (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Corba_de_Lissajous" target="_blank" rel="noopener" hreflang="ca">Corba de Lissajous (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Hipotrocoide" target="_blank" rel="noopener" hreflang="ca">Hipotrocoide (Viquipèdia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

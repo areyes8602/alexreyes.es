@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/dilema-prisionero/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/dilema-prisionero/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">The prisoner's dilemma</h1>
       <p class="jc-intro">Each round you choose to cooperate or defect without knowing what the other will do. Then pit all the strategies against each other.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>Two players choose at the same time to cooperate or defect. If both cooperate they score well, if both defect they score little, and if one defects on the other, the defector scores a lot. You play against a secret strategy and then run a tournament between strategies.</dd></div>
+        <div><dt>What you'll discover</dt><dd>Why what's best for each player can be worst for both, and which strategies work when the game is repeated.</dd></div>
+        <div><dt>The maths</dt><dd>Game theory, payoff tables, means, simulation, population dynamics.</dd></div>
+        <div><dt>Level and time</dt><dd>From 3rd ESO; also for Philosophy and Economics · 15 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="presoner" class="jc-app pr-d">
       <h2 class="jc-h2">You play</h2>
@@ -106,6 +117,18 @@
       <div class="pr-llegenda" id="pr-llegenda"></div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> Imagine playing 10 rounds against «Tit for tat». How many points do you get if you always defect? And if you always cooperate?
+          <details><summary>Show the answer</summary><p>Defecting: 5 in the first round and then 1 in each, because it copies you: 5 + 9 = 14. Cooperating: 3 every round, 30. Defecting wins the first round and loses the game.</p></details></li>
+        <li><span class="jc-grau">Medium</span> Run the tournament without errors. Which strategies come out on top? Does «Tit for tat» win any of its matches?
+          <details><summary>Show the answer</summary><p>«Tit for tat» and «Generous tit for tat» usually come out on top, with the defectors at the bottom. The odd thing is that «Tit for tat» never wins a match: at best it draws or loses narrowly. It wins the tournament because it scores well with the nice strategies and can't be exploited.</p></details></li>
+        <li><span class="jc-grau">Hard</span> Turn on «With 5 % errors» and repeat. What happens to «Tit for tat»?
+          <details><summary>Show the answer</summary><p>It drops: one mistake, its own or the opponent's, sets off a chain of revenge in which both defect in turn. Strategies that sometimes forgive, like the generous one or «Pavlov», move up, and the nice strategies' advantage shrinks a lot.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Rules and history</summary>
       <ul>
@@ -116,6 +139,37 @@
         <li>In the tournament here, each strategy plays 200 rounds against all the others (including itself). In the evolution, those that score more have more offspring in the next generation.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>The payoff table</h3>
+      <p>With \(T = 5\) (temptation), \(R = 3\) (reward for cooperating), \(P = 1\) (punishment when both defect) and \(S = 0\) (the sucker), the game is a dilemma because \[T > R > P > S \quad\text{and}\quad 2R > T + S.\] Defecting is a <em>dominant strategy</em>: if the other cooperates, \(5 > 3\); if they defect, \(1 > 0\). Both defect (the only Nash equilibrium) and get 1, when they could get 3.</p>
+      <h3>The repeated game</h3>
+      <p>If a fixed, known number of rounds is played, backward induction says you defect in the last, then in the second-to-last… and in all of them. But if you don't know when it ends (each round there's a probability \(\delta\) of another), cooperating while the other cooperates can be an equilibrium: the threat of future punishment outweighs the temptation if \[R \ge (1-\delta)\,T + \delta\, P \;\iff\; \delta \ge \frac{T-R}{T-P} = \frac{1}{2}.\]</p>
+      <h3>Tournament and evolution</h3>
+      <p>In the tournament, each strategy plays all the others and its average per round is added up. In the evolution, the share \(x_i\) of each strategy changes according to what it scores against the population: \(x_i' \propto x_i\, f_i(x)\), the replicator dynamics. Defectors grow at first, at the expense of the suckers, and then run out of prey.</p>
+      <h3>Noise</h3>
+      <p>With errors, «Tit for tat» against itself falls into cycles of retaliation: after a mistake, C-D, D-C, C-D… scoring \((T+S)/2 = 2.5\) a round instead of 3 until another error fixes or worsens it. Forgiving some defections (the generous version) breaks the cycles.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>Climate change, fishing in a shared sea or a price war between two shops are prisoner's dilemmas: each side is better off «defecting», but if everyone does, everyone loses.</p>
+      <p>Axelrod's tournaments explain how cooperation can arise without a referee: if we'll meet again, returning favours (and punishments) pays off.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://plato.stanford.edu/entries/prisoner-dilemma/" target="_blank" rel="noopener" hreflang="en">Prisoner's dilemma (Stanford Encyclopedia of Philosophy)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Dilema_del_prisionero" target="_blank" rel="noopener" hreflang="es">Dilema del prisionero (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Dilema_del_presoner" target="_blank" rel="noopener" hreflang="ca">Dilema del presoner (Viquipèdia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

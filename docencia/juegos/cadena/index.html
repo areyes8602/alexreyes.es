@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/cadena/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/cadena/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Cadena</h1>
       <p class="jc-intro">Sale un número y luego operaciones, una tras otra. Hazlas de cabeza y escribe el resultado al final.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Sale un número y luego operaciones, una detrás de otra, a un ritmo fijo. Hay que llevar la cuenta de cabeza y escribir el resultado al final.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Que la dificultad no está en cada operación, que son fáciles, sino en no perder el número que llevas.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Operaciones encadenadas, operaciones inversas, cálculo de cabeza.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Para todos · 2 minutos por cadena</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="cadena" class="jc-app cd" data-fase="inici">
       <div class="dn-eines">
@@ -100,6 +111,18 @@
       <ol class="cd-passos" id="cd-passos"></ol>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Juega en normal con 8 operaciones y un ritmo de 2,5 s. Después sube a 12 operaciones. ¿Qué cuesta más, más operaciones o más rapidez?
+          <details><summary>Ver la respuesta</summary><p>Para la mayoría, la rapidez: con más operaciones solo hay que aguantar, pero si el ritmo es alto no da tiempo a terminar una antes de que llegue la siguiente.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Cuando falles, mira los pasos con «Ver el resultado» y busca dónde te has equivocado. ¿Es al principio o al final?
+          <details><summary>Ver la respuesta</summary><p>Muchas veces es en una operación en la que el número cambia de decena o de centena (por ejemplo, 47 + 8), o justo después de una división. Son los puntos donde conviene ir más despacio.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Una cadena empieza en un número, hace × 3, + 6, la mitad y − 3, y acaba en 9. ¿En qué número empezaba?
+          <details><summary>Ver la respuesta</summary><p>Se deshace al revés con las operaciones inversas: 9 + 3 = 12, el doble 24, − 6 = 18, entre 3 = 6. Empezaba en 6.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Niveles</summary>
       <ul>
@@ -108,6 +131,39 @@
         <li>Para jugar en clase: proyéctalo con un ritmo lento y que cada uno escriba el resultado en su cuaderno.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+<h3>Una cadena es una composición de funciones</h3>
+<p>Cada paso es una función: \(f_1(x) = x + 7\), \(f_2(x) = 3x\), \(f_3(x) = x/2\)… y el resultado final es la composición</p>
+\[r = f_n(\cdots f_2(f_1(x_0))\cdots) = (f_n \circ \cdots \circ f_1)(x_0).\]
+<p>Para saber de dónde se partía, se aplican las inversas en orden contrario:</p>
+\[x_0 = (f_1^{-1} \circ \cdots \circ f_n^{-1})(r).\]
+<p>Es la misma regla que al quitarse los calcetines y los zapatos: lo último que se puso es lo primero que se quita. Y es lo que se hace al despejar una ecuación: \(\tfrac{3x + 6}{2} - 3 = 9\) se deshace sumando 3, multiplicando por 2, restando 6 y dividiendo entre 3.</p>
+<h3>Por qué todos los números son naturales</h3>
+<p>El generador elige cada operación mirando el número que hay en ese momento: solo divide si la división es exacta y no resta más de lo que hay. Así el resultado intermedio nunca sale de los naturales del 1 al 200, y la dificultad está en el ritmo, no en las cuentas.</p>
+<h3>La memoria de trabajo</h3>
+<p>La cabeza puede tener a la vez muy pocos datos «en uso». Una cadena obliga a guardar uno solo, el número actual, y a sustituirlo cada pocos segundos. Por eso ayuda decirlo en voz baja: repetirlo lo mantiene vivo mientras se lee la operación siguiente.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Es lo que se hace al sumar una compra mientras se van pasando los productos, o al llevar la cuenta de los puntos en un juego.</p>
+      <p>Deshacer una cadena con las operaciones inversas es exactamente lo que se hace al despejar una ecuación.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Composici%C3%B3n_de_funciones" target="_blank" rel="noopener" hreflang="es">Composición de funciones (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Composici%C3%B3_de_funcions" target="_blank" rel="noopener" hreflang="ca">Composició de funcions (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Function_composition" target="_blank" rel="noopener" hreflang="en">Function composition (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

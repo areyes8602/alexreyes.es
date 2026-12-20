@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/recta-euler/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/recta-euler/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">La recta d'Euler</h1>
       <p class="jc-intro">Arrossega els vèrtexs i mira com O, G i H no surten mai de la recta vermella.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Tres centres d'un triangle, cadascun construït d'una manera diferent, que sempre queden en línia recta. I una circumferència que passa per nou punts alhora.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Què són el circumcentre, el baricentre i l'ortocentre, per què estan alineats i quina relació hi ha entre les seves distàncies.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Rectes notables del triangle, circumferències, proporcions, vectors.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 3r d'ESO; la demostració, a BTL · 10 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="recta-euler" class="jc-app re">
       <div class="dn-eines"><label class="dn-camp"><input type="checkbox" id="re-alt" checked> Altures</label><label class="dn-camp"><input type="checkbox" id="re-med"> Mitjanes</label><label class="dn-camp"><input type="checkbox" id="re-mtz"> Mediatrius</label><label class="dn-camp"><input type="checkbox" id="re-cerc"> Circumscrita</label><label class="dn-camp"><input type="checkbox" id="re-nou" checked> Nou punts</label></div>
@@ -84,6 +95,18 @@
       <p class="kb-msg ok" id="tr-msg" role="status"></p>
       <dl class="gl-dades" id="tr-dades"></dl>
     </div>
+
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Arrossega els vèrtexs fins que el triangle sigui equilàter. Què passa amb O, G i H?
+          <details><summary>Veure la resposta</summary><p>Els tres coincideixen en el mateix punt, i la recta deixa d'estar definida. En qualsevol altre triangle són tres punts diferents sobre una recta.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Fes un triangle rectangle. On queden l'ortocentre H i el circumcentre O?
+          <details><summary>Veure la resposta</summary><p>H cau al vèrtex de l'angle recte, perquè s'hi tallen els dos catets, que són altures. O cau al punt mitjà de la hipotenusa: la hipotenusa és un diàmetre de la circumferència circumscrita.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Fes un triangle obtús. On és H? Continua valent que HG és el doble de GO?
+          <details><summary>Veure la resposta</summary><p>H surt fora del triangle, a l'altre costat de l'angle obtús (i O també surt). Però G continua dins, entre els dos, i HG = 2 · GO sempre.</p></details></li>
+      </ol>
+    </section>
 
     <details class="dn-regles">
       <summary>Què s'hi veu</summary>
@@ -94,6 +117,38 @@
         <li>Feuerbach (1822) va demostrar que, a més, toca la circumferència inscrita i les tres exinscrites.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>Una demostració amb vectors</h3>
+      <p>Posa l'origen al circumcentre \(O\), de manera que \(|A| = |B| = |C| = R\). Defineix el punt \(H = A + B + C\). Aleshores \[(H - A)\cdot(B - C) = (B + C)\cdot(B - C) = |B|^2 - |C|^2 = 0,\] així que \(AH\) és perpendicular a \(BC\): \(H\) és a l'altura des d'\(A\). Igual amb les altres dues: \(H\) és l'ortocentre. Com que el baricentre és \(G = \tfrac{A + B + C}{3}\), resulta \[H = 3G,\] és a dir, \(O\), \(G\) i \(H\) estan alineats, amb \(OH = 3\,OG\) i per tant \(HG = 2\,GO\).</p>
+      <h3>La circumferència dels nou punts</h3>
+      <p>Sigui \(N = \tfrac{A + B + C}{2}\), el punt mitjà d'\(O\) i \(H\). La distància de \(N\) al punt mitjà de \(BC\), \(\tfrac{B + C}{2}\), és \(\tfrac{|A|}{2} = \tfrac R2\); la distància al punt mitjà d'\(A\) i \(H\), \(\tfrac{2A + B + C}{2}\), és \(\tfrac{|A|}{2} = \tfrac R2\) també. El mateix per als altres costats i vèrtexs, i els peus de les altures queden a la mateixa circumferència perquè veuen el segment entre aquests dos punts sota un angle recte. Són nou punts en una circumferència de radi \(R/2\) i centre \(N\).</p>
+      <h3>Per què el baricentre talla les mitjanes en 2 : 1</h3>
+      <p>El punt \(\tfrac{A + B + C}{3}\) es pot escriure com \(\tfrac13 A + \tfrac23 \cdot \tfrac{B + C}{2}\): és al segment que uneix \(A\) amb el punt mitjà de \(BC\), a dos terços del vèrtex. El mateix compte val per a les tres mitjanes, així que s'hi tallen.</p>
+      <h3>Quan falla</h3>
+      <p>La recta d'Euler existeix mentre \(O \ne G\). Si \(O = G\), aleshores \(H = 3G = 3O = O\) (amb l'origen a \(O\), \(A + B + C = 0\)), i això només passa en el triangle equilàter.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>El baricentre és el centre de gravetat: un triangle de cartró retallat s'aguanta en equilibri sobre la punta d'un llapis just a G.</p>
+      <p>El circumcentre és el punt que és a la mateixa distància de tres llocs: serveix, per exemple, per situar una antena o un magatzem equidistant de tres pobles.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Recta_d'Euler" target="_blank" rel="noopener" hreflang="ca">Recta d'Euler (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Circumfer%C3%A8ncia_dels_nou_punts" target="_blank" rel="noopener" hreflang="ca">Circumferència dels nou punts (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Recta_de_Euler" target="_blank" rel="noopener" hreflang="es">Recta de Euler (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Nine-point_circle" target="_blank" rel="noopener" hreflang="en">Nine-point circle (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

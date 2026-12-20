@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/benford/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/benford/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">La llei de Benford</h1>
       <p class="jc-intro">Tria una llista de nombres i compara'n la primera xifra amb la llei de Benford (els punts vermells).</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>En moltes llistes de dades reals, la primera xifra és un 1 gairebé un terç de les vegades i un 9 menys d'una vegada de cada vint. Compara llistes de nombres amb la llei de Benford i descobreix quines la compleixen.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Per què els nombres que creixen multiplicant prefereixen començar per 1, i com es fa servir això per caçar dades inventades.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Freqüències i percentatges, diagrames de barres, potències, logaritmes, escales.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 2n d'ESO; els logaritmes, a 4t i BTL · 10 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="benford" class="jc-app bf">
       <div class="dn-eines">
@@ -89,6 +100,18 @@
       <dl class="gl-dades" id="bf-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Tria «Potències de 2» amb 1000 nombres. Quin percentatge comença per 1? S'assembla a Benford?
+          <details><summary>Veure la resposta</summary><p>Gairebé exactament un 30 %, com diu la llei (30,1 %). Les potències de 2 la compleixen cada vegada millor com més se'n prenen.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Ara «A l'atzar (1–999)». Compleix la llei? Per què?
+          <details><summary>Veure la resposta</summary><p>No: cada xifra surt més o menys un 11 % de les vegades (1/9), perquè de l'1 al 999 hi ha exactament 111 nombres que comencen per cada xifra. Les dades en un rang fix no segueixen Benford.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Si tots els preus d'una botiga es multipliquen per 2, què els passa als que començaven per 5, 6, 7, 8 o 9?
+          <details><summary>Veure la resposta</summary><p>Passen a començar per 1 (per exemple, 5 → 10, 9 → 18). Perquè la distribució no canviï en canviar d'unitats, l'1 ha de ser tan probable com el 5, 6, 7, 8 i 9 junts: log 2 ≈ 0,301 = log 10 − log 5.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>La llei</summary>
       <ul>
@@ -99,6 +122,37 @@
         <li>En auditoria s'utilitza per detectar xifres inventades: les persones que s'inventen nombres solen repartir la primera xifra massa igual. És una pista, no una prova.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>D'on surt el logaritme</h3>
+      <p>Un nombre positiu \(x\) comença per la xifra \(d\) quan \(d\cdot10^k \le x < (d + 1)\cdot10^k\) per a algun \(k\), és a dir, quan la part decimal de \(\log_{10}x\) és entre \(\log_{10}d\) i \(\log_{10}(d + 1)\). Si aquesta part decimal es reparteix uniformement entre 0 i 1, la probabilitat és la longitud de l'interval: \[P(d) = \log_{10}(d + 1) - \log_{10}d = \log_{10}\!\left(1 + \frac1d\right).\] Dona 30,1 %, 17,6 %, 12,5 %, 9,7 %, 7,9 %, 6,7 %, 5,8 %, 5,1 % i 4,6 %.</p>
+      <h3>Per què les potències de 2 la compleixen</h3>
+      <p>\(\log_{10}2^n = n\log_{10}2\). Com que \(\log_{10}2 \approx 0{,}30103\) és irracional, el teorema d'equidistribució de Weyl diu que les parts decimals de \(n\log_{10}2\) es reparteixen uniformement a \([0, 1)\). Així que les primeres xifres de \(2^n\) segueixen exactament la llei de Benford a la llarga. Amb Fibonacci passa el mateix, perquè \(F_n \approx \varphi^n/\sqrt5\) i \(\log_{10}\varphi\) és irracional.</p>
+      <h3>Invariància d'escala</h3>
+      <p>Si una llei per a les primeres xifres no canvia en multiplicar totes les dades per una constant (canviar d'euros a dòlars), ha de ser la de Benford (Pinkham, 1961). Multiplicar per \(c\) desplaça \(\log_{10}x\) en \(\log_{10}c\), i l'única distribució de la part decimal que no canvia amb qualsevol desplaçament és la uniforme.</p>
+      <h3>Quan esperar-la</h3>
+      <p>Funciona bé amb dades que abasten diversos ordres de magnitud i que es formen multiplicant factors (pel teorema central del límit aplicat als logaritmes, el producte de molts factors a l'atzar té un logaritme molt repartit). No val per a dades amb un rang estret, per a nombres assignats ni per a dades amb mínims o màxims fixats.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Hisenda, auditors i científics fan servir la llei de Benford com a senyal d'alarma: uns comptes o unes dades que se n'aparten molt poden estar manipulats, tot i que això sol no és una prova.</p>
+      <p>La compleixen les poblacions dels municipis, les superfícies dels països, els preus de la borsa o les constants físiques: dades que abasten molts ordres de magnitud.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Llei_de_Benford" target="_blank" rel="noopener" hreflang="ca">Llei de Benford (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Ley_de_Benford" target="_blank" rel="noopener" hreflang="es">Ley de Benford (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Benford%27s_law" target="_blank" rel="noopener" hreflang="en">Benford's law (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

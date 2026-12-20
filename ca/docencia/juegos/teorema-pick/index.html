@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/teorema-pick/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/teorema-pick/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El teorema de Pick</h1>
       <p class="jc-intro">Arrossega els vèrtexs sobre la trama i compara els dos comptes.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Un polígon amb els vèrtexs als punts d'una trama. La seva àrea es pot calcular sense mesurar res: n'hi ha prou de comptar punts.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Que dos nombres, els punts de dins i els de la vora, n'hi ha prou per saber l'àrea de qualsevol polígon així, per estrany que sigui.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Àrees de polígons, triangles i rectangles; una fórmula que es comprova amb molts casos abans de creure-se-la.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>1r i 2n d'ESO · 10 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="pick" class="jc-app pk">
       <div class="dn-eines">
@@ -89,6 +100,18 @@
       <dl class="gl-dades" id="pk-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Dibuixa un triangle sense cap punt a dins i sense més punts a la vora que els tres vèrtexs. Quant fa la seva àrea?
+          <details><summary>Veure la resposta</summary><p>Mig quadradet: I = 0 i B = 3, així que A = 0 + 3/2 − 1 = 1/2. Tots els triangles així tenen la mateixa àrea, per allargats que siguin.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Construeix un polígon d'àrea 5 que no tingui cap punt a dins.
+          <details><summary>Veure la resposta</summary><p>Amb I = 0 la fórmula dona A = B/2 − 1, així que calen B = 12 punts a la vora. Per exemple, un rectangle d'1 × 5: té 12 punts a la vora, cap a dins i àrea 5.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Es pot dibuixar un triangle equilàter amb els tres vèrtexs a la trama?
+          <details><summary>Veure la resposta</summary><p>No. Per Pick, l'àrea d'un triangle de la trama és un nombre enter o la meitat d'un. Però un equilàter de costat l té àrea (√3/4)·l², i l² és un enter (per Pitàgores): l'àrea seria un nombre irracional. Les dues coses no poden passar alhora.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>La fórmula</summary>
       <ul>
@@ -98,6 +121,51 @@
         <li>A l'espai no hi ha res de semblant: hi ha tetraedres amb vèrtexs en una trama 3D, sense punts a dins ni a les arestes, i amb el volum tan gran com es vulgui (tetraedres de Reeve).</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+<h3>Què diu</h3>
+<p>Si un polígon sense forats té els vèrtexs en punts de la trama, amb \(I\) punts a dins i \(B\) a la vora, la seva àrea és</p>
+\[A = I + \frac{B}{2} - 1.\]
+<p>La demostració té quatre passos: veure que la fórmula es comporta com l'àrea quan s'enganxen figures, comprovar-la en rectangles, passar a triangles rectangles i després a qualsevol triangle i a qualsevol polígon.</p>
+<h3>1. La fórmula suma com l'àrea</h3>
+<p>Diguem \(f(P) = I + \tfrac{B}{2} - 1\). Enganxem dos polígons \(P_1\) i \(P_2\) per un costat comú que passa per \(k\) punts de la trama, comptant-ne els dos extrems. Els \(k-2\) punts del mig deixen de ser de la vora i passen a ser de dins, i els dos extrems continuen a la vora però es comptaven dues vegades:</p>
+\[I = I_1 + I_2 + (k-2), \qquad B = B_1 + B_2 - 2k + 2.\]
+<p>Substituint,</p>
+\[f(P) = I_1 + I_2 + k - 2 + \frac{B_1 + B_2}{2} - k + 1 - 1 = f(P_1) + f(P_2).\]
+<p>Així, \(f\) se suma quan s'enganxa i, pel mateix motiu, es resta quan es treu un tros. N'hi ha prou de comprovar la fórmula en peces senzilles.</p>
+<h3>2. Rectangles</h3>
+<p>Un rectangle d'\(a \times b\) amb els costats sobre la trama té \(I = (a-1)(b-1)\) i \(B = 2(a+b)\):</p>
+\[f = ab - a - b + 1 + a + b - 1 = ab.\]
+<h3>3. Triangles rectangles i qualsevol triangle</h3>
+<p>La diagonal parteix el rectangle en dos triangles rectangles iguals. Com que \(f\) suma, \(2f(T) = ab\) i \(f(T) = ab/2\), que és la seva àrea. Qualsevol triangle de la trama s'obté del seu rectangle circumscrit traient-ne com a molt tres triangles rectangles (i de vegades un rectangle): com que \(f\) també resta, val per a tots els triangles.</p>
+<h3>4. Qualsevol polígon</h3>
+<p>Tot polígon es pot partir en triangles amb els vèrtexs en els seus, unint vèrtexs per diagonals interiors. Enganxant els triangles un a un, la fórmula es compleix per al polígon sencer.</p>
+<h3>Quan deixa de valer</h3>
+<p>Amb forats falla: un polígon amb \(h\) forats compleix \(A = I + \tfrac{B}{2} - 1 + h\) (cada forat «s'emporta» un \(-1\)). I a l'espai no hi ha res semblant: el tetràedre de Reeve, amb vèrtexs \((0,0,0)\), \((1,0,0)\), \((0,1,0)\) i \((1,1,r)\), no té cap punt de la trama a part dels vèrtexs i el seu volum és \(r/6\), tan gran com es vulgui. Comptar punts no n'hi ha prou per saber el volum.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>Per a classe</h2>
+      <p>Una sessió d'1r o 2n d'ESO per descobrir la fórmula en lloc de rebre-la: comptar punts en figures dibuixades, buscar la regla amb taules, reptes sobre la trama i una figura amb forat on la fórmula falla.</p>
+      <p class="jc-pdfs"><a class="btn btn-secondary" href="practica-aula.pdf" download>Pràctica d'aula (PDF)</a> <a class="btn btn-secondary" href="practica-aula-solucions.pdf" download>Solucions (PDF)</a></p>
+      <h2>A la vida real</h2>
+      <p>Per mesurar superfícies en mapes i plànols es fan servir plantilles transparents amb una trama de punts: es compten els punts que hi cauen a dins i es multiplica per l'àrea que representa cadascun. És la mateixa idea, comptar en lloc de mesurar.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://www.uab.cat/Document/FM_Pick.pdf" target="_blank" rel="noopener" hreflang="ca">La característica d'Euler. La fórmula de Pick (Fes Matemàtiques!, UAB)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Teorema_de_Pick" target="_blank" rel="noopener" hreflang="es">Teorema de Pick (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Pick%27s_theorem" target="_blank" rel="noopener" hreflang="en">Pick's theorem (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://www.pbs.org/video/proving-picks-theorem-ejh5sm/" target="_blank" rel="noopener" hreflang="en">Proving Pick's Theorem (PBS Infinite Series)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

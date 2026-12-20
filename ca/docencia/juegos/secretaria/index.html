@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/secretaria/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/secretaria/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El problema de la secretària</h1>
       <p class="jc-intro">Juga: els candidats arriben d'un en un i només saps si el que veus és millor o pitjor que els anteriors. O mira quina estratègia funciona millor.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Arriben candidats un a un en ordre a l'atzar. De cadascun només saps si és millor o pitjor que els que ja has vist, i l'has de contractar o descartar al moment, sense tornar enrere. Com maximitzes la probabilitat de quedar-te el millor?</dd></div>
+        <div><dt>Què descobriràs</dt><dd>La regla del 37 %: mirar sense triar una part dels candidats i després quedar-se el primer que els superi tots.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Probabilitat, simulació, optimització, el nombre e.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 4t d'ESO; la fórmula, des de BTL · 15 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="secretaria" class="jc-app sc" data-tab="joc">
       <div class="dn-eines">
@@ -107,6 +118,18 @@
       </div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Juga diverses partides amb 10 candidats. Quants en deixes passar abans de decidir? Amb quina freqüència et quedes el millor?
+          <details><summary>Veure la resposta</summary><p>Si et llances aviat, gairebé mai no encertes; si esperes massa, el millor ja ha marxat. Deixant-ne passar 3 o 4 encertes al voltant d'un 40 % de les vegades amb 10 candidats.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> A «Estratègia», amb 20 candidats, simula 5000 vegades deixant-ne passar 2, 7 i 15. Quina funciona millor?
+          <details><summary>Veure la resposta</summary><p>Deixar-ne passar 7 (més o menys 20/e ≈ 7,4) dona prop d'un 38 % d'encerts. Amb 2 baixa a un 26 % i amb 15, a un 22 %.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Amb 40 candidats, la probabilitat d'encertar baixa molt respecte a 10?
+          <details><summary>Veure la resposta</summary><p>Gairebé gens: tendeix a 1/e ≈ 0,368 per molts candidats que hi hagi. És el sorprenent: triar el millor entre un milió amb aquesta regla surt bé més d'una vegada de cada tres.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>La regla del 37 %</summary>
       <ul>
@@ -116,6 +139,36 @@
         <li>Si en passen massa pocs, no tens amb què comparar; si en passen massa, el més probable és que el millor ja hagi marxat.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>La probabilitat d'encertar</h3>
+      <p>Amb \(n\) candidats, l'estratègia «deixar-ne passar \(r\) i després quedar-se el primer millor que tots» encerta quan el millor és a la posició \(i > r\) i el millor dels \(i-1\) anteriors és entre els \(r\) primers (així ningú abans d'\(i\) no ha semblat «el millor fins ara»). Cada posició té probabilitat \(1/n\) i el segon passa amb probabilitat \(r/(i-1)\): \[P(r) = \sum_{i=r+1}^{n} \frac{1}{n}\cdot\frac{r}{i-1} = \frac{r}{n}\sum_{j=r}^{n-1}\frac{1}{j}.\]</p>
+      <h3>El límit</h3>
+      <p>Si \(n\) és gran i \(r = xn\), la suma s'assembla a una integral: \[P \approx x\int_x^1 \frac{dt}{t} = -x\ln x.\] Derivant, \(-\ln x - 1 = 0\), és a dir, \(x = 1/e\). En aquest punt \(P = -\tfrac1e \ln\tfrac1e = \tfrac1e \approx 0{,}368\). Per això se'n deixa passar el 37 % i s'encerta un 37 % de les vegades.</p>
+      <h3>Per què és la millor estratègia</h3>
+      <p>Només té sentit quedar-se un candidat que sigui el millor vist fins aquell moment. A la posició \(i\), un candidat així és el millor de tots amb probabilitat \(i/n\), que creix amb \(i\), mentre que continuar esperant val cada vegada menys. A partir d'un cert \(r\) convé acceptar el primer bo i abans no: l'estratègia òptima té exactament aquesta forma de llindar.</p>
+      <h3>Valors exactes</h3>
+      <p>Amb \(n = 10\), el millor llindar és \(r = 3\) i \(P \approx 0{,}399\); amb \(n = 20\), \(r = 7\) i \(P \approx 0{,}384\). S'acosten a \(1/e\) per dalt.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>La mateixa regla serveix per buscar pis, aparcar en un carrer llarg o vendre una cosa quan arriben ofertes una a una: primer calibrar, després decidir.</p>
+      <p>És un problema d'«aturada òptima», una branca de la probabilitat que també es fa servir per decidir quan vendre una acció o quan aturar un assaig clínic.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Problema_de_la_secretaria" target="_blank" rel="noopener" hreflang="es">Problema de la secretaria (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Secretary_problem" target="_blank" rel="noopener" hreflang="en">Secretary problem (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

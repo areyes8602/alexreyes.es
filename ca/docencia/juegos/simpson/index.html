@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/simpson/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/simpson/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">La paradoxa de Simpson</h1>
       <p class="jc-intro">Compara les dues opcions a cada grup i en el total. A l'exemple propi pots canviar els nombres.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Dos tractaments, dos grups de pacients. Un guanya a cada grup per separat i, quan es posen junts, guanya l'altre.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Que un total pot dir el contrari que les seves parts, i que abans de comparar percentatges cal mirar quants casos hi ha a cada grup.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Percentatges, fraccions i mitjanes ponderades: el total no és la mitjana dels percentatges.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>3r i 4t d'ESO, batxillerat · 15 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="simpson" class="jc-app sm">
       <div class="dn-eines">
@@ -89,6 +100,18 @@
       <p class="qc-estat" id="sm-font"></p>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> En els càlculs renals, quin tractament funciona millor amb els càlculs petits? I amb els grans? I en el total?
+          <details><summary>Veure la resposta</summary><p>A guanya en els petits (93 % davant del 87 %) i en els grans (73 % davant del 69 %), però B guanya en el total (83 % davant del 78 %).</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> A «El teu», posa 50 casos de cada opció a cada grup. Pot continuar passant la paradoxa?
+          <details><summary>Veure la resposta</summary><p>No. Si les dues opcions tenen els mateixos casos a cada grup, cada total és la mitjana dels seus dos percentatges, i qui guanya als dos grups guanya també en la mitjana. La paradoxa necessita grups de mides diferents.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Una metgessa encara no sap si el teu càlcul és gran o petit. Quin tractament hauria de triar?
+          <details><summary>Veure la resposta</summary><p>A. B guanya en el total només perquè es va fer servir sobretot en els casos fàcils (càlculs petits). La mida del càlcul decideix alhora quin tractament es dona i com surt, així que la comparació justa és dins de cada grup.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Per què passa</summary>
       <ul>
@@ -98,6 +121,48 @@
         <li>Porta el nom d'Edward Simpson, que la va descriure el 1951, tot i que Udny Yule ja l'havia notada el 1903.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+<h3>El total és una mitjana ponderada</h3>
+<p>Si una opció té \(s_1\) èxits d'\(n_1\) casos al grup 1 i \(s_2\) d'\(n_2\) al grup 2, el seu percentatge total és</p>
+\[\frac{s_1 + s_2}{n_1 + n_2} = w\,p_1 + (1-w)\,p_2, \qquad p_i = \frac{s_i}{n_i}, \quad w = \frac{n_1}{n_1 + n_2}.\]
+<p>El total no és la mitjana de \(p_1\) i \(p_2\): és un punt del segment entre tots dos, més a prop del grup que té més casos. I cada opció té el seu propi pes \(w\).</p>
+<h3>Els nombres dels càlculs renals</h3>
+<p>El tractament A es va fer servir en 87 càlculs petits de 350 (\(w_A = 0{,}25\)) i el B en 270 de 350 (\(w_B = 0{,}77\)):</p>
+\[A:\ 0{,}25 \cdot 93{,}1 + 0{,}75 \cdot 73{,}0 \approx 78{,}0\ \%, \qquad B:\ 0{,}77 \cdot 86{,}7 + 0{,}23 \cdot 68{,}8 \approx 82{,}6\ \%.\]
+<p>A guanya als dos grups, però el seu total és a prop del seu percentatge en els càlculs grans (els difícils) i el de B, a prop del seu percentatge en els petits. Els segments se solapen i l'ordre s'inverteix.</p>
+<h3>Quan no pot passar</h3>
+<p>Si les dues opcions tenen el mateix pes, \(w_A = w_B = w\), aleshores de \(p_1^A > p_1^B\) i \(p_2^A > p_2^B\) surt</p>
+\[w\,p_1^A + (1-w)\,p_2^A > w\,p_1^B + (1-w)\,p_2^B,\]
+<p>i qui guanya a cada grup guanya en el total. Per això els assajos clínics reparteixen els pacients a l'atzar: així els grups queden amb proporcions semblants a cada tractament.</p>
+<h3>Quina comparació és la bona?</h3>
+<p>Les matemàtiques diuen que tots dos comptes són correctes; quin respon la pregunta depèn de com es relacionen les variables. En els càlculs renals, la mida del càlcul influeix alhora en el tractament que es tria i en el resultat (és una variable de confusió): cal comparar dins de cada grup, i A és millor.</p>
+<p>Si el grup fos una conseqüència del tractament (per exemple, la tensió arterial mesurada després de prendre'l), separar per grups amagaria part de l'efecte i la comparació bona seria el total. Judea Pearl ho explica amb diagrames causals: les dades soles no decideixen, cal saber què causa què.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>Per a classe</h2>
+      <p>Una sessió de 4t d'ESO o batxillerat: calcular els percentatges de l'estudi dels càlculs renals, veure el total com a mitjana ponderada, un cas de bàsquet, construir una paradoxa pròpia i discutir quina comparació és la justa.</p>
+      <p class="jc-pdfs"><a class="btn btn-secondary" href="practica-aula.pdf" download>Pràctica d'aula (PDF)</a> <a class="btn btn-secondary" href="practica-aula-solucions.pdf" download>Solucions (PDF)</a></p>
+      <h2>A la vida real</h2>
+      <p>El 1973, a la Universitat de Califòrnia a Berkeley, s'admetia en total més homes que dones. Mirant cada departament, en la majoria les dones tenien una taxa igual o més alta: s'havien presentat més als departaments amb menys places.</p>
+      <p>Passa en assajos mèdics, en notes mitjanes de centres i en estadístiques de tota mena: sempre que els grups tenen mides molt diferents.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://revistasuma.fespm.es/sites/revistasuma.fespm.es/IMG/pdf/71/019-026.pdf" target="_blank" rel="noopener" hreflang="es">La paradoja de Simpson (revista Suma, 2012)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Paradoja_de_Simpson" target="_blank" rel="noopener" hreflang="es">Paradoja de Simpson (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Simpson%27s_paradox" target="_blank" rel="noopener" hreflang="en">Simpson's paradox (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://plato.stanford.edu/entries/paradox-simpson/" target="_blank" rel="noopener" hreflang="en">Simpson's Paradox (Stanford Encyclopedia of Philosophy)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

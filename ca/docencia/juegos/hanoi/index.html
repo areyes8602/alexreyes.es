@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/hanoi/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/hanoi/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Les torres de Hanoi</h1>
       <p class="jc-intro">Passa tota la torre a la vareta de la dreta. Només es mou un disc cada cop, el de dalt, i mai no pot quedar sobre un de més petit.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Una torre de discos que cal passar d'una vareta a una altra movent un disc cada vegada i sense posar mai un de gran sobre un de petit.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Què és una recepta recursiva: per resoldre el problema gran, es resol el mateix problema amb un disc menys. I per què el nombre de moviments es dispara.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Recursivitat, potències de 2, successions definides per recurrència (M(n) = 2·M(n − 1) + 1).</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 1r d'ESO; la fórmula, des de 3r · 10 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="hanoi" class="jc-app hn">
       <div class="dn-eines">
@@ -91,6 +102,18 @@
       <dl class="gl-dades"><div><dt>Moviments</dt><dd id="hn-mov">0</dd></div><div><dt>Mínim (2ⁿ − 1)</dt><dd id="hn-min">15</dd></div></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Resol la torre de 3 discos en 7 moviments i la de 4 en 15. Què fas just abans de moure el disc gran?
+          <details><summary>Veure la resposta</summary><p>Has d'haver deixat tots els altres discos a la vareta del mig, ordenats. Moure el gran és el moviment central: 3 + 1 + 3 = 7 i 7 + 1 + 7 = 15.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Amb 4 discos, quantes vegades es mou el disc més petit? I el més gran?
+          <details><summary>Veure la resposta</summary><p>El petit es mou 8 vegades i el gran, 1. Cada disc es mou el doble de vegades que el de sota: 1, 2, 4 i 8, que sumen 15 = 2⁴ − 1.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Prova amb 5 discos i amb 6. On ha d'anar el disc petit en el primer moviment?
+          <details><summary>Veure la resposta</summary><p>Amb un nombre senar de discos, el petit va directament a la vareta de destinació; amb un nombre parell, a la del mig. Si comences al revés, també es pot, però amb més moviments dels necessaris.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>La idea</summary>
       <ul>
@@ -100,6 +123,43 @@
         <li>Truc: el disc més petit es mou un cop sí i un cop no, sempre en el mateix sentit.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>La recurrència</h3>
+      <p>Sigui \(M(n)\) el nombre mínim de moviments per a \(n\) discos. Per moure el disc gran, els altres \(n-1\) han de ser tots a la tercera vareta; després cal tornar-los a posar a sobre. Per tant \[M(n) = 2\,M(n-1) + 1,\qquad M(1)=1.\]</p>
+      <h3>La fórmula tancada</h3>
+      <p>Sumant 1 als dos costats: \(M(n)+1 = 2\,\big(M(n-1)+1\big)\). La successió \(M(n)+1\) es duplica a cada pas i comença en 2, així que \(M(n)+1 = 2^n\) i \[M(n) = 2^n - 1.\] També es pot demostrar per inducció: si \(M(n-1)=2^{n-1}-1\), aleshores \(M(n) = 2(2^{n-1}-1)+1 = 2^n-1\).</p>
+      <h3>Per què és el mínim</h3>
+      <p>El disc gran s'ha de moure almenys una vegada, i en aquell moment els \(n-1\) restants són en una sola vareta: això ha costat almenys \(M(n-1)\) moviments abans i en costa uns altres \(M(n-1)\) després. No hi ha drecera.</p>
+      <h3>Quantes vegades es mou cada disc</h3>
+      <p>El disc \(k\) (comptant des del més gran, \(k=1\)) es mou \(2^{k-1}\) vegades: \[1 + 2 + 4 + \dots + 2^{n-1} = 2^n - 1.\] Amb 64 discos són \(2^{64}-1 \approx 1{,}8\cdot 10^{19}\) moviments: a un per segon, uns 585 000 milions d'anys.</p>
+      <h3>Hanoi i el sistema binari</h3>
+      <p>Si numeres els moviments 1, 2, 3…, en el moviment \(m\) es mou el disc que correspon a l'última xifra 1 de \(m\) en binari: el petit en els senars, el segon en els que acaben en 10, etc. Resoldre la torre és comptar en binari.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>Per a classe</h2>
+      <p>Una sessió de 1r a 4t d'ESO amb monedes: resoldre la torre amb poques peces, descobrir la recepta recursiva i la fórmula 2ⁿ − 1, calcular la llegenda dels 64 discos i esbrinar el primer moviment.</p>
+      <p class="jc-pdfs"><a class="btn btn-secondary" href="practica-aula.pdf" download>Pràctica d'aula (PDF)</a> <a class="btn btn-secondary" href="practica-aula-solucions.pdf" download>Solucions (PDF)</a></p>
+      <h2>A la vida real</h2>
+      <p>La recursivitat és una de les idees centrals de la programació: molts programes resolen un problema cridant-se a si mateixos amb un cas més petit.</p>
+      <p>Les còpies de seguretat per rotació (el mètode «torre de Hanoi») fan servir el mateix patró: la cinta del disc petit es fa servir sovint i la del gran, molt de tant en tant.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Torres_de_Hanoi" target="_blank" rel="noopener" hreflang="ca">Torres de Hanoi (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Recursivitat" target="_blank" rel="noopener" hreflang="ca">Recursivitat (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Torres_de_Han%C3%B3i" target="_blank" rel="noopener" hreflang="es">Torres de Hanói (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Tower_of_Hanoi" target="_blank" rel="noopener" hreflang="en">Tower of Hanoi (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

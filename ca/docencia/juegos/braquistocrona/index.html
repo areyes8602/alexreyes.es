@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/braquistocrona/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/braquistocrona/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">La braquistòcrona</h1>
       <p class="jc-intro">Prem «Cursa» i mira qui arriba abans a B. També pots dibuixar la teva corba i competir.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Una cursa de boles que baixen d'A a B per rampes diferents, només amb la gravetat i sense fregament. Quina arriba abans? Pots dibuixar la teva corba i provar la tautòcrona.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Que el camí més curt (la recta) no és el més ràpid, i que la corba guanyadora, la cicloide, té una altra propietat sorprenent.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Velocitat i energia (v = √(2gh)), la cicloide, optimització, càlcul de variacions.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 4t d'ESO; la deducció, des de BTL · 10 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="braquistocrona" class="jc-app bq">
       <div class="dn-eines">
@@ -91,6 +102,18 @@
       <div class="pr-hist-w"><table class="pr-taula" id="bq-temps"></table></div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Prem «Cursa». Quina corba guanya? En quin ordre arriben les altres?
+          <details><summary>Veure la resposta</summary><p>Guanya la cicloide. La recta, tot i ser el camí més curt, arriba més tard: la bola accelera poc al principi perquè el pendent és suau. Les corbes que baixen molt en vertical guanyen velocitat aviat, però recorren massa camí.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Dibuixa una corba que baixi encara més de pressa al principi que la cicloide. Guanyes?
+          <details><summary>Veure la resposta</summary><p>No: cap corba no guanya la cicloide. Baixar més al principi dona velocitat, però allarga el recorregut. La cicloide és just l'equilibri entre anar ràpid i no fer marrades.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> A «Tautòcrona», deixa anar boles des de diferents alçades de la cicloide. Quina arriba abans al fons?
+          <details><summary>Veure la resposta</summary><p>Arriben totes alhora, en π · √(a/g) ≈ 1,0 s per a a = 1 m. La que surt de més amunt recorre més camí, però també va més ràpida, i totes dues coses es compensen exactament.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>La història</summary>
       <ul>
@@ -101,6 +124,38 @@
         <li>L'animació va a càmera lenta ×2. Els temps són els reals per a una cicloide de radi a = 1 m.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>El temps de baixada</h3>
+      <p>Mesura \(y\) cap avall des d'A. Sense fregament, l'energia es conserva: \(\tfrac12 mv^2 = mgy\), així que \(v = \sqrt{2gy}\). El temps per una corba \(y(x)\) és \[T = \int \frac{ds}{v} = \int_0^{x_B} \frac{\sqrt{1 + y'^2}}{\sqrt{2g\,y}}\,dx.\] Cal trobar la funció \(y(x)\) que fa mínima aquesta integral: un problema de càlcul de variacions.</p>
+      <h3>La idea de Johann Bernoulli: la llum</h3>
+      <p>La llum que travessa capes de vidre cada vegada més «ràpides» segueix la llei de Snell, \(\sin\alpha / v = \text{constant}\), on \(\alpha\) és l'angle amb la vertical. Bernoulli va pensar la bola com un raig de llum en un medi amb velocitat \(\sqrt{2gy}\). Com que \(\sin\alpha = 1/\sqrt{1+y'^2}\), queda \[y\,(1 + y'^2) = 2a,\] la solució de la qual és la cicloide \[x = a(t - \sin t),\qquad y = a(1 - \cos t).\]</p>
+      <h3>La tautòcrona</h3>
+      <p>A la cicloide, la longitud d'arc mesurada des del fons és \(s = 4a\sin(t/2)\) (amb \(t\) comptat des del fons) i l'alçada sobre el fons és \(h = s^2/(8a)\). La component de la gravetat al llarg de la corba és \(-g\,dh/ds = -\frac{g}{4a}s\): un moviment harmònic simple, \(\ddot s = -\frac{g}{4a}s\), amb període \(2\pi\sqrt{4a/g}\) que no depèn de l'amplitud. Arribar al fons és un quart de període: \[t = \pi\sqrt{a/g}.\]</p>
+      <h3>Huygens i els rellotges</h3>
+      <p>Un pèndol normal triga una mica més en les oscil·lacions grans. Huygens (1673) va fer que el fil es recolzés en dues «galtes» amb forma de cicloide: així la bola descriu una altra cicloide i el període és exactament el mateix amb qualsevol amplitud.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Alguns tobogans de parcs aquàtics i rampes d'skate segueixen perfils semblants a la cicloide per guanyar velocitat aviat.</p>
+      <p>Aquest repte de 1696 va donar origen al càlcul de variacions, l'eina amb què avui es calculen trajectòries de coets, formes d'ales i, en física, gairebé totes les lleis del moviment.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Braquist%C3%B2crona" target="_blank" rel="noopener" hreflang="ca">Braquistòcrona (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Taut%C3%B2crona" target="_blank" rel="noopener" hreflang="ca">Tautòcrona (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Curva_braquist%C3%B3crona" target="_blank" rel="noopener" hreflang="es">Curva braquistócrona (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Brachistochrone_curve" target="_blank" rel="noopener" hreflang="en">Brachistochrone curve (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/haz-24/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/haz-24/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Make 24</h1>
       <p class="jc-intro">Combine the four numbers, once each, to reach the target. Tap a number, a sign and another number.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>Four numbers and a target, usually 24. You have to use all of them, each once, with the four operations.</dd></div>
+        <div><dt>What you'll discover</dt><dd>That sometimes the route goes through fractions or negative numbers even though the answer is a whole number.</dd></div>
+        <div><dt>The maths</dt><dd>Operations with whole numbers, integers and fractions; brackets; factorising the target (24 = 3 · 8 = 4 · 6 = 2 · 12).</dd></div>
+        <div><dt>Level and time</dt><dd>For everyone; the hard level, from 2nd ESO · 5 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="fes24" class="jc-app f24">
       <div class="dn-eines">
@@ -102,6 +113,18 @@
       <div class="f24-ajuda" id="f24-ajuda" role="status"></div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> On easy, solve five hands. Which factorisations of 24 did you use most?
+          <details><summary>Show the answer</summary><p>Almost always 3 · 8, 4 · 6 or 2 · 12: you look for one pair of numbers that makes one factor and another pair that makes the other. Thinking about the factors of the target is the strategy.</p></details></li>
+        <li><span class="jc-grau">Medium</span> Try 1, 5, 5, 5. Why is there no solution without fractions?
+          <details><summary>Show the answer</summary><p>Whole numbers don't get there. The solution is 5 · (5 − 1/5) = 5 · 24/5 = 24: you have to go through 1/5. The hard level only deals hands like that.</p></details></li>
+        <li><span class="jc-grau">Hard</span> Change the target to 10 and look for a hand with no whole-number solution but one with negatives.
+          <details><summary>Show the answer</summary><p>For example, a subtraction that goes negative and a multiplication that makes up for it: (2 − 7) · (1 − 3) = 10. Negatives are a route too.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>How to play</summary>
       <ul>
@@ -111,6 +134,38 @@
         <li>Every hand has a solution: the computer found one before dealing it.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+<h3>The possible hands</h3>
+<p>With cards from 1 to 13 and order not mattering, there are \(\binom{16}{4} = 1820\) different hands (combinations with repetition of 4 out of 13). Allowing fractions, 1362 can be solved and 458 can't; for example 1, 1, 1, 1 or 1, 1, 1, 2.</p>
+<h3>Why fractions are sometimes needed</h3>
+<p>With 1, 5, 5, 5 whole-number sums and products don't reach 24, but</p>
+\[5 \cdot \left(5 - \frac{1}{5}\right) = 5 \cdot \frac{24}{5} = 24.\]
+<p>The idea: 24 is not a multiple of 5, so you build \(\tfrac{24}{5}\) and multiply by 5. Likewise with 3, 3, 8, 8: \(8 \div \left(3 - \tfrac{8}{3}\right) = 8 \div \tfrac{1}{3} = 24\).</p>
+<h3>How the computer solves it</h3>
+<p>It tries every pair and operation, as in Numbers, but with 4 numbers the tree is small: \(\binom{4}{2} \cdot 6 \cdot \binom{3}{2} \cdot 6 \cdot 6 = 6 \cdot 6 \cdot 3 \cdot 6 \cdot 6 = 3888\) routes. For the easy level it keeps only hands solvable without leaving the whole numbers; for the hard level, those that can only be solved by leaving them.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>It's a card game played in many countries with an ordinary deck: four cards are turned over and whoever says a solution first wins.</p>
+      <p>Factorising the target is the same idea used to simplify fractions or to solve quadratic equations by trial.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/24_(puzzle)" target="_blank" rel="noopener" hreflang="en">24 (puzzle) (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://www.pagat.com/adders/24.html" target="_blank" rel="noopener" hreflang="en">24: rules and variants (Pagat)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/C%C3%A1lculo_mental" target="_blank" rel="noopener" hreflang="es">Cálculo mental (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://www.cangur.org/estalmat/20192021/cloenda/joc24_profe_0.doc" target="_blank" rel="noopener" hreflang="ca">El joc del 24: indicacions per al professorat (Estalmat Catalunya)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

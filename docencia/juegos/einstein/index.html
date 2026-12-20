@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/einstein/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/einstein/">
@@ -32,7 +32,7 @@
 <meta name="twitter:title" content="El acertijo de Einstein — Àlex Reyes">
 <meta name="twitter:description" content="Casas en fila, cada una con un color, una persona, una mascota… y unas cuantas pistas. Con lógica pura se puede saber quién vive en cada casa.">
 <meta name="twitter:image" content="https://alexreyes.es/og-image.jpg">
-<script defer src="/assets/js/zebra.js?v=202612162107"></script>
+<script defer src="/assets/js/zebra.js?v=202612201700"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://alexreyes.es/"},{"@type":"ListItem","position":2,"name":"Divulgación","item":"https://alexreyes.es/notas/"},{"@type":"ListItem","position":3,"name":"Juegos y curiosidades","item":"https://alexreyes.es/docencia/juegos/"},{"@type":"ListItem","position":4,"name":"El acertijo de Einstein","item":"https://alexreyes.es/docencia/juegos/einstein/"}]}</script>
 </head>
 <body>
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El acertijo de Einstein</h1>
       <p class="jc-intro">Rellena la tabla con las pistas. Las casas están en fila, numeradas de izquierda a derecha. Cada reto es nuevo y tiene una única solución.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Unas casas en fila, cada una con su color, su dueño, su mascota… y una lista de pistas. Hay que deducir qué va en cada casa. Cada reto se genera al momento y tiene una única solución.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>A ordenar la información en una tabla, a anotar lo seguro y lo imposible, y a encadenar deducciones.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Lógica, razonamiento por eliminación, tablas de doble entrada, combinatoria.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>3 casas para todos; 5 casas, desde 3.º de ESO · 15 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="zebra" class="jc-app zb">
       <div class="dn-eines">
@@ -95,6 +106,18 @@
       <p class="kb-msg" id="zb-msg" role="status"></p>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Resuelve un reto de 3 casas sin usar «Pista». ¿Qué pista has usado primero? ¿Por qué esa?
+          <details><summary>Ver la respuesta</summary><p>Las que dicen directamente una posición («en la casa del medio…», «en la primera…») o las que dejan fuera un extremo («justo a la izquierda de…»). Dan certezas desde el principio; las demás se apoyan en ellas.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Con 4 casas, cuando una pista dice «A vive justo a la izquierda de B», ¿qué casillas puedes tachar ya?
+          <details><summary>Ver la respuesta</summary><p>A no puede estar en la última casa y B no puede estar en la primera. Si además sabes dónde no está B, también sabes dónde no está A, y al revés.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Con 5 casas y 5 características, ¿cuántas tablas posibles hay? ¿Por qué no se puede resolver probando?
+          <details><summary>Ver la respuesta</summary><p>Cada característica se reparte de 5! = 120 maneras, así que hay 120⁵ ≈ 2,5 · 10¹⁰ combinaciones. Ni en una vida se prueban a mano: hay que deducir.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>De dónde viene</summary>
       <ul>
@@ -103,6 +126,37 @@
         <li>Cada reto de esta página se genera al momento: se elige una solución al azar y se añaden pistas hasta que la solución es única, y después se quitan las que sobran.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>El tamaño del problema</h3>
+      <p>Con \(n\) casas y \(m\) características, cada característica es una permutación de \(n\) valores: hay \((n!)^m\) tablas posibles. Para \(n = m = 5\), \(120^5 \approx 2{,}5\cdot 10^{10}\). Cada pista elimina una parte; el reto es elegir pistas que, juntas, dejen exactamente una.</p>
+      <h3>Tipos de pistas</h3>
+      <p>Cada pista es una restricción. Si \(p(x)\) es la casa del valor \(x\): «el inglés vive en la casa roja» es \(p(\text{inglés}) = p(\text{roja})\); «A justo a la izquierda de B» es \(p(B) = p(A) + 1\); «A al lado de B» es \(|p(A) - p(B)| = 1\). La primera mezcla dos características; las otras fijan distancias.</p>
+      <h3>Propagación</h3>
+      <p>La tabla de doble entrada guarda, para cada valor, las casas posibles. Cada pista recorta esos conjuntos: si \(p(B) = p(A)+1\), A no puede estar en la casa \(n\) y B no puede estar en la 1; y si A solo puede estar en \(\{2, 3\}\), B solo puede estar en \(\{3, 4\}\). Cuando un valor solo tiene una casa posible, se fija y se quita de las demás filas. Repetir esto resuelve la mayoría de los retos sin probar nada.</p>
+      <h3>Cómo se fabrican los retos</h3>
+      <p>La página elige una tabla al azar, genera pistas ciertas sobre ella y las va añadiendo hasta que un resolvedor encuentra una única solución. Después prueba a quitar cada pista: si la solución sigue siendo única sin ella, sobra. Lo que queda es un conjunto mínimo.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Un horario de exámenes, los turnos de un equipo o el reparto de aulas son acertijos de este tipo, con muchas más pistas. Los ordenadores los resuelven con la misma lógica, solo que más rápido.</p>
+      <p>Este acertijo es un buen ejemplo de bulo: no hay ninguna prueba de que lo inventara Einstein ni de que solo el 2 % de la gente sepa resolverlo.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Acertijo_de_la_cebra" target="_blank" rel="noopener" hreflang="es">Acertijo de la cebra (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Trencaclosques_de_l%C3%B2gica" target="_blank" rel="noopener" hreflang="ca">Trencaclosques de lògica (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Zebra_Puzzle" target="_blank" rel="noopener" hreflang="en">Zebra Puzzle (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

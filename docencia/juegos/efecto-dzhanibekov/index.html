@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/efecto-dzhanibekov/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/efecto-dzhanibekov/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El efecto Dzhanibékov</h1>
       <p class="jc-intro">Elige el eje alrededor del que empieza a girar el libro y mira si se mantiene.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Un libro que gira en el espacio, sin nada que lo toque. Alrededor de dos de sus ejes gira tan tranquilo; alrededor del tercero, da media vuelta cada cierto tiempo.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Que todo objeto tiene tres ejes de giro especiales, y por qué el del medio es inestable.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Momento de inercia, ejes principales, conservación de la energía y del momento angular, estabilidad.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 4.º de ESO, como experiencia; las ecuaciones de Euler, en la universidad · 10 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="dzhani" class="jc-app dz">
       <div class="dn-eines">
@@ -93,6 +104,18 @@
       <dl class="gl-dades" id="dz-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Pon el libro a girar alrededor de cada uno de los tres ejes. ¿Alrededor de cuál da volteretas?
+          <details><summary>Ver la respuesta</summary><p>Solo alrededor del eje intermedio. Alrededor del largo y del corto sigue girando igual: la pequeña perturbación inicial no crece.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Pruébalo en casa: lanza al aire un libro con una goma, o un móvil con funda, girando alrededor de cada eje. ¿Pasa lo mismo?
+          <details><summary>Ver la respuesta</summary><p>Sí. Girando alrededor del eje que atraviesa la portada o del que va a lo largo del lomo cae limpio; girando alrededor del eje intermedio (el que va de lado a lado de la tapa, paralelo a las líneas del texto) casi siempre da además media vuelta. Mejor encima de una cama.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> El satélite Explorer 1 (1958) giraba alrededor de su eje largo y, al perder energía por las antenas flexibles, acabó dando tumbos. ¿Alrededor de qué eje acaba girando un objeto que pierde energía?
+          <details><summary>Ver la respuesta</summary><p>Alrededor del de mayor momento de inercia (en el libro, el eje corto, el que atraviesa la portada). Con el momento angular fijo, la energía de rotación es \(L^2/(2I)\): es mínima cuando \(I\) es máxima, y ahí acaba un objeto que va perdiendo energía.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>La raqueta de tenis</summary>
       <ul>
@@ -102,6 +125,38 @@
         <li>Lo explican las ecuaciones de Euler del sólido rígido, del siglo XVIII. Si el objeto pierde energía, como le pasó al satélite Explorer 1 en 1958, solo queda estable el eje de mayor momento.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Los tres ejes principales</h3>
+      <p>Todo sólido rígido tiene tres ejes perpendiculares, los ejes principales, en los que el momento angular es simplemente \(L_i = I_i\omega_i\). Para un bloque de lados \(a, b, c\) y masa \(M\), por ejemplo, \(I_1 = \tfrac{M}{12}(b^2 + c^2)\), y así con los otros. El libro de la simulación tiene \(I_1 < I_2 < I_3\) (5, 10 y 13 en sus unidades): el eje largo es el de menor momento y el corto, el que atraviesa la portada, el de mayor.</p>
+      <h3>Las ecuaciones de Euler</h3>
+      <p>Sin fuerzas externas, en los ejes del propio libro, \[I_1\dot\omega_1 = (I_2 - I_3)\,\omega_2\omega_3,\quad I_2\dot\omega_2 = (I_3 - I_1)\,\omega_3\omega_1,\quad I_3\dot\omega_3 = (I_1 - I_2)\,\omega_1\omega_2.\] Leonhard Euler las escribió en 1765. Se conservan la energía \(E = \tfrac12\sum I_i\omega_i^2\) y el módulo del momento angular \(L^2 = \sum I_i^2\omega_i^2\).</p>
+      <h3>Estabilidad</h3>
+      <p>Supón que gira alrededor del eje 2 con velocidad \(\Omega\) y que \(\omega_1\), \(\omega_3\) son pequeños. Derivando y sustituyendo, \[\ddot\omega_1 = \frac{(I_2 - I_3)(I_1 - I_2)}{I_1 I_3}\,\Omega^2\,\omega_1.\] Si \(I_2\) es el intermedio, el coeficiente es positivo y \(\omega_1\) crece de forma exponencial, con ritmo \(\Omega\sqrt{(I_2 - I_1)(I_3 - I_2)/(I_1 I_3)}\) (para el libro, \(0{,}48\,\Omega\)): el libro se voltea. Si el eje es el mayor o el menor, el coeficiente es negativo y la perturbación solo oscila.</p>
+      <h3>Por qué vuelve</h3>
+      <p>El movimiento sigue, en el espacio de \((\omega_1, \omega_2, \omega_3)\), la intersección de dos elipsoides: el de energía constante y el de \(L^2\) constante. Cerca del eje intermedio esas curvas pasan de un lado al otro, y por eso el libro da media vuelta, vuelve a girar casi bien un rato y repite, de forma periódica. Si pierde energía con \(L\) fijo, la energía \(L^2/(2I)\) baja hasta el mínimo, que corresponde al eje de \(I\) máximo.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Los ingenieros de satélites tienen muy en cuenta este efecto desde el Explorer 1: un satélite que se estabiliza girando debe hacerlo alrededor del eje de mayor momento de inercia, o llevar sistemas que corrijan el giro.</p>
+      <p>Los saltadores de trampolín y las gimnastas lo aprovechan sin saberlo: con un pequeño movimiento de brazos durante un mortal, el giro alrededor del eje intermedio les añade un tirabuzón.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Teorema_del_eje_intermedio" target="_blank" rel="noopener" hreflang="es">Teorema del eje intermedio</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Elipsoide_de_Poinsot" target="_blank" rel="noopener" hreflang="es">Elipsoide de Poinsot</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Moment_d%27in%C3%A8rcia" target="_blank" rel="noopener" hreflang="ca">Moment d'inèrcia</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Tennis_racket_theorem" target="_blank" rel="noopener" hreflang="en">Tennis racket theorem</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

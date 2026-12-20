@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/cromos/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/cromos/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Omplir l'àlbum de cromos</h1>
       <p class="jc-intro">Compra sobres de 5 cromos fins a omplir l'àlbum, o simula mil àlbums de cop i mira quant costa cadascun.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Quants sobres cal comprar per omplir un àlbum? Al principi gairebé tots els cromos són nous; al final, gairebé tots surten repetits. Omple'l tu o simula mil àlbums de cop.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Per què els últims cromos costen tant, quants en calen de mitjana i quant ajuda canviar els repetits.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Probabilitat, esperança, suma de fraccions, sèrie harmònica, logaritme neperià, simulació.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 2n d'ESO; l'esperança, a BTL · 10 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="cromos" class="jc-app cm">
       <div class="dn-eines">
@@ -98,6 +109,18 @@
       </div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Amb un àlbum de 50 cromos, quan ja en tens 49, quants cromos hauràs de comprar de mitjana per aconseguir l'últim?
+          <details><summary>Veure la resposta</summary><p>50: cada cromo té una probabilitat d'1/50 de ser el que falta, així que de mitjana calen 50 intents (10 sobres).</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Prem «Simula 1000 àlbums» amb 50 cromos. Quants cromos costa de mitjana omplir-lo? Quants sobres?
+          <details><summary>Veure la resposta</summary><p>Uns 225 cromos: 50 · (1 + 1/2 + … + 1/50) ≈ 225, és a dir, uns 45 sobres. Més de quatre vegades la mida de l'àlbum.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Què costa més, la primera meitat de l'àlbum o la segona?
+          <details><summary>Veure la resposta</summary><p>La segona, amb molta diferència: els primers 25 cromos en costen uns 34 i els 25 últims, uns 191. És el que passa quan cada èxit fa més difícil el següent.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Els comptes</summary>
       <ul>
@@ -107,6 +130,36 @@
         <li>Aquest càlcul suposa que tots els cromos surten igual de sovint i que no se n'intercanvien. Intercanviar repetits amb amics ho abarateix moltíssim.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>Per etapes</h3>
+      <p>Divideix la col·lecció en etapes: l'etapa \(k\) comença quan tens \(k\) cromos diferents i acaba quan aconsegueixes el següent. A cada compra, la probabilitat d'un de nou és \(p_k = \tfrac{n - k}{n}\). El nombre de compres de l'etapa segueix una distribució geomètrica, amb mitjana \(\tfrac{1}{p_k} = \tfrac{n}{n - k}\).</p>
+      <h3>La mitjana total</h3>
+      <p>Per la linealitat de l'esperança, \[E[T] = \sum_{k=0}^{n-1}\frac{n}{n - k} = n\left(1 + \frac12 + \cdots + \frac1n\right) = n\,H_n.\] El nombre harmònic \(H_n\) creix com \(\ln n + \gamma + \tfrac{1}{2n}\), amb \(\gamma \approx 0{,}5772\) (la constant d'Euler-Mascheroni). Per a \(n = 50\), \(H_{50} \approx 4{,}499\) i \(E[T] \approx 225\).</p>
+      <h3>Quant varia</h3>
+      <p>Les etapes són independents i la variància d'una geomètrica és \(\tfrac{1 - p}{p^2}\), així que \[\operatorname{Var}(T) = \sum_{k=0}^{n-1}\frac{1 - p_k}{p_k^2} < n^2\sum_{j=1}^{n}\frac1{j^2} < \frac{\pi^2}{6}n^2.\] La desviació típica és de l'ordre d'\(1{,}28\,n\): per a 50 cromos, uns 60. Per això hi ha àlbums que s'omplen amb 150 cromos i d'altres que en necessiten 350.</p>
+      <h3>Amb amics</h3>
+      <p>Si \(m\) amics col·leccionen junts i es canvien els repetits, el total que cal per omplir els \(m\) àlbums és aproximadament \(n(\ln n + (m - 1)\ln\ln n)\), molt menys que \(m\) vegades \(n\ln n\). Cadascun s'estalvia la major part del cost dels últims cromos.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Les col·leccions de joguines en ous sorpresa, els sobres de cartes o les «caixes de botí» dels videojocs es basen en aquest compte: els últims premis fan gastar molt més.</p>
+      <p>Els informàtics fan servir el mateix càlcul per saber quantes proves a l'atzar calen per provar tots els casos d'un programa, o quantes persones s'han d'enquestar per trobar totes les respostes possibles.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Problema_del_coleccionista_de_cupones" target="_blank" rel="noopener" hreflang="es">Problema del coleccionista de cupones</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Coupon_collector%27s_problem" target="_blank" rel="noopener" hreflang="en">Coupon collector's problem</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

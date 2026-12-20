@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/viajante/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/viajante/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El viajante de comercio</h1>
       <p class="jc-intro">Toca el mapa para poner ciudades y compara el vecino más cercano, la mejora deshaciendo cruces y la mejor ruta posible.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Un viajante tiene que visitar varias ciudades y volver a casa recorriendo la menor distancia posible. Pones las ciudades en el mapa y comparas tres métodos: ir siempre a la más cercana, deshacer cruces y probar todas las rutas.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Por qué un problema tan fácil de explicar es tan difícil de resolver, y cómo se consiguen buenas rutas sin probarlas todas.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Combinatoria (factoriales), distancias, algoritmos aproximados, crecimiento exponencial.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 3.º de ESO · 15 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="viatjant" class="jc-app vj">
       <div class="dn-accions">
@@ -93,6 +104,18 @@
       <dl class="gl-dades" id="vj-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Pon 8 ciudades al azar y compara la ruta del vecino más cercano con la mejor. ¿Cuánto más larga es?
+          <details><summary>Ver la respuesta</summary><p>Suele ser entre un 10 % y un 25 % más larga. El vecino más cercano empieza bien, pero al final le quedan ciudades lejanas y tiene que dar vueltas largas para recogerlas.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Dibuja una ruta que se cruce y aplica «Deshacer cruces». ¿Por qué una ruta con un cruce nunca es la mejor?
+          <details><summary>Ver la respuesta</summary><p>Si dos tramos AB y CD se cruzan, cambiarlos por AC y BD (o AD y BC) da una ruta más corta: en los dos triángulos que se forman, un lado es más corto que la suma de los otros dos (desigualdad triangular).</p></details></li>
+        <li><span class="jc-grau">Difícil</span> ¿Cuántas rutas distintas hay con 10 ciudades? ¿Y con 20? ¿Por qué el botón de probarlas todas solo deja pocas ciudades?
+          <details><summary>Ver la respuesta</summary><p>Con n ciudades hay (n − 1)!/2 rutas: 9!/2 = 181 440 con 10 y 19!/2 ≈ 6 · 10¹⁶ con 20. A mil millones por segundo, las de 20 tardarían casi dos años.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Un problema difícil</summary>
       <ul>
@@ -102,6 +125,37 @@
         <li>Con métodos muy refinados se han resuelto exactamente casos enormes: en 2006, uno de 85 900 ciudades con el programa Concorde.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Cuántas rutas hay</h3>
+      <p>Con \(n\) ciudades, una ruta cerrada es un orden de visita. Fijando la ciudad de salida quedan \((n-1)!\) órdenes, y cada ruta se cuenta dos veces (en un sentido y en el otro): \[\frac{(n-1)!}{2}\] rutas. Con 5 ciudades, 12; con 10, 181 440; con 20, unos \(6\cdot 10^{16}\). El factorial crece más deprisa que cualquier potencia \(a^n\).</p>
+      <h3>Por qué un cruce nunca es óptimo</h3>
+      <p>Si los tramos \(AB\) y \(CD\) se cortan en un punto \(P\), por la desigualdad triangular \(AC \le AP + PC\) y \(BD \le BP + PD\). Sumando, \(AC + BD \le AB + CD\), con igualdad solo si los puntos están alineados. Cambiar los dos tramos (y recorrer al revés el trozo de en medio) acorta la ruta. Esa operación es el <em>2-opt</em>.</p>
+      <h3>Vecino más cercano y garantías</h3>
+      <p>El vecino más cercano no tiene una garantía fija: hay mapas en los que su ruta es tan larga como se quiera respecto a la mejor (crece como \(\log n\)). El algoritmo de Christofides (1976) garantiza, si las distancias cumplen la desigualdad triangular, una ruta como mucho 1,5 veces la óptima.</p>
+      <h3>P frente a NP</h3>
+      <p>Comprobar que una ruta mide menos de \(L\) es fácil; encontrarla parece difícil. El problema del viajante es NP-difícil: si se encontrara un algoritmo que lo resolviera siempre en tiempo polinómico, se resolverían a la vez miles de problemas, y se respondería a «¿P = NP?», uno de los problemas del milenio del Instituto Clay.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Las empresas de reparto, los autobuses escolares y los robots que taladran placas resuelven cada día versiones de este problema. Ahorrar un 5 % de kilómetros es mucho dinero y mucho combustible.</p>
+      <p>También sale en lugares inesperados: ordenar las piezas del ADN o planificar las observaciones de un telescopio.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Problema_del_viajante" target="_blank" rel="noopener" hreflang="es">Problema del viajante (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Problema_del_viatjant_de_comer%C3%A7" target="_blank" rel="noopener" hreflang="ca">Problema del viatjant de comerç (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Travelling_salesman_problem" target="_blank" rel="noopener" hreflang="en">Travelling salesman problem (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

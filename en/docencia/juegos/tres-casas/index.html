@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/tres-casas/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/tres-casas/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">The three utilities</h1>
       <p class="jc-intro">Draw the nine connections with no crossings. First on the plane, then on the torus.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>Three houses and three utilities (water, electricity and gas). You have to join each house to all three without the lines crossing. First on a flat sheet; then on a torus, the surface of a doughnut.</dd></div>
+        <div><dt>What you'll discover</dt><dd>That some drawings are impossible on the plane and that you can prove it by counting faces, vertices and edges. And that on another surface the answer changes.</dd></div>
+        <div><dt>The maths</dt><dd>Planar graphs, Euler's formula V − E + F = 2, inequalities, topology.</dd></div>
+        <div><dt>Level and time</dt><dd>From 2nd ESO; the proof, from 4th ESO · 15 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="cases" class="jc-app cs" data-tab="pla">
       <div class="dn-eines">
@@ -91,6 +102,18 @@
       <dl class="gl-dades" id="cs-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> On the plane, try all nine connections. What's the most you can manage without crossing?
+          <details><summary>Show the answer</summary><p>Eight. The ninth is always trapped: the missing house is inside a region whose boundary doesn't touch the utility it still needs. You can reach 8 in many ways, never 9.</p></details></li>
+        <li><span class="jc-grau">Medium</span> Switch to the torus. Use the edges of the rectangle, which are glued to the opposite side. How many lines have to cross an edge?
+          <details><summary>Show the answer</summary><p>One is enough. On the torus, the plane's 8-line drawing is completed by letting the ninth line leave through one side and come back in through the opposite one, like a video game where you exit on the right and reappear on the left.</p></details></li>
+        <li><span class="jc-grau">Hard</span> Five points, each joined to all the others (10 lines). Is it possible on the plane? Use the same count as the page.
+          <details><summary>Show the answer</summary><p>No. With V = 5 and E = 10, Euler would give F = 7. Each region has at least 3 sides and each line separates two regions: 2 · 10 ≥ 3 · 7, that is, 20 ≥ 21. False. It's K₅, the other graph in Kuratowski's theorem.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Why it cannot be done on the plane</summary>
       <ul>
@@ -101,6 +124,38 @@
         <li>On a torus the formula is V − E + F = 0 and the count no longer forbids it: it can be done on a mug with a handle.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>Euler's formula for planar graphs</h3>
+      <p>If a connected graph with \(V\) vertices and \(E\) edges is drawn on the plane without crossings, it divides the plane into \(F\) regions (counting the outside one), and \[V - E + F = 2.\] It's proved by induction on the edges: a tree has \(E = V-1\) and \(F = 1\); each new edge that closes a cycle splits a region in two, adding 1 to \(E\) and 1 to \(F\).</p>
+      <h3>K₃,₃ isn't planar</h3>
+      <p>For \(K_{3,3}\), \(V = 6\) and \(E = 9\), so \(F = 5\). Each region is bounded by a cycle, and in \(K_{3,3}\) cycles alternate houses and utilities, so they have even length: at least 4. Counting edges around the region boundaries, each edge is counted twice: \[2E \ge 4F \;\Rightarrow\; 18 \ge 20,\] which is false. There's no planar drawing.</p>
+      <h3>Nor is K₅</h3>
+      <p>With \(V=5\), \(E=10\): \(F=7\), and each region has at least 3 sides: \(2\cdot 10 \ge 3\cdot 7\), \(20\ge 21\), false. In general, a simple planar graph with \(V\ge 3\) satisfies \(E \le 3V-6\), and if it has no triangles, \(E\le 2V-4\).</p>
+      <h3>Kuratowski and the torus</h3>
+      <p>Kuratowski (1930): a graph is planar if and only if it contains no subdivision of \(K_5\) or \(K_{3,3}\). On a surface with \(g\) handles the formula becomes \(V - E + F = 2 - 2g\). On the torus (\(g=1\)) it gives \(F = 3\) for \(K_{3,3}\), and \(18 \ge 12\) rules nothing out: there it can be done.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>Circuit boards are printed in layers because many circuits aren't planar: wherever a hidden K₃,₃ appears, you need a bridge or an extra layer. Designing chips is, in part, solving this puzzle.</p>
+      <p>The same kind of count (vertices, edges and faces) works for polyhedra, footballs and maps of a country divided into regions.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Three_utilities_problem" target="_blank" rel="noopener" hreflang="en">Three utilities problem (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Problema_de_los_tres_servicios" target="_blank" rel="noopener" hreflang="es">Problema de los tres servicios (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Graf_bipartit_complet" target="_blank" rel="noopener" hreflang="ca">Graf bipartit complet (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Graf_pla" target="_blank" rel="noopener" hreflang="ca">Graf pla (Viquipèdia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

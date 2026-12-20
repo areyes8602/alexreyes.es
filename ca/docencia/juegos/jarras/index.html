@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/jarras/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/jarras/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Les gerres d'aigua</h1>
       <p class="jc-intro">Tria un repte i aconsegueix la quantitat exacta en una de les dues gerres.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Dues gerres sense marques, per exemple de 3 i 5 litres, una aixeta i un desguàs. Omplint, buidant i passant aigua d'una a l'altra cal aconseguir una quantitat exacta.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Quines quantitats es poden mesurar i quines no, i que la resposta la dona el màxim comú divisor.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Màxim comú divisor, combinacions ax + by, identitat de Bézout, cerca del camí més curt.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 1r d'ESO; Bézout, des de 4t · 10 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="gerres" class="jc-app gr">
       <div class="dn-eines">
@@ -92,6 +103,18 @@
       <dl class="gl-dades" id="gr-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Fes el repte 3 · 5 → 4. Quants passos necessites? És millor començar per la gerra petita o per la gran?
+          <details><summary>Veure la resposta</summary><p>Començant per la de 5: omplir B, B → A, buidar A, B → A, omplir B, B → A; en queden 4 a B. Són 6 passos. Començant per la de 3 en surten 8. «Solució més curta» ho confirma.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Prova el repte 6 · 9 → 4. Per què no surt mai?
+          <details><summary>Veure la resposta</summary><p>Tot el que es pot tenir en una gerra és un múltiple de 3, el m.c.d. de 6 i 9: omplir suma 6 o 9, buidar els resta i passar no canvia el total. 4 no és múltiple de 3.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Per al repte 7 · 11 → 2, busca enters x i y amb 7x + 11y = 2 abans de tocar les gerres. Què et diuen x i y?
+          <details><summary>Veure la resposta</summary><p>Per exemple, 7 · 5 − 11 · 3 = 2: omplir la de 7 cinc vegades i buidar la d'11 tres vegades, abocant sempre de la petita a la gran. També val 11 · 4 − 7 · 6 = 2, al revés.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Quines quantitats es poden mesurar</summary>
       <ul>
@@ -102,6 +125,37 @@
         <li>Niccolò Tartaglia ja va plantejar al segle XVI repartir 8 litres en dues parts iguals amb gerres de 5 i 3.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>El que es pot mesurar</h3>
+      <p>Amb gerres de \(a\) i \(b\) litres, l'aigua total que hi ha a les dues només canvia en omplir (suma \(a\) o \(b\)) o en buidar (resta el que hi havia, que al seu torn s'havia obtingut així). Per tant qualsevol quantitat que aparegui és de la forma \[ax + by,\qquad x, y \in \mathbb{Z}.\] Si \(d = \mathrm{mcd}(a,b)\), \(d\) divideix \(ax+by\): només es poden mesurar múltiples de \(d\).</p>
+      <h3>La identitat de Bézout</h3>
+      <p>Al revés també és cert: existeixen enters \(x, y\) amb \(ax + by = d\). Es troben amb l'algorisme d'Euclides cap enrere. Per exemple, amb 7 i 11: \(11 = 7 + 4\), \(7 = 4 + 3\), \(4 = 3 + 1\), i desfent, \(1 = 2\cdot 11 - 3\cdot 7\). Multiplicant per \(c\) s'obté qualsevol múltiple de \(d\).</p>
+      <h3>Una estratègia que sempre funciona</h3>
+      <p>Si \(\mathrm{mcd}(a,b)=1\) i \(a&lt;b\): omple la petita, aboca-la a la gran i, cada vegada que la gran s'ompli, buida-la. Els residus que queden a la gran són \(a, 2a, 3a, \dots \pmod b\), i com que \(a\) i \(b\) no tenen factors comuns, recorren tots els valors de 0 a \(b-1\). En algun moment apareix la quantitat buscada.</p>
+      <h3>El camí més curt</h3>
+      <p>Cada estat és una parella \((A, B)\) de continguts; n'hi ha com a molt \((a+1)(b+1)\). Des de \((0,0)\) es proven les sis accions, després les sis de cada estat nou, etc. (cerca en amplada). El primer estat que conté la quantitat és a la distància mínima. És el que fa el botó «Solució més curta».</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>És el que fa qui cuina sense got mesurador, o un farmacèutic amb dues mesures: combinar recipients coneguts. I és el mateix càlcul que hi ha darrere dels engranatges i dels cicles que es repeteixen.</p>
+      <p>La identitat de Bézout és una peça de la criptografia RSA: serveix per calcular la clau privada.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Identitat_de_B%C3%A9zout" target="_blank" rel="noopener" hreflang="ca">Identitat de Bézout (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Identidad_de_B%C3%A9zout" target="_blank" rel="noopener" hreflang="es">Identidad de Bézout (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Water_pouring_puzzle" target="_blank" rel="noopener" hreflang="en">Water pouring puzzle (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

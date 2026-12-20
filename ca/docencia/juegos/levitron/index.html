@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/levitron/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/levitron/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El levitró</h1>
       <p class="jc-intro">Tria quantes volanderes porta i a quina velocitat gira, i deixa-la anar. Si no sura, el missatge diu per què.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Una baldufa amb un imant que sura a l'aire sobre una base imantada, sense fils ni trampes. Només funciona si pesa el just i gira a la velocitat adequada.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Per què amb imants quiets és impossible surar de manera estable, i com el gir de la baldufa se salta aquesta prohibició.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Força magnètica i pes, equilibri estable i inestable, energia potencial, giroscopi, decaïment exponencial.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 4t d'ESO, com a experiència; l'equilibri i l'energia, a BTL · 15 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="levitron" class="jc-app lv">
       <div class="dn-eines">
@@ -91,6 +102,18 @@
       <canvas class="jc-cv jc-graf" id="lv-gr" width="900" height="220"></canvas>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Amb el gir a 30 voltes/s, prova tots els pesos. Amb quantes volanderes sura?
+          <details><summary>Veure la resposta</summary><p>Amb 4, 5, 6 o 7. Amb 3 o menys puja a una alçada on no s'aguanta pels costats i surt disparada cap enfora; amb 8 o més l'imant no pot amb ella i cau sobre la base. La franja verda del dibuix mostra que la zona bona és molt estreta.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Amb 5 volanderes, busca el gir més lent i el més ràpid amb què sura.
+          <details><summary>Veure la resposta</summary><p>La finestra de gir va de 15 a 35 voltes per segon. Per sota, la baldufa no és prou giroscòpica, s'inclina i es capgira. Per sobre, el seu imant no té temps de seguir la direcció del camp i també cau.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Deixa-la anar a 30 voltes/s i cronometra quant sura. L'aire redueix el gir a la meitat cada 28 segons. Hi quadra?
+          <details><summary>Veure la resposta</summary><p>El gir baixa de manera exponencial, \(\omega = 30\,e^{-t/40}\) voltes/s, i cau en passar de 15: \(t = 40 \ln 2 \approx 28\) s. Amb 35 voltes/s aguanta \(40 \ln(35/15) \approx 34\) s. És el mateix càlcul que el del període de semidesintegració.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Com sura</summary>
       <ul>
@@ -102,6 +125,38 @@
         <li>El camp de la base es calcula com el d'un imant en forma d'anell. Les xifres (alçades, finestra de gir) són de la simulació, no d'una joguina concreta.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>El teorema d'Earnshaw</h3>
+      <p>Un imant petit amb moment magnètic \(\vec\mu\) fix en un camp \(\vec B\) té energia \(U = -\vec\mu\cdot\vec B + mgz\). Cada component de \(\vec B\) compleix l'equació de Laplace, \(\nabla^2 B_i = 0\), de manera que \(U\) també: una funció harmònica no té mínims, només punts de sella. Samuel Earnshaw ho va demostrar el 1842: amb imants (o càrregues) quiets no hi ha equilibri estable.</p>
+      <h3>El gir canvia les regles</h3>
+      <p>Si la baldufa gira de pressa, el seu eix segueix la direcció del camp (com un giroscopi que precessa al voltant de \(\vec B\)), amb l'imant en sentit contrari al de la base. Aleshores l'energia és \[U = \mu\,|\vec B| + mgz,\] i \(|\vec B|\) no és harmònica: pot tenir un mínim. Per això el gir ha de ser dins d'una finestra: prou ràpid perquè la baldufa no es capgiri i prou lent perquè el seu eix pugui seguir el camp (a la simulació, de 15 a 35 voltes/s).</p>
+      <h3>La finestra d'alçades</h3>
+      <p>A prop de l'eix de la base, si \(B(z)\) és el camp a l'eix, \[|\vec B|(\rho, z) \approx B(z) + \frac{\rho^2}{4}\left(\frac{B'(z)^2}{2B(z)} - B''(z)\right).\] La baldufa és en equilibri on \(\mu |B'(z)| = mg\). És estable cap amunt i cap avall si \(B'' > 0\), i cap als costats si \(B'^2 > 2BB''\). Les dues condicions alhora només es compleixen en una franja estreta d'alçades, i per això el pes ha de ser el just: amb 4 a 7 volanderes, la baldufa de la simulació sura entre 37 i 39 mm.</p>
+      <h3>La frenada de l'aire</h3>
+      <p>El fregament de l'aire és proporcional a la velocitat de gir, de manera que \(\omega(t) = \omega_0 e^{-t/\tau}\), amb \(\tau = 40\) s a la simulació. La baldufa cau quan \(\omega\) baixa del mínim: \(t = \tau \ln(\omega_0/\omega_{\min})\). Michael Berry va explicar tota aquesta física el 1996.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Els trens de levitació magnètica no poden quedar-se surant amb imants fixos, pel mateix teorema: fan servir electroimants que es corregeixen milers de vegades per segon, o les corrents dels superconductors.</p>
+      <p>Hi ha una altra manera de saltar-se el teorema: els materials diamagnètics, com l'aigua, són repel·lits pels imants. Amb un imant molt potent es va fer surar una granota viva (Andre Geim i Michael Berry, 1997), i Geim va guanyar anys després el Nobel per una altra feina, el grafè.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Teorema_d%27Earnshaw" target="_blank" rel="noopener" hreflang="ca">Teorema d'Earnshaw</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Levitaci%C3%B3_magn%C3%A8tica" target="_blank" rel="noopener" hreflang="ca">Levitació magnètica</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Teorema_de_Earnshaw" target="_blank" rel="noopener" hreflang="es">Teorema de Earnshaw</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Levitron" target="_blank" rel="noopener" hreflang="en">Levitron</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

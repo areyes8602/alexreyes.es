@@ -14,12 +14,15 @@ Uso:
     # i després, com sempre: add_hreflang.py, add_og_tags.py, add_jsonld.py, build_sitemap.py
 """
 import re
+import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import jocs_guia  # noqa: E402  (la guia comuna de cada pàgina)
 PREFIX = {"es": "", "ca": "/ca", "en": "/en"}
 BASE = "https://alexreyes.es"
-V = "202612192015"
+V = "202612201700"
 
 T = {
     "es": {
@@ -5334,6 +5337,18 @@ def fitxes(lang):
     return [(n[k], [(sl, *f[sl]) for sl in sls]) for k, sls in SECCIONS]
 
 
+FITXA_AULA = {"es": "Práctica de aula", "ca": "Pràctica d'aula", "en": "Classroom worksheet"}
+
+
+def fitxa_aula(lang, slug):
+    """La marca de les pàgines que porten pràctica d'aula en PDF (Àlex, 20/12/2026: que es vegi a la targeta)."""
+    if slug not in jocs_guia.CLASSE:
+        return ""
+    return (f'<span class="jc-fitxa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>'
+            f'<path d="M14 3v5h5M9 13h6M9 17h4"/></svg>{FITXA_AULA[lang]}</span>')
+
+
 def targetes(lang, nivell="h2"):
     p = PREFIX[lang]
     out = []
@@ -5341,7 +5356,7 @@ def targetes(lang, nivell="h2"):
         cards = "".join(
             f'<a class="jc-card" href="{p}/docencia/juegos/{s}/" data-niv="{NIVELLS[s]}">'
             f'<svg class="jc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONES_JOCS[s]}</svg>'
-            f'<span class="jc-nom">{nom}</span><span class="jc-sub">{sub}</span><span class="jc-desc">{desc}</span><span class="jc-niv">{NOMS_SECCIONS[lang][NIVELLS[s]]}</span></a>'
+            f'<span class="jc-nom">{nom}</span><span class="jc-sub">{sub}</span><span class="jc-desc">{desc}</span><span class="jc-niv">{NOMS_SECCIONS[lang][NIVELLS[s]]}{fitxa_aula(lang, s)}</span></a>'
             for s, nom, sub, desc in items)
         out.append(f'<section class="jc-seccio" id="sec-{clau}"><{nivell}>{titol} <span class="jc-n">{len(items)}</span></{nivell}><div class="jc-cards">{cards}</div></section>')
     return "\n".join(out)
@@ -5370,6 +5385,7 @@ def lang_sw(path, lang):
 
 def pagina(lang, path, titol, desc, migues, cos, extra_head=""):
     t = T[lang]
+    cos = jocs_guia.aplica(lang, path, cos)
     nav, peu = xrom(lang)
     nav = re.sub(r'(<div class="lang-sw">\s*).*?(\s*</div>)', lambda m: m.group(1) + lang_sw(path, lang) + m.group(2), nav, count=1, flags=re.S)
     url = f"{BASE}{PREFIX[lang]}{path}"
@@ -5605,7 +5621,7 @@ def divulgacio_fulls(lang):
         cards = "".join(
             f'<a class="jc-card" href="{p}/docencia/juegos/{s}/" data-niv="{NIVELLS[s]}">'
             f'<svg class="jc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONES_JOCS[s]}</svg>'
-            f'<span class="jc-nom">{nom}</span><span class="jc-sub">{sub}</span><span class="jc-desc">{desc}</span><span class="jc-niv">{ns[NIVELLS[s]]}</span></a>'
+            f'<span class="jc-nom">{nom}</span><span class="jc-sub">{sub}</span><span class="jc-desc">{desc}</span><span class="jc-niv">{ns[NIVELLS[s]]}{fitxa_aula(lang, s)}</span></a>'
             for s, nom, sub, desc in items)
         out.append(
             f'        <div class="arx-pag dv-pan" id="dv-{k}" data-id="{k}" hidden>\n'

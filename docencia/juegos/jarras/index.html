@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/jarras/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/jarras/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Las jarras de agua</h1>
       <p class="jc-intro">Elige un reto y consigue la cantidad exacta en una de las dos jarras.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Dos jarras sin marcas, por ejemplo de 3 y 5 litros, un grifo y un desagüe. Llenando, vaciando y pasando agua de una a otra hay que conseguir una cantidad exacta.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Qué cantidades se pueden medir y cuáles no, y que la respuesta la da el máximo común divisor.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Máximo común divisor, combinaciones ax + by, identidad de Bézout, búsqueda del camino más corto.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 1.º de ESO; Bézout, desde 4.º · 10 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="gerres" class="jc-app gr">
       <div class="dn-eines">
@@ -93,6 +104,18 @@
       <dl class="gl-dades" id="gr-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Haz el reto 3 · 5 → 4. ¿Cuántos pasos necesitas? ¿Es mejor empezar por la jarra pequeña o por la grande?
+          <details><summary>Ver la respuesta</summary><p>Empezando por la de 5: llenar B, B → A, vaciar A, B → A, llenar B, B → A; quedan 4 en B. Son 6 pasos. Empezando por la de 3 salen 8. «Solución más corta» lo confirma.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Prueba el reto 6 · 9 → 4. ¿Por qué no sale nunca?
+          <details><summary>Ver la respuesta</summary><p>Todo lo que se puede tener en una jarra es un múltiplo de 3, el m.c.d. de 6 y 9: llenar suma 6 o 9, vaciar los resta y pasar no cambia el total. 4 no es múltiplo de 3.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Para el reto 7 · 11 → 2, busca enteros x e y con 7x + 11y = 2 antes de tocar las jarras. ¿Qué te dicen x e y?
+          <details><summary>Ver la respuesta</summary><p>Por ejemplo, 7 · 5 − 11 · 3 = 2: llenar la de 7 cinco veces y vaciar la de 11 tres veces, echando siempre de la pequeña a la grande. También vale 11 · 4 − 7 · 6 = 2, al revés.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Qué cantidades se pueden medir</summary>
       <ul>
@@ -103,6 +126,37 @@
         <li>Niccolò Tartaglia ya planteó en el siglo XVI repartir 8 litros en dos partes iguales con jarras de 5 y 3.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Lo que se puede medir</h3>
+      <p>Con jarras de \(a\) y \(b\) litros, el agua total que hay en las dos cambia solo al llenar (suma \(a\) o \(b\)) o al vaciar (resta lo que había, que a su vez se obtuvo así). Por tanto cualquier cantidad que aparezca es de la forma \[ax + by,\qquad x, y \in \mathbb{Z}.\] Si \(d = \mathrm{mcd}(a,b)\), \(d\) divide a \(ax+by\): solo se pueden medir múltiplos de \(d\).</p>
+      <h3>La identidad de Bézout</h3>
+      <p>Al revés también es cierto: existen enteros \(x, y\) con \(ax + by = d\). Se encuentran con el algoritmo de Euclides hacia atrás. Por ejemplo, con 7 y 11: \(11 = 7 + 4\), \(7 = 4 + 3\), \(4 = 3 + 1\), y deshaciendo, \(1 = 2\cdot 11 - 3\cdot 7\). Multiplicando por \(c\) se obtiene cualquier múltiplo de \(d\).</p>
+      <h3>Una estrategia que siempre funciona</h3>
+      <p>Si \(\mathrm{mcd}(a,b)=1\) y \(a&lt;b\): llena la pequeña, échala en la grande y, cada vez que la grande se llene, vacíala. Los restos que quedan en la grande son \(a, 2a, 3a, \dots \pmod b\), y como \(a\) y \(b\) no tienen factores comunes, recorren todos los valores de 0 a \(b-1\). En algún momento aparece la cantidad buscada.</p>
+      <h3>El camino más corto</h3>
+      <p>Cada estado es una pareja \((A, B)\) de contenidos; hay como mucho \((a+1)(b+1)\). Desde \((0,0)\) se prueban las seis acciones, después las seis de cada estado nuevo, etc. (búsqueda en anchura). El primer estado que contiene la cantidad está a la mínima distancia. Es lo que hace el botón «Solución más corta».</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Es lo que hace quien cocina sin vaso medidor, o un farmacéutico con dos medidas: combinar recipientes conocidos. Y es el mismo cálculo que hay detrás de los engranajes y de los ciclos que se repiten.</p>
+      <p>La identidad de Bézout es una pieza de la criptografía RSA: sirve para calcular la clave privada.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Identidad_de_B%C3%A9zout" target="_blank" rel="noopener" hreflang="es">Identidad de Bézout (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Identitat_de_B%C3%A9zout" target="_blank" rel="noopener" hreflang="ca">Identitat de Bézout (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Water_pouring_puzzle" target="_blank" rel="noopener" hreflang="en">Water pouring puzzle (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612192259">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/elefante-rampa/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/elefante-rampa/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El caminante de la rampa</h1>
       <p class="jc-intro">Un elefante de madera baja solo una rampa de 5 cm de alto y 35 cm de largo. Tiene un pie detrás del otro: el de delante va fijo al cuerpo y el de detrás cuelga de un eje y se balancea suelto. Las dos suelas son trozos de un mismo arco, con un solo centro de curvatura (la cruz azul).</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Un elefante de madera que baja solo por una rampa, a pasitos y haciendo tic tac. No tiene motor ni muelle: lo mueve la gravedad, y la forma de los pies hace el resto.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Cómo un tentetieso se convierte en caminante, por qué solo avanza mientras tiene los pies separados y de dónde sale la energía que pierde en cada golpe.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Centro de masas y centro de curvatura, equilibrio estable, plano inclinado, energía potencial, choques, velocidad media.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 3.º de ESO, como experiencia; la energía y el plano inclinado, en 4.º y BTL · 15 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="elefant" class="jc-app ef">
       <canvas class="jc-cv" id="el-cv" width="900" height="640"></canvas>
@@ -88,6 +99,18 @@
       <dl class="gl-dades" id="el-dades"></dl>
       <canvas class="jc-cv jc-graf" id="el-gr" width="900" height="200"></canvas>
     </div>
+
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Suéltalo y cuenta los golpes de madera durante 10 segundos (activa el sonido). ¿Cuántos pasos da? ¿Cuánto dura cada uno?
+          <details><summary>Ver la respuesta</summary><p>Unos 22 golpes, es decir, unos 11 pasos: cada paso tiene dos golpes (tic al separarse los pies hasta el tope, tac al juntarse) y dura unos 0,9 s.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Mira la velocidad media y el recorrido. ¿Cuánto avanza en cada paso? ¿Cuánto tarda en bajar toda la rampa?
+          <details><summary>Ver la respuesta</summary><p>Va a unos 1,8 cm/s, así que cada paso avanza unos 1,6 cm. La rampa mide unos 35 cm: baja entera en unos 20 segundos y unos 21 pasos.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Pon la cámara lenta y mira las franjas de abajo. ¿En qué momentos avanza de verdad el juguete?
+          <details><summary>Ver la respuesta</summary><p>Solo mientras los pies están separados (las franjas azules): desde que el apoyo llega al talón del pie suelto hasta que el pie fijo aterriza más abajo. El resto del tiempo se mece adelante y atrás sobre las suelas, que es un vaivén que va y vuelve.</p></details></li>
+      </ol>
+    </section>
 
     <details class="dn-regles">
       <summary>Cómo anda</summary>
@@ -102,6 +125,36 @@
         <li>La simulación es un modelo propio, de perfil: cada punto de las suelas que toca la rampa hace de muelle con roce. Sigue la descripción del pato andador de Christian Ucke (2012) y el modelo de Leine, Glocker y Van Campen (2003). Las medidas (pies de 3,4 cm, separación máxima de 1 cm, disco de 10 cm) salen del juguete; el peso de cada pieza es estimado.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Un tentetieso</h3>
+      <p>Cuando los pies están juntos, las dos suelas forman un solo arco de radio \(R\) (en el juguete, unos 8,6 cm). Al rodar sin deslizar sobre un plano, el centro de curvatura \(C\) del arco se mantiene a altura \(R\) sobre el plano. Si el centro de masas \(G\) está a una distancia \(h < R\) por debajo de \(C\) y el cuerpo se inclina un ángulo \(\varphi\), su altura es \(R - h\cos\varphi\), mínima en \(\varphi = 0\): el equilibrio es estable y el juguete se mece. Para oscilaciones pequeñas, con momento de inercia \(I_G\) respecto de \(G\), \[T = 2\pi\sqrt{\frac{I_G + m(R - h)^2}{mgh}}.\]</p>
+      <h3>En la rampa</h3>
+      <p>En una rampa de ángulo \(\gamma\) (aquí \(\tan\gamma = 5/35\), unos 8,1°), el equilibrio se desplaza: el juguete se queda inclinado un ángulo \(\varphi_0\) con \(h\sin\varphi_0 = R\sin\gamma\), que solo existe si \(R\sin\gamma < h\). Si la rampa es demasiado empinada, no hay equilibrio y se va apoyando cada vez más delante.</p>
+      <h3>El paso</h3>
+      <p>El pie de detrás cuelga de un eje cerca de \(G\) y se puede abrir hasta un tope. Al rodar hacia atrás sobre el arco, el apoyo llega al final de ese pie; allí el pie se frena, pero el cuerpo sigue girando por inercia y los pies se separan (tic). El tentetieso vuelve hacia delante con los pies abiertos y el pie de delante aterriza más abajo; el de detrás queda libre y la gravedad lo lleva contra el fijo (tac). Solo en ese tramo con los pies abiertos el apoyo avanza rampa abajo; el resto es un vaivén de ida y vuelta.</p>
+      <h3>El balance de energía</h3>
+      <p>Cada paso de longitud \(s\) baja el centro de masas \(s\sin\gamma\): con \(s \approx 1{,}6\) cm, unos 2,3 mm. Esa energía potencial, \(mg\,s\sin\gamma\), se pierde en los dos choques inelásticos de los pies y en el roce de las suelas. Por eso hay una ventana de pendientes: con poca pendiente, lo que gana no cubre lo que pierde y se queda meciéndose; con mucha, se desboca. El modelo sigue la descripción de Christian Ucke (2012) y el de Leine, Glocker y Van Campen (2003).</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Los «caminantes pasivos» de los laboratorios de robótica andan rampa abajo sin motor ni control, solo con la gravedad y la forma de las piernas. Estudiarlos ayudó a hacer robots que gastan mucha menos energía al andar.</p>
+      <p>Nosotros también aprovechamos algo parecido: al andar, la pierna que avanza se balancea casi como un péndulo, y por eso andar a nuestro ritmo natural cansa menos que ir más despacio o más deprisa.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Pla_inclinat" target="_blank" rel="noopener" hreflang="ca">Pla inclinat</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Passive_dynamics" target="_blank" rel="noopener" hreflang="en">Passive dynamics</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

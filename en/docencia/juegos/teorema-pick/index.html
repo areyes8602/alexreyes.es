@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/teorema-pick/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/teorema-pick/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Pick's theorem</h1>
       <p class="jc-intro">Drag the vertices on the grid and compare the two counts.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>A polygon with its corners on the points of a grid. You can work out its area without measuring anything: just count points.</dd></div>
+        <div><dt>What you'll discover</dt><dd>That two numbers, the points inside and the points on the boundary, are enough to know the area of any such polygon, however odd its shape.</dd></div>
+        <div><dt>The maths</dt><dd>Areas of polygons, triangles and rectangles; a formula you test on many cases before you believe it.</dd></div>
+        <div><dt>Level and time</dt><dd>1st and 2nd ESO · 10 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="pick" class="jc-app pk">
       <div class="dn-eines">
@@ -89,6 +100,18 @@
       <dl class="gl-dades" id="pk-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> Draw a triangle with no points inside and no boundary points other than its three corners. What is its area?
+          <details><summary>Show the answer</summary><p>Half a square: I = 0 and B = 3, so A = 0 + 3/2 − 1 = 1/2. Every triangle like that has the same area, however long and thin it is.</p></details></li>
+        <li><span class="jc-grau">Medium</span> Build a polygon with area 5 and no points inside.
+          <details><summary>Show the answer</summary><p>With I = 0 the formula gives A = B/2 − 1, so you need B = 12 points on the boundary. For example, a 1 × 5 rectangle: 12 boundary points, none inside, area 5.</p></details></li>
+        <li><span class="jc-grau">Hard</span> Can you draw an equilateral triangle with all three corners on the grid?
+          <details><summary>Show the answer</summary><p>No. By Pick, the area of a grid triangle is a whole number or half of one. But an equilateral triangle with side l has area (√3/4)·l², and l² is a whole number (by Pythagoras), so the area would be irrational. Both can't be true.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>The formula</summary>
       <ul>
@@ -98,6 +121,51 @@
         <li>Nothing like it exists in space: there are tetrahedra with vertices on a 3D grid, no grid points inside or on the edges, and volume as large as you like (Reeve tetrahedra).</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+<h3>What it says</h3>
+<p>If a polygon without holes has its corners on grid points, with \(I\) points inside and \(B\) on the boundary, its area is</p>
+\[A = I + \frac{B}{2} - 1.\]
+<p>The proof takes four steps: show that the formula behaves like area when shapes are glued together, check it on rectangles, then on right triangles, then on any triangle and any polygon.</p>
+<h3>1. The formula adds up like area</h3>
+<p>Write \(f(P) = I + \tfrac{B}{2} - 1\). Glue two polygons \(P_1\) and \(P_2\) along a common side that passes through \(k\) grid points, counting both ends. The \(k-2\) points in the middle stop being boundary points and become interior ones, and the two ends stay on the boundary but were counted twice:</p>
+\[I = I_1 + I_2 + (k-2), \qquad B = B_1 + B_2 - 2k + 2.\]
+<p>Substituting,</p>
+\[f(P) = I_1 + I_2 + k - 2 + \frac{B_1 + B_2}{2} - k + 1 - 1 = f(P_1) + f(P_2).\]
+<p>So \(f\) adds when you glue and, for the same reason, subtracts when you cut a piece off. It is enough to check the formula on simple pieces.</p>
+<h3>2. Rectangles</h3>
+<p>An \(a \times b\) rectangle with its sides on the grid has \(I = (a-1)(b-1)\) and \(B = 2(a+b)\):</p>
+\[f = ab - a - b + 1 + a + b - 1 = ab.\]
+<h3>3. Right triangles and any triangle</h3>
+<p>The diagonal splits the rectangle into two equal right triangles. Since \(f\) adds, \(2f(T) = ab\) and \(f(T) = ab/2\), which is its area. Any grid triangle is its bounding rectangle minus at most three right triangles (and sometimes a rectangle): since \(f\) also subtracts, it holds for every triangle.</p>
+<h3>4. Any polygon</h3>
+<p>Every polygon can be cut into triangles with corners at its own corners, by joining them with interior diagonals. Gluing the triangles back one by one, the formula holds for the whole polygon.</p>
+<h3>When it stops working</h3>
+<p>It fails with holes: a polygon with \(h\) holes satisfies \(A = I + \tfrac{B}{2} - 1 + h\) (each hole “takes” a \(-1\)). And in space there is nothing like it: Reeve's tetrahedron, with corners \((0,0,0)\), \((1,0,0)\), \((0,1,0)\) and \((1,1,r)\), contains no grid points other than its corners, yet its volume is \(r/6\), as large as you like. Counting points does not tell you the volume.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>For the classroom</h2>
+      <p>One lesson for 1st and 2nd ESO to discover the formula instead of being given it: count points on drawn shapes, find the rule with tables, challenges on the grid and a shape with a hole where the formula fails.</p>
+      <p class="jc-pdfs"><a class="btn btn-secondary" href="classroom-worksheet.pdf" download>Classroom worksheet (PDF)</a> <a class="btn btn-secondary" href="classroom-worksheet-solutions.pdf" download>Solutions (PDF)</a></p>
+      <h2>In real life</h2>
+      <p>To measure areas on maps and plans, surveyors use transparent sheets with a grid of dots: count the dots that fall inside and multiply by the area each dot stands for. Same idea: count instead of measure.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Pick%27s_theorem" target="_blank" rel="noopener" hreflang="en">Pick's theorem (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://www.pbs.org/video/proving-picks-theorem-ejh5sm/" target="_blank" rel="noopener" hreflang="en">Proving Pick's Theorem (PBS Infinite Series)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Teorema_de_Pick" target="_blank" rel="noopener" hreflang="es">Teorema de Pick (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://www.uab.cat/Document/FM_Pick.pdf" target="_blank" rel="noopener" hreflang="ca">La característica d'Euler. La fórmula de Pick (Fes Matemàtiques!, UAB)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

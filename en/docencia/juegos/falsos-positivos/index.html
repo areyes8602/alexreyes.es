@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/falsos-positivos/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/falsos-positivos/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">False positives</h1>
       <p class="jc-intro">Change how many people are ill and how good the test is. Each dot is one person out of a thousand.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>A medical test that is right 90 % of the time comes back positive. What's the probability you're ill? Often a lot less than it seems. Here you can see it by counting people.</dd></div>
+        <div><dt>What you'll discover</dt><dd>Why most positives are false for rare diseases, and how everything changes when the test is repeated.</dd></div>
+        <div><dt>The maths</dt><dd>Conditional probability, Bayes' theorem, two-way tables, percentages, tree diagrams.</dd></div>
+        <div><dt>Level and time</dt><dd>From 3rd ESO by counting; Bayes, in 1st BTL · 15 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="bayes" class="jc-app by">
       <div class="by-ctl">
@@ -95,6 +106,18 @@
       <dl class="gl-dades" id="by-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> With 1 % ill, sensitivity 90 % and specificity 95 %, show only the positives. What fraction are really ill?
+          <details><summary>Show the answer</summary><p>Out of 1000 people: 9 ill people test positive and so do about 50 healthy ones. Of 59 positives, only 9 are ill: 15 %.</p></details></li>
+        <li><span class="jc-grau">Medium</span> Repeat the test on the positives. What fraction of those who test positive twice are ill?
+          <details><summary>Show the answer</summary><p>Of the 9 ill people, about 8 test positive again; of the 50 healthy ones, about 2.5. Now it's 8/10.5 ≈ 76 %, provided the two tests' errors are independent.</p></details></li>
+        <li><span class="jc-grau">Hard</span> Raise the ill to 10 % with the same test. What fraction of the positives are ill now?
+          <details><summary>Show the answer</summary><p>Out of 1000 people: 100 ill, of whom 90 test positive, and 900 healthy, of whom 45 test positive. 90/135 ≈ 67 %. The same test is worth far more where the disease is common.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Why it happens</summary>
       <ul>
@@ -105,6 +128,41 @@
         <li>Counting people, instead of multiplying percentages, makes the problem much easier to understand. That is what the drawing does.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>The four cells</h3>
+      <p>With prevalence \(\pi_0\) (the fraction who are ill), sensitivity \(s = P(+ \mid I)\) and specificity \(e = P(- \mid H)\), in a population of \(N\) people there are \(N\pi_0 s\) true positives, \(N(1 - \pi_0)(1 - e)\) false positives, \(N\pi_0(1 - s)\) false negatives and \(N(1 - \pi_0)e\) true negatives. Counting in that table is all you need.</p>
+      <h3>Bayes' theorem</h3>
+      <p>The positive predictive value is the fraction of positives who are ill: \[P(I \mid +) = \frac{P(+ \mid I)\,P(I)}{P(+)} = \frac{s\,\pi_0}{s\,\pi_0 + (1 - e)(1 - \pi_0)}.\] With \(\pi_0 = 0.01\), \(s = 0.9\), \(e = 0.95\): \(\tfrac{0.009}{0.009 + 0.0495} \approx 0.154\). If \(\pi_0\) is much smaller than \(1 - e\), false positives dominate the denominator.</p>
+      <h3>The odds form</h3>
+      <p>Written with odds, Bayes is a multiplication: \[\frac{P(I \mid +)}{P(H \mid +)} = \frac{s}{1 - e}\cdot\frac{\pi_0}{1 - \pi_0}.\] The factor \(\tfrac{s}{1 - e}\) is the test's likelihood ratio (here, 18). Prior odds of \(\tfrac{1}{99}\) become \(\tfrac{18}{99} \approx 0.18\), that is, 15 %. Repeating the test (with independent errors) multiplies by 18 again: \(\tfrac{324}{99} \approx 3.3\), 77 %.</p>
+      <h3>What the picture doesn't say</h3>
+      <p>That the two tests fail independently is a strong assumption: if a healthy person tests positive for some reason (another illness, a substance), the same test tends to fail again. That's why confirmation uses a different test.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>For the classroom</h2>
+      <p>One lesson for 4th ESO or BTL with a table of 10,000 people: how many positives are real, what happens when the test is repeated or the disease is more common and, in BTL, Bayes' formula.</p>
+      <p class="jc-pdfs"><a class="btn btn-secondary" href="classroom-worksheet.pdf" download>Classroom worksheet (PDF)</a> <a class="btn btn-secondary" href="classroom-worksheet-solutions.pdf" download>Solutions (PDF)</a></p>
+      <h2>In real life</h2>
+      <p>That's why mass screening for rare diseases is always confirmed with a second, different test before a diagnosis is given.</p>
+      <p>The same mistake turns up in court cases (the «prosecutor's fallacy»), spam filters and systems that detect fraud or recognise faces: a very reliable system looking for something very rare raises lots of false alarms.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Base_rate_fallacy" target="_blank" rel="noopener" hreflang="en">Base rate fallacy</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Teorema_de_Bayes" target="_blank" rel="noopener" hreflang="es">Teorema de Bayes</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Teorema_de_Bayes" target="_blank" rel="noopener" hreflang="ca">Teorema de Bayes</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Fal%C2%B7l%C3%A0cia_del_fiscal" target="_blank" rel="noopener" hreflang="ca">Fal·làcia del fiscal</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

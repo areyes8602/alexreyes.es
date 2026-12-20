@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/cadena/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/cadena/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Cadena</h1>
       <p class="jc-intro">Surt un nombre i després operacions, una darrere l'altra. Fes-les de cap i escriu el resultat al final.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Surt un nombre i després operacions, una darrere l'altra, a un ritme fix. Cal portar el compte de memòria i escriure el resultat al final.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Que la dificultat no és a cada operació, que són fàcils, sinó a no perdre el nombre que portes.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Operacions encadenades, operacions inverses, càlcul mental.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Per a tothom · 2 minuts per cadena</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="cadena" class="jc-app cd" data-fase="inici">
       <div class="dn-eines">
@@ -99,6 +110,18 @@
       <ol class="cd-passos" id="cd-passos"></ol>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Juga en normal amb 8 operacions i un ritme de 2,5 s. Després puja a 12 operacions. Què costa més, més operacions o més rapidesa?
+          <details><summary>Veure la resposta</summary><p>Per a la majoria, la rapidesa: amb més operacions només cal aguantar, però si el ritme és alt no hi ha temps d'acabar-ne una abans que arribi la següent.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Quan fallis, mira els passos amb «Veure el resultat» i busca on t'has equivocat. És al principi o al final?
+          <details><summary>Veure la resposta</summary><p>Moltes vegades és en una operació en què el nombre canvia de desena o de centena (per exemple, 47 + 8), o just després d'una divisió. Són els punts on convé anar més a poc a poc.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Una cadena comença en un nombre, fa × 3, + 6, la meitat i − 3, i acaba en 9. En quin nombre començava?
+          <details><summary>Veure la resposta</summary><p>Es desfà al revés amb les operacions inverses: 9 + 3 = 12, el doble 24, − 6 = 18, entre 3 = 6. Començava en 6.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Nivells</summary>
       <ul>
@@ -107,6 +130,39 @@
         <li>Per jugar a classe: projecta-ho amb un ritme lent i que cadascú escrigui el resultat a la llibreta.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+<h3>Una cadena és una composició de funcions</h3>
+<p>Cada pas és una funció: \(f_1(x) = x + 7\), \(f_2(x) = 3x\), \(f_3(x) = x/2\)… i el resultat final és la composició</p>
+\[r = f_n(\cdots f_2(f_1(x_0))\cdots) = (f_n \circ \cdots \circ f_1)(x_0).\]
+<p>Per saber d'on es partia, s'apliquen les inverses en l'ordre contrari:</p>
+\[x_0 = (f_1^{-1} \circ \cdots \circ f_n^{-1})(r).\]
+<p>És la mateixa regla que quan et treus els mitjons i les sabates: el que et vas posar l'últim és el primer que et treus. I és el que es fa quan s'aïlla la incògnita: \(\tfrac{3x + 6}{2} - 3 = 9\) es desfà sumant 3, multiplicant per 2, restant 6 i dividint entre 3.</p>
+<h3>Per què tots els nombres són naturals</h3>
+<p>El generador tria cada operació mirant el nombre que hi ha en aquell moment: només divideix si la divisió és exacta i no resta més del que hi ha. Així el resultat intermedi no surt mai dels naturals de l'1 al 200, i la dificultat és al ritme, no als comptes.</p>
+<h3>La memòria de treball</h3>
+<p>El cap pot tenir alhora molt poques dades «en ús». Una cadena obliga a guardar-ne una sola, el nombre actual, i a substituir-la cada pocs segons. Per això ajuda dir-lo en veu baixa: repetir-lo el manté viu mentre es llegeix l'operació següent.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>És el que es fa quan es suma una compra mentre es van passant els productes, o quan es porta el compte dels punts en un joc.</p>
+      <p>Desfer una cadena amb les operacions inverses és exactament el que es fa quan s'aïlla la incògnita d'una equació.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Composici%C3%B3_de_funcions" target="_blank" rel="noopener" hreflang="ca">Composició de funcions (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Composici%C3%B3n_de_funciones" target="_blank" rel="noopener" hreflang="es">Composición de funciones (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Function_composition" target="_blank" rel="noopener" hreflang="en">Function composition (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/caos/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/caos/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El juego del caos</h1>
       <p class="jc-intro">Desde un punto cualquiera, elige un vértice al azar y avanza una fracción r del camino hacia él. Marca el punto y repite. Con un triángulo y r = 1/2, el azar dibuja un fractal.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Un juego de azar con una regla muy simple: elige un vértice al azar y avanza hacia él una fracción del camino. Repítelo miles de veces y, en vez de una nube de puntos sin orden, sale un dibujo perfecto.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Por qué el azar puede dibujar una figura exacta, y cómo cambia esa figura con el número de vértices, la fracción y una pequeña regla extra.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Probabilidad, semejanza y homotecias, fracciones, polígonos regulares, número áureo.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 2.º de ESO; la explicación, en BTL · 10 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="caos" class="jc-app cs">
       <div class="dn-eines">
@@ -97,6 +108,18 @@
       <dl class="gl-dades"><div><dt>Puntos</dt><dd id="cs-n">0</dd></div></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Con el triángulo y r = 0,50, pulsa «+10 000». ¿Cae algún punto dentro del gran hueco central? ¿Por qué?
+          <details><summary>Ver la respuesta</summary><p>No, ninguno (salvo los primeros, que no se dibujan). Un punto del triángulo va a parar a una de las tres copias a la mitad de tamaño que tocan los vértices, y el hueco central no está en ninguna de ellas.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Cambia a 4 vértices con r = 0,50. ¿Qué sale? Ahora activa «No repetir el mismo vértice».
+          <details><summary>Ver la respuesta</summary><p>Sin la regla, el cuadrado se llena entero, sin ningún dibujo: las cuatro copias a la mitad tapan el cuadrado justo. Con la regla, faltan algunos saltos y aparece un fractal con huecos.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Con 5 vértices, prueba r = 0,50 y después r ≈ 0,618. ¿Cuál queda más nítido?
+          <details><summary>Ver la respuesta</summary><p>Con 0,50 las cinco copias se solapan y sale un dibujo borroso. Con 0,618 (el número áureo menos 1) las copias se tocan sin pisarse y sale un copo de pentágonos muy nítido.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Qué pasa</summary>
       <ul>
@@ -106,6 +129,40 @@
         <li>Puedes tocar el lienzo para elegir el punto de partida. Los primeros puntos no se dibujan: da igual dónde empieces.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Cada salto es una homotecia</h3>
+      <p>Avanzar una fracción \(r\) hacia el vértice \(V_i\) es aplicar \[f_i(P) = V_i + (1 - r)(P - V_i),\] una homotecia de centro \(V_i\) y razón \(s = 1 - r\). Con \(r = \tfrac12\), cada \(f_i\) reduce el triángulo a la mitad y lo pega en una esquina. El triángulo de Sierpinski \(S\) es exactamente la figura que cumple \[S = f_1(S) \cup f_2(S) \cup f_3(S).\]</p>
+      <h3>Por qué el azar acierta</h3>
+      <p>Las \(f_i\) acercan los puntos: \(|f_i(P) - f_i(Q)| = s\,|P - Q|\). Por el teorema del punto fijo de Banach (versión de Hutchinson, 1981), hay una única figura compacta \(S\) que cumple la ecuación de arriba, y cualquier punto se le acerca: después de \(n\) saltos, la distancia a \(S\) es como mucho \(s^n\) veces la inicial. Con \(s = \tfrac12\), tras 20 saltos el error es menor que una millonésima. Por eso no se dibujan los primeros puntos y da igual dónde empieces. Y como los vértices se eligen al azar, el punto acaba pasando cerca de todas las partes de \(S\).</p>
+      <h3>La fracción justa</h3>
+      <p>Para un polígono regular de \(n\) lados, las \(n\) copias se tocan sin solaparse cuando la razón vale \[s = \frac{1}{2\left(1 + \sum_{k=1}^{\lfloor n/4\rfloor} \cos\frac{2\pi k}{n}\right)}.\] Para \(n = 3\) y \(n = 4\) da \(s = \tfrac12\) (\(r = 0{,}5\)); para \(n = 5\), \(s = \tfrac{1}{1 + \varphi} \approx 0{,}382\), es decir \(r = \tfrac{1}{\varphi} \approx 0{,}618\); para \(n = 6\), \(s = \tfrac13\) y \(r = \tfrac23\).</p>
+      <h3>El cuadrado se llena</h3>
+      <p>Con el cuadrado y \(r = \tfrac12\), las cuatro mitades cubren el cuadrado justo, así que la figura que cumple la ecuación es el cuadrado entero. La regla de no repetir vértice cambia el juego: ya no se aplican todas las composiciones \(f_i \circ f_j\), sino solo las que tienen \(i \ne j\), y faltan trozos del cuadrado.</p>
+      <h3>Dimensión</h3>
+      <p>Si las \(n\) copias no se solapan, la dimensión es \(D = \dfrac{\log n}{\log(1/s)}\): \(\log 3/\log 2 \approx 1{,}585\) para el triángulo, \(\log 5/\log(1+\varphi) \approx 1{,}672\) para el pentágono y \(\log 6/\log 3 \approx 1{,}631\) para el hexágono.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Con esta idea (aplicar al azar varias transformaciones) Michael Barnsley dibujó en 1988 un helecho muy realista con solo cuatro reglas. Es una forma de comprimir imágenes.</p>
+      <p>En estadística y en física se usan métodos parecidos, de Monte Carlo, para explorar todas las posibilidades a base de pasos aleatorios.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Sistema_iterativo_de_funciones" target="_blank" rel="noopener" hreflang="es">Sistema iterativo de funciones (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Sistema_de_funcions_iterades" target="_blank" rel="noopener" hreflang="ca">Sistema de funcions iterades (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Triangle_de_Sierpi%C5%84ski" target="_blank" rel="noopener" hreflang="ca">Triangle de Sierpiński (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Chaos_game" target="_blank" rel="noopener" hreflang="en">Chaos game (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

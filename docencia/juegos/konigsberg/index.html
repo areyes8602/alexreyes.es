@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/konigsberg/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/konigsberg/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Los puentes de Königsberg</h1>
       <p class="jc-intro">En Königsberg había siete puentes que unían las dos orillas del río, una isla y otra porción de tierra. ¿Se puede dar un paseo que cruce cada puente exactamente una vez?</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Siete puentes, cuatro trozos de tierra y una pregunta de 1736: ¿se puede pasear cruzando cada puente una sola vez? La página tiene más dibujos para hacer «sin levantar el lápiz» y un modo para construir tus propios grafos.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Que la respuesta no depende del dibujo sino de contar: cuántas líneas salen de cada punto. Así nació la teoría de grafos.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Grafos: vértices, aristas y grado; números pares e impares; razonar por qué algo es imposible.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 1.º de ESO · 10 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="konigsberg" class="jc-app kb">
       <div class="dn-eines">
@@ -96,6 +107,18 @@
       <p class="kb-euler" id="kb-euler" role="status"></p>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Elige «La casa (sin levantar el lápiz)». Cuenta el grado de cada vértice antes de empezar. ¿Desde qué puntos se puede salir?
+          <details><summary>Ver la respuesta</summary><p>Las dos esquinas de abajo tienen grado 3 y el resto, grado par (4, 4 y 2). Hay que salir de una esquina de abajo y se acaba en la otra. Si sales de arriba, siempre te queda una línea suelta.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Elige «El cuadrado con diagonales». ¿Se puede? ¿Cuántas veces, como mínimo, tienes que levantar el lápiz?
+          <details><summary>Ver la respuesta</summary><p>No se puede: las cuatro esquinas tienen grado 3. Cada trazo continuo «arregla» como mucho dos vértices impares (el de salida y el de llegada), así que hacen falta 4 / 2 = 2 trazos: hay que levantar el lápiz una vez.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Vuelve a Königsberg y, con «Construir», añade un solo puente para que el paseo sea posible. ¿Hay más de una manera?
+          <details><summary>Ver la respuesta</summary><p>Sí: el puente nuevo tiene que unir dos de las cuatro tierras de grado impar. Esas dos pasan a ser pares y quedan exactamente dos impares, que son la salida y la llegada. Hay seis parejas posibles.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>La idea de Euler</summary>
       <ul>
@@ -105,6 +128,43 @@
         <li>En Königsberg las cuatro tierras tienen grado impar (3, 3, 5 y 3): no se puede. Con «Construir» puedes añadir un puente y ver que con uno más ya sale.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>El teorema de Euler</h3>
+      <p>Un <em>grafo</em> es un conjunto de vértices unidos por aristas. El <em>grado</em> \(d(v)\) de un vértice es el número de aristas que salen de él. Un <em>camino euleriano</em> recorre cada arista exactamente una vez.</p>
+      <p><strong>Teorema.</strong> Un grafo conexo tiene un camino euleriano si y solo si tiene 0 o 2 vértices de grado impar. Con 0 es un circuito (acaba donde empieza); con 2, empieza en uno y acaba en el otro.</p>
+      <h3>Por qué es necesario</h3>
+      <p>Si un vértice no es ni la salida ni la llegada, cada vez que el camino pasa por él usa dos aristas: una para entrar y otra para salir. Su grado es par. Solo la salida y la llegada pueden tener grado impar.</p>
+      <h3>Por qué es suficiente</h3>
+      <p>Si todos los grados son pares, sal de cualquier vértice y anda sin repetir aristas: solo te puedes quedar atascado en la salida, porque en cualquier otro vértice, si has entrado, queda una arista para salir. Si quedan aristas sin usar, alguna toca el circuito; empieza allí otro circuito y «empálmalo» en el primero. Se repite hasta usarlas todas (algoritmo de Hierholzer). Con dos vértices impares, se añade una arista ficticia entre ellos, se hace el circuito y se quita.</p>
+      <h3>Una consecuencia: el lema de las manos</h3>
+      <p>Cada arista suma 1 al grado de sus dos extremos, así que \[\sum_v d(v) = 2\,|A|.\] La suma es par, y por tanto el número de vértices de grado impar siempre es par. Por eso nunca hay exactamente un vértice impar.</p>
+      <p>En Königsberg los grados son 5, 3, 3 y 3: cuatro impares. Hacen falta al menos 4/2 = 2 paseos, o un puente más.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>Para clase</h2>
+      <p>Una sesión de 1.º a 3.º de ESO: dibujar cuatro grafos sin levantar el lápiz, contar grados, descubrir la regla de Euler, arreglar Königsberg con puentes nuevos y razonar con apretones de manos.</p>
+      <p class="jc-pdfs"><a class="btn btn-secondary" href="practica-aula.pdf" download>Práctica de aula (PDF)</a> <a class="btn btn-secondary" href="practica-aula-soluciones.pdf" download>Soluciones (PDF)</a></p>
+      <h2>En la vida real</h2>
+      <p>Un camión de la basura, una barredora o un repartidor que tiene que pasar por todas las calles de un barrio resuelve este problema: si hay cruces de grado impar, alguna calle se repite sí o sí, y el arte está en repetir las mínimas.</p>
+      <p>Los grafos están detrás de los mapas del móvil, de las redes sociales y de las redes eléctricas. Todo empezó con este paseo.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Problema_de_los_puentes_de_K%C3%B6nigsberg" target="_blank" rel="noopener" hreflang="es">Problema de los puentes de Königsberg (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Els_set_ponts_de_K%C3%B6nigsberg" target="_blank" rel="noopener" hreflang="ca">Els set ponts de Königsberg (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Cam%C3%AD_euleri%C3%A0" target="_blank" rel="noopener" hreflang="ca">Camí eulerià (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Seven_Bridges_of_K%C3%B6nigsberg" target="_blank" rel="noopener" hreflang="en">Seven Bridges of Königsberg (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

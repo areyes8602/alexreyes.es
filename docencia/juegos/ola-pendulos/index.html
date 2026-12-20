@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/ola-pendulos/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/ola-pendulos/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">La ola de péndulos</h1>
       <p class="jc-intro">Ponlos en marcha y mira qué figuras forman. Puedes verlos desde arriba o de lado, ir más deprisa o mover el tiempo a mano.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Quince péndulos de longitudes un poco distintas, colgados en fila y soltados a la vez. Forman serpientes, ondas, dos filas, tres grupos… y al minuto vuelven a estar alineados.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Cómo el periodo de un péndulo depende de su longitud, y cómo unos simples desfases dibujan figuras que parecen moverse.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Periodo del péndulo, raíz cuadrada, fracciones, fase y desfase, mínimo común múltiplo.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 2.º de ESO, como experiencia; el periodo del péndulo, en 4.º de ESO · 10 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="ola" class="jc-app ol">
       <div class="dn-eines">
@@ -93,6 +104,18 @@
       <dl class="gl-dades" id="ol-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Ponlos en marcha y fíjate en el reloj. ¿En qué segundo forman dos filas? ¿Y tres grupos? ¿Cuándo vuelven a estar todos alineados?
+          <details><summary>Ver la respuesta</summary><p>Dos filas a los 30 s; tres grupos a los 20 s y otra vez a los 40 s; todos alineados a los 60 s. En 60 s el primero hace 51 oscilaciones y el último 65, todas enteras.</p></details></li>
+        <li><span class="jc-grau">Medio</span> El primer péndulo hace 51 oscilaciones en 60 s. ¿Cuánto mide? (Usa \(T = 2\pi\sqrt{L/g}\) con g = 9,81 m/s².)
+          <details><summary>Ver la respuesta</summary><p>T = 60/51 ≈ 1,176 s y L = g · (T/2π)² ≈ 0,344 m, unos 34 cm. El último, con 65 oscilaciones, mide unos 21 cm. Para hacer el triple de oscilaciones haría falta un péndulo nueve veces más corto.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> ¿Cuántas oscilaciones ha hecho el octavo péndulo a los 30 s? ¿Y el noveno? ¿Por qué quedan en filas opuestas?
+          <details><summary>Ver la respuesta</summary><p>El octavo hace 58 en 60 s, así que 29 en 30 s: está donde empezó. El noveno hace 59, así que 29,5: media oscilación, en el lado contrario. Los pares y los impares quedan en dos filas.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Cómo está hecho</summary>
       <ul>
@@ -102,6 +125,37 @@
         <li>Es un montaje clásico de demostración en las facultades de física. En el real, el rozamiento hace que las figuras se vayan apagando.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>El periodo de un péndulo</h3>
+      <p>Para oscilaciones pequeñas, un péndulo de longitud \(L\) cumple \(\ddot\theta = -\frac gL\,\theta\), que es un movimiento armónico simple con periodo \[T = 2\pi\sqrt{\frac Lg}.\] No depende ni de la masa ni (si el ángulo es pequeño) de la amplitud: lo observó Galileo. Despejando, \(L = g\,(T/2\pi)^2\).</p>
+      <h3>El diseño</h3>
+      <p>Se elige un ciclo de \(\tau = 60\) s y se hace que el péndulo número \(n\) (de 0 a 14) dé exactamente \(N_n = 51 + n\) oscilaciones en ese tiempo: \(T_n = \tau/N_n\) y \[L_n = g\left(\frac{\tau}{2\pi N_n}\right)^2.\] Los péndulos van de 34,4 cm a 21,2 cm. Cada uno tiene ángulo \(\theta_n(t) = A\cos(2\pi N_n t/\tau)\).</p>
+      <h3>Las figuras</h3>
+      <p>Dos péndulos vecinos se desfasan \(\Delta\varphi(t) = 2\pi t/\tau\), que crece con el tiempo. Cuando \(t = \tau\,p/q\) (una fracción irreducible del ciclo), las fases de todos los péndulos solo toman \(q\) valores distintos, y los péndulos forman \(q\) grupos: dos filas a \(t = 30\) s (\(\frac12\)), tres grupos a 20 y 40 s (\(\frac13\), \(\frac23\)), cuatro a 15 y 45 s… Entre esos momentos, el desfase que va creciendo a lo largo de la fila se ve como una onda que viaja, aunque cada péndulo solo oscila en su sitio.</p>
+      <h3>El reencuentro</h3>
+      <p>Todos vuelven a estar alineados cuando cada uno ha hecho un número entero de oscilaciones, es decir, cuando \(t\) es múltiplo común de todos los periodos. Con periodos \(60/51, 60/52, \dots, 60/65\) s, el primer tiempo que es múltiplo de todos es 60 s. En un montaje real el ángulo no es tan pequeño y el periodo crece un poco con la amplitud, por eso las figuras se van emborronando.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Las luces de Navidad que parecen correr por un cable no se mueven: se encienden con un desfase, igual que estos péndulos. Y las ruedas de los coches que en las películas parecen girar hacia atrás son el mismo efecto con el ritmo de la cámara.</p>
+      <p>Al afinar una guitarra se oyen batidos: dos cuerdas casi iguales se desfasan y vuelven a coincidir, y el sonido sube y baja de volumen. Cuanto más lentos son los batidos, más cerca está la afinación.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/P%C3%A8ndol_matem%C3%A0tic" target="_blank" rel="noopener" hreflang="ca">Pèndol matemàtic</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Moviment_harm%C3%B2nic_simple" target="_blank" rel="noopener" hreflang="ca">Moviment harmònic simple</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Pendulum" target="_blank" rel="noopener" hreflang="en">Pendulum</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

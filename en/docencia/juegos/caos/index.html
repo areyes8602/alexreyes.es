@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/caos/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/caos/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">The chaos game</h1>
       <p class="jc-intro">From any point, pick a vertex at random and move a fraction r of the way towards it. Mark the point and repeat. With a triangle and r = 1/2, chance draws a fractal.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>A game of chance with a very simple rule: pick a vertex at random and move a fraction of the way towards it. Repeat it thousands of times and, instead of a messy cloud of points, a perfect picture appears.</dd></div>
+        <div><dt>What you'll discover</dt><dd>Why chance can draw an exact figure, and how that figure changes with the number of vertices, the fraction and one small extra rule.</dd></div>
+        <div><dt>The maths</dt><dd>Probability, similarity and enlargements, fractions, regular polygons, the golden ratio.</dd></div>
+        <div><dt>Level and time</dt><dd>From 2nd ESO; the explanation, in BTL · 10 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="caos" class="jc-app cs">
       <div class="dn-eines">
@@ -96,6 +107,18 @@
       <dl class="gl-dades"><div><dt>Points</dt><dd id="cs-n">0</dd></div></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> With the triangle and r = 0.50, press «+10 000». Does any point land inside the big central hole? Why?
+          <details><summary>Show the answer</summary><p>No, none (apart from the first ones, which aren't drawn). A point in the triangle always lands in one of the three half-size copies touching the vertices, and the central hole isn't in any of them.</p></details></li>
+        <li><span class="jc-grau">Medium</span> Switch to 4 vertices with r = 0.50. What do you get? Now turn on «Never repeat the same vertex».
+          <details><summary>Show the answer</summary><p>Without the rule the square fills up completely, with no picture: the four half-size copies cover the square exactly. With the rule some jumps are missing and a fractal with holes appears.</p></details></li>
+        <li><span class="jc-grau">Hard</span> With 5 vertices, try r = 0.50 and then r ≈ 0.618. Which one is sharper?
+          <details><summary>Show the answer</summary><p>With 0.50 the five copies overlap and the picture is blurry. With 0.618 (the golden ratio minus 1) the copies touch without overlapping and you get a very sharp flake of pentagons.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>What happens</summary>
       <ul>
@@ -105,6 +128,40 @@
         <li>You can tap the canvas to choose the starting point. The first few points are not drawn: it does not matter where you start.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>Each jump is an enlargement</h3>
+      <p>Moving a fraction \(r\) towards vertex \(V_i\) means applying \[f_i(P) = V_i + (1 - r)(P - V_i),\] an enlargement with centre \(V_i\) and scale factor \(s = 1 - r\). With \(r = \tfrac12\), each \(f_i\) shrinks the triangle to half size and sticks it in a corner. The Sierpinski triangle \(S\) is exactly the figure satisfying \[S = f_1(S) \cup f_2(S) \cup f_3(S).\]</p>
+      <h3>Why chance gets it right</h3>
+      <p>The \(f_i\) bring points closer: \(|f_i(P) - f_i(Q)| = s\,|P - Q|\). By Banach's fixed-point theorem (in Hutchinson's version, 1981), there is a unique compact figure \(S\) satisfying the equation above, and every point approaches it: after \(n\) jumps, the distance to \(S\) is at most \(s^n\) times the initial one. With \(s = \tfrac12\), after 20 jumps the error is less than a millionth. That is why the first points aren't drawn and it doesn't matter where you start. And since the vertices are chosen at random, the point ends up passing close to every part of \(S\).</p>
+      <h3>The right fraction</h3>
+      <p>For a regular polygon with \(n\) sides, the \(n\) copies touch without overlapping when the scale factor is \[s = \frac{1}{2\left(1 + \sum_{k=1}^{\lfloor n/4\rfloor} \cos\frac{2\pi k}{n}\right)}.\] For \(n = 3\) and \(n = 4\) it gives \(s = \tfrac12\) (\(r = 0.5\)); for \(n = 5\), \(s = \tfrac{1}{1 + \varphi} \approx 0.382\), that is \(r = \tfrac{1}{\varphi} \approx 0.618\); for \(n = 6\), \(s = \tfrac13\) and \(r = \tfrac23\).</p>
+      <h3>The square fills up</h3>
+      <p>With the square and \(r = \tfrac12\), the four halves cover the square exactly, so the figure satisfying the equation is the whole square. The no-repeat rule changes the game: not every composition \(f_i \circ f_j\) is applied any more, only those with \(i \ne j\), and pieces of the square go missing.</p>
+      <h3>Dimension</h3>
+      <p>If the \(n\) copies don't overlap, the dimension is \(D = \dfrac{\log n}{\log(1/s)}\): \(\log 3/\log 2 \approx 1.585\) for the triangle, \(\log 5/\log(1+\varphi) \approx 1.672\) for the pentagon and \(\log 6/\log 3 \approx 1.631\) for the hexagon.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>With this idea (applying several transformations at random) Michael Barnsley drew a very realistic fern in 1988 with just four rules. It is a way of compressing images.</p>
+      <p>Statistics and physics use similar Monte Carlo methods to explore all the possibilities through random steps.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Chaos_game" target="_blank" rel="noopener" hreflang="en">Chaos game (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Sistema_iterativo_de_funciones" target="_blank" rel="noopener" hreflang="es">Sistema iterativo de funciones (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Sistema_de_funcions_iterades" target="_blank" rel="noopener" hreflang="ca">Sistema de funcions iterades (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Triangle_de_Sierpi%C5%84ski" target="_blank" rel="noopener" hreflang="ca">Triangle de Sierpiński (Viquipèdia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

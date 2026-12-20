@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/cromos/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/cromos/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Llenar el álbum de cromos</h1>
       <p class="jc-intro">Compra sobres de 5 cromos hasta llenar el álbum, o simula mil álbumes de golpe y mira cuánto cuesta cada uno.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>¿Cuántos sobres hay que comprar para llenar un álbum? Al principio casi todos los cromos son nuevos; al final, casi todos salen repetidos. Llénalo tú o simula mil álbumes de golpe.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Por qué los últimos cromos cuestan tanto, cuántos hacen falta de media y cuánto ayuda cambiar los repetidos.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Probabilidad, esperanza, suma de fracciones, serie armónica, logaritmo neperiano, simulación.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 2.º de ESO; la esperanza, en BTL · 10 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="cromos" class="jc-app cm">
       <div class="dn-eines">
@@ -99,6 +110,18 @@
       </div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Con un álbum de 50 cromos, cuando ya tienes 49, ¿cuántos cromos tendrás que comprar de media para conseguir el último?
+          <details><summary>Ver la respuesta</summary><p>50: cada cromo tiene una probabilidad de 1/50 de ser el que falta, así que de media se necesitan 50 intentos (10 sobres).</p></details></li>
+        <li><span class="jc-grau">Medio</span> Pulsa «Simular 1000 álbumes» con 50 cromos. ¿Cuántos cromos cuesta de media llenarlo? ¿Cuántos sobres?
+          <details><summary>Ver la respuesta</summary><p>Unos 225 cromos: 50 · (1 + 1/2 + … + 1/50) ≈ 225, es decir, unos 45 sobres. Más de cuatro veces el tamaño del álbum.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> ¿Qué cuesta más, la primera mitad del álbum o la segunda?
+          <details><summary>Ver la respuesta</summary><p>La segunda, con mucha diferencia: los primeros 25 cromos cuestan unos 34 y los 25 últimos, unos 191. Es lo que pasa cuando cada éxito hace más difícil el siguiente.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Las cuentas</summary>
       <ul>
@@ -108,6 +131,36 @@
         <li>Este cálculo supone que todos los cromos salen igual de a menudo y que no se intercambian. Intercambiar repetidos con amigos lo abarata muchísimo.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Por etapas</h3>
+      <p>Divide la colección en etapas: la etapa \(k\) empieza cuando tienes \(k\) cromos distintos y acaba cuando consigues el siguiente. En cada compra, la probabilidad de uno nuevo es \(p_k = \tfrac{n - k}{n}\). El número de compras de la etapa sigue una distribución geométrica, con media \(\tfrac{1}{p_k} = \tfrac{n}{n - k}\).</p>
+      <h3>La media total</h3>
+      <p>Por la linealidad de la esperanza, \[E[T] = \sum_{k=0}^{n-1}\frac{n}{n - k} = n\left(1 + \frac12 + \cdots + \frac1n\right) = n\,H_n.\] El número armónico \(H_n\) crece como \(\ln n + \gamma + \tfrac{1}{2n}\), con \(\gamma \approx 0{,}5772\) (la constante de Euler-Mascheroni). Para \(n = 50\), \(H_{50} \approx 4{,}499\) y \(E[T] \approx 225\).</p>
+      <h3>Cuánto varía</h3>
+      <p>Las etapas son independientes y la varianza de una geométrica es \(\tfrac{1 - p}{p^2}\), así que \[\operatorname{Var}(T) = \sum_{k=0}^{n-1}\frac{1 - p_k}{p_k^2} < n^2\sum_{j=1}^{n}\frac1{j^2} < \frac{\pi^2}{6}n^2.\] La desviación típica es del orden de \(1{,}28\,n\): para 50 cromos, unos 60. Por eso hay álbumes que se llenan con 150 cromos y otros que necesitan 350.</p>
+      <h3>Con amigos</h3>
+      <p>Si \(m\) amigos coleccionan juntos y se cambian los repetidos, el total que hace falta para llenar los \(m\) álbumes es aproximadamente \(n(\ln n + (m - 1)\ln\ln n)\), mucho menos que \(m\) veces \(n\ln n\). Cada uno ahorra la mayor parte del coste de los últimos cromos.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Las colecciones de juguetes en huevos sorpresa, los sobres de cartas o las «cajas de botín» de los videojuegos se basan en esta cuenta: los últimos premios hacen gastar mucho más.</p>
+      <p>Los informáticos usan el mismo cálculo para saber cuántas pruebas al azar hacen falta para probar todos los casos de un programa, o cuántas personas hay que encuestar para encontrar todas las respuestas posibles.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Problema_del_coleccionista_de_cupones" target="_blank" rel="noopener" hreflang="es">Problema del coleccionista de cupones</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Coupon_collector%27s_problem" target="_blank" rel="noopener" hreflang="en">Coupon collector's problem</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

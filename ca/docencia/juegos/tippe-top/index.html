@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/tippe-top/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/tippe-top/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">La baldufa que es capgira</h1>
       <p class="jc-intro">Tria la velocitat de gir i llança-la. Fixa't en l'alçada del centre de masses (el punt negre).</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Una baldufa en forma de bola tallada i amb un bastonet. La llances amb la bola a sota i, en pocs segons, es capgira tota sola i acaba girant sobre el bastonet.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Que el fregament, que normalment frena, aquí és el que fa pujar el centre de masses, i que hi ha una quantitat que es conserva i prediu a quina velocitat girarà al final.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Centre de masses, energia potencial i cinètica de rotació, fregament, moment angular, quantitats que es conserven.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 4t d'ESO; el balanç d'energia, a 1r de BTL · 15 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="tippe-top" class="jc-app tt">
       <div class="dn-eines">
@@ -91,6 +102,18 @@
       <canvas class="jc-cv jc-graf" id="tt-gr" width="900" height="220"></canvas>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Abaixa la velocitat de gir de 5 en 5 i llança-la cada vegada. Quin és el gir més lent amb què encara es capgira?
+          <details><summary>Veure la resposta</summary><p>Unes 12 voltes per segon: amb 12 es capgira, just, als 10 segons; amb 11 es queda inclinada a mig camí. Amb 13 triga uns 6 s, i amb 14, menys de 4.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Prova 19 voltes/s i després el màxim, 32. Amb quin es capgira abans?
+          <details><summary>Veure la resposta</summary><p>Amb 19 es capgira en uns 2,4 s, que és gairebé el més ràpid. Amb 32 gira tan de pressa que l'efecte giroscòpic la manté dreta i no té temps de capgirar-se en els 12 s que dura la simulació: ni massa a poc a poc ni massa de pressa.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Llança-la a 24 voltes/s (150 a la gràfica) i fixa't en el gir final. A quina velocitat gira sobre el bastonet? Per què ha baixat?
+          <details><summary>Veure la resposta</summary><p>Acaba girant a uns 80 dels 150 inicials (gairebé la meitat). Una part de l'energia de rotació s'ha fet servir per pujar el centre de masses i una altra s'ha perdut en el fregament. Però hi ha una quantitat que no canvia (la integral de Jellett) i que dona exactament 150 · 0,7/1,3 ≈ 81: ho explica «L'explicació a fons».</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Per què es capgira</summary>
       <ul>
@@ -101,6 +124,36 @@
         <li>La simulació resol les equacions d'una bola rígida amb el centre de masses desplaçat i fregament de lliscament amb la taula.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>La baldufa</h3>
+      <p>És una esfera de radi \(R\) amb el centre de masses \(G\) a una distància \(a = \alpha R\) per sota del centre geomètric (a la simulació, \(R = 2\) cm i \(\alpha = 0{,}3\)). En capgirar-se, \(G\) passa d'estar a \(R - a\) de la taula a estar a \(R + a\): puja \(2a = 1{,}2\) cm. L'energia potencial augmenta \(\Delta U = 2Mga\).</p>
+      <h3>D'on surt l'energia</h3>
+      <p>Al principi la baldufa té energia de rotació \(\tfrac12 I_3\omega_0^2\). Mentre és inclinada, el punt de contacte rellisca sobre la taula i la força de fregament \(\vec F = -\mu N\,\hat v_P\) fa un moment respecte de \(G\) que, alhora, frena el gir i augmenta la inclinació. Una part de l'energia de rotació es converteix en energia potencial i una altra es perd com a calor. Sense fregament (\(\mu = 0\)) la inclinació no canvia mai: prova-ho amb la casella.</p>
+      <h3>La integral de Jellett</h3>
+      <p>Tot i que el fregament canvia el moment angular \(\vec L\), John Jellett va descobrir el 1872 una quantitat que no canvia: \[\lambda = \vec L \cdot \vec r_{GP},\] el producte escalar del moment angular pel vector de \(G\) al punt de contacte. (El moment del fregament és perpendicular a \(\vec r_{GP}\), i això n'hi ha prou.) En començar, girant dreta amb velocitat \(\omega_0\), \(\lambda = -(R - a)\,I_3\omega_0\). Al final, girant sobre el bastonet, \(\lambda = -(R + a)\,I_3\omega_f\). Igualant, \[\omega_f = \omega_0\,\frac{1 - \alpha}{1 + \alpha} = 150 \cdot \frac{0{,}7}{1{,}3} \approx 81\ \text{rad/s},\] que és el que dona la simulació.</p>
+      <h3>Quan es capgira</h3>
+      <p>No n'hi ha prou amb girar: cal que \(1 - \alpha < I_3/I_1 < 1 + \alpha\), on \(I_1\) i \(I_3\) són els moments d'inèrcia respecte de \(G\) (perpendicular i al llarg de l'eix). A més, la velocitat ha de ser prou gran perquè la baldufa sigui giroscòpica; si és enorme, la inclinació puja tan a poc a poc que triga molt. La simulació resol les equacions del sòlid rígid amb la força normal i el fregament de lliscament, amb el mètode de Runge-Kutta.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Un ou dur fa el mateix: si el fas girar molt de pressa ajagut sobre la taula, s'aixeca i gira de punta. Un ou cru no ho fa, perquè el líquid de dins no gira amb la closca: és una manera de distingir-los sense trencar-los.</p>
+      <p>Hi ha una foto famosa de Niels Bohr i Wolfgang Pauli, dos dels pares de la física quàntica, mirant amb molta atenció una d'aquestes baldufes. Explicar bé el seu moviment va costar dècades.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Peonza" target="_blank" rel="noopener" hreflang="es">Peonza</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Tippe_top" target="_blank" rel="noopener" hreflang="en">Tippe top</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

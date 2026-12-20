@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/solidos-platonicos/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/solidos-platonicos/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">The Platonic solids</h1>
       <p class="jc-intro">Choose a solid and drag to turn it. Below, fit polygons around a vertex.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>The five regular polyhedra: every face is the same regular polygon and the same number meet at each vertex. You can turn them, see their duals and test how many polygons fit around a vertex.</dd></div>
+        <div><dt>What you'll discover</dt><dd>Why there are exactly five and no more, and the relation their vertices, edges and faces satisfy.</dd></div>
+        <div><dt>The maths</dt><dd>Angles of regular polygons, Euler's formula V − E + F = 2, dual polyhedra, inequalities.</dd></div>
+        <div><dt>Level and time</dt><dd>From 1st ESO; the classification, from 3rd ESO · 15 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="platonics" class="jc-app pl">
       <div class="dn-eines">
@@ -96,6 +107,18 @@
       <p class="kb-msg" id="pl-vmsg" role="status"></p>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> For each solid, count the vertices, edges and faces. What is V − E + F?
+          <details><summary>Show the answer</summary><p>Tetrahedron 4 − 6 + 4, cube 8 − 12 + 6, octahedron 6 − 12 + 8, dodecahedron 20 − 30 + 12, icosahedron 12 − 30 + 20. Always 2: that's Euler's formula.</p></details></li>
+        <li><span class="jc-grau">Medium</span> In «How many fit at a vertex?», put together 6 triangles, 4 squares or 3 hexagons. What happens?
+          <details><summary>Show the answer</summary><p>They add up to exactly 360° and lie flat: you can't close a polyhedron, you get a tiling. To make a corner the total must be less than 360°.</p></details></li>
+        <li><span class="jc-grau">Hard</span> Look at the dual of the cube. What happens to the number of vertices and faces?
+          <details><summary>Show the answer</summary><p>They swap: the cube has 8 vertices and 6 faces, and its dual, the octahedron, 6 vertices and 8 faces. The edges stay the same (12). The same happens between the dodecahedron and the icosahedron (20 and 12).</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Why only five</summary>
       <ul>
@@ -106,6 +129,41 @@
         <li>The dual has a vertex at the centre of each face: the cube and the octahedron are duals, as are the dodecahedron and the icosahedron; the tetrahedron is its own dual.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>The vertex condition</h3>
+      <p>The interior angle of a regular \(p\)-gon is \(180^\circ(1 - 2/p)\). If \(q \ge 3\) faces meet at each vertex, a corner needs \[q\cdot 180^\circ\left(1 - \frac{2}{p}\right) &lt; 360^\circ \iff \frac{1}{p} + \frac{1}{q} > \frac{1}{2}.\] With \(p, q \ge 3\), the only solutions are \((3,3), (3,4), (4,3), (3,5), (5,3)\): tetrahedron, octahedron, cube, icosahedron and dodecahedron.</p>
+      <h3>With Euler's formula</h3>
+      <p>Each face has \(p\) edges and each edge lies on two faces: \(pF = 2E\). Each vertex has \(q\) edges and each edge has two vertices: \(qV = 2E\). Substituting into \(V - E + F = 2\): \[\frac{1}{p} + \frac{1}{q} = \frac{1}{2} + \frac{1}{E}.\] The same inequality appears, and it also gives each solid's number of edges: for example, for \((5,3)\), \(\frac15 + \frac13 - \frac12 = \frac{1}{30}\), \(E = 30\).</p>
+      <h3>Descartes' angular defect</h3>
+      <p>At each vertex, the defect is \(360^\circ\) minus the sum of the face angles. Descartes noticed that in any convex polyhedron the defects add up to \(720^\circ\). In the cube, 8 vertices with a \(90^\circ\) defect: \(8\cdot 90^\circ = 720^\circ\). In the dodecahedron, \(20 \cdot 36^\circ = 720^\circ\). It's another form of Euler's formula.</p>
+      <h3>Duals</h3>
+      <p>The dual swaps \((p, q)\) for \((q, p)\): it exchanges vertices and faces and keeps the edges. That's why the cube \((4,3)\) and the octahedron \((3,4)\) are duals, and the tetrahedron \((3,3)\) is its own dual.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>For the classroom</h2>
+      <p>One or two lessons for 1st to 3rd ESO with card: count vertices, edges and faces, reason why there are only five regular polyhedra, discover duals and see why role-playing dice have 4, 6, 8, 12 and 20 faces.</p>
+      <p class="jc-pdfs"><a class="btn btn-secondary" href="classroom-worksheet.pdf" download>Classroom worksheet (PDF)</a> <a class="btn btn-secondary" href="classroom-worksheet-solutions.pdf" download>Solutions (PDF)</a></p>
+      <h2>In real life</h2>
+      <p>Many viruses have an icosahedral shell, role-playing dice use all five solids and table salt crystallises in cubes.</p>
+      <p>Architects and designers use them for domes and lightweight structures, and chemists to describe molecules such as methane (a tetrahedron).</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Platonic_solid" target="_blank" rel="noopener" hreflang="en">Platonic solid (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/S%C3%B3lido_plat%C3%B3nico" target="_blank" rel="noopener" hreflang="es">Sólido platónico (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/S%C3%B2lid_plat%C3%B2nic" target="_blank" rel="noopener" hreflang="ca">Sòlid platònic (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Pol%C3%ADedre_dual" target="_blank" rel="noopener" hreflang="ca">Políedre dual (Viquipèdia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/cerillas/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/cerillas/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Matchsticks</h1>
       <p class="jc-intro">Tap a match to pick it up and a gap to put it down.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>An equation written in matchsticks, like the digits on a digital clock, that is false. You have to move one or two matches to make it true. Each challenge is generated on the spot.</dd></div>
+        <div><dt>What you'll discover</dt><dd>That seven-segment digits turn into one another following fixed rules, and that counting matches helps you rule out options.</dd></div>
+        <div><dt>The maths</dt><dd>Operations with whole numbers, equations, invariants (the total number of matches doesn't change).</dd></div>
+        <div><dt>Level and time</dt><dd>For everyone · 5 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="cerilles" class="jc-app crl">
       <div class="dn-eines">
@@ -93,6 +104,18 @@
       </div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> In «Move 1», solve three challenges. Before moving anything, count the matches on each side of the equals sign. Does it tell you where to take one from?
+          <details><summary>Show the answer</summary><p>Yes. Moving a match doesn't change the total, but it changes how it's shared out. If the left side is worth more than the right side says, you usually take from the left (a 9 becoming 5, a + becoming −) and add to the right.</p></details></li>
+        <li><span class="jc-grau">Medium</span> Which digits can become another digit by moving a single match within the digit itself?
+          <details><summary>Show the answer</summary><p>6, 9 and 0 turn into each other (6 → 0, 6 → 9, 0 → 9…), and 2 into 3 and 3 into 5 (and back). They're the ones with the same number of matches: 6 in the first group and 5 in the second.</p></details></li>
+        <li><span class="jc-grau">Hard</span> In «Move 2», find a solution different from the one «See the solution» gives. Is it just as valid?
+          <details><summary>Show the answer</summary><p>Yes: the page gives one solution, but any that leaves a true, properly written equation counts. There are often two or three. Finding them all is good mental arithmetic practice.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>How they are made</summary>
       <ul>
@@ -102,6 +125,35 @@
         <li>A good trick: count how many matches each digit has. 1 has 2, 7 has 3, 4 has 4, 2, 3 and 5 have 5, 0, 6 and 9 have 6 and 8 has 7.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>Digits as sets of segments</h3>
+      <p>A seven-segment digit is a subset of the seven positions \(\{a,b,c,d,e,f,g\}\) (top, top right, bottom right, bottom, bottom left, top left and middle). The ten digits use 6, 2, 5, 5, 4, 5, 6, 3, 7 and 6 matches (from 0 to 9). Of the \(2^7 = 128\) possible subsets only ten are digits: that is why almost any change leaves something unreadable.</p>
+      <h3>The invariant and the three kinds of move</h3>
+      <p>Moving a match keeps the total \(N\) in the equation the same. There are three ways to do it: within a single digit (it becomes another with the same number of matches: \(6 \leftrightarrow 0 \leftrightarrow 9\), \(2 \leftrightarrow 3 \leftrightarrow 5\)); taking from one place (\(8\to 0, 6, 9\); \(9\to 3, 5\); \(7\to 1\); \(+\to -\)) and adding to another (the same arrows reversed). A valid move is either a «take here, add there» pair or a change within one place, so there are few possibilities and you can go through them all.</p>
+      <h3>Searching like a computer</h3>
+      <p>If an equation has \(k\) symbols, there are at most \(k\) internal changes and \(k(k-1)\) take-and-add pairs, each with very few options: a few dozen candidate equations, each checked with one calculation. It is an exhaustive search in a graph whose vertices are the equations written with \(N\) matches and whose edges are the moves. With two matches the number of candidates grows roughly with the square, but it stays small: that is how the page generates and solves its challenges.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>Clocks, lifts and simple calculators use seven-segment displays. With just seven lights you can write all ten digits and a few letters.</p>
+      <p>Looking at a problem through what doesn't change (here, the total number of matches) is one of the most powerful tools in mathematics.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Seven-segment_display" target="_blank" rel="noopener" hreflang="en">Seven-segment display (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Visualizador_de_siete_segmentos" target="_blank" rel="noopener" hreflang="es">Visualizador de siete segmentos (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Visualitzador_de_set_segments" target="_blank" rel="noopener" hreflang="ca">Visualitzador de set segments (Viquipèdia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/ruedas-cuadradas/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/ruedas-cuadradas/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Ruedas cuadradas</h1>
       <p class="jc-intro">Elige cuántos lados tiene la rueda. Quita el camino para ver qué pasaría sobre un suelo plano.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Una rueda cuadrada que rueda suave, sin dar botes, sobre un camino hecho de jorobas. También funciona con pentágonos y hexágonos, cada uno con su camino.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Que la rueda y el camino van juntos: para cada forma de rueda hay un camino que la hace rodar con el eje plano, y en el caso de los polígonos ese camino está hecho de catenarias.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Rodar sin deslizar, longitud de arco, la catenaria (coseno hiperbólico), ángulos de polígonos regulares.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 3.º de ESO; la deducción, desde BTL · 10 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="rodes" class="jc-app rq">
       <div class="dn-eines">
@@ -92,6 +103,18 @@
       <dl class="gl-dades" id="rq-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Quita el camino y mira el eje de la rueda cuadrada sobre suelo plano. ¿Cuánto sube y baja?
+          <details><summary>Ver la respuesta</summary><p>Si el cuadrado tiene el centro a 1 de cada lado, el eje va de altura 1 (apoyado en un lado) a √2 ≈ 1,41 (apoyado en una esquina): sube y baja unos 0,41, casi la mitad del radio interior.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Cada joroba del camino mide lo mismo que un lado del cuadrado. Si el lado mide 2, ¿cuánto mide la joroba en horizontal?
+          <details><summary>Ver la respuesta</summary><p>La catenaria y = −cosh x mide 2 · sinh(x₀) entre −x₀ y x₀. Igualando a 2, sinh(x₀) = 1 y x₀ = ln(1 + √2) ≈ 0,88. Cada joroba ocupa unos 1,76 en horizontal, menos que el lado, porque la curva sube y baja.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Prueba con 4, 5 y 6 lados. ¿Cómo cambian las jorobas? ¿Por qué con un triángulo no funciona?
+          <details><summary>Ver la respuesta</summary><p>Cuantos más lados, más bajas y cortas son las jorobas: la rueda se parece más a un círculo y el camino, a un suelo plano. Con un triángulo, el ángulo entre dos jorobas seguidas es más cerrado que la esquina de la rueda y esta choca con el camino antes de llegar al valle.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Cómo funciona</summary>
       <ul>
@@ -101,6 +124,37 @@
         <li>Hay bicicletas y triciclos de ruedas cuadradas de verdad, por ejemplo en algunos museos de matemáticas.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>La condición de rodar con el eje plano</h3>
+      <p>Pon el eje de la rueda en el origen y el camino en \(y = f(x)\), por debajo. Rodar sin deslizar pide dos cosas: el punto de contacto está justo debajo del eje, a distancia \(r = -f(x)\), y la longitud recorrida sobre el camino es igual a la longitud recorrida sobre el borde de la rueda.</p>
+      <h3>El lado recto de un polígono</h3>
+      <p>Un lado de un polígono regular a distancia 1 del centro, visto desde el centro con ángulo \(\theta\) respecto a la perpendicular, está a distancia \(r = 1/\cos\theta\), y el trozo de lado desde el pie de la perpendicular mide \(\tan\theta\). Igualando arcos y distancias se llega a la ecuación del camino: \[f'(x)^2 = f(x)^2 - 1,\] cuya solución con \(f(0) = -1\) es \[f(x) = -\cosh x.\] Es una catenaria cabeza abajo.</p>
+      <h3>Cuánto mide cada tramo</h3>
+      <p>La longitud de \(y = -\cosh x\) entre \(-x_0\) y \(x_0\) es \(\int_{-x_0}^{x_0}\sqrt{1+\sinh^2 x}\,dx = 2\sinh x_0\). Para un polígono de \(n\) lados con apotema 1, cada lado mide \(2\tan(\pi/n)\), así que \(\sinh x_0 = \tan(\pi/n)\). Para el cuadrado, \(\sinh x_0 = 1\) y \(x_0 = \ln(1+\sqrt2) \approx 0{,}881\).</p>
+      <h3>Por qué falla el triángulo</h3>
+      <p>En el valle entre dos tramos, la pendiente de la catenaria es \(\pm\sinh x_0 = \pm\tan(\pi/n)\): el camino forma allí un ángulo igual al ángulo interior del polígono, \(\pi - 2\pi/n\). Para \(n = 3\) el valle mide 60°, pero la rueda también tiene que girar la esquina sin tocar las paredes del valle mientras se acerca, y con un ángulo tan cerrado el vértice choca con el tramo siguiente. Desde \(n = 4\) cabe. (Wagon y Hall, «Roads and wheels», 1994.)</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Hay bicicletas y triciclos de ruedas cuadradas en museos de ciencia y de matemáticas. Son la prueba más divertida de que una rueda no tiene por qué ser redonda si el suelo acompaña.</p>
+      <p>Diseñar a la vez una pieza y la superficie sobre la que se mueve es lo que se hace con las levas y los engranajes de perfil especial de las máquinas.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Catenaria" target="_blank" rel="noopener" hreflang="es">Catenaria (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Caten%C3%A0ria" target="_blank" rel="noopener" hreflang="ca">Catenària (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Square_wheel" target="_blank" rel="noopener" hreflang="en">Square wheel (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

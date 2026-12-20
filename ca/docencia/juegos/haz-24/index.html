@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/haz-24/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/haz-24/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Fes 24</h1>
       <p class="jc-intro">Combina els quatre nombres, un cop cadascun, fins a arribar a l'objectiu. Toca un nombre, un signe i un altre nombre.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Quatre nombres i un objectiu, normalment 24. Cal fer-los servir tots, una vegada cadascun, amb les quatre operacions.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Que de vegades el camí passa per fraccions o per nombres negatius encara que el resultat sigui un nombre natural.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Operacions amb naturals, enters i fraccions; parèntesis; factoritzar l'objectiu (24 = 3 · 8 = 4 · 6 = 2 · 12).</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Per a tothom; el nivell difícil, des de 2n d'ESO · 5 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="fes24" class="jc-app f24">
       <div class="dn-eines">
@@ -102,6 +113,18 @@
       <div class="f24-ajuda" id="f24-ajuda" role="status"></div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> En fàcil, resol cinc mans. Quines factoritzacions de 24 has fet servir més?
+          <details><summary>Veure la resposta</summary><p>Gairebé sempre 3 · 8, 4 · 6 o 2 · 12: es busca una parella de nombres que doni un dels factors i una altra que doni l'altre. Pensar en els divisors de l'objectiu és l'estratègia.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Prova amb 1, 5, 5, 5. Per què no hi ha solució sense fraccions?
+          <details><summary>Veure la resposta</summary><p>Amb naturals no s'hi arriba. La solució és 5 · (5 − 1/5) = 5 · 24/5 = 24: cal passar per 1/5. El nivell difícil només dona mans així.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Canvia l'objectiu a 10 i busca una mà que no tingui solució amb naturals però sí amb negatius.
+          <details><summary>Veure la resposta</summary><p>Per exemple, amb una resta que doni negatiu i una multiplicació que la compensi: (2 − 7) · (1 − 3) = 10. Els negatius també són un camí.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Com es juga</summary>
       <ul>
@@ -111,6 +134,38 @@
         <li>Totes les mans tenen solució: l'ordinador l'ha buscada abans de donar-te-les.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+<h3>Les mans possibles</h3>
+<p>Amb cartes de l'1 al 13 i sense que importi l'ordre, hi ha \(\binom{16}{4} = 1820\) mans diferents (combinacions amb repetició de 4 elements entre 13). Permetent fraccions, 1362 tenen solució i 458 no; per exemple, 1, 1, 1, 1 o 1, 1, 1, 2.</p>
+<h3>Per què de vegades calen fraccions</h3>
+<p>Amb 1, 5, 5, 5 els productes i les sumes de naturals no arriben a 24, però</p>
+\[5 \cdot \left(5 - \frac{1}{5}\right) = 5 \cdot \frac{24}{5} = 24.\]
+<p>La idea: 24 no és múltiple de 5, així que es fabrica \(\tfrac{24}{5}\) i es multiplica per 5. Igual amb 3, 3, 8, 8: \(8 : \left(3 - \tfrac{8}{3}\right) = 8 : \tfrac{1}{3} = 24\).</p>
+<h3>Com ho resol l'ordinador</h3>
+<p>Prova totes les parelles i operacions, com a Xifres, però amb 4 nombres l'arbre és petit: \(\binom{4}{2} \cdot 6 \cdot \binom{3}{2} \cdot 6 \cdot 6 = 6 \cdot 6 \cdot 3 \cdot 6 \cdot 6 = 3888\) camins. Per al nivell fàcil, es queda només amb les mans que es resolen sense sortir dels naturals; per al difícil, amb les que només es resolen sortint-ne.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>És un joc de cartes que es juga a molts països amb una baralla: es treuen quatre cartes i guanya qui diu primer una solució.</p>
+      <p>La idea de factoritzar l'objectiu és la mateixa que es fa servir per simplificar fraccions o resoldre equacions de segon grau per tempteig.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://www.cangur.org/estalmat/20192021/cloenda/joc24_profe_0.doc" target="_blank" rel="noopener" hreflang="ca">El joc del 24: indicacions per al professorat (Estalmat Catalunya)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/C%C3%A1lculo_mental" target="_blank" rel="noopener" hreflang="es">Cálculo mental (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/24_(puzzle)" target="_blank" rel="noopener" hreflang="en">24 (puzzle) (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://www.pagat.com/adders/24.html" target="_blank" rel="noopener" hreflang="en">24: rules and variants (Pagat)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

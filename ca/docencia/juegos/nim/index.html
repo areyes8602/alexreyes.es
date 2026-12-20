@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/nim/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/nim/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El Nim</h1>
       <p class="jc-intro">Per torns, cada jugador treu tantes fitxes com vulgui d'un sol munt. Qui s'emporta l'última fitxa guanya. Toca una fitxa per emportar-te aquesta i les de la dreta.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Diverses piles de fitxes. Per torns, cada jugador en treu tantes com vulgui d'una sola pila. Qui s'emporta l'última, guanya. Pots jugar contra l'ordinador o contra una altra persona.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Que hi ha una estratègia guanyadora perfecta i que es calcula escrivint les piles en binari.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Sistema binari, la suma nim (XOR), posicions guanyadores i perdedores, raonar cap enrere.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 1r d'ESO; el binari, des de 2n · 10 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="nim" class="jc-app nm">
       <div class="dn-eines">
@@ -93,6 +104,18 @@
       <div class="nm-binari" id="nm-binari" hidden></div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Juga amb dues piles iguals, per exemple 4 i 4, i que comenci l'altre. Com guanyes sempre?
+          <details><summary>Veure la resposta</summary><p>Imitant: treu de l'altra pila el mateix que hagi tret el teu rival. Les piles tornen a quedar iguals i tu t'emportes l'última fitxa. Amb dues piles, la suma nim és 0 exactament quan són iguals.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Amb les piles 3, 4, 5, quina és l'única jugada guanyadora per a qui comença?
+          <details><summary>Veure la resposta</summary><p>En binari, 011, 100 i 101: la suma nim és 010 = 2. Cal deixar-la en 0, i només es pot traient-ne 2 de la pila de 3 (queda 1, 4, 5: 001 ⊕ 100 ⊕ 101 = 000). Comprova-ho amb «Veure la suma nim».</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Amb 1, 3, 5, 7 contra l'ordinador expert, comença tu i després que comenci ell. Què passa?
+          <details><summary>Veure la resposta</summary><p>Si comences tu, perds sempre: la suma nim és 0 i qualsevol jugada teva l'espatlla. Si comença ell, la posició és dolenta per a ell i, si no t'equivoques, guanyes.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>El secret</summary>
       <ul>
@@ -102,6 +125,42 @@
         <li>Amb 1, 3, 5 i 7 la suma nim és 0: si comences tu contra l'expert, perds. Prova de començar després.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>La suma nim</h3>
+      <p>Escriu cada pila en binari. La suma nim \(a_1 \oplus a_2 \oplus \dots \oplus a_k\) es fa columna a columna sense portar-ne: cada xifra és 1 si en aquella columna hi ha un nombre senar d'uns. Per exemple, \(3 \oplus 4 \oplus 5 = 011 \oplus 100 \oplus 101 = 010 = 2\).</p>
+      <h3>El teorema de Bouton (1901)</h3>
+      <p>Una posició és perdedora per a qui ha de moure si i només si la seva suma nim és 0. Calen tres coses:</p>
+      <p>1. La posició final (totes les piles buides) té suma 0, i el que ha de moure ja ha perdut.</p>
+      <p>2. Des de suma 0, qualsevol jugada dona suma diferent de 0: canviar una sola pila \(a_i\) per \(a_i' \ne a_i\) canvia alguna xifra de la suma.</p>
+      <p>3. Des de suma \(s \ne 0\), sempre hi ha una jugada a suma 0. Mira la xifra 1 més alta de \(s\); alguna pila \(a_i\) té un 1 en aquella columna. Aleshores \(a_i \oplus s &lt; a_i\) (aquella xifra passa a 0 i les de l'esquerra no canvien), i n'hi ha prou de deixar aquella pila en \(a_i \oplus s\).</p>
+      <p>Qui deixa sempre suma 0 obliga l'altre a trencar-la i, com que les fitxes s'acaben, acaba emportant-se l'última.</p>
+      <h3>Més enllà del Nim</h3>
+      <p>El teorema de Sprague-Grundy (anys trenta) diu que qualsevol joc imparcial (els dos jugadors tenen les mateixes jugades) equival a una pila de Nim d'una certa mida, el seu <em>nombre de Grundy</em>. Per això la suma nim resol moltíssims jocs de fitxes. En la variant en què perd qui s'emporta l'última, l'estratègia és la mateixa fins que només queden piles d'1.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>Per a classe</h2>
+      <p>Una sessió de 1r a 3r d'ESO amb 21 fitxes per parella: jugar al 21, trobar les posicions perdedores raonant cap enrere, guanyar amb munts iguals i fer servir la suma nim en binari.</p>
+      <p class="jc-pdfs"><a class="btn btn-secondary" href="practica-aula.pdf" download>Pràctica d'aula (PDF)</a> <a class="btn btn-secondary" href="practica-aula-solucions.pdf" download>Solucions (PDF)</a></p>
+      <h2>A la vida real</h2>
+      <p>Molts jocs de dos jugadors sense atzar (el tres en ratlla, les dames, els escacs) tenen, en teoria, una estratègia perfecta com la del Nim. La diferència és que al Nim es pot calcular en un segon.</p>
+      <p>L'XOR que fa servir la suma nim és una operació bàsica dels ordinadors: serveix per xifrar, per detectar errors i per fer còpies de seguretat en discos (RAID).</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Nim_(joc)" target="_blank" rel="noopener" hreflang="ca">Nim (joc) (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Nim" target="_blank" rel="noopener" hreflang="es">Nim (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Nim" target="_blank" rel="noopener" hreflang="en">Nim (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

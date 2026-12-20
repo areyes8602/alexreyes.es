@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/cromos/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/cromos/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Filling the sticker album</h1>
       <p class="jc-intro">Buy packs of 5 stickers until the album is full, or simulate a thousand albums at once and see what each one costs.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>How many packs do you need to buy to fill an album? At first almost every sticker is new; at the end, almost all are duplicates. Fill it yourself or simulate a thousand albums at once.</dd></div>
+        <div><dt>What you'll discover</dt><dd>Why the last stickers cost so much, how many you need on average and how much swapping duplicates helps.</dd></div>
+        <div><dt>The maths</dt><dd>Probability, expected value, adding fractions, the harmonic series, the natural logarithm, simulation.</dd></div>
+        <div><dt>Level and time</dt><dd>From 2nd ESO; expected value, in BTL · 10 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="cromos" class="jc-app cm">
       <div class="dn-eines">
@@ -98,6 +109,18 @@
       </div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> With a 50-sticker album, when you already have 49, how many stickers will you need to buy on average to get the last one?
+          <details><summary>Show the answer</summary><p>50: each sticker has probability 1/50 of being the missing one, so on average it takes 50 tries (10 packs).</p></details></li>
+        <li><span class="jc-grau">Medium</span> Press «Simulate 1000 albums» with 50 stickers. How many stickers does it take on average to fill it? How many packs?
+          <details><summary>Show the answer</summary><p>About 225 stickers: 50 · (1 + 1/2 + … + 1/50) ≈ 225, that is, about 45 packs. More than four times the size of the album.</p></details></li>
+        <li><span class="jc-grau">Hard</span> Which costs more, the first half of the album or the second?
+          <details><summary>Show the answer</summary><p>The second, by far: the first 25 stickers cost about 34 and the last 25, about 191. That's what happens when each success makes the next one harder.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>The sums</summary>
       <ul>
@@ -107,6 +130,36 @@
         <li>This assumes every sticker comes up equally often and nobody swaps. Swapping duplicates with friends makes it far cheaper.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>In stages</h3>
+      <p>Split the collection into stages: stage \(k\) starts when you have \(k\) different stickers and ends when you get the next one. On each purchase, the probability of a new one is \(p_k = \tfrac{n - k}{n}\). The number of purchases in the stage follows a geometric distribution, with mean \(\tfrac{1}{p_k} = \tfrac{n}{n - k}\).</p>
+      <h3>The overall mean</h3>
+      <p>By linearity of expectation, \[E[T] = \sum_{k=0}^{n-1}\frac{n}{n - k} = n\left(1 + \frac12 + \cdots + \frac1n\right) = n\,H_n.\] The harmonic number \(H_n\) grows like \(\ln n + \gamma + \tfrac{1}{2n}\), with \(\gamma \approx 0.5772\) (the Euler-Mascheroni constant). For \(n = 50\), \(H_{50} \approx 4.499\) and \(E[T] \approx 225\).</p>
+      <h3>How much it varies</h3>
+      <p>The stages are independent and a geometric variable has variance \(\tfrac{1 - p}{p^2}\), so \[\operatorname{Var}(T) = \sum_{k=0}^{n-1}\frac{1 - p_k}{p_k^2} < n^2\sum_{j=1}^{n}\frac1{j^2} < \frac{\pi^2}{6}n^2.\] The standard deviation is of order \(1.28\,n\): for 50 stickers, about 60. That's why some albums fill up with 150 stickers and others need 350.</p>
+      <h3>With friends</h3>
+      <p>If \(m\) friends collect together and swap duplicates, the total needed to fill all \(m\) albums is roughly \(n(\ln n + (m - 1)\ln\ln n)\), much less than \(m\) times \(n\ln n\). Each of them saves most of the cost of the last stickers.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>Toy collections in surprise eggs, packs of trading cards and video-game «loot boxes» rely on this calculation: the last prizes make people spend much more.</p>
+      <p>Computer scientists use the same calculation to work out how many random tests are needed to try every case of a program, or how many people to survey to find every possible answer.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Coupon_collector%27s_problem" target="_blank" rel="noopener" hreflang="en">Coupon collector's problem</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Problema_del_coleccionista_de_cupones" target="_blank" rel="noopener" hreflang="es">Problema del coleccionista de cupones</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

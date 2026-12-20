@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/cuadrado-perdido/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/cuadrado-perdido/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">The missing square</h1>
       <p class="jc-intro">Press “Switch the pieces” and look for the trick.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>Two triangles made from the same pieces, but one is missing a small square. Or a square of 64 cells that, rearranged, looks like a 65-cell rectangle. Where's the trick?</dd></div>
+        <div><dt>What you'll discover</dt><dd>That your eyes are fooled by slopes, and a surprising relation between the Fibonacci numbers.</dd></div>
+        <div><dt>The maths</dt><dd>Slope of a line, areas of triangles and rectangles, proportionality, the Fibonacci sequence.</dd></div>
+        <div><dt>Level and time</dt><dd>From 2nd ESO; Cassini, from 4th ESO · 10 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="perdut" class="jc-app pd" data-tab="cu">
       <div class="dn-eines">
@@ -93,6 +104,18 @@
       <dl class="gl-dades" id="pd-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> In Curry's triangle, work out the slope of each of the two coloured triangles. Are they equal?
+          <details><summary>Show the answer</summary><p>The red one rises 3 over 8 (3/8 = 0.375) and the blue one, 2 over 5 (2/5 = 0.4). If the two «hypotenuses» were one straight line, they'd have the same slope. They don't: the figure isn't a triangle.</p></details></li>
+        <li><span class="jc-grau">Medium</span> Choose «64 = 65». Work out the area of the square and of the rectangle. What happens to the extra cell?
+          <details><summary>Show the answer</summary><p>8 · 8 = 64 and 13 · 5 = 65. The pieces don't quite fit along the rectangle's diagonal: there's a very long, very thin parallelogram of area 1 that the eye can't see. Press «Draw the real line».</p></details></li>
+        <li><span class="jc-grau">Hard</span> Try the triples 2 · 3 · 5 and 5 · 8 · 13. Work out the square of the middle number and the product of the other two. What do you notice?
+          <details><summary>Show the answer</summary><p>3² = 9 and 2 · 5 = 10; 8² = 64 and 5 · 13 = 65. They always differ by 1, once above and once below. That's Cassini's identity, and it's why the trick works with any three consecutive Fibonacci numbers.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Where the trick is</summary>
       <ul>
@@ -102,6 +125,37 @@
         <li>The 64 = 65 one uses Fibonacci numbers (3, 5, 8, 13…). Cassini's identity says that the square of one differs by 1 from the product of its neighbours. That is why it works with 5, 8 and 13, and with any three in a row.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>The slopes</h3>
+      <p>Curry's triangle has legs 13 and 5; its hypotenuse would have slope \(5/13 \approx 0.3846\). The pieces have slopes \(3/8 = 0.375\) and \(2/5 = 0.4\). In one arrangement the «hypotenuse» bends slightly inwards and in the other slightly outwards. The difference in height at the middle vertex is \(8\cdot(5/13 - 3/8) = 1/13\) of a cell: invisible.</p>
+      <h3>The missing area</h3>
+      <p>The area of a real triangle would be \(\tfrac{13\cdot 5}{2} = 32.5\). The pieces add up to \(12 + 5 + 7 + 8 = 32\). One figure falls half a cell short and the other is half a cell over: the difference between them is exactly 1.</p>
+      <h3>Cassini's identity</h3>
+      <p>If \(F_1 = F_2 = 1\) and \(F_{n+1} = F_n + F_{n-1}\), \[F_{n-1}\,F_{n+1} - F_n^2 = (-1)^n.\] It's proved with determinants: \(\begin{pmatrix}1&1\\1&0\end{pmatrix}^n = \begin{pmatrix}F_{n+1}&F_n\\F_n&F_{n-1}\end{pmatrix}\), and the determinant on the left is \((-1)^n\).</p>
+      <h3>The parallelogram of area 1</h3>
+      <p>In the 64 = 65 trick (\(F_4, F_5, F_6 = 3, 5, 8\) and the \(13\times 5\) rectangle), the gap is a parallelogram with vertices on the diagonal. Its area is the absolute value of a determinant of two side vectors, which comes out as \(|5\cdot 13 - 8^2| = 1\). With larger Fibonacci numbers the gap is still 1, but even thinner.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>It's a real magic trick: Paul Curry presented it in 1953 and it's still performed. Cutting it out of card is a very good classroom activity.</p>
+      <p>Trusting a drawing without checking it can lead to serious mistakes: that's why in mathematics a figure helps you think, but doesn't prove anything.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Missing_square_puzzle" target="_blank" rel="noopener" hreflang="en">Missing square puzzle (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Paradoja_del_cuadrado_perdido" target="_blank" rel="noopener" hreflang="es">Paradoja del cuadrado perdido (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Paradoxa_del_quadrat_perdut" target="_blank" rel="noopener" hreflang="ca">Paradoxa del quadrat perdut (Viquipèdia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

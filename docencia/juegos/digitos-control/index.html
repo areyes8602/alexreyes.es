@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/digitos-control/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/digitos-control/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Dígitos de control</h1>
       <p class="jc-intro">Escribe un número o usa uno de ejemplo, y estropéalo cambiando una cifra o intercambiando dos seguidas.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>La letra del DNI, la última cifra del ISBN de un libro y los dos números del IBAN de una cuenta no son información: son un control. Sirven para detectar si alguien se ha equivocado al escribir el número.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Cómo se calcula cada dígito de control, qué errores detecta y por qué se eligen números como 23, 10 u 97.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>División entera y resto, aritmética modular, sumas con pesos, números primos.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 1.º de ESO; la aritmética modular, desde 3.º · 15 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="control" class="jc-app dc" data-tab="dni">
       <div class="dn-eines">
@@ -96,6 +107,18 @@
       <p class="kb-msg" id="dc-msg" role="status"></p>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Calcula la letra del DNI 12345678. Pista: divide entre 23 y busca el resto en la tabla TRWAGMYFPDXBNJZSQVHLCKE (empezando a contar en 0).
+          <details><summary>Ver la respuesta</summary><p>12345678 = 23 · 536768 + 14. La posición 14 de la tabla es la Z: 12345678Z.</p></details></li>
+        <li><span class="jc-grau">Medio</span> El ISBN 978-0-306-40615-? tiene la última cifra borrada. Calcúlala con los pesos 1, 3, 1, 3…
+          <details><summary>Ver la respuesta</summary><p>9·1 + 7·3 + 8·1 + 0·3 + 3·1 + 0·3 + 6·1 + 4·3 + 0·1 + 6·3 + 1·1 + 5·3 = 93. Para llegar al siguiente múltiplo de 10 faltan 7: el ISBN es 978-0-306-40615-7.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Con un ISBN, pulsa «Intercambiar dos seguidas» varias veces. ¿Lo detecta siempre?
+          <details><summary>Ver la respuesta</summary><p>Casi siempre, pero no cuando las dos cifras se diferencian en 5 (como un 2 y un 7): cambiar a y b de sitio cambia la suma en 2(a − b), que es múltiplo de 10 si a − b = ±5. El IBAN, con el resto entre 97, sí lo detecta siempre.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Cómo detectan errores</summary>
       <ul>
@@ -106,6 +129,43 @@
         <li>Los números de ejemplo de esta página son inventados.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>La idea general</h3>
+      <p>Se añade al número un símbolo que depende de todas sus cifras, de forma que un error típico (una cifra cambiada, dos seguidas intercambiadas) cambie el valor de control. Casi siempre se usa un resto: \(\text{control} = f(\text{cifras}) \bmod m\).</p>
+      <h3>DNI: módulo 23</h3>
+      <p>La letra corresponde a \(N \bmod 23\). Si se cambia la cifra de posición \(j\) (valor \(10^j\)) de \(a\) a \(b\), el número cambia en \((b - a)\cdot10^j\). Como 23 es primo y no divide ni a \(b - a\) (entre \(-9\) y 9, no nulo) ni a \(10^j\), tampoco divide a su producto: el resto cambia y la letra también. Un intercambio de dos cifras seguidas \(a, b\) cambia el número en \(9(a - b)\cdot10^j\), que tampoco es múltiplo de 23.</p>
+      <h3>ISBN-13: pesos 1 y 3, módulo 10</h3>
+      <p>Se exige \(\sum w_i x_i \equiv 0 \pmod{10}\) con pesos \(w_i = 1, 3, 1, 3, \dots\) Cambiar una cifra en \(\delta\) cambia la suma en \(\delta\) o \(3\delta\), y ninguno es múltiplo de 10 si \(0 < |\delta| \le 9\) (3 es inversible módulo 10). Intercambiar dos cifras seguidas cambia la suma en \(\pm2(a - b)\), que sí es múltiplo de 10 cuando \(|a - b| = 5\). El ISBN-10 usaba pesos \(10, 9, \dots, 1\) y módulo 11, primo, y detectaba ambos tipos de error.</p>
+      <h3>IBAN: módulo 97</h3>
+      <p>Se mueve el código del país y los dígitos de control al final, se cambian las letras por números (A = 10…) y el número enorme que resulta tiene que dejar resto 1 al dividir entre 97. Como 97 es primo y \(10\) tiene orden 96 módulo 97, detecta cualquier cambio de una cifra, cualquier intercambio de dos cifras seguidas y la gran mayoría de los demás errores: solo pasa inadvertido aproximadamente uno de cada 97 errores al azar.</p>
+      <h3>De detectar a corregir</h3>
+      <p>Para corregir hace falta más redundancia: los códigos de Hamming (1950) añaden varios bits de paridad que señalan qué bit está mal, y los de Reed-Solomon (1960), basados en polinomios sobre cuerpos finitos, corrigen ráfagas de errores. Son los de los CD, los QR y las sondas espaciales.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>Para clase</h2>
+      <p>Una sesión de 2.º a 4.º de ESO con calculadora: la letra del DNI con el resto entre 23, el último dígito del ISBN, el error que se escapa y por qué se usan números primos.</p>
+      <p class="jc-pdfs"><a class="btn btn-secondary" href="practica-aula.pdf" download>Práctica de aula (PDF)</a> <a class="btn btn-secondary" href="practica-aula-soluciones.pdf" download>Soluciones (PDF)</a></p>
+      <h2>En la vida real</h2>
+      <p>Las cajas del supermercado, los bancos y las bibliotecas comprueban estos dígitos en cada lectura: si no cuadran, piden repetir antes de cobrar o de transferir dinero a quien no toca.</p>
+      <p>Los códigos QR, los CD y los mensajes de las sondas espaciales van más allá: llevan códigos que no solo detectan errores, también los corrigen.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/D%C3%ADgito_de_control" target="_blank" rel="noopener" hreflang="es">Dígito de control</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/N%C3%BAmero_de_compte_bancari_internacional" target="_blank" rel="noopener" hreflang="ca">Número de compte bancari internacional</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Algoritme_de_Luhn" target="_blank" rel="noopener" hreflang="ca">Algoritme de Luhn</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Check_digit" target="_blank" rel="noopener" hreflang="en">Check digit</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

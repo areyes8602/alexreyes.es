@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/cifras/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/cifras/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Numbers</h1>
       <p class="dn-intro">A target number comes out, you pick the numbers by category and, with the four operations, try to reach it before time runs out.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>Six random numbers and a three-digit target. Using addition, subtraction, multiplication and exact division you have to reach the target, or get as close as you can, before time runs out.</dd></div>
+        <div><dt>What you'll discover</dt><dd>Mental strategies that work for any target: look for a nearby multiple, factorise and fix the difference with what is left.</dd></div>
+        <div><dt>The maths</dt><dd>The four operations, order of operations and brackets, multiples and factors.</dd></div>
+        <div><dt>Level and time</dt><dd>For everyone · 5 minutes a round</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="diana" class="dn" data-fase="inici">
       <div class="dn-eines">
@@ -125,6 +136,18 @@
       <div class="dn-sol" id="dn-sol" hidden></div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> Play a round with 2 large and 4 small numbers. Before you start, find which multiple of one of the large numbers is closest to the target.
+          <details><summary>Show the answer</summary><p>If the target is 754 and you have a 25, 25 · 30 = 750 is 4 away: the problem becomes making 30 and 4 from the other numbers. Almost every solution starts like that.</p></details></li>
+        <li><span class="jc-grau">Medium</span> Use «Is it possible?» to find a round where the target can't be reached. How far off is the best solution?
+          <details><summary>Show the answer</summary><p>It happens mostly with many small numbers and a high target, or with targets close to 999: with six numbers from 1 to 10 the largest product is limited. The best solution is usually one or two away.</p></details></li>
+        <li><span class="jc-grau">Hard</span> On the hard level the target has four digits. Which operation almost always has to appear? Why?
+          <details><summary>Show the answer</summary><p>Multiplying two large numbers (for example 250 · 25 = 6250): additions don't get you into the thousands. Then you adjust with the small ones, as on the normal level.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Rules</summary>
       <ul>
@@ -139,6 +162,38 @@
       <h3>How to play on screen</h3>
       <p>Each operation goes on a row: drag or tap a number, a sign and another number. When the row is full the result appears, becomes one more number, and a new row opens. Tap a box to empty it; “Undo” removes the last operation.</p>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+<h3>How many ways there are</h3>
+<p>With 6 numbers you choose a pair (there are \(\binom{6}{2} = 15\)) and one of the possible operations: addition, multiplication and, depending on the order, two subtractions and two divisions, up to 6. That leaves a list of 5 numbers and you repeat. Counting every sequence, without removing repeats or invalid ones,</p>
+\[15 \cdot 10 \cdot 6 \cdot 3 \cdot 1 \cdot 6^5 = 2\,700 \cdot 7\,776 \approx 2.1 \cdot 10^7.\]
+<p>About twenty million routes: a computer runs through them in an instant (that's what «Is it possible?» does), but a person can't. That's why the game rewards strategy rather than brute force.</p>
+<h3>The nearby-multiple strategy</h3>
+<p>If the target is \(N\) and you have a large number \(g\), write \(N = g \cdot q + r\) with \(q\) and \(r\) small (integer division). The problem splits into two easier ones: make \(q\) and make \(r\) from the numbers left. With \(N = 754\) and \(g = 25\): \(754 = 25 \cdot 30 + 4\).</p>
+<p>You can refine it: sometimes it pays to overshoot and subtract, \(N = g \cdot (q+1) - (g - r)\). With \(N = 746\): \(25 \cdot 30 - 4\).</p>
+<h3>Why division has to be exact</h3>
+<p>With fractions it would be a different game: far more numbers could be made and almost any target would come out. Requiring whole numbers is what makes some targets impossible, and what gives an advantage to thinking in factors and multiples.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>It's what we do when paying, splitting a bill or working out a discount without a calculator: get close with one big operation and adjust with the small ones.</p>
+      <p>Programs that play this game try every combination. A person can't, so you need strategy: that's the fun of it.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Mental_calculation" target="_blank" rel="noopener" hreflang="en">Mental calculation (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/C%C3%A1lculo_mental" target="_blank" rel="noopener" hreflang="es">Cálculo mental (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://www.cangur.org/estalmat/20192021/cloenda/joc24_profe_0.doc" target="_blank" rel="noopener" hreflang="ca">El joc del 24: indicacions per al professorat (Estalmat Catalunya)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

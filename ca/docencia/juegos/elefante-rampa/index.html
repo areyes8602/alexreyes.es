@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612192259">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/elefante-rampa/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/elefante-rampa/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El caminant de la rampa</h1>
       <p class="jc-intro">Un elefant de fusta baixa tot sol una rampa de 5 cm d'alt i 35 cm de llarg. Té un peu darrere de l'altre: el de davant va fix al cos i el de darrere penja d'un eix i es balanceja solt. Les dues soles són trossos d'un mateix arc, amb un sol centre de curvatura (la creu blava).</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Un elefant de fusta que baixa sol per una rampa, a passets i fent tic tac. No té motor ni molla: el mou la gravetat, i la forma dels peus fa la resta.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Com un tentetieso es converteix en caminant, per què només avança mentre té els peus separats i d'on surt l'energia que perd a cada cop.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Centre de masses i centre de curvatura, equilibri estable, pla inclinat, energia potencial, xocs, velocitat mitjana.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 3r d'ESO, com a experiència; l'energia i el pla inclinat, a 4t i BTL · 15 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="elefant" class="jc-app ef">
       <canvas class="jc-cv" id="el-cv" width="900" height="640"></canvas>
@@ -87,6 +98,18 @@
       <dl class="gl-dades" id="el-dades"></dl>
       <canvas class="jc-cv jc-graf" id="el-gr" width="900" height="200"></canvas>
     </div>
+
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Deixa'l anar i compta els cops de fusta durant 10 segons (activa el so). Quants passos fa? Quant dura cadascun?
+          <details><summary>Veure la resposta</summary><p>Uns 22 cops, és a dir, uns 11 passos: cada pas té dos cops (tic quan els peus se separen fins al topall, tac quan s'ajunten) i dura uns 0,9 s.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Mira la velocitat mitjana i el recorregut. Quant avança a cada pas? Quant triga a baixar tota la rampa?
+          <details><summary>Veure la resposta</summary><p>Va a uns 1,8 cm/s, així que cada pas avança uns 1,6 cm. La rampa fa uns 35 cm: la baixa sencera en uns 20 segons i uns 21 passos.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Posa la càmera lenta i mira les franges de sota. En quins moments avança de debò la joguina?
+          <details><summary>Veure la resposta</summary><p>Només mentre els peus són separats (les franges blaves): des que el suport arriba al taló del peu solt fins que el peu fix aterra més avall. La resta del temps es gronxa endavant i endarrere sobre les soles, que és un vaivé que va i torna.</p></details></li>
+      </ol>
+    </section>
 
     <details class="dn-regles">
       <summary>Com camina</summary>
@@ -101,6 +124,36 @@
         <li>La simulació és un model propi, de perfil: cada punt de les soles que toca la rampa fa de molla amb fregament. Segueix la descripció de l'ànec caminador de Christian Ucke (2012) i el model de Leine, Glocker i Van Campen (2003). Les mides (peus de 3,4 cm, separació màxima d'1 cm, disc de 10 cm) surten de la joguina; el pes de cada peça és estimat.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>Un tentetieso</h3>
+      <p>Quan els peus són junts, les dues soles formen un sol arc de radi \(R\) (a la joguina, uns 8,6 cm). En rodolar sense lliscar sobre un pla, el centre de curvatura \(C\) de l'arc es manté a alçada \(R\) sobre el pla. Si el centre de masses \(G\) és a una distància \(h < R\) per sota de \(C\) i el cos s'inclina un angle \(\varphi\), la seva alçada és \(R - h\cos\varphi\), mínima a \(\varphi = 0\): l'equilibri és estable i la joguina es gronxa. Per a oscil·lacions petites, amb moment d'inèrcia \(I_G\) respecte de \(G\), \[T = 2\pi\sqrt{\frac{I_G + m(R - h)^2}{mgh}}.\]</p>
+      <h3>A la rampa</h3>
+      <p>En una rampa d'angle \(\gamma\) (aquí \(\tan\gamma = 5/35\), uns 8,1°), l'equilibri es desplaça: la joguina es queda inclinada un angle \(\varphi_0\) amb \(h\sin\varphi_0 = R\sin\gamma\), que només existeix si \(R\sin\gamma < h\). Si la rampa és massa costeruda, no hi ha equilibri i es va recolzant cada vegada més endavant.</p>
+      <h3>El pas</h3>
+      <p>El peu de darrere penja d'un eix a prop de \(G\) i es pot obrir fins a un topall. En rodolar cap enrere sobre l'arc, el suport arriba al final d'aquest peu; allà el peu es frena, però el cos continua girant per inèrcia i els peus se separen (tic). El tentetieso torna cap endavant amb els peus oberts i el peu de davant aterra més avall; el de darrere queda lliure i la gravetat el porta contra el fix (tac). Només en aquest tram amb els peus oberts el suport avança rampa avall; la resta és un vaivé d'anada i tornada.</p>
+      <h3>El balanç d'energia</h3>
+      <p>Cada pas de llargada \(s\) baixa el centre de masses \(s\sin\gamma\): amb \(s \approx 1{,}6\) cm, uns 2,3 mm. Aquesta energia potencial, \(mg\,s\sin\gamma\), es perd en els dos xocs inelàstics dels peus i en el frec de les soles. Per això hi ha una finestra de pendents: amb poc pendent, el que guanya no cobreix el que perd i es queda gronxant-se; amb molt, es desboca. El model segueix la descripció de Christian Ucke (2012) i el de Leine, Glocker i Van Campen (2003).</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Els «caminants passius» dels laboratoris de robòtica caminen rampa avall sense motor ni control, només amb la gravetat i la forma de les cames. Estudiar-los va ajudar a fer robots que gasten molta menys energia en caminar.</p>
+      <p>Nosaltres també aprofitem una cosa semblant: en caminar, la cama que avança es balanceja gairebé com un pèndol, i per això caminar al nostre ritme natural cansa menys que anar més a poc a poc o més de pressa.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Pla_inclinat" target="_blank" rel="noopener" hreflang="ca">Pla inclinat</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Passive_dynamics" target="_blank" rel="noopener" hreflang="en">Passive dynamics</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

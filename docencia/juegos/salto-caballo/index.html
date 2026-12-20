@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/salto-caballo/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/salto-caballo/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El salto del caballo</h1>
       <p class="jc-intro">Elige dónde empieza el caballo y salta casilla a casilla sin repetir ninguna.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Un caballo de ajedrez tiene que pasar por todas las casillas del tablero sin repetir ninguna. Eliges dónde empieza y vas saltando; si te atascas, hay pistas.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Una regla sencilla y muy eficaz para no quedarse encerrado, y por qué el color de las casillas decide dónde se puede empezar.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Grafos (caminos hamiltonianos), paridad y colores, estrategias voraces.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 1.º de ESO · 15 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="cavall" class="jc-app cvl">
       <div class="dn-eines">
@@ -94,6 +105,18 @@
       </div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> En 5 × 5, intenta un recorrido completo desde una esquina sin pistas. Si no sale, activa las pistas de Warnsdorff. ¿Qué casillas te dejaban encerrado?
+          <details><summary>Ver la respuesta</summary><p>Casi siempre las esquinas y las casillas del borde, que tienen muy pocas salidas (una esquina, solo 2). Warnsdorff las visita pronto, antes de que se queden aisladas.</p></details></li>
+        <li><span class="jc-grau">Medio</span> En 5 × 5, empieza en una casilla al lado de una esquina. ¿Puedes terminar? ¿Por qué?
+          <details><summary>Ver la respuesta</summary><p>No. El tablero tiene 13 casillas de un color (el de las esquinas) y 12 del otro, y el caballo cambia de color en cada salto. Un recorrido de 25 casillas empieza y acaba en el color de 13: las casillas de al lado de una esquina son del otro color.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> En 8 × 8, empieza donde quieras y pulsa «Terminar con Warnsdorff». ¿Funciona siempre?
+          <details><summary>Ver la respuesta</summary><p>Casi siempre. La regla no es infalible: cuando dos casillas empatan, depende de cuál se elija, y hay casos en que se atasca. Aun así, en tableros de hasta unos 50 × 50 suele acabar sin volver atrás ni una vez.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Recorridos y la regla</summary>
       <ul>
@@ -103,6 +126,37 @@
         <li>En el tablero de 8 × 8 hay unos 13 billones de recorridos cerrados (Brendan McKay los contó en 1997).</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>El grafo del caballo</h3>
+      <p>Cada casilla es un vértice y dos casillas se unen si el caballo salta de una a otra. Un recorrido completo es un <em>camino hamiltoniano</em>: pasa por todos los vértices una vez. Si además el último salto vuelve a la primera casilla, es un <em>ciclo</em> (recorrido cerrado). A diferencia de los caminos de Euler, no hay ninguna regla sencilla para saber si un grafo tiene un camino hamiltoniano.</p>
+      <h3>El argumento de los colores</h3>
+      <p>Un salto de caballo cambia la fila en 1 y la columna en 2, o al revés: la suma fila + columna cambia en un número impar, así que el caballo siempre cambia de color. En un recorrido las casillas alternan de color. En un tablero de \(n\times n\) con \(n\) impar hay \(\frac{n^2+1}{2}\) casillas de un color y \(\frac{n^2-1}{2}\) del otro: el recorrido empieza y acaba en el color mayoritario y no puede ser cerrado (un ciclo tiene tantas de cada color).</p>
+      <h3>La regla de Warnsdorff</h3>
+      <p>En cada paso, salta a la casilla libre desde la que quedan menos saltos libres. Las casillas con pocas salidas (esquinas y bordes) se visitan en cuanto se puede, antes de que se queden sin ninguna. Es una heurística: no está garantizado que funcione, pero en tableros normales casi siempre lo hace y en tiempo proporcional al número de casillas.</p>
+      <h3>Cuándo hay recorrido cerrado</h3>
+      <p>Allen Schwenk demostró en 1991 que un tablero \(m\times n\) con \(m\le n\) tiene recorrido cerrado salvo si: \(m\) y \(n\) son los dos impares; o \(m\in\{1,2,4\}\); o \(m=3\) y \(n\in\{4,6,8\}\). El 8 × 8 tiene 26 534 728 821 064 recorridos cerrados dirigidos (McKay, 1997).</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Pasar por todos los puntos una sola vez es el problema de un brazo robot que suelda o taladra una placa, o de un dron que fotografía un campo: la ruta sin repeticiones ahorra tiempo.</p>
+      <p>La regla de Warnsdorff es un ejemplo de estrategia voraz: decidir lo mejor ahora sin mirar más allá. A veces basta y otras no.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Problema_del_caballo" target="_blank" rel="noopener" hreflang="es">Problema del caballo (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Problema_de_la_ruta_del_cavall" target="_blank" rel="noopener" hreflang="ca">Problema de la ruta del cavall (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Knight%27s_tour" target="_blank" rel="noopener" hreflang="en">Knight's tour (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

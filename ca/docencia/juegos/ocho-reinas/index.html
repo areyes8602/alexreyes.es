@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/ocho-reinas/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/ocho-reinas/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Les vuit reines</h1>
       <p class="jc-intro">Col·loca les reines o mira com les busca l'algorisme, pas a pas.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Cal posar vuit reines en un tauler d'escacs sense que cap n'ataqui una altra: ni a la mateixa fila, ni a la mateixa columna, ni a la mateixa diagonal. Pots jugar tu o veure com les busca un algorisme.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Com un ordinador resol un problema provant amb ordre: avança mentre pot i, quan s'encalla, torna enrere (backtracking).</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Combinatòria, simetries del quadrat, algorismes de cerca, raonar casos petits.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 1r d'ESO; l'algorisme, des de 3r · 15 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="reines" class="jc-app rn" data-tab="juga">
       <div class="dn-eines">
@@ -95,6 +106,18 @@
       <div class="dn-accions"><button type="button" class="btn btn-secondary" id="rn-buida">Buida el tauler</button></div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> En 4 × 4, troba una solució a mà. Quantes n'hi ha? Quina relació tenen?
+          <details><summary>Veure la resposta</summary><p>N'hi ha 2, i una és el reflex de l'altra. En totes dues, cap reina no és en una cantonada: una reina a la cantonada deixa molt poques caselles lliures.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Posa l'algorisme en 6 × 6 i mira'l pas a pas. Quantes vegades torna enrere abans de la primera solució?
+          <details><summary>Veure la resposta</summary><p>Moltes: la majoria d'intents s'encallen a les últimes files. En 6 × 6 només hi ha 4 solucions, menys que en 5 × 5 (10) o en 7 × 7 (40). El nombre de solucions no creix de manera regular.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Per què no hi ha solució en un tauler de 3 × 3?
+          <details><summary>Veure la resposta</summary><p>Una reina al centre ataca totes les caselles. Una en una cantonada deixa lliures només dues caselles, que s'ataquen entre elles; una al centre d'un costat en deixa dues que també s'ataquen. Així que no hi caben ni dues reines en files diferents sense atacar-se, i menys tres.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>El problema</summary>
       <ul>
@@ -104,6 +127,38 @@
         <li>Amb n reines en un tauler n × n hi ha solució per a tot n menys 2 i 3. Per a n = 4 n'hi ha 2; per a n = 6, només 4; per a n = 7, 40.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>Quantes posicions cal mirar</h3>
+      <p>Col·locar 8 reines en 64 caselles sense més dona \(\binom{64}{8} \approx 4{,}4\cdot 10^9\) posicions. Si ja se'n posa una per fila, en queden \(8^8 \approx 1{,}7\cdot 10^7\); i si a més cadascuna en una columna diferent, \(8! = 40\,320\) permutacions. Només cal comprovar les diagonals.</p>
+      <h3>La condició de les diagonals</h3>
+      <p>Si la reina de la fila \(i\) és a la columna \(c_i\), dues reines \(i \ne j\) s'ataquen en diagonal quan \[|c_i - c_j| = |i - j|.\] Les caselles d'una mateixa diagonal tenen igual \(i - c\) (en un sentit) o igual \(i + c\) (en l'altre).</p>
+      <h3>La tornada enrere</h3>
+      <p>L'algorisme posa una reina a la fila 1, després busca la primera columna lliure a la fila 2, i així successivament. Si en una fila no hi cap en cap columna, torna a l'anterior i mou aquella reina a la columna vàlida següent. En lloc de mirar 40 320 permutacions, poda totes les branques que fallen aviat: en 8 × 8 troba la primera solució després d'uns quants centenars de passos.</p>
+      <h3>Solucions i simetries</h3>
+      <p>El quadrat té 8 simetries (4 girs i 4 reflexos). Les 92 solucions de 8 × 8 formen 12 famílies: 11 de 8 solucions i una de només 4, perquè aquella solució queda igual en girar-la mitja volta. \(11\cdot 8 + 4 = 92\).</p>
+      <p>Nombre de solucions segons \(n\): 1, 0, 0, 2, 10, 4, 40, 92, 352, 724… No se'n coneix cap fórmula; el 2021 Michael Simkin va demostrar que creix aproximadament com \((0{,}143\,n)^n\).</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>La tornada enrere és com resolen els ordinadors els sudokus, els horaris o la col·locació de peces en una fàbrica: provar, comprovar i recular tan bon punt alguna cosa no encaixa.</p>
+      <p>Les n reines són avui un banc de proves per a algorismes: el 2021 es va calcular quantes solucions hi ha, aproximadament, per a taulers enormes.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Vuit_reines" target="_blank" rel="noopener" hreflang="ca">Vuit reines (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Problema_de_las_ocho_reinas" target="_blank" rel="noopener" hreflang="es">Problema de las ocho reinas (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Eight_queens_puzzle" target="_blank" rel="noopener" hreflang="en">Eight queens puzzle (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

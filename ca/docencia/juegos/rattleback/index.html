@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/rattleback/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/rattleback/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El rattleback</h1>
       <p class="jc-intro">Fes-lo girar cap a un costat o cap a l'altre, o dona-li un copet. Arrossega per mirar-lo des d'un altre costat.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Una peça de fusta allargada que, si la fas girar cap a un costat, gira la mar de tranquil·la; però si la fas girar cap a l'altre, es posa a capcinejar, s'atura i acaba girant al revés.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Com una petita asimetria de la massa converteix un moviment en un altre, i per què sense fregament amb la taula no funcionaria.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Rotació i moment d'inèrcia, eixos principals, rodolament sense lliscament, oscil·lacions acoblades, conservació de l'energia.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 4t d'ESO, com a experiència; les equacions, a la universitat · 15 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="rattleback" class="jc-app rb">
       <div class="dn-eines">
@@ -95,6 +106,18 @@
       <canvas class="jc-cv jc-graf" id="rb-gr" width="900" height="220"></canvas>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Amb la pedra «Celta», prem «Gira ↻» i després «Gira ↺». En quin sentit es capgira? Quant triga?
+          <details><summary>Veure la resposta</summary><p>Cap a ↻ (horari) gira sense problemes fins que s'atura. Cap a ↺ (antihorari) comença a capcinejar de punta a punta, es frena i, als 7 segons més o menys, ja gira en sentit horari. Totes les peces de la simulació prefereixen el sentit horari.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Ara, amb la «Celta» quieta, prova «Cop a una punta» i després «Cop de costat». Cap on comença a girar en cada cas?
+          <details><summary>Veure la resposta</summary><p>Amb el cop a una punta (capcineig) es posa a girar en sentit horari, i força. Amb el cop de costat (balanceig) gira una mica en sentit antihorari. El capcineig i el balanceig empenyen el gir en sentits oposats: aquesta és la clau de tota la joguina.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Tria «Dels dos costats» i fes-la girar. Quantes vegades canvia de sentit abans d'aturar-se?
+          <details><summary>Veure la resposta</summary><p>Unes quantes desenes: el comptador del missatge va pujant. En aquesta peça la massa està torta respecte de la forma d'una manera que fa inestables els dos sentits, i com que frena poc, el gir passa a capcineig, el capcineig a gir al revés, i així una vegada i una altra.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Com ho fa</summary>
       <ul>
@@ -106,6 +129,36 @@
         <li>La simulació resol les equacions d'un sòlid que rodola sense lliscar, amb una mica de fregament de l'aire.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>Rodolar sense lliscar</h3>
+      <p>La base del rattleback és un tros d'el·lipsoide de semieixos \(a > b > c\). Mentre és sobre la taula, el punt de contacte \(P\) no rellisca: la seva velocitat és zero. Si \(\vec v_G\) és la velocitat del centre de masses, \(\vec\omega\) la velocitat angular i \(\vec r\) el vector del centre de masses a \(P\), \[\vec v_G + \vec\omega \times \vec r = \vec 0.\] Aquesta lligadura és la que ho fa possible tot: el fregament estàtic amb la taula transmet forces sense gastar energia. Sense fregament, el gir i el capcineig no es comunicarien.</p>
+      <h3>La massa torta</h3>
+      <p>El tensor d'inèrcia té tres eixos principals. En un rattleback, els eixos horitzontals de la massa estan girats un angle petit \(\delta\) respecte dels eixos de curvatura de la base (a la simulació, \(\delta = -0{,}08\) rad, uns 4,6°). Això fa que el tensor, escrit en els eixos de la forma, tingui un terme creuat \[I_{xy} = (I_1 - I_2)\,\sin\delta\cos\delta \ne 0,\] que acobla el capcineig (gir al voltant de l'eix curt horitzontal) amb el balanceig (al voltant de l'eix llarg) i amb el gir vertical.</p>
+      <h3>Capcineig i balanceig empenyen en sentits oposats</h3>
+      <p>Per a oscil·lacions petites, Keith Moffatt i Tadashi Tokieda (2008) van demostrar que la velocitat de gir \(\Omega\) canvia, de mitjana, com \[\dot\Omega \approx K\,\big(A_{\text{cap}}^2 - A_{\text{bal}}^2\big),\] on \(A_{\text{cap}}\) i \(A_{\text{bal}}\) són les amplituds del capcineig i del balanceig i \(K\) és proporcional a \(\sin 2\delta\). Per això un cop a la punta fa girar cap a un costat i un cop de costat, cap a l'altre: és el que veus en els dos reptes.</p>
+      <h3>Per què s'inverteix</h3>
+      <p>En girar en el sentit «dolent», el gir excita el capcineig, que creix de manera exponencial; el capcineig, per la fórmula de dalt, frena el gir i l'acaba invertint. En el sentit «bo» el capcineig s'esmorteeix. L'energia total no augmenta: només passa d'una forma de moviment a una altra (i es perd a poc a poc per l'aire). La simulació integra les equacions completes del sòlid rígid amb la lligadura de rodolament, amb el mètode de Runge-Kutta.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>En pots fer un amb una cullera de plàstic: talla'n el mànec, posa-la de cap per avall i enganxa-hi dues boletes de plastilina a extrems oposats, una a cada costat de l'eix llarg. Si la torsió és la bona, es capgira com la de la pantalla.</p>
+      <p>La idea de fons, que un petit desajust entre la forma i la massa acobla dos moviments, apareix a molts llocs: en una roda mal equilibrada que fa vibrar el volant, o en els satèl·lits, que cal equilibrar amb cura perquè un gir no es converteixi en un altre.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Moment_d%27in%C3%A8rcia" target="_blank" rel="noopener" hreflang="ca">Moment d'inèrcia</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Rattleback" target="_blank" rel="noopener" hreflang="en">Rattleback</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

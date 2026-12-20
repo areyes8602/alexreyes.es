@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/ruedas-cuadradas/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/ruedas-cuadradas/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Square wheels</h1>
       <p class="jc-intro">Choose how many sides the wheel has. Remove the road to see what would happen on flat ground.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>A square wheel that rolls smoothly, without bumping, along a road made of humps. It also works with pentagons and hexagons, each with its own road.</dd></div>
+        <div><dt>What you'll discover</dt><dd>That wheel and road go together: for each wheel shape there's a road that keeps its axle level, and for polygons that road is made of catenaries.</dd></div>
+        <div><dt>The maths</dt><dd>Rolling without slipping, arc length, the catenary (hyperbolic cosine), angles of regular polygons.</dd></div>
+        <div><dt>Level and time</dt><dd>From 3rd ESO; the derivation, from BTL · 10 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="rodes" class="jc-app rq">
       <div class="dn-eines">
@@ -91,6 +102,18 @@
       <dl class="gl-dades" id="rq-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> Remove the road and watch the square wheel's axle on flat ground. How much does it rise and fall?
+          <details><summary>Show the answer</summary><p>If the square's centre is 1 from each side, the axle goes from height 1 (resting on a side) to √2 ≈ 1.41 (resting on a corner): it rises and falls about 0.41, almost half the inner radius.</p></details></li>
+        <li><span class="jc-grau">Medium</span> Each hump of the road is as long as a side of the square. If the side is 2, how wide is the hump horizontally?
+          <details><summary>Show the answer</summary><p>The catenary y = −cosh x has length 2 · sinh(x₀) between −x₀ and x₀. Setting it equal to 2, sinh(x₀) = 1 and x₀ = ln(1 + √2) ≈ 0.88. Each hump spans about 1.76 horizontally, less than the side, because the curve goes up and down.</p></details></li>
+        <li><span class="jc-grau">Hard</span> Try 4, 5 and 6 sides. How do the humps change? Why doesn't it work with a triangle?
+          <details><summary>Show the answer</summary><p>The more sides, the lower and shorter the humps: the wheel looks more like a circle and the road more like flat ground. With a triangle, the angle between two consecutive humps is sharper than the wheel's corner, so the wheel hits the road before reaching the dip.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>How it works</summary>
       <ul>
@@ -100,6 +123,37 @@
         <li>There are real square-wheeled bicycles and tricycles, for example in some maths museums.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>The condition for rolling with a level axle</h3>
+      <p>Put the wheel's axle at the origin and the road at \(y = f(x)\), below it. Rolling without slipping requires two things: the contact point is directly below the axle, at distance \(r = -f(x)\), and the length travelled along the road equals the length travelled along the wheel's rim.</p>
+      <h3>The straight side of a polygon</h3>
+      <p>A side of a regular polygon at distance 1 from the centre, seen from the centre at angle \(\theta\) from the perpendicular, is at distance \(r = 1/\cos\theta\), and the piece of side from the foot of the perpendicular has length \(\tan\theta\). Matching arcs and distances leads to the road's equation: \[f'(x)^2 = f(x)^2 - 1,\] whose solution with \(f(0) = -1\) is \[f(x) = -\cosh x.\] It's an upside-down catenary.</p>
+      <h3>How long each piece is</h3>
+      <p>The length of \(y = -\cosh x\) between \(-x_0\) and \(x_0\) is \(\int_{-x_0}^{x_0}\sqrt{1+\sinh^2 x}\,dx = 2\sinh x_0\). For an \(n\)-sided polygon with apothem 1, each side is \(2\tan(\pi/n)\), so \(\sinh x_0 = \tan(\pi/n)\). For the square, \(\sinh x_0 = 1\) and \(x_0 = \ln(1+\sqrt2) \approx 0.881\).</p>
+      <h3>Why the triangle fails</h3>
+      <p>In the dip between two pieces, the catenary's slope is \(\pm\sinh x_0 = \pm\tan(\pi/n)\): the road makes an angle there equal to the polygon's interior angle, \(\pi - 2\pi/n\). For \(n = 3\) the dip is 60°, but the wheel also has to swing its corner round without touching the walls of the dip as it approaches, and with such a sharp angle the vertex hits the next piece. From \(n = 4\) it fits. (Wagon and Hall, «Roads and wheels», 1994.)</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>Science and maths museums have bicycles and tricycles with square wheels. They're the most fun proof that a wheel needn't be round if the ground plays along.</p>
+      <p>Designing a part together with the surface it moves on is what engineers do with cams and specially shaped gears.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Square_wheel" target="_blank" rel="noopener" hreflang="en">Square wheel (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Catenaria" target="_blank" rel="noopener" hreflang="es">Catenaria (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Caten%C3%A0ria" target="_blank" rel="noopener" hreflang="ca">Catenària (Viquipèdia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

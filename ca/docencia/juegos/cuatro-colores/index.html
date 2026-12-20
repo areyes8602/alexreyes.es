@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/cuatro-colores/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/cuatro-colores/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Quatre colors</h1>
       <p class="jc-intro">Pinta cada regió tocant-la, sense que dues veïnes tinguin el mateix color. Les fronteres en conflicte es veuen en vermell.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Mapes de regions que cal pintar de manera que dues veïnes no tinguin mai el mateix color. Quants colors calen? La pàgina prova amb tres i amb quatre, i té mapes a l'atzar de mides diferents.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Que quatre colors n'hi ha prou sempre, que tres de vegades no, i per què la demostració va costar més d'un segle.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Grafs plans, coloració, la fórmula d'Euler, demostracions assistides per ordinador.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 1r d'ESO; les demostracions, des de BTL · 10 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="quatre-colors" class="jc-app qc">
       <div class="dn-eines">
@@ -97,6 +108,18 @@
       </div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Obre «La roda» i intenta pintar-la amb tres colors. Per què no es pot?
+          <details><summary>Veure la resposta</summary><p>L'anell té cinc regions, un nombre senar: en alternar colors al voltant, la cinquena toca la primera, i l'anell sol ja en necessita tres. La regió del centre toca les cinc, així que necessita un quart color.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> En un mapa de 8 regions, prova «N'hi ha prou amb 3?» diverses vegades. És fàcil trobar-ne un que en necessiti 4?
+          <details><summary>Veure la resposta</summary><p>Amb mapes petits, gairebé sempre n'hi ha prou amb tres. Cal una configuració com la roda (una regió envoltada per un nombre senar de veïnes que es toquen en cadena) per obligar a fer-ne servir quatre.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Per què dues regions que només es toquen en un punt no compten com a veïnes?
+          <details><summary>Veure la resposta</summary><p>Si comptessin, una pizza tallada en 8 porcions necessitaria 8 colors, perquè totes es toquen al centre. No hi hauria cap nombre que bastés per a tots els mapes.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>El teorema</summary>
       <ul>
@@ -107,6 +130,37 @@
         <li>Tres no sempre n'hi ha prou: a «La roda», una regió envoltada per un anell de cinc ja obliga a fer-ne servir quatre.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>Del mapa al graf</h3>
+      <p>Cada regió és un vèrtex i dos vèrtexs s'uneixen si les regions comparteixen una frontera (no només un punt). El graf que en surt és pla. Pintar el mapa és pintar els vèrtexs de manera que dos vèrtexs units tinguin colors diferents.</p>
+      <h3>Sis colors, fàcil</h3>
+      <p>En un graf pla simple amb \(V \ge 3\), la fórmula d'Euler dona \(A \le 3V - 6\). La suma dels graus és \(2A \le 6V - 12 &lt; 6V\), així que algun vèrtex té grau \(\le 5\). Treu-lo, pinta la resta (per inducció) i torna'l a posar: té com a molt 5 veïns, així que queda un sisè color lliure.</p>
+      <h3>Cinc colors: les cadenes de Kempe</h3>
+      <p>Si el vèrtex \(v\) té 5 veïns amb 5 colors diferents \(1,\dots,5\), mira els vèrtexs de colors 1 i 3 connectats amb el veí de color 1. Si aquesta cadena no arriba al veí de color 3, intercanvia l'1 i el 3 en ella i el color 1 queda lliure per a \(v\). Si hi arriba, forma un cicle que separa el veí de color 2 del de color 4, i aleshores la cadena 2-4 no els pot unir: s'intercanvia aquesta. Així ho va demostrar Heawood el 1890, corregint un error de Kempe, que creia haver provat el de quatre.</p>
+      <h3>Quatre colors</h3>
+      <p>Appel i Haken (1976) van trobar un conjunt <em>inevitable</em> d'unes 1500 configuracions (tot mapa en conté alguna) i van comprovar amb ordinador que cadascuna és <em>reductible</em> (si apareix, el mapa es pot pintar amb quatre si se'n pot un de més petit). El 1997 es va simplificar a 633 configuracions, i el 2005 Gonthier el va verificar completament amb l'assistent Coq.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Pintar un graf és repartir recursos sense conflictes: freqüències de ràdio per a antenes properes, horaris d'exàmens per a alumnes que comparteixen assignatures o registres d'un processador.</p>
+      <p>Va ser la primera gran demostració feta amb ordinador, i va obrir el debat de què compta com a demostració. Avui s'ha comprovat sencera amb un programa que verifica cada pas lògic.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Teorema_dels_quatre_colors" target="_blank" rel="noopener" hreflang="ca">Teorema dels quatre colors (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Teorema_de_los_cuatro_colores" target="_blank" rel="noopener" hreflang="es">Teorema de los cuatro colores (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Four_color_theorem" target="_blank" rel="noopener" hreflang="en">Four color theorem (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

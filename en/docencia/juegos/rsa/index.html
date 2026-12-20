@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/rsa/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/rsa/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">RSA with small numbers</h1>
       <p class="jc-intro">Choose the primes p and q and type a message. Then try to break the key by factorising n.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>The system that protects the internet, with small numbers: two primes multiplied together make a key that anyone can use to encrypt, but only someone who knows the primes can decrypt.</dd></div>
+        <div><dt>What you'll discover</dt><dd>How you can encrypt with a public key, why it works and why breaking it amounts to factorising a huge number.</dd></div>
+        <div><dt>The maths</dt><dd>Prime numbers, greatest common divisor, modular arithmetic, powers, modular inverses.</dd></div>
+        <div><dt>Level and time</dt><dd>From 4th ESO; the proof, in BTL · 20 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="rsa" class="jc-app rs">
       <div class="dn-eines">
@@ -102,6 +113,18 @@
       <p class="kb-msg" id="rs-f-msg" role="status"></p>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> With p = 61 and q = 53, work out n and φ(n). Which e does the app choose and why can't it be 3 or 5?
+          <details><summary>Show the answer</summary><p>n = 3233 and φ(n) = 60 · 52 = 3120. e must share no factor with 3120 = 2⁴ · 3 · 5 · 13, so 3 and 5 are out: the first odd number that works is 7.</p></details></li>
+        <li><span class="jc-grau">Medium</span> Check that d = 1783 is the private key for e = 7.
+          <details><summary>Show the answer</summary><p>7 · 1783 = 12,481 = 4 · 3120 + 1, so 7 · 1783 ≡ 1 (mod 3120). It's the inverse of 7 modulo φ(n).</p></details></li>
+        <li><span class="jc-grau">Hard</span> Press «Factorise» with the app's number and then «Try a bigger one». How long does each take?
+          <details><summary>Show the answer</summary><p>The small one, instantly. The big one (999983 · 999979, 12 digits) too, because a computer tries millions of divisors a second. But each extra digit multiplies the work: with 600 digits, not even the age of the universe would be enough.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>How it works</summary>
       <ul>
@@ -112,6 +135,38 @@
         <li>A large enough quantum computer could factorise quickly with Peter Shor's algorithm (1994). That is why other systems are already being prepared.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>The pieces</h3>
+      <p>Choose two primes \(p \ne q\) and compute \(n = pq\) and \(\varphi(n) = (p - 1)(q - 1)\), the number of integers from 1 to \(n\) sharing no factor with \(n\). Choose \(e\) with \(\gcd(e, \varphi(n)) = 1\) and compute \(d\) with \(ed \equiv 1 \pmod{\varphi(n)}\) using the extended Euclidean algorithm. The public key is \((n, e)\); the private key, \(d\).</p>
+      <h3>Why decryption works</h3>
+      <p>Since \(ed = 1 + t\,\varphi(n)\) for some integer \(t\), \[c^d = m^{ed} = m \cdot \left(m^{\varphi(n)}\right)^t \equiv m \pmod n,\] because Euler's theorem says \(m^{\varphi(n)} \equiv 1 \pmod n\) when \(\gcd(m, n) = 1\). (If \(m\) is a multiple of \(p\) or \(q\), checking modulo \(p\) and modulo \(q\) separately shows it still works.)</p>
+      <h3>Fast powers</h3>
+      <p>Computing \(m^e \bmod n\) with exponents hundreds of digits long looks impossible, but it isn't: squaring over and over and reducing modulo \(n\) at each step takes only about \(2\log_2 e\) multiplications. For example, \(m^{13} = m^8\cdot m^4\cdot m\), with \(m^2, m^4, m^8\) obtained by squaring.</p>
+      <h3>Why it's secure (for now)</h3>
+      <p>Anyone who knows \(p\) and \(q\) gets \(\varphi(n)\) and \(d\) at once. Anyone who only knows \(n\) has to factorise it. Trying divisors up to \(\sqrt n\) takes around \(10^{300}\) steps for a 600-digit \(n\); the best known algorithms (the general number field sieve) are still out of reach for 2048-bit keys. Nobody has proved there's no fast method: security rests on nobody having found one. Shor's algorithm does factorise quickly, but it needs a large quantum computer that doesn't yet exist.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>RSA and its relatives protect websites' «https», digital signatures on official documents and phone updates.</p>
+      <p>Because a large quantum computer could break it, new «post-quantum» cryptography standards were published in 2024 and are starting to be used.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/RSA_cryptosystem" target="_blank" rel="noopener" hreflang="en">RSA cryptosystem</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/RSA" target="_blank" rel="noopener" hreflang="es">RSA</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Criptografia_de_clau_p%C3%BAblica" target="_blank" rel="noopener" hreflang="ca">Criptografia de clau pública</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Petit_teorema_de_Fermat" target="_blank" rel="noopener" hreflang="ca">Petit teorema de Fermat</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/secretaria/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/secretaria/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">The secretary problem</h1>
       <p class="jc-intro">Play: candidates arrive one at a time and you only know whether the one in front of you is better or worse than those before. Or see which strategy works best.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>Candidates arrive one by one in random order. For each one you only know whether they're better or worse than those you've already seen, and you must hire or reject them on the spot, with no going back. How do you maximise your chance of getting the best?</dd></div>
+        <div><dt>What you'll discover</dt><dd>The 37 % rule: watch part of the candidates without choosing and then take the first one who beats them all.</dd></div>
+        <div><dt>The maths</dt><dd>Probability, simulation, optimisation, the number e.</dd></div>
+        <div><dt>Level and time</dt><dd>From 4th ESO; the formula, from BTL · 15 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="secretaria" class="jc-app sc" data-tab="joc">
       <div class="dn-eines">
@@ -107,6 +118,18 @@
       </div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> Play several games with 10 candidates. How many do you let go before deciding? How often do you end up with the best?
+          <details><summary>Show the answer</summary><p>Jump in early and you're almost never right; wait too long and the best has gone. Letting 3 or 4 go, you're right about 40 % of the time with 10 candidates.</p></details></li>
+        <li><span class="jc-grau">Medium</span> In «Strategy», with 20 candidates, simulate 5000 times letting 2, 7 and 15 go. Which works best?
+          <details><summary>Show the answer</summary><p>Letting 7 go (roughly 20/e ≈ 7.4) gives about 38 % success. With 2 it drops to 26 % and with 15 to 22 %.</p></details></li>
+        <li><span class="jc-grau">Hard</span> With 40 candidates, does the probability of success drop much compared with 10?
+          <details><summary>Show the answer</summary><p>Hardly at all: it tends to 1/e ≈ 0.368 however many candidates there are. That's the surprise: picking the best out of a million with this rule works more than one time in three.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>The 37% rule</summary>
       <ul>
@@ -116,6 +139,36 @@
         <li>If too few go by, you have nothing to compare with; if too many, the best one has most likely already gone.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>The probability of success</h3>
+      <p>With \(n\) candidates, the strategy «let \(r\) go and then take the first one better than all so far» succeeds when the best is in position \(i > r\) and the best of the \(i-1\) before it is among the first \(r\) (so nobody before \(i\) looked like «the best so far»). Each position has probability \(1/n\) and the second condition holds with probability \(r/(i-1)\): \[P(r) = \sum_{i=r+1}^{n} \frac{1}{n}\cdot\frac{r}{i-1} = \frac{r}{n}\sum_{j=r}^{n-1}\frac{1}{j}.\]</p>
+      <h3>The limit</h3>
+      <p>If \(n\) is large and \(r = xn\), the sum looks like an integral: \[P \approx x\int_x^1 \frac{dt}{t} = -x\ln x.\] Differentiating, \(-\ln x - 1 = 0\), that is, \(x = 1/e\). There \(P = -\tfrac1e \ln\tfrac1e = \tfrac1e \approx 0.368\). That's why you let 37 % go and succeed 37 % of the time.</p>
+      <h3>Why it's the best strategy</h3>
+      <p>It only makes sense to accept a candidate who is the best seen so far. At position \(i\), such a candidate is the overall best with probability \(i/n\), which grows with \(i\), while waiting is worth less and less. From some \(r\) on it pays to accept the first good one, and not before: the optimal strategy has exactly this threshold form.</p>
+      <h3>Exact values</h3>
+      <p>With \(n = 10\), the best threshold is \(r = 3\) and \(P \approx 0.399\); with \(n = 20\), \(r = 7\) and \(P \approx 0.384\). They approach \(1/e\) from above.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>The same rule works for flat-hunting, parking on a long street or selling something when offers come in one at a time: first calibrate, then decide.</p>
+      <p>It's an «optimal stopping» problem, a branch of probability also used to decide when to sell a share or when to stop a clinical trial.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Secretary_problem" target="_blank" rel="noopener" hreflang="en">Secretary problem (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Problema_de_la_secretaria" target="_blank" rel="noopener" hreflang="es">Problema de la secretaria (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

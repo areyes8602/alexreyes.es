@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/codigo-secreto/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/codigo-secreto/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El código secreto</h1>
       <p class="jc-intro">Adivina el código. Puedes ver cuántos códigos siguen siendo posibles después de cada pista, o dejar que el ordenador termine la partida.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>El ordenador piensa un código de cifras del 1 al 6 y tú lo vas adivinando. Después de cada intento te dice cuántas cifras están en su sitio y cuántas están en el código pero en otro sitio.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Que cada pista divide los códigos posibles en grupos, y que un buen intento no es el que puede acertar, sino el que más información da en el peor caso.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Combinatoria (6⁴ = 1296), razonamiento por casos, la idea de información, estrategia minimax.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>3 cifras para todos; la estrategia, desde 3.º de ESO · 10 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="codi" class="jc-app cs">
       <div class="dn-eines">
@@ -98,6 +109,18 @@
       <ol class="cs-files" id="cs-files"></ol>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Juega con 3 cifras y activa «Ver cuántos códigos quedan». ¿Cuántos quedan después del primer intento?
+          <details><summary>Ver la respuesta</summary><p>Al principio hay 6³ = 216. Depende de la respuesta, pero casi siempre quedan unas decenas: un solo intento ya descarta la mayor parte. Mirar el número después de cada pista enseña qué intentos han servido más.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Con 4 cifras, compara empezar por 1234 y por 1122. ¿Cuál deja menos códigos en el peor caso?
+          <details><summary>Ver la respuesta</summary><p>1122. En el peor caso deja 256 códigos posibles; 1234 puede dejar 312. Repetir cifras parece desperdiciar el intento, pero reparte mejor las posibilidades. Es lo que descubrió Donald Knuth en 1977.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Pulsa «Que lo resuelva el ordenador» varias veces. ¿Cuántos intentos necesita como máximo?
+          <details><summary>Ver la respuesta</summary><p>Nunca más de 5. En cada intento elige el código que deja el grupo más pequeño en el peor caso (minimax). De media le bastan unos 4,5.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Cuántas preguntas hacen falta</summary>
       <ul>
@@ -107,6 +130,37 @@
         <li>Lo que se practica es el razonamiento por casos: cada pista elimina posibilidades, y el número de códigos que quedan mide cuánta información ha dado.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Cuántas respuestas puede dar una pista</h3>
+      <p>Con 4 posiciones, la pista es una pareja \((b, w)\): \(b\) cifras en su sitio y \(w\) en el código pero en otro sitio, con \(b + w \le 4\). Hay 15 parejas, pero \((3,1)\) es imposible (si tres están en su sitio y la cuarta está en el código, también está en el suyo). Quedan 14 respuestas posibles.</p>
+      <h3>Una cota inferior</h3>
+      <p>Con \(k\) intentos se pueden distinguir como mucho \(14^{k-1}\) situaciones antes del último intento, que tiene que acertar. Como \(14^2 = 196 &lt; 1296\), dos pistas no bastan para dejar un solo código siempre: hacen falta al menos 4 intentos en el peor caso. Knuth demostró que 5 bastan, y otros autores que 4 no bastan siempre.</p>
+      <h3>La estrategia minimax</h3>
+      <p>Sea \(S\) el conjunto de códigos que aún son posibles. Para cada intento \(g\), las 14 respuestas reparten \(S\) en grupos \(S_{(b,w)}(g)\). Knuth elige \[g^* = \arg\min_g \;\max_{(b,w)} \,|S_{(b,w)}(g)|,\] el intento cuyo peor grupo es el más pequeño. Con \(g = 1122\) el peor grupo tiene 256 códigos; con \(1234\), 312. Repetir el proceso con \(S\) cada vez más pequeño acaba siempre en 5 intentos o menos.</p>
+      <h3>Información</h3>
+      <p>Otra manera de elegir es maximizar la información esperada: la entropía \(H = -\sum p_i \log_2 p_i\) del reparto en grupos. Identificar uno de 1296 códigos necesita \(\log_2 1296 \approx 10{,}3\) bits; un buen primer intento da unos 3.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Así trabaja quien busca una avería: cada prueba tiene que descartar el máximo de causas posibles, pase lo que pase. Y así se diseñan los juegos de preguntas de sí o no.</p>
+      <p>La teoría de la información, la que mide cuánto dice una respuesta, está detrás de la compresión de archivos y de las comunicaciones móviles.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Teor%C3%ADa_de_la_informaci%C3%B3n" target="_blank" rel="noopener" hreflang="es">Teoría de la información (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Teoria_de_la_informaci%C3%B3" target="_blank" rel="noopener" hreflang="ca">Teoria de la informació (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Bulls_and_Cows" target="_blank" rel="noopener" hreflang="en">Bulls and Cows (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

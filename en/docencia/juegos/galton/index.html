@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/galton/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/galton/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Galton board</h1>
       <p class="jc-intro">Each ball hits one peg in every row and goes right with probability p. The bin where it lands is the number of times it went right, a binomial B(n, p).</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>Balls falling through rows of pegs, bouncing left or right at random. Each ball is unpredictable, but a thousand balls always draw the same bell.</dd></div>
+        <div><dt>What you'll discover</dt><dd>Why chance, repeated many times, becomes predictable, and where the binomial and normal distributions come from.</dd></div>
+        <div><dt>The maths</dt><dd>Probability, the binomial distribution, Pascal's triangle, mean and variance, the normal distribution.</dd></div>
+        <div><dt>Level and time</dt><dd>From 3rd ESO; binomial and normal, in 1st BTL · 15 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="galton" class="jc-app gl">
       <div class="dn-eines">
@@ -101,6 +112,18 @@
       </dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> With 10 rows and p = 0.50, what is the probability that a ball lands in the middle slot (slot 5)? And in one of the end slots?
+          <details><summary>Show the answer</summary><p>In the middle, C(10, 5)/2¹⁰ = 252/1024 ≈ 24.6 %. In each end slot, 1/1024 ≈ 0.1 %: the ball must go the same way every time. Drop 1000 balls and check that about 246 land in the middle.</p></details></li>
+        <li><span class="jc-grau">Medium</span> Drop 1000 balls with p = 0.50. What mean and variance should you get?
+          <details><summary>Show the answer</summary><p>Mean np = 10 · 0.5 = 5 and variance np(1 − p) = 2.5 (standard deviation ≈ 1.58). With 1000 balls the measured values come out very close.</p></details></li>
+        <li><span class="jc-grau">Hard</span> Set p = 0.3 with few rows and then with many. What happens to the bell?
+          <details><summary>Show the answer</summary><p>It shifts to the left (mean np) and, with few rows, it's lopsided: with a longer tail on the right. With many rows it looks like the normal again: that's the central limit theorem.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>What you see</summary>
       <ul>
@@ -110,6 +133,40 @@
         <li>Try p other than 0.5: the bell shifts and becomes lopsided when there are few rows.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>The binomial</h3>
+      <p>A ball passing through \(n\) rows makes \(n\) independent jumps, each to the right with probability \(p\). The final slot \(X\) is the number of jumps to the right. Each particular path with \(k\) right jumps has probability \(p^k(1-p)^{n-k}\), and there are \(\binom nk\) such paths: \[P(X = k) = \binom nk p^k (1 - p)^{n-k}.\]</p>
+      <h3>Mean and variance</h3>
+      <p>Write \(X = X_1 + \cdots + X_n\), where \(X_i\) is 1 if the ball goes right in row \(i\). Each \(X_i\) has mean \(p\) and variance \(p(1 - p)\). Since the mean of a sum is the sum of the means, and for independent variables the same holds for variances, \[E[X] = np,\qquad \operatorname{Var}(X) = np(1 - p).\]</p>
+      <h3>From binomial to normal</h3>
+      <p>The De Moivre-Laplace theorem (1733) says that for large \(n\), \[P(X \le k) \approx \Phi\!\left(\frac{k + 0.5 - np}{\sqrt{np(1 - p)}}\right),\] where \(\Phi\) is the standard normal distribution function and the 0.5 is the continuity correction. It is the simplest case of the central limit theorem: the sum of many independent variables, whatever they are like, looks normal. The rule of thumb for using it is \(np \ge 5\) and \(n(1 - p) \ge 5\).</p>
+      <h3>The law of large numbers</h3>
+      <p>The proportion of balls in each slot approaches its probability as more are dropped. If \(N\) balls are dropped, the number landing in slot \(k\) is another binomial, with parameters \(N\) and \(P(X = k)\), with relative deviation of order \(1/\sqrt N\): with 1000 balls the bars stray from the curve by about 3 %.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>For the classroom</h2>
+      <p>One lesson for 4th ESO or BTL: each student tosses coins as if they were a ball in the machine, the class draws its own bell and compares it with the binomial, the mean, the standard deviation and the normal approximation.</p>
+      <p class="jc-pdfs"><a class="btn btn-secondary" href="classroom-worksheet.pdf" download>Classroom worksheet (PDF)</a> <a class="btn btn-secondary" href="classroom-worksheet-solutions.pdf" download>Solutions (PDF)</a></p>
+      <h2>In real life</h2>
+      <p>People's heights, measurement errors and marks in a very long test are bell-shaped for the same reason: they are the sum of many small, independent effects.</p>
+      <p>Factories use the binomial for quality control: if a machine makes 2 % faulty parts, they know how many to expect in each box and when to worry.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Galton_board" target="_blank" rel="noopener" hreflang="en">Galton board</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/M%C3%A1quina_de_Galton" target="_blank" rel="noopener" hreflang="es">Máquina de Galton</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Distribuci%C3%B3_binomial" target="_blank" rel="noopener" hreflang="ca">Distribució binomial</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

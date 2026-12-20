@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/dados-efron/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/dados-efron/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Los dados de Efron</h1>
       <p class="jc-intro">Elige tu dado. El ordenador elige el suyo sabiendo el tuyo, y tiráis los dos: gana el número más alto.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Cuatro dados con números raros. Tú eliges uno, el ordenador elige el suyo sabiendo el tuyo, y gana quien saca más. Por mucho que pienses, a la larga siempre gana él.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Que «ser mejor que» no tiene por qué ser transitivo cuando hay azar: A gana a B, B a C, C a D… y D gana a A.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Probabilidad con tablas de doble entrada (36 casos), relaciones transitivas, esperanza.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 2.º de ESO · 10 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="efron" class="jc-app ef">
       <div class="ef-daus" role="group" aria-label="Los dados de Efron"><button type="button" class="ef-tria" data-dau="A" aria-label="A"></button><button type="button" class="ef-tria" data-dau="B" aria-label="B"></button><button type="button" class="ef-tria" data-dau="C" aria-label="C"></button><button type="button" class="ef-tria" data-dau="D" aria-label="D"></button></div>
@@ -94,6 +105,18 @@
       <table class="ef-taula" id="ef-taula"></table>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Elige el dado A y tira 1000 veces. ¿Qué dado elige el ordenador y con qué frecuencia gana?
+          <details><summary>Ver la respuesta</summary><p>Elige D (5, 5, 5, 1, 1, 1), que gana a A cerca de 2/3 de las veces. Para cada dado hay otro que le gana 2 de cada 3: elegir segundo es la ventaja.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Calcula a mano la probabilidad de que A (4, 4, 4, 4, 0, 0) gane a B (3, 3, 3, 3, 3, 3).
+          <details><summary>Ver la respuesta</summary><p>B saca siempre 3, así que A gana justo cuando saca 4: 4 caras de 6, 2/3. No hace falta la tabla.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Calcula la probabilidad de que C (6, 6, 2, 2, 2, 2) gane a D (5, 5, 5, 1, 1, 1).
+          <details><summary>Ver la respuesta</summary><p>Si C saca 6 (probabilidad 1/3) gana siempre. Si saca 2 (2/3), gana cuando D saca 1 (1/2). En total 1/3 + 2/3 · 1/2 = 2/3. En la tabla: 24 de las 36 combinaciones.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Ganar no es transitivo</summary>
       <ul>
@@ -103,6 +126,39 @@
         <li>La tabla da todas las parejas: cada número cuenta cuántas de las 36 combinaciones gana el dado de la fila.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Las cuatro probabilidades</h3>
+      <p>Con A = (4,4,4,4,0,0), B = (3,3,3,3,3,3), C = (6,6,2,2,2,2) y D = (5,5,5,1,1,1):</p>
+      <p>\(P(A > B) = P(A = 4) = \tfrac23\). \(P(B > C) = P(C = 2) = \tfrac23\). \(P(C > D) = \tfrac13 + \tfrac23\cdot\tfrac12 = \tfrac23\). \(P(D > A) = P(D=5) + P(D=1)\,P(A=0) = \tfrac12 + \tfrac12\cdot\tfrac13 = \tfrac23.\)</p>
+      <p>Cada dado gana al siguiente con probabilidad \(2/3\), y el último gana al primero. La relación «gana más de la mitad de las veces» no es transitiva.</p>
+      <h3>La media no lo decide</h3>
+      <p>Las medias son \(E[A] = \tfrac{16}{6} \approx 2{,}67\), \(E[B] = 3\), \(E[C] = \tfrac{20}{6} \approx 3{,}33\), \(E[D] = 3\). D gana a A teniendo más media, pero B gana a C teniendo menos. Ganar un duelo depende de cómo se reparten los valores, no solo de su media.</p>
+      <h3>Elegir segundo</h3>
+      <p>Como la relación es un ciclo, no hay ningún «mejor dado»: para cualquiera que elijas, el siguiente del ciclo le gana \(2/3\) de las veces. Quien elige segundo gana a la larga. Si se tiran dos veces cada dado y se suman, algunos duelos se invierten: con conjuntos de dados bien elegidos, el orden del ciclo cambia de sentido.</p>
+      <h3>Una relación con las votaciones</h3>
+      <p>Si tres votantes ordenan tres opciones como A &gt; B &gt; C, B &gt; C &gt; A y C &gt; A &gt; B, cada opción gana a otra por 2 a 1 y pierde con la tercera. Es la paradoja de Condorcet (1785), el mismo fenómeno: comparar de dos en dos no siempre da un orden.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Pasa lo mismo con piedra, papel o tijera, en algunos deportes (un equipo gana a otro que gana a un tercero que gana al primero) y en las votaciones con tres opciones (la paradoja de Condorcet).</p>
+      <p>Warren Buffett, según una anécdota conocida, retó a Bill Gates con dados así; Gates sospechó y le pidió que eligiera primero.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Dados_no_transitivos" target="_blank" rel="noopener" hreflang="es">Dados no transitivos (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Pedra,_paper,_tisores" target="_blank" rel="noopener" hreflang="ca">Pedra, paper, tisores (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Intransitive_dice" target="_blank" rel="noopener" hreflang="en">Intransitive dice (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/einstein/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/einstein/">
@@ -32,7 +32,7 @@
 <meta name="twitter:title" content="L'enigma d'Einstein — Àlex Reyes">
 <meta name="twitter:description" content="Cases en fila, cadascuna amb un color, una persona, una mascota… i unes quantes pistes. Amb lògica pura es pot saber qui viu a cada casa.">
 <meta name="twitter:image" content="https://alexreyes.es/og-image.jpg">
-<script defer src="/assets/js/zebra.js?v=202612162107"></script>
+<script defer src="/assets/js/zebra.js?v=202612201700"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inici","item":"https://alexreyes.es/ca/"},{"@type":"ListItem","position":2,"name":"Divulgació","item":"https://alexreyes.es/ca/notas/"},{"@type":"ListItem","position":3,"name":"Jocs i curiositats","item":"https://alexreyes.es/ca/docencia/juegos/"},{"@type":"ListItem","position":4,"name":"L'enigma d'Einstein","item":"https://alexreyes.es/ca/docencia/juegos/einstein/"}]}</script>
 </head>
 <body>
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">L'enigma d'Einstein</h1>
       <p class="jc-intro">Omple la taula amb les pistes. Les cases estan en fila, numerades d'esquerra a dreta. Cada repte és nou i té una única solució.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Unes cases en filera, cadascuna amb el seu color, el seu propietari, la seva mascota… i una llista de pistes. Cal deduir què va a cada casa. Cada repte es genera al moment i té una única solució.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>A ordenar la informació en una taula, a anotar el que és segur i el que és impossible, i a encadenar deduccions.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Lògica, raonament per eliminació, taules de doble entrada, combinatòria.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>3 cases per a tothom; 5 cases, des de 3r d'ESO · 15 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="zebra" class="jc-app zb">
       <div class="dn-eines">
@@ -94,6 +105,18 @@
       <p class="kb-msg" id="zb-msg" role="status"></p>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Resol un repte de 3 cases sense fer servir «Pista». Quina pista has fet servir primer? Per què aquesta?
+          <details><summary>Veure la resposta</summary><p>Les que diuen directament una posició («a la casa del mig…», «a la primera…») o les que deixen fora un extrem («just a l'esquerra de…»). Donen certeses des del principi; les altres s'hi recolzen.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Amb 4 cases, quan una pista diu «A viu just a l'esquerra de B», quines caselles ja pots ratllar?
+          <details><summary>Veure la resposta</summary><p>A no pot ser a l'última casa i B no pot ser a la primera. Si a més saps on no és B, també saps on no és A, i al revés.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Amb 5 cases i 5 característiques, quantes taules possibles hi ha? Per què no es pot resoldre provant?
+          <details><summary>Veure la resposta</summary><p>Cada característica es reparteix de 5! = 120 maneres, així que hi ha 120⁵ ≈ 2,5 · 10¹⁰ combinacions. Ni en una vida es proven a mà: cal deduir.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>D'on ve</summary>
       <ul>
@@ -102,6 +125,37 @@
         <li>Cada repte d'aquesta pàgina es genera al moment: es tria una solució a l'atzar i s'hi afegeixen pistes fins que la solució és única, i després es treuen les que sobren.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>La mida del problema</h3>
+      <p>Amb \(n\) cases i \(m\) característiques, cada característica és una permutació de \(n\) valors: hi ha \((n!)^m\) taules possibles. Per a \(n = m = 5\), \(120^5 \approx 2{,}5\cdot 10^{10}\). Cada pista n'elimina una part; el repte és triar pistes que, juntes, en deixin exactament una.</p>
+      <h3>Tipus de pistes</h3>
+      <p>Cada pista és una restricció. Si \(p(x)\) és la casa del valor \(x\): «l'anglès viu a la casa vermella» és \(p(\text{anglès}) = p(\text{vermella})\); «A just a l'esquerra de B» és \(p(B) = p(A) + 1\); «A al costat de B» és \(|p(A) - p(B)| = 1\). La primera barreja dues característiques; les altres fixen distàncies.</p>
+      <h3>Propagació</h3>
+      <p>La taula de doble entrada guarda, per a cada valor, les cases possibles. Cada pista retalla aquests conjunts: si \(p(B) = p(A)+1\), A no pot ser a la casa \(n\) i B no pot ser a la 1; i si A només pot ser a \(\{2, 3\}\), B només pot ser a \(\{3, 4\}\). Quan un valor només té una casa possible, es fixa i es treu de les altres files. Repetir això resol la majoria dels reptes sense provar res.</p>
+      <h3>Com es fabriquen els reptes</h3>
+      <p>La pàgina tria una taula a l'atzar, genera pistes certes sobre ella i les va afegint fins que un resolutor troba una única solució. Després prova de treure cada pista: si la solució continua sent única sense ella, sobra. El que queda és un conjunt mínim.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Un horari d'exàmens, els torns d'un equip o el repartiment d'aules són endevinalles d'aquest tipus, amb moltes més pistes. Els ordinadors les resolen amb la mateixa lògica, només que més de pressa.</p>
+      <p>Aquesta endevinalla és un bon exemple de falsa notícia: no hi ha cap prova que la inventés Einstein ni que només el 2 % de la gent la sàpiga resoldre.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Trencaclosques_de_l%C3%B2gica" target="_blank" rel="noopener" hreflang="ca">Trencaclosques de lògica (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Acertijo_de_la_cebra" target="_blank" rel="noopener" hreflang="es">Acertijo de la cebra (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Zebra_Puzzle" target="_blank" rel="noopener" hreflang="en">Zebra Puzzle (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

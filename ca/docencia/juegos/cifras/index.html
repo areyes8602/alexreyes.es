@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/cifras/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/cifras/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Xifres</h1>
       <p class="dn-intro">Surt un nombre objectiu, tries els nombres per categories i, amb les quatre operacions, intentes arribar-hi abans que s'acabi el temps.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Sis nombres a l'atzar i un objectiu de tres xifres. Amb sumes, restes, productes i divisions exactes has d'arribar a l'objectiu, o quedar-te'n tan a prop com puguis, abans que s'acabi el temps.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Estratègies de càlcul mental que funcionen amb qualsevol objectiu: buscar un múltiple proper, factoritzar i corregir amb el que sobra.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Les quatre operacions, jerarquia i parèntesis, múltiples i divisors.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Per a tothom · 5 minuts per ronda</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="diana" class="dn" data-fase="inici">
       <div class="dn-eines">
@@ -125,6 +136,18 @@
       <div class="dn-sol" id="dn-sol" hidden></div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Juga una ronda amb 2 grans i 4 petits. Abans d'operar, busca quin múltiple d'un dels grans és més a prop de l'objectiu.
+          <details><summary>Veure la resposta</summary><p>Si l'objectiu és 754 i tens un 25, 25 · 30 = 750 és a 4: el problema passa a ser aconseguir un 30 i un 4 amb els altres nombres. Gairebé totes les solucions comencen així.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Amb «Es pot?», busca una ronda en què no s'arribi a l'objectiu. Quant se'n queda lluny la millor solució?
+          <details><summary>Veure la resposta</summary><p>Passa sobretot amb molts nombres petits i un objectiu alt, o amb objectius a prop de 999: amb sis nombres de l'1 al 10 el producte màxim ja és limitat. La millor solució sol quedar-se a una o dues unitats.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Al nivell difícil, l'objectiu té quatre xifres. Quina operació ha d'aparèixer gairebé sempre? Per què?
+          <details><summary>Veure la resposta</summary><p>La multiplicació de dos nombres grans (per exemple 250 · 25 = 6250): amb sumes no s'arriba a milers. Després es corregeix amb els petits, igual que al nivell normal.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Regles</summary>
       <ul>
@@ -139,6 +162,38 @@
       <h3>Com es juga a la pantalla</h3>
       <p>Cada operació va en una fila: arrossega o toca un nombre, un signe i un altre nombre. En completar-la surt el resultat, que queda com un nombre més, i s'obre una altra fila. Toca una casella per buidar-la; «Desfés» treu l'última operació.</p>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+<h3>Quantes maneres hi ha</h3>
+<p>Amb 6 nombres es tria una parella (n'hi ha \(\binom{6}{2} = 15\)) i una de les operacions possibles: suma, producte i, segons l'ordre, dues restes i dues divisions, fins a 6. Queda una llista de 5 nombres i es repeteix. Comptant totes les seqüències, sense treure les repetides ni les que no són vàlides,</p>
+\[15 \cdot 10 \cdot 6 \cdot 3 \cdot 1 \cdot 6^5 = 2\,700 \cdot 7\,776 \approx 2{,}1 \cdot 10^7.\]
+<p>Són uns vint milions de camins: un ordinador els recorre en un moment (és el que fa «Es pot?»), però una persona no. Per això el joc premia l'estratègia i no la força bruta.</p>
+<h3>L'estratègia del múltiple proper</h3>
+<p>Si l'objectiu és \(N\) i tens un nombre gran \(g\), s'escriu \(N = g \cdot q + r\) amb \(q\) i \(r\) petits (la divisió entera). El problema es parteix en dos de més fàcils: fer \(q\) i fer \(r\) amb els nombres que queden. Amb \(N = 754\) i \(g = 25\): \(754 = 25 \cdot 30 + 4\).</p>
+<p>Es pot afinar: de vegades convé passar-se i restar, \(N = g \cdot (q+1) - (g - r)\). Amb \(N = 746\): \(25 \cdot 30 - 4\).</p>
+<h3>Per què la divisió ha de ser exacta</h3>
+<p>Amb fraccions, el joc seria un altre: els nombres que s'hi poden fer serien moltíssims més i gairebé qualsevol objectiu sortiria. Exigir naturals és el que fa que hi hagi objectius impossibles, i que pensar en divisors i múltiples doni avantatge.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>És el que fem quan paguem, quan repartim un compte o quan calculem un descompte sense calculadora: acostar-nos amb una operació grossa i corregir amb les petites.</p>
+      <p>Els programes que hi juguen proven totes les combinacions. Una persona no pot, així que necessita estratègia: aquí hi ha la gràcia.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://www.cangur.org/estalmat/20192021/cloenda/joc24_profe_0.doc" target="_blank" rel="noopener" hreflang="ca">El joc del 24: indicacions per al professorat (Estalmat Catalunya)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/C%C3%A1lculo_mental" target="_blank" rel="noopener" hreflang="es">Cálculo mental (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Mental_calculation" target="_blank" rel="noopener" hreflang="en">Mental calculation (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

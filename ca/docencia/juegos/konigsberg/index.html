@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/konigsberg/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/konigsberg/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Els ponts de Königsberg</h1>
       <p class="jc-intro">A Königsberg hi havia set ponts que unien les dues ribes del riu, una illa i una altra porció de terra. Es pot fer un passeig que creui cada pont exactament un cop?</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Set ponts, quatre trossos de terra i una pregunta de 1736: es pot passejar travessant cada pont una sola vegada? La pàgina té més dibuixos per fer «sense aixecar el llapis» i un mode per construir els teus propis grafs.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Que la resposta no depèn del dibuix sinó de comptar: quantes línies surten de cada punt. Així va néixer la teoria de grafs.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Grafs: vèrtexs, arestes i grau; nombres parells i senars; raonar per què una cosa és impossible.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 1r d'ESO · 10 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="konigsberg" class="jc-app kb">
       <div class="dn-eines">
@@ -95,6 +106,18 @@
       <p class="kb-euler" id="kb-euler" role="status"></p>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Tria «La casa (sense aixecar el llapis)». Compta el grau de cada vèrtex abans de començar. Des de quins punts es pot sortir?
+          <details><summary>Veure la resposta</summary><p>Les dues cantonades de baix tenen grau 3 i la resta, grau parell (4, 4 i 2). Cal sortir d'una cantonada de baix i s'acaba a l'altra. Si surts de dalt, sempre et queda una línia solta.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Tria «El quadrat amb diagonals». Es pot? Quantes vegades, com a mínim, has d'aixecar el llapis?
+          <details><summary>Veure la resposta</summary><p>No es pot: les quatre cantonades tenen grau 3. Cada traç continu «arregla» com a molt dos vèrtexs senars (el de sortida i el d'arribada), així que calen 4 / 2 = 2 traços: cal aixecar el llapis una vegada.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Torna a Königsberg i, amb «Construir», afegeix un sol pont perquè el passeig sigui possible. Hi ha més d'una manera?
+          <details><summary>Veure la resposta</summary><p>Sí: el pont nou ha d'unir dues de les quatre terres de grau senar. Aquestes dues passen a ser parells i en queden exactament dues de senars, que són la sortida i l'arribada. Hi ha sis parelles possibles.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>La idea d'Euler</summary>
       <ul>
@@ -104,6 +127,43 @@
         <li>A Königsberg les quatre terres tenen grau senar (3, 3, 5 i 3): no es pot. Amb «Construeix» pots afegir un pont i veure que amb un més ja surt.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>El teorema d'Euler</h3>
+      <p>Un <em>graf</em> és un conjunt de vèrtexs units per arestes. El <em>grau</em> \(d(v)\) d'un vèrtex és el nombre d'arestes que en surten. Un <em>camí eulerià</em> recorre cada aresta exactament una vegada.</p>
+      <p><strong>Teorema.</strong> Un graf connex té un camí eulerià si i només si té 0 o 2 vèrtexs de grau senar. Amb 0 és un circuit (acaba on comença); amb 2, comença en un i acaba a l'altre.</p>
+      <h3>Per què és necessari</h3>
+      <p>Si un vèrtex no és ni la sortida ni l'arribada, cada vegada que el camí hi passa fa servir dues arestes: una per entrar i una altra per sortir. El seu grau és parell. Només la sortida i l'arribada poden tenir grau senar.</p>
+      <h3>Per què és suficient</h3>
+      <p>Si tots els graus són parells, surt de qualsevol vèrtex i camina sense repetir arestes: només et pots quedar encallat a la sortida, perquè a qualsevol altre vèrtex, si hi has entrat, queda una aresta per sortir. Si queden arestes sense fer servir, alguna toca el circuit; comença-hi un altre circuit i «empalma'l» al primer. Es repeteix fins a fer-les servir totes (algorisme de Hierholzer). Amb dos vèrtexs senars, s'afegeix una aresta fictícia entre ells, es fa el circuit i es treu.</p>
+      <h3>Una conseqüència: el lema de les encaixades de mans</h3>
+      <p>Cada aresta suma 1 al grau dels seus dos extrems, així que \[\sum_v d(v) = 2\,|A|.\] La suma és parella, i per tant el nombre de vèrtexs de grau senar sempre és parell. Per això mai no hi ha exactament un vèrtex senar.</p>
+      <p>A Königsberg els graus són 5, 3, 3 i 3: quatre de senars. Calen almenys 4/2 = 2 passejos, o un pont més.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>Per a classe</h2>
+      <p>Una sessió de 1r a 3r d'ESO: dibuixar quatre grafs sense aixecar el llapis, comptar graus, descobrir la regla d'Euler, arreglar Königsberg amb ponts nous i raonar amb encaixades de mans.</p>
+      <p class="jc-pdfs"><a class="btn btn-secondary" href="practica-aula.pdf" download>Pràctica d'aula (PDF)</a> <a class="btn btn-secondary" href="practica-aula-solucions.pdf" download>Solucions (PDF)</a></p>
+      <h2>A la vida real</h2>
+      <p>Un camió de les escombraries, una escombradora o un repartidor que ha de passar per tots els carrers d'un barri resol aquest problema: si hi ha cruïlles de grau senar, algun carrer es repeteix sí o sí, i l'art és repetir-ne els mínims.</p>
+      <p>Els grafs són darrere dels mapes del mòbil, de les xarxes socials i de les xarxes elèctriques. Tot va començar amb aquest passeig.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Els_set_ponts_de_K%C3%B6nigsberg" target="_blank" rel="noopener" hreflang="ca">Els set ponts de Königsberg (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Cam%C3%AD_euleri%C3%A0" target="_blank" rel="noopener" hreflang="ca">Camí eulerià (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Problema_de_los_puentes_de_K%C3%B6nigsberg" target="_blank" rel="noopener" hreflang="es">Problema de los puentes de Königsberg (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Seven_Bridges_of_K%C3%B6nigsberg" target="_blank" rel="noopener" hreflang="en">Seven Bridges of Königsberg (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

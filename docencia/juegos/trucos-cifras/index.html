@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/trucos-cifras/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/trucos-cifras/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Trucos con cifras</h1>
       <p class="jc-intro">Prueba los tres trucos y después abre la explicación.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Tres trucos de magia con números: uno que siempre da 1089, unas cartas que adivinan el número que piensas y un número que, multiplicado, repite sus cifras en otro orden. Primero sorprenden; luego, se entienden.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Que detrás de cada truco hay álgebra sencilla o el sistema binario, y cómo inventar trucos propios.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Valor posicional, álgebra con letras, sistema binario, fracciones y decimales periódicos.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 1.º de ESO; el álgebra, desde 2.º · 15 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="trucs" class="jc-app tr" data-tab="mil">
       <div class="dn-eines">
@@ -101,6 +112,18 @@
       <p class="kb-msg" id="tr-msg" role="status"></p>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Haz el truco del 1089 con 532. ¿Qué resta sale? ¿Y la suma final?
+          <details><summary>Ver la respuesta</summary><p>532 − 235 = 297, y 297 + 792 = 1089. Con cualquier número de tres cifras cuyas cifras primera y última se diferencien al menos en 2 sale lo mismo.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Piensa el 45. ¿En qué cartas está? ¿Cómo lo adivina el truco?
+          <details><summary>Ver la respuesta</summary><p>En las cartas que empiezan por 32, 8, 4 y 1, porque 45 = 32 + 8 + 4 + 1, que en binario es 101101. El truco suma el primer número de cada carta elegida.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Multiplica 142857 por 2, 3 y 7. ¿Qué pasa?
+          <details><summary>Ver la respuesta</summary><p>142857 · 2 = 285714 y 142857 · 3 = 428571: las mismas cifras en el mismo orden circular. Pero 142857 · 7 = 999999, porque 1/7 = 0,142857… y 7 · 1/7 = 1 = 0,999999…</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Cómo funcionan</summary>
       <ul>
@@ -109,6 +132,37 @@
         <li>142857 es el periodo de 1/7 = 0,142857142857… Al multiplicarlo por 2, 3, 4, 5 o 6 salen las mismas cifras rotadas, porque 2/7, 3/7… tienen el mismo periodo empezando en otro sitio. Por 7 da 999999.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>El 1089 con álgebra</h3>
+      <p>Si el número es \(\overline{abc} = 100a + 10b + c\) con \(a > c\), al restar \(\overline{cba}\) queda \[99(a - c).\] Con \(d = a - c\) entre 2 y 9, el resultado es \(99d = 100(d - 1) + 10\cdot9 + (10 - d)\): sus cifras son \(d - 1,\ 9,\ 10 - d\). Al darle la vuelta y sumar: \[100(d - 1) + 90 + (10 - d) + 100(10 - d) + 90 + (d - 1) = 900 + 180 + 9 = 1089.\] No depende de \(d\). (Si \(a - c = 1\), la resta da 099 y hay que escribirla con el cero delante para que funcione.)</p>
+      <h3>Las cartas y el binario</h3>
+      <p>Todo número entre 1 y 63 se escribe de una sola manera como suma de potencias de 2 distintas: \(n = \sum_i b_i 2^i\) con \(b_i \in \{0, 1\}\). La carta \(i\) contiene los números con \(b_i = 1\), y su primer número es \(2^i\). Decir en qué cartas está \(n\) es dar sus cifras binarias; sumar los primeros números es pasarlo a decimal.</p>
+      <h3>142857 y el periodo de 1/7</h3>
+      <p>Como \(10^6 \equiv 1 \pmod 7\), \(\tfrac17 = \tfrac{142857}{999999}\), es decir, \(142857 = \tfrac{10^6 - 1}{7}\). Multiplicar por \(k = 1, \dots, 6\) da \(\tfrac{k}{7}\cdot999999\), y \(\tfrac k7\) tiene el mismo periodo que \(\tfrac17\) empezando en otra cifra, porque \(10\) genera todos los restos módulo 7 (\(10^1, \dots, 10^6\) dan \(3, 2, 6, 4, 5, 1\)): \(\tfrac{k}{7} = 10^j\cdot\tfrac17 - \text{entero}\). Los primos \(p\) en los que 10 tiene esta propiedad (17, 19, 23, 29…) dan otros números cíclicos, como \(\tfrac{10^{16} - 1}{17} = 0588235294117647\).</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>Para clase</h2>
+      <p>Una sesión de 1.º a 3.º de ESO: hacer el truco del 1089, «piensa un número» y las cartas binarias, y explicarlos con álgebra; para acabar, el curioso 142857.</p>
+      <p class="jc-pdfs"><a class="btn btn-secondary" href="practica-aula.pdf" download>Práctica de aula (PDF)</a> <a class="btn btn-secondary" href="practica-aula-soluciones.pdf" download>Soluciones (PDF)</a></p>
+      <h2>En la vida real</h2>
+      <p>Los ordenadores guardan todo en binario, como las cartas: cada carta es un bit (sí o no), y con 6 cartas se distinguen 2⁶ = 64 números.</p>
+      <p>Los trucos de este tipo son una forma excelente de introducir el álgebra: «piensa un número» es justamente usar una letra.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Sistema_binario" target="_blank" rel="noopener" hreflang="es">Sistema binario (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Cyclic_number" target="_blank" rel="noopener" hreflang="en">Cyclic number (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

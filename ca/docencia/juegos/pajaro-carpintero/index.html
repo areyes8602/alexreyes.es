@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/pajaro-carpintero/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/pajaro-carpintero/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El picot</h1>
       <p class="jc-intro">Puja'l i deixa'l anar. Canvia el joc de l'anell i la duresa de la molla i mira com canvien el ritme i la velocitat de baixada.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Un ocell de fusta unit per una molla a un anell que envolta una barra. El puges, el deixes anar i baixa sol a saltirons, picant la barra: toc, toc, toc.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Com el fregament pot frenar i deixar anar alhora, i com la gravetat manté viva una oscil·lació que, si no, s'apagaria.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Fregament estàtic i dinàmic, oscil·lacions i freqüència, energia potencial, xocs, velocitat mitjana.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 3r d'ESO, com a experiència; les oscil·lacions i l'energia, a 4t i BTL · 10 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="picot" class="jc-app pk">
       <div class="dn-eines">
@@ -94,6 +105,18 @@
       <canvas class="jc-cv jc-graf" id="pk-gr" width="900" height="220"></canvas>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Amb els valors d'entrada (joc 4, molla 5 Hz), puja'l i deixa'l anar. Quants cops de bec fa per segon i a quina velocitat baixa?
+          <details><summary>Veure la resposta</summary><p>Uns 6 o 7 cops de bec per segon, i baixa molt a poc a poc, al voltant d'1 cm/s: triga uns 40 segons a recórrer els 40 cm de barra.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Amb la molla a 5 Hz, posa el joc al mínim (1) i després al màxim (10). Què passa en cada cas?
+          <details><summary>Veure la resposta</summary><p>Amb joc 1 l'anell no arriba a deixar-se anar i el picot es queda encallat a dalt. Amb joc 10 gairebé no frena i baixa més del triple de de pressa, uns 3,5 cm/s. El joc decideix la velocitat de baixada.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Deixa el joc a 4 i compara la molla a 3 Hz i a 8 Hz. Què canvia més, el ritme dels cops de bec o la velocitat de baixada?
+          <details><summary>Veure la resposta</summary><p>El ritme: passa d'uns 4,4 a uns 9,5 cops de bec per segon, gairebé en la mateixa proporció que la freqüència de la molla. La velocitat de baixada gairebé no canvia (d'1,0 a 0,8 cm/s): la molla marca el compàs i el joc, la velocitat.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Com ho fa</summary>
       <ul>
@@ -105,6 +128,36 @@
         <li>La simulació és un model simplificat per fases (anell encallat o lliure, cop de bec), amb valors semblants als d'una joguina d'uns 40 cm.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>Dues fases</h3>
+      <p>El model té dues variables: l'alçada \(z\) de l'anell i l'angle \(\theta\) del picot respecte de l'anell. El forat de l'anell té un joc: mentre \(|\theta| < \theta_j\), l'anell està recte i solt i cau amb la gravetat (amb una mica de fregament); quan \(|\theta| \ge \theta_j\), l'anell s'inclina, s'encalla contra la barra i s'atura de cop. És un sistema que canvia d'equacions segons la fase, com molts mecanismes amb fregament i xocs.</p>
+      <h3>L'oscil·lació</h3>
+      <p>Mentrestant, el picot oscil·la sobre la molla: \[\ddot\theta = -\omega^2\theta - \gamma\dot\theta,\qquad \omega = 2\pi f,\] on \(f\) és la freqüència de la molla (el control «Molla») i \(\gamma\) un esmorteïment. Quan \(\theta\) arriba a l'angle del bec, aquest pica la barra i rebota amb un coeficient de restitució \(e = 0{,}6\): el toc.</p>
+      <h3>D'on surt l'energia</h3>
+      <p>Cada vegada que l'anell s'encalla, la velocitat de caiguda que portava passa de cop al balanceig del picot (al model, \(\Delta\dot\theta = \kappa\,|\dot z|\), en el sentit en què ja es movia). Així l'oscil·lació recupera el que perd en l'esmorteïment i en els cops del bec, i el cicle es repeteix. A cada cicle baixa una mica i es gasta energia potencial: si en un cicle baixa \(\Delta z\), l'energia dissipada és \(mg\,\Delta z\). És una oscil·lació autoexcitada: la freqüència la posa la molla, i l'amplitud s'ajusta sola fins que el que entra a cada cicle és igual al que surt.</p>
+      <h3>El paper del joc</h3>
+      <p>El joc \(\theta_j\) decideix quina fracció de cada oscil·lació passa l'anell solt. Si és molt petit, l'oscil·lació no arriba a deixar-lo anar amb prou energia i es queda encallat; si és molt gran, passa gairebé tot el temps solt i baixa relliscant. Friedrich Pfeiffer va estudiar aquesta joguina als anys vuitanta com a exemple de sistema amb xocs i fregament.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>El mateix «s'enganxa i rellisca» de l'anell és el que fa grinyolar una porta, sonar un violí (l'arc arrossega la corda i la deixa anar centenars de vegades per segon) o vibrar els frens d'una bicicleta.</p>
+      <p>Els terratrèmols són, a gran escala, un altre cas: dues plaques es queden enganxades pel fregament mentre s'acumula la tensió, i de cop rellisquen.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Fricci%C3%B3" target="_blank" rel="noopener" hreflang="ca">Fricció</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Stick%E2%80%93slip_phenomenon" target="_blank" rel="noopener" hreflang="en">Stick–slip phenomenon</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

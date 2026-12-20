@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/lobo-cabra-col/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/lobo-cabra-col/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El lobo, la cabra y la col</h1>
       <p class="jc-intro">Pasa a los tres a la otra orilla sin dejar solos al lobo con la cabra ni a la cabra con la col.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Un barquero tiene que cruzar un río con un lobo, una cabra y una col, pero en la barca solo cabe uno de ellos. Si se quedan solos, el lobo se come a la cabra y la cabra se come la col.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Que un acertijo se puede convertir en un mapa de estados y que resolverlo es buscar un camino en ese mapa.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Estados y transiciones, grafos, camino más corto, contar casos (2⁴ = 16).</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Para todos · 5 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="riu" class="jc-app rc">
       <div class="rc-escena">
@@ -97,6 +108,18 @@
       <canvas class="jc-cv" id="rc-cv"></canvas>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Resuélvelo en 7 viajes. ¿Qué tiene que pasar sí o sí en algún momento?
+          <details><summary>Ver la respuesta</summary><p>La cabra tiene que volver a la orilla de salida una vez. Es lo que no se le ocurre a casi nadie: para avanzar hay que deshacer un poco.</p></details></li>
+        <li><span class="jc-grau">Medio</span> ¿Por qué el primer viaje tiene que ser con la cabra?
+          <details><summary>Ver la respuesta</summary><p>Si el barquero se lleva el lobo, la cabra se come la col; si se lleva la col, el lobo se come la cabra; si va solo, pasan las dos cosas. Solo llevándose la cabra quedan dos que se toleran.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Imagina que en la barca caben el barquero y dos pasajeros. ¿Cuántos viajes hacen falta ahora?
+          <details><summary>Ver la respuesta</summary><p>Tres: primero el lobo y la col (la cabra se queda sola, sin peligro), el barquero vuelve solo y después cruza con la cabra. Cambiar una regla cambia todo el mapa de estados.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>El acertijo y su grafo</summary>
       <ul>
@@ -106,6 +129,36 @@
         <li>Hay exactamente dos soluciones de 7 viajes: en el tercer viaje se puede llevar el lobo o la col. La clave está en que la cabra tiene que volver atrás una vez.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>El espacio de estados</h3>
+      <p>Un estado dice en qué orilla está cada uno de los cuatro (barquero, lobo, cabra, col): \(2^4 = 16\) estados. Son peligrosos los que dejan sin barquero al lobo con la cabra o a la cabra con la col: 3 en cada orilla, 6 en total. Quedan 10 estados válidos.</p>
+      <h3>El grafo</h3>
+      <p>Dos estados se unen si un viaje del barquero (solo o con un pasajero que está en su orilla) lleva de uno al otro. El acertijo es encontrar un camino desde «todos en la izquierda» hasta «todos en la derecha». Buscando en anchura (primero todos los estados a un viaje, luego a dos…) se encuentra el más corto: 7 viajes. Hay exactamente dos caminos de 7, simétricos: en el tercer viaje se puede llevar el lobo o la col.</p>
+      <h3>Por qué la cabra tiene que volver</h3>
+      <p>La cabra no puede estar sola con nadie sin el barquero. Cuando el barquero lleva el segundo pasajero a la orilla derecha, allí ya está la cabra; si se va, se comen. La única salida es llevarse la cabra de vuelta: sin ese paso atrás no hay solución.</p>
+      <p>Este acertijo aparece en las <em>Propositiones ad acuendos iuvenes</em>, atribuidas a Alcuino de York (hacia el año 800), uno de los libros de problemas más antiguos de Europa.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Así razona un programa de planificación: describe cada situación como un estado, qué acciones llevan de uno a otro y cuáles están prohibidas, y busca la secuencia más corta. Se usa en logística, en robótica y en videojuegos.</p>
+      <p>Los horarios de un instituto o los turnos de un hospital son el mismo tipo de problema: combinaciones que no pueden coincidir.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Acertijo_del_lobo,_la_cabra_y_la_col" target="_blank" rel="noopener" hreflang="es">Acertijo del lobo, la cabra y la col (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Alcu%C3%AD_de_York" target="_blank" rel="noopener" hreflang="ca">Alcuí de York (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Wolf,_goat_and_cabbage_problem" target="_blank" rel="noopener" hreflang="en">Wolf, goat and cabbage problem (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

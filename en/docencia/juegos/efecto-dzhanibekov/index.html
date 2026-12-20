@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/efecto-dzhanibekov/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/efecto-dzhanibekov/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">The Dzhanibekov effect</h1>
       <p class="jc-intro">Choose the axis the book starts spinning about and see whether it stays that way.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>A book spinning in space, with nothing touching it. About two of its axes it spins quite steadily; about the third, it flips half over every so often.</dd></div>
+        <div><dt>What you'll discover</dt><dd>That every object has three special spin axes, and why the middle one is unstable.</dd></div>
+        <div><dt>The maths</dt><dd>Moment of inertia, principal axes, conservation of energy and angular momentum, stability.</dd></div>
+        <div><dt>Level and time</dt><dd>From 4th ESO, as an experience; Euler's equations, at university · 10 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="dzhani" class="jc-app dz">
       <div class="dn-eines">
@@ -92,6 +103,18 @@
       <dl class="gl-dades" id="dz-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> Set the book spinning about each of the three axes. About which one does it flip?
+          <details><summary>Show the answer</summary><p>Only about the intermediate axis. About the long and the short axes it keeps spinning the same way: the small initial wobble does not grow.</p></details></li>
+        <li><span class="jc-grau">Medium</span> Try it at home: toss a book with a rubber band round it, or a phone in a case, spinning about each axis. Does the same happen?
+          <details><summary>Show the answer</summary><p>Yes. Spinning about the axis through the cover or along the spine it lands cleanly; spinning about the intermediate axis (the one running across the cover, parallel to the lines of text) it nearly always adds a half turn. Best done over a bed.</p></details></li>
+        <li><span class="jc-grau">Hard</span> The Explorer 1 satellite (1958) spun about its long axis and, losing energy through its flexible antennas, ended up tumbling. About which axis does an object that loses energy end up spinning?
+          <details><summary>Show the answer</summary><p>About the one with the largest moment of inertia (for the book, the short axis through the cover). With fixed angular momentum, the rotational energy is \(L^2/(2I)\): it is smallest when \(I\) is largest, and that is where an object losing energy ends up.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>The tennis racket</summary>
       <ul>
@@ -101,6 +124,38 @@
         <li>Euler's rigid-body equations, from the 18th century, explain it. If the object loses energy, as happened to the Explorer 1 satellite in 1958, only the axis with the largest moment stays stable.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>The three principal axes</h3>
+      <p>Every rigid body has three perpendicular axes, the principal axes, along which the angular momentum is simply \(L_i = I_i\omega_i\). For a block with sides \(a, b, c\) and mass \(M\), for example, \(I_1 = \tfrac{M}{12}(b^2 + c^2)\), and likewise for the others. The book in the simulation has \(I_1 < I_2 < I_3\) (5, 10 and 13 in its units): the long axis has the smallest moment and the short one, through the cover, the largest.</p>
+      <h3>Euler's equations</h3>
+      <p>With no external forces, in the book's own axes, \[I_1\dot\omega_1 = (I_2 - I_3)\,\omega_2\omega_3,\quad I_2\dot\omega_2 = (I_3 - I_1)\,\omega_3\omega_1,\quad I_3\dot\omega_3 = (I_1 - I_2)\,\omega_1\omega_2.\] Leonhard Euler wrote them down in 1765. The energy \(E = \tfrac12\sum I_i\omega_i^2\) and the size of the angular momentum \(L^2 = \sum I_i^2\omega_i^2\) are conserved.</p>
+      <h3>Stability</h3>
+      <p>Suppose it spins about axis 2 at rate \(\Omega\) and that \(\omega_1\), \(\omega_3\) are small. Differentiating and substituting, \[\ddot\omega_1 = \frac{(I_2 - I_3)(I_1 - I_2)}{I_1 I_3}\,\Omega^2\,\omega_1.\] If \(I_2\) is the intermediate one, the coefficient is positive and \(\omega_1\) grows exponentially, at rate \(\Omega\sqrt{(I_2 - I_1)(I_3 - I_2)/(I_1 I_3)}\) (for the book, \(0.48\,\Omega\)): the book flips. If the axis is the largest or the smallest, the coefficient is negative and the disturbance just oscillates.</p>
+      <h3>Why it comes back</h3>
+      <p>In the space of \((\omega_1, \omega_2, \omega_3)\), the motion follows the intersection of two ellipsoids: the one of constant energy and the one of constant \(L^2\). Near the intermediate axis these curves pass from one side to the other, so the book flips half over, spins almost properly for a while and repeats, periodically. If it loses energy with \(L\) fixed, the energy \(L^2/(2I)\) drops to its minimum, which corresponds to the axis of largest \(I\).</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>Satellite engineers have taken this effect into account ever since Explorer 1: a spin-stabilised satellite must spin about its axis of largest moment of inertia, or carry systems that correct its spin.</p>
+      <p>Divers and gymnasts use it without knowing: with a small arm movement during a somersault, the spin about the intermediate axis adds a twist.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Tennis_racket_theorem" target="_blank" rel="noopener" hreflang="en">Tennis racket theorem</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Teorema_del_eje_intermedio" target="_blank" rel="noopener" hreflang="es">Teorema del eje intermedio</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Elipsoide_de_Poinsot" target="_blank" rel="noopener" hreflang="es">Elipsoide de Poinsot</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Moment_d%27in%C3%A8rcia" target="_blank" rel="noopener" hreflang="ca">Moment d'inèrcia</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

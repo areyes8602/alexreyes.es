@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/catenaria/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/catenaria/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">La catenària</h1>
       <p class="jc-intro">Arrossega els extrems i canvia la longitud de la cadena. Compara-la amb una paràbola o gira-la.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Una cadena penjada de dos punts. Sembla una paràbola, però no ho és: és una altra corba, la catenària.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>En què es distingeixen la catenària i la paràbola, i per què un arc amb forma de cadena penjada, posat de cap per avall, s'aguanta sol.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Funcions i gràfiques; la funció exponencial (cosh x = (eˣ + e⁻ˣ)/2); comparar dues corbes que s'assemblen molt.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Per a tothom; la fórmula, batxillerat · 10 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="catenaria" class="jc-app ct">
       <div class="dn-eines">
@@ -88,6 +99,18 @@
       <dl class="gl-dades" id="ct-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Amb la cadena més curta, activa la paràbola. Es distingeixen? I amb la més llarga?
+          <details><summary>Veure la resposta</summary><p>Amb la cadena curta gairebé coincideixen: quan penja poc, la catenària i la paràbola s'assemblen moltíssim. Amb la llarga se separen als costats: la catenària baixa més recta a prop dels extrems i és més plana a baix.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Puja un extrem molt més que l'altre. Cap on se'n va el punt més baix de la cadena?
+          <details><summary>Veure la resposta</summary><p>Cap a l'extrem més baix. Si la cadena va prou tibada, el punt més baix arriba a ser el mateix extrem: la corba és un tros d'una catenària que té el fons fora.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Posa-la de cap per avall. Per què un arc amb aquesta forma no necessita contraforts que l'aguantin pels costats?
+          <details><summary>Veure la resposta</summary><p>Penjada, cada baula només estira la següent al llarg de la corba. De cap per avall passa el mateix al revés: cada pedra només empeny la següent al llarg de l'arc, sense forces que l'obrin. Per això treballa només a compressió, que és el que millor aguanta la pedra.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>La corba</summary>
       <ul>
@@ -98,6 +121,49 @@
         <li>Un pont penjant és diferent: el cable aguanta un tauler que pesa el mateix a cada metre d'horitzontal, i aleshores sí que forma una paràbola.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+<h3>Les forces sobre un tros de cadena</h3>
+<p>Pren el tros de cadena que va del punt més baix fins a un punt qualsevol, de longitud \(s\). La cadena té una massa \(\lambda\) per metre, així que aquest tros pesa \(\lambda g s\). Hi actuen tres forces: el seu pes, la tensió \(T_0\) al punt més baix, que és horitzontal, i la tensió \(T\) a l'altre extrem, que va en la direcció de la cadena (forma un angle \(\theta\) amb l'horitzontal). Com que està quiet, s'equilibren:</p>
+\[T\cos\theta = T_0, \qquad T\sin\theta = \lambda g s.\]
+<p>Dividint, el pendent de la cadena en aquest punt és</p>
+\[y' = \tan\theta = \frac{s}{a}, \qquad a = \frac{T_0}{\lambda g}.\]
+<p>El nombre \(a\) té unitats de longitud: és la tensió del punt més baix mesurada en metres de cadena. Amb la cadena tibada, \(a\) és gran i la corba, plana.</p>
+<h3>L'equació i la seva solució</h3>
+<p>En avançar \(dx\), la cadena creix \(ds = \sqrt{1 + y'^2}\,dx\). Derivant \(y' = s/a\):</p>
+\[y'' = \frac{1}{a}\sqrt{1 + y'^2}.\]
+<p>Amb \(u = y'\) se separen les variables: \(\dfrac{du}{\sqrt{1+u^2}} = \dfrac{dx}{a}\), i com que una primitiva de l'esquerra és \(\operatorname{arsinh} u\) i al punt més baix \(u = 0\),</p>
+\[y' = \sinh\frac{x}{a}, \qquad y = a\cosh\frac{x}{a}, \qquad \cosh t = \frac{e^t + e^{-t}}{2}.\]
+<p>Dues conseqüències boniques: la longitud de cadena des del fons és \(s = a\sinh(x/a)\), i la tensió a cada punt és \(T = T_0\cosh(x/a) = \lambda g\,y\). La tensió en un punt és just el pes d'un tros de cadena que pengés des d'allà fins a la recta \(y = 0\).</p>
+<h3>Per què s'assembla tant a una paràbola</h3>
+<p>Desenvolupant, \(\cosh t = 1 + \dfrac{t^2}{2} + \dfrac{t^4}{24} + \cdots\), així que a prop del fons</p>
+\[y \approx a + \frac{x^2}{2a},\]
+<p>una paràbola. La diferència apareix amb el terme \(t^4\), quan la cadena penja molt. La paràbola també surt de la física, però d'una altra càrrega: és la forma del cable d'un pont penjant, que aguanta un tauler amb el mateix pes per cada metre en horitzontal. La catenària porta el mateix pes per cada metre de cadena.</p>
+<h3>L'arc: el mateix compte, al revés</h3>
+<p>A la cadena, cada baula estira la següent en la direcció de la corba: només hi ha tracció, res que la doblegui. Si se li dona la volta, les forces canvien de sentit i cada pedra empeny la següent en la direcció de l'arc: només hi ha compressió. La línia per on passen les forces coincideix amb l'eix de l'arc, que no tendeix a doblegar-se ni a obrir-se. Robert Hooke ho va escriure el 1675 en forma d'anagrama llatí: «com penja el fil flexible, així, invertit, s'aguantarà l'arc rígid».</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Gaudí va dissenyar l'església de la Colònia Güell penjant cordills amb saquets de pes i mirant la maqueta de cap per avall: així sortien arcs i pilars que només treballen a compressió. La maqueta original no es conserva; a la Sagrada Família n'hi ha una reproducció.</p>
+      <p>Els arcs de les golfes de la Pedrera són catenàries. També ho són, aproximadament, els cables de la llum entre dues torres.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Caten%C3%A0ria" target="_blank" rel="noopener" hreflang="ca">Catenària (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://sagradafamilia.org/ca/-/la-basilica-firma-un-convenio-para-difundir-la-maqueta-polifunicular" target="_blank" rel="noopener" hreflang="ca">La maqueta polifunicular de Gaudí (Sagrada Família)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Catenaria" target="_blank" rel="noopener" hreflang="es">Catenaria (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://sagradafamilia.org/es/-/la-basilica-firma-un-convenio-para-difundir-la-maqueta-polifunicular" target="_blank" rel="noopener" hreflang="es">La maqueta polifunicular de Gaudí (Sagrada Família)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Catenary" target="_blank" rel="noopener" hreflang="en">Catenary (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

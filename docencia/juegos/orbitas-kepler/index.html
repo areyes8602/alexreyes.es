@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/orbitas-kepler/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/orbitas-kepler/">
@@ -32,7 +32,7 @@
 <meta name="twitter:title" content="Órbitas y leyes de Kepler — Àlex Reyes">
 <meta name="twitter:description" content="Lanza un planeta alrededor del Sol y mira su órbita: una elipse con el Sol en un foco, que barre áreas iguales en tiempos iguales.">
 <meta name="twitter:image" content="https://alexreyes.es/og-image.jpg">
-<script defer src="/assets/js/kepler.js?v=202612162107"></script>
+<script defer src="/assets/js/kepler.js?v=202612201800"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://alexreyes.es/"},{"@type":"ListItem","position":2,"name":"Divulgación","item":"https://alexreyes.es/notas/"},{"@type":"ListItem","position":3,"name":"Juegos y curiosidades","item":"https://alexreyes.es/docencia/juegos/"},{"@type":"ListItem","position":4,"name":"Órbitas y leyes de Kepler","item":"https://alexreyes.es/docencia/juegos/orbitas-kepler/"}]}</script>
 </head>
 <body>
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Órbitas y leyes de Kepler</h1>
       <p class="jc-intro">Arrastra desde un punto para lanzar el planeta con esa velocidad, o elige una órbita de ejemplo.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Un planeta alrededor del Sol, calculado paso a paso con la ley de la gravedad de Newton. Lanzándolo a distintas velocidades salen círculos, elipses o caminos que no vuelven.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Cómo las tres leyes de Kepler salen de una sola ley de la gravedad, y qué velocidad hace falta para escapar.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Elipse, focos y excentricidad, áreas, proporcionalidad entre potencias, energía cinética y potencial, vectores.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 4.º de ESO; la gravitación, en 1.º y 2.º de BTL · 15 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="kepler" class="jc-app ke">
       <div class="dn-eines">
@@ -87,6 +98,18 @@
       <p class="kb-msg" id="kp2-msg" role="status"></p>
       <dl class="gl-dades" id="kp2-dades"></dl>
     </div>
+
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Pulsa «Circular», «Elíptica» y «Muy alargada» y apunta en cada caso el semieje mayor, el periodo y T²/a³. ¿Qué observas?
+          <details><summary>Ver la respuesta</summary><p>Circular: a = 1,60 y T = 12,72. Elíptica: a = 1,06 y T = 6,81. Muy alargada: a = 1,18 y T = 8,07. En los tres casos T²/a³ = 39,48, que es 4π²: la tercera ley de Kepler.</p></details></li>
+        <li><span class="jc-grau">Medio</span> En la órbita muy alargada, fíjate en los sectores de colores. ¿Dónde va más deprisa el planeta? ¿Cómo lo sabes sin medir velocidades?
+          <details><summary>Ver la respuesta</summary><p>Cerca del Sol. Cada sector se barre en el mismo tiempo y todos tienen la misma área (segunda ley): cerca del Sol los sectores son cortos y anchos, así que el planeta recorre mucho arco en ese tiempo.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Desde el mismo punto que la órbita circular (r = 1,6), ¿qué velocidad hace falta para que escape? Compárala con la de la órbita circular.
+          <details><summary>Ver la respuesta</summary><p>La circular va a \(v = \sqrt{1/1{,}6} \approx 0{,}79\) y la de escape es \(\sqrt{2/1{,}6} \approx 1{,}12\), es decir, \(\sqrt2\) veces más. «Escapa» lo lanza a 1,2 y sale una hipérbola. Arrastrando, cualquier lanzamiento por encima de 1,12 no vuelve.</p></details></li>
+      </ol>
+    </section>
 
     <details class="dn-regles">
       <summary>Las tres leyes</summary>
@@ -98,6 +121,38 @@
         <li>Si el planeta va demasiado deprisa, no vuelve: su camino es una hipérbola.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Una sola ley</h3>
+      <p>Newton (1687): el Sol, de masa \(M\), atrae al planeta con una fuerza dirigida hacia él y de módulo \(F = GMm/r^2\). La simulación usa unidades en las que \(GM = 1\) y calcula paso a paso la posición y la velocidad con el método de Verlet, que conserva bien la energía.</p>
+      <h3>Segunda ley: áreas iguales</h3>
+      <p>La fuerza apunta siempre al Sol, así que no hace momento respecto de él y el momento angular \(\vec L = m\,\vec r\times\vec v\) se conserva. El área que barre el radio en un tiempo \(dt\) es \(dA = \tfrac12|\vec r\times\vec v|\,dt\), así que \[\frac{dA}{dt} = \frac{L}{2m} = \text{constante}.\] Sirve para cualquier fuerza central, no solo para la gravedad.</p>
+      <h3>Primera ley: cónicas</h3>
+      <p>Resolviendo la ecuación del movimiento en polares sale \[r(\theta) = \frac{p}{1 + e\cos\theta},\qquad p = \frac{L^2}{GMm^2},\] una cónica con el Sol en un foco: circunferencia si \(e = 0\), elipse si \(e < 1\), parábola si \(e = 1\) e hipérbola si \(e > 1\). La energía decide cuál: \[E = \tfrac12 mv^2 - \frac{GMm}{r} = -\frac{GMm}{2a}\] (elipse si \(E < 0\)). De ahí sale la ecuación de la fuerza viva, \(v^2 = GM\left(\frac2r - \frac1a\right)\), y la velocidad de escape, \(v_e = \sqrt{2GM/r} = \sqrt2\,v_{\text{circ}}\).</p>
+      <h3>Tercera ley</h3>
+      <p>El área de la elipse es \(\pi ab\) y se barre a ritmo \(L/(2m)\), así que el periodo es \(T = 2\pi abm/L\). Usando \(b^2 = ap\) y \(p = L^2/(GMm^2)\) queda \[T^2 = \frac{4\pi^2}{GM}\,a^3.\] Con \(GM = 1\), \(T^2/a^3 = 4\pi^2 \approx 39{,}48\), lo que da la simulación en cualquier órbita cerrada.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Los satélites de GPS, los de comunicaciones y la Estación Espacial siguen exactamente estas leyes: la ISS, a unos 400 km de altura, da una vuelta cada hora y media, y los satélites geoestacionarios, a 36 000 km, una cada día.</p>
+      <p>Las sondas que van a otros planetas no van en línea recta: se ponen en una elipse que toca la órbita de la Tierra y la del planeta de destino (la transferencia de Hohmann), porque es la manera de gastar menos combustible.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Leyes_de_Kepler" target="_blank" rel="noopener" hreflang="es">Leyes de Kepler</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Velocidad_de_escape" target="_blank" rel="noopener" hreflang="es">Velocidad de escape</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Lleis_de_Kepler" target="_blank" rel="noopener" hreflang="ca">Lleis de Kepler</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Kepler%27s_laws_of_planetary_motion" target="_blank" rel="noopener" hreflang="en">Kepler's laws of planetary motion</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

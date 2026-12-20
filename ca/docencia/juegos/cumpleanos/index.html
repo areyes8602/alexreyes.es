@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/cumpleanos/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/cumpleanos/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">La paradoxa de l'aniversari</h1>
       <p class="jc-intro">En un grup de n persones, quina probabilitat hi ha que dues facin anys el mateix dia? Amb 23 ja passa del 50 %, i amb 50, del 97 %.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Quantes persones calen perquè sigui més probable que sí que no que dues facin anys el mateix dia? La intuïció diu que unes 180, però n'hi ha prou amb 23. Comprova-ho amb grups a l'atzar o amb la teva classe.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Per què la intuïció falla amb les coincidències i com es calcula una probabilitat passant pel succés contrari.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Probabilitat, regla del producte, succés contrari, combinacions de parelles, simulació.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 3r d'ESO · 15 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="aniversari" class="jc-app an">
       <div class="dn-eines">
@@ -95,6 +106,18 @@
       <p class="an-sim" id="an-sim"></p>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Posa 23 persones i prem «Simula 1000». En quin percentatge de grups en coincideixen dues?
+          <details><summary>Veure la resposta</summary><p>En la meitat, més o menys: la probabilitat exacta és 50,7 %. Amb 30 persones puja al 70,6 % i amb 50, al 97 %.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Quantes persones calen per tenir un 99 % de probabilitat?
+          <details><summary>Veure la resposta</summary><p>57. A partir de 70 la probabilitat passa del 99,9 %.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> En un grup de 23, quina probabilitat hi ha que algú faci anys el mateix dia que tu?
+          <details><summary>Veure la resposta</summary><p>Molt menys: 1 − (364/365)²² ≈ 5,9 %. La paradoxa surt perquè no importa quina parella coincideixi, i amb 23 persones hi ha 253 parelles.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Per què en són tan poques</summary>
       <ul>
@@ -104,6 +127,41 @@
         <li>A classe: apunteu els aniversaris de tothom i mireu si en coincideix algun; amb 25 o 30 alumnes és més probable que sí.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>El compte exacte</h3>
+      <p>Amb 365 dies igual de probables, la probabilitat que \(n\) persones facin anys en dies diferents és \[\bar p(n) = \frac{365}{365}\cdot\frac{364}{365}\cdots\frac{365 - n + 1}{365} = \frac{365!}{(365 - n)!\,365^n},\] i la d'alguna coincidència, \(p(n) = 1 - \bar p(n)\). Per a \(n = 23\), \(\bar p \approx 0{,}493\) i \(p \approx 0{,}507\).</p>
+      <h3>Una aproximació que explica el 23</h3>
+      <p>Com que \(1 - x \approx e^{-x}\) per a \(x\) petit, \[\bar p(n) = \prod_{k=0}^{n-1}\left(1 - \frac{k}{365}\right) \approx e^{-\frac{0 + 1 + \cdots + (n - 1)}{365}} = e^{-\frac{n(n - 1)}{2\cdot365}}.\] L'exponent és el nombre de parelles dividit entre 365. Perquè \(\bar p = \tfrac12\) cal \(\tfrac{n(n - 1)}{730} \approx \ln 2\), és a dir, \(n \approx \sqrt{730\ln2} \approx 22{,}5\). En general, amb \(N\) dies possibles la meitat s'assoleix cap a \(n \approx 1{,}18\sqrt N\).</p>
+      <h3>Coincidir amb algú concret</h3>
+      <p>Que algun dels altres \(n - 1\) faci anys el mateix dia que tu té probabilitat \(1 - \left(\tfrac{364}{365}\right)^{n-1}\), que creix gairebé linealment: cal \(n \approx 254\) per arribar al 50 %. La diferència entre les dues preguntes és la diferència entre \(n\) i \(\tbinom n2\).</p>
+      <h3>Si els dies no són igual de probables</h3>
+      <p>Es pot demostrar que, si els naixements no es reparteixen per igual, la probabilitat de coincidència només pot pujar: la distribució uniforme és la que dona menys coincidències. Per això el 23 és un màxim per a la vida real.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>Per a classe</h2>
+      <p>Una sessió de 4t d'ESO: predir, calcular la probabilitat que ningú no coincideixi, comptar parelles, comparar-ho amb coincidir amb un mateix i comprovar-ho a classe sense apuntar cap dada personal.</p>
+      <p class="jc-pdfs"><a class="btn btn-secondary" href="practica-aula.pdf" download>Pràctica d'aula (PDF)</a> <a class="btn btn-secondary" href="practica-aula-solucions.pdf" download>Solucions (PDF)</a></p>
+      <h2>A la vida real</h2>
+      <p>Els informàtics la tenen en compte en seguretat: és l'«atac de l'aniversari», que busca dos documents amb la mateixa empremta digital (hash) molt abans del que sembla.</p>
+      <p>Explica per què ens sorprenen tant les coincidències: trobar-se un conegut de viatge és improbable per a una persona concreta, però és molt probable que li passi a algú.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Problema_dels_aniversaris" target="_blank" rel="noopener" hreflang="ca">Problema dels aniversaris (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Atac_d'aniversari" target="_blank" rel="noopener" hreflang="ca">Atac d'aniversari (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Paradoja_del_cumplea%C3%B1os" target="_blank" rel="noopener" hreflang="es">Paradoja del cumpleaños (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Birthday_problem" target="_blank" rel="noopener" hreflang="en">Birthday problem (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

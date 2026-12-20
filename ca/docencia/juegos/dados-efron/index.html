@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/dados-efron/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/dados-efron/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Els daus d'Efron</h1>
       <p class="jc-intro">Tria el teu dau. L'ordinador tria el seu sabent el teu, i tireu tots dos: guanya el nombre més alt.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Quatre daus amb nombres estranys. Tu en tries un, l'ordinador tria el seu sabent el teu, i guanya qui treu més. Per molt que pensis, a la llarga sempre guanya ell.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Que «ser millor que» no ha de ser transitiu quan hi ha atzar: A guanya B, B guanya C, C guanya D… i D guanya A.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Probabilitat amb taules de doble entrada (36 casos), relacions transitives, esperança.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 2n d'ESO · 10 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="efron" class="jc-app ef">
       <div class="ef-daus" role="group" aria-label="Els daus d'Efron"><button type="button" class="ef-tria" data-dau="A" aria-label="A"></button><button type="button" class="ef-tria" data-dau="B" aria-label="B"></button><button type="button" class="ef-tria" data-dau="C" aria-label="C"></button><button type="button" class="ef-tria" data-dau="D" aria-label="D"></button></div>
@@ -93,6 +104,18 @@
       <table class="ef-taula" id="ef-taula"></table>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Tria el dau A i tira 1000 vegades. Quin dau tria l'ordinador i amb quina freqüència guanya?
+          <details><summary>Veure la resposta</summary><p>Tria D (5, 5, 5, 1, 1, 1), que guanya A prop de 2/3 de les vegades. Per a cada dau n'hi ha un altre que el guanya 2 de cada 3: triar segon és l'avantatge.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Calcula a mà la probabilitat que A (4, 4, 4, 4, 0, 0) guanyi B (3, 3, 3, 3, 3, 3).
+          <details><summary>Veure la resposta</summary><p>B treu sempre 3, així que A guanya just quan treu 4: 4 cares de 6, 2/3. No cal la taula.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Calcula la probabilitat que C (6, 6, 2, 2, 2, 2) guanyi D (5, 5, 5, 1, 1, 1).
+          <details><summary>Veure la resposta</summary><p>Si C treu 6 (probabilitat 1/3) guanya sempre. Si treu 2 (2/3), guanya quan D treu 1 (1/2). En total 1/3 + 2/3 · 1/2 = 2/3. A la taula: 24 de les 36 combinacions.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Guanyar no és transitiu</summary>
       <ul>
@@ -102,6 +125,39 @@
         <li>La taula dona totes les parelles: cada nombre compta quantes de les 36 combinacions guanya el dau de la fila.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>Les quatre probabilitats</h3>
+      <p>Amb A = (4,4,4,4,0,0), B = (3,3,3,3,3,3), C = (6,6,2,2,2,2) i D = (5,5,5,1,1,1):</p>
+      <p>\(P(A > B) = P(A = 4) = \tfrac23\). \(P(B > C) = P(C = 2) = \tfrac23\). \(P(C > D) = \tfrac13 + \tfrac23\cdot\tfrac12 = \tfrac23\). \(P(D > A) = P(D=5) + P(D=1)\,P(A=0) = \tfrac12 + \tfrac12\cdot\tfrac13 = \tfrac23.\)</p>
+      <p>Cada dau guanya el següent amb probabilitat \(2/3\), i l'últim guanya el primer. La relació «guanya més de la meitat de les vegades» no és transitiva.</p>
+      <h3>La mitjana no ho decideix</h3>
+      <p>Les mitjanes són \(E[A] = \tfrac{16}{6} \approx 2{,}67\), \(E[B] = 3\), \(E[C] = \tfrac{20}{6} \approx 3{,}33\), \(E[D] = 3\). D guanya A tenint més mitjana, però B guanya C tenint-ne menys. Guanyar un duel depèn de com es reparteixen els valors, no només de la seva mitjana.</p>
+      <h3>Triar segon</h3>
+      <p>Com que la relació és un cicle, no hi ha cap «millor dau»: per a qualsevol que triïs, el següent del cicle el guanya \(2/3\) de les vegades. Qui tria segon guanya a la llarga. Si es tira dues vegades cada dau i se suma, alguns duels s'inverteixen: amb conjunts de daus ben triats, l'ordre del cicle canvia de sentit.</p>
+      <h3>Una relació amb les votacions</h3>
+      <p>Si tres votants ordenen tres opcions com A &gt; B &gt; C, B &gt; C &gt; A i C &gt; A &gt; B, cada opció en guanya una altra per 2 a 1 i perd amb la tercera. És la paradoxa de Condorcet (1785), el mateix fenomen: comparar de dos en dos no sempre dona un ordre.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Passa el mateix amb pedra, paper, tisores, en alguns esports (un equip en guanya un altre que en guanya un tercer que guanya el primer) i en les votacions amb tres opcions (la paradoxa de Condorcet).</p>
+      <p>Warren Buffett, segons una anècdota coneguda, va desafiar Bill Gates amb daus així; Gates en va sospitar i li va demanar que triés primer.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Pedra,_paper,_tisores" target="_blank" rel="noopener" hreflang="ca">Pedra, paper, tisores (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Dados_no_transitivos" target="_blank" rel="noopener" hreflang="es">Dados no transitivos (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Intransitive_dice" target="_blank" rel="noopener" hreflang="en">Intransitive dice (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

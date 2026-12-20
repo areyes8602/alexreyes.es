@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/teorema-pick/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/teorema-pick/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">El teorema de Pick</h1>
       <p class="jc-intro">Arrastra los vértices sobre la trama y compara las dos cuentas.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Un polígono con los vértices en los puntos de una trama. Su área se puede calcular sin medir nada: basta contar puntos.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Que dos números, los puntos de dentro y los del borde, bastan para saber el área de cualquier polígono así, por raro que sea.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Áreas de polígonos, triángulos y rectángulos; una fórmula que se comprueba con muchos casos antes de creérsela.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>1.º y 2.º de ESO · 10 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="pick" class="jc-app pk">
       <div class="dn-eines">
@@ -90,6 +101,18 @@
       <dl class="gl-dades" id="pk-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Dibuja un triángulo sin ningún punto dentro y sin más puntos en el borde que sus tres vértices. ¿Cuánto mide su área?
+          <details><summary>Ver la respuesta</summary><p>Medio cuadradito: I = 0 y B = 3, así que A = 0 + 3/2 − 1 = 1/2. Todos los triángulos así tienen la misma área, por alargados que sean.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Construye un polígono de área 5 que no tenga ningún punto dentro.
+          <details><summary>Ver la respuesta</summary><p>Con I = 0 la fórmula da A = B/2 − 1, así que hacen falta B = 12 puntos en el borde. Por ejemplo, un rectángulo de 1 × 5: tiene 12 puntos en el borde, ninguno dentro y área 5.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> ¿Se puede dibujar un triángulo equilátero con los tres vértices en la trama?
+          <details><summary>Ver la respuesta</summary><p>No. Por Pick, el área de un triángulo de la trama es un número entero o la mitad de uno. Pero un equilátero de lado l tiene área (√3/4)·l², y l² es un entero (por Pitágoras): el área sería un número irracional. Las dos cosas no pueden pasar a la vez.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>La fórmula</summary>
       <ul>
@@ -99,6 +122,51 @@
         <li>En el espacio no hay nada parecido: hay tetraedros con vértices en una trama 3D, sin puntos dentro ni en las aristas, y con el volumen tan grande como se quiera (tetraedros de Reeve).</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+<h3>Lo que dice</h3>
+<p>Si un polígono sin agujeros tiene los vértices en puntos de la trama, con \(I\) puntos dentro y \(B\) en el borde, su área es</p>
+\[A = I + \frac{B}{2} - 1.\]
+<p>La demostración tiene cuatro pasos: ver que la fórmula se comporta como el área al pegar figuras, comprobarla en rectángulos, pasar a triángulos rectángulos y después a cualquier triángulo y a cualquier polígono.</p>
+<h3>1. La fórmula suma como el área</h3>
+<p>Llamemos \(f(P) = I + \tfrac{B}{2} - 1\). Pegamos dos polígonos \(P_1\) y \(P_2\) por un lado común que pasa por \(k\) puntos de la trama, contando los dos extremos. Los \(k-2\) puntos de en medio dejan de ser de borde y pasan a ser de dentro, y los dos extremos siguen en el borde pero se contaban dos veces:</p>
+\[I = I_1 + I_2 + (k-2), \qquad B = B_1 + B_2 - 2k + 2.\]
+<p>Sustituyendo,</p>
+\[f(P) = I_1 + I_2 + k - 2 + \frac{B_1 + B_2}{2} - k + 1 - 1 = f(P_1) + f(P_2).\]
+<p>Así que \(f\) se suma al pegar y, por lo mismo, se resta al quitar un trozo. Basta comprobar la fórmula en piezas sencillas.</p>
+<h3>2. Rectángulos</h3>
+<p>Un rectángulo de \(a \times b\) con los lados sobre la trama tiene \(I = (a-1)(b-1)\) y \(B = 2(a+b)\):</p>
+\[f = ab - a - b + 1 + a + b - 1 = ab.\]
+<h3>3. Triángulos rectángulos y cualquier triángulo</h3>
+<p>La diagonal parte el rectángulo en dos triángulos rectángulos iguales. Como \(f\) suma, \(2f(T) = ab\) y \(f(T) = ab/2\), que es su área. Cualquier triángulo de la trama se obtiene de su rectángulo circunscrito quitándole como mucho tres triángulos rectángulos (y a veces un rectángulo): como \(f\) también resta, vale para todos los triángulos.</p>
+<h3>4. Cualquier polígono</h3>
+<p>Todo polígono se puede partir en triángulos con los vértices en los suyos, uniendo vértices por diagonales interiores. Pegando los triángulos uno a uno, la fórmula se cumple para el polígono entero.</p>
+<h3>Cuándo deja de valer</h3>
+<p>Con agujeros falla: un polígono con \(h\) agujeros cumple \(A = I + \tfrac{B}{2} - 1 + h\) (cada agujero «se lleva» un \(-1\)). Y en el espacio no hay nada parecido: el tetraedro de Reeve, con vértices \((0,0,0)\), \((1,0,0)\), \((0,1,0)\) y \((1,1,r)\), no tiene ningún punto de la trama aparte de sus vértices y su volumen es \(r/6\), tan grande como se quiera. Contar puntos no basta para saber el volumen.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>Para clase</h2>
+      <p>Una sesión de 1.º o 2.º de ESO para descubrir la fórmula en lugar de recibirla: contar puntos en figuras dibujadas, buscar la regla con tablas, retos sobre la trama y una figura con agujero donde la fórmula falla.</p>
+      <p class="jc-pdfs"><a class="btn btn-secondary" href="practica-aula.pdf" download>Práctica de aula (PDF)</a> <a class="btn btn-secondary" href="practica-aula-soluciones.pdf" download>Soluciones (PDF)</a></p>
+      <h2>En la vida real</h2>
+      <p>Para medir superficies en mapas y planos se usan plantillas transparentes con una trama de puntos: se cuentan los puntos que caen dentro y se multiplica por el área que representa cada uno. Es la misma idea, contar en lugar de medir.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Teorema_de_Pick" target="_blank" rel="noopener" hreflang="es">Teorema de Pick (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://www.uab.cat/Document/FM_Pick.pdf" target="_blank" rel="noopener" hreflang="ca">La característica d'Euler. La fórmula de Pick (Fes Matemàtiques!, UAB)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Pick%27s_theorem" target="_blank" rel="noopener" hreflang="en">Pick's theorem (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://www.pbs.org/video/proving-picks-theorem-ejh5sm/" target="_blank" rel="noopener" hreflang="en">Proving Pick's Theorem (PBS Infinite Series)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

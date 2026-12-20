@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612192259">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/elefante-rampa/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/elefante-rampa/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">The ramp walker</h1>
       <p class="jc-intro">A wooden elephant walks down a ramp 5 cm high and 35 cm long all by itself. One foot is behind the other: the front one is fixed to the body and the back one hangs from an axle and swings freely. Both soles are pieces of the same arc, with a single centre of curvature (the blue cross).</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>A wooden elephant that walks down a ramp on its own, in little steps, going tick tock. It has no motor or spring: gravity moves it, and the shape of its feet does the rest.</dd></div>
+        <div><dt>What you'll discover</dt><dd>How a roly-poly toy becomes a walker, why it only moves forward while its feet are apart, and where the energy it loses at each knock comes from.</dd></div>
+        <div><dt>The maths</dt><dd>Centre of mass and centre of curvature, stable equilibrium, the inclined plane, potential energy, collisions, average speed.</dd></div>
+        <div><dt>Level and time</dt><dd>From 3rd ESO, as an experience; energy and the inclined plane, in 4th ESO and BTL · 15 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="elefant" class="jc-app ef">
       <canvas class="jc-cv" id="el-cv" width="900" height="640"></canvas>
@@ -87,6 +98,18 @@
       <dl class="gl-dades" id="el-dades"></dl>
       <canvas class="jc-cv jc-graf" id="el-gr" width="900" height="200"></canvas>
     </div>
+
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> Let it go and count the wooden knocks for 10 seconds (turn on the sound). How many steps does it take? How long is each one?
+          <details><summary>Show the answer</summary><p>About 22 knocks, that is, about 11 steps: each step has two knocks (tick as the feet open to the stop, tock as they come together) and lasts about 0.9 s.</p></details></li>
+        <li><span class="jc-grau">Medium</span> Look at the average speed and the distance. How far does it go with each step? How long does it take to get down the whole ramp?
+          <details><summary>Show the answer</summary><p>It moves at about 1.8 cm/s, so each step covers about 1.6 cm. The ramp is about 35 cm long: it gets all the way down in about 20 seconds and some 21 steps.</p></details></li>
+        <li><span class="jc-grau">Hard</span> Turn on slow motion and watch the strips below. At what moments does the toy really move forward?
+          <details><summary>Show the answer</summary><p>Only while the feet are apart (the blue bands): from when the support reaches the heel of the loose foot until the fixed foot lands further down. The rest of the time it rocks back and forth on its soles, a to-and-fro that gets nowhere.</p></details></li>
+      </ol>
+    </section>
 
     <details class="dn-regles">
       <summary>How it walks</summary>
@@ -101,6 +124,36 @@
         <li>The simulation is a model of our own, in profile: each point of the soles that touches the ramp acts as a spring with friction. It follows the description of the walking duck by Christian Ucke (2012) and the model by Leine, Glocker and Van Campen (2003). The measurements (3.4 cm feet, 1 cm maximum gap, 10 cm disc) come from the toy; the weight of each piece is an estimate.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>A roly-poly</h3>
+      <p>When the feet are together, the two soles form a single arc of radius \(R\) (on the toy, about 8.6 cm). Rolling without slipping on a plane, the arc's centre of curvature \(C\) stays at height \(R\) above the plane. If the centre of mass \(G\) is a distance \(h < R\) below \(C\) and the body tilts by an angle \(\varphi\), its height is \(R - h\cos\varphi\), lowest at \(\varphi = 0\): the equilibrium is stable and the toy rocks. For small oscillations, with moment of inertia \(I_G\) about \(G\), \[T = 2\pi\sqrt{\frac{I_G + m(R - h)^2}{mgh}}.\]</p>
+      <h3>On the ramp</h3>
+      <p>On a ramp at angle \(\gamma\) (here \(\tan\gamma = 5/35\), about 8.1°), the equilibrium shifts: the toy settles tilted at an angle \(\varphi_0\) with \(h\sin\varphi_0 = R\sin\gamma\), which only exists if \(R\sin\gamma < h\). If the ramp is too steep there is no equilibrium and it leans further and further forward.</p>
+      <h3>The step</h3>
+      <p>The back foot hangs from an axle near \(G\) and can open up to a stop. Rolling backwards on the arc, the support reaches the end of that foot; there the foot is held back, but the body keeps turning by inertia and the feet separate (tick). The roly-poly swings forward again with its feet apart and the front foot lands further down; the back foot is left free and gravity brings it against the fixed one (tock). Only in that stretch with the feet apart does the support move down the ramp; the rest is a to-and-fro.</p>
+      <h3>The energy balance</h3>
+      <p>Each step of length \(s\) lowers the centre of mass by \(s\sin\gamma\): with \(s \approx 1.6\) cm, about 2.3 mm. That potential energy, \(mg\,s\sin\gamma\), is lost in the two inelastic collisions of the feet and in the rubbing of the soles. That is why there is a window of slopes: with too little slope, what it gains does not cover what it loses and it just rocks; with too much, it runs away. The model follows Christian Ucke's description (2012) and the model of Leine, Glocker and Van Campen (2003).</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>The «passive walkers» in robotics labs walk down ramps with no motor or control, just gravity and the shape of their legs. Studying them helped to build robots that use much less energy to walk.</p>
+      <p>We use something similar ourselves: when walking, the leg moving forward swings almost like a pendulum, which is why walking at our natural pace is less tiring than going slower or faster.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Passive_dynamics" target="_blank" rel="noopener" hreflang="en">Passive dynamics</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Pla_inclinat" target="_blank" rel="noopener" hreflang="ca">Pla inclinat</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

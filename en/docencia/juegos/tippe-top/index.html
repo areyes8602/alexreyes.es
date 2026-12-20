@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/en/docencia/juegos/tippe-top/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/tippe-top/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">The tippe top</h1>
       <p class="jc-intro">Choose the spin speed and launch it. Watch the height of the centre of mass (the black dot).</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Before you start</summary>
+      <dl>
+        <div><dt>What it is</dt><dd>A top shaped like a truncated ball with a little stem. You spin it ball-down and within a few seconds it turns itself over and ends up spinning on the stem.</dd></div>
+        <div><dt>What you'll discover</dt><dd>That friction, which usually slows things down, is here what lifts the centre of mass, and that a conserved quantity predicts how fast it will spin at the end.</dd></div>
+        <div><dt>The maths</dt><dd>Centre of mass, potential and rotational kinetic energy, friction, angular momentum, conserved quantities.</dd></div>
+        <div><dt>Level and time</dt><dd>From 4th ESO; the energy balance, in 1st BTL · 15 minutes</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="tippe-top" class="jc-app tt">
       <div class="dn-eines">
@@ -91,6 +102,18 @@
       <canvas class="jc-cv jc-graf" id="tt-gr" width="900" height="220"></canvas>
     </div>
 
+    <section class="jc-prova">
+      <h2>Try this</h2>
+      <ol>
+        <li><span class="jc-grau">Easy</span> Lower the spin speed 5 at a time and launch it each time. What is the slowest spin at which it still turns over?
+          <details><summary>Show the answer</summary><p>About 12 turns per second: at 12 it just turns over, after 10 seconds; at 11 it stays tilted halfway. At 13 it takes about 6 s, and at 14 less than 4.</p></details></li>
+        <li><span class="jc-grau">Medium</span> Try 19 turns/s and then the maximum, 32. Which one turns over first?
+          <details><summary>Show the answer</summary><p>At 19 it turns over in about 2.4 s, which is nearly the fastest. At 32 it spins so fast that the gyroscopic effect keeps it upright and it does not manage to turn over within the 12 s of the simulation: neither too slow nor too fast.</p></details></li>
+        <li><span class="jc-grau">Hard</span> Launch it at 24 turns/s (150 on the graph) and look at the final spin. How fast does it spin on the stem? Why has it dropped?
+          <details><summary>Show the answer</summary><p>It ends up spinning at about 80 of the initial 150 (almost half). Part of the rotational energy has gone into lifting the centre of mass and part has been lost to friction. But there is a quantity that does not change (Jellett's integral), and it gives exactly 150 · 0.7/1.3 ≈ 81: see «The explanation in depth».</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Why it flips</summary>
       <ul>
@@ -101,6 +124,36 @@
         <li>The simulation solves the equations of a rigid ball with an offset centre of mass and sliding friction on the table.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>The full explanation</summary>
+
+      <h3>The top</h3>
+      <p>It is a sphere of radius \(R\) with its centre of mass \(G\) a distance \(a = \alpha R\) below the geometric centre (in the simulation, \(R = 2\) cm and \(\alpha = 0.3\)). When it turns over, \(G\) goes from \(R - a\) above the table to \(R + a\): it rises by \(2a = 1.2\) cm. The potential energy increases by \(\Delta U = 2Mga\).</p>
+      <h3>Where the energy comes from</h3>
+      <p>At the start the top has rotational energy \(\tfrac12 I_3\omega_0^2\). While it is tilted, the contact point slides on the table and the friction force \(\vec F = -\mu N\,\hat v_P\) exerts a torque about \(G\) that both slows the spin and increases the tilt. Part of the rotational energy becomes potential energy and part is lost as heat. Without friction (\(\mu = 0\)) the tilt never changes: try it with the checkbox.</p>
+      <h3>Jellett's integral</h3>
+      <p>Although friction changes the angular momentum \(\vec L\), John Jellett discovered in 1872 a quantity that does not change: \[\lambda = \vec L \cdot \vec r_{GP},\] the dot product of the angular momentum with the vector from \(G\) to the contact point. (The friction torque is perpendicular to \(\vec r_{GP}\), and that is enough.) At the start, spinning upright at \(\omega_0\), \(\lambda = -(R - a)\,I_3\omega_0\). At the end, spinning on the stem, \(\lambda = -(R + a)\,I_3\omega_f\). Equating, \[\omega_f = \omega_0\,\frac{1 - \alpha}{1 + \alpha} = 150 \cdot \frac{0.7}{1.3} \approx 81\ \text{rad/s},\] which is what the simulation gives.</p>
+      <h3>When it turns over</h3>
+      <p>Spinning is not enough: you need \(1 - \alpha < I_3/I_1 < 1 + \alpha\), where \(I_1\) and \(I_3\) are the moments of inertia about \(G\) (perpendicular to and along the axis). The speed must also be high enough for the top to be gyroscopic; if it is huge, the tilt grows so slowly that it takes a long time. The simulation solves the rigid-body equations with the normal force and sliding friction, using the Runge-Kutta method.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>In real life</h2>
+      <p>A hard-boiled egg does the same: spin it very fast lying on the table and it stands up and spins on its end. A raw egg does not, because the liquid inside does not turn with the shell: it is a way to tell them apart without breaking them.</p>
+      <p>There is a famous photo of Niels Bohr and Wolfgang Pauli, two of the founders of quantum physics, watching one of these tops very closely. Explaining its motion properly took decades.</p>
+      <h2>Find out more</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Tippe_top" target="_blank" rel="noopener" hreflang="en">Tippe top</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Peonza" target="_blank" rel="noopener" hreflang="es">Peonza</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

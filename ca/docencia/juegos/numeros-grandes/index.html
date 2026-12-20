@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/numeros-grandes/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/numeros-grandes/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Nombres enormes</h1>
       <p class="jc-intro">Omple el tauler doblant els grans a cada casella, o toca una casella. A sota, una escala de nombres grans.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Un gra de blat a la primera casella del tauler, dos a la segona, quatre a la tercera… En arribar a l'última, la quantitat és tan enorme que no cap al món. A sota, una escala per fer-se una idea dels nombres gegants.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Que de pressa que creix una cosa que es dobla un cop i un altre, i trucs per estimar nombres que no es poden imaginar.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Potències, notació científica, estimació, ordres de magnitud, creixement exponencial.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des de 1r d'ESO · 10 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="grans" class="jc-app gn">
       <div class="dn-eines"><span class="dn-espai"></span><button type="button" class="btn dn-primari" id="gn-omple">Omple</button></div>
@@ -86,6 +97,18 @@
       <h2 class="gn-t">Escala de nombres grans</h2>
       <ol class="gn-escala" id="gn-escala"></ol>
     </div>
+
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Toca la casella 11 i la 21. Quants grans hi ha a cadascuna? Fes servir que 2¹⁰ ≈ 1000.
+          <details><summary>Veure la resposta</summary><p>A la casella n hi ha 2ⁿ⁻¹ grans: a l'11, 2¹⁰ = 1024 (uns mil); a la 21, 2²⁰ = 1 048 576 (un milió). Cada 10 caselles, multiplicar per 1000.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Quants grans hi ha a l'última casella? I a tot el tauler?
+          <details><summary>Veure la resposta</summary><p>A la 64, 2⁶³ ≈ 9,2 · 10¹⁸. En total, 1 + 2 + 4 + … + 2⁶³ = 2⁶⁴ − 1 ≈ 1,8 · 10¹⁹. L'última casella en té més que totes les anteriors juntes.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Si un gra pesa uns 0,025 g, quant pesaria tot? Comptant un gra per segon, quant es trigaria?
+          <details><summary>Veure la resposta</summary><p>1,8 · 10¹⁹ · 0,025 g ≈ 4,6 · 10¹⁷ g, uns 460 000 milions de tones, centenars de vegades la collita anual de blat del món. I comptant-los, 1,8 · 10¹⁹ s ≈ 585 000 milions d'anys, unes 40 vegades l'edat de l'univers.</p></details></li>
+      </ol>
+    </section>
 
     <details class="dn-regles">
       <summary>Créixer doblant</summary>
@@ -97,6 +120,37 @@
         <li>Claude Shannon va estimar en 10¹²⁰ el nombre de partides d'escacs diferents.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+      <h3>La suma del tauler</h3>
+      <p>Si \(S = 1 + 2 + 4 + \cdots + 2^{63}\), aleshores \(2S = 2 + 4 + \cdots + 2^{64}\), i restant, \(S = 2^{64} - 1\). En general, \(1 + r + \cdots + r^{n-1} = \tfrac{r^n - 1}{r - 1}\). Amb \(r = 2\), la casella \(n\) té un gra més que totes les anteriors juntes.</p>
+      <h3>Estimar amb potències de 10</h3>
+      <p>Com que \(2^{10} = 1024 \approx 10^3\), \(2^{64} = 2^4\cdot(2^{10})^6 \approx 16\cdot10^{18}\). L'error d'aquest truc és d'un 2,4 % per cada factor, i s'acumula: \(1{,}024^6 \approx 1{,}15\), així que \(2^{64} \approx 1{,}8\cdot10^{19}\), no \(1{,}6\). En general, amb logaritmes: \(2^{64} = 10^{64\log_{10}2} = 10^{19{,}27}\).</p>
+      <h3>Quantes xifres té 52!?</h3>
+      <p>La fórmula de Stirling, \(n! \approx \sqrt{2\pi n}\left(\tfrac ne\right)^n\), dona \[\log_{10}52! \approx 52\log_{10}\frac{52}{e} + \tfrac12\log_{10}(2\pi\cdot52) \approx 66{,}7 + 1{,}3 = 67{,}9,\] és a dir, \(52! \approx 8\cdot10^{67}\), un nombre de 68 xifres. Si cada persona del món remenés una vegada per segon des del Big Bang, s'haurien fet unes \(10^{27}\) remenades: res comparat amb \(10^{67}\).</p>
+      <h3>Creixement exponencial</h3>
+      <p>Una quantitat que es multiplica per \(r > 1\) a cada pas, \(a_n = a_0 r^n\), triga sempre el mateix a doblar-se: \(n_2 = \tfrac{\ln2}{\ln r}\). Amb un creixement del 7 % l'any, \(\tfrac{0{,}693}{0{,}068} \approx 10\) anys («regla del 70»: dividir 70 entre el percentatge). Per això les comparacions amb coses que creixen sumant (lineals) sempre acaben perdent.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>L'interès compost, una epidèmia sense control o un vídeo que es fa viral creixen així, multiplicant: al principi no es nota i de sobte es dispara.</p>
+      <p>Les contrasenyes aguanten pel mateix: amb 12 caràcters de 70 possibles hi ha 70¹² ≈ 1,4 · 10²² combinacions, massa per provar-les totes.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Problema_del_trigo_y_del_tablero_de_ajedrez" target="_blank" rel="noopener" hreflang="es">Problema del trigo y del tablero de ajedrez (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Wheat_and_chessboard_problem" target="_blank" rel="noopener" hreflang="en">Wheat and chessboard problem (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Googol" target="_blank" rel="noopener" hreflang="en">Googol (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

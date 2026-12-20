@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/recta-euler/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/recta-euler/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">La recta de Euler</h1>
       <p class="jc-intro">Arrastra los vértices y mira cómo O, G y H no se salen nunca de la recta roja.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Tres centros de un triángulo, cada uno construido de una forma distinta, que siempre quedan en línea recta. Y una circunferencia que pasa por nueve puntos a la vez.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Qué son el circuncentro, el baricentro y el ortocentro, por qué están alineados y qué relación hay entre sus distancias.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Rectas notables del triángulo, circunferencias, proporciones, vectores.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 3.º de ESO; la demostración, en BTL · 10 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="recta-euler" class="jc-app re">
       <div class="dn-eines"><label class="dn-camp"><input type="checkbox" id="re-alt" checked> Alturas</label><label class="dn-camp"><input type="checkbox" id="re-med"> Medianas</label><label class="dn-camp"><input type="checkbox" id="re-mtz"> Mediatrices</label><label class="dn-camp"><input type="checkbox" id="re-cerc"> Circunscrita</label><label class="dn-camp"><input type="checkbox" id="re-nou" checked> Nueve puntos</label></div>
@@ -85,6 +96,18 @@
       <p class="kb-msg ok" id="tr-msg" role="status"></p>
       <dl class="gl-dades" id="tr-dades"></dl>
     </div>
+
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Arrastra los vértices hasta que el triángulo sea equilátero. ¿Qué pasa con O, G y H?
+          <details><summary>Ver la respuesta</summary><p>Los tres coinciden en el mismo punto, y la recta deja de estar definida. En cualquier otro triángulo son tres puntos distintos sobre una recta.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Haz un triángulo rectángulo. ¿Dónde quedan el ortocentro H y el circuncentro O?
+          <details><summary>Ver la respuesta</summary><p>H cae en el vértice del ángulo recto, porque allí se cortan los dos catetos, que son alturas. O cae en el punto medio de la hipotenusa: la hipotenusa es un diámetro de la circunferencia circunscrita.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Haz un triángulo obtuso. ¿Dónde está H? ¿Sigue valiendo que HG es el doble de GO?
+          <details><summary>Ver la respuesta</summary><p>H sale fuera del triángulo, al otro lado del ángulo obtuso (y O también sale). Pero G sigue dentro, entre los dos, y HG = 2 · GO siempre.</p></details></li>
+      </ol>
+    </section>
 
     <details class="dn-regles">
       <summary>Qué se ve</summary>
@@ -95,6 +118,38 @@
         <li>Feuerbach (1822) demostró que además toca a la circunferencia inscrita y a las tres exinscritas.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Una demostración con vectores</h3>
+      <p>Pon el origen en el circuncentro \(O\), de modo que \(|A| = |B| = |C| = R\). Define el punto \(H = A + B + C\). Entonces \[(H - A)\cdot(B - C) = (B + C)\cdot(B - C) = |B|^2 - |C|^2 = 0,\] así que \(AH\) es perpendicular a \(BC\): \(H\) está en la altura desde \(A\). Igual con las otras dos: \(H\) es el ortocentro. Como el baricentro es \(G = \tfrac{A + B + C}{3}\), resulta \[H = 3G,\] es decir, \(O\), \(G\) y \(H\) están alineados, con \(OH = 3\,OG\) y por tanto \(HG = 2\,GO\).</p>
+      <h3>La circunferencia de los nueve puntos</h3>
+      <p>Sea \(N = \tfrac{A + B + C}{2}\), el punto medio de \(O\) y \(H\). La distancia de \(N\) al punto medio de \(BC\), \(\tfrac{B + C}{2}\), es \(\tfrac{|A|}{2} = \tfrac R2\); la distancia al punto medio de \(A\) y \(H\), \(\tfrac{2A + B + C}{2}\), es \(\tfrac{|A|}{2} = \tfrac R2\) también. Lo mismo para los otros lados y vértices, y los pies de las alturas quedan en la misma circunferencia porque ven el segmento entre esos dos puntos bajo un ángulo recto. Son nueve puntos en una circunferencia de radio \(R/2\) y centro \(N\).</p>
+      <h3>Por qué el baricentro corta las medianas en 2 : 1</h3>
+      <p>El punto \(\tfrac{A + B + C}{3}\) se puede escribir como \(\tfrac13 A + \tfrac23 \cdot \tfrac{B + C}{2}\): está en el segmento que une \(A\) con el punto medio de \(BC\), a dos tercios del vértice. La misma cuenta vale para las tres medianas, así que se cortan ahí.</p>
+      <h3>Cuándo falla</h3>
+      <p>La recta de Euler existe mientras \(O \ne G\). Si \(O = G\), entonces \(H = 3G = 3O = O\) (con el origen en \(O\), \(A + B + C = 0\)), y eso pasa solo en el triángulo equilátero.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>El baricentro es el centro de gravedad: un triángulo de cartón recortado se sostiene en equilibrio sobre la punta de un lápiz justo en G.</p>
+      <p>El circuncentro es el punto que está a la misma distancia de tres lugares: sirve, por ejemplo, para situar una antena o un almacén equidistante de tres pueblos.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Recta_de_Euler" target="_blank" rel="noopener" hreflang="es">Recta de Euler (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Recta_d'Euler" target="_blank" rel="noopener" hreflang="ca">Recta d'Euler (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Circumfer%C3%A8ncia_dels_nou_punts" target="_blank" rel="noopener" hreflang="ca">Circumferència dels nou punts (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Nine-point_circle" target="_blank" rel="noopener" hreflang="en">Nine-point circle (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/lissajous/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/lissajous/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Lissajous y espirógrafo</h1>
       <p class="jc-intro">Mueve los controles y mira cómo se dibuja la curva. En el espirógrafo, cada dibujo nuevo va encima del anterior.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Dos curvas que se dibujan solas al mover unos controles: las de Lissajous, que salen de juntar dos oscilaciones, y las del espirógrafo, que dibuja un lápiz en una rueda que gira dentro de un anillo.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Que la forma de la curva depende de una proporción entre dos números, y cuándo se cierra el dibujo.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Funciones seno y coseno, ecuaciones paramétricas, fracciones irreducibles, máximo común divisor.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Espirógrafo desde 1.º de ESO; Lissajous, desde 4.º · 10 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="lissajous" class="jc-app lj" data-tab="lis">
       <div class="dn-eines">
@@ -91,6 +102,18 @@
       <dl class="gl-dades" id="lj-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> En Lissajous, deja a = 3 y b = 2. ¿Cuántas veces toca la curva el borde derecho? ¿Y el de arriba?
+          <details><summary>Ver la respuesta</summary><p>Toca el borde derecho 3 veces y el de arriba 2: x llega a su máximo a veces en cada vuelta y y, b veces. Contando contactos se lee la proporción a : b de cualquier figura.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Pon a = 2 y b = 4. ¿En qué se parece a a = 1 y b = 2?
+          <details><summary>Ver la respuesta</summary><p>Es la misma figura, porque 2 : 4 = 1 : 2. La forma solo depende de la fracción simplificada (y del desfase). Con 1 : 2 y desfase 0 sale un ocho; con desfase 90°, una parábola.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> En el espirógrafo, pon anillo 96 y rueda 36. ¿Cuántas puntas tendrá el dibujo? ¿Y con rueda 35?
+          <details><summary>Ver la respuesta</summary><p>m.c.d.(96, 36) = 12: 96/12 = 8 puntas, y se cierra tras 36/12 = 3 vueltas de la rueda. Con 35, m.c.d. = 1: 96 puntas y 35 vueltas. Por eso los números primos entre sí dan dibujos tan densos.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Qué hay detrás</summary>
       <ul>
@@ -101,6 +124,37 @@
         <li>La curva se llama hipotrocoide. El juguete lo creó el ingeniero Denys Fisher en 1965.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Curvas de Lissajous</h3>
+      <p>La curva \(x = \sin(at + \delta)\), \(y = \sin(bt)\) es periódica si \(a/b\) es racional. Si \(a/b = p/q\) con la fracción irreducible, el periodo común es \(2\pi/\gcd\) de las frecuencias y la curva se cierra. En una vuelta, \(x\) alcanza el valor 1 exactamente \(p\) veces y \(y\), \(q\) veces: por eso se cuentan los contactos con los bordes.</p>
+      <p>Con \(a = b\) sale una elipse (una recta si \(\delta = 0\) y una circunferencia si \(\delta = 90^\circ\)). Con \(a : b = 2 : 1\) y \(\delta = 90^\circ\): \(x = \cos 2t = 1 - 2\sin^2 t = 1 - 2y^2\), una parábola.</p>
+      <p>Si \(a/b\) es irracional, la curva no se cierra nunca y llena poco a poco todo el rectángulo.</p>
+      <h3>El espirógrafo: hipotrocoides</h3>
+      <p>Una rueda de radio \(r\) rueda por dentro de un anillo de radio \(R\), y el lápiz está a distancia \(d\) del centro de la rueda: \[x = (R - r)\cos t + d\cos\!\left(\frac{R - r}{r}\,t\right),\quad y = (R - r)\sin t - d\sin\!\left(\frac{R - r}{r}\,t\right).\] Los radios son proporcionales a los dientes. La curva se cierra cuando la rueda ha recorrido un número entero de veces el anillo y ha dado un número entero de vueltas sobre sí misma: el primer momento es cuando ha recorrido \(\mathrm{mcm}(R, r)\) dientes. Eso son \(\mathrm{mcm}(R,r)/R = r/\gcd(R,r)\) vueltas al anillo y \(R/\gcd(R,r)\) puntas.</p>
+      <p>Con \(d = r\) (el lápiz en el borde de la rueda) la curva es una hipocicloide con puntas afiladas; con \(R = 2r\), un segmento recto.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Los técnicos de sonido y de electrónica usan las figuras de Lissajous en el osciloscopio para comparar dos señales: si la figura está quieta, las frecuencias son proporcionales.</p>
+      <p>El logotipo de la televisión pública australiana (ABC) es una curva de Lissajous, y muchos diseños de encajes y guilloches de billetes son curvas de espirógrafo.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Curva_de_Lissajous" target="_blank" rel="noopener" hreflang="es">Curva de Lissajous (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Corba_de_Lissajous" target="_blank" rel="noopener" hreflang="ca">Corba de Lissajous (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Hipotrocoide" target="_blank" rel="noopener" hreflang="ca">Hipotrocoide (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Lissajous_curve" target="_blank" rel="noopener" hreflang="en">Lissajous curve (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

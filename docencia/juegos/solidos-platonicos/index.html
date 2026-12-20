@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/solidos-platonicos/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/solidos-platonicos/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Los sólidos platónicos</h1>
       <p class="jc-intro">Elige un sólido y arrástralo para girarlo. Abajo, junta polígonos alrededor de un vértice.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Los cinco poliedros regulares: todas las caras son el mismo polígono regular y en cada vértice se juntan las mismas. Se pueden girar, ver su dual y probar cuántos polígonos caben alrededor de un vértice.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Por qué hay exactamente cinco y ni uno más, y la relación que cumplen sus vértices, aristas y caras.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Ángulos de polígonos regulares, la fórmula de Euler V − A + C = 2, poliedros duales, desigualdades.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 1.º de ESO; la clasificación, desde 3.º · 15 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="platonics" class="jc-app pl">
       <div class="dn-eines">
@@ -97,6 +108,18 @@
       <p class="kb-msg" id="pl-vmsg" role="status"></p>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Para cada sólido, cuenta vértices, aristas y caras. ¿Qué da V − A + C?
+          <details><summary>Ver la respuesta</summary><p>Tetraedro 4 − 6 + 4, cubo 8 − 12 + 6, octaedro 6 − 12 + 8, dodecaedro 20 − 30 + 12, icosaedro 12 − 30 + 20. Siempre 2: es la fórmula de Euler.</p></details></li>
+        <li><span class="jc-grau">Medio</span> En «¿Cuántos caben en un vértice?», junta 6 triángulos, 4 cuadrados o 3 hexágonos. ¿Qué pasa?
+          <details><summary>Ver la respuesta</summary><p>Suman exactamente 360° y quedan planos: no se puede cerrar un poliedro, se forma un mosaico. Para tener una esquina hace falta que la suma sea menor que 360°.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Mira el dual del cubo. ¿Qué pasa con el número de vértices y de caras?
+          <details><summary>Ver la respuesta</summary><p>Se intercambian: el cubo tiene 8 vértices y 6 caras, y su dual, el octaedro, 6 vértices y 8 caras. Las aristas no cambian (12). Lo mismo pasa entre el dodecaedro y el icosaedro (20 y 12).</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Por qué solo cinco</summary>
       <ul>
@@ -107,6 +130,41 @@
         <li>El dual se obtiene poniendo un vértice en el centro de cada cara: el cubo y el octaedro son duales, igual que el dodecaedro y el icosaedro; el tetraedro es dual de sí mismo.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>La condición del vértice</h3>
+      <p>El ángulo interior de un polígono regular de \(p\) lados es \(180^\circ(1 - 2/p)\). Si en cada vértice se juntan \(q \ge 3\) caras, para que haya esquina hace falta \[q\cdot 180^\circ\left(1 - \frac{2}{p}\right) &lt; 360^\circ \iff \frac{1}{p} + \frac{1}{q} > \frac{1}{2}.\] Con \(p, q \ge 3\), las únicas soluciones son \((3,3), (3,4), (4,3), (3,5), (5,3)\): tetraedro, octaedro, cubo, icosaedro y dodecaedro.</p>
+      <h3>Con la fórmula de Euler</h3>
+      <p>Cada cara tiene \(p\) aristas y cada arista está en dos caras: \(pC = 2A\). Cada vértice tiene \(q\) aristas y cada arista tiene dos vértices: \(qV = 2A\). Sustituyendo en \(V - A + C = 2\): \[\frac{1}{p} + \frac{1}{q} = \frac{1}{2} + \frac{1}{A}.\] Sale la misma desigualdad, y además da el número de aristas de cada sólido: por ejemplo, para \((5,3)\), \(\frac15 + \frac13 - \frac12 = \frac{1}{30}\), \(A = 30\).</p>
+      <h3>El déficit angular de Descartes</h3>
+      <p>En cada vértice falta \(360^\circ\) menos la suma de los ángulos de las caras. Descartes observó que en cualquier poliedro convexo la suma de todos los déficits es \(720^\circ\). En el cubo, 8 vértices con \(90^\circ\) de déficit: \(8\cdot 90^\circ = 720^\circ\). En el dodecaedro, \(20 \cdot 36^\circ = 720^\circ\). Es otra forma de la fórmula de Euler.</p>
+      <h3>Duales</h3>
+      <p>El dual cambia \((p, q)\) por \((q, p)\): intercambia vértices y caras y conserva las aristas. Por eso el cubo \((4,3)\) y el octaedro \((3,4)\) son duales, y el tetraedro \((3,3)\) es dual de sí mismo.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>Para clase</h2>
+      <p>Una o dos sesiones de 1.º a 3.º de ESO con cartulina: contar vértices, aristas y caras, razonar por qué solo hay cinco poliedros regulares, descubrir los duales y entender por qué los dados de rol tienen 4, 6, 8, 12 y 20 caras.</p>
+      <p class="jc-pdfs"><a class="btn btn-secondary" href="practica-aula.pdf" download>Práctica de aula (PDF)</a> <a class="btn btn-secondary" href="practica-aula-soluciones.pdf" download>Soluciones (PDF)</a></p>
+      <h2>En la vida real</h2>
+      <p>Muchos virus tienen la cápsula en forma de icosaedro, los dados de rol usan los cinco sólidos y la sal de mesa cristaliza en cubos.</p>
+      <p>Los arquitectos y diseñadores los usan para cúpulas y estructuras ligeras, y los químicos, para describir moléculas como el metano (un tetraedro).</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/S%C3%B3lido_plat%C3%B3nico" target="_blank" rel="noopener" hreflang="es">Sólido platónico (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/S%C3%B2lid_plat%C3%B2nic" target="_blank" rel="noopener" hreflang="ca">Sòlid platònic (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Pol%C3%ADedre_dual" target="_blank" rel="noopener" hreflang="ca">Políedre dual (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Platonic_solid" target="_blank" rel="noopener" hreflang="en">Platonic solid (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

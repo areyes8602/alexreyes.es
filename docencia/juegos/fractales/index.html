@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201700">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/fractales/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/fractales/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Fractales</h1>
       <p class="jc-intro">Elige un fractal y sube las iteraciones. En Mandelbrot, toca para acercarte.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Tres figuras que se construyen repitiendo una regla sencilla una y otra vez: el copo de Koch, el triángulo de Sierpinski y el conjunto de Mandelbrot. Se parecen a sí mismas a cualquier escala.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Cómo una figura puede tener perímetro infinito y área finita, y qué es una dimensión que no es un número entero.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Sucesiones geométricas, límites, áreas y perímetros, logaritmos, números complejos.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 3.º de ESO; la dimensión, desde 4.º; Mandelbrot, en BTL · 15 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="fractals" class="jc-app fr" data-tab="koch">
       <div class="dn-eines">
@@ -93,6 +104,18 @@
       <dl class="gl-dades" id="fr-dades"></dl>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Copo de Koch: sube las iteraciones de 0 a 3. ¿Cuántos lados tiene en cada paso? ¿Y cuánto mide el perímetro si el triángulo empieza con lados de 1?
+          <details><summary>Ver la respuesta</summary><p>Cada lado se convierte en 4, así que hay 3, 12, 48 y 192 lados. Cada uno mide un tercio del anterior, así que el perímetro se multiplica por 4/3: 3, 4, 5,33… y 7,11… Crece sin límite.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Triángulo de Sierpinski: ¿qué fracción del área queda después de 3 iteraciones? ¿Y si siguieras para siempre?
+          <details><summary>Ver la respuesta</summary><p>Cada paso deja 3/4 de lo que había: (3/4)³ = 27/64, un 42 %. Como (3/4)ⁿ tiende a 0, al final el área es cero, aunque la figura siga ahí.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Mandelbrot: calcula a mano z → z² + c empezando en z = 0, para c = 1 y para c = −1. ¿Cuál está dentro del conjunto? Búscalos en el dibujo.
+          <details><summary>Ver la respuesta</summary><p>Con c = 1 sale 0, 1, 2, 5, 26…: se escapa, está fuera. Con c = −1 sale 0, −1, 0, −1…: se queda dando vueltas, está dentro (en el círculo grande a la izquierda del cuerpo principal).</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Qué tienen de raro</summary>
       <ul>
@@ -102,6 +125,39 @@
         <li>Conjunto de Mandelbrot: los números complejos c para los que z → z² + c, empezando en 0, no se escapa al infinito. Los colores indican cuánto tarda en escaparse. El borde es infinitamente complicado a cualquier aumento.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+      <h3>Perímetro infinito, área finita</h3>
+      <p>Empieza con un triángulo equilátero de lado 1 y área \(A_0 = \tfrac{\sqrt3}{4}\). En el paso \(n\) hay \(3\cdot4^n\) lados de longitud \(3^{-n}\), así que el perímetro es \(P_n = 3\left(\tfrac43\right)^n \to \infty\). En el paso \(n\) se añaden \(3\cdot4^{n-1}\) triangulitos, cada uno con área \(A_0/9^n\): \[A = A_0\left(1 + \sum_{n\ge1}\frac{3\cdot4^{n-1}}{9^n}\right) = A_0\left(1 + \frac13\sum_{k\ge0}\left(\frac49\right)^k\right) = A_0\left(1 + \frac13\cdot\frac95\right) = \frac85 A_0.\]</p>
+      <h3>Área cero</h3>
+      <p>En el triángulo de Sierpinski cada paso conserva tres cuartos del área: \(A_n = \left(\tfrac34\right)^n A_0 \to 0\). Lo que queda tiene área cero pero no es una curva: tiene infinitos puntos en todas partes del triángulo.</p>
+      <h3>Dimensión de semejanza</h3>
+      <p>Si una figura está formada por \(N\) copias de sí misma reducidas a escala \(r\), su dimensión es el número \(D\) que cumple \(N\,r^D = 1\): \[D = \frac{\log N}{\log(1/r)}.\] Un segmento (2 copias a escala 1/2) da \(D = 1\); un cuadrado (4 copias a 1/2), \(D = 2\); un cubo (8 copias), \(D = 3\). El borde del copo de Koch (4 copias a 1/3) da \(\log4/\log3 \approx 1{,}262\), y el triángulo de Sierpinski (3 copias a 1/2), \(\log3/\log2 \approx 1{,}585\).</p>
+      <h3>El conjunto de Mandelbrot</h3>
+      <p>Para cada número complejo \(c\) se calcula \(z_0 = 0\), \(z_{n+1} = z_n^2 + c\). El conjunto \(M\) está formado por los \(c\) para los que la sucesión queda acotada. Basta con mirar si alguna vez \(|z_n| > 2\): si \(|z| > 2\) y \(|z| \ge |c|\), entonces \[|z^2 + c| \ge |z|^2 - |c| \ge |z|\,(|z| - 1) > |z|,\] y a partir de ahí crece sin parar. Por eso los colores cuentan cuántos pasos hacen falta para pasar de 2. El cuerpo principal es la cardioide de los \(c\) con un punto fijo atractivo, \(c = \tfrac{e^{it}}{2} - \tfrac{e^{2it}}{4}\), y el círculo de la izquierda, \(|c + 1| < \tfrac14\), son los \(c\) con un ciclo de periodo 2, como \(c = -1\).</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Las costas, los helechos, el brócoli romanesco, los rayos y los vasos sanguíneos tienen forma fractal: se ramifican de manera parecida a distintas escalas.</p>
+      <p>Las antenas de muchos móviles tienen forma fractal para recibir bien varias frecuencias, y los fractales se usan para generar paisajes y montañas en el cine y los videojuegos.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Geometr%C3%ADa_fractal" target="_blank" rel="noopener" hreflang="es">Fractal (Wikipedia)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Dimensi%C3%B3n_fractal" target="_blank" rel="noopener" hreflang="es">Dimensión fractal (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Floc_de_neu_de_Koch" target="_blank" rel="noopener" hreflang="ca">Floc de neu de Koch (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://ca.wikipedia.org/wiki/Conjunt_de_Mandelbrot" target="_blank" rel="noopener" hreflang="ca">Conjunt de Mandelbrot (Viquipèdia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Mandelbrot_set" target="_blank" rel="noopener" hreflang="en">Mandelbrot set (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>
