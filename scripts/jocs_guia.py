@@ -36,7 +36,6 @@ GUIA = {
                  "No. Por Pick, el área de un triángulo de la trama es un número entero o la mitad de uno. Pero un equilátero de lado l tiene área (√3/4)·l², y l² es un entero (por Pitágoras): el área sería un número irracional. Las dos cosas no pueden pasar a la vez."),
             ],
             "vida": ["Para medir superficies en mapas y planos se usan plantillas transparentes con una trama de puntos: se cuentan los puntos que caen dentro y se multiplica por el área que representa cada uno. Es la misma idea, contar en lugar de medir."],
-            "mes": [("Teorema de Pick (Wikipedia)", "https://es.wikipedia.org/wiki/Teorema_de_Pick")],
         },
         "ca": {
             "que": "Un polígon amb els vèrtexs als punts d'una trama. La seva àrea es pot calcular sense mesurar res: n'hi ha prou de comptar punts.",
@@ -52,7 +51,6 @@ GUIA = {
                  "No. Per Pick, l'àrea d'un triangle de la trama és un nombre enter o la meitat d'un. Però un equilàter de costat l té àrea (√3/4)·l², i l² és un enter (per Pitàgores): l'àrea seria un nombre irracional. Les dues coses no poden passar alhora."),
             ],
             "vida": ["Per mesurar superfícies en mapes i plànols es fan servir plantilles transparents amb una trama de punts: es compten els punts que hi cauen a dins i es multiplica per l'àrea que representa cadascun. És la mateixa idea, comptar en lloc de mesurar."],
-            "mes": [("Teorema de Pick (Wikipedia, en castellà)", "https://es.wikipedia.org/wiki/Teorema_de_Pick")],
         },
         "en": {
             "que": "A polygon with its corners on the points of a grid. You can work out its area without measuring anything: just count points.",
@@ -68,8 +66,6 @@ GUIA = {
                  "No. By Pick, the area of a grid triangle is a whole number or half of one. But an equilateral triangle with side l has area (√3/4)·l², and l² is a whole number (by Pythagoras), so the area would be irrational. Both can't be true."),
             ],
             "vida": ["To measure areas on maps and plans, surveyors use transparent sheets with a grid of dots: count the dots that fall inside and multiply by the area each dot stands for. Same idea: count instead of measure."],
-            "mes": [("Pick's theorem (Wikipedia)", "https://en.wikipedia.org/wiki/Pick%27s_theorem"),
-                    ("Proving Pick's Theorem (PBS Infinite Series)", "https://www.pbs.org/video/proving-picks-theorem-ejh5sm/")],
         },
     },
     "simpson": {
@@ -88,7 +84,6 @@ GUIA = {
             ],
             "vida": ["En 1973, en la Universidad de California en Berkeley, se admitía en total a más hombres que mujeres. Mirando cada departamento, en la mayoría las mujeres tenían una tasa igual o mayor: se habían presentado más a los departamentos con menos plazas.",
                      "Pasa en ensayos médicos, en notas medias de centros y en estadísticas de cualquier tipo: siempre que los grupos tienen tamaños muy distintos."],
-            "mes": [("Paradoja de Simpson (Wikipedia)", "https://es.wikipedia.org/wiki/Paradoja_de_Simpson")],
         },
         "ca": {
             "que": "Dos tractaments, dos grups de pacients. Un guanya a cada grup per separat i, quan es posen junts, guanya l'altre.",
@@ -105,7 +100,6 @@ GUIA = {
             ],
             "vida": ["El 1973, a la Universitat de Califòrnia a Berkeley, s'admetia en total més homes que dones. Mirant cada departament, en la majoria les dones tenien una taxa igual o més alta: s'havien presentat més als departaments amb menys places.",
                      "Passa en assajos mèdics, en notes mitjanes de centres i en estadístiques de tota mena: sempre que els grups tenen mides molt diferents."],
-            "mes": [("Paradoxa de Simpson (Wikipedia, en castellà)", "https://es.wikipedia.org/wiki/Paradoja_de_Simpson")],
         },
         "en": {
             "que": "Two treatments, two groups of patients. One wins in each group separately and, put together, the other one wins.",
@@ -122,7 +116,6 @@ GUIA = {
             ],
             "vida": ["In 1973 the University of California, Berkeley, admitted a higher share of men than women overall. Department by department, in most of them women were admitted at an equal or higher rate: they had applied more to the departments with fewer places.",
                      "It happens in medical trials, in school league tables and in statistics of every kind, whenever the groups have very different sizes."],
-            "mes": [("Simpson's paradox (Wikipedia)", "https://en.wikipedia.org/wiki/Simpson%27s_paradox")],
         },
     },
     "catenaria": {
@@ -141,8 +134,6 @@ GUIA = {
             ],
             "vida": ["Gaudí diseñó la iglesia de la Colonia Güell colgando cordeles con saquitos de peso y mirando la maqueta cabeza abajo: así salían arcos y pilares que solo trabajan a compresión. La maqueta original no se conserva; en la Sagrada Família hay una reproducción.",
                      "Los arcos del desván de la Pedrera son catenarias. También lo son, aproximadamente, los cables de la luz entre dos torres."],
-            "mes": [("Catenaria (Wikipedia)", "https://es.wikipedia.org/wiki/Catenaria"),
-                    ("La maqueta polifunicular de Gaudí (Sagrada Família)", "https://sagradafamilia.org/es/-/la-basilica-firma-un-convenio-para-difundir-la-maqueta-polifunicular")],
         },
         "ca": {
             "que": "Una cadena penjada de dos punts. Sembla una paràbola, però no ho és: és una altra corba, la catenària.",
@@ -159,8 +150,6 @@ GUIA = {
             ],
             "vida": ["Gaudí va dissenyar l'església de la Colònia Güell penjant cordills amb saquets de pes i mirant la maqueta de cap per avall: així sortien arcs i pilars que només treballen a compressió. La maqueta original no es conserva; a la Sagrada Família n'hi ha una reproducció.",
                      "Els arcs de les golfes de la Pedrera són catenàries. També ho són, aproximadament, els cables de la llum entre dues torres."],
-            "mes": [("Catenària (Wikipedia, en castellà)", "https://es.wikipedia.org/wiki/Catenaria"),
-                    ("La maqueta polifunicular de Gaudí (Sagrada Família)", "https://sagradafamilia.org/ca/-/la-basilica-firma-un-convenio-para-difundir-la-maqueta-polifunicular")],
         },
         "en": {
             "que": "A chain hanging from two points. It looks like a parabola, but it isn't: it's a different curve, the catenary.",
@@ -177,8 +166,6 @@ GUIA = {
             ],
             "vida": ["Gaudí designed the church of the Colònia Güell by hanging strings with little bags of weight and looking at the model upside down: that gave him arches and columns that work only in compression. The original model is lost; there is a reproduction at the Sagrada Família.",
                      "The arches in the attic of La Pedrera are catenaries. So, roughly, are power lines between two pylons."],
-            "mes": [("Catenary (Wikipedia)", "https://en.wikipedia.org/wiki/Catenary"),
-                    ("Gaudí's polyfunicular model (Sagrada Família, in Spanish)", "https://sagradafamilia.org/es/-/la-basilica-firma-un-convenio-para-difundir-la-maqueta-polifunicular")],
         },
     },
 }
@@ -370,6 +357,37 @@ FONS = {
 }
 
 
+# Per saber-ne més: els mateixos enlaços a les tres versions, cadascun amb l'etiqueta del seu idioma
+# (Àlex, 20/12/2026). (títol en l'idioma del recurs, url, idioma). Primer surten els de l'idioma de la pàgina.
+MES = {
+    "teorema-pick": [
+        ("Teorema de Pick (Wikipedia)", "https://es.wikipedia.org/wiki/Teorema_de_Pick", "es"),
+        ("La característica d'Euler. La fórmula de Pick (Fes Matemàtiques!, UAB)", "https://www.uab.cat/Document/FM_Pick.pdf", "ca"),
+        ("Pick's theorem (Wikipedia)", "https://en.wikipedia.org/wiki/Pick%27s_theorem", "en"),
+        ("Proving Pick's Theorem (PBS Infinite Series)", "https://www.pbs.org/video/proving-picks-theorem-ejh5sm/", "en"),
+    ],
+    "simpson": [
+        ("La paradoja de Simpson (revista Suma, 2012)", "https://revistasuma.fespm.es/sites/revistasuma.fespm.es/IMG/pdf/71/019-026.pdf", "es"),
+        ("Paradoja de Simpson (Wikipedia)", "https://es.wikipedia.org/wiki/Paradoja_de_Simpson", "es"),
+        ("Simpson's paradox (Wikipedia)", "https://en.wikipedia.org/wiki/Simpson%27s_paradox", "en"),
+        ("Simpson's Paradox (Stanford Encyclopedia of Philosophy)", "https://plato.stanford.edu/entries/paradox-simpson/", "en"),
+    ],
+    "catenaria": [
+        ("Catenaria (Wikipedia)", "https://es.wikipedia.org/wiki/Catenaria", "es"),
+        ("La maqueta polifunicular de Gaudí (Sagrada Família)", "https://sagradafamilia.org/es/-/la-basilica-firma-un-convenio-para-difundir-la-maqueta-polifunicular", "es"),
+        ("Catenària (Viquipèdia)", "https://ca.wikipedia.org/wiki/Caten%C3%A0ria", "ca"),
+        ("La maqueta polifunicular de Gaudí (Sagrada Família)", "https://sagradafamilia.org/ca/-/la-basilica-firma-un-convenio-para-difundir-la-maqueta-polifunicular", "ca"),
+        ("Catenary (Wikipedia)", "https://en.wikipedia.org/wiki/Catenary", "en"),
+    ],
+}
+
+
+def enllacos(lang, slug):
+    ordre = [lang] + [l for l in ("es", "ca", "en") if l != lang]
+    ll = sorted(MES.get(slug, []), key=lambda x: ordre.index(x[2]))
+    return "".join(f'\n        <li><span class="jc-llengua">{l.upper()}</span> <a href="{u}" target="_blank" rel="noopener" hreflang="{l}">{t}</a></li>' for t, u, l in ll)
+
+
 def _slug(path):
     """De /docencia/juegos/<slug>/ treu <slug>; si no és una pàgina de joc, None."""
     parts = [p for p in path.strip("/").split("/") if p]
@@ -454,13 +472,13 @@ def final(lang, g, slug=""):
     e = ETIQUETES[lang]
     cl = classe(lang, slug)
     vida = "".join(f"\n      <p>{x}</p>" for x in g["vida"])
-    mes = "".join(f'\n        <li><a href="{u}" target="_blank" rel="noopener">{t}</a></li>' for t, u in g["mes"])
+    mes = enllacos(lang, slug)
     return f"""
     <section class="jc-extra">
 {cl}
       <h2>{e["vida"]}</h2>{vida}
       <h2>{e["mes"]}</h2>
-      <ul>{mes}
+      <ul class="jc-mes">{mes}
       </ul>
     </section>
 """
@@ -478,3 +496,12 @@ def aplica(lang, path, cos):
     cos = (cos[:plec] + reptes(lang, g) + cos[plec:]) if plec >= 0 else cos + reptes(lang, g)
     h = FONS.get(_slug(path), {}).get(lang)
     return cos + (fons(lang, h) if h else "") + final(lang, g, _slug(path))
+
+
+# Les seccions es completen en mòduls a part (un per secció del hub).
+for _m in ("guia_calc",):
+    _mod = __import__(_m)
+    GUIA.update(_mod.GUIA)
+    FONS.update(_mod.FONS)
+    MES.update(_mod.MES)
+    CLASSE.update(getattr(_mod, "CLASSE", {}))

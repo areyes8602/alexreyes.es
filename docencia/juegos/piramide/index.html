@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/piramide/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/piramide/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Pirámide de números</h1>
       <p class="jc-intro">Cada ladrillo es la suma de los dos que tiene debajo. Escribe los que faltan.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Una pirámide de ladrillos en la que cada uno es la suma de los dos que tiene debajo. Faltan algunos y hay que encontrarlos.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Cuándo basta con sumar y restar y cuándo hace falta una incógnita y una ecuación. Y qué tiene que ver la pirámide con el triángulo de Pascal.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Sumas y restas, operaciones inversas, lenguaje algebraico, ecuaciones de primer grado.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 1.º de ESO; el nivel difícil, 2.º de ESO · 10 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="piramide" class="jc-app pr">
       <div class="dn-eines">
@@ -94,6 +105,18 @@
       </div>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Resuelve una pirámide fácil de 3 pisos. ¿Qué operación usas para bajar de un piso al de debajo?
+          <details><summary>Ver la respuesta</summary><p>La resta: si conoces un ladrillo y uno de los dos de debajo, el otro es la diferencia. Para subir se suma; para bajar se resta.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Resuelve una difícil de 4 pisos. Llama x a un ladrillo de la base que falta y escribe los demás en función de x.
+          <details><summary>Ver la respuesta</summary><p>Cada ladrillo queda como «número + número · x». El de arriba da una ecuación de primer grado: al despejar x sale el ladrillo y, con él, todos los demás.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> En una pirámide de 4 pisos con base a, b, c, d, ¿cuánto vale el ladrillo de arriba?
+          <details><summary>Ver la respuesta</summary><p>a + 3b + 3c + d: los coeficientes 1, 3, 3, 1 son la fila 3 del triángulo de Pascal. Los ladrillos del centro de la base cuentan más porque llegan arriba por más caminos.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>La idea</summary>
       <ul>
@@ -102,6 +125,37 @@
         <li>Con una base de n números, el de arriba es la base multiplicada por una fila del triángulo de Pascal: con 4, a + 3b + 3c + d.</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+<h3>El ladrillo de arriba</h3>
+<p>En una pirámide de \(n\) pisos con base \(a_0, a_1, \dots, a_{n-1}\), el ladrillo de arriba es</p>
+\[\text{arriba} = \sum_{k=0}^{n-1} \binom{n-1}{k}\, a_k.\]
+<p>Con 3 pisos, \(a + 2b + c\); con 4, \(a + 3b + 3c + d\); con 5, \(a + 4b + 6c + 4d + e\). El motivo: el coeficiente de \(a_k\) es el número de caminos que suben desde ese ladrillo hasta arriba, y en cada piso se puede subir por la izquierda o por la derecha. Son \(n-1\) decisiones y en \(k\) de ellas se va hacia un lado: \(\binom{n-1}{k}\) caminos, como en el triángulo de Pascal.</p>
+<h3>Cuándo hace falta una ecuación</h3>
+<p>Si en cada momento hay un ladrillo con sus dos de debajo conocidos, o uno de debajo y el de encima, basta con sumar o restar. Si no, ningún ladrillo se puede calcular directamente: se llama \(x\) a uno, todos los demás quedan como \(p + q\,x\) y el dato que sobra da una ecuación de primer grado. Por ejemplo, con base \(3, x, 5\) y arriba 20: \(3 + 2x + 5 = 20\), \(x = 6\).</p>
+<h3>Cuántos datos hacen falta</h3>
+<p>Una pirámide de \(n\) pisos tiene \(\tfrac{n(n+1)}{2}\) ladrillos, pero queda decidida por \(n\) de ellos (la base, por ejemplo). Con menos de \(n\) datos hay infinitas soluciones; con más, puede que ninguna. Las pirámides de esta página tienen exactamente los datos justos y en posiciones que dan una única solución.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Las pirámides numéricas son un clásico de los libros de cálculo de primaria y secundaria de muchos países porque obligan a pensar en las operaciones inversas.</p>
+      <p>El mismo cálculo, sumar vecinos piso a piso, es el que hace un filtro de suavizado en una imagen o en una señal de audio.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Tri%C3%A1ngulo_de_Pascal" target="_blank" rel="noopener" hreflang="es">Triángulo de Pascal (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://fme.upc.edu/ca/activitats-secundaria/treballs_de_recerca/tartaglia.pdf" target="_blank" rel="noopener" hreflang="ca">El triangle de Pascal (Josep M. Brunat, FME-UPC)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Pascal%27s_triangle" target="_blank" rel="noopener" hreflang="en">Pascal's triangle (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

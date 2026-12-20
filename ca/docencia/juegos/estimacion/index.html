@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/ca/docencia/juegos/estimacion/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/estimacion/">
@@ -77,6 +77,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Estimació</h1>
       <p class="jc-intro">Escriu una aproximació abans que s'acabi el temps. Com més a prop, més punts.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Abans de començar</summary>
+      <dl>
+        <div><dt>De què va</dt><dd>Surt una operació amb nombres poc rodons i tens uns segons per donar-ne una aproximació. Com més a prop, més punts.</dd></div>
+        <div><dt>Què descobriràs</dt><dd>Com arrodonir perquè els errors es compensin, i quant s'equivoca una estimació segons com arrodoneixis.</dd></div>
+        <div><dt>Les matemàtiques</dt><dd>Arrodoniment, xifres significatives, error relatiu, ordre de magnitud.</dd></div>
+        <div><dt>Nivell i temps</dt><dd>Des d'1r d'ESO · 5 minuts</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="estimacio" class="jc-app es" data-fase="inici">
       <div class="dn-eines">
@@ -101,6 +112,18 @@
       <ul class="cr-ultims" id="es-hist"></ul>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prova-ho</h2>
+      <ol>
+        <li><span class="jc-grau">Fàcil</span> Juga en normal amb 8 segons. A cada producte, arrodoneix un factor cap amunt i l'altre cap avall. Guanyes punts?
+          <details><summary>Veure la resposta</summary><p>Sí: 47 · 83 ≈ 50 · 80 = 4000, i l'exacte és 3901 (un 2,5 % d'error). Si arrodoneixes els dos cap amunt, 50 · 90 = 4500, te'n vas un 15 %. Els errors dels dos factors se sumen.</p></details></li>
+        <li><span class="jc-grau">Mitjà</span> Fes una ronda en difícil amb 5 segons. Què és més important, encertar les primeres xifres o el nombre de xifres?
+          <details><summary>Veure la resposta</summary><p>El nombre de xifres (l'ordre de magnitud): equivocar-se en un zero és un error del 900 %. Primer es decideix si és de l'ordre de mil, deu mil…, i després s'afina.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> Per què en les divisions convé arrodonir el dividend i el divisor en el mateix sentit?
+          <details><summary>Veure la resposta</summary><p>Perquè en dividir els errors relatius es resten: si tots dos pugen un 5 %, el quocient gairebé no canvia. En els productes passa al revés: se sumen.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Puntuació</summary>
       <ul>
@@ -108,6 +131,37 @@
         <li>Truc: arrodoneix cada nombre a una o dues xifres significatives i opera amb això. 47 × 83 ≈ 50 × 80 = 4000 (l'exacte és 3901).</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>L'explicació a fons</summary>
+
+<h3>L'error relatiu d'un producte</h3>
+<p>Si arrodoneixes \(a\) a \(a(1 + e_1)\) i \(b\) a \(b(1 + e_2)\), amb \(e_1\) i \(e_2\) petits,</p>
+\[a(1+e_1) \cdot b(1+e_2) = ab\,(1 + e_1 + e_2 + e_1 e_2) \approx ab\,(1 + e_1 + e_2).\]
+<p>Els errors relatius se sumen. Amb \(47 \to 50\) (\(e_1 \approx +6\,\%\)) i \(83 \to 80\) (\(e_2 \approx -3,6\,\%\)) queda un \(+2,5\,\%\): per això convé arrodonir un factor cap amunt i l'altre cap avall.</p>
+<h3>I el d'un quocient</h3>
+<p>Dividint, \(\dfrac{1+e_1}{1+e_2} \approx 1 + e_1 - e_2\): els errors es resten. Si els dos nombres pugen alhora, el quocient gairebé no canvia. Per exemple, \(\tfrac{618}{29} \approx \tfrac{600}{30} = 20\) (l'exacte és 21,3).</p>
+<h3>L'ordre de magnitud</h3>
+<p>Un nombre es pot escriure com \(m \cdot 10^k\) amb \(1 \le m < 10\). Estimar bé és, primer, encertar \(k\) i, després, \(m\). Un error en \(k\) multiplica o divideix per 10; un error d'una unitat en \(m\) és, com a molt, un factor 2. Els problemes de Fermi es resolen així: es trosseja la pregunta en factors que es poden estimar i es multipliquen ordres de magnitud.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>A la vida real</h2>
+      <p>Estimar és el que fa un científic abans de calcular: Enrico Fermi era famós per donar respostes força bones a preguntes com «quants afinadors de pianos hi ha a Chicago?».</p>
+      <p>A la compra, saber que tres coses de 2,95 € costen uns 9 € evita sorpreses a la caixa.</p>
+      <h2>Per saber-ne més</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">CA</span> <a href="https://core.ac.uk/download/78518427.pdf" target="_blank" rel="noopener" hreflang="ca">Problemes d'estimació de grans quantitats (Albarracín i Gorgorió, UAB)</a></li>
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Problema_de_Fermi" target="_blank" rel="noopener" hreflang="es">Problema de Fermi (Wikipedia)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Fermi_problem" target="_blank" rel="noopener" hreflang="en">Fermi problem (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>

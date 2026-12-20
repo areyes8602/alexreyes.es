@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css?v=202612162107">
-<link rel="stylesheet" href="/assets/css/jocs.css?v=202612191800">
+<link rel="stylesheet" href="/assets/css/jocs.css?v=202612201500">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://alexreyes.es/docencia/juegos/estimacion/">
 <link rel="alternate" hreflang="es" href="https://alexreyes.es/docencia/juegos/estimacion/">
@@ -78,6 +78,17 @@
       <h1 style="margin:0.3rem 0 0.5rem">Estimación</h1>
       <p class="jc-intro">Escribe una aproximación antes de que se acabe el tiempo. Cuanto más cerca, más puntos.</p>
     </div>
+    <details class="jc-guia" open data-guia>
+      <summary>Antes de empezar</summary>
+      <dl>
+        <div><dt>De qué va</dt><dd>Sale una operación con números poco redondos y tienes unos segundos para dar una aproximación. Cuanto más cerca, más puntos.</dd></div>
+        <div><dt>Qué vas a descubrir</dt><dd>Cómo redondear para que los errores se compensen, y cuánto se equivoca una estimación según cómo redondees.</dd></div>
+        <div><dt>Las matemáticas</dt><dd>Redondeo, cifras significativas, error relativo, orden de magnitud.</dd></div>
+        <div><dt>Nivel y tiempo</dt><dd>Desde 1.º de ESO · 5 minutos</dd></div>
+      </dl>
+    </details>
+    <script>(function(){var d=document.currentScript.previousElementSibling,k="jc-guia:"+location.pathname.replace(/^\/(ca|en)\//,"/");try{if(localStorage.getItem(k)==="0")d.open=false;d.addEventListener("toggle",function(){localStorage.setItem(k,d.open?"1":"0");});}catch(e){}})();</script>
+
 
     <div id="estimacio" class="jc-app es" data-fase="inici">
       <div class="dn-eines">
@@ -102,6 +113,18 @@
       <ul class="cr-ultims" id="es-hist"></ul>
     </div>
 
+    <section class="jc-prova">
+      <h2>Prueba esto</h2>
+      <ol>
+        <li><span class="jc-grau">Fácil</span> Juega en normal con 8 segundos. En cada producto, redondea un factor hacia arriba y el otro hacia abajo. ¿Ganas puntos?
+          <details><summary>Ver la respuesta</summary><p>Sí: 47 · 83 ≈ 50 · 80 = 4000, y el exacto es 3901 (un 2,5 % de error). Si redondeas los dos hacia arriba, 50 · 90 = 4500, te vas un 15 %. Los errores de los dos factores se suman.</p></details></li>
+        <li><span class="jc-grau">Medio</span> Haz una ronda en difícil con 5 segundos. ¿Qué es más importante, acertar las primeras cifras o el número de cifras?
+          <details><summary>Ver la respuesta</summary><p>El número de cifras (el orden de magnitud): equivocarse en un cero es un error del 900 %. Primero se decide si es del orden de mil, diez mil…, y después se afina.</p></details></li>
+        <li><span class="jc-grau">Difícil</span> ¿Por qué en las divisiones conviene redondear el dividendo y el divisor en el mismo sentido?
+          <details><summary>Ver la respuesta</summary><p>Porque al dividir los errores relativos se restan: si los dos suben un 5 %, el cociente casi no cambia. En los productos pasa al revés: se suman.</p></details></li>
+      </ol>
+    </section>
+
     <details class="dn-regles">
       <summary>Puntuación</summary>
       <ul>
@@ -109,6 +132,37 @@
         <li>Truco: redondea cada número a una o dos cifras significativas y opera con eso. 47 × 83 ≈ 50 × 80 = 4000 (el exacto es 3901).</li>
       </ul>
     </details>
+
+    <details class="dn-regles jc-fons">
+      <summary>La explicación a fondo</summary>
+
+<h3>El error relativo de un producto</h3>
+<p>Si redondeas \(a\) a \(a(1 + e_1)\) y \(b\) a \(b(1 + e_2)\), con \(e_1\) y \(e_2\) pequeños,</p>
+\[a(1+e_1) \cdot b(1+e_2) = ab\,(1 + e_1 + e_2 + e_1 e_2) \approx ab\,(1 + e_1 + e_2).\]
+<p>Los errores relativos se suman. Con \(47 \to 50\) (\(e_1 \approx +6\,\%\)) y \(83 \to 80\) (\(e_2 \approx -3,6\,\%\)) queda un \(+2,5\,\%\): por eso conviene redondear un factor hacia arriba y el otro hacia abajo.</p>
+<h3>Y el de un cociente</h3>
+<p>Dividiendo, \(\dfrac{1+e_1}{1+e_2} \approx 1 + e_1 - e_2\): los errores se restan. Si los dos números suben a la vez, el cociente casi no cambia. Por ejemplo, \(\tfrac{618}{29} \approx \tfrac{600}{30} = 20\) (el exacto es 21,3).</p>
+<h3>El orden de magnitud</h3>
+<p>Un número se puede escribir como \(m \cdot 10^k\) con \(1 \le m < 10\). Estimar bien es, primero, acertar \(k\) y, después, \(m\). Un error en \(k\) multiplica o divide por 10; un error de una unidad en \(m\) es, como mucho, un factor 2. Los problemas de Fermi se resuelven así: se trocea la pregunta en factores que se pueden estimar y se multiplican órdenes de magnitud.</p>
+
+    </details>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="document.querySelectorAll('.jc-fons').forEach(function(e){renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});})"></script>
+
+    <section class="jc-extra">
+
+      <h2>En la vida real</h2>
+      <p>Estimar es lo que hace un científico antes de calcular: Enrico Fermi era famoso por dar respuestas bastante buenas a preguntas como «¿cuántos afinadores de piano hay en Chicago?».</p>
+      <p>En la compra, saber que tres cosas de 2,95 € cuestan unos 9 € evita sorpresas en la caja.</p>
+      <h2>Para saber más</h2>
+      <ul class="jc-mes">
+        <li><span class="jc-llengua">ES</span> <a href="https://es.wikipedia.org/wiki/Problema_de_Fermi" target="_blank" rel="noopener" hreflang="es">Problema de Fermi (Wikipedia)</a></li>
+        <li><span class="jc-llengua">CA</span> <a href="https://core.ac.uk/download/78518427.pdf" target="_blank" rel="noopener" hreflang="ca">Problemes d'estimació de grans quantitats (Albarracín i Gorgorió, UAB)</a></li>
+        <li><span class="jc-llengua">EN</span> <a href="https://en.wikipedia.org/wiki/Fermi_problem" target="_blank" rel="noopener" hreflang="en">Fermi problem (Wikipedia)</a></li>
+      </ul>
+    </section>
 
   </div>
 </main>
