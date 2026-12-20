@@ -58,7 +58,7 @@ GUIA = {
             "que": "A polygon with its corners on the points of a grid. You can work out its area without measuring anything: just count points.",
             "descobriras": "That two numbers, the points inside and the points on the boundary, are enough to know the area of any such polygon, however odd its shape.",
             "mates": "Areas of polygons, triangles and rectangles; a formula you test on many cases before you believe it.",
-            "nivell": "Years 7 and 8 · 10 minutes",
+            "nivell": "1st and 2nd ESO · 10 minutes",
             "reptes": [
                 ("Draw a triangle with no points inside and no boundary points other than its three corners. What is its area?",
                  "Half a square: I = 0 and B = 3, so A = 0 + 3/2 − 1 = 1/2. Every triangle like that has the same area, however long and thin it is."),
@@ -111,7 +111,7 @@ GUIA = {
             "que": "Two treatments, two groups of patients. One wins in each group separately and, put together, the other one wins.",
             "descobriras": "That a total can say the opposite of its parts, and that before comparing percentages you have to look at how many cases each group has.",
             "mates": "Percentages, fractions and weighted means: the total is not the average of the percentages.",
-            "nivell": "Years 9 to 13 · 15 minutes",
+            "nivell": "3rd and 4th ESO, BTL · 15 minutes",
             "reptes": [
                 ("With kidney stones, which treatment works better for small stones? And for large ones? And overall?",
                  "A wins for small stones (93 % against 87 %) and for large ones (73 % against 69 %), but B wins overall (83 % against 78 %)."),
@@ -166,7 +166,7 @@ GUIA = {
             "que": "A chain hanging from two points. It looks like a parabola, but it isn't: it's a different curve, the catenary.",
             "descobriras": "How the catenary and the parabola differ, and why an arch shaped like a hanging chain, turned upside down, stands up on its own.",
             "mates": "Functions and graphs; the exponential function (cosh x = (eˣ + e⁻ˣ)/2); comparing two curves that look very alike.",
-            "nivell": "For everyone; the formula, Years 12 and 13 · 10 minutes",
+            "nivell": "For everyone; the formula, BTL · 10 minutes",
             "reptes": [
                 ("With the shortest chain, turn on the parabola. Can you tell them apart? And with the longest?",
                  "With the short chain they almost match: when it sags only a little, the catenary and the parabola are very close. With the long one they separate at the sides: the catenary drops more steeply near the ends and is flatter at the bottom."),
@@ -428,12 +428,12 @@ CLASSE = {
     "teorema-pick": {
         "es": "Una sesión de 1.º o 2.º de ESO para descubrir la fórmula en lugar de recibirla: contar puntos en figuras dibujadas, buscar la regla con tablas, retos sobre la trama y una figura con agujero donde la fórmula falla.",
         "ca": "Una sessió d'1r o 2n d'ESO per descobrir la fórmula en lloc de rebre-la: comptar punts en figures dibuixades, buscar la regla amb taules, reptes sobre la trama i una figura amb forat on la fórmula falla.",
-        "en": "One lesson for Years 7 and 8 to discover the formula instead of being given it: count points on drawn shapes, find the rule with tables, challenges on the grid and a shape with a hole where the formula fails.",
+        "en": "One lesson for 1st and 2nd ESO to discover the formula instead of being given it: count points on drawn shapes, find the rule with tables, challenges on the grid and a shape with a hole where the formula fails.",
     },
     "simpson": {
         "es": "Una sesión de 4.º de ESO o bachillerato: calcular los porcentajes del estudio de los cálculos renales, ver el total como media ponderada, un caso de baloncesto, construir una paradoja propia y discutir qué comparación es la justa.",
         "ca": "Una sessió de 4t d'ESO o batxillerat: calcular els percentatges de l'estudi dels càlculs renals, veure el total com a mitjana ponderada, un cas de bàsquet, construir una paradoxa pròpia i discutir quina comparació és la justa.",
-        "en": "One lesson for Years 10 to 13: work out the percentages from the kidney stone study, see the total as a weighted mean, a basketball case, build a paradox of your own and discuss which comparison is fair.",
+        "en": "One lesson for 4th ESO or BTL: work out the percentages from the kidney stone study, see the total as a weighted mean, a basketball case, build a paradox of your own and discuss which comparison is fair.",
     },
 }
 

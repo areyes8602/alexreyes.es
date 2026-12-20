@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import jocs_guia  # noqa: E402  (la guia comuna de cada pàgina)
 PREFIX = {"es": "", "ca": "/ca", "en": "/en"}
 BASE = "https://alexreyes.es"
-V = "202612192015"
+V = "202612201230"
 
 T = {
     "es": {
