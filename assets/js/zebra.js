@@ -15,6 +15,7 @@
       esp: ['juega al fútbol', 'juega al tenis', 'hace natación', 'juega al ajedrez', 'juega al baloncesto'],
       ord: ['primera', 'segunda', 'tercera', 'cuarta', 'quinta'],
       inici: 'Rellena la tabla con las pistas. Toca una pista para tacharla cuando ya la hayas usado.', mal: k => k === 1 ? 'Hay 1 casilla que no cuadra.' : `Hay ${k} casillas que no cuadran.`, bo: '¡Resuelto! Todas las casillas cuadran.', bobuit: k => `De momento todo cuadra. Faltan ${k} casillas.`, pista: 'Pista: una casilla rellenada con su valor.',
+      imp: 'Imprimir este reto', valors: 'Valores posibles', sol: 'Solución', nom: 'Nombre y apellidos', ins: 'Cada casa tiene un valor distinto de cada fila. Usa las pistas para completar la tabla.',
     },
     ca: {
       atr: ['Color', 'Nom', 'Mascota', 'Beguda', 'Esport'], casa: 'Casa',
@@ -23,6 +24,7 @@
       esp: ['juga a futbol', 'juga a tennis', 'fa natació', 'juga a escacs', 'juga a bàsquet'],
       ord: ['primera', 'segona', 'tercera', 'quarta', 'cinquena'],
       inici: 'Omple la taula amb les pistes. Toca una pista per ratllar-la quan ja l\'hagis fet servir.', mal: k => k === 1 ? 'Hi ha 1 casella que no quadra.' : `Hi ha ${k} caselles que no quadren.`, bo: 'Resolt! Totes les caselles quadren.', bobuit: k => `De moment tot quadra. Falten ${k} caselles.`, pista: 'Pista: una casella omplerta amb el seu valor.',
+      imp: 'Imprimir aquest repte', valors: 'Valors possibles', sol: 'Solució', nom: 'Nom i cognoms', ins: 'Cada casa té un valor diferent de cada fila. Fes servir les pistes per completar la taula.',
     },
     en: {
       atr: ['Colour', 'Name', 'Pet', 'Drink', 'Sport'], casa: 'House',
@@ -31,6 +33,7 @@
       esp: ['plays football', 'plays tennis', 'swims', 'plays chess', 'plays basketball'], espNo: ['does not play football', 'does not play tennis', 'does not swim', 'does not play chess', 'does not play basketball'],
       ord: ['first', 'second', 'third', 'fourth', 'fifth'],
       inici: 'Fill in the table using the clues. Tap a clue to cross it out once you have used it.', mal: k => k === 1 ? '1 cell does not fit.' : `${k} cells do not fit.`, bo: 'Solved! Every cell fits.', bobuit: k => `Everything fits so far. ${k} cells to go.`, pista: 'Clue: one cell filled in with its value.',
+      imp: 'Print this puzzle', valors: 'Possible values', sol: 'Solution', nom: 'Name', ins: 'Each house has a different value in every row. Use the clues to complete the table.',
     },
   };
   const TX = TT[L] || TT.es;
@@ -165,6 +168,30 @@
     $('#zb-msg').textContent = TX.pista; $('#zb-msg').className = 'kb-msg';
   });
   $('#zb-nou').addEventListener('click', nou);
+  // Imprimir el repte: un full amb la taula buida, els valors i les pistes, i la solució al
+  // full següent. Es munta a #zb-paper (fill del body) i el CSS d'impressió amaga la resta.
+  const bImp = document.createElement('button');
+  bImp.type = 'button'; bImp.className = 'btn btn-secondary'; bImp.id = 'zb-imp'; bImp.textContent = TX.imp;
+  $('#zb-nou').after(bImp);
+  const esc = x => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  bImp.addEventListener('click', () => {
+    const n = E.n, sol = E.rep.sol;
+    const cap = `<tr><th></th>${Array.from({ length: n }, (_, i) => `<th>${TX.casa} ${i + 1}</th>`).join('')}</tr>`;
+    const buida = cap + TX.atr.slice(0, n).map(a => `<tr><th>${a}</th>${'<td></td>'.repeat(n)}</tr>`).join('');
+    const plena = cap + TX.atr.slice(0, n).map((a, t) => `<tr><th>${a}</th>${Array.from({ length: n }, (_, c) => `<td>${TX.curt[t][sol[t].indexOf(c)]}</td>`).join('')}</tr>`).join('');
+    const vals = TX.atr.slice(0, n).map((a, t) => `<li><b>${a}:</b> ${TX.curt[t].slice(0, n).join(', ')}</li>`).join('');
+    const tit = esc(document.querySelector('h1') ? document.querySelector('h1').textContent : '');
+    let paper = document.getElementById('zb-paper');
+    if (!paper) { paper = document.createElement('div'); paper.id = 'zb-paper'; document.body.appendChild(paper); }
+    paper.innerHTML = `<div class="zp-cap"><span>alexreyes.es</span><h1>${tit}</h1><p class="zp-nom">${TX.nom}:</p></div>
+      <p>${TX.ins}</p><table class="zp-t">${buida}</table><h2>${TX.valors}</h2><ul>${vals}</ul>
+      <h2>${esc(arrel.querySelector('.zb-col h2').textContent)}</h2><ol>${E.rep.pistes.map(p => `<li>${frase(p)}</li>`).join('')}</ol>
+      <div class="zp-sol"><h2>${TX.sol}</h2><table class="zp-t">${plena}</table></div>`;
+    document.body.classList.add('zb-imprimint');
+    const treu = () => { document.body.classList.remove('zb-imprimint'); window.removeEventListener('afterprint', treu); };
+    window.addEventListener('afterprint', treu);
+    window.print();
+  });
   arrel.querySelectorAll('button[data-n]').forEach(b => b.addEventListener('click', () => {
     E.n = +b.dataset.n; arrel.querySelectorAll('button[data-n]').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); nou();
   }));
