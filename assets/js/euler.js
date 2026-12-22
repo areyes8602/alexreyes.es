@@ -84,6 +84,16 @@
     const x = p[0] * cy - p[1] * sy, y = p[0] * sy + p[1] * cy, z = p[2];
     return [x, y * cp - z * sp, y * sp + z * cp];
   }
+  // Hi ha alguna cara davant d'aquest punt de la pantalla? (q: [x, y, fondària]; més fondària, més lluny)
+  function tapat(q, P, Q) {
+    return P.F.some(f => {
+      const R = f.ids.map(i => Q[i]); let dins = false;
+      for (let i = 0, j = R.length - 1; i < R.length; j = i++) if ((R[i][1] > q[1]) !== (R[j][1] > q[1]) && q[0] < (R[j][0] - R[i][0]) * (q[1] - R[i][1]) / (R[j][1] - R[i][1]) + R[i][0]) dins = !dins;
+      if (!dins) return false;
+      const n = vx(re(R[1], R[0]), re(R[2], R[0])); if (Math.abs(n[2]) < 1e-6) return false;
+      return R[0][2] - (n[0] * (q[0] - R[0][0]) + n[1] * (q[1] - R[0][1])) / n[2] < q[2] - 0.01;
+    });
+  }
   function pinta() {
     const dk = document.documentElement.dataset.theme === 'dark', P = E.P;
     cx.clearRect(0, 0, CW, CH);
@@ -91,7 +101,7 @@
     const ord = P.F.map(f => ({ f, z: f.ids.reduce((s, i) => s + Q[i][2], 0) / f.ids.length })).sort((a, b) => b.z - a.z);
     const n0 = INI[E.s] ? INI[E.s]().length : 1e9, visible = new Set();
     // Normal girada: si mira cap a l'observador, la cara és al davant. Les del darrere, primer i amb
-    // les arestes discontínues. (Al tor, que no és convex, les cares van només de lluny a prop.)
+    // les arestes discontínues. (Al tor, que no és convex, les cares van de lluny a prop i les arestes es miren tram a tram.)
     for (const x of ord) { x.r = x.f.n ? rotN(x.f.n) : null; x.dv = !x.r || x.r[1] < 0; }
     for (const dv of [false, true]) for (const { f, r, dv: davant } of ord) {
       if (davant !== dv) continue;
@@ -103,7 +113,24 @@
       cx.globalAlpha = E.op; cx.fill();
       if (r) { cx.globalAlpha = (1 - llum) * E.op; cx.fillStyle = '#000'; cx.fill(); }
       cx.globalAlpha = 1;
-      cx.strokeStyle = dk ? '#e5e5e5' : '#123'; cx.lineWidth = dv ? 2 : 1.3; cx.setLineDash(dv ? [] : [6, 5]); if (dv || E.op < 1) cx.stroke(); cx.setLineDash([]);
+      cx.strokeStyle = dk ? '#e5e5e5' : '#123'; cx.lineWidth = dv ? 2 : 1.3; cx.setLineDash(dv ? [] : [6, 5]); if (E.s !== 'tor' && (dv || E.op < 1)) cx.stroke(); cx.setLineDash([]);
+    }
+    if (E.s === 'tor') {
+      visible.clear(); Q.forEach((q, i) => { if (!tapat(q, P, Q)) visible.add(i); });
+      const N = 48;
+      for (const amagat of [true, false]) { // primer els trams del darrere, discontinus
+        if (amagat && E.op === 1) continue;
+        cx.beginPath(); cx.lineWidth = amagat ? 1.3 : 2; cx.setLineDash(amagat ? [6, 5] : []);
+        for (const [a, b] of P.A) {
+          const en = t => [0, 1, 2].map(k => Q[a][k] + (Q[b][k] - Q[a][k]) * t);
+          let obert = false;
+          for (let i = 0; i < N; i++) {
+            if (tapat(en((i + 0.5) / N), P, Q) !== amagat) { obert = false; continue; }
+            const u = en(i / N), v = en((i + 1) / N); if (!obert) cx.moveTo(u[0], u[1]); cx.lineTo(v[0], v[1]); obert = true;
+          }
+        }
+        cx.stroke(); cx.setLineDash([]);
+      }
     }
     E.vis = visible;
     Q.forEach((q, i) => { const fons = !visible.has(i); if (fons && E.op === 1) return; cx.fillStyle = dk ? '#fff' : '#111'; cx.globalAlpha = fons ? 0.45 : 1; cx.beginPath(); cx.arc(q[0], q[1], fons ? 3 : 4, 0, 2 * Math.PI); cx.fill(); cx.globalAlpha = 1; });
