@@ -264,34 +264,21 @@
   function visibles(P, F) {
     return F.map(function (f) { var s = 0; for (var i = 0; i < f.length; i++) { var a = P[f[i]], b = P[f[(i + 1) % f.length]]; s += a[0] * b[1] - b[0] * a[1]; } return s > 1e-9; });
   }
-  // Dibuixa un cos: cares del davant plenes (de darrere a davant), arestes amagades discontínues
-  // i, per sobre, segments, punts i textos (en 3D). o: {az, el, W, H, m, cls(j), ocultes, segs, punts, textos, extra, sota}
+  // Dibuixa un cos amb el visor comú de la web (assets/js/cos3d.js). o: {az, el, W, H, m, cls(j), segs, punts, textos, extra, mes, g, a}
+  var TO_C = { '': 'b', 'po-b': 't', 'po-v': 'v', 'po-r': 'r', 'po-vidre': 'g', 'po-aigua': 'a' }, TO_S = { 'po-ar': 'e', 'po-dg': 'd', 'po-ap': 'd', 'po-hh': 'h', 'po-app': 'g' };
   function Cos3D(svg, V, F, o) {
-    o = o || {};
-    var R = rotador(o.az, o.el), P = V.map(R), pts = P.map(function (p) { return [p[0], p[1]]; });
-    (o.extra || []).forEach(function (q) { var r = R(q); pts.push([r[0], r[1]]); });
-    var D = Dib(svg, pts, o.W || 320, o.H || 250, o.m === undefined ? 22 : o.m), vis = visibles(P, F);
-    var p2 = function (q) { var r = R(q); return [r[0], r[1]]; };
-    if (o.sota) o.sota(D, p2);
-    var ordre = rang(0, F.length).sort(function (a, b) {
-      var za = 0, zb = 0; F[a].forEach(function (k) { za += P[k][2] / F[a].length; }); F[b].forEach(function (k) { zb += P[k][2] / F[b].length; }); return za - zb;
-    });
-    if (o.ocultes !== false) aristes(F).forEach(function (e) { if (!e.f.some(function (j) { return vis[j]; })) D.line(pts[e.a], pts[e.b], 'po-oc'); });
-    ordre.forEach(function (j) { if (vis[j]) D.poly(F[j].map(function (k) { return pts[k]; }), ('po-cara ' + (o.cls ? o.cls(j) || '' : '')).trim()); });
-    if (o.ocultes !== false && o.vidre) aristes(F).forEach(function (e) { if (!e.f.some(function (j) { return vis[j]; })) D.line(pts[e.a], pts[e.b], 'po-oc'); });
-    (o.segs || []).forEach(function (s) { D.line(p2(s[0]), p2(s[1]), s[2]); });
-    (o.punts || []).forEach(function (s) { D.punt(p2(s[0]), s[1]); });
-    (o.textos || []).forEach(function (s) { D.text(p2(s[0]), s[1], s[2], s[3], s[4], s[5]); });
-    return { D: D, P: P, vis: vis, p2: p2 };
+    window.Cos3D.pinta(svg, {
+      w: o.W || 320, h: o.H || 250, m: o.m, x: o.extra, g: o.g, a: o.a, t: o.textos,
+      c: (o.mes || []).concat([{ k: 'poli', V: V, F: F, c: o.to, cc: F.map(function (_, j) { return TO_C[(o.cls && o.cls(j)) || '']; }) }]),
+      s: (o.segs || []).map(function (q) { return [q[0], q[1], TO_S[q[2]] || 'n', q[3]]; }),
+      p: (o.punts || []).map(function (q) { return [q[0], q[1] === 'po-vx' ? 'e' : 'n']; })
+    }, o);
   }
-  // Arrossegar sobre el dibuix el fa girar.
+  // Arrossegar sobre el dibuix el fa girar, i a sota hi ha el lliscador d'opacitat (assets/js/cos3d.js).
   function giratori(svg, e, cb) {
-    var on = false, x0 = 0, y0 = 0; svg.classList.add('po-giratori');
-    svg.addEventListener('pointerdown', function (ev) { on = true; x0 = ev.clientX; y0 = ev.clientY; try { svg.setPointerCapture(ev.pointerId); } catch (er) { } });
-    svg.addEventListener('pointermove', function (ev) {
-      if (!on) return; e.az += (ev.clientX - x0) * 0.012; e.el = Math.max(-1.3, Math.min(1.4, e.el + (ev.clientY - y0) * 0.01)); x0 = ev.clientX; y0 = ev.clientY; cb();
-    });
-    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (t) { svg.addEventListener(t, function () { on = false; }); });
+    window.Cos3D.viu(svg, e, cb);
+    var g = svg.closest('.mini-app'), on = svg.parentNode; g.classList.add('c3-grup');
+    window.Cos3D.eines(g, on.classList.contains('po-dos') ? on : svg);
   }
   var NOM_CARES = { 4: T('tetraedre', 'tetrahedron', 'tetraedro'), 5: T('pentaedre', 'pentahedron', 'pentaedro'), 6: T('hexaedre', 'hexahedron', 'hexaedro'), 7: T('heptaedre', 'heptahedron', 'heptaedro'),
     8: T('octaedre', 'octahedron', 'octaedro'), 9: T('eneaedre', 'enneahedron', 'eneaedro'), 10: T('decaedre', 'decahedron', 'decaedro'), 12: T('dodecaedre', 'dodecahedron', 'dodecaedro'), 20: T('icosaedre', 'icosahedron', 'icosaedro') };
@@ -314,10 +301,10 @@
     giratori(svg, e, dib);
     function dib() {
       var k = +sC.value, g = [prismaG(rectB(2, 2), 2), prismaG(regularB(5, 1.2), 2), piramideG(regularB(6, 1.2), 2.2), platonicG('octa')][k];
-      var V = g.V, F = g.F, Ar = aristes(F), R = rotador(e.az, e.el), P = V.map(R), vis = visibles(P, F), o = { az: e.az, el: e.el }, msg = '';
+      var V = g.V, F = g.F, Ar = aristes(F), R = rotador(0.5, 0.4), P = V.map(R), vis = visibles(P, F), o = { az: e.az, el: e.el }, msg = '';
       var tipus = +sE.value, PAL = ['po-b', 'po-v', 'po-r', ''];
-      if (tipus === 0) { var ord = {}, nv = 0; vis.forEach(function (v, j) { if (v) ord[j] = nv++; }); o.cls = function (j) { return ['po-b', 'po-v', 'po-r', '', 'po-b', 'po-v', 'po-r'][ord[j] % 7]; }; msg = T('Cada color és una cara.', 'Each colour is a face.', 'Cada color es una cara.'); }
-      else if (tipus === 1) { o.segs = Ar.filter(function (a) { return a.f.some(function (j) { return vis[j]; }); }).map(function (a) { return [V[a.a], V[a.b], 'po-ar']; }); msg = T('Les arestes: on es tallen dues cares.', 'The edges: where two faces meet.', 'Las aristas: donde se cortan dos caras.'); }
+      if (tipus === 0) { o.cls = function (j) { return ['po-b', 'po-v', 'po-r', ''][(k === 0 ? [0, 0, 1, 2, 1, 2] : k === 1 ? [0, 0, 1, 2, 3, 1, 2] : k === 2 ? [0, 1, 2, 3, 1, 2, 3] : [1, 0, 1, 0, 0, 1, 0, 1])[j]]; }; msg = T('Cada color és una cara.', 'Each colour is a face.', 'Cada color es una cara.'); }
+      else if (tipus === 1) { o.segs = Ar.map(function (a) { return [V[a.a], V[a.b], 'po-ar']; }); msg = T('Les arestes: on es tallen dues cares.', 'The edges: where two faces meet.', 'Las aristas: donde se cortan dos caras.'); }
       else if (tipus === 2) { o.punts = V.map(function (v) { return [v, 'po-vx']; }); msg = T('Els vèrtexs: on es troben tres o més arestes.', 'The vertices: where three or more edges meet.', 'Los vértices: donde se encuentran tres o más aristas.'); }
       else if (tipus === 3) {
         var a = Ar.filter(function (x) { return x.f.length === 2 && vis[x.f[0]] && vis[x.f[1]]; })[0] || Ar[0];
@@ -342,7 +329,7 @@
       }
       Cos3D(svg, V, F, o);
       svg.setAttribute('aria-label', cossos[k]);
-      out.innerHTML = msg + ' $C=' + F.length + '$, $A=' + Ar.length + '$, $V=' + V.length + '$. <span class="ma-nota">' + T('Arrossega el dibuix per girar-lo.', 'Drag the drawing to turn it.', 'Arrastra el dibujo para girarlo.') + '</span>';
+      out.innerHTML = msg + ' $C=' + F.length + '$, $A=' + Ar.length + '$, $V=' + V.length + '$.';
       km(out);
     }
     dib();
@@ -379,7 +366,7 @@
       enun.innerHTML = T('Com és aquest poliedre? Compta les cares (gira’l arrossegant).', 'What is this polyhedron like? Count the faces (drag to turn it).', '¿Cómo es este poliedro? Cuenta las caras (gíralo arrastrando).');
       dib();
     }
-    function dib() { var L = sol && sol.x === 2; Cos3D(svg, cos.V, cos.F, { az: L ? 0.3 : e.az, el: L ? 0.7 : e.el, cls: function (j) { return j < 2 && sol.t === 1 ? 'po-b' : (j === 0 && sol.t === 2 ? 'po-b' : ''); }, ocultes: !L }); }
+    function dib() { Cos3D(svg, cos.V, cos.F, { az: e.az, el: e.el, cls: function (j) { return j < 2 && sol.t === 1 ? 'po-b' : (j === 0 && sol.t === 2 ? 'po-b' : ''); } }); }
     function comprova() {
       var ok = [+sN.value === sol.n, +sT.value === sol.t, +sX.value === sol.x], nc = cos.F.length;
       var txt = [ok[0] ? BE(NOM_CARES[nc]) : MA(T('Té ', 'It has ', 'Tiene ') + nc + T(' cares: ', ' faces: ', ' caras: ') + NOM_CARES[nc]),
@@ -423,7 +410,7 @@
     function dib3() {
       var t = tipus[+sP.value], k = K.v, s = SOL[t[0] + '-' + k];
       while (s2.firstChild) s2.removeChild(s2.firstChild);
-      if (s) { var g = platonicG(s); Cos3D(s2, g.V, g.F, { az: e.az, el: e.el, W: 260, H: 230, ocultes: s !== 'ico' && s !== 'dode' }); s2.style.display = ''; } else s2.style.display = 'none';
+      if (s) { var g = platonicG(s); Cos3D(s2, g.V, g.F, { az: e.az, el: e.el, W: 260, H: 230 }); s2.style.display = ''; } else s2.style.display = 'none';
     }
     function dib() {
       var t = tipus[+sP.value], n = t[0], a = t[1], k = K.v, suma = k * a, pts = [[0, 0]], D;
@@ -469,7 +456,7 @@
     var N = lliscador(c, T('costats de la base', 'sides of the base', 'lados de la base'), 3, 8, 1, 6, dib);
     var Cc = lliscador(c, 'c (cm)', 1, 8, 0.5, 3, dib), Hh = lliscador(c, 'h (cm)', 1, 12, 0.5, 7, dib);
     var dos = el('div', { 'class': 'po-dos' }); box.appendChild(dos);
-    var s1 = svgNou(dos), s2 = svgNou(dos), e = { az: 0.45, el: 0.38 }; giratori(s1, e, dib);
+    var s1 = svgNou(dos), s2 = svgNou(dos), e = { az: 0.27, el: 0.38 }; giratori(s1, e, dib);
     var out = el('p', { 'class': 'ma-out' }); box.appendChild(out);
     function dib() {
       var n = N.v, cc = Cc.v, h = Hh.v, r = cc / (2 * Math.sin(Math.PI / n)), g = prismaG(regularB(n, r), h);
@@ -510,7 +497,7 @@
     var sN = seleccio(c, T('Base', 'Base', 'Base'), NS.map(function (n) { return nomBase(n); }), dib); sN.value = 3;
     var Cc = lliscador(c, 'c (cm)', 1, 10, 0.5, 4, dib), Hh = lliscador(c, 'h (cm)', 1, 15, 0.5, 10, dib);
     var dos = el('div', { 'class': 'po-dos' }); box.appendChild(dos);
-    var s1 = svgNou(dos), e = { az: 0.45, el: 0.38 }; giratori(s1, e, dib);
+    var s1 = svgNou(dos), e = { az: 0.27, el: 0.38 }; giratori(s1, e, dib);
     var out = el('div', { 'class': 'ma-out' }); dos.appendChild(out);
     function dib() {
       var n = NS[+sN.value], cc = Cc.v, h = Hh.v, b = areaBase(n, cc), g = prismaG(regularB(n, b.r), h);
@@ -541,7 +528,7 @@
       Mb = mig(V[best], V[(best + 1) % n]);
       var O = [0, 0, 0], T0 = [0, h, 0];
       Cos3D(s1, V, g.F, { az: e.az, el: e.el, W: 260, H: 240, cls: function (j) { return j === 0 ? 'po-b' : ''; },
-        segs: [[T0, O, 'po-hh'], [O, Mb, 'po-ap'], [T0, Mb, 'po-app']], punts: [[O, 'po-pt'], [Mb, 'po-pt']] });
+        g: [[[O, Mb, T0], 't', 0.5, 0]], a: [[O, Mb, T0]], segs: [[T0, O, 'po-hh', 'h'], [O, Mb, 'po-ap', 'ap'], [T0, Mb, 'po-app', 'app']], punts: [[O, 'po-pt'], [Mb, 'po-pt']] });
       var app = Math.sqrt(h * h + ap * ap), al = Math.sqrt(h * h + r * r);
       var D = Dib(s2, [[0, 0], [ap, 0], [0, h], [-0.15 * ap - 0.3, 0], [ap + 0.3, h]], 220, 220, 24);
       D.poly([[0, 0], [ap, 0], [0, h]], 'pi-t'); D.line([0, 0], [0, h], 'po-hh'); D.line([0, 0], [ap, 0], 'po-ap'); D.line([0, h], [ap, 0], 'po-app'); D.recte([0, 0], [1, 0], [0, 1]);
@@ -592,18 +579,14 @@
     boto(b, T('Aboca una piràmide d’aigua', 'Pour in a pyramid of water', 'Vuelca una pirámide de agua'), function () { if (k < 3) k++; dib(); });
     boto(b, T('Buida', 'Empty it', 'Vacía'), function () { k = 0; dib(); });
     var dos = el('div', { 'class': 'po-dos' }); box.appendChild(dos);
-    var s1 = svgNou(dos), s2 = svgNou(dos), e = { az: 0.5, el: 0.35 };
+    var s1 = svgNou(dos), s2 = svgNou(dos), e = { az: 0.5, el: 0.35 }; giratori(s1, e, dib); giratori(s2, e, dib);
     var out = el('p', { 'class': 'ma-out' }); box.appendChild(out);
     function dib() {
       var cc = Cc.v, h = Hh.v, base = rectB(cc, cc), pr = prismaG(base, h), pi = piramideG(base, h), ext = [[0, h, 0], [0, 0, 0]];
       var nivell = k * h / 3;
-      Cos3D(s1, pr.V, pr.F, { az: e.az, el: e.el, W: 240, H: 240, cls: function () { return 'po-vidre'; }, vidre: true, extra: ext,
-        sota: function (D, p2) {
-          if (!nivell) return;
-          var w = prismaG(base, nivell), R = rotador(e.az, e.el), P = w.V.map(R), vis = visibles(P, w.F);
-          w.F.forEach(function (f, j) { if (vis[j]) D.poly(f.map(function (q) { return [P[q][0], P[q][1]]; }), 'po-cara po-aigua'); });
-        } });
-      Cos3D(s2, pi.V, pi.F, { az: e.az, el: e.el, W: 240, H: 240, cls: function () { return k < 3 ? 'po-aigua' : 'po-vidre'; }, extra: [[cc / 2, 0, cc / 2], [-cc / 2, 0, -cc / 2]] });
+      Cos3D(s1, pr.V, pr.F, { az: e.az, el: e.el, W: 240, H: 240, cls: function () { return 'po-vidre'; }, to: 'g', extra: ext,
+        mes: nivell ? [{ k: 'prisma', a: [cc * 0.97, cc * 0.97], h: nivell, c: 'a', op: 0.5 }] : [] });
+      Cos3D(s2, pi.V, pi.F, { az: e.az, el: e.el, W: 240, H: 240, cls: function () { return k < 3 ? 'po-aigua' : 'po-vidre'; }, to: k < 3 ? 'a' : 'g', extra: [[cc / 2, 0, cc / 2], [-cc / 2, 0, -cc / 2]] });
       s1.setAttribute('aria-label', T('Prisma amb aigua', 'Prism with water', 'Prisma con agua')); s2.setAttribute('aria-label', T('Piràmide', 'Pyramid', 'Pirámide'));
       var VP = cc * cc * h, VPi = VP / 3;
       out.innerHTML = '$V_{\\text{' + T('prisma', 'prism', 'prisma') + '}}=' + fk(cc) + '^2\\cdot' + fk(h) + '=' + fk(VP) + '$ cm³; $\\ V_{\\text{' + T('piràmide', 'pyramid', 'pirámide') + '}}=\\dfrac{' + fk(VP) + '}{3}=' + fk(VPi) + '$ cm³. ' +

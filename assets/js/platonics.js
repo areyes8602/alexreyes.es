@@ -56,37 +56,39 @@
   const vc = $('#pl-vx'), vxc = vc.getContext('2d'); const VW = vc.width = 900, VH = vc.height = 300;
   const DUAL = { tetra: 'tetra', cub: 'octa', octa: 'cub', dodeca: 'icosa', icosa: 'dodeca' };
   const COLS = { tetra: '#e76f51', cub: '#2a9d8f', octa: '#e9c46a', dodeca: '#8ecae6', icosa: '#b392ac' };
-  const E = { s: 'cub', yaw: 0.6, pitch: 0.45, gir: true, dual: false, vn: 3, vk: 3 };
+  const E = { s: 'cub', yaw: 0.6, pitch: 0.45, gir: true, dual: false, vn: 3, vk: 3, op: 0.4 };
 
   function proj(p, S, X0, Y0) {
     const cy = Math.cos(E.yaw), sy = Math.sin(E.yaw), cp = Math.cos(E.pitch), sp = Math.sin(E.pitch);
     const x = p[0] * cy - p[1] * sy, y = p[0] * sy + p[1] * cy, z = p[2];
     const y2 = y * cp - z * sp, z2 = y * sp + z * cp;
-    const k = S / (4 - y2 * 0.6);
+    const k = S / (4 + y2 * 0.6); // el que és més lluny, més petit
     return [X0 + x * k, Y0 - z2 * k, y2];
   }
-  function solid(nom, S, alfa, nomesArestes) {
+  function solid(nom, S, alfa) {
     const d = document.documentElement.dataset.theme === 'dark';
     const { V, F } = SOL[nom], Q = V.map(v => proj(v, S, CW / 2, CH / 2));
-    const ord = F.map(f => ({ f, z: f.ids.reduce((s, i) => s + Q[i][2], 0) / f.ids.length })).sort((a, b) => b.z - a.z);
-    for (const { f } of ord) {
+    const cyy = Math.cos(E.yaw), syy = Math.sin(E.yaw), cp = Math.cos(E.pitch), sp = Math.sin(E.pitch);
+    const cs = F.map(f => {
+      const ny = f.n[0] * syy + f.n[1] * cyy, nz = f.n[2], n2 = [f.n[0] * cyy - f.n[1] * syy, ny * cp - nz * sp, ny * sp + nz * cp];
+      return { f, n2, davant: -n2[1] * 4 / 0.6 > pe(f.n, f.c) }; // l'ull és a y = −4/0,6
+    });
+    // Primer les cares del darrere (arestes discontínues) i a sobre les del davant.
+    for (const dv of [false, true]) for (const { f, n2, davant } of cs) {
+      if (davant !== dv) continue;
       cx.beginPath(); f.ids.forEach((i, j) => j ? cx.lineTo(Q[i][0], Q[i][1]) : cx.moveTo(Q[i][0], Q[i][1])); cx.closePath();
-      if (!nomesArestes) {
-        const cyy = Math.cos(E.yaw), syy = Math.sin(E.yaw), cp = Math.cos(E.pitch), sp = Math.sin(E.pitch);
-        const nx = f.n[0] * cyy - f.n[1] * syy, ny = f.n[0] * syy + f.n[1] * cyy, nz = f.n[2];
-        const n2 = [nx, ny * cp - nz * sp, ny * sp + nz * cp];
-        const b = 0.45 + 0.55 * Math.max(0, -n2[1] * 0.6 + n2[2] * 0.6 + n2[0] * -0.3);
-        const hex = COLS[nom], r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), bl = parseInt(hex.slice(5, 7), 16);
-        cx.fillStyle = `rgba(${Math.round(r * b)},${Math.round(g * b)},${Math.round(bl * b)},${alfa})`; cx.fill();
-      }
-      cx.strokeStyle = nomesArestes ? (d ? '#fff' : '#111') : (d ? 'rgba(255,255,255,.6)' : 'rgba(0,0,0,.55)'); cx.lineWidth = nomesArestes ? 2 : 1.4; cx.stroke();
+      const b = 0.45 + 0.55 * Math.max(0, Math.abs(n2[1]) * 0.6 + n2[2] * 0.6 + n2[0] * -0.3);
+      const hex = COLS[nom], r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), bl = parseInt(hex.slice(5, 7), 16);
+      cx.fillStyle = `rgba(${Math.round(r * b)},${Math.round(g * b)},${Math.round(bl * b)},${alfa})`; cx.fill();
+      cx.strokeStyle = d ? 'rgba(255,255,255,.75)' : 'rgba(0,0,0,.65)'; cx.lineWidth = dv ? 2 : 1.4; cx.setLineDash(dv ? [] : [6, 5]);
+      if (dv || alfa < 1) cx.stroke(); cx.setLineDash([]);
     }
   }
   function dibuixa() {
     cx.clearRect(0, 0, CW, CH);
     if (E.dual) {
       // El dual: vèrtexs als centres de les cares, dibuixat per dins amb només arestes.
-      solid(E.s, 720, 0.35, false);
+      solid(E.s, 720, Math.min(E.op, 0.6));
       const D = DUAL[E.s];
       // Orientació correcta del dual: centres de les cares del sòlid de partida.
       const C = SOL[E.s].F.map(f => f.c), Q = C.map(v => proj(v, 720, CW / 2, CH / 2));
@@ -96,7 +98,7 @@
       const Fs = SOL[E.s].F;
       for (let i = 0; i < Fs.length; i++) for (let j = i + 1; j < Fs.length; j++) if (Fs[i].ids.filter(x => Fs[j].ids.includes(x)).length === 2) { cx.beginPath(); cx.moveTo(Q[i][0], Q[i][1]); cx.lineTo(Q[j][0], Q[j][1]); cx.stroke(); }
       cx.fillStyle = COLS[D]; for (const q of Q) { cx.beginPath(); cx.arc(q[0], q[1], 5, 0, 2 * Math.PI); cx.fill(); }
-    } else solid(E.s, 720, 1, false);
+    } else solid(E.s, 720, E.op);
   }
   function dades() {
     const s = SOL[E.s];
@@ -139,6 +141,9 @@
     else if (b.id === 'pl-dual') { E.dual = !E.dual; dades(); dibuixa(); }
     else if (b.dataset.vn) { E.vn = +b.dataset.vn; vertex(); }
   });
+  // L'opacitat de les cares: d'entrada, translúcides, perquè es vegi el fons.
+  { const l = document.createElement('label'); l.className = 'dn-camp'; l.innerHTML = `${{ es: 'Opacidad', ca: 'Opacitat', en: 'Opacity' }[L] || 'Opacidad'} <input type="range" min="0" max="100" step="5" value="${E.op * 100}">`;
+    l.querySelector('input').addEventListener('input', ev => { E.op = ev.target.value / 100; dibuixa(); }); $('#pl-dual').parentNode.appendChild(l); }
   $('#pl-vk').addEventListener('input', ev => { E.vk = +ev.target.value; vertex(); });
   dades(); dibuixa(); vertex();
 })();

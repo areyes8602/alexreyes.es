@@ -172,7 +172,6 @@
     if (esEnter(r)) return '\\sqrt{' + qs + '}=' + fk(Math.round(r));
     return '\\sqrt{' + qs + '}\\approx ' + fk(r, 2);
   }
-  var NOTA_GIR = function () { return ' <span class="ma-nota">' + T('Arrossega el dibuix per girar-lo.', 'Drag the drawing to turn it.', 'Arrastra el dibujo para girarlo.') + '</span>'; };
   // Un dibuix en coordenades del problema (y cap amunt) que s'ajusta a la caixa.
   function Dib(svg, pts, W, H, m) {
     W = W || 360; H = H || 260; m = m === undefined ? 26 : m;
@@ -210,71 +209,18 @@
   // Un cos de revolució de perfil, en 2D (el·lipses aplanades): cilindre, con o tronc.
   // o: {r (base), rd (dalt; 0 = con), h, y0, base: 0|1, dalt: 0|1, cls, tapa}
   var ACH = 0.28;
-  function cos2D(D, o) {
-    var y0 = o.y0 || 0, r = o.r, rd = o.rd === undefined ? r : o.rd, h = o.h, cx = o.cx || 0;
-    var ps = [[cx - r, y0]]; for (var i = 0; i <= 40; i++) { var t = Math.PI * i / 40; ps.push([cx - r * Math.cos(t), y0 - ACH * r * Math.sin(t)]); }
-    ps.push([cx + rd, y0 + h]); if (rd > 0) for (i = 0; i <= 40; i++) { t = Math.PI * i / 40; ps.push([cx + rd * Math.cos(t), y0 + h - ACH * rd * Math.sin(t)]); }
-    ps.push([cx - rd, y0 + h]);
-    D.path(ps, o.cls || 'rv-cos', true);
-    D.arc([cx, y0], r, ACH * r, false, o.base ? 'rv-oc' : 'rv-oc');
-    if (o.base === 2) D.ellipse([cx, y0], r, ACH * r, 'rv-tapa').setAttribute('style', 'fill-opacity:.35;stroke-dasharray:4 3');
-    if (rd > 0) D.ellipse([cx, y0 + h], rd, ACH * rd, o.dalt ? (o.tapa || 'rv-tapa') : 'rv-l');
+
+  // ─── Els cossos, amb el visor comú de la web (assets/js/cos3d.js) ───
+  var D0 = [Math.cos(0.3), Math.sin(0.3)];  // cap on van els radis i les generatrius: al davant, a la dreta
+  function px(r, y) { return [r * D0[0], y || 0, r * D0[1]]; }
+  function cos(svg, sp, e) { window.Cos3D.pinta(svg, sp, e); }
+  // Arrossegar sobre el dibuix el fa girar, i a sota hi ha el lliscador d'opacitat (assets/js/cos3d.js).
+  function giratori(svg, e, cb) {
+    window.Cos3D.viu(svg, e, cb);
+    var g = svg.closest('.mini-app'), on = svg.parentNode; g.classList.add('c3-grup');
+    window.Cos3D.eines(g, on.classList.contains('po-dos') ? on : svg);
   }
 
-  // ─── Geometria 3D (y cap amunt, z cap a qui mira) ─────────────────────
-  function rotador(az, el) {
-    var ca = Math.cos(az), sa = Math.sin(az), ce = Math.cos(el), se = Math.sin(el);
-    return function (p) { var x1 = ca * p[0] + sa * p[2], z1 = -sa * p[0] + ca * p[2]; return [x1, ce * p[1] - se * z1, se * p[1] + ce * z1]; };
-  }
-  function sub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
-  function creu(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
-  // Colors de les cares segons la llum (doble cara): indigo, ambre o rosa.
-  var TONS = { b: [[199, 210, 254], [79, 70, 229]], t: [[254, 243, 199], [180, 83, 9]], r: [[252, 231, 243], [219, 39, 119]], v: [[220, 252, 231], [22, 163, 74]] };
-  function to(nom, l) {
-    var c = TONS[nom] || TONS.b, a = c[0], b = c[1], s = 0.35 + 0.65 * l;
-    var f = [0, 1, 2].map(function (i) { return Math.round(b[i] + (a[i] - b[i]) * s); });
-    return 'fill:rgb(' + f.join(',') + ');stroke:rgb(' + f.join(',') + ');stroke-width:.6';
-  }
-  // Pinta una malla de cares (de darrere a davant) amb llum. C: llista {p: [punts 3D], t: to}
-  function Malla(svg, C, o) {
-    var R = rotador(o.az, o.el), pts = [];
-    C.forEach(function (c) { c.q = c.p.map(R); c.q.forEach(function (q) { pts.push([q[0], q[1]]); }); });
-    (o.extra || []).forEach(function (p) { var q = R(p); pts.push([q[0], q[1]]); });
-    var D = Dib(svg, pts, o.W || 340, o.H || 260, o.m === undefined ? 18 : o.m);
-    var L = [0.35, 0.6, 0.72], nl = Math.hypot(L[0], L[1], L[2]); L = L.map(function (v) { return v / nl; });
-    C.forEach(function (c) {
-      var z = 0; c.q.forEach(function (q) { z += q[2]; }); c.z = z / c.q.length;
-      var n = creu(sub(c.q[1], c.q[0]), sub(c.q[c.q.length - 1], c.q[0])), nn = Math.hypot(n[0], n[1], n[2]) || 1;
-      c.l = Math.abs((n[0] * L[0] + n[1] * L[1] + n[2] * L[2]) / nn);
-    });
-    C.slice().sort(function (a, b) { return a.z - b.z; }).forEach(function (c) {
-      D.poly(c.q.map(function (q) { return [q[0], q[1]]; }), 'rv-malla', to(c.t, c.l));
-    });
-    D.p2 = function (p) { var q = R(p); return [q[0], q[1]]; };
-    return D;
-  }
-  // Superfície de revolució d'un perfil [[r, y], …] girat un angle a (radiants) al voltant de l'eix y.
-  function revol(prof, a, n, ton) {
-    var C = [], m = Math.max(2, Math.round(n * a / (2 * Math.PI)));
-    function P(q, f) { return [q[0] * Math.cos(f), q[1], q[0] * Math.sin(f)]; }
-    for (var i = 0; i < m; i++) {
-      var f0 = a * i / m, f1 = a * (i + 1) / m;
-      for (var j = 0; j + 1 < prof.length; j++) {
-        var A = prof[j], B = prof[j + 1];
-        if (A[0] < 1e-9 && B[0] < 1e-9) continue;
-        C.push({ p: [P(A, f0), P(A, f1), P(B, f1), P(B, f0)], t: typeof ton === 'function' ? ton(j) : ton });
-      }
-    }
-    return C;
-  }
-  function giratori(svg, e, cb) {
-    var on = false, x0 = 0, y0 = 0; svg.classList.add('po-giratori');
-    svg.addEventListener('pointerdown', function (ev) { on = true; x0 = ev.clientX; y0 = ev.clientY; try { svg.setPointerCapture(ev.pointerId); } catch (er) { } });
-    svg.addEventListener('pointermove', function (ev) {
-      if (!on) return; e.az += (ev.clientX - x0) * 0.012; e.el = Math.max(-1.2, Math.min(1.3, e.el + (ev.clientY - y0) * 0.01)); x0 = ev.clientX; y0 = ev.clientY; cb();
-    });
-    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (t) { svg.addEventListener(t, function () { on = false; }); });
-  }
   // Les tres línies de l'àrea, amb π i arrodonint a les centèsimes.
   function liniesArea(r, h, nb, g) {
     var AB = r2(Math.PI * r * r), AL = g === undefined ? r2(2 * Math.PI * r * h) : r2(Math.PI * r * g), A = r2(nb * AB + AL);
@@ -301,20 +247,18 @@
     ];
     var NOMS = [T('un cilindre', 'a cylinder', 'un cilindro'), T('un con', 'a cone', 'un cono'), T('una esfera', 'a sphere', 'una esfera'), T('un cilindre amb un con a sobre (com un llapis)', 'a cylinder with a cone on top (like a pencil)', 'un cilindro con un cono encima (como un lápiz)')];
     function dib() {
-      var k = +sF.value, prof = PERF[k], a = G.v * Math.PI / 180;
-      // El perfil tancat: dels punts de l'eix fins a l'eix.
-      var C = a > 0 ? revol(prof, a, 40, 'b') : [];
-      var ext = []; prof.forEach(function (p) { ext.push([p[0], p[1], 0], [-p[0], p[1], 0], [0, p[1], p[0]], [0, p[1], -p[0]]); });
-      var tanc = prof.slice(); if (tanc[0][0] > 0) tanc.unshift([0, tanc[0][1]]); if (tanc[tanc.length - 1][0] > 0) tanc.push([0, tanc[tanc.length - 1][1]]);
-      // El perfil, a l'angle on ha arribat, com una cara més (rosa).
-      C.push({ p: tanc.map(function (q) { return [q[0] * Math.cos(a), q[1], q[0] * Math.sin(a)]; }), t: 'r' });
-      var ymax = 0; prof.forEach(function (p) { ymax = Math.max(ymax, p[1]); });
-      var D = Malla(svg, C, { az: e.az, el: e.el, extra: ext.concat([[0, -0.3, 0], [0, ymax + 0.4, 0]]) });
-      D.line(D.p2([0, -0.3, 0]), D.p2([0, ymax + 0.4, 0]), 'rv-eix');
-      D.text(D.p2([0, ymax + 0.4, 0]), T('eix', 'axis', 'eje'), '', 0, -8);
+      var k = +sF.value, prof = PERF[k], a = G.v * Math.PI / 180, ple = G.v >= 360, ymax = 0;
+      prof.forEach(function (p) { ymax = Math.max(ymax, p[1]); });
+      function full(f) { return prof.map(function (q) { return [q[0] * Math.cos(f), q[1], q[0] * Math.sin(f)]; }); }
+      var C = [], ext = []; [0, 1, 2, 3].forEach(function (i) { ext = ext.concat(full(i * Math.PI / 2)); });
+      if (ple && k === 2) C.push({ k: 'esfera', r: 1.1, o: [0, 1.1, 0] });
+      else if (a > 0) C.push({ k: 'rev', p: prof, ang: a, suau: k === 2 });
+      // El perfil, on ha començat i on ha arribat (rosa).
+      cos(svg, { w: 340, h: 280, m: 14, c: C, x: ext, g: ple ? [] : (a > 0 ? [[full(0), 'b', 0.3]] : []).concat([[full(a), 'r', 0.7]]),
+        s: [[[0, -0.3, 0], [0, ymax + 0.35, 0], 'x']], t: [[[0, ymax + 0.35, 0], T('eix', 'axis', 'eje'), 'n', [1, 0.3]]] }, e);
       svg.setAttribute('aria-label', figs[k]);
       out.innerHTML = (G.v >= 360 ? BE(T('Volta completa: ', 'Full turn: ', 'Vuelta completa: ')) + T('surt ', 'you get ', 'sale ') + NOMS[k] + '.'
-        : T('Ha girat ', 'It has turned ', 'Ha girado ') + fmt(G.v, 0) + '°. ' + T('Porta el lliscador fins a 360° per veure el cos sencer.', 'Take the slider to 360° to see the whole solid.', 'Lleva el deslizador hasta 360° para ver el cuerpo entero.')) + NOTA_GIR();
+        : T('Ha girat ', 'It has turned ', 'Ha girado ') + fmt(G.v, 0) + '°. ' + T('Porta el lliscador fins a 360° per veure el cos sencer.', 'Take the slider to 360° to see the whole solid.', 'Lleva el deslizador hasta 360° para ver el cuerpo entero.'));
     }
     dib();
   }
@@ -336,8 +280,10 @@
         var R = r / (1 - t), f = s / R - Lt / (2 * R);
         return [R * Math.sin(f), y, R - R * Math.cos(f) - r];
       }
-      for (var i = 0; i < n; i++) { var a = Lt * i / n, b = Lt * (i + 1) / n; C.push({ p: [P(a, 0), P(b, 0), P(b, h), P(a, h)], t: 'b' }); }
-      var D = Malla(s1, C, { az: e.az, el: e.el, W: 300, H: 250, extra: [[-Lt / 2, 0, 0], [Lt / 2, h, 0], [0, 0, -2 * r], [0, h, 2 * r]] });
+      var v = []; for (var i = 0; i <= n; i++) v.push(Lt * i / n);
+      if (t > 0) for (i = 0; i < n; i++) C.push([P(v[i], 0), P(v[i + 1], 0), P(v[i + 1], h), P(v[i], h)]);
+      var vora = v.map(function (q) { return P(q, 0); }).concat(v.slice().reverse().map(function (q) { return P(q, h); }), [P(0, 0)]);
+      cos(s1, { w: 300, h: 250, m: 10, c: t > 0 ? [{ k: 'malla', f: C }] : [{ k: 'cilindre', r: r, h: h, cb: 't' }], l: t > 0 ? [[vora, 'b']] : [], x: [[-Lt / 2, 0, 0], [Lt / 2, h, 0], [0, 0, -2 * r], [0, h, 2 * r]] }, e);
       s1.setAttribute('aria-label', T('Cilindre que s’obre', 'Cylinder being unrolled', 'Cilindro que se abre'));
       // El desenvolupament pla: rectangle 2πr × h i dues bases.
       var D2 = Dib(s2, [[0, -2 * r - 0.4], [Lt, h + 2 * r + 0.4]], 300, 250, 26);
@@ -347,7 +293,7 @@
       D2.text([Lt / 2, h / 2], '2πr ≈ ' + fmt(r2(Lt)), 'po-nb', 0, 0);
       D2.text([Lt, h / 2], 'h = ' + fmt(h), 'po-nr', 6, 0, 'start');
       s2.setAttribute('aria-label', T('Desenvolupament del cilindre', 'Net of the cylinder', 'Desarrollo del cilindro'));
-      out.innerHTML = '<p>' + T('El rectangle fa ', 'The rectangle is ', 'El rectángulo mide ') + '$2\\pi r=2\\pi\\cdot ' + fk(r) + '\\approx ' + fk(r2(Lt)) + '$ cm ' + T('de base', 'long', 'de base') + ' ' + T('i', 'and', 'y') + ' $h=' + fk(h) + '$ cm ' + T('d’altura: és la longitud de la circumferència de la base.', 'high: its base is the length of the circle of the base.', 'de altura: es la longitud de la circunferencia de la base.') + NOTA_GIR() + '</p>';
+      out.innerHTML = '<p>' + T('El rectangle fa ', 'The rectangle is ', 'El rectángulo mide ') + '$2\\pi r=2\\pi\\cdot ' + fk(r) + '\\approx ' + fk(r2(Lt)) + '$ cm ' + T('de base', 'long', 'de base') + ' ' + T('i', 'and', 'y') + ' $h=' + fk(h) + '$ cm ' + T('d’altura: és la longitud de la circumferència de la base.', 'high: its base is the length of the circle of the base.', 'de altura: es la longitud de la circunferencia de la base.') + '</p>';
       km(out);
     }
     dib();
@@ -360,14 +306,10 @@
     var sO = seleccio(c, T('Objecte', 'Object', 'Objeto'), [T('Llauna (dues bases)', 'Can (two bases)', 'Lata (dos bases)'), T('Got (una base)', 'Glass (one base)', 'Vaso (una base)'), T('Tub (sense bases)', 'Tube (no bases)', 'Tubo (sin bases)')], dib);
     km(c);
     var dos = el('div', { 'class': 'po-dos' }); box.appendChild(dos);
-    var svg = svgNou(dos); var out = el('div', { 'class': 'ma-out' }); dos.appendChild(out);
+    var svg = svgNou(dos), e = { az: 0.35, el: 0.33 }; giratori(svg, e, dib); var out = el('div', { 'class': 'ma-out' }); dos.appendChild(out);
     function dib() {
       var r = Rr.v, h = Hh.v, k = +sO.value, nb = [2, 1, 0][k];
-      var D = Dib(svg, [[-Math.max(r, 2) - 1.2, -ACH * r - 0.6], [Math.max(r, 2) + 2.4, Math.max(h, 4) + ACH * r + 0.6]], 260, 260, 16);
-      cos2D(D, { r: r, h: h, base: nb >= 1 ? 2 : 0, dalt: nb === 2 ? 1 : 0, cls: 'rv-cos' });
-      if (nb === 1) D.ellipse([0, h], r, ACH * r, 'rv-l').setAttribute('style', 'fill:#c7d2fe');
-      D.line([0, h], [r, h], 'rv-r'); D.text([r / 2, h], 'r', 'po-nb', 0, -9);
-      D.line([r + 0.6, 0], [r + 0.6, h], 'rv-h'); D.text([r + 0.6, h / 2], 'h', 'po-nr', 8, 0, 'start');
+      cos(svg, { w: 260, h: 260, m: 28, c: [{ k: 'cilindre', r: r, h: h, cb: 't', sense: [['', 'dalt', 'dalt baix'][k]].join(' ').split(' ') }], s: [[[0, h, 0], px(r, h), 'r', 'r'], [px(r), px(r, h), 'h', 'h']] }, e);
       svg.setAttribute('aria-label', sO.options[k].text);
       var L = liniesArea(r, h, nb);
       out.innerHTML = L.html + '<p class="ma-nota">' + [T('Les dues bases (ambre) i la cara lateral.', 'The two bases (amber) and the side.', 'Las dos bases (ámbar) y la cara lateral.'), T('El got no té tapa: només una base.', 'A glass has no lid: just one base.', 'El vaso no tiene tapa: solo una base.'), T('Un tub no té bases: $A=A_L$.', 'A tube has no bases: $A=A_L$.', 'Un tubo no tiene bases: $A=A_L$.')][k] + ' ' + T('Unitats: cm².', 'Units: cm².', 'Unidades: cm².') + '</p>';
@@ -382,35 +324,18 @@
     var Rr = lliscador(c, 'r (cm)', 1, 8, 0.5, 3, dib), Hh = lliscador(c, 'h (cm)', 1, 12, 0.5, 4, dib);
     km(c);
     var dos = el('div', { 'class': 'po-dos' }); box.appendChild(dos);
-    var svg = svgNou(dos); var out = el('div', { 'class': 'ma-out' }); dos.appendChild(out);
-    var D;
+    var svg = svgNou(dos), e = { az: 0.35, el: 0.3 }; giratori(svg, e, dib); var out = el('div', { 'class': 'ma-out' }); dos.appendChild(out);
     function dib() {
       var r = Rr.v, h = Hh.v;
-      D = Dib(svg, [[-Math.max(r, 2) - 1.2, -ACH * r - 0.6], [Math.max(r, 2) + 1.2, Math.max(h, 3) + 0.8]], 260, 260, 16);
-      cos2D(D, { r: r, rd: 0, h: h, base: 0, cls: 'rv-cos' });
-      D.poly([[0, 0], [r, 0], [0, h]], 'pi-t').setAttribute('style', 'fill-opacity:.65');
-      D.recte([0, 0], [r, 0], [0, h]);
-      D.line([0, 0], [0, h], 'rv-h'); D.line([0, 0], [r, 0], 'rv-r'); D.line([r, 0], [0, h], 'rv-g');
-      D.text([0, h / 2], 'h', 'po-nr', -9, 0, 'end'); D.text([r / 2, 0], 'r', 'po-nb', 0, 12); D.text([r / 2, h / 2], 'g', 'po-nv', 9, -6, 'start');
-      var v = D.punt([0, h], 'pi-arr', 8); v.setAttribute('aria-label', T('Vèrtex del con', 'Vertex of the cone', 'Vértice del cono'));
+      var O = [0, 0, 0], A = [0, h, 0], B = px(r);
+      cos(svg, { w: 260, h: 260, m: 26, c: [{ k: 'con', r: r, h: h }], g: [[[O, B, A], 't', 0.6, 0]], a: [[O, B, A]], s: [[O, A, 'h', 'h'], [O, B, 'r', 'r'], [B, A, 'g', 'g']] }, e);
       svg.setAttribute('aria-label', T('Con amb el triangle rectangle de dins', 'Cone with the right triangle inside', 'Cono con el triángulo rectángulo de dentro'));
       var q = r * r + h * h, g = r2(Math.sqrt(q));
       out.innerHTML = '<ol class="eq-passos"><li>$g^2=h^2+r^2=' + fk(h) + '^2+' + fk(r) + '^2=' + fk(q, 2) + '$</li><li>$g=' + resArrel(q) + '$ cm</li></ol>' +
-        '<p class="ma-nota">' + T('Arrossega el vèrtex (el punt blau) amunt i avall.', 'Drag the vertex (the blue dot) up and down.', 'Arrastra el vértice (el punto azul) arriba y abajo.') + '</p>';
+        '<p class="ma-nota">' + T('Gira el con: el triangle rectangle de dins sempre és el mateix, miris des d’on miris.', 'Turn the cone: the right triangle inside is always the same, wherever you look from.', 'Gira el cono: el triángulo rectángulo de dentro siempre es el mismo, mires desde donde mires.') + '</p>';
       km(out);
       return g;
     }
-    // Arrossegar el vèrtex canvia l'altura.
-    var on = false; svg.style.touchAction = 'none';
-    svg.addEventListener('pointerdown', function (ev) { if (ev.target.classList.contains('pi-arr')) { on = true; try { svg.setPointerCapture(ev.pointerId); } catch (er) { } } });
-    svg.addEventListener('pointermove', function (ev) {
-      if (!on) return;
-      var m = svg.getScreenCTM(); if (!m) return;
-      var yv = (ev.clientY - m.f) / m.d, y0 = D.P([0, 0])[1];
-      var h = Math.max(1, Math.min(12, Math.round((y0 - yv) / D.k * 2) / 2));
-      if (h !== Hh.v) { Hh.set(h); dib(); }
-    });
-    ['pointerup', 'pointercancel'].forEach(function (t) { svg.addEventListener(t, function () { on = false; }); });
     dib();
   }
 
@@ -446,10 +371,13 @@
     var c = el('div', { 'class': 'ma-ctls' }); box.appendChild(c);
     var Rr = lliscador(c, 'r (cm)', 1, 10, 0.5, 3, dib);
     km(c);
+    var s0 = svgNou(box), e = { az: 0.35, el: 0.33 }; giratori(s0, e, dib);
     var svg = svgNou(box); svg.style.maxWidth = '560px';
     var out = el('div', { 'class': 'ma-out' }); box.appendChild(out);
     function dib() {
       var r = Rr.v, u = 1;
+      cos(s0, { w: 280, h: 250, m: 14, c: [{ k: 'cilindre', r: 1, h: 2, c: 'g', o: [0, -1, 0] }, { k: 'esfera', r: 0.97 }], s: [[[0, 0, 0], px(1), 'r', 'r = ' + fmt(r)]], p: [[[0, 0, 0]]] }, e);
+      s0.setAttribute('aria-label', T('Esfera dins del cilindre que l’envolta', 'Sphere inside the cylinder around it', 'Esfera dentro del cilindro que la rodea'));
       var D = Dib(svg, [[-1.3, -1.35], [9.6, 1.35]], 560, 170, 10);
       // L'esfera (radi 1 al dibuix) amb l'equador.
       D.add('circle', { cx: D.P([0, 0])[0], cy: D.P([0, 0])[1], r: u * D.k, 'class': 'rv-esf' });
@@ -480,7 +408,8 @@
     var Rr = lliscador(c, 'r (cm)', 1, 6, 0.5, 3, function () { nivell = 0; dib(); });
     km(c);
     var b = el('div', { 'class': 'po-btns' }); box.appendChild(b);
-    var svg = svgNou(box); svg.style.maxWidth = '520px';
+    var tres = el('div', { 'class': 'po-dos c3-tres' }); box.appendChild(tres);
+    var e = { az: 0.35, el: 0.3 }, S = [0, 1, 2].map(function () { var s = svgNou(tres); giratori(s, e, dib); return s; });
     var out = el('div', { 'class': 'ma-out' }); box.appendChild(out);
     var nivell = 0, objectiu = 0, fet = [], anim = null;
     boto(b, T('Aboca el con', 'Pour the cone', 'Vuelca el cono'), function () { aboca(1, 'con'); });
@@ -493,20 +422,15 @@
       (function pas() { nivell = Math.min(objectiu, nivell + 0.05); dib(); if (nivell < objectiu) anim = requestAnimationFrame(pas); })();
     }
     function dib() {
-      var r = 1;
-      var D = Dib(svg, [[-1.3, -0.5], [7.4, 2.4]], 520, 200, 10);
-      // Con (radi r, altura 2r).
-      cos2D(D, { cx: 0, r: r, rd: 0, h: 2 * r, base: 0, cls: fet.indexOf('con') >= 0 ? 'rv-l' : 'rv-aigua' });
-      // Esfera (radi r), centrada a altura r.
-      D.add('circle', { cx: D.P([2.6, r])[0], cy: D.P([2.6, r])[1], r: r * D.k, 'class': fet.indexOf('esf') >= 0 ? 'rv-l' : 'rv-aigua' });
-      D.arc([2.6, r], r, ACH * r, true, 'rv-oc');
-      // Cilindre (radi r, altura 2r) amb l'aigua fins a nivell/3.
-      var hw = 2 * r * nivell / 3;
-      if (hw > 0.001) cos2D(D, { cx: 5.6, r: r, h: hw, base: 0, dalt: 1, cls: 'rv-aigua', tapa: 'rv-aigua' });
-      cos2D(D, { cx: 5.6, r: r, h: 2 * r, base: 0, dalt: 0, cls: 'po-cara po-vidre' });
-      [1, 2].forEach(function (k) { D.line([5.6 + r, 2 * r * k / 3], [5.6 + r + 0.25, 2 * r * k / 3], 'rv-l'); D.text([5.6 + r + 0.3, 2 * r * k / 3], k + '/3', '', 4, 0, 'start'); });
-      D.text([0, -0.3], T('con', 'cone', 'cono'), '', 0, 4); D.text([2.6, -0.3], T('esfera', 'sphere', 'esfera'), '', 0, 4); D.text([5.6, -0.3], T('cilindre', 'cylinder', 'cilindro'), '', 0, 4);
-      svg.setAttribute('aria-label', T('Con, esfera i cilindre del mateix radi i altura 2r', 'Cone, sphere and cylinder with the same radius and height 2r', 'Cono, esfera y cilindro del mismo radio y altura 2r'));
+      // Con (radi r, altura 2r), esfera de radi r i cilindre (radi r, altura 2r) amb l'aigua fins a nivell/3.
+      var hw = 2 * nivell / 3, buit = function (q) { return fet.indexOf(q) >= 0 ? 'g' : 'a'; };
+      var noms = [T('con', 'cone', 'cono'), T('esfera', 'sphere', 'esfera'), T('cilindre', 'cylinder', 'cilindro')];
+      var C = [[{ k: 'con', r: 1, h: 2, c: buit('con') }], [{ k: 'esfera', r: 1, o: [0, 1, 0], c: buit('esf') }], (hw > 0.001 ? [{ k: 'cilindre', r: 0.97, h: hw, c: 'a', op: 0.5 }] : []).concat([{ k: 'cilindre', r: 1, h: 2, c: 'g', sense: ['dalt'] }])];
+      S.forEach(function (s, i) {
+        cos(s, { w: 180, h: 190, m: 20, c: C[i], x: [[1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1], [1, 2, 0], [-1, 2, 0]],
+          s: i < 2 ? [] : [1, 2].map(function (k) { return [px(1, 2 * k / 3), px(1.15, 2 * k / 3), 'n']; }), t: i < 2 ? [] : [1, 2].map(function (k) { return [px(1.15, 2 * k / 3), k + '/3', 'n', [1, 0]]; }) }, e);
+        s.setAttribute('aria-label', noms[i]);
+      });
       var R = Rr.v, Vk = r2(Math.PI * R * R * 2 * R / 3), Ve = r2(4 * Math.PI * R * R * R / 3), Vc = r2(Math.PI * R * R * 2 * R);
       var msg = objectiu === 0 ? T('El cilindre és buit.', 'The cylinder is empty.', 'El cilindro está vacío.') : (objectiu === 1 ? T('El con omple un terç del cilindre.', 'The cone fills a third of the cylinder.', 'El cono llena un tercio del cilindro.') : (objectiu === 2 ? T('L’esfera omple dos terços.', 'The sphere fills two thirds.', 'La esfera llena dos tercios.') : BE(T('Con + esfera = cilindre ple!', 'Cone + sphere = full cylinder!', '¡Cono + esfera = cilindro lleno!'))));
       out.innerHTML = '<p>' + msg + '</p><ol class="eq-passos"><li>' + T('Con: ', 'Cone: ', 'Cono: ') + '$V=\\frac{\\pi\\cdot ' + fk(R) + '^2\\cdot ' + fk(2 * R) + '}{3}\\approx ' + fk(Vk) + '$ cm³</li>' +
@@ -523,15 +447,13 @@
     var Rr = lliscador(c, 'r (cm)', 2, 8, 0.1, 2.5, dib);
     km(c);
     var dos = el('div', { 'class': 'po-dos' }); box.appendChild(dos);
-    var s1 = svgNou(dos), s2 = svgNou(dos);
+    var s1 = svgNou(dos), s2 = svgNou(dos), e = { az: 0.35, el: 0.33 }; giratori(s1, e, dib);
     var out = el('div', { 'class': 'ma-out' }); box.appendChild(out);
     var V = 330;
     function area(r) { return 2 * Math.PI * r * r + 2 * V / r; }
     function dib() {
       var r = Rr.v, h = V / (Math.PI * r * r);
-      var D = Dib(s1, [[-8.3, -2.6], [8.3, 28.5]], 220, 260, 14);
-      cos2D(D, { r: r, h: h, base: 2, dalt: 1 });
-      D.text([r, h / 2], 'h ≈ ' + fmt(r2(h)), 'po-nr', 6, 0, 'start');
+      cos(s1, { w: 240, h: 260, m: 34, c: [{ k: 'cilindre', r: r, h: h, cb: 't', o: [0, -h / 2, 0] }], x: [[0, 13.3, 0], [0, -13.3, 0]], s: [[px(r, -h / 2), px(r, h / 2), 'h', 'h ≈ ' + fmt(r2(h))]] }, e);
       s1.setAttribute('aria-label', T('La llauna', 'The can', 'La lata'));
       var p = Pla(s2, { x0: 0, x1: 8, y0: 0, y1: 500, tx: 1, ty: 50, ly: 100, W: 300, H: 240 });
       p.corba(area, 'ch-corba', 1.6, 8);

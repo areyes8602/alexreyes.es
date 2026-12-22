@@ -72,11 +72,11 @@
   if (!arrel) return;
   const $ = s => arrel.querySelector(s);
   const cv = $('#fe-cv'), cx = cv.getContext('2d'); const CW = cv.width = 900, CH = cv.height = 480;
-  const E = { s: 'cub', Pl: INI.cub(), P: null, yaw: 0.7, pitch: 0.5, Q: [] };
+  const E = { s: 'cub', Pl: INI.cub(), P: null, yaw: 0.7, pitch: 0.5, op: 0.4, Q: [] };
   function proj(p) {
     const cy = Math.cos(E.yaw), sy = Math.sin(E.yaw), cp = Math.cos(E.pitch), sp = Math.sin(E.pitch);
     const x = p[0] * cy - p[1] * sy, y = p[0] * sy + p[1] * cy, z = p[2];
-    const y2 = y * cp - z * sp, z2 = y * sp + z * cp, S = 150;
+    const y2 = y * cp - z * sp, z2 = y * sp + z * cp, S = 135;
     return [CW / 2 + x * S, CH / 2 - z2 * S, y2];
   }
   function rotN(p) {
@@ -90,22 +90,23 @@
     const Q = E.Q = P.V.map(proj);
     const ord = P.F.map(f => ({ f, z: f.ids.reduce((s, i) => s + Q[i][2], 0) / f.ids.length })).sort((a, b) => b.z - a.z);
     const n0 = INI[E.s] ? INI[E.s]().length : 1e9, visible = new Set();
-    for (const { f } of ord) {
-      // Normal girada: si mira cap a l'observador, la cara es veu (els convexos s'omplen opacs).
-      const r = f.n ? rotN(f.n) : null, davant = !r || r[1] < 0;
-      if (E.s !== 'tor' && !davant) continue;
-      f.ids.forEach(i => visible.add(i));
+    // Normal girada: si mira cap a l'observador, la cara és al davant. Les del darrere, primer i amb
+    // les arestes discontínues. (Al tor, que no és convex, les cares van només de lluny a prop.)
+    for (const x of ord) { x.r = x.f.n ? rotN(x.f.n) : null; x.dv = !x.r || x.r[1] < 0; }
+    for (const dv of [false, true]) for (const { f, r, dv: davant } of ord) {
+      if (davant !== dv) continue;
+      if (dv) f.ids.forEach(i => visible.add(i));
       const tall = f.pi !== undefined && f.pi >= n0;
       cx.beginPath(); f.ids.forEach((i, k) => k ? cx.lineTo(Q[i][0], Q[i][1]) : cx.moveTo(Q[i][0], Q[i][1])); cx.closePath();
-      const llum = r ? 0.55 + 0.45 * Math.max(0, -r[1] * 0.7 + r[2] * 0.5) : 0.8;
+      const llum = r ? 0.55 + 0.45 * Math.max(0, Math.abs(r[1]) * 0.7 + r[2] * 0.5) : 0.8;
       cx.fillStyle = tall ? (dk ? '#c57a12' : '#f4a261') : (dk ? '#2b6f60' : '#2a9d8f');
-      cx.globalAlpha = E.s === 'tor' ? 0.72 : 1; cx.fill();
-      if (r) { cx.globalAlpha = 1 - llum; cx.fillStyle = '#000'; cx.fill(); }
+      cx.globalAlpha = E.op; cx.fill();
+      if (r) { cx.globalAlpha = (1 - llum) * E.op; cx.fillStyle = '#000'; cx.fill(); }
       cx.globalAlpha = 1;
-      cx.strokeStyle = dk ? '#e5e5e5' : '#123'; cx.lineWidth = 1.5; cx.stroke();
+      cx.strokeStyle = dk ? '#e5e5e5' : '#123'; cx.lineWidth = dv ? 2 : 1.3; cx.setLineDash(dv ? [] : [6, 5]); if (dv || E.op < 1) cx.stroke(); cx.setLineDash([]);
     }
     E.vis = visible;
-    Q.forEach((q, i) => { if (!visible.has(i)) return; cx.fillStyle = dk ? '#fff' : '#111'; cx.beginPath(); cx.arc(q[0], q[1], 4, 0, 2 * Math.PI); cx.fill(); });
+    Q.forEach((q, i) => { const fons = !visible.has(i); if (fons && E.op === 1) return; cx.fillStyle = dk ? '#fff' : '#111'; cx.globalAlpha = fons ? 0.45 : 1; cx.beginPath(); cx.arc(q[0], q[1], fons ? 3 : 4, 0, 2 * Math.PI); cx.fill(); cx.globalAlpha = 1; });
     const v = P.V.length, a = P.A.length, c = P.F.length;
     $('#fe-dades').innerHTML = `<div><dt>${TX.V}</dt><dd>${v}</dd></div><div><dt>${TX.A}</dt><dd>${a}</dd></div><div><dt>${TX.C}</dt><dd>${c}</dd></div><div><dt>${TX.eu}</dt><dd>${v} − ${a} + ${c} = ${v - a + c}</dd></div>`;
   }
@@ -129,6 +130,9 @@
   $('#fe-reinicia').addEventListener('click', () => { E.Pl = E.s === 'tor' ? [] : INI[E.s](); refes(); });
   function marca() { arrel.querySelectorAll('[data-s]').forEach(b => { const on = b.dataset.s === E.s; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); $('#fe-atzar').disabled = E.s === 'tor'; }
   arrel.querySelectorAll('[data-s]').forEach(b => b.addEventListener('click', () => { E.s = b.dataset.s; E.Pl = E.s === 'tor' ? [] : INI[E.s](); marca(); refes(); }));
+  // L'opacitat de les cares: d'entrada, translúcides, perquè es vegi el fons.
+  { const l = document.createElement('label'); l.className = 'dn-camp'; l.innerHTML = `${{ es: 'Opacidad', ca: 'Opacitat', en: 'Opacity' }[L] || 'Opacidad'} <input type="range" min="0" max="100" step="5" value="${E.op * 100}">`;
+    l.querySelector('input').addEventListener('input', ev => { E.op = ev.target.value / 100; pinta(); }); $('#fe-reinicia').parentNode.appendChild(l); }
   new MutationObserver(pinta).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   marca(); refes();
 })();
