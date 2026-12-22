@@ -206,6 +206,23 @@ listados (manuscritos en PDF, índices de tarjetas) y las páginas sin cajas de 
   `section` o una `.seccion-aula` empiezan diapositiva.
 - `build_pdfs.js` ignora el bloque `<!-- diapos:start -->…<!-- diapos:end -->` al calcular el hash.
 
+## Cuerpos geométricos en 3D: un solo visor
+
+Todos los cuerpos (poliedros, cilindros, conos, esferas) se dibujan con
+`assets/js/cos3d.js` + `assets/css/cos3d.css` (Àlex, 22/12/2026): se giran arrastrando o
+con las flechas, la opacidad se regula y, por defecto, **se ve el fondo** (aristas ocultas
+discontinuas). No dibujar cuerpos a mano en SVG.
+
+- En el HTML: un contenedor `.c3-grup` (figura o fila; comparten las herramientas) con
+  `<div class="c3" data-c3='{…}' data-aria="…"></div>`. La especificación (cuerpos,
+  segmentos con etiqueta, tonos…) está descrita al principio de `cos3d.js`.
+- `node scripts/build_cos3d.js [páginas]` pone dentro el SVG estático (sin JavaScript y PDF)
+  y el CSS/JS en el `<head>`. `--check` avisa de lo desfasado. Ejecutarlo siempre después
+  de tocar `cos3d.js`, `cos3d.css` o un `data-c3`, y antes de `build_pdfs.js`/`build_diapos.js`.
+- En una mini-app: `Cos3D.viu(svg, vista, redibuja)`, `Cos3D.pinta(svg, spec, vista)` y
+  `Cos3D.eines(grupo)` (ver `poliedres.js` y `revolucio.js`).
+- En Divulgación, `platonics.js` y `euler.js` tienen motor propio (canvas) con el mismo criterio.
+
 ## Código de colores de los apuntes
 
 Obligatorio en TODA página de apuntes (`/aula/*/apuntes/`, en es, ca y en),
